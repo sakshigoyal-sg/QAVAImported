@@ -1,0 +1,37 @@
+{
+  "kb_id": "382369aa-1c0b-4df3-8902-7b76ea4b7662",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:32.399133+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:32.399133+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Human Resources",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigh",
+    "guide_title": "Implementing Global Human Resources",
+    "chapter_title": "Model Your Enterprise Management Structure",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/model-your-enterprise-management-structure.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigh",
+    "global enterprise structure model",
+    "global human resources",
+    "hcm",
+    "infusion corporation",
+    "oracle_docs",
+    "scenario"
+  ],
+  "content": "Oracle HCM \u2014 Global Human Resources: Implementing Global Human Resources. Chapter: Model Your Enterprise Management Structure. Sections: Scenario, InFusion Corporation, Global Enterprise Structure Model. This example uses a fictitious global company\nto demonstrate the analysis that can occur during the enterprise structure\nconfiguration planning process. Scenario Your company, InFusion Corporation, is a multinational conglomerate that operates in the United States (US) and the United Kingdom (UK). InFusion has purchased an Oracle Fusion Cloud Enterprise Resource Planning (ERP) solution including Oracle General Ledger and all of the Oracle Fusion Cloud Applications subledgers. You are chairing a committee to discuss creation of a model for your global enterprise structure including both your US and UK operations. InFusion Corporation InFusion Corporation has 400 plus employees and revenue\nof 120 million US dollars. Your product line includes all the components\nto build and maintain air quality monitoring applications for homes\nand businesses. You have two distribution centers and three warehouses\nthat share a common item\nmaster in the US and UK. Your financial services organization\nprovides funding to your customers for the initial costs of these\napplications. The following are elements you must consider in creating\nyour model for your global enterprise structure. Your company is required to report\nusing US Generally Accepted Accounting Principles (GAAP) standards\nand UK Statements of Standard Accounting Practice and Financial Reporting\nStandards. How many ledgers do you want to achieve proper statutory\nreporting? Your managers need reports that show\nprofit and loss (revenue and expenses) for their lines of business.\nDo you use business units and balancing segments to represent your\ndivisions and businesses? Do you secure data by two segments in your\nchart of accounts which represents each department and legal entity?\nOr do you use one segment that represents both to produce useful,\nbut confidential management reports? Your corporate management requires\nreports showing total organizational performance with drill-down capability\nto the supporting details. Do you need multiple balancing segment\nhierarchies to achieve proper rollup of balances for reporting requirements? Your company has all administrative,\naccount payables, procurement, and Human Resources functions performed\nat their corporate headquarters. Do you need one or more business\nunits in which to perform all these functions? How is your shared\nservice center configured? Global Enterprise Structure Model The following figure and table summarize the model\nthat your committee has designed and uses numeric values to provide\na sample representation of your structure. The model includes the\nfollowing recommendations: Creation of three separate ledgers\nrepresenting your separate legal entities: InFusion America Inc. InFusion Financial Services Inc. InFusion UK Services Ltd. Consolidation of results for application\ncomponents, installations, and maintenance product lines across the\nenterprise All UK general and administrative\ncosts processed at the UK headquarters US Systems' general and adminis",
+  "chapter_title": "Model Your Enterprise Management Structure",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/model-your-enterprise-management-structure.html",
+  "guide_title": "Implementing Global Human Resources",
+  "product": "Global Human Resources",
+  "pillar": "HCM"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "config_review_mixed_procurement_costaccounting_after",
+  "type": "config_review",
+  "provider": "deterministic",
+  "model": "rules-engine",
+  "tokens": 0,
+  "reference": "Config completeness review for a mixed Procurement + Cost Accounting workbook \u2014 must not silently treat the uncatalogued Cost Accounting sheet as verified-clean.",
+  "hypothesis": "[\"3 mandatory field(s) not found: Matching Policy (Procurement), Procurement BU (Procurement), Requisitioning BU (Procurement)\", \"1 high-risk item(s) still TBD: Approval Hierarchy\", \"1 total TBD item(s) \\u2014 1 high-risk\", \"No mandatory-field catalog entry for: Cost Accounting \\u2014 completeness NOT verified for these sheets, not confirmed clean\"]",
+  "output_dict": {
+    "module": "Mixed: Procurement, Cost Accounting",
+    "completeness_score": 76,
+    "total_items": 5,
+    "configured_items": 4,
+    "tbd_count": 1,
+    "high_risk_tbd_count": 1,
+    "missing_mandatory_fields": [
+      "Matching Policy (Procurement)",
+      "Procurement BU (Procurement)",
+      "Requisitioning BU (Procurement)"
+    ],
+    "tbd_items": [
+      {
+        "parameter": "Approval Hierarchy",
+        "sheet": "Procurement Setup"
+      }
+    ],
+    "high_risk_tbd_items": [
+      {
+        "parameter": "Approval Hierarchy",
+        "sheet": "Procurement Setup"
+      }
+    ],
+    "issues": [
+      "3 mandatory field(s) not found: Matching Policy (Procurement), Procurement BU (Procurement), Requisitioning BU (Procurement)",
+      "1 high-risk item(s) still TBD: Approval Hierarchy",
+      "1 total TBD item(s) \u2014 1 high-risk",
+      "No mandatory-field catalog entry for: Cost Accounting \u2014 completeness NOT verified for these sheets, not confirmed clean"
+    ],
+    "field_catalog_matched_modules": [
+      "Procurement"
+    ],
+    "field_catalog_unmatched_modules": [
+      "Cost Accounting"
+    ],
+    "field_check_coverage": "partial",
+    "status": "WARNING"
+  },
+  "meta": {
+    "phase": "phase2-after",
+    "note": "Before Phase 2: no field_check_coverage/field_catalog_matched_modules/field_catalog_unmatched_modules keys existed at all \u2014 a workbook mixing a catalogued module (Procurement) with an uncatalogued one (Cost Accounting) produced a completeness_score and issues list with NO signal that Cost Accounting was never actually checked. After: field_check_coverage=partial, field_catalog_unmatched_modules=[Cost Accounting], and an explicit issue string naming the gap."
+  }
+}

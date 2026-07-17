@@ -1,0 +1,446 @@
+{
+  "kb_id": "731f2ccf-bb50-4032-8b28-ffca8b6709cf",
+  "entry_type": "test_generation",
+  "created_at": "2026-04-07T18:59:13.323713+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "Oracle Fusion",
+    "oracle_release": "26A",
+    "doc_type": "SCENARIO_BUILDER",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "source_filename": "",
+    "process_name": ""
+  },
+  "keywords": [
+    "26a",
+    "ability",
+    "employee",
+    "oracle fusion",
+    "scenario_builder",
+    "update",
+    "validate"
+  ],
+  "summary": {
+    "scenarios_count": 1,
+    "test_cases_count": 4,
+    "requirements_count": 1,
+    "elapsed_seconds": 14.3,
+    "positive_count": 1,
+    "negative_count": 2,
+    "boundary_count": 1,
+    "security_count": 1
+  },
+  "requirements": {
+    "process_name": "",
+    "module": "Oracle Fusion",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "FR-001",
+        "process_id": "",
+        "description": "Validate Employee Ability to Update Demographic and Veteran Info",
+        "acceptance_criteria": "Ensure employee can view and, if allowed, update demographic/veteran status after onboarding."
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "s_no": 1,
+      "tc_id": "ORA-001",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Functional",
+      "module": "HCM",
+      "sub_module": "Employee Management",
+      "summary": "This test validates the updating of demographic and veteran info for an employee",
+      "tc_name": "HCM - Employee Management - Update Demographic and Veteran Info - Positive",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Logged in as an Employee role",
+        "Employee record exists and is active",
+        "Demographic and veteran info fields are enabled for self-service updates"
+      ],
+      "test_data": {
+        "Ethnicity": "Hispanic or Latino",
+        "Military Status": "Veteran",
+        "Branch of Service": "Army",
+        "Date of Service Entry": "2005-03-15",
+        "Date of Service Separation": "2010-03-15"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Employee",
+          "navigation_path": "https://instance.oraclecloud.com",
+          "ui_element": "Sign In",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click the Navigator menu icon",
+          "navigation_path": "Navigator",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Me' in the Navigator menu",
+          "navigation_path": "Navigator > Me",
+          "ui_element": "Me",
+          "test_data_value": null,
+          "expected_result": "Me section expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Personal Information' under the 'Me' section",
+          "navigation_path": "Navigator > Me > Personal Information",
+          "ui_element": "Personal Information",
+          "test_data_value": null,
+          "expected_result": "Personal Information page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Actions' dropdown menu or 'Edit' button for Personal Details",
+          "navigation_path": "Personal Information > Actions",
+          "ui_element": "Actions",
+          "test_data_value": null,
+          "expected_result": "Edit options appear"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Edit' or 'Update Personal Details'",
+          "navigation_path": "Personal Information > Edit",
+          "ui_element": "Edit",
+          "test_data_value": null,
+          "expected_result": "Edit Personal Information page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter demographic and veteran info",
+          "navigation_path": "Edit Personal Information",
+          "ui_element": "Demographic and Veteran Info",
+          "test_data_value": "Hispanic or Latino, Veteran, Army, 2005-03-15, 2010-03-15",
+          "expected_result": "Demographic and veteran info updated"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Edit Personal Information > Save and Close",
+          "ui_element": "Save and Close",
+          "test_data_value": null,
+          "expected_result": "Demographic and veteran info saved successfully"
+        }
+      ],
+      "expected_final_outcome": "Demographic and veteran info updated successfully",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Create an employee record with active status",
+      "automation_feasibility": "High",
+      "automation_notes": "This test can be automated using Oracle's API",
+      "oracle_notes": "This test is specific to Oracle Fusion Cloud release 26A",
+      "l2_process": "Oracle Fusion",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-04-08",
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture"
+      ]
+    },
+    {
+      "s_no": 2,
+      "tc_id": "ORA-002",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Functional",
+      "module": "HCM",
+      "sub_module": "Employee Management",
+      "summary": "This test validates the updating of demographic and veteran info with a missing mandatory field",
+      "tc_name": "HCM - Employee Management - Update Demographic and Veteran Info - Negative",
+      "test_type": "Negative",
+      "priority": "P1",
+      "preconditions": [
+        "Logged in as an Employee role",
+        "Employee record exists and is active",
+        "Demographic and veteran info fields are enabled for self-service updates"
+      ],
+      "test_data": {
+        "Ethnicity": "",
+        "Military Status": "Veteran",
+        "Branch of Service": "Army",
+        "Date of Service Entry": "2005-03-15",
+        "Date of Service Separation": "2010-03-15"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Employee",
+          "navigation_path": "https://instance.oraclecloud.com",
+          "ui_element": "Sign In",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click the Navigator menu icon",
+          "navigation_path": "Navigator",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Me' in the Navigator menu",
+          "navigation_path": "Navigator > Me",
+          "ui_element": "Me",
+          "test_data_value": null,
+          "expected_result": "Me section expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Personal Information' under the 'Me' section",
+          "navigation_path": "Navigator > Me > Personal Information",
+          "ui_element": "Personal Information",
+          "test_data_value": null,
+          "expected_result": "Personal Information page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Actions' dropdown menu or 'Edit' button for Personal Details",
+          "navigation_path": "Personal Information > Actions",
+          "ui_element": "Actions",
+          "test_data_value": null,
+          "expected_result": "Edit options appear"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Edit' or 'Update Personal Details'",
+          "navigation_path": "Personal Information > Edit",
+          "ui_element": "Edit",
+          "test_data_value": null,
+          "expected_result": "Edit Personal Information page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter demographic and veteran info with a missing mandatory field",
+          "navigation_path": "Edit Personal Information",
+          "ui_element": "Demographic and Veteran Info",
+          "test_data_value": ", Veteran, Army, 2005-03-15, 2010-03-15",
+          "expected_result": "Error message 'Ethnicity is required' displays"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Edit Personal Information > Save and Close",
+          "ui_element": "Save and Close",
+          "test_data_value": null,
+          "expected_result": "Error message 'Ethnicity is required' displays"
+        }
+      ],
+      "expected_final_outcome": "Error message 'Ethnicity is required' displays",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Ethnicity is required",
+      "test_data_setup": "Create an employee record with active status",
+      "automation_feasibility": "High",
+      "automation_notes": "This test can be automated using Oracle's API",
+      "oracle_notes": "This test is specific to Oracle Fusion Cloud release 26A",
+      "l2_process": "Oracle Fusion",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-04-08",
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture"
+      ]
+    },
+    {
+      "s_no": 4,
+      "tc_id": "ORA-004",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Functional",
+      "module": "HCM",
+      "sub_module": "Employee Management",
+      "summary": "This test validates the updating of demographic and veteran info with boundary values",
+      "tc_name": "HCM - Employee Management - Update Demographic and Veteran Info - Boundary",
+      "test_type": "Boundary",
+      "priority": "P1",
+      "preconditions": [
+        "Logged in as an Employee role",
+        "Employee record exists and is active",
+        "Demographic and veteran info fields are enabled for self-service updates"
+      ],
+      "test_data": {
+        "Ethnicity": "Hispanic or Latino",
+        "Military Status": "Veteran",
+        "Branch of Service": "Army",
+        "Date of Service Entry": "2005-03-15",
+        "Date of Service Separation": "2010-03-15"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Employee",
+          "navigation_path": "https://instance.oraclecloud.com",
+          "ui_element": "Sign In",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click the Navigator menu icon",
+          "navigation_path": "Navigator",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Me' in the Navigator menu",
+          "navigation_path": "Navigator > Me",
+          "ui_element": "Me",
+          "test_data_value": null,
+          "expected_result": "Me section expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Personal Information' under the 'Me' section",
+          "navigation_path": "Navigator > Me > Personal Information",
+          "ui_element": "Personal Information",
+          "test_data_value": null,
+          "expected_result": "Personal Information page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Actions' dropdown menu or 'Edit' button for Personal Details",
+          "navigation_path": "Personal Information > Actions",
+          "ui_element": "Actions",
+          "test_data_value": null,
+          "expected_result": "Edit options appear"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Edit' or 'Update Personal Details'",
+          "navigation_path": "Personal Information > Edit",
+          "ui_element": "Edit",
+          "test_data_value": null,
+          "expected_result": "Edit Personal Information page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter demographic and veteran info with boundary values",
+          "navigation_path": "Edit Personal Information",
+          "ui_element": "Demographic and Veteran Info",
+          "test_data_value": "Hispanic or Latino, Veteran, Army, 2005-03-15, 2010-03-15",
+          "expected_result": "Boundary values validated successfully"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Edit Personal Information > Save and Close",
+          "ui_element": "Save and Close",
+          "test_data_value": null,
+          "expected_result": "Boundary values validated successfully"
+        }
+      ],
+      "expected_final_outcome": "Boundary values validated successfully",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Create an employee record with active status",
+      "automation_feasibility": "High",
+      "automation_notes": "This test can be automated using Oracle's API",
+      "oracle_notes": "This test is specific to Oracle Fusion Cloud release 26A",
+      "l2_process": "Oracle Fusion",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-04-08",
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture"
+      ]
+    },
+    {
+      "s_no": 5,
+      "tc_id": "ORA-005",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Security",
+      "module": "HCM",
+      "sub_module": "Employee Management",
+      "summary": "This test validates the updating of demographic and veteran info without proper authorization",
+      "tc_name": "HCM - Employee Management - Update Demographic and Veteran Info - Security",
+      "test_type": "Security",
+      "priority": "P1",
+      "preconditions": [
+        "Logged in as an unauthorized role",
+        "Employee record exists and is active",
+        "Demographic and veteran info fields are enabled for self-service updates"
+      ],
+      "test_data": {
+        "Ethnicity": "Hispanic or Latino",
+        "Military Status": "Veteran",
+        "Branch of Service": "Army",
+        "Date of Service Entry": "2005-03-15",
+        "Date of Service Separation": "2010-03-15"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as an unauthorized role",
+          "navigation_path": "https://instance.oraclecloud.com",
+          "ui_element": "Sign In",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click the Navigator menu icon",
+          "navigation_path": "Navigator",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Me' in the Navigator menu",
+          "navigation_path": "Navigator > Me",
+          "ui_element": "Me",
+          "test_data_value": null,
+          "expected_result": "Access denied error message displays"
+        }
+      ],
+      "expected_final_outcome": "Access denied error message displays",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You do not have access to this page",
+      "test_data_setup": "Create an employee record with active status",
+      "automation_feasibility": "High",
+      "automation_notes": "This test can be automated using Oracle's API",
+      "oracle_notes": "This test is specific to Oracle Fusion Cloud release 26A",
+      "l2_process": "Oracle Fusion",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-04-08",
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture"
+      ]
+    }
+  ],
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-07-06T18:59:13.323713+00:00",
+  "usage_count": 0
+}

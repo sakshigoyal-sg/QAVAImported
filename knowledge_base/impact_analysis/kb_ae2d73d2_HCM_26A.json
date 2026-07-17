@@ -1,0 +1,535 @@
+{
+  "kb_id": "ae2d73d2-acea-4524-a5b3-81e3595bc6c9",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-06-30T01:21:15.984850+00:00",
+  "source": "auto_save",
+  "oracle_version": "26A",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-09-28T01:21:15.984856+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM",
+    "oracle_release": "26A",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26a",
+    "absence",
+    "benefits",
+    "breaking",
+    "compensation",
+    "employee",
+    "financials - accounts payable",
+    "financials - general ledger",
+    "hcm",
+    "human capital",
+    "human capital management - core hr",
+    "human capital management - payroll",
+    "learning",
+    "payroll",
+    "performance",
+    "procurement - purchasing",
+    "procurement - sourcing",
+    "recruiting",
+    "succession",
+    "supply chain management - inventory management",
+    "supply chain management - order management",
+    "talent",
+    "workforce"
+  ],
+  "summary": {
+    "total_impacted_modules": 8,
+    "high_severity_count": 6,
+    "breaking_changes": 1,
+    "elapsed_seconds": 29.8
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "pillar": "HCM",
+      "severity": "High",
+      "severity_justification": "The introduction of Redwood setup pages directly from the Functional Setup Manager changes implementation team navigation and workflows.",
+      "strategic_impact": "High",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to the Functional Setup Manager may impact existing workflows and approvals.",
+      "impact_description": "The Functional Setup Manager now opens Redwood setup pages directly, altering implementation team navigation and setup workflows. This change may require updates to existing workflows and approvals.",
+      "affected_features": [
+        "Functional Setup Manager",
+        "Redwood Setup Pages"
+      ],
+      "key_changes": [
+        "Direct launch of Redwood setup pages from FSM",
+        "Expanded business rule capabilities"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Human Capital Management > Core HR",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Low",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to budgeting and forecasting capabilities may impact existing financial reports and plans.",
+      "impact_description": "The budgeting and forecasting capabilities have been enhanced, allowing for more detailed and accurate financial planning. This change may require updates to existing financial plans and reports.",
+      "affected_features": [
+        "Budgeting",
+        "Forecasting"
+      ],
+      "key_changes": [
+        "Enhanced budgeting and forecasting capabilities"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Financials > General Ledger",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Procurement - Purchasing",
+      "pillar": "Procurement",
+      "severity": "Medium",
+      "severity_justification": "The introduction of new procurement analytics may require updates to existing procurement reports and dashboards.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Low",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to procurement analytics may impact existing procurement reports and dashboards.",
+      "impact_description": "The introduction of new procurement analytics provides enhanced insights into procurement activities. This change may require updates to existing procurement reports and dashboards.",
+      "affected_features": [
+        "Procurement Analytics"
+      ],
+      "key_changes": [
+        "New procurement analytics capabilities"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Procurement > Purchasing",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High"
+    },
+    {
+      "module_name": "Supply Chain Management - Inventory Management",
+      "pillar": "SCM",
+      "severity": "Medium",
+      "severity_justification": "The introduction of new inventory management capabilities may require updates to existing inventory reports and processes.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Low",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to inventory management capabilities may impact existing inventory reports and processes.",
+      "impact_description": "The introduction of new inventory management capabilities provides enhanced control over inventory activities. This change may require updates to existing inventory reports and processes.",
+      "affected_features": [
+        "Inventory Management"
+      ],
+      "key_changes": [
+        "New inventory management capabilities"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Supply Chain Management > Inventory Management",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High"
+    },
+    {
+      "module_name": "Human Capital Management - Payroll",
+      "pillar": "HCM",
+      "severity": "High",
+      "severity_justification": "The introduction of new payroll processing capabilities may require updates to existing payroll reports and processes.",
+      "strategic_impact": "High",
+      "transaction_impact": "Medium",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to payroll processing capabilities may impact existing payroll reports and processes.",
+      "impact_description": "The introduction of new payroll processing capabilities provides enhanced control over payroll activities. This change may require updates to existing payroll reports and processes.",
+      "affected_features": [
+        "Payroll Processing"
+      ],
+      "key_changes": [
+        "New payroll processing capabilities"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Human Capital Management > Payroll",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Financials - Accounts Payable",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Low",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to accounts payable capabilities may impact existing accounts payable reports and processes.",
+      "impact_description": "The introduction of new accounts payable capabilities provides enhanced control over accounts payable activities. This change may require updates to existing accounts payable reports and processes.",
+      "affected_features": [
+        "Accounts Payable"
+      ],
+      "key_changes": [
+        "New accounts payable capabilities"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Financials > Accounts Payable",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Procurement - Sourcing",
+      "pillar": "Procurement",
+      "severity": "Medium",
+      "severity_justification": "The introduction of new sourcing capabilities may require updates to existing sourcing reports and processes.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Low",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to sourcing capabilities may impact existing sourcing reports and processes.",
+      "impact_description": "The introduction of new sourcing capabilities provides enhanced control over sourcing activities. This change may require updates to existing sourcing reports and processes.",
+      "affected_features": [
+        "Sourcing"
+      ],
+      "key_changes": [
+        "New sourcing capabilities"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Procurement > Sourcing",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High"
+    },
+    {
+      "module_name": "Supply Chain Management - Order Management",
+      "pillar": "SCM",
+      "severity": "Medium",
+      "severity_justification": "The introduction of new order management capabilities may require updates to existing order management reports and processes.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Low",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to order management capabilities may impact existing order management reports and processes.",
+      "impact_description": "The introduction of new order management capabilities provides enhanced control over order management activities. This change may require updates to existing order management reports and processes.",
+      "affected_features": [
+        "Order Management"
+      ],
+      "key_changes": [
+        "New order management capabilities"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Supply Chain Management > Order Management",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High"
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Profile Option: ORA_HCM_CORE_HR",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "The introduction of new profile options for Core HR may require updates to existing configurations.",
+      "action_required": "Update profile options to reflect new Core HR capabilities.",
+      "module": "Human Capital Management - Core HR",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "config_area": "AME Rule Set: HCM_CORE_HR",
+      "severity": "High",
+      "strategic_impact": "Medium",
+      "description": "The introduction of new AME rules for Core HR may require updates to existing approval rules.",
+      "action_required": "Update AME rules to reflect new Core HR capabilities.",
+      "module": "Human Capital Management - Core HR",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Approval Management",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "config_area": "Lookup Type: HCM_CORE_HR",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The introduction of new lookup types for Core HR may require updates to existing lookup configurations.",
+      "action_required": "Update lookup types to reflect new Core HR capabilities.",
+      "module": "Human Capital Management - Core HR",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Lookup Types",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "config_area": "BIP Path: HCM_CORE_HR",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The introduction of new BIP paths for Core HR may require updates to existing report configurations.",
+      "action_required": "Update BIP paths to reflect new Core HR capabilities.",
+      "module": "Human Capital Management - Core HR",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Business Intelligence",
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/26A/HCM_CORE_HR",
+      "severity": "High",
+      "change_type": "Breaking",
+      "strategic_impact": "High",
+      "description": "The introduction of new REST APIs for Core HR may require updates to existing integrations.",
+      "recommended_action": "Update integrations to reflect new Core HR REST APIs.",
+      "module": "Human Capital Management - Core HR",
+      "affected_systems": [
+        "OIC",
+        "External System"
+      ],
+      "regression_risk": true,
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/26A/FINANCIALS_GL",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "strategic_impact": "Medium",
+      "description": "The introduction of new REST APIs for Financials may require updates to existing integrations.",
+      "recommended_action": "Update integrations to reflect new Financials REST APIs.",
+      "module": "Financials - General Ledger",
+      "affected_systems": [
+        "OIC",
+        "External System"
+      ],
+      "regression_risk": true,
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "Changes to procurement capabilities may impact existing procurement reports and processes.",
+      "test_scope": "Test procurement capabilities with 3-way match validation.",
+      "test_scenarios": [
+        "Create a standard PO with 3-way match validation.",
+        "Verify that the PO is created successfully with 3-way match validation."
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement - Purchasing",
+      "linked_finding": "Procurement - Purchasing",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Financials > Accounts Payable > Payment Processing",
+      "priority": "P1",
+      "rationale": "Changes to accounts payable capabilities may impact existing accounts payable reports and processes.",
+      "test_scope": "Test accounts payable capabilities with payment processing.",
+      "test_scenarios": [
+        "Create an accounts payable invoice with payment processing.",
+        "Verify that the invoice is processed successfully with payment processing."
+      ],
+      "estimated_cycles": 2,
+      "module": "Financials - Accounts Payable",
+      "linked_finding": "Financials - Accounts Payable",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "HCM > Core HR > Employee Data Management",
+      "priority": "P1",
+      "rationale": "Changes to Core HR capabilities may impact existing employee data management reports and processes.",
+      "test_scope": "Test Core HR capabilities with employee data management.",
+      "test_scenarios": [
+        "Create an employee with Core HR data management.",
+        "Verify that the employee data is managed successfully with Core HR data management."
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management - Core HR",
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Human Capital Management - Core HR > Payroll Processing",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The Functional Setup Manager now opens Redwood setup pages directly, altering implementation team navigation and setup workflows. This change may require updates to existing workflows and approvals.",
+      "test_scope": "Verify Payroll Processing in Human Capital Management - Core HR after  upgrade. Test all scenarios identified in: The Functional Setup Manager now opens Redwood setup pages directly, altering implementation team navigation and setup workflows. This change may require updates to existing workflows and approvals.. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Direct launch of Redwood setup pages from FSM in Human Capital Management - Core HR \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Expanded business rule capabilities in Human Capital Management - Core HR \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Functional Setup Manager \u2014 validate all existing configurations still function correctly",
+        "Test Payroll Processing with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management - Core HR",
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Human Capital Management - Core HR > Fast Formula",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The Functional Setup Manager now opens Redwood setup pages directly, altering implementation team navigation and setup workflows. This change may require updates to existing workflows and approvals.",
+      "test_scope": "Verify Fast Formula in Human Capital Management - Core HR after  upgrade. Test all scenarios identified in: The Functional Setup Manager now opens Redwood setup pages directly, altering implementation team navigation and setup workflows. This change may require updates to existing workflows and approvals.. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Direct launch of Redwood setup pages from FSM in Human Capital Management - Core HR \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Expanded business rule capabilities in Human Capital Management - Core HR \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Functional Setup Manager \u2014 validate all existing configurations still function correctly",
+        "Test Fast Formula with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management - Core HR",
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Financials - General Ledger > Payments",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The budgeting and forecasting capabilities have been enhanced, allowing for more detailed and accurate financial planning. This change may require updates to existing financial plans and reports.",
+      "test_scope": "Verify Payments in Financials - General Ledger after  upgrade. Test all scenarios identified in: The budgeting and forecasting capabilities have been enhanced, allowing for more detailed and accurate financial planning. This change may require updates to existing financial plans and reports.. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Enhanced budgeting and forecasting capabilities in Financials - General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Budgeting \u2014 validate all existing configurations still function correctly",
+        "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Financials - General Ledger",
+      "linked_finding": "Financials - General Ledger",
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Update Profile Options",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Update profile options to reflect new Core HR capabilities.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-002"
+      ],
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Update AME Rules",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Update AME rules to reflect new Core HR capabilities.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ],
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Address High Impact: Human Capital Management - Core HR",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "High-severity finding in Human Capital Management - Core HR: The Functional Setup Manager now opens Redwood setup pages directly, altering implementation team navigation and setup workflows. This change may require updates to existing workflows and approvals.\n\nRequired changes:\n\u2022 Direct launch of Redwood setup pages from FSM\n\u2022 Expanded business rule capabilities",
+      "owner_role": "Technical Architect / OIC Developer",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Address High Impact: Financials - General Ledger",
+      "priority": "Immediate",
+      "category": "Training",
+      "description": "High-severity finding in Financials - General Ledger: The budgeting and forecasting capabilities have been enhanced, allowing for more detailed and accurate financial planning. This change may require updates to existing financial plans and reports.\n\nRequired changes:\n\u2022 Enhanced budgeting and forecasting capabilities",
+      "owner_role": "Oracle Financials Consultant",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Financials - General Ledger",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Address High Impact: Financials - Accounts Payable",
+      "priority": "Immediate",
+      "category": "Training",
+      "description": "High-severity finding in Financials - Accounts Payable: The introduction of new accounts payable capabilities provides enhanced control over accounts payable activities. This change may require updates to existing accounts payable reports and processes.\n\nRequired changes:\n\u2022 New accounts payable capabilities",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Financials - Accounts Payable",
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant changes across various modules, including Human Capital Management (HCM), Financials, Procurement, and Supply Chain Management (SCM). The overall risk of this release is High, with key risk areas including changes to Core HR, Financials, and Procurement. Critical actions include updating profile options, AME rules, and integrations to reflect new capabilities. The estimated testing effort is Medium, and the go/no-go recommendation is to proceed with caution."
+}

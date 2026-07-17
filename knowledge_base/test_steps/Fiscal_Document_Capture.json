@@ -1,0 +1,1073 @@
+{
+  "[25C] Fiscal Document Capture — Record Additional Fiscal Attributes in Compliance with the Latest Tax Regime": {
+    "tc_name": "[25C] Fiscal Document Capture — Record Additional Fiscal Attributes in Compliance with the Latest Tax Regime",
+    "module": "Fiscal Document Capture",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Record Additional Fiscal Attributes in Compliance with the Latest Tax Regime are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fiscal Document Capture",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Fiscal Document Capture page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Record Additional Fiscal Attributes in Compliance with the Latest Tax Regime settings as per 26B specifications",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Record Additional Fiscal Attributes in Compliance with the Latest Tax Regime configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Record Additional Fiscal Attributes in Compliance with the Latest Tax Regime details are saved correctly",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All entered data is displayed accurately; Record Additional Fiscal Attributes in Compliance with the Latest Tax Regime is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Record Additional Fiscal Attributes in Compliance with the Latest Tax Regime' workflow in Fiscal Document Capture as per specification."
+  },
+  "[25C] Fiscal Document Capture — Redwood: Perform Fiscal Document Capture from a New Home Experience": {
+    "tc_name": "[25C] Fiscal Document Capture — Redwood: Perform Fiscal Document Capture from a New Home Experience",
+    "module": "Fiscal Document Capture",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Perform Fiscal Document Capture from a New Home Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fiscal Document Capture",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Fiscal Document Capture page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Perform Fiscal Document Capture from a New Home Experience settings as per 26B specifications",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Redwood: Perform Fiscal Document Capture from a New Home Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Perform Fiscal Document Capture from a New Home Experience details are saved correctly",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All entered data is displayed accurately; Redwood: Perform Fiscal Document Capture from a New Home Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Perform Fiscal Document Capture from a New Home Experience' workflow in Fiscal Document Capture as per specification."
+  },
+  "[25C] Fiscal Document Capture — Use the New REST Service to Release Holds on Fiscal Documents": {
+    "tc_name": "[25C] Fiscal Document Capture — Use the New REST Service to Release Holds on Fiscal Documents",
+    "module": "Fiscal Document Capture",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Use the New REST Service to Release Holds on Fiscal Documents are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fiscal Document Capture",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Fiscal Document Capture page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Use the New REST Service to Release Holds on Fiscal Documents settings as per 26B specifications",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Use the New REST Service to Release Holds on Fiscal Documents configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Use the New REST Service to Release Holds on Fiscal Documents details are saved correctly",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All entered data is displayed accurately; Use the New REST Service to Release Holds on Fiscal Documents is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use the New REST Service to Release Holds on Fiscal Documents' workflow in Fiscal Document Capture as per specification."
+  },
+  "[25C] Fiscal Document Capture — Use the New REST Service to Update Fiscal Document Status": {
+    "tc_name": "[25C] Fiscal Document Capture — Use the New REST Service to Update Fiscal Document Status",
+    "module": "Fiscal Document Capture",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Use the New REST Service to Update Fiscal Document Status are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fiscal Document Capture",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Fiscal Document Capture page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Use the New REST Service to Update Fiscal Document Status settings as per 26B specifications",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Use the New REST Service to Update Fiscal Document Status configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Use the New REST Service to Update Fiscal Document Status details are saved correctly",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All entered data is displayed accurately; Use the New REST Service to Update Fiscal Document Status is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use the New REST Service to Update Fiscal Document Status' workflow in Fiscal Document Capture as per specification."
+  },
+  "[25D] Fiscal Document Capture — Redwood: Capture Inbound Fiscal Documents": {
+    "tc_name": "[25D] Fiscal Document Capture — Redwood: Capture Inbound Fiscal Documents",
+    "module": "Fiscal Document Capture",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Capture Inbound Fiscal Documents are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fiscal Document Capture",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Fiscal Document Capture page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Capture Inbound Fiscal Documents settings as per 26B specifications",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Redwood: Capture Inbound Fiscal Documents configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Capture Inbound Fiscal Documents details are saved correctly",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All entered data is displayed accurately; Redwood: Capture Inbound Fiscal Documents is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Capture Inbound Fiscal Documents' workflow in Fiscal Document Capture as per specification."
+  },
+  "[25D] Fiscal Document Capture — Redwood: Confirm Item Deliveries": {
+    "tc_name": "[25D] Fiscal Document Capture — Redwood: Confirm Item Deliveries",
+    "module": "Fiscal Document Capture",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Confirm Item Deliveries are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fiscal Document Capture",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Fiscal Document Capture page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the record pending approval using relevant filters",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The record is listed with status 'Pending Approval'"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and review the Redwood: Confirm Item Deliveries details",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The record details are displayed; Redwood: Confirm Item Deliveries information is complete and accurate"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Approve' button",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Approval confirmation dialog opens"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter approval comments (optional) and click 'Submit'",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Success message: 'Record approved successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status is updated",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Status changes to 'Approved' or 'Active'; Redwood: Confirm Item Deliveries is now in effect"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Confirm Item Deliveries' workflow in Fiscal Document Capture as per specification."
+  },
+  "[25D] Fiscal Document Capture — Redwood: Resolve Interface Exceptions": {
+    "tc_name": "[25D] Fiscal Document Capture — Redwood: Resolve Interface Exceptions",
+    "module": "Fiscal Document Capture",
+    "release": "26B",
+    "scenario_type": "negative",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Test data prepared with intentionally invalid values for record create",
+      "Understand Oracle Fusion 26B validation rules for the feature under test"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Login successful; Oracle Fusion home page loads"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Navigator > Fiscal Document Capture",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The page opens showing record list"
+      },
+      {
+        "step_no": 3,
+        "action": "Attempt to create a record related to Redwood: Resolve Interface Exceptions with invalid or missing data",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "System accepts the navigation to the create/edit form"
+      },
+      {
+        "step_no": 4,
+        "action": "Intentionally leave a mandatory field blank OR enter an invalid value (e.g., text in a numeric field, past date, duplicate record)",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Field remains blank or shows the invalid value"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Save' or 'Submit'",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "System displays a validation error message — the {obj} is NOT saved"
+      },
+      {
+        "step_no": 6,
+        "action": "Note the exact error message displayed",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Error message is clear, specific to the Redwood: Resolve Interface Exceptions violation, and provides guidance to correct"
+      },
+      {
+        "step_no": 7,
+        "action": "Correct the data with valid values and resubmit",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "With valid data, the record is saved successfully — confirming the validation is working correctly"
+      }
+    ],
+    "test_data": {
+      "Name": "INVALID_VALUE_FOR_TEST",
+      "Status": "Active",
+      "Effective Date": "01/01/2026",
+      "Test Note": "Use INVALID values to trigger validation error for Redwood: Resolve Interface Exceptions"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Resolve Interface Exceptions' validation error in Fiscal Document Capture as per specification."
+  },
+  "[25D] Fiscal Document Capture — Use the Product Category from the XML Fiscal Document for Tax Determination": {
+    "tc_name": "[25D] Fiscal Document Capture — Use the Product Category from the XML Fiscal Document for Tax Determination",
+    "module": "Fiscal Document Capture",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Use the Product Category from the XML Fiscal Document for Tax Determination are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fiscal Document Capture",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Fiscal Document Capture page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Use the Product Category from the XML Fiscal Document for Tax Determination settings as per 26B specifications",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Use the Product Category from the XML Fiscal Document for Tax Determination configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Use the Product Category from the XML Fiscal Document for Tax Determination details are saved correctly",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All entered data is displayed accurately; Use the Product Category from the XML Fiscal Document for Tax Determination is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use the Product Category from the XML Fiscal Document for Tax Determination' workflow in Fiscal Document Capture as per specification."
+  },
+  "[26A] Fiscal Document Capture — Associate Supplier Sites Configured as Bill-To and Ship-To for Fiscal Document Processing": {
+    "tc_name": "[26A] Fiscal Document Capture — Associate Supplier Sites Configured as Bill-To and Ship-To for Fiscal Document Processing",
+    "module": "Fiscal Document Capture",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Associate Supplier Sites Configured as Bill-To and Ship-To for Fiscal Document Processing are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fiscal Document Capture",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Fiscal Document Capture page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Associate Supplier Sites Configured as Bill-To and Ship-To for Fiscal Document Processing",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Associate Supplier Sites Configured as Bill-To and Ship-To for Fiscal Document Processing process/flow",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Associate Supplier Sites Configured as Bill-To and Ship-To for Fiscal Document Processing process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Fiscal Document Capture > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Associate Supplier Sites Configured as Bill-To and Ship-To for Fiscal Document Processing output and downstream data",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Associate Supplier Sites Configured as Bill-To and Ship-To for Fiscal Document Processing has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Associate Supplier Sites Configured as Bill-To and Ship-To for Fiscal Document Processing' workflow in Fiscal Document Capture as per specification."
+  },
+  "[26A] Fiscal Document Capture — Record Original Transfer Order Fiscal Document in Return Transfers": {
+    "tc_name": "[26A] Fiscal Document Capture — Record Original Transfer Order Fiscal Document in Return Transfers",
+    "module": "Fiscal Document Capture",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Record Original Transfer Order Fiscal Document in Return Transfers are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fiscal Document Capture",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Fiscal Document Capture page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Record Original Transfer Order Fiscal Document in Return Transfers settings as per 26B specifications",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Record Original Transfer Order Fiscal Document in Return Transfers configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Record Original Transfer Order Fiscal Document in Return Transfers details are saved correctly",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All entered data is displayed accurately; Record Original Transfer Order Fiscal Document in Return Transfers is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Record Original Transfer Order Fiscal Document in Return Transfers' workflow in Fiscal Document Capture as per specification."
+  },
+  "[26A] Fiscal Document Capture — Use Additional CFOP Codes for Bookkeeping Issued by Buyer": {
+    "tc_name": "[26A] Fiscal Document Capture — Use Additional CFOP Codes for Bookkeeping Issued by Buyer",
+    "module": "Fiscal Document Capture",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Use Additional CFOP Codes for Bookkeeping Issued by Buyer are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fiscal Document Capture",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Fiscal Document Capture page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Use Additional CFOP Codes for Bookkeeping Issued by Buyer settings as per 26B specifications",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Use Additional CFOP Codes for Bookkeeping Issued by Buyer configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Use Additional CFOP Codes for Bookkeeping Issued by Buyer details are saved correctly",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All entered data is displayed accurately; Use Additional CFOP Codes for Bookkeeping Issued by Buyer is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use Additional CFOP Codes for Bookkeeping Issued by Buyer' workflow in Fiscal Document Capture as per specification."
+  },
+  "[26A] Fiscal Document Capture — Use Receipt Creation Date as Acknowledged Date for Fiscal Documents": {
+    "tc_name": "[26A] Fiscal Document Capture — Use Receipt Creation Date as Acknowledged Date for Fiscal Documents",
+    "module": "Fiscal Document Capture",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Use Receipt Creation Date as Acknowledged Date for Fiscal Documents are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fiscal Document Capture",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Fiscal Document Capture page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Use Receipt Creation Date as Acknowledged Date for Fiscal Documents settings as per 26B specifications",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Use Receipt Creation Date as Acknowledged Date for Fiscal Documents configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Use Receipt Creation Date as Acknowledged Date for Fiscal Documents details are saved correctly",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All entered data is displayed accurately; Use Receipt Creation Date as Acknowledged Date for Fiscal Documents is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use Receipt Creation Date as Acknowledged Date for Fiscal Documents' workflow in Fiscal Document Capture as per specification."
+  },
+  "[26B] Fiscal Document Capture — Enable Accurate Capture and Fiscal Processing for Prepayments Under the New Tax Regime": {
+    "tc_name": "[26B] Fiscal Document Capture — Enable Accurate Capture and Fiscal Processing for Prepayments Under the New Tax Regime",
+    "module": "Fiscal Document Capture",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enable Accurate Capture and Fiscal Processing for Prepayments Under the New Tax Regime are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fiscal Document Capture",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Fiscal Document Capture page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enable Accurate Capture and Fiscal Processing for Prepayments Under the New Tax Regime settings as per 26B specifications",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Enable Accurate Capture and Fiscal Processing for Prepayments Under the New Tax Regime configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enable Accurate Capture and Fiscal Processing for Prepayments Under the New Tax Regime details are saved correctly",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All entered data is displayed accurately; Enable Accurate Capture and Fiscal Processing for Prepayments Under the New Tax Regime is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enable Accurate Capture and Fiscal Processing for Prepayments Under the New Tax Regime' workflow in Fiscal Document Capture as per specification."
+  },
+  "[26B] Fiscal Document Capture — Update Tax Determinants on Fiscal Document Line Using REST": {
+    "tc_name": "[26B] Fiscal Document Capture — Update Tax Determinants on Fiscal Document Line Using REST",
+    "module": "Fiscal Document Capture",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Update Tax Determinants on Fiscal Document Line Using REST are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fiscal Document Capture",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Fiscal Document Capture page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Update Tax Determinants on Fiscal Document Line Using REST field with the new value: Test Record 26B",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Update Tax Determinants on Fiscal Document Line Using REST is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Update Tax Determinants on Fiscal Document Line Using REST' workflow in Fiscal Document Capture as per specification."
+  },
+  "[26B] Fiscal Document Capture — Use Additional CFOP Codes for Buyer-Issued Bookkeeping": {
+    "tc_name": "[26B] Fiscal Document Capture — Use Additional CFOP Codes for Buyer-Issued Bookkeeping",
+    "module": "Fiscal Document Capture",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Use Additional CFOP Codes for Buyer-Issued Bookkeeping are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fiscal Document Capture",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Fiscal Document Capture page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Use Additional CFOP Codes for Buyer-Issued Bookkeeping settings as per 26B specifications",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Use Additional CFOP Codes for Buyer-Issued Bookkeeping configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Use Additional CFOP Codes for Buyer-Issued Bookkeeping details are saved correctly",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All entered data is displayed accurately; Use Additional CFOP Codes for Buyer-Issued Bookkeeping is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use Additional CFOP Codes for Buyer-Issued Bookkeeping' workflow in Fiscal Document Capture as per specification."
+  },
+  "[26C] Fiscal Document Capture — Capture Fiscal Documents for Intercompany Drop Shipments": {
+    "tc_name": "[26C] Fiscal Document Capture — Capture Fiscal Documents for Intercompany Drop Shipments",
+    "module": "Fiscal Document Capture",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Capture Fiscal Documents for Intercompany Drop Shipments are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fiscal Document Capture",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "The Fiscal Document Capture page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the source document (PO/Order) to Ship",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Source document is found with eligible lines"
+      },
+      {
+        "step_no": 4,
+        "action": "Select the lines and click 'Ship'",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Ship page opens showing the eligible lines"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required details: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "All details are entered without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Review the Capture Fiscal Documents for Intercompany Drop Shipments settings and click 'Confirm' or 'Submit'",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Success message: 'Ship completed successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify inventory/fulfillment balances are updated",
+        "navigation": "Navigator > Fiscal Document Capture",
+        "expected_result": "Quantities and statuses are updated correctly; Capture Fiscal Documents for Intercompany Drop Shipments is reflected"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Capture Fiscal Documents for Intercompany Drop Shipments' workflow in Fiscal Document Capture as per specification."
+  }
+}

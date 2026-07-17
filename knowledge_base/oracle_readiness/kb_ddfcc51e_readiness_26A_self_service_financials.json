@@ -1,0 +1,72 @@
+{
+  "kb_id": "ddfcc51e",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:42:29.700493+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Finance",
+    "product": "Self Service Financials",
+    "area": "erp",
+    "feature_count": 2,
+    "module_count": 2
+  },
+  "summary": "Self Service Financials 26A What's New: 2 features across 2 modules. 1 require opt-in/setup.",
+  "keywords": [
+    "Self Service Financials",
+    "Finance",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Expenses Agent"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Expenses Agent",
+      "module": "Expenses Agent",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Expenses Agent.",
+      "affected_features": [
+        "Expenses Agent: Employee Expense Completion and Compliance Enhancements"
+      ],
+      "key_changes": [
+        "Expenses Agent: Employee Expense Completion and Compliance Enhancements"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Expenses Agent"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Expenses Agent changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Self Service Financials 26A delivers 2 new features and enhancements across 2 functional areas. Features requiring opt-in or setup: 1.",
+  "ai_capabilities": []
+}

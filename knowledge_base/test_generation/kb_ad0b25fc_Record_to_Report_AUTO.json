@@ -1,0 +1,311 @@
+{
+  "kb_id": "ad0b25fc-cbce-4d4f-bb16-5649e722b442",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:17:43.392045+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:17:43.392092+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Record to Report",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Record to Report \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Record to Report \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "accounting",
+    "auto",
+    "close",
+    "consolidation",
+    "control",
+    "financial",
+    "l3_gap_closure",
+    "record to report",
+    "reporting"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Record to Report \u2014 Coverage Gap Closure",
+    "module": "Record to Report",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Financial Control > Close Accounting Period > Manage Corporate Close Process"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Financial Control > Close Accounting Period > Revalue Account Balances"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Financial Control > Close Accounting Period > Translate Multiple Currency Balances"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Financial Control > Close Accounting Period > Reconcile Accounts"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Financial Control > Close Accounting Period > Close Ledgers"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Financial Control > Close Accounting Period > Archive and Purge Ledger Information"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Financial Consolidation and Reporting > Financial Close Orchestration > Prepare Close Tasks"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Financial Consolidation and Reporting > Financial Close Orchestration > Monitor Close Process"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Financial Consolidation and Reporting > Financial Close Orchestration > End\u00a0Close Process"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Financial Consolidation and Reporting > Consolidate Financial Information > Pre-Consolidation Close Preparations"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Archive and Purge Ledger After Period Close",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Financials Manager role and access to Financial Close Management",
+        "Target ledger (e.g., Ledger1) is in Open status",
+        "Accounting period (e.g., 2023-Q4) has been successfully closed",
+        "No pending Archive and Purge jobs for the selected ledger"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Valid user credentials",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Archive and Purge Ledger Information page",
+          "navigation_path": "Navigator > Financial Close Management > Close Accounting Periods > Archive and Purge Ledger Information",
+          "ui_element": "Navigation menu items",
+          "test_data": "",
+          "expected_result": "Archive and Purge Ledger Information landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Initiate a new Archive and Purge request",
+          "navigation_path": "Navigator > Financial Close Management > Close Accounting Periods > Archive and Purge Ledger Information",
+          "ui_element": "Create Archive and Purge button",
+          "test_data": "",
+          "expected_result": "Create Archive and Purge page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the ledger to purge",
+          "navigation_path": "Navigator > Financial Close Management > Close Accounting Periods > Archive and Purge Ledger Information > Create Archive and Purge",
+          "ui_element": "Ledger drop\u2011down list",
+          "test_data": "Ledger1",
+          "expected_result": "Ledger1 is selected"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the accounting period to target",
+          "navigation_path": "Create Archive and Purge page",
+          "ui_element": "Accounting Period drop\u2011down list",
+          "test_data": "2023\u2011Q4",
+          "expected_result": "Period 2023\u2011Q4 is selected"
+        },
+        {
+          "step_no": 6,
+          "action": "Choose the purge type",
+          "navigation_path": "Create Archive and Purge page",
+          "ui_element": "Purge Type radio buttons",
+          "test_data": "Archive and Purge",
+          "expected_result": "Archive and Purge option is selected"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter a purge start date",
+          "navigation_path": "Create Archive and Purge page",
+          "ui_element": "Purge Start Date field (calendar picker)",
+          "test_data": "2024\u201101\u201101",
+          "expected_result": "Date 2024\u201101\u201101 is populated"
+        },
+        {
+          "step_no": 8,
+          "action": "Submit the Archive and Purge request",
+          "navigation_path": "Create Archive and Purge page",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Confirmation toast appears with request ID and message 'Archive and Purge request submitted successfully'"
+        },
+        {
+          "step_no": 9,
+          "action": "Record the request ID from the confirmation message",
+          "navigation_path": "Confirmation toast",
+          "ui_element": "Request ID hyperlink",
+          "test_data": "",
+          "expected_result": "Request ID is captured for later verification"
+        },
+        {
+          "step_no": 10,
+          "action": "Navigate to the Requests screen to monitor status",
+          "navigation_path": "Navigator > Financial Close Management > Close Accounting Periods > Archive and Purge Ledger Information > Requests",
+          "ui_element": "Requests list",
+          "test_data": "",
+          "expected_result": "Requests grid displays the newly created request with status 'Pending'"
+        },
+        {
+          "step_no": 11,
+          "action": "Refresh the Requests grid until the status changes to 'Completed'",
+          "navigation_path": "Requests grid",
+          "ui_element": "Refresh button",
+          "test_data": "",
+          "expected_result": "Request status updates to 'Completed' within the SLA window"
+        },
+        {
+          "step_no": 12,
+          "action": "Validate that ledger data older than the purge date is archived/purged",
+          "navigation_path": "Navigator > General Ledger > Inquire > Ledger Balances",
+          "ui_element": "Ledger balance inquiry page",
+          "test_data": "Ledger1, Period 2023\u2011Q3 (older than purge date)",
+          "expected_result": "Balance for period 2023\u2011Q3 shows 'No data' or is unavailable, confirming successful purge"
+        }
+      ],
+      "expected_final_outcome": "Archive and Purge request completes successfully and ledger data prior to the specified purge date is removed, confirming that the Close Accounting Period > Archive and Purge Ledger Information process works as intended.",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Financial Control > Close Accounting Period > Archive and Purge Ledger Information",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Close Accounting Period > Archive and Purge Ledger Information"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Prepare Financial Report - Standard Income Statement",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned the 'Financial Reporting Analyst' role",
+        "Financial data for the target period (FY2025 Q2) is loaded and validated in the consolidation hub",
+        "Report definition 'Standard Income Statement' is active and available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields + Sign In button",
+          "test_data": "Username: finreport_user, Password: ********",
+          "expected_result": "Home page loads and user is authenticated"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Prepare Financial Reports task",
+          "navigation_path": "Navigator > Financial Consolidation and Reporting > Manage Financial Reporting and Analysis > Prepare Financial Reports",
+          "ui_element": "Prepare Financial Reports task link in the task list",
+          "test_data": "",
+          "expected_result": "Prepare Financial Reports landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create New Report' button",
+          "navigation_path": "Navigator > Financial Consolidation and Reporting > Manage Financial Reporting and Analysis > Prepare Financial Reports",
+          "ui_element": "\"Create New Report\" button",
+          "test_data": "",
+          "expected_result": "New Report wizard opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the reporting period",
+          "navigation_path": "Create New Report Wizard > Select Period",
+          "ui_element": "Reporting Period dropdown",
+          "test_data": "FY2025 Q2",
+          "expected_result": "Reporting period set to FY2025 Q2"
+        },
+        {
+          "step_no": 5,
+          "action": "Choose the report definition",
+          "navigation_path": "Create New Report Wizard > Select Definition",
+          "ui_element": "Report Definition search field",
+          "test_data": "Standard Income Statement",
+          "expected_result": "Report definition 'Standard Income Statement' is selected"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter required parameters (Entity, Consolidation Method)",
+          "navigation_path": "Create New Report Wizard > Parameters",
+          "ui_element": "Entity lookup, Consolidation Method dropdown",
+          "test_data": "Entity: Global Corp, Consolidation Method: Full",
+          "expected_result": "Parameters are populated without validation errors"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Run Report' button",
+          "navigation_path": "Create New Report Wizard > Review & Run",
+          "ui_element": "\"Run Report\" button",
+          "test_data": "",
+          "expected_result": "Report generation is initiated and a progress indicator appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the generated report displays financial totals for the selected period",
+          "navigation_path": "Report Results page",
+          "ui_element": "Report grid/table",
+          "test_data": "",
+          "expected_result": "Report shows Income Statement with correct line\u2011item totals matching source data for FY2025 Q2"
+        },
+        {
+          "step_no": 9,
+          "action": "Export the report to PDF",
+          "navigation_path": "Report Results page",
+          "ui_element": "\"Export\" dropdown > PDF option",
+          "test_data": "",
+          "expected_result": "PDF file downloads and opens, containing the same data as the on\u2011screen report"
+        },
+        {
+          "step_no": 10,
+          "action": "Log out of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User profile icon > Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and returned to the login page"
+        }
+      ],
+      "expected_final_outcome": "Financial report 'Standard Income Statement' for FY2025 Q2 is successfully generated, displayed, and exportable to PDF without errors",
+      "tc_id": "GAP-015",
+      "scenario_id": "GAP-15",
+      "requirement_id": "GAP-15",
+      "l2_process": "Financial Consolidation and Reporting > Manage Financial Reporting and Analysis > Prepare Financial Reports",
+      "taxonomy_l3": [
+        "Record to Report > Financial Consolidation and Reporting > Manage Financial Reporting and Analysis > Prepare Financial Reports"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

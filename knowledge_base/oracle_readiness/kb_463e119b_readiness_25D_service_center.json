@@ -1,0 +1,174 @@
+{
+  "kb_id": "463e119b",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:46:57.600893+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Service Center",
+    "area": "service",
+    "feature_count": 28,
+    "module_count": 5
+  },
+  "summary": "Service Center 25D What's New: 28 features across 5 modules. 11 require opt-in/setup.",
+  "keywords": [
+    "Service Center",
+    "CX",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Case Management",
+    "Omnichannel Framework",
+    "Service Analytics",
+    "Service Request Management",
+    "Work Order Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Case Management",
+      "module": "Case Management",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Case Management.",
+      "affected_features": [
+        "Manage Complex and Long-Running Cases with the Case Analyzer AI Agent",
+        "Enhanced List View for Easier Case Note Management",
+        "Filter Assignees by Queue for Smarter Case Reassignment"
+      ],
+      "key_changes": [
+        "Manage Complex and Long-Running Cases with the Case Analyzer AI Agent",
+        "Enhanced List View for Easier Case Note Management",
+        "Filter Assignees by Queue for Smarter Case Reassignment"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Omnichannel Framework",
+      "module": "Omnichannel Framework",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Omnichannel Framework.",
+      "affected_features": [
+        "Timed Wrap Up Feature"
+      ],
+      "key_changes": [
+        "Timed Wrap Up Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Service Analytics",
+      "module": "Service Analytics",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Service Analytics.",
+      "affected_features": [
+        "Support personalization of Service Overview KPI Dashboard",
+        "Improved navigation support from infolets on KPI and custom dashboards"
+      ],
+      "key_changes": [
+        "Support personalization of Service Overview KPI Dashboard",
+        "Improved navigation support from infolets on KPI and custom dashboards"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Service Request Management",
+      "module": "Service Request Management",
+      "severity": "High",
+      "severity_justification": "19 features, 6 require opt-in.",
+      "impact_description": "19 new features in Service Request Management.",
+      "affected_features": [
+        "Automatic Expansion of Service Request Messages in the Redwood Service Center",
+        "CX Service Action Chain: Sentiment Analysis",
+        "Configurable Attachment Option in Service Center Message Composer",
+        "Configurable Filtered LOV in Service",
+        "Default SR Details Page for Fusion Service Reps in the Redwood Service Center",
+        "Introducing AI Agent for Sending Sales and Service Notifications",
+        "Service AI Agents setup in 25D",
+        "Service Contact Page Data Refresh Event",
+        "Support automated archival of Service Requests",
+        "Workflow Automation Platform"
+      ],
+      "key_changes": [
+        "Automatic Expansion of Service Request Messages in the Redwood Service Center",
+        "CX Service Action Chain: Sentiment Analysis",
+        "Configurable Attachment Option in Service Center Message Composer",
+        "Configurable Filtered LOV in Service",
+        "Default SR Details Page for Fusion Service Reps in the Redwood Service Center",
+        "Introducing AI Agent for Sending Sales and Service Notifications",
+        "Service AI Agents setup in 25D",
+        "Service Contact Page Data Refresh Event",
+        "Support automated archival of Service Requests",
+        "Workflow Automation Platform",
+        "Announcement: End-of-Life for Process Automation in Action Plans \u00e2\u0080\u0093 25D Release",
+        "Change Asset Addresses and View Additional Subscription Details",
+        "Display Knowledge Article Names as Links While Composing Messages in the Redwood Service Center",
+        "Enhance the Product Selection for a Service Request in the Redwood Service Center",
+        "Extend Audit Default Date Range to 90 Days with 1-Year Maximum Option in the Redwood Service Center",
+        "Generative AI features in Service available out-of-box",
+        "Measure the Business Impact of AI on Service Request Management",
+        "Service Request Creation Agent",
+        "Updated conversation list page available from the Service Center Home page"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Work Order Management",
+      "module": "Work Order Management",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Work Order Management.",
+      "affected_features": [
+        "Create Work Orders for Internal Assets",
+        "View Service Profile Details Using Foldout Page",
+        "Work Order Agent"
+      ],
+      "key_changes": [
+        "Create Work Orders for Internal Assets",
+        "View Service Profile Details Using Foldout Page",
+        "Work Order Agent"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Case Management",
+    "Omnichannel Framework",
+    "Service Analytics",
+    "Service Request Management",
+    "Work Order Management"
+  ],
+  "recommended_actions": [
+    "Review Case Management changes and run regression tests.",
+    "Review Omnichannel Framework changes and run regression tests.",
+    "Review Service Analytics changes and run regression tests.",
+    "Review Service Request Management changes and run regression tests.",
+    "Review Work Order Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Service Center 25D delivers 28 new features and enhancements across 5 functional areas. AI-driven features: 10. Features requiring opt-in or setup: 11.",
+  "ai_capabilities": [
+    "Manage Complex and Long-Running Cases with the Case Analyzer AI Agent",
+    "CX Service Action Chain: Sentiment Analysis",
+    "Default SR Details Page for Fusion Service Reps in the Redwood Service Center",
+    "Introducing AI Agent for Sending Sales and Service Notifications",
+    "Service AI Agents setup in 25D",
+    "Change Asset Addresses and View Additional Subscription Details",
+    "Generative AI features in Service available out-of-box",
+    "Measure the Business Impact of AI on Service Request Management",
+    "Updated conversation list page available from the Service Center Home page",
+    "View Service Profile Details Using Foldout Page"
+  ]
+}

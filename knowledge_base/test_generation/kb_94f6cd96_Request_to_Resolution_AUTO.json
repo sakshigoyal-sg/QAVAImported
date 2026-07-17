@@ -1,0 +1,1700 @@
+{
+  "kb_id": "94f6cd96",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-16T17:49:05.185790",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.75,
+  "verified_by_human": true,
+  "expires_at": "2026-10-14T17:49:05.185790",
+  "usage_count": 0,
+  "meta": {
+    "module": "Request to Resolution",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "groq",
+    "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+    "source_filename": "Request to Resolution — Bulk Coverage Gap Closure",
+    "process_name": "Request to Resolution — Coverage Gap Closure"
+  },
+  "keywords": [
+    "request to resolution",
+    "gap closure",
+    "taxonomy coverage"
+  ],
+  "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Request to Resolution.",
+  "requirements": {
+    "process_name": "Request to Resolution — Coverage Gap Closure",
+    "module": "Request to Resolution",
+    "release": "AUTO",
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Customer Service > Manage Customer Self-Service Users > Manage Security and Permissions"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Customer Service > Manage Customer Self-Service Users > Define Service Coverage Template"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Customer Service > Deliver Customer Care > Facilitate Live Chat"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Customer Service > Deliver Customer Care > Customer Self Service Activity"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Customer Service > Deliver Customer Care > Raise Service Request"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Customer Service > Deliver Customer Care > Maintain Customer Contact Information"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Customer Service > Deliver Customer Care > Review Customer Service Request"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Customer Service > Deliver Customer Care > Diagnose Incident"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Customer Service > Deliver Customer Care > Manage Escalations"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Customer Service > Deliver Customer Care > Update Knowledge Base"
+      },
+      {
+        "id": "GAP-11",
+        "description": "Customer Service > Deliver Customer Care > Request Customer Feedback"
+      },
+      {
+        "id": "GAP-12",
+        "description": "Customer Service > Analyze Customer Service > Generate Customer Service Intelligence"
+      },
+      {
+        "id": "GAP-13",
+        "description": "Customer Service > Analyze Customer Service > Analyze Field Service Performance"
+      },
+      {
+        "id": "GAP-14",
+        "description": "Field Service > Manage Spare Parts Logistics > Plan Technician Inventory"
+      },
+      {
+        "id": "GAP-15",
+        "description": "Field Service > Manage Spare Parts Logistics > Plan Warehouse Inventory"
+      },
+      {
+        "id": "GAP-16",
+        "description": "Field Service > Manage Spare Parts Logistics > Replenish Technician Inventory"
+      },
+      {
+        "id": "GAP-17",
+        "description": "Field Service > Manage Spare Parts Logistics > Replenish Warehouse Inventory"
+      },
+      {
+        "id": "GAP-18",
+        "description": "Field Service > Manage Spare Parts Logistics > Process Excess Returns"
+      },
+      {
+        "id": "GAP-19",
+        "description": "Field Service > Manage Spare Parts Logistics > Expedite Priority Orders for Service Technicians"
+      },
+      {
+        "id": "GAP-20",
+        "description": "Field Service > Manage Spare Parts Logistics > Recover and Consolidate Defectives"
+      },
+      {
+        "id": "GAP-21",
+        "description": "Field Service > Manage Spare Parts Logistics > Repair Defective Returns"
+      },
+      {
+        "id": "GAP-22",
+        "description": "Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
+      },
+      {
+        "id": "GAP-23",
+        "description": "Field Service > Deliver Field Service > Source and Ship Spare Parts"
+      },
+      {
+        "id": "GAP-24",
+        "description": "Field Service > Deliver Field Service > Manage Depot Repair"
+      },
+      {
+        "id": "GAP-25",
+        "description": "Field Service > Deliver Field Service > Deliver In-Moment Cross-/Up-Sell Action"
+      },
+      {
+        "id": "GAP-26",
+        "description": "Field Service > Manage Field Stock > Process Debrief"
+      }
+    ],
+    "business_processes": []
+  },
+  "test_cases": [
+    {
+      "tc_name": "Manage Security and Permissions for Customer Self-Service Users",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid Oracle Fusion Cloud login credentials",
+        "Customer Self-Service Users setup"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Customer Self-Service Users",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Self-Service Users",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Manage Customer Self-Service Users page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click on Manage Security and Permissions",
+          "navigation_path": null,
+          "ui_element": "Manage Security and Permissions",
+          "test_data": null,
+          "expected_result": "Manage Security and Permissions page displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Update security permissions for a customer self-service user",
+          "navigation_path": null,
+          "ui_element": "Security Permissions table",
+          "test_data": "sample user data",
+          "expected_result": "Security permissions updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify updated security permissions",
+          "navigation_path": null,
+          "ui_element": "Security Permissions table",
+          "test_data": null,
+          "expected_result": "Updated security permissions displayed"
+        }
+      ],
+      "expected_final_outcome": "Security permissions for customer self-service users updated successfully",
+      "tc_id": "GAP-94f6-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "source": "l3_gap_closure",
+      "l2_process": "Customer Service > Manage Customer Self-Service Users > Manage Security and Permissions",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Manage Security and Permissions"
+      ]
+    },
+    {
+      "tc_name": "Define Service Coverage Template for Customer Self-Service Users",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid Oracle Fusion Cloud login credentials",
+        "Customer Self-Service Users setup"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Customer Self-Service Users",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Self-Service Users",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Manage Customer Self-Service Users page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click on Define Service Coverage Template",
+          "navigation_path": null,
+          "ui_element": "Define Service Coverage Template",
+          "test_data": null,
+          "expected_result": "Define Service Coverage Template page displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Create a new service coverage template",
+          "navigation_path": null,
+          "ui_element": "Service Coverage Template form",
+          "test_data": "sample template data",
+          "expected_result": "Service coverage template created successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify created service coverage template",
+          "navigation_path": null,
+          "ui_element": "Service Coverage Template table",
+          "test_data": null,
+          "expected_result": "Created service coverage template displayed"
+        }
+      ],
+      "expected_final_outcome": "Service coverage template defined successfully",
+      "tc_id": "GAP-94f6-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "source": "l3_gap_closure",
+      "l2_process": "Customer Service > Manage Customer Self-Service Users > Define Service Coverage Template",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Define Service Coverage Template"
+      ]
+    },
+    {
+      "tc_name": "Facilitate Live Chat for Customer Care",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid Oracle Fusion Cloud login credentials",
+        "Customer Care setup"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Deliver Customer Care",
+          "navigation_path": "Navigator > Customer Service > Deliver Customer Care",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Deliver Customer Care page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click on Facilitate Live Chat",
+          "navigation_path": null,
+          "ui_element": "Facilitate Live Chat",
+          "test_data": null,
+          "expected_result": "Live Chat page displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Initiate a live chat with a customer",
+          "navigation_path": null,
+          "ui_element": "Live Chat interface",
+          "test_data": "sample chat data",
+          "expected_result": "Live chat initiated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify live chat transcript",
+          "navigation_path": null,
+          "ui_element": "Live Chat transcript",
+          "test_data": null,
+          "expected_result": "Live chat transcript displayed"
+        }
+      ],
+      "expected_final_outcome": "Live chat facilitated successfully",
+      "tc_id": "GAP-94f6-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "source": "l3_gap_closure",
+      "l2_process": "Customer Service > Deliver Customer Care > Facilitate Live Chat",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Facilitate Live Chat"
+      ]
+    },
+    {
+      "tc_name": "View Customer Self Service Activity",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid Oracle Fusion Cloud login credentials",
+        "Customer Self-Service Users setup"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Deliver Customer Care",
+          "navigation_path": "Navigator > Customer Service > Deliver Customer Care",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Deliver Customer Care page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click on Customer Self Service Activity",
+          "navigation_path": null,
+          "ui_element": "Customer Self Service Activity",
+          "test_data": null,
+          "expected_result": "Customer Self Service Activity page displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "View customer self-service activity",
+          "navigation_path": null,
+          "ui_element": "Customer Self Service Activity table",
+          "test_data": null,
+          "expected_result": "Customer self-service activity displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify customer self-service activity details",
+          "navigation_path": null,
+          "ui_element": "Customer Self Service Activity details",
+          "test_data": null,
+          "expected_result": "Customer self-service activity details displayed"
+        }
+      ],
+      "expected_final_outcome": "Customer self-service activity viewed successfully",
+      "tc_id": "GAP-94f6-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "source": "l3_gap_closure",
+      "l2_process": "Customer Service > Deliver Customer Care > Customer Self Service Activity",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity"
+      ]
+    },
+    {
+      "tc_name": "Raise Service Request for Customer Care",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid Oracle Fusion Cloud login credentials",
+        "Customer Care setup"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Deliver Customer Care",
+          "navigation_path": "Navigator > Customer Service > Deliver Customer Care",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Deliver Customer Care page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click on Raise Service Request",
+          "navigation_path": null,
+          "ui_element": "Raise Service Request",
+          "test_data": null,
+          "expected_result": "Raise Service Request page displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Create a new service request",
+          "navigation_path": null,
+          "ui_element": "Service Request form",
+          "test_data": "sample request data",
+          "expected_result": "Service request created successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify created service request",
+          "navigation_path": null,
+          "ui_element": "Service Request table",
+          "test_data": null,
+          "expected_result": "Created service request displayed"
+        }
+      ],
+      "expected_final_outcome": "Service request raised successfully",
+      "tc_id": "GAP-94f6-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "source": "l3_gap_closure",
+      "l2_process": "Customer Service > Deliver Customer Care > Raise Service Request",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request"
+      ]
+    },
+    {
+      "tc_name": "Update Customer Contact Information",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Customer contact information exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Maintain Customer Contact Information",
+          "navigation_path": "Navigator > Customer Service > Contacts > Maintain Customer Contact Information",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Maintain Customer Contact Information page loaded"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for customer contact",
+          "navigation_path": "",
+          "ui_element": "Search field",
+          "test_data": "Customer name",
+          "expected_result": "Customer contact found"
+        },
+        {
+          "step_no": 4,
+          "action": "Update customer contact information",
+          "navigation_path": "",
+          "ui_element": "Edit button",
+          "test_data": "Updated phone number",
+          "expected_result": "Customer contact information updated"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify updated information",
+          "navigation_path": "",
+          "ui_element": "Updated phone number field",
+          "test_data": "",
+          "expected_result": "Updated phone number displayed"
+        }
+      ],
+      "expected_final_outcome": "Customer contact information updated successfully",
+      "tc_id": "GAP-94f6-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "source": "l3_gap_closure",
+      "l2_process": "Customer Service > Deliver Customer Care > Maintain Customer Contact Information",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Maintain Customer Contact Information"
+      ]
+    },
+    {
+      "tc_name": "Review Customer Service Request",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Customer service request exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Review Customer Service Request",
+          "navigation_path": "Navigator > Customer Service > Service Requests > Review Customer Service Request",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Review Customer Service Request page loaded"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for customer service request",
+          "navigation_path": "",
+          "ui_element": "Search field",
+          "test_data": "Customer service request number",
+          "expected_result": "Customer service request found"
+        },
+        {
+          "step_no": 4,
+          "action": "Review customer service request details",
+          "navigation_path": "",
+          "ui_element": "Request details section",
+          "test_data": "",
+          "expected_result": "Customer service request details displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify request status",
+          "navigation_path": "",
+          "ui_element": "Request status field",
+          "test_data": "",
+          "expected_result": "Request status displayed"
+        }
+      ],
+      "expected_final_outcome": "Customer service request reviewed successfully",
+      "tc_id": "GAP-94f6-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "source": "l3_gap_closure",
+      "l2_process": "Customer Service > Deliver Customer Care > Review Customer Service Request",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Review Customer Service Request"
+      ]
+    },
+    {
+      "tc_name": "Diagnose Incident",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Incident exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Diagnose Incident",
+          "navigation_path": "Navigator > Customer Service > Incidents > Diagnose Incident",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Diagnose Incident page loaded"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for incident",
+          "navigation_path": "",
+          "ui_element": "Search field",
+          "test_data": "Incident number",
+          "expected_result": "Incident found"
+        },
+        {
+          "step_no": 4,
+          "action": "Diagnose incident",
+          "navigation_path": "",
+          "ui_element": "Diagnose button",
+          "test_data": "",
+          "expected_result": "Incident diagnosis results displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify diagnosis results",
+          "navigation_path": "",
+          "ui_element": "Diagnosis results section",
+          "test_data": "",
+          "expected_result": "Diagnosis results match incident details"
+        }
+      ],
+      "expected_final_outcome": "Incident diagnosed successfully",
+      "tc_id": "GAP-94f6-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "source": "l3_gap_closure",
+      "l2_process": "Customer Service > Deliver Customer Care > Diagnose Incident",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Diagnose Incident"
+      ]
+    },
+    {
+      "tc_name": "Escalate Incident",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Incident exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Escalations",
+          "navigation_path": "Navigator > Customer Service > Incidents > Manage Escalations",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Escalations page loaded"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for incident",
+          "navigation_path": "",
+          "ui_element": "Search field",
+          "test_data": "Incident number",
+          "expected_result": "Incident found"
+        },
+        {
+          "step_no": 4,
+          "action": "Escalate incident",
+          "navigation_path": "",
+          "ui_element": "Escalate button",
+          "test_data": "",
+          "expected_result": "Incident escalated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify escalation status",
+          "navigation_path": "",
+          "ui_element": "Escalation status field",
+          "test_data": "",
+          "expected_result": "Escalation status updated"
+        }
+      ],
+      "expected_final_outcome": "Incident escalated successfully",
+      "tc_id": "GAP-94f6-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "source": "l3_gap_closure",
+      "l2_process": "Customer Service > Deliver Customer Care > Manage Escalations",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Manage Escalations"
+      ]
+    },
+    {
+      "tc_name": "Update Knowledge Base Article",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Knowledge base article exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Update Knowledge Base",
+          "navigation_path": "Navigator > Customer Service > Knowledge Base > Update Knowledge Base",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Update Knowledge Base page loaded"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for knowledge base article",
+          "navigation_path": "",
+          "ui_element": "Search field",
+          "test_data": "Article title",
+          "expected_result": "Knowledge base article found"
+        },
+        {
+          "step_no": 4,
+          "action": "Update knowledge base article",
+          "navigation_path": "",
+          "ui_element": "Edit button",
+          "test_data": "Updated article text",
+          "expected_result": "Knowledge base article updated"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify updated article",
+          "navigation_path": "",
+          "ui_element": "Updated article text field",
+          "test_data": "",
+          "expected_result": "Updated article text displayed"
+        }
+      ],
+      "expected_final_outcome": "Knowledge base article updated successfully",
+      "tc_id": "GAP-94f6-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "source": "l3_gap_closure",
+      "l2_process": "Customer Service > Deliver Customer Care > Update Knowledge Base",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Update Knowledge Base"
+      ]
+    },
+    {
+      "tc_name": "Request Customer Feedback",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as a customer service representative",
+        "Customer exists in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Request Customer Feedback page",
+          "navigation_path": "Navigator > Customer Service > Deliver Customer Care > Request Customer Feedback",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Request Customer Feedback page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter customer details",
+          "navigation_path": "",
+          "ui_element": "Customer field",
+          "test_data": "sample customer name",
+          "expected_result": "Customer field populated"
+        },
+        {
+          "step_no": 4,
+          "action": "Request customer feedback",
+          "navigation_path": "",
+          "ui_element": "Request Feedback button",
+          "test_data": "",
+          "expected_result": "Feedback request sent successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify feedback request",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Feedback request visible in customer's history"
+        }
+      ],
+      "expected_final_outcome": "Customer feedback requested successfully",
+      "tc_id": "GAP-94f6-011",
+      "scenario_id": "GAP-11",
+      "requirement_id": "GAP-11",
+      "source": "l3_gap_closure",
+      "l2_process": "Customer Service > Deliver Customer Care > Request Customer Feedback",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Request Customer Feedback"
+      ]
+    },
+    {
+      "tc_name": "Generate Customer Service Intelligence",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as a customer service manager",
+        "Customer service data exists in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Generate Customer Service Intelligence page",
+          "navigation_path": "Navigator > Customer Service > Analyze Customer Service > Generate Customer Service Intelligence",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Generate Customer Service Intelligence page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select date range",
+          "navigation_path": "",
+          "ui_element": "Date range field",
+          "test_data": "sample date range",
+          "expected_result": "Date range field populated"
+        },
+        {
+          "step_no": 4,
+          "action": "Generate intelligence",
+          "navigation_path": "",
+          "ui_element": "Generate Intelligence button",
+          "test_data": "",
+          "expected_result": "Intelligence generated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify intelligence report",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Intelligence report displayed"
+        }
+      ],
+      "expected_final_outcome": "Customer service intelligence generated successfully",
+      "tc_id": "GAP-94f6-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "source": "l3_gap_closure",
+      "l2_process": "Customer Service > Analyze Customer Service > Generate Customer Service Intelligence",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Analyze Customer Service > Generate Customer Service Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Analyze Field Service Performance",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as a field service manager",
+        "Field service data exists in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Analyze Field Service Performance page",
+          "navigation_path": "Navigator > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Analyze Field Service Performance page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select performance metrics",
+          "navigation_path": "",
+          "ui_element": "Performance metrics field",
+          "test_data": "sample performance metrics",
+          "expected_result": "Performance metrics field populated"
+        },
+        {
+          "step_no": 4,
+          "action": "Analyze performance",
+          "navigation_path": "",
+          "ui_element": "Analyze Performance button",
+          "test_data": "",
+          "expected_result": "Performance analysis displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify performance report",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Performance report displayed"
+        }
+      ],
+      "expected_final_outcome": "Field service performance analyzed successfully",
+      "tc_id": "GAP-94f6-013",
+      "scenario_id": "GAP-13",
+      "requirement_id": "GAP-13",
+      "source": "l3_gap_closure",
+      "l2_process": "Customer Service > Analyze Customer Service > Analyze Field Service Performance",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance"
+      ]
+    },
+    {
+      "tc_name": "Plan Technician Inventory",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as a field service technician",
+        "Technician inventory data exists in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Plan Technician Inventory page",
+          "navigation_path": "Navigator > Field Service > Manage Spare Parts Logistics > Plan Technician Inventory",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Plan Technician Inventory page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select inventory items",
+          "navigation_path": "",
+          "ui_element": "Inventory items field",
+          "test_data": "sample inventory items",
+          "expected_result": "Inventory items field populated"
+        },
+        {
+          "step_no": 4,
+          "action": "Plan inventory",
+          "navigation_path": "",
+          "ui_element": "Plan Inventory button",
+          "test_data": "",
+          "expected_result": "Inventory planned successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify inventory plan",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Inventory plan displayed"
+        }
+      ],
+      "expected_final_outcome": "Technician inventory planned successfully",
+      "tc_id": "GAP-94f6-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "source": "l3_gap_closure",
+      "l2_process": "Field Service > Manage Spare Parts Logistics > Plan Technician Inventory",
+      "taxonomy_l3": [
+        "Request to Resolution > Field Service > Manage Spare Parts Logistics > Plan Technician Inventory"
+      ]
+    },
+    {
+      "tc_name": "Plan Warehouse Inventory",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as a field service manager",
+        "Warehouse inventory data exists in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Plan Warehouse Inventory page",
+          "navigation_path": "Navigator > Field Service > Manage Spare Parts Logistics > Plan Warehouse Inventory",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Plan Warehouse Inventory page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select warehouse",
+          "navigation_path": "",
+          "ui_element": "Warehouse field",
+          "test_data": "sample warehouse",
+          "expected_result": "Warehouse field populated"
+        },
+        {
+          "step_no": 4,
+          "action": "Plan inventory",
+          "navigation_path": "",
+          "ui_element": "Plan Inventory button",
+          "test_data": "",
+          "expected_result": "Inventory planned successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify inventory plan",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Inventory plan displayed"
+        }
+      ],
+      "expected_final_outcome": "Warehouse inventory planned successfully",
+      "tc_id": "GAP-94f6-015",
+      "scenario_id": "GAP-15",
+      "requirement_id": "GAP-15",
+      "source": "l3_gap_closure",
+      "l2_process": "Field Service > Manage Spare Parts Logistics > Plan Warehouse Inventory",
+      "taxonomy_l3": [
+        "Request to Resolution > Field Service > Manage Spare Parts Logistics > Plan Warehouse Inventory"
+      ]
+    },
+    {
+      "tc_name": "Replenish Technician Inventory",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Technician with inventory below threshold"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Replenish Technician Inventory page",
+          "navigation_path": "Navigator > Field Service > Manage Spare Parts Logistics > Replenish Technician Inventory",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Replenish Technician Inventory page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for technician and select",
+          "navigation_path": null,
+          "ui_element": "Search field",
+          "test_data": "technician name",
+          "expected_result": "Technician details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Replenish technician inventory",
+          "navigation_path": null,
+          "ui_element": "Replenish button",
+          "test_data": null,
+          "expected_result": "Inventory replenished successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify replenishment details",
+          "navigation_path": null,
+          "ui_element": "Inventory details table",
+          "test_data": null,
+          "expected_result": "Replenishment details displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Technician inventory replenished successfully",
+      "tc_id": "GAP-94f6-016",
+      "scenario_id": "GAP-16",
+      "requirement_id": "GAP-16",
+      "source": "l3_gap_closure",
+      "l2_process": "Field Service > Manage Spare Parts Logistics > Replenish Technician Inventory",
+      "taxonomy_l3": [
+        "Request to Resolution > Field Service > Manage Spare Parts Logistics > Replenish Technician Inventory"
+      ]
+    },
+    {
+      "tc_name": "Replenish Warehouse Inventory",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Warehouse with inventory below threshold"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Replenish Warehouse Inventory page",
+          "navigation_path": "Navigator > Field Service > Manage Spare Parts Logistics > Replenish Warehouse Inventory",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Replenish Warehouse Inventory page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for warehouse and select",
+          "navigation_path": null,
+          "ui_element": "Search field",
+          "test_data": "warehouse name",
+          "expected_result": "Warehouse details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Replenish warehouse inventory",
+          "navigation_path": null,
+          "ui_element": "Replenish button",
+          "test_data": null,
+          "expected_result": "Inventory replenished successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify replenishment details",
+          "navigation_path": null,
+          "ui_element": "Inventory details table",
+          "test_data": null,
+          "expected_result": "Replenishment details displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Warehouse inventory replenished successfully",
+      "tc_id": "GAP-94f6-017",
+      "scenario_id": "GAP-17",
+      "requirement_id": "GAP-17",
+      "source": "l3_gap_closure",
+      "l2_process": "Field Service > Manage Spare Parts Logistics > Replenish Warehouse Inventory",
+      "taxonomy_l3": [
+        "Request to Resolution > Field Service > Manage Spare Parts Logistics > Replenish Warehouse Inventory"
+      ]
+    },
+    {
+      "tc_name": "Process Excess Returns",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Excess return items exist"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Process Excess Returns page",
+          "navigation_path": "Navigator > Field Service > Manage Spare Parts Logistics > Process Excess Returns",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Process Excess Returns page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for excess return items and select",
+          "navigation_path": null,
+          "ui_element": "Search field",
+          "test_data": "item name",
+          "expected_result": "Excess return item details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Process excess return",
+          "navigation_path": null,
+          "ui_element": "Process button",
+          "test_data": null,
+          "expected_result": "Excess return processed successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify processing details",
+          "navigation_path": null,
+          "ui_element": "Processing details table",
+          "test_data": null,
+          "expected_result": "Processing details displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Excess return processed successfully",
+      "tc_id": "GAP-94f6-018",
+      "scenario_id": "GAP-18",
+      "requirement_id": "GAP-18",
+      "source": "l3_gap_closure",
+      "l2_process": "Field Service > Manage Spare Parts Logistics > Process Excess Returns",
+      "taxonomy_l3": [
+        "Request to Resolution > Field Service > Manage Spare Parts Logistics > Process Excess Returns"
+      ]
+    },
+    {
+      "tc_name": "Expedite Priority Orders",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Priority orders exist"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Expedite Priority Orders page",
+          "navigation_path": "Navigator > Field Service > Manage Spare Parts Logistics > Expedite Priority Orders for Service Technicians",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Expedite Priority Orders page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for priority orders and select",
+          "navigation_path": null,
+          "ui_element": "Search field",
+          "test_data": "order number",
+          "expected_result": "Priority order details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Expedite priority order",
+          "navigation_path": null,
+          "ui_element": "Expedite button",
+          "test_data": null,
+          "expected_result": "Priority order expedited successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify expediting details",
+          "navigation_path": null,
+          "ui_element": "Expediting details table",
+          "test_data": null,
+          "expected_result": "Expediting details displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Priority order expedited successfully",
+      "tc_id": "GAP-94f6-019",
+      "scenario_id": "GAP-19",
+      "requirement_id": "GAP-19",
+      "source": "l3_gap_closure",
+      "l2_process": "Field Service > Manage Spare Parts Logistics > Expedite Priority Orders for Service Technicians",
+      "taxonomy_l3": [
+        "Request to Resolution > Field Service > Manage Spare Parts Logistics > Expedite Priority Orders for Service Technicians"
+      ]
+    },
+    {
+      "tc_name": "Recover and Consolidate Defectives",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Defective items exist"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Recover and Consolidate Defectives page",
+          "navigation_path": "Navigator > Field Service > Manage Spare Parts Logistics > Recover and Consolidate Defectives",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Recover and Consolidate Defectives page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for defective items and select",
+          "navigation_path": null,
+          "ui_element": "Search field",
+          "test_data": "item name",
+          "expected_result": "Defective item details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Recover and consolidate defectives",
+          "navigation_path": null,
+          "ui_element": "Recover and Consolidate button",
+          "test_data": null,
+          "expected_result": "Defectives recovered and consolidated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify recovery and consolidation details",
+          "navigation_path": null,
+          "ui_element": "Recovery and consolidation details table",
+          "test_data": null,
+          "expected_result": "Recovery and consolidation details displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Defectives recovered and consolidated successfully",
+      "tc_id": "GAP-94f6-020",
+      "scenario_id": "GAP-20",
+      "requirement_id": "GAP-20",
+      "source": "l3_gap_closure",
+      "l2_process": "Field Service > Manage Spare Parts Logistics > Recover and Consolidate Defectives",
+      "taxonomy_l3": [
+        "Request to Resolution > Field Service > Manage Spare Parts Logistics > Recover and Consolidate Defectives"
+      ]
+    },
+    {
+      "tc_name": "Repair Defective Return",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Defective return exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Spare Parts Logistics",
+          "navigation_path": "Navigator > Field Service > Manage Spare Parts Logistics",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Spare Parts Logistics page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Repair Defective Returns",
+          "navigation_path": "",
+          "ui_element": "Repair Defective Returns tile",
+          "test_data": "",
+          "expected_result": "Repair Defective Returns page displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter defective return details",
+          "navigation_path": "",
+          "ui_element": "Defective Return Number field",
+          "test_data": "sample defective return number",
+          "expected_result": "Defective return details populated"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit repair request",
+          "navigation_path": "",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Repair request submitted successfully"
+        }
+      ],
+      "expected_final_outcome": "Defective return repaired successfully",
+      "tc_id": "GAP-94f6-021",
+      "scenario_id": "GAP-21",
+      "requirement_id": "GAP-21",
+      "source": "l3_gap_closure",
+      "l2_process": "Field Service > Manage Spare Parts Logistics > Repair Defective Returns",
+      "taxonomy_l3": [
+        "Request to Resolution > Field Service > Manage Spare Parts Logistics > Repair Defective Returns"
+      ]
+    },
+    {
+      "tc_name": "Schedule Onsite Field Service",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Field service request exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Deliver Field Service",
+          "navigation_path": "Navigator > Field Service > Deliver Field Service",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Deliver Field Service page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Schedule and Dispatch Onsite Field Service",
+          "navigation_path": "",
+          "ui_element": "Schedule and Dispatch Onsite Field Service tile",
+          "test_data": "",
+          "expected_result": "Schedule and Dispatch Onsite Field Service page displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter field service request details",
+          "navigation_path": "",
+          "ui_element": "Field Service Request Number field",
+          "test_data": "sample field service request number",
+          "expected_result": "Field service request details populated"
+        },
+        {
+          "step_no": 5,
+          "action": "Schedule onsite field service",
+          "navigation_path": "",
+          "ui_element": "Schedule button",
+          "test_data": "",
+          "expected_result": "Onsite field service scheduled successfully"
+        }
+      ],
+      "expected_final_outcome": "Onsite field service scheduled successfully",
+      "tc_id": "GAP-94f6-022",
+      "scenario_id": "GAP-22",
+      "requirement_id": "GAP-22",
+      "source": "l3_gap_closure",
+      "l2_process": "Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service",
+      "taxonomy_l3": [
+        "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
+      ]
+    },
+    {
+      "tc_name": "Source and Ship Spare Parts",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Spare parts request exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Deliver Field Service",
+          "navigation_path": "Navigator > Field Service > Deliver Field Service",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Deliver Field Service page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Source and Ship Spare Parts",
+          "navigation_path": "",
+          "ui_element": "Source and Ship Spare Parts tile",
+          "test_data": "",
+          "expected_result": "Source and Ship Spare Parts page displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter spare parts request details",
+          "navigation_path": "",
+          "ui_element": "Spare Parts Request Number field",
+          "test_data": "sample spare parts request number",
+          "expected_result": "Spare parts request details populated"
+        },
+        {
+          "step_no": 5,
+          "action": "Ship spare parts",
+          "navigation_path": "",
+          "ui_element": "Ship button",
+          "test_data": "",
+          "expected_result": "Spare parts shipped successfully"
+        }
+      ],
+      "expected_final_outcome": "Spare parts shipped successfully",
+      "tc_id": "GAP-94f6-023",
+      "scenario_id": "GAP-23",
+      "requirement_id": "GAP-23",
+      "source": "l3_gap_closure",
+      "l2_process": "Field Service > Deliver Field Service > Source and Ship Spare Parts",
+      "taxonomy_l3": [
+        "Request to Resolution > Field Service > Deliver Field Service > Source and Ship Spare Parts"
+      ]
+    },
+    {
+      "tc_name": "Manage Depot Repair",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Depot repair request exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Deliver Field Service",
+          "navigation_path": "Navigator > Field Service > Deliver Field Service",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Deliver Field Service page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Manage Depot Repair",
+          "navigation_path": "",
+          "ui_element": "Manage Depot Repair tile",
+          "test_data": "",
+          "expected_result": "Manage Depot Repair page displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter depot repair request details",
+          "navigation_path": "",
+          "ui_element": "Depot Repair Request Number field",
+          "test_data": "sample depot repair request number",
+          "expected_result": "Depot repair request details populated"
+        },
+        {
+          "step_no": 5,
+          "action": "Update depot repair status",
+          "navigation_path": "",
+          "ui_element": "Update button",
+          "test_data": "",
+          "expected_result": "Depot repair status updated successfully"
+        }
+      ],
+      "expected_final_outcome": "Depot repair managed successfully",
+      "tc_id": "GAP-94f6-024",
+      "scenario_id": "GAP-24",
+      "requirement_id": "GAP-24",
+      "source": "l3_gap_closure",
+      "l2_process": "Field Service > Deliver Field Service > Manage Depot Repair",
+      "taxonomy_l3": [
+        "Request to Resolution > Field Service > Deliver Field Service > Manage Depot Repair"
+      ]
+    },
+    {
+      "tc_name": "Deliver In-Moment Cross-/Up-Sell Action",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Field service request exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Deliver Field Service",
+          "navigation_path": "Navigator > Field Service > Deliver Field Service",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Deliver Field Service page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Deliver In-Moment Cross-/Up-Sell Action",
+          "navigation_path": "",
+          "ui_element": "Deliver In-Moment Cross-/Up-Sell Action tile",
+          "test_data": "",
+          "expected_result": "Deliver In-Moment Cross-/Up-Sell Action page displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter field service request details",
+          "navigation_path": "",
+          "ui_element": "Field Service Request Number field",
+          "test_data": "sample field service request number",
+          "expected_result": "Field service request details populated"
+        },
+        {
+          "step_no": 5,
+          "action": "Deliver cross-/up-sell action",
+          "navigation_path": "",
+          "ui_element": "Deliver button",
+          "test_data": "",
+          "expected_result": "Cross-/up-sell action delivered successfully"
+        }
+      ],
+      "expected_final_outcome": "In-moment cross-/up-sell action delivered successfully",
+      "tc_id": "GAP-94f6-025",
+      "scenario_id": "GAP-25",
+      "requirement_id": "GAP-25",
+      "source": "l3_gap_closure",
+      "l2_process": "Field Service > Deliver Field Service > Deliver In-Moment Cross-/Up-Sell Action",
+      "taxonomy_l3": [
+        "Request to Resolution > Field Service > Deliver Field Service > Deliver In-Moment Cross-/Up-Sell Action"
+      ]
+    },
+    {
+      "tc_name": "Process Debrief with Valid Data",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with Field Service privileges",
+        "Existing field stock debrief data"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": "valid credentials",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Field Stock",
+          "navigation_path": "Navigator > Field Service > Manage Field Stock",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Manage Field Stock page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click on Process Debrief",
+          "navigation_path": null,
+          "ui_element": "Process Debrief button",
+          "test_data": null,
+          "expected_result": "Process Debrief page displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter valid debrief data",
+          "navigation_path": null,
+          "ui_element": "Debrief data fields",
+          "test_data": "sample debrief data",
+          "expected_result": "Debrief data saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit debrief for processing",
+          "navigation_path": null,
+          "ui_element": "Submit button",
+          "test_data": null,
+          "expected_result": "Debrief submitted for processing"
+        }
+      ],
+      "expected_final_outcome": "Debrief processed successfully",
+      "tc_id": "GAP-94f6-026",
+      "scenario_id": "GAP-26",
+      "requirement_id": "GAP-26",
+      "source": "l3_gap_closure",
+      "l2_process": "Field Service > Manage Field Stock > Process Debrief",
+      "taxonomy_l3": [
+        "Request to Resolution > Field Service > Manage Field Stock > Process Debrief"
+      ]
+    }
+  ]
+}

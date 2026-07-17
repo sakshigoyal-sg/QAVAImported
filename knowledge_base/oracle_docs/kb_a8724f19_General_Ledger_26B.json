@@ -1,0 +1,34 @@
+{
+  "kb_id": "a8724f19-4538-435d-9e79-95b6cfa62a60",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:37:05.408742+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:37:05.408742+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faugl",
+    "guide_title": "Using General Ledger",
+    "chapter_title": "Financial Descriptive Flexfields",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/financial-descriptive-flexfields.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faugl",
+    "financials",
+    "general ledger",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 General Ledger: Using General Ledger. Chapter: Financial Descriptive Flexfields. Sections: . In Oracle Fusion Cloud Financials descriptive flexfields are available from either the Basic or Advanced Search sections for all transaction objects with Oracle Secure Enterprise Search enabled. Examples of the descriptive flexfields available are: Oracle Payables: Invoices Oracle Receivables: Adjustments Oracle Expenses: Expense Oracle Assets: Assets Invoices Intercompany: Intercompany Transaction\nHeaders (Inbound Transaction) Intercompany: Intercompany Transaction\nBatches (Outbound Transaction) Oracle General Ledger: Journal Batches and Journals Oracle Subledger Accounting: Subledger Journal Entry Header Descriptive flexfields consists of segments. The following table lists the descriptive flexfield\nsegments. Segment Description Global Segment Are always displayed, if enabled. Context\nSegment Used to determine which context sensitive segments\nare displayed. Context Sensitive Segment Displayed values based on the defined value in the\ncontext segment. In some products, the descriptive flexfields are displayed\nby default in the Search section,\nwhile others are available in the Add Fields menu. Global Segments: Generally available\nin the Add Fields menu if they're\nnot displayed by default. When a Global Segment is added to a Search Panel , it's displayed before the context\nsegments. Context Segments: Generally available\nin the Advanced Search section\nby default. Context Sensitive Segments: Available\nin the Add Fields menu after you\nselect a context segment value. The segments are displayed in the\nSearch Panel in the following order: Global Segments Context Segments Context Sensitive Segments, after\ntheir Context Segment Note: The list of values on the Add Fields menu lists all descriptive flexfields\nalphabetically, followed by all other fields alphabetically. If more than one global segment is\ndefined, then all global segments are displayed in the Search panel in the sequence defined by you,\nthe user, followed by context segments. Similarly for context segments, all\ncontext segments are displayed in the Search panel in your defined sequence defined order. When context sensitive segments are\nadded to a Search panel, they're\nalso displayed in your defined sequence order.",
+  "chapter_title": "Financial Descriptive Flexfields",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/financial-descriptive-flexfields.html",
+  "guide_title": "Using General Ledger",
+  "product": "General Ledger",
+  "pillar": "Financials"
+}

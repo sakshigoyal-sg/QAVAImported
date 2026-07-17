@@ -1,0 +1,617 @@
+{
+  "kb_id": "19729a88-dc88-4413-a01c-a8121f4c1650",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-06T16:28:38.443399+00:00",
+  "source": "auto_save",
+  "oracle_version": "26B",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-10-04T16:28:38.443407+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM",
+    "oracle_release": "26B",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26b",
+    "absence",
+    "benefits",
+    "compensation",
+    "employee",
+    "financials - general ledger",
+    "financials - payables",
+    "financials - receivables",
+    "hcm",
+    "human capital",
+    "human capital management - absence management",
+    "learning",
+    "manufacturing - cost management",
+    "payroll",
+    "performance",
+    "platform - bi publisher",
+    "procurement - purchasing",
+    "procurement - self-service procurement",
+    "recruiting",
+    "succession",
+    "talent",
+    "workforce"
+  ],
+  "summary": {
+    "total_impacted_modules": 8,
+    "high_severity_count": 11,
+    "breaking_changes": 0,
+    "elapsed_seconds": 42.0
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management - Absence Management",
+      "pillar": "HCM",
+      "severity": "High",
+      "severity_justification": "The '2. Accrual Band Configuration \u2014 EIB (Extended Illness Bank, Flat Rate)' is TBD, which can lead to incorrect absence balance calculations, directly impacting employee entitlements and payroll.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Requires Setup/Configuration",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes or missing configurations in accrual rules can lead to incorrect balance updates, impacting payroll integrations and employee self-service.",
+      "impact_description": "The configuration workbook indicates a critical 'To Be Decided' item for Extended Illness Bank (EIB) accrual bands. If not properly configured, this will lead to incorrect accruals for clinical staff, affecting employee pay and compliance. The overall integrity of absence plan processing relies on this configuration.",
+      "affected_features": [
+        "Absence Plans",
+        "Absence Types",
+        "Accrual Rules",
+        "Absence Balances"
+      ],
+      "key_changes": [
+        "Resolution of TBD Accrual Band Configuration for EIB",
+        "Verification of proration logic for part-time clinical staff"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > My Client Groups > Absence Plans > Accrual Rules",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/human-resources/fauam/overview-of-using-absence-management.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "source_snippet": "Oracle HCM \u2014 Absence Management: Using Absence Management. Chapter: Overview of Using Absence Management. Sections: Schedule and Record Absences, Maintain Absence Enrollments, Mana",
+      "citation_confidence": 0.6
+    },
+    {
+      "module_name": "Manufacturing - Cost Management",
+      "pillar": "SCM",
+      "severity": "High",
+      "severity_justification": "Multiple TBD configurations in 'Cost Organization Relationships', 'Cost Component Groups', 'Overhead Rate Review & Approval Log', 'Cost Scenario Configuration', and 'Create Accounting Process Schedule' pose a high risk to financial accuracy and period close.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Requires Setup/Configuration",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Unresolved TBD items or incorrect configuration in Cost Management directly impact inventory valuation, WIP accounting, and ultimately General Ledger, making it a high-regression area.",
+      "impact_description": "There are 13 critical 'To Be Decided' configurations across Cost Organizations, Cost Elements, Overhead Rates, Valuation Structures, and SLA Account Rules. These unfinalized settings will prevent accurate cost rollups, inter-org transfers, WIP accounting, and period close processes, severely impacting financial reporting and manufacturing operations. The '2. Overhead Rate Review & Approval Log' is specifically flagged as 'HIGH RISK'.",
+      "affected_features": [
+        "Cost Organizations",
+        "Cost Elements",
+        "Overhead Rates",
+        "Valuation Structures",
+        "Cost Scenarios",
+        "Subledger Accounting Rules",
+        "Create Accounting Process"
+      ],
+      "key_changes": [
+        "Finalization of Cost Organization Relationships (Inter-Org Transfer)",
+        "Definition of Cost Component Groups for reporting rollup",
+        "Establishment of Overhead Rate Review & Approval Log",
+        "Configuration of Cost Scenario for published and draft versions",
+        "Scheduling of Create Accounting Process for Cost Management"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Setup and Maintenance > Manufacturing and Supply Chain Materials Management > Cost Accounting",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/overview-of-cost-management.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "source_snippet": "Oracle SCM \u2014 Cost Management: Using Supply Chain Cost Management. Chapter: Overview of Cost Management. Sections: . Cost Management is a cost accounting solution that helps compani",
+      "citation_confidence": 0.6
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Dependencies on Cost Management SLA Account Rules mean any issues in costing configurations will directly lead to incorrect GL postings and impact period close, warranting high financial and transaction impact.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Period Close and Create Accounting processes are high-regression areas. Incorrect or incomplete SLA configurations will cause GL journals to fail or be incorrect.",
+      "impact_description": "The '2. Create Accounting Process Schedule' for Cost Management is TBD, meaning the regular posting of cost accounting transactions to the General Ledger is undefined. This could delay or prevent period close activities, leading to inaccurate financial statements. The integrity of WIP, Inventory, and Variance accounts in the GL is directly at risk.",
+      "affected_features": [
+        "Create Accounting Process",
+        "Journal Entry Creation",
+        "Account Balances",
+        "Period Close"
+      ],
+      "key_changes": [
+        "Finalization of Create Accounting Process Schedule for Cost Management"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > General Ledger > Period Close > Create Accounting",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26b/faigl/enterprise-structures-setup-report.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "source_snippet": "Oracle Financials \u2014 General Ledger: Implementing Enterprise Structures and General Ledger. Chapter: Enterprise Structures Setup Report. Sections: How it Works, Report Security. Val",
+      "citation_confidence": 0.57
+    },
+    {
+      "module_name": "Financials - Payables",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "The '2. Overhead Rate Review & Approval Log' being TBD impacts all approval workflows including Invoice Approval, directly affecting payment processing and financial controls.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Requires Setup/Configuration",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Any changes or unresolved TBDs in approval routing logic (e.g., AME rules tied to cost elements) are high-regression areas for invoice approval and payment processes.",
+      "impact_description": "The high-risk '2. Overhead Rate Review & Approval Log' affects approval routing. This will directly impact the 'Invoice Approval Workflow', potentially causing delays in invoice processing, incorrect approvals, or invoices bypassing required checks, leading to financial discrepancies.",
+      "affected_features": [
+        "Invoice Approval Workflow",
+        "Payables Invoices",
+        "Payment Processing"
+      ],
+      "key_changes": [
+        "Resolution and configuration of '2. Overhead Rate Review & Approval Log'"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Payables > Invoices > Manage Invoices",
+      "source_citation": "config_workbook_review: Release Impact, CA-Overhead Rates",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true
+    },
+    {
+      "module_name": "Procurement - Purchasing",
+      "pillar": "Procurement",
+      "severity": "High",
+      "severity_justification": "The '2. Overhead Rate Review & Approval Log' being TBD impacts all approval workflows including Purchase Order Approval, directly affecting procurement processes.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "High",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Requires Setup/Configuration",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Purchase Order Approval is a critical regression area. Any changes to approval logic or dependencies on cost configurations could halt procurement processes.",
+      "impact_description": "The '2. Overhead Rate Review & Approval Log' is listed as a high-risk TBD item that impacts 'Purchase Order Approval'. Unresolved, this could lead to incorrect approval routings for purchase orders, causing delays in procurement, compliance issues, and potential financial exposure related to unauthorized purchases.",
+      "affected_features": [
+        "Purchase Order Approval",
+        "Manage Orders",
+        "Requisition Approval"
+      ],
+      "key_changes": [
+        "Resolution and configuration of '2. Overhead Rate Review & Approval Log'"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Procurement > Purchase Orders",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/overview-of-suppliers.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "source_snippet": "or have expired. This report helps the Supplier\nAdministrator keep supplier records that are in risk of losing their\ndiversity status (which could impact the supplier relationship)",
+      "citation_confidence": 0.52
+    },
+    {
+      "module_name": "Procurement - Self-Service Procurement",
+      "pillar": "Procurement",
+      "severity": "High",
+      "severity_justification": "The '2. Overhead Rate Review & Approval Log' being TBD impacts all approval workflows including Requisition Approval, directly affecting user experience and procurement initiation.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "High",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Requires Setup/Configuration",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Requisition Approval is a critical regression area. Dependencies on cost factors or approval logic could cause requisitions to be stuck or misrouted.",
+      "impact_description": "Similar to Purchase Orders, 'Requisition Approval' is impacted by the unresolved '2. Overhead Rate Review & Approval Log'. This means employee requisitions for goods and services may experience approval delays or incorrect routing, affecting operational efficiency and user satisfaction.",
+      "affected_features": [
+        "Requisition Creation",
+        "Requisition Approval Workflow",
+        "Manage Requisitions"
+      ],
+      "key_changes": [
+        "Resolution and configuration of '2. Overhead Rate Review & Approval Log'"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Procurement > Purchase Requisitions",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/implement-procurement.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "source_snippet": "options related to the purchasing process. Self Service Procurement Determine how you will manage procurement catalog\ncontent and align requisition entry to your organization's bus",
+      "citation_confidence": 0.56
+    },
+    {
+      "module_name": "Financials - Receivables",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Low",
+      "transaction_impact": "Medium",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Requires Setup/Configuration",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "AutoInvoice is a high-regression area. If inter-org transfers are linked to internal billing, issues here could halt revenue recognition for internal transactions.",
+      "impact_description": "The '2. Cost Organization Relationships (Inter-Org Transfer)' configuration items are TBD. If internal billing for transferred goods relies on these configurations for transfer pricing, it could impact the accuracy of inter-company receivables and the AutoInvoice process for internal transactions.",
+      "affected_features": [
+        "AutoInvoice",
+        "Customer Invoices (internal)",
+        "Inter-Company Billing"
+      ],
+      "key_changes": [
+        "Finalization of 'Cost Organization Relationships (Inter-Org Transfer)'"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Receivables > Billing",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/reference-data-sets-in-receivables.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "source_snippet": "Oracle Financials \u2014 Receivables: Implementing Receivables Credit to Cash. Chapter: Reference Data Sets in Receivables. Sections: . Use reference data sets to share the values in yo",
+      "citation_confidence": 0.51
+    },
+    {
+      "module_name": "Platform - BI Publisher",
+      "pillar": "Platform",
+      "severity": "Medium",
+      "severity_justification": "Changes in Cost Management configurations or absence accrual rules may necessitate updates to custom reports for cost analysis, WIP valuation, or absence balance statements.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Low",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Requires Setup/Configuration",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Custom reports relying on data from manufacturing costing or absence management can display incorrect information if underlying configurations change or are incomplete.",
+      "impact_description": "Any custom BI Publisher reports related to manufacturing costs (e.g., WIP valuation, material usage variance) or absence balances (e.g., EIB statements) will need to be validated following the resolution of TBD configuration items. The data models and report outputs could be affected by changes in how costs are calculated or accruals are managed.",
+      "affected_features": [
+        "Custom Cost Reports",
+        "Absence Balance Reports",
+        "Manufacturing Variance Reports"
+      ],
+      "key_changes": [
+        "Validation of custom reports after configuration finalization"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Tools > Reports and Analytics",
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High",
+      "client_relevant": false
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "2. Cost Organization Relationships (Inter-Org Transfer)",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "This configuration defines how costs are handled during inter-organization transfers (e.g., transfer pricing basis, charge types). Currently, it is 'TBD' for PLANT1-CO, PLANT2-CO, PLANT3-CO, directly impacting inter-company accounting and inventory valuation.",
+      "action_required": "As an Oracle Functional Consultant (SCM), finalize the 'Transfer Price Basis' and 'Transfer Charge Type' for all inter-organization relationships involving PLANT1-CO, PLANT2-CO, and PLANT3-CO within Setup and Maintenance > Manufacturing and Supply Chain Materials Management > Cost Accounting > Manage Cost Organization Relationships.",
+      "module": "Manufacturing - Cost Management",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Manufacturing and Supply Chain Materials Management > Cost Accounting > Manage Cost Organization Relationships",
+      "source_citation": "config_workbook_review: CA-Cost Organizations",
+      "client_relevant": true
+    },
+    {
+      "config_area": "2. Overhead Rate Review & Approval Log",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "This is a HIGH RISK TBD item. It pertains to the process and logging of overhead rate reviews and approvals, which is crucial for cost accuracy and auditability. Its unresolved status indicates a gap in financial control over overhead cost application.",
+      "action_required": "As a Corporate Controller / Oracle Functional Consultant (SCM), define the complete process and log structure for 'Overhead Rate Review & Approval Log' within Setup and Maintenance > Manufacturing and Supply Chain Materials Management > Cost Accounting > Manage Overhead Rates. Ensure all approval steps and documentation requirements are configured.",
+      "module": "Manufacturing - Cost Management",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Manufacturing and Supply Chain Materials Management > Cost Accounting > Manage Overhead Rates",
+      "source_citation": "config_workbook_review: CA-Overhead Rates, High-Risk & TBD",
+      "client_relevant": true
+    },
+    {
+      "config_area": "2. Accrual Band Configuration \u2014 EIB (Extended Illness Bank, Flat Rate)",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "This configuration defines the accrual rates and ceilings for the Extended Illness Bank (EIB) for clinical staff, currently marked as 'TBD'. Incorrect or missing configuration will lead to inaccurate employee EIB balances, impacting benefits and compliance.",
+      "action_required": "As a Total Rewards Manager / Oracle Functional Consultant (HCM), finalize the 'Accrual Rate (Hrs / Pay Period)' and 'Ceiling (Max Balance, Hrs)' for all clinical worker populations (FTE >= 0.8 and FTE 0.4\u20130.79) for the EIB plan within Setup and Maintenance > My Client Groups > Absences > Accrual Rules.",
+      "module": "Human Capital Management - Absence Management",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > My Client Groups > Absences > Accrual Rules",
+      "source_citation": "config_workbook_review: AM-Accrual Rules",
+      "client_relevant": true
+    },
+    {
+      "config_area": "2. Create Accounting Process Schedule",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "The scheduling parameters for the 'Create Accounting \u2013 Cost Management' process are 'TBD'. This process is critical for transferring cost transactions to the General Ledger. An undefined schedule risks delays in financial reporting and period close.",
+      "action_required": "As a GL / Financial Reporting Lead / Oracle Functional Consultant (Financials), define the schedule (Mode, Owner, Frequency) for the 'Create Accounting \u2013 Cost Management' process within Setup and Maintenance > Financials > Subledger Accounting > Manage Subledger Accounting Options. Ensure nightly final mode and on-demand draft mode are configured as planned.",
+      "module": "Financials - General Ledger",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Financials > Subledger Accounting > Manage Subledger Accounting Options",
+      "source_citation": "config_workbook_review: CA-SLA Account Rules",
+      "client_relevant": true
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "Cost Management Create Accounting REST API (e.g., /fscmRestApi/resources/11.13.18.05/costAccountingProcesses)",
+      "severity": "High",
+      "change_type": "Enhanced",
+      "strategic_impact": "Medium",
+      "description": "While no explicit API changes were noted, the '2. Create Accounting Process Schedule' being TBD impacts the execution and monitoring of the 'Create Accounting \u2013 Cost Management' process. Any external systems or custom integrations that trigger or monitor this process via REST APIs will need to ensure the underlying schedule and parameters are finalized and tested.",
+      "recommended_action": "As a Technical Architect, verify that any custom integrations calling the 'costAccountingProcesses' REST API are compatible with the finalized 'Create Accounting Process Schedule' configuration. Ensure error handling for unconfigured scenarios is robust.",
+      "module": "Financials - General Ledger",
+      "affected_systems": [
+        "OIC custom flows",
+        "External scheduling tools"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/web-services-you-can-use-to-integrate-cost-management.html",
+      "client_relevant": true,
+      "source_snippet": "Oracle SCM \u2014 Cost Management: Using Supply Chain Cost Management. Chapter: Web Services You Can Use to Integrate Cost Management. Sections: . Oracle Fusion Cloud SCM provides REST",
+      "citation_confidence": 0.57
+    },
+    {
+      "integration_name": "HCM Extracts for Absence Balances",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "strategic_impact": "Medium",
+      "description": "The TBD 'Accrual Band Configuration' for EIB directly affects absence balances. HCM Extracts used for payroll, benefits, or external reporting that pull EIB balances will output incorrect data if the accrual logic is not correctly configured or changed.",
+      "recommended_action": "As an HCM Technical Architect, review all HCM Extracts that pull EIB or other absence balances. After the 'Accrual Band Configuration' is finalized, conduct thorough testing of these extracts to ensure correct data output for various employee tenure and FTE scenarios.",
+      "module": "HCM - Absence Management",
+      "affected_systems": [
+        "Payroll interface",
+        "Benefits administration system",
+        "Data warehouse"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/human-resources/fauam/how-can-i-view-my-absence-balance.html",
+      "client_relevant": true,
+      "source_snippet": "Oracle HCM \u2014 Absence Management: Using Absence Management. Chapter: How can I view my absence balance?. Sections: . You can check your absence balances from the Absence Balance pag",
+      "citation_confidence": 0.52
+    },
+    {
+      "integration_name": "Supplier Invoice Import (FBDI)",
+      "severity": "High",
+      "change_type": "Enhanced",
+      "strategic_impact": "Low",
+      "description": "If imported invoices leverage approval rules linked to cost elements or organizational relationships (e.g., inter-company invoices), the TBD configurations in Cost Management and the 'Overhead Rate Review & Approval Log' could cause imported invoices to fail or enter incorrect approval routes.",
+      "recommended_action": "As an Oracle Functional Consultant (Financials), conduct full regression testing of the Supplier Invoice Import FBDI process, specifically for invoices that might trigger complex approval rules or involve inter-company transfers once all TBD items are resolved.",
+      "module": "Financials - Payables",
+      "affected_systems": [
+        "AP Automation tools",
+        "Legacy invoice systems"
+      ],
+      "regression_risk": true,
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "client_relevant": true
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "HCM > Absence Management > EIB Accrual and Balance Update",
+      "priority": "P1",
+      "rationale": "The '2. Accrual Band Configuration \u2014 EIB' is TBD and directly impacts employee benefits and payroll integration. Incorrect configuration will lead to significant financial and compliance issues.",
+      "test_scope": "Verify EIB accruals for clinical full-time and part-time employees across different tenure bands and FTE percentages.",
+      "test_scenarios": [
+        "As a Clinical FTE >= 0.8 employee, verify that 3.08 hours accrue per pay period and the balance ceiling of 960 hours is respected.",
+        "As a Clinical FTE 0.4-0.79 employee, verify that 1.85 hours accrue per pay period and the balance ceiling of 576 hours is respected.",
+        "As an HR Administrator, process an EIB absence request for a clinical employee and verify the balance deduction and remaining balance."
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management - Absence Management",
+      "linked_finding": "Human Capital Management - Absence Management",
+      "source_citation": "config_workbook_review: AM-Accrual Rules"
+    },
+    {
+      "area": "Manufacturing > Cost Management > Work Order Cost Rollup & WIP Accounting",
+      "priority": "P1",
+      "rationale": "Multiple TBD configurations (Cost Orgs, Cost Elements, Overhead Rates, Valuation Structures) are critical for accurate manufacturing cost accounting, inventory valuation, and WIP accounting.",
+      "test_scope": "End-to-end work order process, from creation to completion, verifying cost rollups, component group assignment, and SLA accounting entries.",
+      "test_scenarios": [
+        "As a Manufacturing Cost Accountant, create and complete a standard work order, verify that material, resource, and overhead costs are rolled up correctly to the item cost.",
+        "As a Manufacturing Cost Accountant, review the WIP Valuation report and verify correct cost component group assignments (CGRP-MFG, CGRP-CONV, CGRP-MAT-ONLY).",
+        "As a Financial Controller, run the 'Create Accounting \u2013 Cost Management' process for a completed work order and verify that SLA entries for WIP Material Transaction and WIP Completion are accurately posted to GL."
+      ],
+      "estimated_cycles": 3,
+      "module": "Manufacturing - Cost Management",
+      "linked_finding": "Manufacturing - Cost Management",
+      "source_citation": "config_workbook_review: CA-Cost Organizations, CA-Cost Elements, CA-Overhead Rates, CA-Valuation Structures, CA-SLA Account Rules"
+    },
+    {
+      "area": "Financials > Payables > Invoice Approval Workflow",
+      "priority": "P1",
+      "rationale": "The HIGH RISK '2. Overhead Rate Review & Approval Log' directly impacts Invoice Approval Workflow. Any misconfiguration can lead to unauthorized payments or processing delays.",
+      "test_scope": "Test various invoice scenarios, including standard invoices, invoices requiring multiple approvals, and invoices that might trigger special routing based on cost centers or amounts.",
+      "test_scenarios": [
+        "As an Accounts Payable Specialist, create a standard invoice and verify it routes correctly to the designated approver based on the configured approval rules.",
+        "As a Direct Manager, approve a pending invoice and verify the invoice status updates to 'Approved' and proceeds for payment processing.",
+        "As an Accounts Payable Manager, attempt to submit an invoice for an amount exceeding approval limits and verify it routes for escalation as per the configured rules."
+      ],
+      "estimated_cycles": 2,
+      "module": "Financials - Payables",
+      "linked_finding": "Financials - Payables",
+      "source_citation": "config_workbook_review: Release Impact, CA-Overhead Rates"
+    },
+    {
+      "area": "Procurement > Purchase Order Approval",
+      "priority": "P1",
+      "rationale": "The HIGH RISK '2. Overhead Rate Review & Approval Log' is identified as impacting Purchase Order Approval. This can halt procurement activities and lead to operational delays.",
+      "test_scope": "Test PO approvals for various values, categories, and potentially different plants/cost organizations.",
+      "test_scenarios": [
+        "As a Buyer, create a Purchase Order under the standard approval threshold and verify it routes directly to the line manager for approval.",
+        "As a Procurement Manager, approve a pending Purchase Order and verify its status changes to 'Approved' and is available for further processing.",
+        "As a Buyer, create a Purchase Order for a high-value item, verify it routes through an executive approval path as per configured rules."
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement - Purchasing",
+      "linked_finding": "Procurement - Purchasing",
+      "source_citation": "config_workbook_review: Release Impact, CA-Overhead Rates"
+    },
+    {
+      "area": "Financials > General Ledger > Period Close Process",
+      "priority": "P1",
+      "rationale": "The '2. Create Accounting Process Schedule' for Cost Management is TBD, directly affecting the timeliness and accuracy of GL postings and the period close. This is a high-regression area.",
+      "test_scope": "Verify the successful execution and completion of the 'Create Accounting \u2013 Cost Management' process and the subsequent GL period close.",
+      "test_scenarios": [
+        "As a Financial Controller, execute the 'Create Accounting \u2013 Cost Management' process in final mode and verify that all cost transactions from manufacturing are successfully transferred to the General Ledger.",
+        "As a Financial Controller, review the GL journal entries generated by the Create Accounting process, ensuring correct accounts and amounts.",
+        "As a Financial Controller, attempt to close a GL period after manufacturing transactions have occurred and accounting has been run, verifying a smooth period close."
+      ],
+      "estimated_cycles": 2,
+      "module": "Financials - General Ledger",
+      "linked_finding": "Financials - General Ledger",
+      "source_citation": "config_workbook_review: CA-SLA Account Rules"
+    },
+    {
+      "area": "SCM > Inventory Management > Inter-Organization Transfer Costing",
+      "priority": "P2",
+      "rationale": "The '2. Cost Organization Relationships (Inter-Org Transfer)' configurations are TBD and directly impact the cost of goods transferred between internal organizations.",
+      "test_scope": "Test inter-organization transfers between PLANT1-CO, PLANT2-CO, and PLANT3-CO, verifying the applied transfer price and charges.",
+      "test_scenarios": [
+        "As an Inventory Manager, perform an inter-organization transfer of an item from PLANT1-CO to PLANT2-CO and verify that the transfer price is based on Standard Cost with No Markup.",
+        "As an Inventory Manager, perform an inter-organization transfer of an item from PLANT1-CO to PLANT3-CO and verify that the transfer price is based on Standard Cost + 3% Predefined Percentage.",
+        "As a Cost Accountant, review the cost transactions generated by an inter-organization transfer and verify the correct accounting entries are created based on the transfer price basis."
+      ],
+      "estimated_cycles": 1,
+      "module": "Manufacturing - Cost Management",
+      "linked_finding": "Manufacturing - Cost Management",
+      "source_citation": "config_workbook_review: CA-Cost Organizations"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Resolve All TBD Cost Management Configurations",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Engage relevant stakeholders (Corporate Controller, Plant Controllers, Cost Accounting Shared Services) to finalize all 'TBD' configuration items across Cost Organizations, Cost Elements, Overhead Rates, Valuation Structures, and SLA Account Rules. Prioritize the HIGH RISK '2. Overhead Rate Review & Approval Log'. Document decisions and update the configuration workbook immediately.",
+      "owner_role": "Oracle Functional Consultant (SCM/Financials)",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Manufacturing - Cost Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/overview-of-project-foundation-configuration.html",
+      "source_snippet": "Pricing Define rules and schedules to determine the transfer\nprice amount of cross-charge transactions that require borrowed and\nlent or intercompany billing processing. Define Act",
+      "citation_confidence": 0.5
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Finalize EIB Accrual Band Configuration",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Work with the Total Rewards Manager to finalize the '2. Accrual Band Configuration \u2014 EIB (Extended Illness Bank, Flat Rate)' in Absence Management. Ensure accurate accrual rates and balance ceilings are defined for all clinical worker populations (FTE >= 0.8 and FTE 0.4\u20130.79).",
+      "owner_role": "Oracle Functional Consultant (HCM)",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Human Capital Management - Absence Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/global-absence-elective-disbursement-evaluation-formula-0.html",
+      "source_snippet": "Oracle HCM \u2014 Absence Management: Implementing Absence Management. Chapter: Global Absence Elective Disbursement Evaluation Formula. Sections: Configuration Point in HCM Cloud, Navi",
+      "citation_confidence": 0.46
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Perform Full Regression Testing for Approval Workflows",
+      "priority": "Immediate",
+      "category": "Testing",
+      "description": "After all TBD configurations related to approval routing (especially '2. Overhead Rate Review & Approval Log') are resolved, execute comprehensive regression tests for AP/AR Approval Routing, Invoice Approval Workflow, Purchase Order Approval, and Requisition Approval. Focus on edge cases and different approval paths.",
+      "owner_role": "Test Manager",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ],
+      "linked_finding": "Financials - Payables",
+      "source_citation": "config_workbook_review: Release Impact"
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Verify End-to-End Manufacturing Costing",
+      "priority": "Immediate",
+      "category": "Testing",
+      "description": "Execute an end-to-end test of a work order from creation to completion, ensuring BOM/routing, cost rollups, WIP accounting, and final GL postings are accurate and align with the finalized configurations. This includes inter-organization transfers and overhead absorption.",
+      "owner_role": "Oracle Functional Consultant (SCM)",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ],
+      "linked_finding": "Manufacturing - Cost Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/how-order-to-cash-works-in-order-management.html",
+      "source_snippet": "les Orders . You click Apply on the order line, then submit. Order Management validates the order, converts draft order lines to submitted order lines, then an assignment rule iden",
+      "citation_confidence": 0.55
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Review and Validate HCM Extracts & Financial Reports",
+      "priority": "Short-Term",
+      "category": "Integration",
+      "description": "Identify all HCM Extracts relying on absence balances and BI Publisher reports related to manufacturing costs. After configuration changes are implemented, run these extracts and reports, validating their output against expected results to ensure data accuracy for downstream systems and reporting.",
+      "owner_role": "HCM Technical Architect / Oracle Functional Consultant (Financials)",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001",
+        "RA-002"
+      ],
+      "linked_finding": "Platform - BI Publisher",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/human-resources/fahex/submit-an-extract.html",
+      "source_snippet": "Oracle HCM \u2014 HCM Integration: HCM Extracts. Chapter: Submit an Extract. Sections: . An extract definition automatically creates an extract process (payroll flow) with the same name",
+      "citation_confidence": 0.6
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud 26B release analysis reveals a High overall risk, primarily driven by 13 'To Be Decided' (TBD) configuration items within Manufacturing Cost Management and a critical TBD item in HCM Absence Management. These unresolved configurations pose significant risks to financial accuracy, period close processes, and employee benefit calculations. The top three risk areas are Manufacturing Cost Accounting (due to inter-org transfer, overhead, and SLA configuration gaps), Absence Management (EIB accrual rules), and approval workflows across Financials and Procurement (due to undefined overhead rate approval logs). Critical actions include immediate stakeholder engagement to finalize all TBD configurations, followed by comprehensive regression testing of impacted approval workflows, end-to-end manufacturing costing, and HCM absence accruals. A high testing effort is anticipated. Proceeding to UAT or Go-Live without fully resolving these TBD items and executing thorough regression testing is a significant risk and not recommended."
+}

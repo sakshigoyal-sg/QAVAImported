@@ -1,0 +1,37 @@
+{
+  "kb_id": "46fc44ff-0783-4e29-95fc-f084aab1ebcb",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:02.836311+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:02.836311+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Tax",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fautx",
+    "guide_title": "Using Tax",
+    "chapter_title": "Manage Transaction Tax Lines",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/manage-transaction-tax-lines.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "editing tax line information",
+    "entering manual tax lines",
+    "entering tax only tax lines",
+    "fautx",
+    "financials",
+    "oracle_docs",
+    "tax"
+  ],
+  "content": "Oracle Financials \u2014 Tax: Using Tax. Chapter: Manage Transaction Tax Lines. Sections: Entering Manual Tax Lines, Entering Tax Only Tax Lines, Editing Tax Line Information, Canceling Tax Lines. Enter and update detail and summary tax lines\naccording to the requirements of your transactions. Depending on your\nsecurity settings and options specified during tax setup, you can: Enter manual tax lines Enter tax only tax lines Change existing tax line information Cancel tax lines Note: The Summary Tax Lines component is applicable only\nto Oracle Fusion Payables. Entering Manual Tax Lines These requirements apply to entering a manual detail\nor summary tax line: Enable the Allow\nentry of manual tax lines option for the: Configuration owner and application\nevent class Tax Ensure that the Manual Tax Line Entry profile option is enabled. It is\nenabled by default. Enter a unique combination for a tax\nregime and tax. You can't enter a manual tax line for a tax that already\nexists for the transaction line. Enter a tax status to enter a tax rate. Enter a tax regime, tax, tax status,\nand tax rate to enter a tax amount. The tax calculation on a manual tax line is a standard\nformula of Tax Amount = Taxable Basis * Tax Rate. The tax determination\nprocess doesn't evaluate tax rules defined for the tax of any tax\nrule type. Entering Tax Only Tax Lines You can enter a tax-only invoice in Payables to record\ntax lines that aren't linked to a transaction. A tax-only invoice\nis used, for example, to record tax lines on purchases that are assessed\nand invoiced separately or to enter tax-only invoices from tax authorities\nor import agents that record import taxes. These requirements apply to entering a tax only tax\nline: Enable the Allow\nmanual tax only lines option for the configuration owner\nand application event class. Select a tax regime from the tax regimes\nbelonging to the configuration option of the applicable legal entity\nor business unit. Select a tax, tax status, and tax\nrate and enter a tax amount. Note: When you select or deselect the Tax Only Line option\non a tax line for the first time, the update doesn't take effect.\nYou must select the specific tax line, click the row header or a noneditable\narea, and then select the Tax Only Line option. Editing Tax Line Information These requirements apply to changing an existing detail\nor summary tax line: Enable the Allow\noverride for calculated tax lines option for the: Configuration owner and application\nevent class Tax Ensure that the Manual Tax Line Entry profile option is enabled. It is\nenabled by default. Optionally, enable the following options\nfor the configuration owner and application event class: Allow recalculation\nfor manual tax lines option. The tax determination process\nrecalculates the manual tax lines when there is an update to automatically\ncalculated tax lines. Tax line override\nimpacts other tax lines option. The tax determination\nprocess recalculates the taxes on all other tax lines on the same\ntransaction when there is an override of automatically calculated\ntax lines on transactions. Save any changes to summary tax lines\nbefore you enter or change Payables summary tax lines. Change the ta",
+  "chapter_title": "Manage Transaction Tax Lines",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/manage-transaction-tax-lines.html",
+  "guide_title": "Using Tax",
+  "product": "Tax",
+  "pillar": "Financials"
+}

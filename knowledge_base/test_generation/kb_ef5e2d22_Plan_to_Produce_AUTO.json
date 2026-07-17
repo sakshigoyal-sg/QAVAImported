@@ -1,0 +1,257 @@
+{
+  "kb_id": "ef5e2d22-6183-4d38-a863-ec7b6ea0e360",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:25:26.083617+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:25:26.083642+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Plan to Produce",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Plan to Produce \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "analyze",
+    "auto",
+    "chain",
+    "define",
+    "environment",
+    "l3_gap_closure",
+    "manage",
+    "manufacturing",
+    "plan to produce",
+    "planning",
+    "production",
+    "supply"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure",
+    "module": "Plan to Produce",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Supply Chain Planning > Manage Order Promising > Generate Available to Promise Plan"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Supply Chain Planning > Manage Order Promising > Promise Orders"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Supply Chain Planning > Manage Enterprise Quality > Manage Quality Events"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Production > Define Manufacturing Environment > Define Manufacturing Setups"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Production > Define Manufacturing Environment > Define Manufacturing Processes"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Production > Define Manufacturing Environment > Define Manufacturing Materials"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Production > Manage Production > Manage Discrete Production"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Production > Manage Production > Manage Lot Based Production"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Generate ATP Plan - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Planner role and access to Supply Chain Planning",
+        "Master data for sites, items, and demand is loaded",
+        "System time is within business day"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "planner_user / Password123!",
+          "expected_result": "User is authenticated and Landing page displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Order Promising",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Order Promising",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Manage Order Promising home page loads"
+        },
+        {
+          "step_no": 3,
+          "action": "Open Generate Available to Promise Plan page",
+          "navigation_path": "Manage Order Promising > Generate Available to Promise Plan",
+          "ui_element": "Generate ATP Plan link/button",
+          "test_data": "",
+          "expected_result": "Generate ATP Plan screen appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter planning parameters",
+          "navigation_path": "Generate ATP Plan > Parameters section",
+          "ui_element": "Planning Horizon field, Site drop\u2011down, Business Unit drop\u2011down, Include Pending Orders checkbox",
+          "test_data": "Planning Horizon: 30 days; Site: DC01; Business Unit: US\u2011East; Include Pending Orders: checked",
+          "expected_result": "Parameters are accepted without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the Run button",
+          "navigation_path": "Generate ATP Plan > Run button",
+          "ui_element": "Run button",
+          "test_data": "",
+          "expected_result": "ATP generation job is submitted and status shows 'Running'"
+        },
+        {
+          "step_no": 6,
+          "action": "Monitor job completion",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Order Promising > Job Monitoring",
+          "ui_element": "Job Monitoring grid",
+          "test_data": "",
+          "expected_result": "Job status changes to 'Completed' within 5 minutes"
+        },
+        {
+          "step_no": 7,
+          "action": "Validate ATP results",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Order Promising > Available to Promise Results",
+          "ui_element": "Results grid (Item, Site, Available Qty)",
+          "test_data": "",
+          "expected_result": "Available to Promise quantities reflect updated supply and demand, e.g., Item SKU123 at DC01 shows quantity >= 0"
+        }
+      ],
+      "expected_final_outcome": "ATP plan is successfully generated, job completes without errors, and accurate Available to Promise quantities are displayed for the selected site and horizon",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Supply Chain Planning > Manage Order Promising > Generate Available to Promise Plan",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Order Promising > Generate Available to Promise Plan"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Verify Flow-Based Production Sequence",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Production Manager role assigned",
+        "User is provisioned in Fusion Cloud environment",
+        "No existing sequence with name 'SEQ001' in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: prod_manager, password: ******",
+          "expected_result": "User lands on Fusion Home page and Navigator is visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and search for 'Sequence and Manage Flow Based Production'",
+          "navigation_path": "Navigator > Production > Plan to Produce > Sequence and Manage Flow Based Production",
+          "ui_element": "Navigator search box, result link",
+          "test_data": "Search term: Sequence and Manage Flow Based Production",
+          "expected_result": "The 'Sequence and Manage Flow Based Production' landing page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new flow\u2011based production sequence",
+          "navigation_path": "Navigator > Production > Plan to Produce > Sequence and Manage Flow Based Production > Create New Sequence",
+          "ui_element": "Create button (Add New icon)",
+          "test_data": "",
+          "expected_result": "A 'Create Sequence' dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter a unique sequence name and description",
+          "navigation_path": "Create Sequence Dialog",
+          "ui_element": "Sequence Name field, Description field",
+          "test_data": "Sequence Name: SEQ001, Description: Test sequence for flow\u2011based production",
+          "expected_result": "Fields accept the input without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Add first production step to the sequence",
+          "navigation_path": "Create Sequence Dialog > Steps Tab",
+          "ui_element": "Add Step button, Step Name field, Operation field, Sequence Order field",
+          "test_data": "Step Name: STEP_A, Operation: OP100, Order: 1",
+          "expected_result": "Step A appears in the steps grid with correct details"
+        },
+        {
+          "step_no": 6,
+          "action": "Add second production step to the sequence",
+          "navigation_path": "Create Sequence Dialog > Steps Tab",
+          "ui_element": "Add Step button, Step Name field, Operation field, Sequence Order field",
+          "test_data": "Step Name: STEP_B, Operation: OP200, Order: 2",
+          "expected_result": "Step B appears in the steps grid after Step A"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the new sequence",
+          "navigation_path": "Create Sequence Dialog",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "A confirmation toast 'Sequence SEQ001 created successfully' appears and the dialog closes"
+        },
+        {
+          "step_no": 8,
+          "action": "Search for the newly created sequence in the list",
+          "navigation_path": "Navigator > Production > Plan to Produce > Sequence and Manage Flow Based Production",
+          "ui_element": "Search box on the Sequence list page",
+          "test_data": "Search term: SEQ001",
+          "expected_result": "Sequence SEQ001 is displayed in the result set with the two defined steps"
+        }
+      ],
+      "expected_final_outcome": "The flow\u2011based production sequence 'SEQ001' is created, saved, and visible in the sequence list, ready for use in production scheduling",
+      "tc_id": "GAP-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "l2_process": "Production > Manage Production > Sequence and Manage Flow Based Production",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Manage Production > Sequence and Manage Flow Based Production"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

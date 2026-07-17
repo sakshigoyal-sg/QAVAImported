@@ -1,0 +1,162 @@
+{
+  "kb_id": "a9a65917-3e52-4db5-8fb1-2950e2c4eabc",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:20:44.983200+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:20:44.983215+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Target to Lead",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Target to Lead \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "define",
+    "l3_gap_closure",
+    "leads",
+    "loyalty",
+    "manage",
+    "marketing",
+    "promotions",
+    "strategy",
+    "target to lead",
+    "trade"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure",
+    "module": "Target to Lead",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Marketing > Manage Leads > Manage Lead Scored"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Marketing > Manage Trade Promotions > Establish Promotions"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Marketing > Manage Trade Promotions > Define Trade Promotion Campaigns"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Marketing > Manage Trade Promotions > Execute Trade Promotion Campaigns"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Marketing > Manage Trade Promotions > Authorize Payments and Create Claims"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Marketing > Manage Trade Promotions > Process Claims for Payment"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Marketing > Manage Trade Promotions > Record Promotion Liability Entries"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Marketing > Define Loyalty Strategy > Define Loyalty Objectives"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Marketing > Define Loyalty Strategy > Establish Loyalty Plans"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Marketing > Define Loyalty Strategy > Define Loyalty Program Structure"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create New Loyalty Plan - Positive",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Marketing role with Define Loyalty Strategy permission",
+        "Loyalty Strategy already defined in the system",
+        "Test data for Loyalty Plan prepared"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid username and password, then click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Login screen fields (Username, Password) and Sign In button",
+          "test_data": "Username: marketing_user, Password: *****",
+          "expected_result": "User is authenticated and the Fusion Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Loyalty Plans work area",
+          "navigation_path": "Navigator > Marketing > Define Loyalty Strategy > Loyalty Plans",
+          "ui_element": "Navigator menu item 'Loyalty Plans'",
+          "test_data": "",
+          "expected_result": "Loyalty Plans landing page is displayed with a list of existing plans"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new loyalty plan",
+          "navigation_path": "Navigator > Marketing > Define Loyalty Strategy > Loyalty Plans",
+          "ui_element": "Create button on the Loyalty Plans page",
+          "test_data": "",
+          "expected_result": "The 'Create Loyalty Plan' page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required plan information",
+          "navigation_path": "Navigator > Marketing > Define Loyalty Strategy > Loyalty Plans > Create Loyalty Plan",
+          "ui_element": "Fields: Plan Name, Description, Effective Start Date, Effective End Date, Earn Rate, Redemption Rules",
+          "test_data": "Plan Name: Gold Loyalty Plan; Description: Premium customers; Effective Start Date: 2025-01-01; Effective End Date: 2025-12-31; Earn Rate: 1 point per $1; Redemption Rule: 100 points = $10",
+          "expected_result": "All fields accept the input and no validation errors are shown"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Save and Close' to persist the new plan",
+          "navigation_path": "Navigator > Marketing > Define Loyalty Strategy > Loyalty Plans > Create Loyalty Plan",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "A confirmation toast appears: 'Loyalty Plan created successfully' and the user is returned to the Loyalty Plans list"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the newly created plan appears in the list with correct details",
+          "navigation_path": "Navigator > Marketing > Define Loyalty Strategy > Loyalty Plans",
+          "ui_element": "Plan Name hyperlink in the list",
+          "test_data": "Search for 'Gold Loyalty Plan'",
+          "expected_result": "Gold Loyalty Plan is listed; opening its details page shows all data entered in step 4"
+        }
+      ],
+      "expected_final_outcome": "A new loyalty plan named 'Gold Loyalty Plan' is successfully created, appears in the Loyalty Plans list, and its details match the input data without any errors",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Marketing > Define Loyalty Strategy > Establish Loyalty Plans",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Define Loyalty Strategy > Establish Loyalty Plans"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

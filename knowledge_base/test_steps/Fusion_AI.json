@@ -1,0 +1,1158 @@
+{
+  "[25C] Fusion AI — AI Agent Studio for Oracle Fusion Cloud Applications": {
+    "tc_name": "[25C] Fusion AI — AI Agent Studio for Oracle Fusion Cloud Applications",
+    "module": "Fusion AI",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent Studio for Oracle Fusion Cloud Applications are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fusion AI",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Fusion AI page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent Studio for Oracle Fusion Cloud Applications settings as per 26B specifications",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The AI Agent Studio for Oracle Fusion Cloud Applications configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent Studio for Oracle Fusion Cloud Applications details are saved correctly",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All entered data is displayed accurately; AI Agent Studio for Oracle Fusion Cloud Applications is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent Studio for Oracle Fusion Cloud Applications' workflow in Fusion AI as per specification."
+  },
+  "[25C] Fusion AI — Explore AI Agents for Oracle Fusion Cloud Applications": {
+    "tc_name": "[25C] Fusion AI — Explore AI Agents for Oracle Fusion Cloud Applications",
+    "module": "Fusion AI",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Explore AI Agents for Oracle Fusion Cloud Applications are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fusion AI",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Fusion AI page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Explore AI Agents for Oracle Fusion Cloud Applications settings as per 26B specifications",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Explore AI Agents for Oracle Fusion Cloud Applications configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Explore AI Agents for Oracle Fusion Cloud Applications details are saved correctly",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All entered data is displayed accurately; Explore AI Agents for Oracle Fusion Cloud Applications is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Explore AI Agents for Oracle Fusion Cloud Applications' workflow in Fusion AI as per specification."
+  },
+  "[25D] Fusion AI — Monitor and evaluate AI agents using AI Agent Studio": {
+    "tc_name": "[25D] Fusion AI — Monitor and evaluate AI agents using AI Agent Studio",
+    "module": "Fusion AI",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Monitor and evaluate AI agents using AI Agent Studio are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fusion AI",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Fusion AI page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Monitor and evaluate AI agents using AI Agent Studio settings as per 26B specifications",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Monitor and evaluate AI agents using AI Agent Studio configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Monitor and evaluate AI agents using AI Agent Studio details are saved correctly",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All entered data is displayed accurately; Monitor and evaluate AI agents using AI Agent Studio is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Monitor and evaluate AI agents using AI Agent Studio' workflow in Fusion AI as per specification."
+  },
+  "[25D] Fusion AI — Workflow agents in AI Agent Studio": {
+    "tc_name": "[25D] Fusion AI — Workflow agents in AI Agent Studio",
+    "module": "Fusion AI",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Workflow agents in AI Agent Studio are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fusion AI",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Fusion AI page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Workflow agents in AI Agent Studio settings as per 26B specifications",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Workflow agents in AI Agent Studio configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Workflow agents in AI Agent Studio details are saved correctly",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All entered data is displayed accurately; Workflow agents in AI Agent Studio is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Workflow agents in AI Agent Studio' workflow in Fusion AI as per specification."
+  },
+  "[26A] Fusion AI — Access AI agents using REST API": {
+    "tc_name": "[26A] Fusion AI — Access AI agents using REST API",
+    "module": "Fusion AI",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Access AI agents using REST API are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fusion AI",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Fusion AI page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Access AI agents using REST API settings as per 26B specifications",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Access AI agents using REST API configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Access AI agents using REST API details are saved correctly",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All entered data is displayed accurately; Access AI agents using REST API is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Access AI agents using REST API' workflow in Fusion AI as per specification."
+  },
+  "[26A] Fusion AI — Connect to external MCP servers from AI Agent Studio": {
+    "tc_name": "[26A] Fusion AI — Connect to external MCP servers from AI Agent Studio",
+    "module": "Fusion AI",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Connect to external MCP servers from AI Agent Studio are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fusion AI",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Fusion AI page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Connect to external MCP servers from AI Agent Studio settings as per 26B specifications",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Connect to external MCP servers from AI Agent Studio configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Connect to external MCP servers from AI Agent Studio details are saved correctly",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All entered data is displayed accurately; Connect to external MCP servers from AI Agent Studio is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Connect to external MCP servers from AI Agent Studio' workflow in Fusion AI as per specification."
+  },
+  "[26A] Fusion AI — Enhancements to External REST tool in AI Agent Studio": {
+    "tc_name": "[26A] Fusion AI — Enhancements to External REST tool in AI Agent Studio",
+    "module": "Fusion AI",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhancements to External REST tool in AI Agent Studio are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fusion AI",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Fusion AI page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhancements to External REST tool in AI Agent Studio settings as per 26B specifications",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Enhancements to External REST tool in AI Agent Studio configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhancements to External REST tool in AI Agent Studio details are saved correctly",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All entered data is displayed accurately; Enhancements to External REST tool in AI Agent Studio is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhancements to External REST tool in AI Agent Studio' workflow in Fusion AI as per specification."
+  },
+  "[26A] Fusion AI — Get help from an AI agent in AI Agent Studio": {
+    "tc_name": "[26A] Fusion AI — Get help from an AI agent in AI Agent Studio",
+    "module": "Fusion AI",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Get help from an AI agent in AI Agent Studio are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fusion AI",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Fusion AI page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Get help from an AI agent in AI Agent Studio settings as per 26B specifications",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Get help from an AI agent in AI Agent Studio configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Get help from an AI agent in AI Agent Studio details are saved correctly",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All entered data is displayed accurately; Get help from an AI agent in AI Agent Studio is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Get help from an AI agent in AI Agent Studio' workflow in Fusion AI as per specification."
+  },
+  "[26B] Fusion AI — Build Agentic Apps Using Agents from AI Agent Studio": {
+    "tc_name": "[26B] Fusion AI — Build Agentic Apps Using Agents from AI Agent Studio",
+    "module": "Fusion AI",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Build Agentic Apps Using Agents from AI Agent Studio are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fusion AI",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Fusion AI page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Build Agentic Apps Using Agents from AI Agent Studio settings as per 26B specifications",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Build Agentic Apps Using Agents from AI Agent Studio configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Build Agentic Apps Using Agents from AI Agent Studio details are saved correctly",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All entered data is displayed accurately; Build Agentic Apps Using Agents from AI Agent Studio is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Build Agentic Apps Using Agents from AI Agent Studio' workflow in Fusion AI as per specification."
+  },
+  "[26B] Fusion AI — Edit and Test Agents Faster with Playground in AI Agent Studio": {
+    "tc_name": "[26B] Fusion AI — Edit and Test Agents Faster with Playground in AI Agent Studio",
+    "module": "Fusion AI",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Edit and Test Agents Faster with Playground in AI Agent Studio are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fusion AI",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Fusion AI page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Edit and Test Agents Faster with Playground in AI Agent Studio field with the new value: Test Record 26B",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Edit and Test Agents Faster with Playground in AI Agent Studio is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Edit and Test Agents Faster with Playground in AI Agent Studio' workflow in Fusion AI as per specification."
+  },
+  "[26B] Fusion AI — Fusion AI Agent Studio Support": {
+    "tc_name": "[26B] Fusion AI — Fusion AI Agent Studio Support",
+    "module": "Fusion AI",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Fusion AI Agent Studio Support are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fusion AI",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Fusion AI page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Fusion AI Agent Studio Support settings as per 26B specifications",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Fusion AI Agent Studio Support configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Fusion AI Agent Studio Support details are saved correctly",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All entered data is displayed accurately; Fusion AI Agent Studio Support is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Fusion AI Agent Studio Support' workflow in Fusion AI as per specification."
+  },
+  "[26B] Fusion AI — Measure AI Impact with the Value Dashboard": {
+    "tc_name": "[26B] Fusion AI — Measure AI Impact with the Value Dashboard",
+    "module": "Fusion AI",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Measure AI Impact with the Value Dashboard are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fusion AI",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Fusion AI page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Measure AI Impact with the Value Dashboard settings as per 26B specifications",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Measure AI Impact with the Value Dashboard configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Measure AI Impact with the Value Dashboard details are saved correctly",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All entered data is displayed accurately; Measure AI Impact with the Value Dashboard is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Measure AI Impact with the Value Dashboard' workflow in Fusion AI as per specification."
+  },
+  "[26B] Fusion AI — Predefined topics for use in agents and agent teams": {
+    "tc_name": "[26B] Fusion AI — Predefined topics for use in agents and agent teams",
+    "module": "Fusion AI",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Predefined topics for use in agents and agent teams are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fusion AI",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Fusion AI page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Predefined topics for use in agents and agent teams settings as per 26B specifications",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Predefined topics for use in agents and agent teams configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Predefined topics for use in agents and agent teams details are saved correctly",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All entered data is displayed accurately; Predefined topics for use in agents and agent teams is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Predefined topics for use in agents and agent teams' workflow in Fusion AI as per specification."
+  },
+  "[26C] Fusion AI — Collaborate with AI Agents in other platforms using the Agent2Agent (A2A) Protocol": {
+    "tc_name": "[26C] Fusion AI — Collaborate with AI Agents in other platforms using the Agent2Agent (A2A) Protocol",
+    "module": "Fusion AI",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Collaborate with AI Agents in other platforms using the Agent2Agent (A2A) Protocol are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fusion AI",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Fusion AI page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Collaborate with AI Agents in other platforms using the Agent2Agent (A2A) Protocol settings as per 26B specifications",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Collaborate with AI Agents in other platforms using the Agent2Agent (A2A) Protocol configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Collaborate with AI Agents in other platforms using the Agent2Agent (A2A) Protocol details are saved correctly",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All entered data is displayed accurately; Collaborate with AI Agents in other platforms using the Agent2Agent (A2A) Protocol is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Collaborate with AI Agents in other platforms using the Agent2Agent (A2A) Protocol' workflow in Fusion AI as per specification."
+  },
+  "[26C] Fusion AI — Create Policy Models in AI Agent Studio Interface": {
+    "tc_name": "[26C] Fusion AI — Create Policy Models in AI Agent Studio Interface",
+    "module": "Fusion AI",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create Policy Models in AI Agent Studio Interface are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fusion AI",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Fusion AI page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create Policy Models in AI Agent Studio Interface settings as per 26B specifications",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Create Policy Models in AI Agent Studio Interface configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create Policy Models in AI Agent Studio Interface details are saved correctly",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All entered data is displayed accurately; Create Policy Models in AI Agent Studio Interface is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create Policy Models in AI Agent Studio Interface' workflow in Fusion AI as per specification."
+  },
+  "[26C] Fusion AI — Deprecation of AI Configurator and Transition to AI Agent Studio": {
+    "tc_name": "[26C] Fusion AI — Deprecation of AI Configurator and Transition to AI Agent Studio",
+    "module": "Fusion AI",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Deprecation of AI Configurator and Transition to AI Agent Studio are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fusion AI",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Fusion AI page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Deprecation of AI Configurator and Transition to AI Agent Studio settings as per 26B specifications",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Deprecation of AI Configurator and Transition to AI Agent Studio configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Deprecation of AI Configurator and Transition to AI Agent Studio details are saved correctly",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All entered data is displayed accurately; Deprecation of AI Configurator and Transition to AI Agent Studio is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Deprecation of AI Configurator and Transition to AI Agent Studio' workflow in Fusion AI as per specification."
+  },
+  "[26C] Fusion AI — Long-Term Memory Support for Agents": {
+    "tc_name": "[26C] Fusion AI — Long-Term Memory Support for Agents",
+    "module": "Fusion AI",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Long-Term Memory Support for Agents are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Fusion AI",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Fusion AI page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Long-Term Memory Support for Agents settings as per 26B specifications",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The Long-Term Memory Support for Agents configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Long-Term Memory Support for Agents details are saved correctly",
+        "navigation": "Navigator > Fusion AI",
+        "expected_result": "All entered data is displayed accurately; Long-Term Memory Support for Agents is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Long-Term Memory Support for Agents' workflow in Fusion AI as per specification."
+  }
+}

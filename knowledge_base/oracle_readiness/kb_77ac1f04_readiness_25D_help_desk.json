@@ -1,0 +1,146 @@
+{
+  "kb_id": "77ac1f04",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:43:09.927362+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Help Desk",
+    "area": "service",
+    "feature_count": 13,
+    "module_count": 5
+  },
+  "summary": "Help Desk 25D What's New: 13 features across 5 modules. 8 require opt-in/setup.",
+  "keywords": [
+    "Help Desk",
+    "CX",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Case Management",
+    "Help Desk Request Management",
+    "Help Desk Self-Service",
+    "Service Workflow and Automation",
+    "Visual Builder"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Case Management",
+      "module": "Case Management",
+      "severity": "Low",
+      "severity_justification": "4 features, 2 require opt-in.",
+      "impact_description": "4 new features in Case Management.",
+      "affected_features": [
+        "Manage Complex and Long-Running Cases with the Case Analyzer AI Agent",
+        "Manage Grievances and Disciplinary Actions with Case Management",
+        "Enhanced List View for Easier Case Note Management",
+        "Filter Assignees by Queue for Smarter Case Reassignment"
+      ],
+      "key_changes": [
+        "Manage Complex and Long-Running Cases with the Case Analyzer AI Agent",
+        "Manage Grievances and Disciplinary Actions with Case Management",
+        "Enhanced List View for Easier Case Note Management",
+        "Filter Assignees by Queue for Smarter Case Reassignment"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Help Desk Request Management",
+      "module": "Help Desk Request Management",
+      "severity": "High",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Help Desk Request Management.",
+      "affected_features": [
+        "Service AI Agents setup in 25D",
+        "Announcement: End-of-Life for Process Automation in Action Plans \u00e2\u0080\u0093 25D Release",
+        "Generative AI features in Help Desk available out-of-box"
+      ],
+      "key_changes": [
+        "Service AI Agents setup in 25D",
+        "Announcement: End-of-Life for Process Automation in Action Plans \u00e2\u0080\u0093 25D Release",
+        "Generative AI features in Help Desk available out-of-box"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Help Desk Self-Service",
+      "module": "Help Desk Self-Service",
+      "severity": "Low",
+      "severity_justification": "4 features, 4 require opt-in.",
+      "impact_description": "4 new features in Help Desk Self-Service.",
+      "affected_features": [
+        "Access a Help Desk Request as a Contact",
+        "Affected Party Spotlight Template",
+        "Chat users can now Print the Transcript for future reference",
+        "Filter the List of Requests on the Employee UI by Contact Type"
+      ],
+      "key_changes": [
+        "Access a Help Desk Request as a Contact",
+        "Affected Party Spotlight Template",
+        "Chat users can now Print the Transcript for future reference",
+        "Filter the List of Requests on the Employee UI by Contact Type"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Service Workflow and Automation",
+      "module": "Service Workflow and Automation",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Service Workflow and Automation.",
+      "affected_features": [
+        "Use support Workflows to automate Help Desk processes"
+      ],
+      "key_changes": [
+        "Use support Workflows to automate Help Desk processes"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Visual Builder",
+      "module": "Visual Builder",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Visual Builder.",
+      "affected_features": [
+        "NEW DEADLINE for Classic HR Help Desk Migration to Redwood"
+      ],
+      "key_changes": [
+        "NEW DEADLINE for Classic HR Help Desk Migration to Redwood"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Case Management",
+    "Help Desk Request Management",
+    "Help Desk Self-Service",
+    "Service Workflow and Automation",
+    "Visual Builder"
+  ],
+  "recommended_actions": [
+    "Review Case Management changes and run regression tests.",
+    "Review Help Desk Request Management changes and run regression tests.",
+    "Review Help Desk Self-Service changes and run regression tests.",
+    "Review Service Workflow and Automation changes and run regression tests.",
+    "Review Visual Builder changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Help Desk 25D delivers 13 new features and enhancements across 5 functional areas. AI-driven features: 3. Features requiring opt-in or setup: 8.",
+  "ai_capabilities": [
+    "Manage Complex and Long-Running Cases with the Case Analyzer AI Agent",
+    "Service AI Agents setup in 25D",
+    "Generative AI features in Help Desk available out-of-box"
+  ]
+}

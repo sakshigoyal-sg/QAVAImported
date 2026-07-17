@@ -1,0 +1,2582 @@
+{
+  "[25C] Global Human Resources — Enhanced Address Validation for the US": {
+    "tc_name": "[25C] Global Human Resources — Enhanced Address Validation for the US",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced Address Validation for the US are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Enhanced Address Validation for the US test",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Enhanced Address Validation for the US action",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Enhanced Address Validation for the US process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Enhanced Address Validation for the US result in the system",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "System reflects the Enhanced Address Validation for the US changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Address Validation for the US' workflow in Global Human Resources as per specification."
+  },
+  "[25C] Global Human Resources — Feature": {
+    "tc_name": "[25C] Global Human Resources — Feature",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Feature details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Global Human Resources as per specification."
+  },
+  "[25C] Global Human Resources — Improved Capability to Schedule Recurring Nudge Plans": {
+    "tc_name": "[25C] Global Human Resources — Improved Capability to Schedule Recurring Nudge Plans",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Improved Capability to Schedule Recurring Nudge Plans are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Improved Capability to Schedule Recurring Nudge Plans settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Improved Capability to Schedule Recurring Nudge Plans configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Improved Capability to Schedule Recurring Nudge Plans details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Improved Capability to Schedule Recurring Nudge Plans is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Improved Capability to Schedule Recurring Nudge Plans' workflow in Global Human Resources as per specification."
+  },
+  "[25C] Global Human Resources — New Hierarchical Dimension - Worker Location based Geography Hierarchy": {
+    "tc_name": "[25C] Global Human Resources — New Hierarchical Dimension - Worker Location based Geography Hierarchy",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for New Hierarchical Dimension - Worker Location based Geography Hierarchy are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the New Hierarchical Dimension - Worker Location based Geography Hierarchy settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The New Hierarchical Dimension - Worker Location based Geography Hierarchy configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all New Hierarchical Dimension - Worker Location based Geography Hierarchy details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; New Hierarchical Dimension - Worker Location based Geography Hierarchy is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'New Hierarchical Dimension - Worker Location based Geography Hierarchy' workflow in Global Human Resources as per specification."
+  },
+  "[25C] Global Human Resources — New Page Properties for Person Attributes in Redwood Page Headers": {
+    "tc_name": "[25C] Global Human Resources — New Page Properties for Person Attributes in Redwood Page Headers",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for New Page Properties for Person Attributes in Redwood Page Headers are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the New Page Properties for Person Attributes in Redwood Page Headers settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The New Page Properties for Person Attributes in Redwood Page Headers configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all New Page Properties for Person Attributes in Redwood Page Headers details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; New Page Properties for Person Attributes in Redwood Page Headers is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'New Page Properties for Person Attributes in Redwood Page Headers' workflow in Global Human Resources as per specification."
+  },
+  "[25C] Global Human Resources — Nudge Alerts Support Translations": {
+    "tc_name": "[25C] Global Human Resources — Nudge Alerts Support Translations",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Nudge Alerts Support Translations are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Nudge Alerts Support Translations settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Nudge Alerts Support Translations configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Nudge Alerts Support Translations details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Nudge Alerts Support Translations is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Nudge Alerts Support Translations' workflow in Global Human Resources as per specification."
+  },
+  "[25C] Global Human Resources — Work Pattern Enhancements": {
+    "tc_name": "[25C] Global Human Resources — Work Pattern Enhancements",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Work Pattern Enhancements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Work Pattern Enhancements settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Work Pattern Enhancements configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Work Pattern Enhancements details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Work Pattern Enhancements is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Work Pattern Enhancements' workflow in Global Human Resources as per specification."
+  },
+  "[25D] Global Human Resources — Business Rule Configuration Based on Initiated from Offer Supported in Redwood Employment Processes": {
+    "tc_name": "[25D] Global Human Resources — Business Rule Configuration Based on Initiated from Offer Supported in Redwood Employment Processes",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Business Rule Configuration Based on Initiated from Offer Supported in Redwood Employment Processes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Business Rule Configuration Based on Initiated from Offer Supported in Redwood Employment Processes settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Business Rule Configuration Based on Initiated from Offer Supported in Redwood Employment Processes configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Business Rule Configuration Based on Initiated from Offer Supported in Redwood Employment Processes details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Business Rule Configuration Based on Initiated from Offer Supported in Redwood Employment Processes is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Business Rule Configuration Based on Initiated from Offer Supported in Redwood Employment Processes' workflow in Global Human Resources as per specification."
+  },
+  "[25D] Global Human Resources — Column Selection Stays Persistent on Redwood Extended Lookup Codes Page": {
+    "tc_name": "[25D] Global Human Resources — Column Selection Stays Persistent on Redwood Extended Lookup Codes Page",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Column Selection Stays Persistent on Redwood Extended Lookup Codes Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Column Selection Stays Persistent on Redwood Extended Lookup Codes Page settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Column Selection Stays Persistent on Redwood Extended Lookup Codes Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Column Selection Stays Persistent on Redwood Extended Lookup Codes Page details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Column Selection Stays Persistent on Redwood Extended Lookup Codes Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Column Selection Stays Persistent on Redwood Extended Lookup Codes Page' workflow in Global Human Resources as per specification."
+  },
+  "[25D] Global Human Resources — IRD Number Validation": {
+    "tc_name": "[25D] Global Human Resources — IRD Number Validation",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for IRD Number Validation are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the IRD Number Validation test",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the IRD Number Validation action",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The IRD Number Validation process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the IRD Number Validation result in the system",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "System reflects the IRD Number Validation changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'IRD Number Validation' workflow in Global Human Resources as per specification."
+  },
+  "[25D] Global Human Resources — Improved Capability to Schedule Recurring Non-Survey Journeys": {
+    "tc_name": "[25D] Global Human Resources — Improved Capability to Schedule Recurring Non-Survey Journeys",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Improved Capability to Schedule Recurring Non-Survey Journeys are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Improved Capability to Schedule Recurring Non-Survey Journeys settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Improved Capability to Schedule Recurring Non-Survey Journeys configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Improved Capability to Schedule Recurring Non-Survey Journeys details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Improved Capability to Schedule Recurring Non-Survey Journeys is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Improved Capability to Schedule Recurring Non-Survey Journeys' workflow in Global Human Resources as per specification."
+  },
+  "[25D] Global Human Resources — New Metrics in Workforce Management - Workforce Trend Real Time Subject Area": {
+    "tc_name": "[25D] Global Human Resources — New Metrics in Workforce Management - Workforce Trend Real Time Subject Area",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for New Metrics in Workforce Management - Workforce Trend Real Time Subject Area are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the New Metrics in Workforce Management - Workforce Trend Real Time Subject Area settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The New Metrics in Workforce Management - Workforce Trend Real Time Subject Area configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all New Metrics in Workforce Management - Workforce Trend Real Time Subject Area details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; New Metrics in Workforce Management - Workforce Trend Real Time Subject Area is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'New Metrics in Workforce Management - Workforce Trend Real Time Subject Area' workflow in Global Human Resources as per specification."
+  },
+  "[25D] Global Human Resources — New Profile Option for Enabling Blind Query in Redwood Address LOVs": {
+    "tc_name": "[25D] Global Human Resources — New Profile Option for Enabling Blind Query in Redwood Address LOVs",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for New Profile Option for Enabling Blind Query in Redwood Address LOVs are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the New Profile Option for Enabling Blind Query in Redwood Address LOVs settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The New Profile Option for Enabling Blind Query in Redwood Address LOVs configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all New Profile Option for Enabling Blind Query in Redwood Address LOVs details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; New Profile Option for Enabling Blind Query in Redwood Address LOVs is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'New Profile Option for Enabling Blind Query in Redwood Address LOVs' workflow in Global Human Resources as per specification."
+  },
+  "[25D] Global Human Resources — Record Termination Data": {
+    "tc_name": "[25D] Global Human Resources — Record Termination Data",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Record Termination Data are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Record Termination Data settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Record Termination Data configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Record Termination Data details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Record Termination Data is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Record Termination Data' workflow in Global Human Resources as per specification."
+  },
+  "[25D] Global Human Resources — Reference Assigned Journeys Based on Person's Assignment": {
+    "tc_name": "[25D] Global Human Resources — Reference Assigned Journeys Based on Person's Assignment",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Reference Assigned Journeys Based on Person's Assignment are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Reference Assigned Journeys Based on Person's Assignment settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Reference Assigned Journeys Based on Person's Assignment configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Reference Assigned Journeys Based on Person's Assignment details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Reference Assigned Journeys Based on Person's Assignment is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Reference Assigned Journeys Based on Person's Assignment' workflow in Global Human Resources as per specification."
+  },
+  "[25D] Global Human Resources — Translation Editor Support on Redwood Extended Lookup Codes Page": {
+    "tc_name": "[25D] Global Human Resources — Translation Editor Support on Redwood Extended Lookup Codes Page",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Translation Editor Support on Redwood Extended Lookup Codes Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Translation Editor Support on Redwood Extended Lookup Codes Page field with the new value: Test Record 26B",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Translation Editor Support on Redwood Extended Lookup Codes Page is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Translation Editor Support on Redwood Extended Lookup Codes Page' workflow in Global Human Resources as per specification."
+  },
+  "[26A] Global Human Resources — Areas of Responsibility UIs Trigger Role Provisioning for Individual Workers": {
+    "tc_name": "[26A] Global Human Resources — Areas of Responsibility UIs Trigger Role Provisioning for Individual Workers",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Areas of Responsibility UIs Trigger Role Provisioning for Individual Workers are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Areas of Responsibility UIs Trigger Role Provisioning for Individual Workers settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Areas of Responsibility UIs Trigger Role Provisioning for Individual Workers configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Areas of Responsibility UIs Trigger Role Provisioning for Individual Workers details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Areas of Responsibility UIs Trigger Role Provisioning for Individual Workers is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Areas of Responsibility UIs Trigger Role Provisioning for Individual Workers' workflow in Global Human Resources as per specification."
+  },
+  "[26A] Global Human Resources — Career Development Nudges Available in Goals Module": {
+    "tc_name": "[26A] Global Human Resources — Career Development Nudges Available in Goals Module",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Career Development Nudges Available in Goals Module are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Career Development Nudges Available in Goals Module settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Career Development Nudges Available in Goals Module configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Career Development Nudges Available in Goals Module details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Career Development Nudges Available in Goals Module is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Career Development Nudges Available in Goals Module' workflow in Global Human Resources as per specification."
+  },
+  "[26A] Global Human Resources — Configure Business Rules Based on Source Assignment Status in Redwood Local and Global Transfer Process": {
+    "tc_name": "[26A] Global Human Resources — Configure Business Rules Based on Source Assignment Status in Redwood Local and Global Transfer Process",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Configure Business Rules Based on Source Assignment Status in Redwood Local and Global Transfer Process are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Configure Business Rules Based on Source Assignment Status in Redwood Local and Global Transfer Process",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Configure Business Rules Based on Source Assignment Status in Redwood Local and Global Transfer Process process/flow",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Configure Business Rules Based on Source Assignment Status in Redwood Local and Global Transfer Process process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Global Human Resources > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Configure Business Rules Based on Source Assignment Status in Redwood Local and Global Transfer Process output and downstream data",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Configure Business Rules Based on Source Assignment Status in Redwood Local and Global Transfer Process has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configure Business Rules Based on Source Assignment Status in Redwood Local and Global Transfer Process' workflow in Global Human Resources as per specification."
+  },
+  "[26A] Global Human Resources — Disable Hyperlinks in Historical and Future Sections on the Employment Info Page": {
+    "tc_name": "[26A] Global Human Resources — Disable Hyperlinks in Historical and Future Sections on the Employment Info Page",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Disable Hyperlinks in Historical and Future Sections on the Employment Info Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Disable Hyperlinks in Historical and Future Sections on the Employment Info Page settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Disable Hyperlinks in Historical and Future Sections on the Employment Info Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Disable Hyperlinks in Historical and Future Sections on the Employment Info Page details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Disable Hyperlinks in Historical and Future Sections on the Employment Info Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Disable Hyperlinks in Historical and Future Sections on the Employment Info Page' workflow in Global Human Resources as per specification."
+  },
+  "[26A] Global Human Resources — Display Optional Regions in Compact Guided Process Redwood Template Pages": {
+    "tc_name": "[26A] Global Human Resources — Display Optional Regions in Compact Guided Process Redwood Template Pages",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Display Optional Regions in Compact Guided Process Redwood Template Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Display Optional Regions in Compact Guided Process Redwood Template Pages",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Display Optional Regions in Compact Guided Process Redwood Template Pages information is complete and accurate",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All Display Optional Regions in Compact Guided Process Redwood Template Pages data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Display Optional Regions in Compact Guided Process Redwood Template Pages' workflow in Global Human Resources as per specification."
+  },
+  "[26A] Global Human Resources — IRD Number Validation": {
+    "tc_name": "[26A] Global Human Resources — IRD Number Validation",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for IRD Number Validation are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the IRD Number Validation test",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the IRD Number Validation action",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The IRD Number Validation process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the IRD Number Validation result in the system",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "System reflects the IRD Number Validation changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'IRD Number Validation' workflow in Global Human Resources as per specification."
+  },
+  "[26A] Global Human Resources — PERSON FLEXFIELD ENHANCEMENT FOR HR AND REPORTING": {
+    "tc_name": "[26A] Global Human Resources — PERSON FLEXFIELD ENHANCEMENT FOR HR AND REPORTING",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for PERSON FLEXFIELD ENHANCEMENT FOR HR AND REPORTING are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to PERSON FLEXFIELD ENHANCEMENT FOR HR AND REPORTING",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify PERSON FLEXFIELD ENHANCEMENT FOR HR AND REPORTING data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'PERSON FLEXFIELD ENHANCEMENT FOR HR AND REPORTING' workflow in Global Human Resources as per specification."
+  },
+  "[26A] Global Human Resources — Translation Editor Support on Redwood Nudge Pages": {
+    "tc_name": "[26A] Global Human Resources — Translation Editor Support on Redwood Nudge Pages",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Translation Editor Support on Redwood Nudge Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Translation Editor Support on Redwood Nudge Pages field with the new value: Test Record 26B",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Translation Editor Support on Redwood Nudge Pages is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Translation Editor Support on Redwood Nudge Pages' workflow in Global Human Resources as per specification."
+  },
+  "[26B] Global Human Resources — Add Personal Tasks in an Open-Ended Collections Journey": {
+    "tc_name": "[26B] Global Human Resources — Add Personal Tasks in an Open-Ended Collections Journey",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Add Personal Tasks in an Open-Ended Collections Journey are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Add Personal Tasks in an Open-Ended Collections Journey settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Add Personal Tasks in an Open-Ended Collections Journey configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Add Personal Tasks in an Open-Ended Collections Journey details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Add Personal Tasks in an Open-Ended Collections Journey is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Add Personal Tasks in an Open-Ended Collections Journey' workflow in Global Human Resources as per specification."
+  },
+  "[26B] Global Human Resources — Automated Nudges for Journey Assignment": {
+    "tc_name": "[26B] Global Human Resources — Automated Nudges for Journey Assignment",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Automated Nudges for Journey Assignment are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Automated Nudges for Journey Assignment settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Automated Nudges for Journey Assignment configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Automated Nudges for Journey Assignment details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Automated Nudges for Journey Assignment is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Automated Nudges for Journey Assignment' workflow in Global Human Resources as per specification."
+  },
+  "[26B] Global Human Resources — Change in Default Value of Profile Option for Redwood Document Type Security Profiles": {
+    "tc_name": "[26B] Global Human Resources — Change in Default Value of Profile Option for Redwood Document Type Security Profiles",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Change in Default Value of Profile Option for Redwood Document Type Security Profiles are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Change in Default Value of Profile Option for Redwood Document Type Security Profiles field with the new value: Test Record 26B",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Change in Default Value of Profile Option for Redwood Document Type Security Profiles is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Change in Default Value of Profile Option for Redwood Document Type Security Profiles' workflow in Global Human Resources as per specification."
+  },
+  "[26B] Global Human Resources — Change in Default Value of Profile Option for Redwood Extended Lookup Codes": {
+    "tc_name": "[26B] Global Human Resources — Change in Default Value of Profile Option for Redwood Extended Lookup Codes",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Change in Default Value of Profile Option for Redwood Extended Lookup Codes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Change in Default Value of Profile Option for Redwood Extended Lookup Codes field with the new value: Test Record 26B",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Change in Default Value of Profile Option for Redwood Extended Lookup Codes is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Change in Default Value of Profile Option for Redwood Extended Lookup Codes' workflow in Global Human Resources as per specification."
+  },
+  "[26B] Global Human Resources — Configurable Countries and Phone Countries LOVs in Redwood Pages": {
+    "tc_name": "[26B] Global Human Resources — Configurable Countries and Phone Countries LOVs in Redwood Pages",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Configurable Countries and Phone Countries LOVs in Redwood Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Configurable Countries and Phone Countries LOVs in Redwood Pages settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Configurable Countries and Phone Countries LOVs in Redwood Pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Configurable Countries and Phone Countries LOVs in Redwood Pages details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Configurable Countries and Phone Countries LOVs in Redwood Pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configurable Countries and Phone Countries LOVs in Redwood Pages' workflow in Global Human Resources as per specification."
+  },
+  "[26B] Global Human Resources — Enhancement to Checklist Subject Areas": {
+    "tc_name": "[26B] Global Human Resources — Enhancement to Checklist Subject Areas",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhancement to Checklist Subject Areas are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhancement to Checklist Subject Areas settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Enhancement to Checklist Subject Areas configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhancement to Checklist Subject Areas details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Enhancement to Checklist Subject Areas is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhancement to Checklist Subject Areas' workflow in Global Human Resources as per specification."
+  },
+  "[26B] Global Human Resources — IRD Number Validation": {
+    "tc_name": "[26B] Global Human Resources — IRD Number Validation",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for IRD Number Validation are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the IRD Number Validation test",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the IRD Number Validation action",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The IRD Number Validation process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the IRD Number Validation result in the system",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "System reflects the IRD Number Validation changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'IRD Number Validation' workflow in Global Human Resources as per specification."
+  },
+  "[26B] Global Human Resources — Nudge to Review and Assign Journeys": {
+    "tc_name": "[26B] Global Human Resources — Nudge to Review and Assign Journeys",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Nudge to Review and Assign Journeys are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Nudge to Review and Assign Journeys",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Nudge to Review and Assign Journeys information is complete and accurate",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All Nudge to Review and Assign Journeys data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Nudge to Review and Assign Journeys' workflow in Global Human Resources as per specification."
+  },
+  "[26B] Global Human Resources — Support for Eligibility Profiles in Nudge Configuration": {
+    "tc_name": "[26B] Global Human Resources — Support for Eligibility Profiles in Nudge Configuration",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Support for Eligibility Profiles in Nudge Configuration are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Support for Eligibility Profiles in Nudge Configuration settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Support for Eligibility Profiles in Nudge Configuration configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Support for Eligibility Profiles in Nudge Configuration details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Support for Eligibility Profiles in Nudge Configuration is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Support for Eligibility Profiles in Nudge Configuration' workflow in Global Human Resources as per specification."
+  },
+  "[26C] Global Human Resources — Ability to Delete Synchronization From Position Assignment Record from Redwood Employment Details Page and HCM Data Loader": {
+    "tc_name": "[26C] Global Human Resources — Ability to Delete Synchronization From Position Assignment Record from Redwood Employment Details Page and HCM Data Loader",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Ability to Delete Synchronization From Position Assignment Record from Redwood Employment Details Page and HCM Data Loader are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Ability to Delete Synchronization From Position Assignment Record from Redwood Employment Details Page and HCM Data Loader settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Ability to Delete Synchronization From Position Assignment Record from Redwood Employment Details Page and HCM Data Loader configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Ability to Delete Synchronization From Position Assignment Record from Redwood Employment Details Page and HCM Data Loader details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Ability to Delete Synchronization From Position Assignment Record from Redwood Employment Details Page and HCM Data Loader is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Ability to Delete Synchronization From Position Assignment Record from Redwood Employment Details Page and HCM Data Loader' workflow in Global Human Resources as per specification."
+  },
+  "[26C] Global Human Resources — Enable SMS for Nudges Related to Journey Reminders": {
+    "tc_name": "[26C] Global Human Resources — Enable SMS for Nudges Related to Journey Reminders",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enable SMS for Nudges Related to Journey Reminders are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enable SMS for Nudges Related to Journey Reminders settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Enable SMS for Nudges Related to Journey Reminders configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enable SMS for Nudges Related to Journey Reminders details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Enable SMS for Nudges Related to Journey Reminders is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enable SMS for Nudges Related to Journey Reminders' workflow in Global Human Resources as per specification."
+  },
+  "[26C] Global Human Resources — Filter Collective Agreement Grades by Selected Collective Agreement": {
+    "tc_name": "[26C] Global Human Resources — Filter Collective Agreement Grades by Selected Collective Agreement",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Filter Collective Agreement Grades by Selected Collective Agreement are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Filter Collective Agreement Grades by Selected Collective Agreement settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Filter Collective Agreement Grades by Selected Collective Agreement configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Filter Collective Agreement Grades by Selected Collective Agreement details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Filter Collective Agreement Grades by Selected Collective Agreement is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Filter Collective Agreement Grades by Selected Collective Agreement' workflow in Global Human Resources as per specification."
+  },
+  "[26C] Global Human Resources — Nudge Notifications Available in Worklist Bell Notifications": {
+    "tc_name": "[26C] Global Human Resources — Nudge Notifications Available in Worklist Bell Notifications",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Nudge Notifications Available in Worklist Bell Notifications are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Nudge Notifications Available in Worklist Bell Notifications settings as per 26B specifications",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Nudge Notifications Available in Worklist Bell Notifications configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Nudge Notifications Available in Worklist Bell Notifications details are saved correctly",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "All entered data is displayed accurately; Nudge Notifications Available in Worklist Bell Notifications is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Nudge Notifications Available in Worklist Bell Notifications' workflow in Global Human Resources as per specification."
+  },
+  "[26C] Global Human Resources — Perform a Baseline Extraction of Payroll Interface for ADP Workforce Now V2": {
+    "tc_name": "[26C] Global Human Resources — Perform a Baseline Extraction of Payroll Interface for ADP Workforce Now V2",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Perform a Baseline Extraction of Payroll Interface for ADP Workforce Now V2 are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to Perform a Baseline Extraction of Payroll Interface for ADP Workforce Now V2",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Perform a Baseline Extraction of Payroll Interface for ADP Workforce Now V2 data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Perform a Baseline Extraction of Payroll Interface for ADP Workforce Now V2' workflow in Global Human Resources as per specification."
+  },
+  "[26C] Global Human Resources — Translation Editor on Redwood Nudge Configuration Pages with Generative AI": {
+    "tc_name": "[26C] Global Human Resources — Translation Editor on Redwood Nudge Configuration Pages with Generative AI",
+    "module": "Global Human Resources",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Translation Editor on Redwood Nudge Configuration Pages with Generative AI are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Global Human Resources",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Global Human Resources page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Translation Editor on Redwood Nudge Configuration Pages with Generative AI field with the new value: Test Record 26B",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Global Human Resources",
+        "expected_result": "The Translation Editor on Redwood Nudge Configuration Pages with Generative AI is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Translation Editor on Redwood Nudge Configuration Pages with Generative AI' workflow in Global Human Resources as per specification."
+  }
+}

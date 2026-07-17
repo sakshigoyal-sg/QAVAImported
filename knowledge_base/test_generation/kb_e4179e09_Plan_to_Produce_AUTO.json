@@ -1,0 +1,166 @@
+{
+  "kb_id": "e4179e09-6f2f-4c01-a967-d0720bdeaad8",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:18:22.610713+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:18:22.610751+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Plan to Produce",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Plan to Produce \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "chain",
+    "l3_gap_closure",
+    "manage",
+    "plan to produce",
+    "planning",
+    "supply"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure",
+    "module": "Plan to Produce",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Supply Chain Planning > Manage Demand Planning > Maintain Demand Planning Process"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Supply Chain Planning > Manage Demand Planning > Manage Demand Plans"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Supply Chain Planning > Manage Demand Planning > Analyze Demand Plan"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Supply Chain Planning > Manage Demand Planning > Simulate Demand Plan Changes"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Supply Chain Planning > Manage Supply Planning > Manage Supply Plans"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Supply Chain Planning > Manage Supply Planning > Simulate Supply Plan Changes"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Supply Chain Planning > Manage Supply Planning > Analyze Supply Plan"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Supply Chain Planning > Manage Supply Planning > Implement Planning Recommendations"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Maintain Integrated Demand and Supply Planning Process"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Run Integrated Demand and Supply Planning Process",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Supply Chain Planner role and access to Planning functional area",
+        "Relevant item, forecast, inventory, and supplier data are loaded in the system",
+        "Planning calendar (e.g., 'FY2026') is defined and active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "username: planner_user, password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Integrated Demand and Supply Planning work area",
+          "navigation_path": "Navigator > Planning > Manage Integrated Demand and Supply Planning",
+          "ui_element": "Navigator menu, Planning link, Manage Integrated Demand and Supply Planning tile",
+          "test_data": "",
+          "expected_result": "The 'Manage Integrated Demand and Supply Planning' page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new planning process",
+          "navigation_path": "Navigator > Planning > Manage Integrated Demand and Supply Planning",
+          "ui_element": "Create button (icon + label)",
+          "test_data": "",
+          "expected_result": "'Create Integrated Demand and Supply Planning Process' dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required process information and save",
+          "navigation_path": "Create Integrated Demand and Supply Planning Process dialog",
+          "ui_element": "Process Name field, Description field, Planning Horizon dropdown, Planning Calendar lookup",
+          "test_data": "Process Name: 'AutoPlan_Q2_2026', Description: 'Quarter 2 2026 demand/supply plan', Planning Horizon: 'Quarter', Planning Calendar: 'FY2026'",
+          "expected_result": "Process details are accepted and the 'Save' button becomes enabled"
+        },
+        {
+          "step_no": 5,
+          "action": "Select demand and supply sources and configure planning options",
+          "navigation_path": "Create Integrated Demand and Supply Planning Process dialog > Sources tab",
+          "ui_element": "Demand Source lookup, Supply Source lookup, Planning Options checklist",
+          "test_data": "Demand Source: 'Forecast Model Q2_2026', Supply Source: 'Preferred Supplier Rules', Planning Options: 'Include Safety Stock, Enable Capacity Constraints'",
+          "expected_result": "Selected sources and options are displayed in the respective fields"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Save and Run' to initiate the planning run",
+          "navigation_path": "Create Integrated Demand and Supply Planning Process dialog",
+          "ui_element": "Save and Run button",
+          "test_data": "",
+          "expected_result": "Process status changes to 'Running' and a confirmation toast 'Planning process started successfully' appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Navigate to Planning Workbench to verify the results",
+          "navigation_path": "Navigator > Planning > Planning Workbench",
+          "ui_element": "Plan Selection dropdown, Run Status panel",
+          "test_data": "Select Plan: 'AutoPlan_Q2_2026'",
+          "expected_result": "Run Status shows 'Completed', and demand, supply, and net shortage charts display data for the selected horizon"
+        }
+      ],
+      "expected_final_outcome": "Integrated Demand and Supply Planning process is created, runs without errors, and the completed plan appears in the Planning Workbench with correct demand and supply figures",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Maintain Integrated Demand and Supply Planning Process",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Maintain Integrated Demand and Supply Planning Process"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "kb_id": "df246380-ed22-4bdd-bcf0-5e4c2fc74289",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:47:30.699745+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:47:30.699780+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Target to Lead",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Target to Lead \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "campaigns",
+    "define",
+    "develop",
+    "l3_gap_closure",
+    "marketing",
+    "strategy,",
+    "tactical",
+    "target to lead"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure",
+    "module": "Target to Lead",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Strategy"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Enterprise Contact Strategy"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define High-Level Objectives and Initiatives and Establish Budgets"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Plans"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Partner Business Plans"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define End-to-End Customer Experience Strategy"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Advertising Strategy"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Marketing > Develop Tactical Campaigns > Approve Marketing Content"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Marketing > Develop Tactical Campaigns > Implement Marketing Content"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Marketing > Develop Tactical Campaigns > Design Marketing Campaigns"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Define High-Level Objective, Initiative and Budget in Marketing Strategy",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged into Oracle Fusion Cloud with Marketing Manager role",
+        "Fiscal year FY2026 is active in the system",
+        "Marketing module is enabled and accessible",
+        "User has 'Define Objectives', 'Add Initiative', and 'Establish Budget' permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Username: marketing_mgr; Password: ********",
+          "expected_result": "User is authenticated and lands on Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Marketing Strategies workspace",
+          "navigation_path": "Navigator > Marketing > Marketing Management > Strategies",
+          "ui_element": "Strategy workspace tile",
+          "test_data": "-",
+          "expected_result": "Strategy workspace opens displaying existing strategies"
+        },
+        {
+          "step_no": 3,
+          "action": "Select existing Marketing Strategy or create new one",
+          "navigation_path": "Strategy Workspace > Strategy List",
+          "ui_element": "Create New Strategy button",
+          "test_data": "Strategy Name: FY2026 Growth; Fiscal Year: FY2026",
+          "expected_result": "New strategy record is created and opened in edit mode"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the 'Define Objectives and Initiatives' section",
+          "navigation_path": "Strategy Workspace > Define Objectives and Initiatives",
+          "ui_element": "Define Objectives and Initiatives tab",
+          "test_data": "-",
+          "expected_result": "Section expands showing list of objectives"
+        },
+        {
+          "step_no": 5,
+          "action": "Create a high-level objective",
+          "navigation_path": "Strategy Workspace > Define Objectives and Initiatives > Objectives",
+          "ui_element": "Create Objective button",
+          "test_data": "Objective Name: Increase Market Share; Description: Target 5% growth; Target Metric: Market Share %",
+          "expected_result": "Objective is saved and appears in the objectives grid"
+        },
+        {
+          "step_no": 6,
+          "action": "Add an initiative under the newly created objective",
+          "navigation_path": "Strategy Workspace > Objectives > Increase Market Share > Initiatives",
+          "ui_element": "Add Initiative button",
+          "test_data": "Initiative Name: Digital Campaign Q3; Description: Social media and email blast; Start Date: 2026-07-01; End Date: 2026-09-30; Owner: John Doe",
+          "expected_result": "Initiative record is saved and listed under the objective"
+        },
+        {
+          "step_no": 7,
+          "action": "Establish a budget for the initiative",
+          "navigation_path": "Strategy Workspace > Initiatives > Digital Campaign Q3 > Budget",
+          "ui_element": "Add Budget button",
+          "test_data": "Fiscal Year: FY2026; Amount: 150000; Currency: USD",
+          "expected_result": "Budget is saved and displayed with status 'Draft'"
+        },
+        {
+          "step_no": 8,
+          "action": "Submit the budget for approval",
+          "navigation_path": "Strategy Workspace > Initiatives > Digital Campaign Q3 > Budget",
+          "ui_element": "Submit for Approval button",
+          "test_data": "-",
+          "expected_result": "Budget status changes to 'Pending Approval' and approval workflow is triggered"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify that the objective, initiative, and budget are correctly linked",
+          "navigation_path": "Strategy Workspace > Overview",
+          "ui_element": "Objectives grid, Initiatives grid, Budgets grid",
+          "test_data": "-",
+          "expected_result": "Objective 'Increase Market Share' shows initiative 'Digital Campaign Q3' and associated budget of $150,000"
+        }
+      ],
+      "expected_final_outcome": "High-level objective, its initiative, and the allocated budget are successfully created, linked, and budget is submitted for approval within the selected Marketing Strategy.",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Define High-Level Objectives and Initiatives and Establish Budgets",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Define High-Level Objectives and Initiatives and Establish Budgets"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Connect Tactical Campaign to Journey",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Marketing functional role with access to Campaigns and Journeys",
+        "A tactical campaign named \"Spring Promo Campaign\" exists and is in Draft status",
+        "A journey named \"Customer Acquisition Journey\" is already defined and active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: marketing_user, Password: SecurePass123",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Manage Campaigns page",
+          "navigation_path": "Navigator > Marketing > Campaigns > Manage Campaigns",
+          "ui_element": "Manage Campaigns link",
+          "test_data": "",
+          "expected_result": "Manage Campaigns page is displayed with a list of campaigns"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the tactical campaign and open it",
+          "navigation_path": "Navigator > Marketing > Campaigns > Manage Campaigns",
+          "ui_element": "Search box, Campaign name link",
+          "test_data": "Campaign Name: Spring Promo Campaign",
+          "expected_result": "The campaign details page for \"Spring Promo Campaign\" opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Navigate to the Activities tab",
+          "navigation_path": "Navigator > Marketing > Campaigns > Manage Campaigns > Spring Promo Campaign > Activities",
+          "ui_element": "Activities tab",
+          "test_data": "",
+          "expected_result": "Activities overview is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the \"Connect to Journey\" button",
+          "navigation_path": "Navigator > Marketing > Campaigns > Manage Campaigns > Spring Promo Campaign > Activities",
+          "ui_element": "Connect to Journey button",
+          "test_data": "",
+          "expected_result": "The Connect to Journey dialog appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the desired journey from the dropdown",
+          "navigation_path": "Navigator > Marketing > Campaigns > Manage Campaigns > Spring Promo Campaign > Activities > Connect to Journey Dialog",
+          "ui_element": "Journey dropdown list",
+          "test_data": "Journey: Customer Acquisition Journey",
+          "expected_result": "The selected journey is highlighted in the dropdown"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the \"Connect\" button to associate the campaign with the journey",
+          "navigation_path": "Navigator > Marketing > Campaigns > Manage Campaigns > Spring Promo Campaign > Activities > Connect to Journey Dialog",
+          "ui_element": "Connect button",
+          "test_data": "",
+          "expected_result": "The dialog closes and a confirmation toast shows \"Campaign successfully connected to journey\""
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the journey appears under the Journeys tab of the campaign",
+          "navigation_path": "Navigator > Marketing > Campaigns > Manage Campaigns > Spring Promo Campaign > Journeys",
+          "ui_element": "Journeys tab, Journey list",
+          "test_data": "",
+          "expected_result": "\"Customer Acquisition Journey\" is listed with status \"Connected\""
+        },
+        {
+          "step_no": 9,
+          "action": "Save any changes and exit the campaign",
+          "navigation_path": "Navigator > Marketing > Campaigns > Manage Campaigns > Spring Promo Campaign",
+          "ui_element": "Save button, Back navigation",
+          "test_data": "",
+          "expected_result": "Campaign record is saved without errors and user returns to the Manage Campaigns list"
+        }
+      ],
+      "expected_final_outcome": "The tactical campaign \"Spring Promo Campaign\" is successfully linked to the \"Customer Acquisition Journey\" and visible in the campaign's Journeys tab",
+      "tc_id": "GAP-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "l2_process": "Marketing > Develop Tactical Campaigns > Connect Campaigns into Journeys",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Connect Campaigns into Journeys"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

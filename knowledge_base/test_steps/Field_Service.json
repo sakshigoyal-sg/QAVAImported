@@ -1,0 +1,3174 @@
+{
+  "[25C] Field Service — Call Fusion Field Service API with OAuth token provided by Fusion Applications Identity Domain": {
+    "tc_name": "[25C] Field Service — Call Fusion Field Service API with OAuth token provided by Fusion Applications Identity Domain",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Call Fusion Field Service API with OAuth token provided by Fusion Applications Identity Domain are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Call Fusion Field Service API with OAuth token provided by Fusion Applications Identity Domain settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Call Fusion Field Service API with OAuth token provided by Fusion Applications Identity Domain configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Call Fusion Field Service API with OAuth token provided by Fusion Applications Identity Domain details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Call Fusion Field Service API with OAuth token provided by Fusion Applications Identity Domain is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Call Fusion Field Service API with OAuth token provided by Fusion Applications Identity Domain' workflow in Field Service as per specification."
+  },
+  "[25C] Field Service — Dynamic Travel Optimization in Booking with Quota and Capacity Management": {
+    "tc_name": "[25C] Field Service — Dynamic Travel Optimization in Booking with Quota and Capacity Management",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Dynamic Travel Optimization in Booking with Quota and Capacity Management are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Dynamic Travel Optimization in Booking with Quota and Capacity Management settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Dynamic Travel Optimization in Booking with Quota and Capacity Management configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Dynamic Travel Optimization in Booking with Quota and Capacity Management details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Dynamic Travel Optimization in Booking with Quota and Capacity Management is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Dynamic Travel Optimization in Booking with Quota and Capacity Management' workflow in Field Service as per specification."
+  },
+  "[25C] Field Service — Extended Location Privacy Configuration": {
+    "tc_name": "[25C] Field Service — Extended Location Privacy Configuration",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Extended Location Privacy Configuration are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Extended Location Privacy Configuration settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Extended Location Privacy Configuration configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Extended Location Privacy Configuration details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Extended Location Privacy Configuration is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Extended Location Privacy Configuration' workflow in Field Service as per specification."
+  },
+  "[25C] Field Service — Feature": {
+    "tc_name": "[25C] Field Service — Feature",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Feature details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Field Service as per specification."
+  },
+  "[25C] Field Service — Final Travel Allowance Support in Find Matching Resources": {
+    "tc_name": "[25C] Field Service — Final Travel Allowance Support in Find Matching Resources",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Final Travel Allowance Support in Find Matching Resources are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Resources",
+        "navigation": "Navigator > Service > Field Service > Resources",
+        "expected_result": "The Resources page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Final Travel Allowance Support in Find Matching Resources",
+        "navigation": "Navigator > Service > Field Service > Resources",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Account = 'Advanced Network Devices'",
+        "navigation": "Navigator > Service > Field Service > Resources",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Service > Field Service > Resources",
+        "expected_result": "The service work order details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Final Travel Allowance Support in Find Matching Resources information is complete and accurate",
+        "navigation": "Navigator > Service > Field Service > Resources",
+        "expected_result": "All Final Travel Allowance Support in Find Matching Resources data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Final Travel Allowance Support in Find Matching Resources' workflow in Field Service as per specification."
+  },
+  "[25C] Field Service — Form PDF File Generation": {
+    "tc_name": "[25C] Field Service — Form PDF File Generation",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Form PDF File Generation are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Form PDF File Generation",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Form PDF File Generation process/flow",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Form PDF File Generation process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Service > Field Service > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Form PDF File Generation output and downstream data",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Form PDF File Generation has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Form PDF File Generation' workflow in Field Service as per specification."
+  },
+  "[25C] Field Service — Improved Transparency in Booking Availability Timing": {
+    "tc_name": "[25C] Field Service — Improved Transparency in Booking Availability Timing",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Improved Transparency in Booking Availability Timing are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Improved Transparency in Booking Availability Timing settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Improved Transparency in Booking Availability Timing configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Improved Transparency in Booking Availability Timing details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Improved Transparency in Booking Availability Timing is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Improved Transparency in Booking Availability Timing' workflow in Field Service as per specification."
+  },
+  "[25C] Field Service — Improvements for Booking and Quota History Screens": {
+    "tc_name": "[25C] Field Service — Improvements for Booking and Quota History Screens",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Improvements for Booking and Quota History Screens are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Improvements for Booking and Quota History Screens settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Improvements for Booking and Quota History Screens configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Improvements for Booking and Quota History Screens details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Improvements for Booking and Quota History Screens is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Improvements for Booking and Quota History Screens' workflow in Field Service as per specification."
+  },
+  "[25C] Field Service — Update Asset Notes and Other Details from Asset Details Plugin": {
+    "tc_name": "[25C] Field Service — Update Asset Notes and Other Details from Asset Details Plugin",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Update Asset Notes and Other Details from Asset Details Plugin are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing service work order using filters",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the service work order name to open it",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Service Work Order details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Service Work Order is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Update Asset Notes and Other Details from Asset Details Plugin field with the new value: Advanced Network Devices",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success message: 'Service Work Order updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the service work order to verify the changes",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Update Asset Notes and Other Details from Asset Details Plugin is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Update Asset Notes and Other Details from Asset Details Plugin' workflow in Field Service as per specification."
+  },
+  "[25C] Field Service — Use a Plugin Developed in Oracle Visual Builder": {
+    "tc_name": "[25C] Field Service — Use a Plugin Developed in Oracle Visual Builder",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Use a Plugin Developed in Oracle Visual Builder are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Use a Plugin Developed in Oracle Visual Builder settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Use a Plugin Developed in Oracle Visual Builder configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Use a Plugin Developed in Oracle Visual Builder details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Use a Plugin Developed in Oracle Visual Builder is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use a Plugin Developed in Oracle Visual Builder' workflow in Field Service as per specification."
+  },
+  "[25D] Field Service — Assignment Assistant Enablement & Overnight Scheduling": {
+    "tc_name": "[25D] Field Service — Assignment Assistant Enablement & Overnight Scheduling",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Assignment Assistant Enablement & Overnight Scheduling are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Assignment Assistant Enablement & Overnight Scheduling settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Assignment Assistant Enablement & Overnight Scheduling configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Assignment Assistant Enablement & Overnight Scheduling details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Assignment Assistant Enablement & Overnight Scheduling is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Assignment Assistant Enablement & Overnight Scheduling' workflow in Field Service as per specification."
+  },
+  "[25D] Field Service — Assignment Assistant Segment Mover": {
+    "tc_name": "[25D] Field Service — Assignment Assistant Segment Mover",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Assignment Assistant Segment Mover are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Assignment Assistant Segment Mover settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Assignment Assistant Segment Mover configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Assignment Assistant Segment Mover details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Assignment Assistant Segment Mover is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Assignment Assistant Segment Mover' workflow in Field Service as per specification."
+  },
+  "[25D] Field Service — Bulk Inventory Upload - Additional Key to Identify Serialised Inventory": {
+    "tc_name": "[25D] Field Service — Bulk Inventory Upload - Additional Key to Identify Serialised Inventory",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Bulk Inventory Upload - Additional Key to Identify Serialised Inventory are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant service work order for the Bulk Inventory Upload - Additional Key to Identify Serialised Inventory test",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Service Work Order is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Bulk Inventory Upload - Additional Key to Identify Serialised Inventory action",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Bulk Inventory Upload - Additional Key to Identify Serialised Inventory process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Bulk Inventory Upload - Additional Key to Identify Serialised Inventory result in the system",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "System reflects the Bulk Inventory Upload - Additional Key to Identify Serialised Inventory changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Bulk Inventory Upload - Additional Key to Identify Serialised Inventory' workflow in Field Service as per specification."
+  },
+  "[25D] Field Service — Continuous Routing Consolidated Reporting and Overnight Scheduling": {
+    "tc_name": "[25D] Field Service — Continuous Routing Consolidated Reporting and Overnight Scheduling",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Continuous Routing Consolidated Reporting and Overnight Scheduling are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the service work orders related to Continuous Routing Consolidated Reporting and Overnight Scheduling",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Continuous Routing Consolidated Reporting and Overnight Scheduling data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Continuous Routing Consolidated Reporting and Overnight Scheduling' workflow in Field Service as per specification."
+  },
+  "[25D] Field Service — Feature": {
+    "tc_name": "[25D] Field Service — Feature",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Feature details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Field Service as per specification."
+  },
+  "[25D] Field Service — Optimized Event Generation for Indirect Activity Updates": {
+    "tc_name": "[25D] Field Service — Optimized Event Generation for Indirect Activity Updates",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Optimized Event Generation for Indirect Activity Updates are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Work Orders",
+        "navigation": "Navigator > Service > Field Service > Work Orders",
+        "expected_result": "The Work Orders page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing service work order using filters",
+        "navigation": "Navigator > Service > Field Service > Work Orders",
+        "expected_result": "The service work order is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the service work order name to open it",
+        "navigation": "Navigator > Service > Field Service > Work Orders",
+        "expected_result": "Service Work Order details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Service > Field Service > Work Orders",
+        "expected_result": "Service Work Order is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Optimized Event Generation for Indirect Activity Updates field with the new value: Advanced Network Devices",
+        "navigation": "Navigator > Service > Field Service > Work Orders",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Service > Field Service > Work Orders",
+        "expected_result": "Success message: 'Service Work Order updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the service work order to verify the changes",
+        "navigation": "Navigator > Service > Field Service > Work Orders",
+        "expected_result": "The Optimized Event Generation for Indirect Activity Updates is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Optimized Event Generation for Indirect Activity Updates' workflow in Field Service as per specification."
+  },
+  "[25D] Field Service — Resource Preferences Handling in Direct Assignment": {
+    "tc_name": "[25D] Field Service — Resource Preferences Handling in Direct Assignment",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Resource Preferences Handling in Direct Assignment are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Resources",
+        "navigation": "Navigator > Service > Field Service > Resources",
+        "expected_result": "The Resources page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service > Resources",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service > Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Resource Preferences Handling in Direct Assignment settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service > Resources",
+        "expected_result": "The Resource Preferences Handling in Direct Assignment configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service > Resources",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service > Resources",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Resource Preferences Handling in Direct Assignment details are saved correctly",
+        "navigation": "Navigator > Service > Field Service > Resources",
+        "expected_result": "All entered data is displayed accurately; Resource Preferences Handling in Direct Assignment is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Resource Preferences Handling in Direct Assignment' workflow in Field Service as per specification."
+  },
+  "[25D] Field Service — Role-Based Access to Field Service Booking APIs": {
+    "tc_name": "[25D] Field Service — Role-Based Access to Field Service Booking APIs",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Role-Based Access to Field Service Booking APIs are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Role-Based Access to Field Service Booking APIs settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Role-Based Access to Field Service Booking APIs configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Role-Based Access to Field Service Booking APIs details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Role-Based Access to Field Service Booking APIs is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Role-Based Access to Field Service Booking APIs' workflow in Field Service as per specification."
+  },
+  "[25D] Field Service — Routing Configuration Simplification": {
+    "tc_name": "[25D] Field Service — Routing Configuration Simplification",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Routing Configuration Simplification are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Routing Configuration Simplification settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Routing Configuration Simplification configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Routing Configuration Simplification details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Routing Configuration Simplification is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Routing Configuration Simplification' workflow in Field Service as per specification."
+  },
+  "[25D] Field Service — User Types Management Simplified": {
+    "tc_name": "[25D] Field Service — User Types Management Simplified",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for User Types Management Simplified are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the User Types Management Simplified settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The User Types Management Simplified configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all User Types Management Simplified details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; User Types Management Simplified is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'User Types Management Simplified' workflow in Field Service as per specification."
+  },
+  "[25D] Field Service — iOS Voice Command Collaboration": {
+    "tc_name": "[25D] Field Service — iOS Voice Command Collaboration",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for iOS Voice Command Collaboration are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the iOS Voice Command Collaboration settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The iOS Voice Command Collaboration configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all iOS Voice Command Collaboration details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; iOS Voice Command Collaboration is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'iOS Voice Command Collaboration' workflow in Field Service as per specification."
+  },
+  "[26A] Field Service — Adjustment of Map-Based Travel Estimations Based on Historical Data": {
+    "tc_name": "[26A] Field Service — Adjustment of Map-Based Travel Estimations Based on Historical Data",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Adjustment of Map-Based Travel Estimations Based on Historical Data are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Adjustment of Map-Based Travel Estimations Based on Historical Data settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Adjustment of Map-Based Travel Estimations Based on Historical Data configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Adjustment of Map-Based Travel Estimations Based on Historical Data details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Adjustment of Map-Based Travel Estimations Based on Historical Data is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Adjustment of Map-Based Travel Estimations Based on Historical Data' workflow in Field Service as per specification."
+  },
+  "[26A] Field Service — Android Auto for Mobile Workers": {
+    "tc_name": "[26A] Field Service — Android Auto for Mobile Workers",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Android Auto for Mobile Workers are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Android Auto for Mobile Workers settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Android Auto for Mobile Workers configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Android Auto for Mobile Workers details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Android Auto for Mobile Workers is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Android Auto for Mobile Workers' workflow in Field Service as per specification."
+  },
+  "[26A] Field Service — Apple CarPlay for Mobile Workers": {
+    "tc_name": "[26A] Field Service — Apple CarPlay for Mobile Workers",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Apple CarPlay for Mobile Workers are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Apple CarPlay for Mobile Workers settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Apple CarPlay for Mobile Workers configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Apple CarPlay for Mobile Workers details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Apple CarPlay for Mobile Workers is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Apple CarPlay for Mobile Workers' workflow in Field Service as per specification."
+  },
+  "[26A] Field Service — Fusion Attachments Configuration Simplified": {
+    "tc_name": "[26A] Field Service — Fusion Attachments Configuration Simplified",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Fusion Attachments Configuration Simplified are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Fusion Attachments Configuration Simplified settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Fusion Attachments Configuration Simplified configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Fusion Attachments Configuration Simplified details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Fusion Attachments Configuration Simplified is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Fusion Attachments Configuration Simplified' workflow in Field Service as per specification."
+  },
+  "[26A] Field Service — Message Scenarios Integration Event Delivery Channel": {
+    "tc_name": "[26A] Field Service — Message Scenarios Integration Event Delivery Channel",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Message Scenarios Integration Event Delivery Channel are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant service work order for the Message Scenarios Integration Event Delivery Channel test",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Service Work Order is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Message Scenarios Integration Event Delivery Channel action",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Message Scenarios Integration Event Delivery Channel process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Message Scenarios Integration Event Delivery Channel result in the system",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "System reflects the Message Scenarios Integration Event Delivery Channel changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Message Scenarios Integration Event Delivery Channel' workflow in Field Service as per specification."
+  },
+  "[26A] Field Service — Open Forms from Plugins": {
+    "tc_name": "[26A] Field Service — Open Forms from Plugins",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Open Forms from Plugins are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Open Forms from Plugins settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Open Forms from Plugins configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Open Forms from Plugins details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Open Forms from Plugins is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Open Forms from Plugins' workflow in Field Service as per specification."
+  },
+  "[26A] Field Service — Oracle Fusion Field Service-Specific Fields of User and Resource": {
+    "tc_name": "[26A] Field Service — Oracle Fusion Field Service-Specific Fields of User and Resource",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Oracle Fusion Field Service-Specific Fields of User and Resource are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Resources",
+        "navigation": "Navigator > Service > Field Service > Resources",
+        "expected_result": "The Resources page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service > Resources",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service > Resources",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Oracle Fusion Field Service-Specific Fields of User and Resource settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service > Resources",
+        "expected_result": "The Oracle Fusion Field Service-Specific Fields of User and Resource configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service > Resources",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service > Resources",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Oracle Fusion Field Service-Specific Fields of User and Resource details are saved correctly",
+        "navigation": "Navigator > Service > Field Service > Resources",
+        "expected_result": "All entered data is displayed accurately; Oracle Fusion Field Service-Specific Fields of User and Resource is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Oracle Fusion Field Service-Specific Fields of User and Resource' workflow in Field Service as per specification."
+  },
+  "[26A] Field Service — Standardized API Connectivity for Plugins": {
+    "tc_name": "[26A] Field Service — Standardized API Connectivity for Plugins",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Standardized API Connectivity for Plugins are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Standardized API Connectivity for Plugins settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Standardized API Connectivity for Plugins configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Standardized API Connectivity for Plugins details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Standardized API Connectivity for Plugins is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Standardized API Connectivity for Plugins' workflow in Field Service as per specification."
+  },
+  "[26B] Field Service — Auto Configuration of Travel Areas for Oracle Fusion Field Service": {
+    "tc_name": "[26B] Field Service — Auto Configuration of Travel Areas for Oracle Fusion Field Service",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Auto Configuration of Travel Areas for Oracle Fusion Field Service are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Auto Configuration of Travel Areas for Oracle Fusion Field Service settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Auto Configuration of Travel Areas for Oracle Fusion Field Service configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Auto Configuration of Travel Areas for Oracle Fusion Field Service details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Auto Configuration of Travel Areas for Oracle Fusion Field Service is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Auto Configuration of Travel Areas for Oracle Fusion Field Service' workflow in Field Service as per specification."
+  },
+  "[26B] Field Service — Move Capacity Categories Configuration to Quota-Capacity Workflow": {
+    "tc_name": "[26B] Field Service — Move Capacity Categories Configuration to Quota-Capacity Workflow",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Move Capacity Categories Configuration to Quota-Capacity Workflow are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Move Capacity Categories Configuration to Quota-Capacity Workflow settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Move Capacity Categories Configuration to Quota-Capacity Workflow configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Move Capacity Categories Configuration to Quota-Capacity Workflow details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Move Capacity Categories Configuration to Quota-Capacity Workflow is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Move Capacity Categories Configuration to Quota-Capacity Workflow' workflow in Field Service as per specification."
+  },
+  "[26B] Field Service — My Route Page User Experience": {
+    "tc_name": "[26B] Field Service — My Route Page User Experience",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for My Route Page User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the My Route Page User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The My Route Page User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all My Route Page User Experience details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; My Route Page User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'My Route Page User Experience' workflow in Field Service as per specification."
+  },
+  "[26B] Field Service — Role Based Access to Collaboration and Rescheduling Related APIs": {
+    "tc_name": "[26B] Field Service — Role Based Access to Collaboration and Rescheduling Related APIs",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Role Based Access to Collaboration and Rescheduling Related APIs are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Role Based Access to Collaboration and Rescheduling Related APIs settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Role Based Access to Collaboration and Rescheduling Related APIs configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Role Based Access to Collaboration and Rescheduling Related APIs details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Role Based Access to Collaboration and Rescheduling Related APIs is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Role Based Access to Collaboration and Rescheduling Related APIs' workflow in Field Service as per specification."
+  },
+  "[26B] Field Service — Routing Configuration and Reporting APIs": {
+    "tc_name": "[26B] Field Service — Routing Configuration and Reporting APIs",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Routing Configuration and Reporting APIs are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the service work orders related to Routing Configuration and Reporting APIs",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Routing Configuration and Reporting APIs data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Routing Configuration and Reporting APIs' workflow in Field Service as per specification."
+  },
+  "[26B] Field Service — Start of the Day Mobile Worker Pre-brief": {
+    "tc_name": "[26B] Field Service — Start of the Day Mobile Worker Pre-brief",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Start of the Day Mobile Worker Pre-brief are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Start of the Day Mobile Worker Pre-brief settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Start of the Day Mobile Worker Pre-brief configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Start of the Day Mobile Worker Pre-brief details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Start of the Day Mobile Worker Pre-brief is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Start of the Day Mobile Worker Pre-brief' workflow in Field Service as per specification."
+  },
+  "[26B] Field Service — Streamline Fusion Field Service API Access - No additional configuration setup": {
+    "tc_name": "[26B] Field Service — Streamline Fusion Field Service API Access - No additional configuration setup",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Streamline Fusion Field Service API Access - No additional configuration setup are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Streamline Fusion Field Service API Access - No additional configuration setup settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Streamline Fusion Field Service API Access - No additional configuration setup configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Streamline Fusion Field Service API Access - No additional configuration setup details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Streamline Fusion Field Service API Access - No additional configuration setup is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Streamline Fusion Field Service API Access - No additional configuration setup' workflow in Field Service as per specification."
+  },
+  "[26B] Field Service — Support for Allow offline sync and update activities after overnight in Plugin API": {
+    "tc_name": "[26B] Field Service — Support for Allow offline sync and update activities after overnight in Plugin API",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Support for Allow offline sync and update activities after overnight in Plugin API are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing service work order using filters",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the service work order name to open it",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Service Work Order details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Service Work Order is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Support for Allow offline sync and update activities after overnight in Plugin API field with the new value: Advanced Network Devices",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success message: 'Service Work Order updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the service work order to verify the changes",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Support for Allow offline sync and update activities after overnight in Plugin API is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Support for Allow offline sync and update activities after overnight in Plugin API' workflow in Field Service as per specification."
+  },
+  "[26C] Field Service — DKIM-compliant reply addresses in message scenario email steps": {
+    "tc_name": "[26C] Field Service — DKIM-compliant reply addresses in message scenario email steps",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for DKIM-compliant reply addresses in message scenario email steps are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the DKIM-compliant reply addresses in message scenario email steps settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The DKIM-compliant reply addresses in message scenario email steps configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all DKIM-compliant reply addresses in message scenario email steps details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; DKIM-compliant reply addresses in message scenario email steps is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'DKIM-compliant reply addresses in message scenario email steps' workflow in Field Service as per specification."
+  },
+  "[26C] Field Service — Extend Cloud Maintenance Work into Field Service Scheduling and Enablement": {
+    "tc_name": "[26C] Field Service — Extend Cloud Maintenance Work into Field Service Scheduling and Enablement",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Extend Cloud Maintenance Work into Field Service Scheduling and Enablement are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Extend Cloud Maintenance Work into Field Service Scheduling and Enablement settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Extend Cloud Maintenance Work into Field Service Scheduling and Enablement configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Extend Cloud Maintenance Work into Field Service Scheduling and Enablement details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Extend Cloud Maintenance Work into Field Service Scheduling and Enablement is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Extend Cloud Maintenance Work into Field Service Scheduling and Enablement' workflow in Field Service as per specification."
+  },
+  "[26C] Field Service — Extend Project-Based Work with Project and Task Fields in Forms": {
+    "tc_name": "[26C] Field Service — Extend Project-Based Work with Project and Task Fields in Forms",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Extend Project-Based Work with Project and Task Fields in Forms are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Extend Project-Based Work with Project and Task Fields in Forms settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Extend Project-Based Work with Project and Task Fields in Forms configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Extend Project-Based Work with Project and Task Fields in Forms details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Extend Project-Based Work with Project and Task Fields in Forms is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Extend Project-Based Work with Project and Task Fields in Forms' workflow in Field Service as per specification."
+  },
+  "[26C] Field Service — Filtering for Inventory REST API Operations": {
+    "tc_name": "[26C] Field Service — Filtering for Inventory REST API Operations",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Filtering for Inventory REST API Operations are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Filtering for Inventory REST API Operations settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Filtering for Inventory REST API Operations configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Filtering for Inventory REST API Operations details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Filtering for Inventory REST API Operations is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Filtering for Inventory REST API Operations' workflow in Field Service as per specification."
+  },
+  "[26C] Field Service — Formatted Address Field for Field Service Pages": {
+    "tc_name": "[26C] Field Service — Formatted Address Field for Field Service Pages",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Formatted Address Field for Field Service Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Formatted Address Field for Field Service Pages settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Formatted Address Field for Field Service Pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Formatted Address Field for Field Service Pages details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Formatted Address Field for Field Service Pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Formatted Address Field for Field Service Pages' workflow in Field Service as per specification."
+  },
+  "[26C] Field Service — Multi-Image Watermark": {
+    "tc_name": "[26C] Field Service — Multi-Image Watermark",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Multi-Image Watermark are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Multi-Image Watermark settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Multi-Image Watermark configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Multi-Image Watermark details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Multi-Image Watermark is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Multi-Image Watermark' workflow in Field Service as per specification."
+  },
+  "[26C] Field Service — Navigation to MyRoute from Plugins": {
+    "tc_name": "[26C] Field Service — Navigation to MyRoute from Plugins",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Navigation to MyRoute from Plugins are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Navigation to MyRoute from Plugins settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Navigation to MyRoute from Plugins configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Navigation to MyRoute from Plugins details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Navigation to MyRoute from Plugins is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Navigation to MyRoute from Plugins' workflow in Field Service as per specification."
+  },
+  "[26C] Field Service — Object Storage Attachments API": {
+    "tc_name": "[26C] Field Service — Object Storage Attachments API",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Object Storage Attachments API are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service work order",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Create Service Work Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account: Advanced Network Devices, Service Type: Installation, Scheduled Date: 01/20/2026, Technician: Service Tech",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Object Storage Attachments API settings as per 26B specifications",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Object Storage Attachments API configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success confirmation message appears: 'Service Work Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service work order in the list",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service work order and verify all Object Storage Attachments API details are saved correctly",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "All entered data is displayed accurately; Object Storage Attachments API is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Object Storage Attachments API' workflow in Field Service as per specification."
+  },
+  "[26C] Field Service — Update Crew Member Labor Time to Oracle Time & Labor using Debrief": {
+    "tc_name": "[26C] Field Service — Update Crew Member Labor Time to Oracle Time & Labor using Debrief",
+    "module": "Field Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Field Service Dispatcher' role with appropriate privileges",
+      "Master data is available: Account, Service Type",
+      "Required setups for Update Crew Member Labor Time to Oracle Time & Labor using Debrief are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Field Service Dispatcher",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Field Service",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Field Service page opens with the list of service work orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing service work order using filters",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The service work order is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the service work order name to open it",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Service Work Order details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Service Work Order is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Update Crew Member Labor Time to Oracle Time & Labor using Debrief field with the new value: Advanced Network Devices",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "Success message: 'Service Work Order updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the service work order to verify the changes",
+        "navigation": "Navigator > Service > Field Service",
+        "expected_result": "The Update Crew Member Labor Time to Oracle Time & Labor using Debrief is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Account": "Advanced Network Devices",
+      "Service Type": "Installation",
+      "Scheduled Date": "01/20/2026",
+      "Technician": "Service Tech",
+      "Priority": "High"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Update Crew Member Labor Time to Oracle Time & Labor using Debrief' workflow in Field Service as per specification."
+  }
+}

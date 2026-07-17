@@ -1,0 +1,738 @@
+{
+  "[25C] Workforce Directory — Enhanced My Activity Center and Person Activity Center": {
+    "tc_name": "[25C] Workforce Directory — Enhanced My Activity Center and Person Activity Center",
+    "module": "Workforce Directory",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced My Activity Center and Person Activity Center are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Directory",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Workforce Directory page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhanced My Activity Center and Person Activity Center settings as per 26B specifications",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Enhanced My Activity Center and Person Activity Center configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhanced My Activity Center and Person Activity Center details are saved correctly",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "All entered data is displayed accurately; Enhanced My Activity Center and Person Activity Center is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced My Activity Center and Person Activity Center' workflow in Workforce Directory as per specification."
+  },
+  "[25C] Workforce Directory — Enhanced Team Activity Center": {
+    "tc_name": "[25C] Workforce Directory — Enhanced Team Activity Center",
+    "module": "Workforce Directory",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced Team Activity Center are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Directory",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Workforce Directory page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhanced Team Activity Center settings as per 26B specifications",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Enhanced Team Activity Center configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhanced Team Activity Center details are saved correctly",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "All entered data is displayed accurately; Enhanced Team Activity Center is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Team Activity Center' workflow in Workforce Directory as per specification."
+  },
+  "[25C] Workforce Directory — Streamlined Access to My Activity Center and Team Activity Center": {
+    "tc_name": "[25C] Workforce Directory — Streamlined Access to My Activity Center and Team Activity Center",
+    "module": "Workforce Directory",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Streamlined Access to My Activity Center and Team Activity Center are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Directory",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Workforce Directory page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Streamlined Access to My Activity Center and Team Activity Center settings as per 26B specifications",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Streamlined Access to My Activity Center and Team Activity Center configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Streamlined Access to My Activity Center and Team Activity Center details are saved correctly",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "All entered data is displayed accurately; Streamlined Access to My Activity Center and Team Activity Center is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Streamlined Access to My Activity Center and Team Activity Center' workflow in Workforce Directory as per specification."
+  },
+  "[25D] Workforce Directory — Enhanced Connections": {
+    "tc_name": "[25D] Workforce Directory — Enhanced Connections",
+    "module": "Workforce Directory",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced Connections are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Directory",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Workforce Directory page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhanced Connections settings as per 26B specifications",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Enhanced Connections configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhanced Connections details are saved correctly",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "All entered data is displayed accurately; Enhanced Connections is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Connections' workflow in Workforce Directory as per specification."
+  },
+  "[26A] Workforce Directory — Enhanced Connections": {
+    "tc_name": "[26A] Workforce Directory — Enhanced Connections",
+    "module": "Workforce Directory",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced Connections are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Directory",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Workforce Directory page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhanced Connections settings as per 26B specifications",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Enhanced Connections configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhanced Connections details are saved correctly",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "All entered data is displayed accurately; Enhanced Connections is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Connections' workflow in Workforce Directory as per specification."
+  },
+  "[26B] Workforce Directory — Ability to Enable Guided Journeys for Individual Sections in Activity Centers": {
+    "tc_name": "[26B] Workforce Directory — Ability to Enable Guided Journeys for Individual Sections in Activity Centers",
+    "module": "Workforce Directory",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Ability to Enable Guided Journeys for Individual Sections in Activity Centers are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Directory",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Workforce Directory page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Ability to Enable Guided Journeys for Individual Sections in Activity Centers settings as per 26B specifications",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Ability to Enable Guided Journeys for Individual Sections in Activity Centers configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Ability to Enable Guided Journeys for Individual Sections in Activity Centers details are saved correctly",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "All entered data is displayed accurately; Ability to Enable Guided Journeys for Individual Sections in Activity Centers is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Ability to Enable Guided Journeys for Individual Sections in Activity Centers' workflow in Workforce Directory as per specification."
+  },
+  "[26B] Workforce Directory — Approval Enforcement for Connections Photo Changes": {
+    "tc_name": "[26B] Workforce Directory — Approval Enforcement for Connections Photo Changes",
+    "module": "Workforce Directory",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Approval Enforcement for Connections Photo Changes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Directory",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Workforce Directory page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Approval Enforcement for Connections Photo Changes field with the new value: Test Record 26B",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Approval Enforcement for Connections Photo Changes is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Approval Enforcement for Connections Photo Changes' workflow in Workforce Directory as per specification."
+  },
+  "[26B] Workforce Directory — Extendable Timeline in My Activity Center and Person Activity Center": {
+    "tc_name": "[26B] Workforce Directory — Extendable Timeline in My Activity Center and Person Activity Center",
+    "module": "Workforce Directory",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Extendable Timeline in My Activity Center and Person Activity Center are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Directory",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Workforce Directory page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Extendable Timeline in My Activity Center and Person Activity Center settings as per 26B specifications",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Extendable Timeline in My Activity Center and Person Activity Center configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Extendable Timeline in My Activity Center and Person Activity Center details are saved correctly",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "All entered data is displayed accurately; Extendable Timeline in My Activity Center and Person Activity Center is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Extendable Timeline in My Activity Center and Person Activity Center' workflow in Workforce Directory as per specification."
+  },
+  "[26B] Workforce Directory — Guided Journeys Configuration in Connections": {
+    "tc_name": "[26B] Workforce Directory — Guided Journeys Configuration in Connections",
+    "module": "Workforce Directory",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Guided Journeys Configuration in Connections are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Directory",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Workforce Directory page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Guided Journeys Configuration in Connections settings as per 26B specifications",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Guided Journeys Configuration in Connections configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Guided Journeys Configuration in Connections details are saved correctly",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "All entered data is displayed accurately; Guided Journeys Configuration in Connections is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Guided Journeys Configuration in Connections' workflow in Workforce Directory as per specification."
+  },
+  "[26C] Workforce Directory — Display Page Properties Conditionally in Connections": {
+    "tc_name": "[26C] Workforce Directory — Display Page Properties Conditionally in Connections",
+    "module": "Workforce Directory",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Display Page Properties Conditionally in Connections are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Directory",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Workforce Directory page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Display Page Properties Conditionally in Connections",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Display Page Properties Conditionally in Connections information is complete and accurate",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "All Display Page Properties Conditionally in Connections data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Display Page Properties Conditionally in Connections' workflow in Workforce Directory as per specification."
+  },
+  "[26C] Workforce Directory — Introducing HCM Professional Activity Center": {
+    "tc_name": "[26C] Workforce Directory — Introducing HCM Professional Activity Center",
+    "module": "Workforce Directory",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Introducing HCM Professional Activity Center are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Directory",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Workforce Directory page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Introducing HCM Professional Activity Center settings as per 26B specifications",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The Introducing HCM Professional Activity Center configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Introducing HCM Professional Activity Center details are saved correctly",
+        "navigation": "Navigator > Workforce Directory",
+        "expected_result": "All entered data is displayed accurately; Introducing HCM Professional Activity Center is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Introducing HCM Professional Activity Center' workflow in Workforce Directory as per specification."
+  }
+}

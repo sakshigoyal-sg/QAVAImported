@@ -1,0 +1,196 @@
+{
+  "kb_id": "2915f0a3",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:46:45.914726+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Global Trade Management",
+    "area": "logistics",
+    "feature_count": 16,
+    "module_count": 8
+  },
+  "summary": "Global Trade Management 26B What's New: 16 features across 8 modules. 13 require opt-in/setup.",
+  "keywords": [
+    "Global Trade Management",
+    "SCM",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "Customs Management",
+    "Fusion AI Agent Studio",
+    "Generative AI",
+    "Product Classification",
+    "REST Services"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Customs Management",
+      "module": "Customs Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Customs Management.",
+      "affected_features": [
+        "Enhancements to Tracking and Reporting of Penalty Content",
+        "AES Filing Enhancements"
+      ],
+      "key_changes": [
+        "Enhancements to Tracking and Reporting of Penalty Content",
+        "AES Filing Enhancements"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Fusion AI Agent Studio",
+      "module": "Fusion AI Agent Studio",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Fusion AI Agent Studio.",
+      "affected_features": [
+        "Fusion AI Agent Studio Support"
+      ],
+      "key_changes": [
+        "Fusion AI Agent Studio Support"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Generative AI",
+      "module": "Generative AI",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Generative AI.",
+      "affected_features": [
+        "Analyze SQL Using AI",
+        "Summarize Explain Plan Using AI"
+      ],
+      "key_changes": [
+        "Analyze SQL Using AI",
+        "Summarize Explain Plan Using AI"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Product Classification",
+      "module": "Product Classification",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Product Classification.",
+      "affected_features": [
+        "New Penalty Fields Available on Trade Program"
+      ],
+      "key_changes": [
+        "New Penalty Fields Available on Trade Program"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "REST Services",
+      "module": "REST Services",
+      "severity": "Low",
+      "severity_justification": "4 features, 4 require opt-in.",
+      "impact_description": "4 new features in REST Services.",
+      "affected_features": [
+        "Append Refobject for Ref Attr Not Ending with GID",
+        "Enable Apply Child Filter On Out JSON Profile",
+        "Enable JSON Patch Fix To Not Update XID",
+        "Enable Retrieval Of Updated Children Page Details"
+      ],
+      "key_changes": [
+        "Append Refobject for Ref Attr Not Ending with GID",
+        "Enable Apply Child Filter On Out JSON Profile",
+        "Enable JSON Patch Fix To Not Update XID",
+        "Enable Retrieval Of Updated Children Page Details"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Redwood UI",
+      "module": "Redwood UI",
+      "severity": "High",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Redwood UI.",
+      "affected_features": [
+        "Try the New Redwood Experience - Redwood for All"
+      ],
+      "key_changes": [
+        "Try the New Redwood Experience - Redwood for All"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Restricted Party Screening",
+      "module": "Restricted Party Screening",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Restricted Party Screening.",
+      "affected_features": [
+        "Enhancements to Improved Adhoc Restricted Party Screening UI"
+      ],
+      "key_changes": [
+        "Enhancements to Improved Adhoc Restricted Party Screening UI"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Trade Incentive Programs",
+      "module": "Trade Incentive Programs",
+      "severity": "Low",
+      "severity_justification": "4 features, 4 require opt-in.",
+      "impact_description": "4 new features in Trade Incentive Programs.",
+      "affected_features": [
+        "Copy Country of Origin Upon Entry to a Foreign Trade Zone",
+        "Copy Country of Origin and Values during Exit from a Foreign Trade Zone",
+        "Enhancements to Revert Entry/Exit Action",
+        "Perform Duty and Tax Calculation for Privileged Foreign or Non-privileged Foreign Zone Status"
+      ],
+      "key_changes": [
+        "Copy Country of Origin Upon Entry to a Foreign Trade Zone",
+        "Copy Country of Origin and Values during Exit from a Foreign Trade Zone",
+        "Enhancements to Revert Entry/Exit Action",
+        "Perform Duty and Tax Calculation for Privileged Foreign or Non-privileged Foreign Zone Status"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Customs Management",
+    "Fusion AI Agent Studio",
+    "Generative AI",
+    "Product Classification",
+    "REST Services",
+    "Redwood UI",
+    "Restricted Party Screening",
+    "Trade Incentive Programs"
+  ],
+  "recommended_actions": [
+    "Review Customs Management changes and run regression tests.",
+    "Review Fusion AI Agent Studio changes and run regression tests.",
+    "Review Generative AI changes and run regression tests.",
+    "Review Product Classification changes and run regression tests.",
+    "Review REST Services changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Global Trade Management 26B delivers 16 new features and enhancements across 8 functional areas. AI-driven features: 5. Features requiring opt-in or setup: 13.",
+  "ai_capabilities": [
+    "Fusion AI Agent Studio Support",
+    "Analyze SQL Using AI",
+    "Summarize Explain Plan Using AI",
+    "New Penalty Fields Available on Trade Program",
+    "Enable Retrieval Of Updated Children Page Details"
+  ]
+}

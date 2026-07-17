@@ -1,0 +1,1146 @@
+{
+  "[25C] Backlog Management — AI Agent: Supply Chain Planning Process Advisor": {
+    "tc_name": "[25C] Backlog Management — AI Agent: Supply Chain Planning Process Advisor",
+    "module": "Backlog Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Supply Chain Planning Process Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Backlog Management",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Backlog Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for AI Agent: Supply Chain Planning Process Advisor",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the AI Agent: Supply Chain Planning Process Advisor process/flow",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The AI Agent: Supply Chain Planning Process Advisor process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Backlog Management > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the AI Agent: Supply Chain Planning Process Advisor output and downstream data",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The AI Agent: Supply Chain Planning Process Advisor has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Supply Chain Planning Process Advisor' workflow in Backlog Management as per specification."
+  },
+  "[25C] Backlog Management — Redwood: Manage Resource Requirements Using a New User Experience": {
+    "tc_name": "[25C] Backlog Management — Redwood: Manage Resource Requirements Using a New User Experience",
+    "module": "Backlog Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Manage Resource Requirements Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Backlog Management",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Backlog Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Resource Requirements Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Redwood: Manage Resource Requirements Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Manage Resource Requirements Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Resource Requirements Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Resource Requirements Using a New User Experience' workflow in Backlog Management as per specification."
+  },
+  "[25C] Backlog Management — Redwood: Manage Resources Using a New User Experience": {
+    "tc_name": "[25C] Backlog Management — Redwood: Manage Resources Using a New User Experience",
+    "module": "Backlog Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Manage Resources Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Backlog Management",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Backlog Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Resources Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Redwood: Manage Resources Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Manage Resources Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Resources Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Resources Using a New User Experience' workflow in Backlog Management as per specification."
+  },
+  "[25C] Backlog Management — Redwood: Review and Update Allocations Using a New User Experience": {
+    "tc_name": "[25C] Backlog Management — Redwood: Review and Update Allocations Using a New User Experience",
+    "module": "Backlog Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Review and Update Allocations Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Backlog Management",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Backlog Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Review and Update Allocations Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Redwood: Review and Update Allocations Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Review and Update Allocations Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Review and Update Allocations Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Review and Update Allocations Using a New User Experience' workflow in Backlog Management as per specification."
+  },
+  "[25D] Backlog Management — Redwood: Add New Resources to a Simulation Set": {
+    "tc_name": "[25D] Backlog Management — Redwood: Add New Resources to a Simulation Set",
+    "module": "Backlog Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Add New Resources to a Simulation Set are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Backlog Management",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Backlog Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Add New Resources to a Simulation Set settings as per 26B specifications",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Redwood: Add New Resources to a Simulation Set configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Add New Resources to a Simulation Set details are saved correctly",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Add New Resources to a Simulation Set is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Add New Resources to a Simulation Set' workflow in Backlog Management as per specification."
+  },
+  "[25D] Backlog Management — Reschedule Sales Orders for Flow Manufacturing Items": {
+    "tc_name": "[25D] Backlog Management — Reschedule Sales Orders for Flow Manufacturing Items",
+    "module": "Backlog Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Reschedule Sales Orders for Flow Manufacturing Items are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Backlog Management",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Backlog Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Reschedule Sales Orders for Flow Manufacturing Items settings as per 26B specifications",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Reschedule Sales Orders for Flow Manufacturing Items configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Reschedule Sales Orders for Flow Manufacturing Items details are saved correctly",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All entered data is displayed accurately; Reschedule Sales Orders for Flow Manufacturing Items is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Reschedule Sales Orders for Flow Manufacturing Items' workflow in Backlog Management as per specification."
+  },
+  "[26A] Backlog Management — Redwood: Manage Backlog Planning Rules Using a New User Experience": {
+    "tc_name": "[26A] Backlog Management — Redwood: Manage Backlog Planning Rules Using a New User Experience",
+    "module": "Backlog Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Manage Backlog Planning Rules Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Backlog Management",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Backlog Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Backlog Planning Rules Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Redwood: Manage Backlog Planning Rules Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Manage Backlog Planning Rules Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Backlog Planning Rules Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Backlog Planning Rules Using a New User Experience' workflow in Backlog Management as per specification."
+  },
+  "[26A] Backlog Management — Redwood: Manage Bills of Distribution Using a New User Experience": {
+    "tc_name": "[26A] Backlog Management — Redwood: Manage Bills of Distribution Using a New User Experience",
+    "module": "Backlog Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Manage Bills of Distribution Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Backlog Management",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Backlog Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Bills of Distribution Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Redwood: Manage Bills of Distribution Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Manage Bills of Distribution Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Bills of Distribution Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Bills of Distribution Using a New User Experience' workflow in Backlog Management as per specification."
+  },
+  "[26A] Backlog Management — Redwood: Manage Deep Links to Planning Pages and Visualizations": {
+    "tc_name": "[26A] Backlog Management — Redwood: Manage Deep Links to Planning Pages and Visualizations",
+    "module": "Backlog Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Manage Deep Links to Planning Pages and Visualizations are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Backlog Management",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Backlog Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Deep Links to Planning Pages and Visualizations settings as per 26B specifications",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Redwood: Manage Deep Links to Planning Pages and Visualizations configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Manage Deep Links to Planning Pages and Visualizations details are saved correctly",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Deep Links to Planning Pages and Visualizations is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Deep Links to Planning Pages and Visualizations' workflow in Backlog Management as per specification."
+  },
+  "[26A] Backlog Management — Redwood: Manage Item Descriptive Attributes Using a New User Experience": {
+    "tc_name": "[26A] Backlog Management — Redwood: Manage Item Descriptive Attributes Using a New User Experience",
+    "module": "Backlog Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Manage Item Descriptive Attributes Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Backlog Management",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Backlog Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Item Descriptive Attributes Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Redwood: Manage Item Descriptive Attributes Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Manage Item Descriptive Attributes Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Item Descriptive Attributes Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Item Descriptive Attributes Using a New User Experience' workflow in Backlog Management as per specification."
+  },
+  "[26B] Backlog Management — Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems": {
+    "tc_name": "[26B] Backlog Management — Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems",
+    "module": "Backlog Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Backlog Management",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Backlog Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems settings as per 26B specifications",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems details are saved correctly",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All entered data is displayed accurately; Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems' workflow in Backlog Management as per specification."
+  },
+  "[26B] Backlog Management — Redwood: Collect Planning Data Using a New User Experience": {
+    "tc_name": "[26B] Backlog Management — Redwood: Collect Planning Data Using a New User Experience",
+    "module": "Backlog Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Collect Planning Data Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Backlog Management",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Backlog Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Collect Planning Data Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Redwood: Collect Planning Data Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Collect Planning Data Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Collect Planning Data Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Collect Planning Data Using a New User Experience' workflow in Backlog Management as per specification."
+  },
+  "[26B] Backlog Management — Redwood: Diagnose Scheduling Delays in Backlog Management": {
+    "tc_name": "[26B] Backlog Management — Redwood: Diagnose Scheduling Delays in Backlog Management",
+    "module": "Backlog Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Diagnose Scheduling Delays in Backlog Management are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Backlog Management",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Backlog Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Diagnose Scheduling Delays in Backlog Management settings as per 26B specifications",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Redwood: Diagnose Scheduling Delays in Backlog Management configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Diagnose Scheduling Delays in Backlog Management details are saved correctly",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Diagnose Scheduling Delays in Backlog Management is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Diagnose Scheduling Delays in Backlog Management' workflow in Backlog Management as per specification."
+  },
+  "[26B] Backlog Management — Redwood: Enable Deep Links to Source Data from Supplies and Demands Page": {
+    "tc_name": "[26B] Backlog Management — Redwood: Enable Deep Links to Source Data from Supplies and Demands Page",
+    "module": "Backlog Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Enable Deep Links to Source Data from Supplies and Demands Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Backlog Management",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Backlog Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Enable Deep Links to Source Data from Supplies and Demands Page settings as per 26B specifications",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Redwood: Enable Deep Links to Source Data from Supplies and Demands Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Enable Deep Links to Source Data from Supplies and Demands Page details are saved correctly",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Enable Deep Links to Source Data from Supplies and Demands Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Enable Deep Links to Source Data from Supplies and Demands Page' workflow in Backlog Management as per specification."
+  },
+  "[26C] Backlog Management — Redwood: Deep Links to Planning Pages and Visualizations with Context": {
+    "tc_name": "[26C] Backlog Management — Redwood: Deep Links to Planning Pages and Visualizations with Context",
+    "module": "Backlog Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Deep Links to Planning Pages and Visualizations with Context are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Backlog Management",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Backlog Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Deep Links to Planning Pages and Visualizations with Context settings as per 26B specifications",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Redwood: Deep Links to Planning Pages and Visualizations with Context configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Deep Links to Planning Pages and Visualizations with Context details are saved correctly",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Deep Links to Planning Pages and Visualizations with Context is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Deep Links to Planning Pages and Visualizations with Context' workflow in Backlog Management as per specification."
+  },
+  "[26C] Backlog Management — Redwood: Enable Wildcard Search": {
+    "tc_name": "[26C] Backlog Management — Redwood: Enable Wildcard Search",
+    "module": "Backlog Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Enable Wildcard Search are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Backlog Management",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Backlog Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: Enable Wildcard Search",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: Enable Wildcard Search information is complete and accurate",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All Redwood: Enable Wildcard Search data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Enable Wildcard Search' workflow in Backlog Management as per specification."
+  },
+  "[26C] Backlog Management — Schedule PTO Kits at Any Level of a PTO Model Configuration in Backlog Management": {
+    "tc_name": "[26C] Backlog Management — Schedule PTO Kits at Any Level of a PTO Model Configuration in Backlog Management",
+    "module": "Backlog Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Schedule PTO Kits at Any Level of a PTO Model Configuration in Backlog Management are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Backlog Management",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Backlog Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Schedule PTO Kits at Any Level of a PTO Model Configuration in Backlog Management settings as per 26B specifications",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The Schedule PTO Kits at Any Level of a PTO Model Configuration in Backlog Management configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Schedule PTO Kits at Any Level of a PTO Model Configuration in Backlog Management details are saved correctly",
+        "navigation": "Navigator > Backlog Management",
+        "expected_result": "All entered data is displayed accurately; Schedule PTO Kits at Any Level of a PTO Model Configuration in Backlog Management is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Schedule PTO Kits at Any Level of a PTO Model Configuration in Backlog Management' workflow in Backlog Management as per specification."
+  }
+}

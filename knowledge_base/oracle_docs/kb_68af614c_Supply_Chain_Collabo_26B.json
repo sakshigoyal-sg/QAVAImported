@@ -1,0 +1,34 @@
+{
+  "kb_id": "68af614c-1c40-4c1d-aafd-07c5939c612d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:44:00.905362+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:44:00.905362+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Collaboration",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faucc",
+    "guide_title": "Using Supply Chain Collaboration",
+    "chapter_title": "Overview of Supply Chain Collaboration",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/overview-of-supply-chain-collaboration.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faucc",
+    "oracle_docs",
+    "scm",
+    "supply chain collaboration"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Collaboration: Using Supply Chain Collaboration. Chapter: Overview of Supply Chain Collaboration. Sections: . Oracle Supply Chain Collaboration is a collaboration platform that manages cross-company planning and execution processes for Oracle Fusion Cloud Supply Chain & Manufacturing. You use Supply Chain Collaboration with Oracle SCM Cloud Services to get timely updates from your key suppliers and contract manufacturers on important supply chain decisions. Supply Chain Collaboration supports the following\nprocesses: Supply collaboration to collaborate on order forecasts with tier 1 and tier 2 suppliers. The supply chain planners publish order forecasts to suppliers. The suppliers can view and analyze the order forecasts and commit to supply the requested item quantities over the planning horizon. The collaboration planners can review and adjust the supplier's commits if necessary. The commits flow to Oracle Planning Central or Oracle Supply Planning, where they're used as supplier capacity. Contract manufacturing collaboration to share supplier's (contract manufacturer's) production progress. The suppliers can also view previously submitted updates for their projects. Once uploaded, production reports are automatically submitted to Oracle Fusion Cloud Manufacturing, and the completion status and materials usage status of the contract manufacturing work order is updated. Vendor-managed inventory (VMI) enables the supplier to manage items that are located at the buyer's location. You can share on-hand quantities with the supplier, establish minimum and maximum inventory thresholds, and alert the supplier to items requiring replenishment. Suppliers can initiate the replenishment process, which can then be automated by the enterprise using Oracle Fusion Cloud Procurement. Business to Business (B2B) message\nmonitoring to see the number of failed or undelivered messages. You\ncan monitor messages for all processes, including order-to-cash and\nsource-to-settle. The administrators can investigate the details and\nreprocess the failed messages when appropriate.",
+  "chapter_title": "Overview of Supply Chain Collaboration",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/overview-of-supply-chain-collaboration.html",
+  "guide_title": "Using Supply Chain Collaboration",
+  "product": "Supply Chain Collaboration",
+  "pillar": "SCM"
+}

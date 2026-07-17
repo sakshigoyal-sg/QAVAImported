@@ -1,0 +1,1866 @@
+{
+  "[25C] Service Center — Analyze Work Orders and SLA Milestones by Service Profiles": {
+    "tc_name": "[25C] Service Center — Analyze Work Orders and SLA Milestones by Service Profiles",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Analyze Work Orders and SLA Milestones by Service Profiles are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Analyze Work Orders and SLA Milestones by Service Profiles settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Analyze Work Orders and SLA Milestones by Service Profiles configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Analyze Work Orders and SLA Milestones by Service Profiles details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Analyze Work Orders and SLA Milestones by Service Profiles is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Analyze Work Orders and SLA Milestones by Service Profiles' workflow in Service Center as per specification."
+  },
+  "[25C] Service Center — Contact selection when multiple matching records are found": {
+    "tc_name": "[25C] Service Center — Contact selection when multiple matching records are found",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Contact selection when multiple matching records are found are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Contact selection when multiple matching records are found settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Contact selection when multiple matching records are found configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Contact selection when multiple matching records are found details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Contact selection when multiple matching records are found is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Contact selection when multiple matching records are found' workflow in Service Center as per specification."
+  },
+  "[25C] Service Center — Creation of a Service Request or other Business Object from a Chat or Call": {
+    "tc_name": "[25C] Service Center — Creation of a Service Request or other Business Object from a Chat or Call",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Creation of a Service Request or other Business Object from a Chat or Call are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Creation of a Service Request or other Business Object from a Chat or Call settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Creation of a Service Request or other Business Object from a Chat or Call configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Creation of a Service Request or other Business Object from a Chat or Call details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Creation of a Service Request or other Business Object from a Chat or Call is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Creation of a Service Request or other Business Object from a Chat or Call' workflow in Service Center as per specification."
+  },
+  "[25C] Service Center — Extract chat data via BI Cloud Connector": {
+    "tc_name": "[25C] Service Center — Extract chat data via BI Cloud Connector",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Extract chat data via BI Cloud Connector are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to Extract chat data via BI Cloud Connector",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Extract chat data via BI Cloud Connector data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Extract chat data via BI Cloud Connector' workflow in Service Center as per specification."
+  },
+  "[25C] Service Center — Feature": {
+    "tc_name": "[25C] Service Center — Feature",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Feature details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Service Center as per specification."
+  },
+  "[25C] Service Center — Install Base Asset Extensibility in Subject Areas": {
+    "tc_name": "[25C] Service Center — Install Base Asset Extensibility in Subject Areas",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Install Base Asset Extensibility in Subject Areas are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Install Base Asset Extensibility in Subject Areas settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Install Base Asset Extensibility in Subject Areas configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Install Base Asset Extensibility in Subject Areas details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Install Base Asset Extensibility in Subject Areas is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Install Base Asset Extensibility in Subject Areas' workflow in Service Center as per specification."
+  },
+  "[25C] Service Center — Measure service performance based on your company's work calendar": {
+    "tc_name": "[25C] Service Center — Measure service performance based on your company's work calendar",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Measure service performance based on your company's work calendar are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Measure service performance based on your company's work calendar settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Measure service performance based on your company's work calendar configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Measure service performance based on your company's work calendar details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Measure service performance based on your company's work calendar is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Measure service performance based on your company's work calendar' workflow in Service Center as per specification."
+  },
+  "[25C] Service Center — Render chat and phone call panels in the UI pages based on custom objects": {
+    "tc_name": "[25C] Service Center — Render chat and phone call panels in the UI pages based on custom objects",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Render chat and phone call panels in the UI pages based on custom objects are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Render chat and phone call panels in the UI pages based on custom objects settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Render chat and phone call panels in the UI pages based on custom objects configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Render chat and phone call panels in the UI pages based on custom objects details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Render chat and phone call panels in the UI pages based on custom objects is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Render chat and phone call panels in the UI pages based on custom objects' workflow in Service Center as per specification."
+  },
+  "[25C] Service Center — Supervisor Dashboard for Queue & Agent Performance": {
+    "tc_name": "[25C] Service Center — Supervisor Dashboard for Queue & Agent Performance",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Supervisor Dashboard for Queue & Agent Performance are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Supervisor Dashboard for Queue & Agent Performance settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Supervisor Dashboard for Queue & Agent Performance configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Supervisor Dashboard for Queue & Agent Performance details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Supervisor Dashboard for Queue & Agent Performance is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Supervisor Dashboard for Queue & Agent Performance' workflow in Service Center as per specification."
+  },
+  "[25C] Service Center — Supervisor Monitoring, Coaching, and Assist": {
+    "tc_name": "[25C] Service Center — Supervisor Monitoring, Coaching, and Assist",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Supervisor Monitoring, Coaching, and Assist are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Supervisor Monitoring, Coaching, and Assist settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Supervisor Monitoring, Coaching, and Assist configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Supervisor Monitoring, Coaching, and Assist details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Supervisor Monitoring, Coaching, and Assist is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Supervisor Monitoring, Coaching, and Assist' workflow in Service Center as per specification."
+  },
+  "[25C] Service Center — Support Outbound Dialing initiated from the media toolbar": {
+    "tc_name": "[25C] Service Center — Support Outbound Dialing initiated from the media toolbar",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Support Outbound Dialing initiated from the media toolbar are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Support Outbound Dialing initiated from the media toolbar settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Support Outbound Dialing initiated from the media toolbar configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Support Outbound Dialing initiated from the media toolbar details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Support Outbound Dialing initiated from the media toolbar is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Support Outbound Dialing initiated from the media toolbar' workflow in Service Center as per specification."
+  },
+  "[25D] Service Center — Improved navigation support from infolets on KPI and custom dashboards": {
+    "tc_name": "[25D] Service Center — Improved navigation support from infolets on KPI and custom dashboards",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Improved navigation support from infolets on KPI and custom dashboards are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Improved navigation support from infolets on KPI and custom dashboards settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Improved navigation support from infolets on KPI and custom dashboards configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Improved navigation support from infolets on KPI and custom dashboards details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Improved navigation support from infolets on KPI and custom dashboards is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Improved navigation support from infolets on KPI and custom dashboards' workflow in Service Center as per specification."
+  },
+  "[25D] Service Center — Support personalization of Service Overview KPI Dashboard": {
+    "tc_name": "[25D] Service Center — Support personalization of Service Overview KPI Dashboard",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Support personalization of Service Overview KPI Dashboard are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Support personalization of Service Overview KPI Dashboard",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Support personalization of Service Overview KPI Dashboard information is complete and accurate",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All Support personalization of Service Overview KPI Dashboard data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Support personalization of Service Overview KPI Dashboard' workflow in Service Center as per specification."
+  },
+  "[25D] Service Center — Timed Wrap Up Feature": {
+    "tc_name": "[25D] Service Center — Timed Wrap Up Feature",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Timed Wrap Up Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Timed Wrap Up Feature settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Timed Wrap Up Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Timed Wrap Up Feature details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Timed Wrap Up Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Timed Wrap Up Feature' workflow in Service Center as per specification."
+  },
+  "[26A] Service Center — Automatically Flag Email Bounces or Out of Office Emails for Service Requests": {
+    "tc_name": "[26A] Service Center — Automatically Flag Email Bounces or Out of Office Emails for Service Requests",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Automatically Flag Email Bounces or Out of Office Emails for Service Requests are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Automatically Flag Email Bounces or Out of Office Emails for Service Requests settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Automatically Flag Email Bounces or Out of Office Emails for Service Requests configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Automatically Flag Email Bounces or Out of Office Emails for Service Requests details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Automatically Flag Email Bounces or Out of Office Emails for Service Requests is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Automatically Flag Email Bounces or Out of Office Emails for Service Requests' workflow in Service Center as per specification."
+  },
+  "[26A] Service Center — Custom Smart Actions for Service Contact Page": {
+    "tc_name": "[26A] Service Center — Custom Smart Actions for Service Contact Page",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Custom Smart Actions for Service Contact Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Custom Smart Actions for Service Contact Page settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Custom Smart Actions for Service Contact Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Custom Smart Actions for Service Contact Page details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Custom Smart Actions for Service Contact Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Custom Smart Actions for Service Contact Page' workflow in Service Center as per specification."
+  },
+  "[26A] Service Center — Customizable Columns in the âMy Open Service Requestsâ Dashboard on the Service Home Page": {
+    "tc_name": "[26A] Service Center — Customizable Columns in the âMy Open Service Requestsâ Dashboard on the Service Home Page",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Customizable Columns in the âMy Open Service Requestsâ Dashboard on the Service Home Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Customizable Columns in the âMy Open Service Requestsâ Dashboard on the Service Home Page settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Customizable Columns in the âMy Open Service Requestsâ Dashboard on the Service Home Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Customizable Columns in the âMy Open Service Requestsâ Dashboard on the Service Home Page details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Customizable Columns in the âMy Open Service Requestsâ Dashboard on the Service Home Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Customizable Columns in the âMy Open Service Requestsâ Dashboard on the Service Home Page' workflow in Service Center as per specification."
+  },
+  "[26A] Service Center — Define a Dynamic Link in an Email Notification that Navigates to Either Redwood or Classic UI Based on User Privileges": {
+    "tc_name": "[26A] Service Center — Define a Dynamic Link in an Email Notification that Navigates to Either Redwood or Classic UI Based on User Privileges",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Define a Dynamic Link in an Email Notification that Navigates to Either Redwood or Classic UI Based on User Privileges are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Define a Dynamic Link in an Email Notification that Navigates to Either Redwood or Classic UI Based on User Privileges settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Define a Dynamic Link in an Email Notification that Navigates to Either Redwood or Classic UI Based on User Privileges configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Define a Dynamic Link in an Email Notification that Navigates to Either Redwood or Classic UI Based on User Privileges details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Define a Dynamic Link in an Email Notification that Navigates to Either Redwood or Classic UI Based on User Privileges is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Define a Dynamic Link in an Email Notification that Navigates to Either Redwood or Classic UI Based on User Privileges' workflow in Service Center as per specification."
+  },
+  "[26B] Service Center — A standalone duty role for accessing Interactions": {
+    "tc_name": "[26B] Service Center — A standalone duty role for accessing Interactions",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for A standalone duty role for accessing Interactions are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the A standalone duty role for accessing Interactions settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The A standalone duty role for accessing Interactions configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all A standalone duty role for accessing Interactions details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; A standalone duty role for accessing Interactions is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'A standalone duty role for accessing Interactions' workflow in Service Center as per specification."
+  },
+  "[26B] Service Center — AI Usage, Effectiveness and Engagement Reports": {
+    "tc_name": "[26B] Service Center — AI Usage, Effectiveness and Engagement Reports",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Usage, Effectiveness and Engagement Reports are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to AI Usage, Effectiveness and Engagement Reports",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify AI Usage, Effectiveness and Engagement Reports data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Usage, Effectiveness and Engagement Reports' workflow in Service Center as per specification."
+  },
+  "[26B] Service Center — Automatically Respond to New Inbound Email Requests": {
+    "tc_name": "[26B] Service Center — Automatically Respond to New Inbound Email Requests",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Automatically Respond to New Inbound Email Requests are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Automatically Respond to New Inbound Email Requests settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Automatically Respond to New Inbound Email Requests configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Automatically Respond to New Inbound Email Requests details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Automatically Respond to New Inbound Email Requests is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Automatically Respond to New Inbound Email Requests' workflow in Service Center as per specification."
+  },
+  "[26B] Service Center — Notification Assistant available as a Workflow Agent": {
+    "tc_name": "[26B] Service Center — Notification Assistant available as a Workflow Agent",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Notification Assistant available as a Workflow Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Notification Assistant available as a Workflow Agent settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Notification Assistant available as a Workflow Agent configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Notification Assistant available as a Workflow Agent details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Notification Assistant available as a Workflow Agent is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Notification Assistant available as a Workflow Agent' workflow in Service Center as per specification."
+  },
+  "[26B] Service Center — REMINDER - END OF LIFE NOTICE: Classic Sales and Service Experience in Fusion": {
+    "tc_name": "[26B] Service Center — REMINDER - END OF LIFE NOTICE: Classic Sales and Service Experience in Fusion",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for REMINDER - END OF LIFE NOTICE: Classic Sales and Service Experience in Fusion are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the REMINDER - END OF LIFE NOTICE: Classic Sales and Service Experience in Fusion settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The REMINDER - END OF LIFE NOTICE: Classic Sales and Service Experience in Fusion configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all REMINDER - END OF LIFE NOTICE: Classic Sales and Service Experience in Fusion details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; REMINDER - END OF LIFE NOTICE: Classic Sales and Service Experience in Fusion is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'REMINDER - END OF LIFE NOTICE: Classic Sales and Service Experience in Fusion' workflow in Service Center as per specification."
+  },
+  "[26B] Service Center — Store the problem and solution for each chat": {
+    "tc_name": "[26B] Service Center — Store the problem and solution for each chat",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Store the problem and solution for each chat are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Store the problem and solution for each chat settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Store the problem and solution for each chat configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Store the problem and solution for each chat details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Store the problem and solution for each chat is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Store the problem and solution for each chat' workflow in Service Center as per specification."
+  },
+  "[26C] Service Center — AI Service Request Assistant for Chat and Voice": {
+    "tc_name": "[26C] Service Center — AI Service Request Assistant for Chat and Voice",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Service Request Assistant for Chat and Voice are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Service Request Assistant for Chat and Voice settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The AI Service Request Assistant for Chat and Voice configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Service Request Assistant for Chat and Voice details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; AI Service Request Assistant for Chat and Voice is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Service Request Assistant for Chat and Voice' workflow in Service Center as per specification."
+  },
+  "[26C] Service Center — Automatically create a Contact from inbound email": {
+    "tc_name": "[26C] Service Center — Automatically create a Contact from inbound email",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Automatically create a Contact from inbound email are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Automatically create a Contact from inbound email settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Automatically create a Contact from inbound email configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Automatically create a Contact from inbound email details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Automatically create a Contact from inbound email is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Automatically create a Contact from inbound email' workflow in Service Center as per specification."
+  },
+  "[26C] Service Center — Duplicate Contact Detection": {
+    "tc_name": "[26C] Service Center — Duplicate Contact Detection",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Duplicate Contact Detection are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Service Center page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Duplicate Contact Detection settings as per 26B specifications",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The Duplicate Contact Detection configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Duplicate Contact Detection details are saved correctly",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All entered data is displayed accurately; Duplicate Contact Detection is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Duplicate Contact Detection' workflow in Service Center as per specification."
+  },
+  "[26C] Service Center — New Admin Page to Review Inbound Email Messages": {
+    "tc_name": "[26C] Service Center — New Admin Page to Review Inbound Email Messages",
+    "module": "Service Center",
+    "release": "26B",
+    "scenario_type": "boundary",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Boundary values for New Admin Page to Review Inbound Email Messages are documented from Oracle 26B specification",
+      "A test record or environment is available for boundary testing"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Login successful; home page loads"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Navigator > Service Center",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Service Center page opens"
+      },
+      {
+        "step_no": 3,
+        "action": "Open the record form to test boundary conditions for New Admin Page to Review Inbound Email Messages",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "Record form is open"
+      },
+      {
+        "step_no": 4,
+        "action": "Test with MINIMUM boundary value (e.g., 0, 1, empty string at minimum length)",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "System either accepts the minimum value or shows an appropriate message"
+      },
+      {
+        "step_no": 5,
+        "action": "Test with MAXIMUM boundary value (e.g., 999999999, maximum character length)",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "System either accepts the maximum value or shows a limit-exceeded message"
+      },
+      {
+        "step_no": 6,
+        "action": "Test with a value exactly at the boundary limit",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "System handles the boundary value correctly per Oracle Fusion 26B specification"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the New Admin Page to Review Inbound Email Messages behavior at each boundary point and document results",
+        "navigation": "Navigator > Service Center",
+        "expected_result": "All boundary conditions are handled correctly; no system errors or unexpected behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026",
+      "Boundary Type": "Min/Max",
+      "Test Note": "Test at exact boundary limits for New Admin Page to Review Inbound Email Messages"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'New Admin Page to Review Inbound Email Messages' boundary condition in Service Center as per specification."
+  }
+}

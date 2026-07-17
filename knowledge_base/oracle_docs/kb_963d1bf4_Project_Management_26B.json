@@ -1,0 +1,37 @@
+{
+  "kb_id": "963d1bf4-0ced-417f-aea4-a42274bcbe95",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:02.685026+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:02.685026+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "fapfm",
+    "guide_title": "Getting Started with Your Project Management Implementation",
+    "chapter_title": "Workflows in Oracle Project Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/workflows-in-oracle-project-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fapfm",
+    "oracle_docs",
+    "project management",
+    "project portfolio management cloud workflows",
+    "project-related workflows in other oracle cloud applications",
+    "projects",
+    "what's a workflow?"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Getting Started with Your Project Management Implementation. Chapter: Workflows in Oracle Project Management. Sections: What's a workflow?, Project Portfolio Management Cloud Workflows, Project-Related Workflows in Other Oracle Cloud Applications. This topic introduces workflows and explains how you can implement workflows in Oracle Project Portfolio Management Cloud to simplify and optimize complex processes. What's a workflow? One of the chief goals of software is to simplify workflows. Coupled with automation and intelligent routing, software becomes a powerful tool for simplifying lives. But what's a workflow? A workflow is a sequence of tasks, designed to accomplish a specific result. Workflows simplify complex processes, breaking them down into smaller, simpler tasks that can be accomplished with relative ease. Some workflow tasks are one-person activities; others may require multiple persons working together, or in parallel. If team members in a workflow complete their assigned tasks at the right time, the workflow should reliably deliver the expected result. Workflows can be implemented as processes and procedures in teams, where they help streamline operation. Implemented as software, however, workflows move faster, become more reliable, and handle a sizeable percentage of tasks without human intervention. For example: If the user requesting a cost adjustment has the privilege required to approve cost adjustments, the application can be configured to skip the entire workflow and automatically approve the adjustment. On the other hand, if your organization mandates some oversight to cost adjustments, the same workflow can be configured to skip all intermediate approval tasks and directly route the adjustment request to someone who leads financial management for that project. Project Portfolio Management Cloud Workflows The following tables list out some of the key workflows in Oracle Project Portfolio Management Cloud. The first table lists out those workflows that are available in Project Financial Management. The second table lists out those workflows that are available in Project Execution Management. The third table lists out those workflows that are available in both Project Financial Management and Project Execution Management. You can access all of these workflows using the Task Configuration page in BPM Worklist. For information on how to access BPM Worklist and search for workflows, see Search for Workflow Tasks to Configure in the Implementing Applications guide. Note: Apart from the PPM workflows in the table below, there are project-related approval workflows, such as approval of project-related AP invoices, project contracts (for billing), project time cards, and so on, in other subledger applications. You can find guidance on these workflows in documentation associated with the application to which they belong. The section below the table lists out these workflows and tells you where you can find them. Workflows Available in Project Financial Management Workflow Name - BPM Task Name Workflow Trigger and Description Supported in Transaction Console? Dependent on Configuration? Workflow Modifications and Notification Customizations Supported View History Available? Proj",
+  "chapter_title": "Workflows in Oracle Project Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/workflows-in-oracle-project-management.html",
+  "guide_title": "Getting Started with Your Project Management Implementation",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

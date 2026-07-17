@@ -1,0 +1,348 @@
+{
+  "kb_id": "0ad02f5d",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:42:44.088284+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Inventory Management",
+    "area": "scm",
+    "feature_count": 56,
+    "module_count": 13
+  },
+  "summary": "Inventory Management 26A What's New: 56 features across 13 modules. 35 require opt-in/setup.",
+  "keywords": [
+    "Inventory Management",
+    "SCM",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Advanced Inventory Management",
+    "Collaboration Messaging Framework",
+    "Cost Management",
+    "Fiscal Document Capture",
+    "Inventory Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Advanced Inventory Management",
+      "module": "Advanced Inventory Management",
+      "severity": "Low",
+      "severity_justification": "4 features, 4 require opt-in.",
+      "impact_description": "4 new features in Advanced Inventory Management.",
+      "affected_features": [
+        "AI Agent: Inventory Tasking Assistant",
+        "Redwood: Allocate Picks to License Plate Numbers",
+        "Redwood: Assign On-Shift Employees to Tasks",
+        "Redwood: View License Plate Number in Electronic Records"
+      ],
+      "key_changes": [
+        "AI Agent: Inventory Tasking Assistant",
+        "Redwood: Allocate Picks to License Plate Numbers",
+        "Redwood: Assign On-Shift Employees to Tasks",
+        "Redwood: View License Plate Number in Electronic Records"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Collaboration Messaging Framework",
+      "module": "Collaboration Messaging Framework",
+      "severity": "Low",
+      "severity_justification": "5 features, 5 require opt-in.",
+      "impact_description": "5 new features in Collaboration Messaging Framework.",
+      "affected_features": [
+        "AI Agent: B2B Message Processor - Analyze Additional Document Types",
+        "Manage B2B Cross-References",
+        "Redwood: Eliminate Customer Setup for Order to Cash Messaging",
+        "Redwood: Use a Redesigned Collaboration Messaging Landing Page",
+        "Retransmit Unsuccessful Purchase Orders in Bulk"
+      ],
+      "key_changes": [
+        "AI Agent: B2B Message Processor - Analyze Additional Document Types",
+        "Manage B2B Cross-References",
+        "Redwood: Eliminate Customer Setup for Order to Cash Messaging",
+        "Redwood: Use a Redesigned Collaboration Messaging Landing Page",
+        "Retransmit Unsuccessful Purchase Orders in Bulk"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Cost Management",
+      "module": "Cost Management",
+      "severity": "Low",
+      "severity_justification": "8 features, 4 require opt-in.",
+      "impact_description": "8 new features in Cost Management.",
+      "affected_features": [
+        "AI Agent: Maintenance Work Order Cost Estimation Advisor",
+        "Apply Project Identifiers and Asset Categories from Physical Organizations in Drop Shipment Flows",
+        "Calculate and Track Product Costs when Using an Ingredient Multiple Times in a Work Order Operation",
+        "Propagate Cost Changes for Cost-Based Transfers in Actual Cost",
+        "Account Process Manufacturing Work Orders with Calculated Batch Quantities",
+        "Calculate Product Completion Cost for Same Output Completed on Multiple Operations",
+        "Cost Receipts with Lot and Serial Numbers at Receiving Only",
+        "Selected Cost Management Bug Fixes in This Update"
+      ],
+      "key_changes": [
+        "AI Agent: Maintenance Work Order Cost Estimation Advisor",
+        "Apply Project Identifiers and Asset Categories from Physical Organizations in Drop Shipment Flows",
+        "Calculate and Track Product Costs when Using an Ingredient Multiple Times in a Work Order Operation",
+        "Propagate Cost Changes for Cost-Based Transfers in Actual Cost",
+        "Account Process Manufacturing Work Orders with Calculated Batch Quantities",
+        "Calculate Product Completion Cost for Same Output Completed on Multiple Operations",
+        "Cost Receipts with Lot and Serial Numbers at Receiving Only",
+        "Selected Cost Management Bug Fixes in This Update"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Fiscal Document Capture",
+      "module": "Fiscal Document Capture",
+      "severity": "Low",
+      "severity_justification": "4 features, 1 require opt-in.",
+      "impact_description": "4 new features in Fiscal Document Capture.",
+      "affected_features": [
+        "Use Receipt Creation Date as Acknowledged Date for Fiscal Documents",
+        "Associate Supplier Sites Configured as Bill-To and Ship-To for Fiscal Document Processing",
+        "Record Original Transfer Order Fiscal Document in Return Transfers",
+        "Use Additional CFOP Codes for Bookkeeping Issued by Buyer"
+      ],
+      "key_changes": [
+        "Use Receipt Creation Date as Acknowledged Date for Fiscal Documents",
+        "Associate Supplier Sites Configured as Bill-To and Ship-To for Fiscal Document Processing",
+        "Record Original Transfer Order Fiscal Document in Return Transfers",
+        "Use Additional CFOP Codes for Bookkeeping Issued by Buyer"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Inventory Management",
+      "module": "Inventory Management",
+      "severity": "High",
+      "severity_justification": "13 features, 10 require opt-in.",
+      "impact_description": "13 new features in Inventory Management.",
+      "affected_features": [
+        "AI Agent: Cycle Count Analysis Advisor",
+        "AI Agent: Inventory Aging Advisor",
+        "AI Agent: Inventory Reservation Assistant",
+        "AI Agent: Stock Location Advisor",
+        "Redwood: Count Lot and Serial Numbers in a Quantity-Tracked PAR Location",
+        "Redwood: Release Pick Waves by Sales Order Type",
+        "Redwood: Review Min-Max Quantities and PAR Levels Before Updating Current Values",
+        "Redwood: Use Alternate Language Translations for Subinventories and Zones",
+        "Redwood: Use Lot-Specific Unit of Measure Conversions",
+        "Redwood: View Shortages and Stockouts for Kanban Locations on the Item Shortages Page"
+      ],
+      "key_changes": [
+        "AI Agent: Cycle Count Analysis Advisor",
+        "AI Agent: Inventory Aging Advisor",
+        "AI Agent: Inventory Reservation Assistant",
+        "AI Agent: Stock Location Advisor",
+        "Redwood: Count Lot and Serial Numbers in a Quantity-Tracked PAR Location",
+        "Redwood: Release Pick Waves by Sales Order Type",
+        "Redwood: Review Min-Max Quantities and PAR Levels Before Updating Current Values",
+        "Redwood: Use Alternate Language Translations for Subinventories and Zones",
+        "Redwood: Use Lot-Specific Unit of Measure Conversions",
+        "Redwood: View Shortages and Stockouts for Kanban Locations on the Item Shortages Page",
+        "Redwood: Purge Cycle Count Schedules for a Specific Cycle Count",
+        "Redwood: Use Document Output Preferences for Label Printing",
+        "Redwood: View Item Description on the Item Quantities Page"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 10
+    },
+    {
+      "module_name": "Landed Cost Management",
+      "module": "Landed Cost Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Landed Cost Management.",
+      "affected_features": [
+        "AI Agent: Landed Cost Estimation Advisor"
+      ],
+      "key_changes": [
+        "AI Agent: Landed Cost Estimation Advisor"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Product Recall Management",
+      "module": "Product Recall Management",
+      "severity": "Low",
+      "severity_justification": "5 features, 2 require opt-in.",
+      "impact_description": "5 new features in Product Recall Management.",
+      "affected_features": [
+        "AI Agent: Recalls Curation Assistant",
+        "Automatically Close In-Transit Bypass Tasks When Sending Notifications",
+        "Derive Containment Task Owners on the Recall Tasks and Send Notifications",
+        "Assign Tasks to Requesters for Non-inventory Orders in the Bypass Count Tasks Workflow",
+        "Trace Par Locations Based on Item Subinventory Associations"
+      ],
+      "key_changes": [
+        "AI Agent: Recalls Curation Assistant",
+        "Automatically Close In-Transit Bypass Tasks When Sending Notifications",
+        "Derive Containment Task Owners on the Recall Tasks and Send Notifications",
+        "Assign Tasks to Requesters for Non-inventory Orders in the Bypass Count Tasks Workflow",
+        "Trace Par Locations Based on Item Subinventory Associations"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Receipt Accounting",
+      "module": "Receipt Accounting",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Receipt Accounting.",
+      "affected_features": [
+        "AI Agent: Supplier Accruals Assistant",
+        "Use the Bill-to BU from the Consigned PO During Ownership Change"
+      ],
+      "key_changes": [
+        "AI Agent: Supplier Accruals Assistant",
+        "Use the Bill-to BU from the Consigned PO During Ownership Change"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Receiving",
+      "module": "Receiving",
+      "severity": "High",
+      "severity_justification": "4 features, 3 require opt-in.",
+      "impact_description": "4 new features in Receiving.",
+      "affected_features": [
+        "AI Agent: Receipt Creation Assistant",
+        "Redwood: Capture Lot and Serial Numbers During Receiving Only",
+        "Redwood: Use Additional Capabilities for Receipt Delivery Carts",
+        "Redwood: Configure Document Output Preferences for Receiving Documents"
+      ],
+      "key_changes": [
+        "AI Agent: Receipt Creation Assistant",
+        "Redwood: Capture Lot and Serial Numbers During Receiving Only",
+        "Redwood: Use Additional Capabilities for Receipt Delivery Carts",
+        "Redwood: Configure Document Output Preferences for Receiving Documents"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "SCM Common Components",
+      "module": "SCM Common Components",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in SCM Common Components.",
+      "affected_features": [
+        "AI Agent: Inventory Organization Update Assistant",
+        "Redwood: Extract Application Data from a Read-Optimized Data Store Using a Redwood Page"
+      ],
+      "key_changes": [
+        "AI Agent: Inventory Organization Update Assistant",
+        "Redwood: Extract Application Data from a Read-Optimized Data Store Using a Redwood Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Shipping",
+      "module": "Shipping",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Shipping.",
+      "affected_features": [
+        "AI Agent: Fulfillment Processing Assistant - Use Additional Picking and Shipping Logic"
+      ],
+      "key_changes": [
+        "AI Agent: Fulfillment Processing Assistant - Use Additional Picking and Shipping Logic"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Supply Chain Financial Orchestration",
+      "module": "Supply Chain Financial Orchestration",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Supply Chain Financial Orchestration.",
+      "affected_features": [
+        "Orchestrate Intercompany Drop Shipments With Hybrid Item Models",
+        "Use Intercompany Accrual Charge Account From Receipt Accounting in Payables Invoice"
+      ],
+      "key_changes": [
+        "Orchestrate Intercompany Drop Shipments With Hybrid Item Models",
+        "Use Intercompany Accrual Charge Account From Receipt Accounting in Payables Invoice"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "5 features, 2 require opt-in.",
+      "impact_description": "5 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Use Direct Integrations Between Supply Chain Orchestration and Inventory",
+        "Use Direct Integrations Between Supply Chain Orchestration and Manufacturing",
+        "Create Intraorganization Transfer Requests Without Selecting Source Subinventory",
+        "Delete Temporary Data Created When Exploding Configured Items",
+        "Read Subinventory Descriptions in Your Language"
+      ],
+      "key_changes": [
+        "Use Direct Integrations Between Supply Chain Orchestration and Inventory",
+        "Use Direct Integrations Between Supply Chain Orchestration and Manufacturing",
+        "Create Intraorganization Transfer Requests Without Selecting Source Subinventory",
+        "Delete Temporary Data Created When Exploding Configured Items",
+        "Read Subinventory Descriptions in Your Language"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Advanced Inventory Management",
+    "Collaboration Messaging Framework",
+    "Cost Management",
+    "Fiscal Document Capture",
+    "Inventory Management",
+    "Landed Cost Management",
+    "Product Recall Management",
+    "Receipt Accounting",
+    "Receiving",
+    "SCM Common Components",
+    "Shipping",
+    "Supply Chain Financial Orchestration",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Advanced Inventory Management changes and run regression tests.",
+    "Review Collaboration Messaging Framework changes and run regression tests.",
+    "Review Cost Management changes and run regression tests.",
+    "Review Fiscal Document Capture changes and run regression tests.",
+    "Review Inventory Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Inventory Management 26A delivers 56 new features and enhancements across 13 functional areas. AI-driven features: 16. Features requiring opt-in or setup: 35.",
+  "ai_capabilities": [
+    "AI Agent: Inventory Tasking Assistant",
+    "AI Agent: B2B Message Processor - Analyze Additional Document Types",
+    "AI Agent: Maintenance Work Order Cost Estimation Advisor",
+    "AI Agent: Cycle Count Analysis Advisor",
+    "AI Agent: Inventory Aging Advisor",
+    "AI Agent: Inventory Reservation Assistant",
+    "AI Agent: Stock Location Advisor",
+    "AI Agent: Landed Cost Estimation Advisor",
+    "AI Agent: Recalls Curation Assistant",
+    "Derive Containment Task Owners on the Recall Tasks and Send Notifications"
+  ]
+}

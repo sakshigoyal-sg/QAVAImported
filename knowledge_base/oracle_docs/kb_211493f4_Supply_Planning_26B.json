@@ -1,0 +1,36 @@
+{
+  "kb_id": "211493f4-5ea9-4712-b0e1-783327e11bbd",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:24.168690+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:24.168690+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fausp",
+    "guide_title": "Using Supply Planning",
+    "chapter_title": "Business Flows for Supply Planning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fausp/business-flows-for-supply-planning.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "data collection",
+    "fausp",
+    "inventory planning",
+    "oracle_docs",
+    "scm",
+    "supply planning"
+  ],
+  "content": "Oracle SCM \u2014 Supply Planning: Using Supply Planning. Chapter: Business Flows for Supply Planning. Sections: Data Collection, Inventory Planning, Supply Planning, Plan Execution. You use the Supply Planning work area, a\nmodern planning cloud solution, to run business flows to transform\ndemand to supply. You can perform the following in the Supply Planning\nwork area: Process data collection, inventory\nplanning, and supply planning. Automate the entire sequence of\nplanning processes or run a subset of the processes. Analyze and adjust your data at\nany stage. The following figure illustrates the sequence of a supply planning business flow, starting from data collection, inventory planning, supply planning, and ending with execution and archival. Data Collection Data collection is the first step of the planning business flow. You can collect data from various Oracle Fusion Cloud Supply Chain & Manufacturing (SCM) applications and use the data in planning applications. You can collect data that are primarily of three\ntypes: Master data: Primarily sourced from Oracle Fusion Cloud Supply Chain & Manufacturing (SCM). Demand data: Two potential sources of demand data are sales orders that flow from Oracle Fusion Cloud Order Management and the shipment history from Oracle Fusion Cloud Inventory Management. Supply data: The supply data are\ncollected from three sources: Oracle Fusion Cloud Inventory Management Oracle Fusion Cloud Manufacturing Oracle Fusion Cloud Purchasing Apart from collecting data from an Oracle Fusion\nsource system, you can also collect data from an external source system.\nUse the predefined collection templates (XLSM files) to collect data\nfrom an external source system. Inventory Planning You can use inventory planning capability\nto calculate the statistical safety stock based on the volatility\nof demand and stocking targets. It addresses diverse supply and demand\npatterns with multiple algorithms based on mean absolute deviation\nin units (MAD), mean absolute percentage error (MAPE), and arrival\nrate. You can set the target service levels at any dimension of the\nhierarchy, which enables you to segment your stocking policies by\ncustomer, channel, product family, warehouse, or other factors. You\ncan also set the inventory manually by using mass updates when appropriate.\nFor example, you can set the inventory manually when you launch a\nnew product. Supply Planning Using supply planning, you can calculate\nresource and material requirements based on customer and safety stock\nrequirements, lead times, calendars, availability, and other parameters. You can generate unconstrained supply plans, meaning\nthat you ignore limited resource or supplier capacity, which provides\nthe following advantages: Balances supply and demand and\nrecommends new supplies as needed. Recommends when to reschedule or\ncancel a supply. Identifies material shortages,\nresource overloads, and supplier capacity overloads. Identifies when supplies don't\nhave sufficient lead time (lead time compression). Plans your entire supply chain,\nincluding contract manufacturers. Supply plans can model outsourced manufacturing and\ndelivery scenarios, including d",
+  "chapter_title": "Business Flows for Supply Planning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fausp/business-flows-for-supply-planning.html",
+  "guide_title": "Using Supply Planning",
+  "product": "Supply Planning",
+  "pillar": "SCM"
+}

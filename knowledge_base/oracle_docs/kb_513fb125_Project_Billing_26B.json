@@ -1,0 +1,37 @@
+{
+  "kb_id": "513fb125-df4c-4bc2-88f7-c7800635794e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:53.281932+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:53.281932+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Billing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjb",
+    "guide_title": "Using Project Revenue and Billing",
+    "chapter_title": "How Project and Contract Invoice Components Work Together",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjb/how-project-and-contract-invoice-components-work-together.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "bill plan",
+    "chapter",
+    "invoice method",
+    "invoice method classification",
+    "oapjb",
+    "oracle_docs",
+    "project billing",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Billing: Using Project Revenue and Billing. Chapter: How Project and Contract Invoice Components Work Together. Sections: Invoice Method Classification, Invoice Method, Bill Plan, Billing Control, Expenditure Item. Project and contract components work together\nto create invoice distributions. The contract contains the instructions\nfor calculating billing invoice amounts, and the project owns the\ncost transaction details. When you generate an invoice, invoice distributions\nare created for the contract. Expenditure items and events are\nthe transactions for projects and contracts. Invoice method classifications determine how transactions are invoiced. The invoice method determines how\ninvoice amounts are derived. Enter an invoice method on a bill plan, which you create\nfor a contract and assign to contract lines to provide a set of instructions\nfor creating an invoice.Create billing controls for a contract\nor contract line to define the valid transaction dates, billing resources,\nand amount limits for transactions associated with the contract.Generate invoices to calculate the\ninvoice amounts for a contract.The following figure illustrates the components\nof a project and a contract that determine invoice amounts, and the\nrelationships between the components. Invoice Method Classification Assign a predefined invoice method classification\nto an invoice method. The invoice method classification determines\nwhether the invoice amount is calculated based on rates, amounts,\nor progress. Invoice Method Create invoice methods for bill plans to use for determining\nthe approach for generating invoice amounts. The invoice methods contain\ninvoice generation instructions in the form of the invoice method\nclassification and rate definition schedule types. Rate definition\nschedule types determine whether the rate source for invoicing comes\nfrom rate schedules, burden schedules, or transfer price schedules. You must assign an invoice method to a bill plan,\nwhich contains the invoice generation instructions for a specific\ncontract or contract line. An invoice method can be used by more than\none bill plan. Caution: Enable the invoice method for intercompany billing if\nit will be used for intercompany billing only. Bill Plan Create a bill plan within a contract that uses the\ninvoice method you require. Assign the bill plan to one or more contract\nlines. Oracle Project Billing doesn't create new invoices for: Contracts on hold Contract lines on hold Contract lines with a bill plan on hold Previously generated invoices can still be updated, submitted for approval, approved, rejected, released, and transferred when the contract, contract line, or bill plan is on hold. Billing Control A billing control defines the types of permitted transactions\n(using billing resources), transaction date range, and maximum invoice\n(and revenue) amounts for a contract or contract line. Create a billing\ncontrol within a contract at either the contract or contract line\nlevel. The inception-to-date (ITD) invoice amount can't exceed the\nhard limit amount of a billing control. If the ITD invoice amount\nexceeds the soft limit, invoice generation will still occur, but you\nwill receive a warning the first ti",
+  "chapter_title": "How Project and Contract Invoice Components Work Together",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjb/how-project-and-contract-invoice-components-work-together.html",
+  "guide_title": "Using Project Revenue and Billing",
+  "product": "Project Billing",
+  "pillar": "Projects"
+}

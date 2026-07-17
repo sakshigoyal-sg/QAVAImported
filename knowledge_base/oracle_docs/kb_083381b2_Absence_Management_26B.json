@@ -1,0 +1,36 @@
+{
+  "kb_id": "083381b2-4f7f-49f3-8d83-938967d4d2a3",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:10.455556+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:10.455556+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Absence Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiam",
+    "guide_title": "Implementing Absence Management",
+    "chapter_title": "How You Set Up Absence Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/how-you-set-up-absence-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "absence management",
+    "chapter",
+    "faiam",
+    "getting started",
+    "hcm",
+    "oracle_docs",
+    "setup sequence"
+  ],
+  "content": "Oracle HCM \u2014 Absence Management: Implementing Absence Management. Chapter: How You Set Up Absence Management. Sections: Getting Started, Setup Sequence. Create absence plans and types to enable people to record their time off. Define authorization rules and set up payment rules for employees on long term absence, such as maternity and sick leave. These tasks in the Setup and Maintenance work area are part of the Workforce Deployment offering in the Absence Management functional area. Getting Started Before you begin, review the following documents\navailable in the Absence Management functional area: Lists of setup tasks Descriptions of the functional\nareas and features you can select when you configure the offering Lists of business objects and enterprise\napplications associated with the offering Setup Sequence The following figure illustrates the sequence\nfor setting up absence management: Add new values to lookups, value\nsets, and flexfields based on your requirement. Write fast formulas\nto include rules in the absence objects in addition to the predefined\nones. Create rate definitions to define payment rates for absence\nplans. Create absence plans to define\nrules for time accruals and entitlements. Create certification requests\nthat you want workers to complete to continue receiving entitlements\nduring absence periods. Create absence reasons that you want workers\nto select while recording absences. Create absence types, such as sickness\nleave or vacation, and associate each type with the relevant plans,\nreasons, and certifications. Create absence categories, such\nas personal leave or medical leave, and associate them with the relevant\nabsence types for reporting purposes.",
+  "chapter_title": "How You Set Up Absence Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/how-you-set-up-absence-management.html",
+  "guide_title": "Implementing Absence Management",
+  "product": "Absence Management",
+  "pillar": "HCM"
+}

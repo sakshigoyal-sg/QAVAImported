@@ -1,0 +1,134 @@
+{
+  "kb_id": "31d78d74",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:42:32.389480+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Projects",
+    "product": "Project Management",
+    "area": "erp",
+    "feature_count": 9,
+    "module_count": 5
+  },
+  "summary": "Project Management 26B What's New: 9 features across 5 modules. 4 require opt-in/setup.",
+  "keywords": [
+    "Project Management",
+    "Projects",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "Billing and Revenue Management",
+    "Cost Management and Control",
+    "Grant Management",
+    "Planning, Scheduling, and Forecasting",
+    "Resource Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Billing and Revenue Management",
+      "module": "Billing and Revenue Management",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Billing and Revenue Management.",
+      "affected_features": [
+        "Invoice Grouping Rules",
+        "Service Excellence Continuing Investments for Billing and Revenue Management",
+        "Action History for Bill Transactions"
+      ],
+      "key_changes": [
+        "Invoice Grouping Rules",
+        "Service Excellence Continuing Investments for Billing and Revenue Management",
+        "Action History for Bill Transactions"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Cost Management and Control",
+      "module": "Cost Management and Control",
+      "severity": "High",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Cost Management and Control.",
+      "affected_features": [
+        "Labor Commitment Integration from Third-Party Payroll Sources",
+        "Unprocessed Project Cost Exception Control for Predefined Sources",
+        "Labor Costing by Project Role"
+      ],
+      "key_changes": [
+        "Labor Commitment Integration from Third-Party Payroll Sources",
+        "Unprocessed Project Cost Exception Control for Predefined Sources",
+        "Labor Costing by Project Role"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Grant Management",
+      "module": "Grant Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Grant Management.",
+      "affected_features": [
+        "Award-Specific Viewer Access"
+      ],
+      "key_changes": [
+        "Award-Specific Viewer Access"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Planning, Scheduling, and Forecasting",
+      "module": "Planning, Scheduling, and Forecasting",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Planning, Scheduling, and Forecasting.",
+      "affected_features": [
+        "Overridden Rate Retention During Financial Plan Rate Refresh"
+      ],
+      "key_changes": [
+        "Overridden Rate Retention During Financial Plan Rate Refresh"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Resource Management",
+      "module": "Resource Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Resource Management.",
+      "affected_features": [
+        "Replacement Nomination Approval Workflow"
+      ],
+      "key_changes": [
+        "Replacement Nomination Approval Workflow"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Billing and Revenue Management",
+    "Cost Management and Control",
+    "Grant Management",
+    "Planning, Scheduling, and Forecasting",
+    "Resource Management"
+  ],
+  "recommended_actions": [
+    "Review Billing and Revenue Management changes and run regression tests.",
+    "Review Cost Management and Control changes and run regression tests.",
+    "Review Grant Management changes and run regression tests.",
+    "Review Planning, Scheduling, and Forecasting changes and run regression tests.",
+    "Review Resource Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Project Management 26B delivers 9 new features and enhancements across 5 functional areas. Features requiring opt-in or setup: 4.",
+  "ai_capabilities": []
+}

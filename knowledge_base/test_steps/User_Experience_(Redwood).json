@@ -1,0 +1,998 @@
+{
+  "[25C] User Experience (Redwood) — Changes in Oracle Fusion Cloud Applications Sign In Page": {
+    "tc_name": "[25C] User Experience (Redwood) — Changes in Oracle Fusion Cloud Applications Sign In Page",
+    "module": "User Experience (Redwood)",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Changes in Oracle Fusion Cloud Applications Sign In Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to User Experience (Redwood)",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The User Experience (Redwood) page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Changes in Oracle Fusion Cloud Applications Sign In Page field with the new value: Test Record 26B",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The Changes in Oracle Fusion Cloud Applications Sign In Page is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Changes in Oracle Fusion Cloud Applications Sign In Page' workflow in User Experience (Redwood) as per specification."
+  },
+  "[25C] User Experience (Redwood) — The Default Currency for Latvia Territory is Changed to Euro on Set Preferences Work Area": {
+    "tc_name": "[25C] User Experience (Redwood) — The Default Currency for Latvia Territory is Changed to Euro on Set Preferences Work Area",
+    "module": "User Experience (Redwood)",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for The Default Currency for Latvia Territory is Changed to Euro on Set Preferences Work Area are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to User Experience (Redwood)",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The User Experience (Redwood) page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the The Default Currency for Latvia Territory is Changed to Euro on Set Preferences Work Area field with the new value: Test Record 26B",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The The Default Currency for Latvia Territory is Changed to Euro on Set Preferences Work Area is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'The Default Currency for Latvia Territory is Changed to Euro on Set Preferences Work Area' workflow in User Experience (Redwood) as per specification."
+  },
+  "[25C] User Experience (Redwood) — Updated Oracle ADF Desktop Integration Add-In": {
+    "tc_name": "[25C] User Experience (Redwood) — Updated Oracle ADF Desktop Integration Add-In",
+    "module": "User Experience (Redwood)",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Updated Oracle ADF Desktop Integration Add-In are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to User Experience (Redwood)",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The User Experience (Redwood) page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Updated Oracle ADF Desktop Integration Add-In field with the new value: Test Record 26B",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The Updated Oracle ADF Desktop Integration Add-In is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Updated Oracle ADF Desktop Integration Add-In' workflow in User Experience (Redwood) as per specification."
+  },
+  "[25D] User Experience (Redwood) — A new territory is added to the territory list on your set preferences work area": {
+    "tc_name": "[25D] User Experience (Redwood) — A new territory is added to the territory list on your set preferences work area",
+    "module": "User Experience (Redwood)",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for A new territory is added to the territory list on your set preferences work area are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to User Experience (Redwood)",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The User Experience (Redwood) page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the A new territory is added to the territory list on your set preferences work area settings as per 26B specifications",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The A new territory is added to the territory list on your set preferences work area configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all A new territory is added to the territory list on your set preferences work area details are saved correctly",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "All entered data is displayed accurately; A new territory is added to the territory list on your set preferences work area is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'A new territory is added to the territory list on your set preferences work area' workflow in User Experience (Redwood) as per specification."
+  },
+  "[25D] User Experience (Redwood) — Changes in Oracle Fusion Cloud Applications Sign In page": {
+    "tc_name": "[25D] User Experience (Redwood) — Changes in Oracle Fusion Cloud Applications Sign In page",
+    "module": "User Experience (Redwood)",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Changes in Oracle Fusion Cloud Applications Sign In page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to User Experience (Redwood)",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The User Experience (Redwood) page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Changes in Oracle Fusion Cloud Applications Sign In page field with the new value: Test Record 26B",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The Changes in Oracle Fusion Cloud Applications Sign In page is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Changes in Oracle Fusion Cloud Applications Sign In page' workflow in User Experience (Redwood) as per specification."
+  },
+  "[25D] User Experience (Redwood) — Home and global navigation: Introducing Home with Ask Oracle": {
+    "tc_name": "[25D] User Experience (Redwood) — Home and global navigation: Introducing Home with Ask Oracle",
+    "module": "User Experience (Redwood)",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Home and global navigation: Introducing Home with Ask Oracle are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to User Experience (Redwood)",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The User Experience (Redwood) page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Home and global navigation: Introducing Home with Ask Oracle settings as per 26B specifications",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The Home and global navigation: Introducing Home with Ask Oracle configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Home and global navigation: Introducing Home with Ask Oracle details are saved correctly",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "All entered data is displayed accurately; Home and global navigation: Introducing Home with Ask Oracle is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Home and global navigation: Introducing Home with Ask Oracle' workflow in User Experience (Redwood) as per specification."
+  },
+  "[25D] User Experience (Redwood) — Updated Oracle ADF desktop integration add-in": {
+    "tc_name": "[25D] User Experience (Redwood) — Updated Oracle ADF desktop integration add-in",
+    "module": "User Experience (Redwood)",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Updated Oracle ADF desktop integration add-in are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to User Experience (Redwood)",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The User Experience (Redwood) page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Updated Oracle ADF desktop integration add-in field with the new value: Test Record 26B",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The Updated Oracle ADF desktop integration add-in is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Updated Oracle ADF desktop integration add-in' workflow in User Experience (Redwood) as per specification."
+  },
+  "[26A] User Experience (Redwood) — Changes in Oracle Fusion Cloud Applications Sign In page": {
+    "tc_name": "[26A] User Experience (Redwood) — Changes in Oracle Fusion Cloud Applications Sign In page",
+    "module": "User Experience (Redwood)",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Changes in Oracle Fusion Cloud Applications Sign In page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to User Experience (Redwood)",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The User Experience (Redwood) page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Changes in Oracle Fusion Cloud Applications Sign In page field with the new value: Test Record 26B",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The Changes in Oracle Fusion Cloud Applications Sign In page is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Changes in Oracle Fusion Cloud Applications Sign In page' workflow in User Experience (Redwood) as per specification."
+  },
+  "[26A] User Experience (Redwood) — Oracle ADF desktop integration add-in": {
+    "tc_name": "[26A] User Experience (Redwood) — Oracle ADF desktop integration add-in",
+    "module": "User Experience (Redwood)",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Oracle ADF desktop integration add-in are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to User Experience (Redwood)",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The User Experience (Redwood) page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Oracle ADF desktop integration add-in test",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Oracle ADF desktop integration add-in action",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The Oracle ADF desktop integration add-in process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Oracle ADF desktop integration add-in result in the system",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "System reflects the Oracle ADF desktop integration add-in changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Oracle ADF desktop integration add-in' workflow in User Experience (Redwood) as per specification."
+  },
+  "[26A] User Experience (Redwood) — Smart Search": {
+    "tc_name": "[26A] User Experience (Redwood) — Smart Search",
+    "module": "User Experience (Redwood)",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Smart Search are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to User Experience (Redwood)",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The User Experience (Redwood) page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Smart Search",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Smart Search information is complete and accurate",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "All Smart Search data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Smart Search' workflow in User Experience (Redwood) as per specification."
+  },
+  "[26A] User Experience (Redwood) — Try the New Redwood Experience": {
+    "tc_name": "[26A] User Experience (Redwood) — Try the New Redwood Experience",
+    "module": "User Experience (Redwood)",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Try the New Redwood Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to User Experience (Redwood)",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The User Experience (Redwood) page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Try the New Redwood Experience settings as per 26B specifications",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The Try the New Redwood Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Try the New Redwood Experience details are saved correctly",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "All entered data is displayed accurately; Try the New Redwood Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Try the New Redwood Experience' workflow in User Experience (Redwood) as per specification."
+  },
+  "[26B] User Experience (Redwood) — Changes in Oracle Fusion Cloud Applications Sign In page": {
+    "tc_name": "[26B] User Experience (Redwood) — Changes in Oracle Fusion Cloud Applications Sign In page",
+    "module": "User Experience (Redwood)",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Changes in Oracle Fusion Cloud Applications Sign In page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to User Experience (Redwood)",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The User Experience (Redwood) page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Changes in Oracle Fusion Cloud Applications Sign In page field with the new value: Test Record 26B",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The Changes in Oracle Fusion Cloud Applications Sign In page is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Changes in Oracle Fusion Cloud Applications Sign In page' workflow in User Experience (Redwood) as per specification."
+  },
+  "[26B] User Experience (Redwood) — Updated Oracle ADF Desktop Integration Add-in": {
+    "tc_name": "[26B] User Experience (Redwood) — Updated Oracle ADF Desktop Integration Add-in",
+    "module": "User Experience (Redwood)",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Updated Oracle ADF Desktop Integration Add-in are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to User Experience (Redwood)",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The User Experience (Redwood) page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Updated Oracle ADF Desktop Integration Add-in field with the new value: Test Record 26B",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The Updated Oracle ADF Desktop Integration Add-in is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Updated Oracle ADF Desktop Integration Add-in' workflow in User Experience (Redwood) as per specification."
+  },
+  "[26C] User Experience (Redwood) — Changes in Oracle Fusion Cloud Applications Sign In page": {
+    "tc_name": "[26C] User Experience (Redwood) — Changes in Oracle Fusion Cloud Applications Sign In page",
+    "module": "User Experience (Redwood)",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Changes in Oracle Fusion Cloud Applications Sign In page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to User Experience (Redwood)",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The User Experience (Redwood) page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Changes in Oracle Fusion Cloud Applications Sign In page field with the new value: Test Record 26B",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The Changes in Oracle Fusion Cloud Applications Sign In page is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Changes in Oracle Fusion Cloud Applications Sign In page' workflow in User Experience (Redwood) as per specification."
+  },
+  "[26C] User Experience (Redwood) — Oracle ADF Desktop Integration Add-In": {
+    "tc_name": "[26C] User Experience (Redwood) — Oracle ADF Desktop Integration Add-In",
+    "module": "User Experience (Redwood)",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Oracle ADF Desktop Integration Add-In are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to User Experience (Redwood)",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The User Experience (Redwood) page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Oracle ADF Desktop Integration Add-In test",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Oracle ADF Desktop Integration Add-In action",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "The Oracle ADF Desktop Integration Add-In process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Oracle ADF Desktop Integration Add-In result in the system",
+        "navigation": "Navigator > User Experience (Redwood)",
+        "expected_result": "System reflects the Oracle ADF Desktop Integration Add-In changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Oracle ADF Desktop Integration Add-In' workflow in User Experience (Redwood) as per specification."
+  }
+}

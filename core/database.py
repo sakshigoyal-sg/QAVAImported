@@ -54,6 +54,92 @@ async def init_db() -> None:
             PRAGMA journal_mode=WAL;
             PRAGMA foreign_keys=ON;
 
+            -- ── Platform: RBAC project membership ─────────────────────────────────────
+            CREATE TABLE IF NOT EXISTS project_members (
+                id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id  INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                role        TEXT    NOT NULL DEFAULT 'analyst',
+                invited_by  INTEGER REFERENCES users(id) ON DELETE SET NULL,
+                joined_at   REAL    NOT NULL,
+                UNIQUE(project_id, user_id)
+            );
+            CREATE INDEX IF NOT EXISTS idx_pm_project ON project_members(project_id);
+            CREATE INDEX IF NOT EXISTS idx_pm_user    ON project_members(user_id);
+
+            -- ── Platform: immutable audit log ─────────────────────────────────────────
+            CREATE TABLE IF NOT EXISTS audit_log (
+                id            INTEGER PRIMARY KEY AUTOINCREMENT,
+                event         TEXT    NOT NULL,
+                user_id       INTEGER NOT NULL DEFAULT 0,
+                project_id    TEXT    NOT NULL DEFAULT '',
+                resource_id   TEXT    NOT NULL DEFAULT '',
+                metadata_json TEXT    NOT NULL DEFAULT '{}',
+                created_at    REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_al_user    ON audit_log(user_id, created_at DESC);
+            CREATE INDEX IF NOT EXISTS idx_al_project ON audit_log(project_id, created_at DESC);
+            CREATE INDEX IF NOT EXISTS idx_al_event   ON audit_log(event, created_at DESC);
+
+            -- ── Platform: prompt versioning ────────────────────────────────────────────
+            CREATE TABLE IF NOT EXISTS prompt_versions (
+                id          TEXT    PRIMARY KEY,
+                name        TEXT    NOT NULL,
+                version     TEXT    NOT NULL DEFAULT 'v1',
+                template    TEXT    NOT NULL,
+                is_active   INTEGER NOT NULL DEFAULT 0,
+                created_by  INTEGER NOT NULL DEFAULT 0,
+                created_at  REAL    NOT NULL,
+                eval_score  REAL,
+                notes       TEXT    NOT NULL DEFAULT ''
+            );
+            CREATE INDEX IF NOT EXISTS idx_pv_name ON prompt_versions(name, is_active);
+
+            -- ── Platform: telemetry events ─────────────────────────────────────────────
+            CREATE TABLE IF NOT EXISTS telemetry_events (
+                id            INTEGER PRIMARY KEY AUTOINCREMENT,
+                event_type    TEXT    NOT NULL,
+                job_type      TEXT    NOT NULL DEFAULT '',
+                project_id    TEXT    NOT NULL DEFAULT '',
+                user_id       INTEGER NOT NULL DEFAULT 0,
+                module        TEXT    NOT NULL DEFAULT '',
+                provider      TEXT    NOT NULL DEFAULT '',
+                model         TEXT    NOT NULL DEFAULT '',
+                duration_ms   INTEGER NOT NULL DEFAULT 0,
+                input_tokens  INTEGER NOT NULL DEFAULT 0,
+                output_tokens INTEGER NOT NULL DEFAULT 0,
+                cost_usd      REAL    NOT NULL DEFAULT 0,
+                quality_score REAL,
+                error         TEXT,
+                created_at    REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_te_type    ON telemetry_events(event_type, created_at DESC);
+            CREATE INDEX IF NOT EXISTS idx_te_project ON telemetry_events(project_id, created_at DESC);
+            CREATE INDEX IF NOT EXISTS idx_te_user    ON telemetry_events(user_id, created_at DESC);
+
+            -- ── Phase 1 prep: Knowledge Graph tables ───────────────────────────────────
+            CREATE TABLE IF NOT EXISTS kg_entities (
+                id          TEXT    PRIMARY KEY,
+                type        TEXT    NOT NULL,
+                name        TEXT    NOT NULL,
+                props_json  TEXT    NOT NULL DEFAULT '{}',
+                project_id  TEXT    NOT NULL DEFAULT '',
+                created_at  REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_kg_type    ON kg_entities(type);
+            CREATE INDEX IF NOT EXISTS idx_kg_project ON kg_entities(project_id);
+
+            CREATE TABLE IF NOT EXISTS kg_edges (
+                from_id    TEXT NOT NULL,
+                to_id      TEXT NOT NULL,
+                relation   TEXT NOT NULL,
+                weight     REAL NOT NULL DEFAULT 1.0,
+                created_at REAL NOT NULL,
+                PRIMARY KEY (from_id, to_id, relation)
+            );
+            CREATE INDEX IF NOT EXISTS idx_kg_edge_from ON kg_edges(from_id, relation);
+            CREATE INDEX IF NOT EXISTS idx_kg_edge_to   ON kg_edges(to_id, relation);
+
             CREATE TABLE IF NOT EXISTS users (
                 id           INTEGER PRIMARY KEY AUTOINCREMENT,
                 email        TEXT    NOT NULL UNIQUE,
@@ -92,32 +178,184 @@ async def init_db() -> None:
 
             CREATE INDEX IF NOT EXISTS idx_jh_user ON job_history(user_id, created_at DESC);
             CREATE INDEX IF NOT EXISTS idx_ak_user ON api_keys(user_id);
+
+            -- ── Copilot: projects ─────────────────────────────────────────────────────
+            CREATE TABLE IF NOT EXISTS copilot_projects (
+                id              INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id         INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                name            TEXT    NOT NULL,
+                client_name     TEXT    NOT NULL DEFAULT '',
+                modules_scope   TEXT    NOT NULL DEFAULT '[]',
+                go_live_date    TEXT,
+                status          TEXT    NOT NULL DEFAULT 'active',
+                created_at      REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_cp_user ON copilot_projects(user_id);
+
+            -- ── Copilot: chat sessions ────────────────────────────────────────────────
+            CREATE TABLE IF NOT EXISTS copilot_chat_sessions (
+                id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                project_id  INTEGER REFERENCES copilot_projects(id) ON DELETE SET NULL,
+                title       TEXT    NOT NULL DEFAULT 'New Conversation',
+                created_at  REAL    NOT NULL,
+                updated_at  REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_cs_user ON copilot_chat_sessions(user_id, updated_at DESC);
+
+            -- ── Copilot: chat messages ────────────────────────────────────────────────
+            CREATE TABLE IF NOT EXISTS copilot_chat_messages (
+                id               INTEGER PRIMARY KEY AUTOINCREMENT,
+                session_id       INTEGER NOT NULL REFERENCES copilot_chat_sessions(id) ON DELETE CASCADE,
+                role             TEXT    NOT NULL,
+                content          TEXT    NOT NULL,
+                sources_json     TEXT    NOT NULL DEFAULT '[]',
+                nav_steps_json   TEXT    NOT NULL DEFAULT 'null',
+                feedback         TEXT,
+                user_role        TEXT    NOT NULL DEFAULT 'user',
+                created_at       REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_cm_session ON copilot_chat_messages(session_id, created_at ASC);
+
+            -- ── Copilot: knowledge sources (ingestion tracking) ───────────────────────
+            CREATE TABLE IF NOT EXISTS copilot_knowledge_sources (
+                id              INTEGER PRIMARY KEY AUTOINCREMENT,
+                source_type     TEXT    NOT NULL,
+                url             TEXT    NOT NULL UNIQUE,
+                url_hash        TEXT    NOT NULL UNIQUE,
+                title           TEXT    NOT NULL DEFAULT '',
+                channel         TEXT    NOT NULL DEFAULT '',
+                module_tag      TEXT    NOT NULL DEFAULT '',
+                ui_type         TEXT    NOT NULL DEFAULT 'classic',
+                content_type    TEXT    NOT NULL DEFAULT 'general',
+                oracle_release  TEXT    NOT NULL DEFAULT '',
+                chunk_count     INTEGER NOT NULL DEFAULT 0,
+                status          TEXT    NOT NULL DEFAULT 'pending',
+                error_msg       TEXT,
+                ingested_at     REAL,
+                created_at      REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_ks_module ON copilot_knowledge_sources(module_tag);
+            CREATE INDEX IF NOT EXISTS idx_ks_status ON copilot_knowledge_sources(status);
+
+            -- ── Copilot: ingestion run logs ───────────────────────────────────────────
+            CREATE TABLE IF NOT EXISTS copilot_ingestion_logs (
+                id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+                run_type            TEXT    NOT NULL,
+                sources_found       INTEGER NOT NULL DEFAULT 0,
+                sources_ingested    INTEGER NOT NULL DEFAULT 0,
+                chunks_created      INTEGER NOT NULL DEFAULT 0,
+                redwood_items       INTEGER NOT NULL DEFAULT 0,
+                errors              INTEGER NOT NULL DEFAULT 0,
+                duration_seconds    REAL    NOT NULL DEFAULT 0,
+                summary_json        TEXT    NOT NULL DEFAULT '{}',
+                started_at          REAL    NOT NULL,
+                completed_at        REAL
+            );
+
+            -- ── Copilot: client documents (per project) ───────────────────────────────
+            CREATE TABLE IF NOT EXISTS copilot_client_documents (
+                id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id  INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                name        TEXT    NOT NULL,
+                doc_type    TEXT    NOT NULL DEFAULT 'general',
+                file_path   TEXT    NOT NULL,
+                chunk_count INTEGER NOT NULL DEFAULT 0,
+                uploaded_at REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_cd_project ON copilot_client_documents(project_id);
         """)
         await conn.commit()
+
+        # Safe migration: add role column to users if not present
+        try:
+            await conn.execute("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'user'")
+            await conn.commit()
+        except Exception:
+            pass  # Column already exists
+
+        # Safe migration: client_name + allowed_features for scoped client demo views.
+        # allowed_features is a comma-separated list of nav data-page values
+        # (e.g. "testgen,impact,config"); empty string means "all features" (default,
+        # preserves existing behavior for every pre-existing user).
+        try:
+            await conn.execute("ALTER TABLE users ADD COLUMN client_name TEXT NOT NULL DEFAULT ''")
+            await conn.commit()
+        except Exception:
+            pass
+        try:
+            await conn.execute("ALTER TABLE users ADD COLUMN allowed_features TEXT NOT NULL DEFAULT ''")
+            await conn.commit()
+        except Exception:
+            pass
+
+        # Safe migration: job_history never tracked PDF outputs (FDD generator
+        # produces a PDF export that had no column to persist to, so it silently
+        # dropped out of history/downloads after any server restart).
+        try:
+            await conn.execute("ALTER TABLE job_history ADD COLUMN output_pdf_path TEXT")
+            await conn.commit()
+        except Exception:
+            pass
+
+        # Safe migration: session_type discriminator lets copilot_chat_sessions
+        # host both the existing RAG Q&A copilot ('qa', the default — every
+        # existing/future row from that flow is unaffected) and the new
+        # conversational test-gen chat ('test_gen'), reusing the same
+        # session-list/history/feedback plumbing instead of forking new tables.
+        try:
+            await conn.execute("ALTER TABLE copilot_chat_sessions ADD COLUMN session_type TEXT NOT NULL DEFAULT 'qa'")
+            await conn.commit()
+        except Exception:
+            pass
+
+        # Safe migration: payload_json is a generic structured-data column for
+        # a chat message — the existing sources_json/nav_steps_json columns
+        # are RAG-Q&A-specific (citations, navigation breadcrumbs). The test-gen
+        # chat stores its extracted requirement inventory and generated test
+        # cases here instead, keyed by a "kind" field in the JSON itself.
+        try:
+            await conn.execute("ALTER TABLE copilot_chat_messages ADD COLUMN payload_json TEXT NOT NULL DEFAULT 'null'")
+            await conn.commit()
+        except Exception:
+            pass
+
+        # Ensure first registered user is super_admin
+        await conn.execute("""
+            UPDATE users SET role = 'super_admin' WHERE id = (SELECT MIN(id) FROM users) AND role = 'user'
+        """)
+        await conn.commit()
+
         await asyncio.to_thread(init_kb_index)
     logger.info("Database initialised at %s", DB_PATH)
 
 
 # ── User operations ───────────────────────────────────────────────────────────
 
-async def create_user(email: str, username: str, hashed_pw: str) -> dict:
+async def create_user(email: str, username: str, hashed_pw: str,
+                       client_name: str = "", allowed_features: str = "") -> dict:
     now = time.time()
     async with aiosqlite.connect(DB_PATH) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute(
-            "INSERT INTO users (email, username, hashed_pw, created_at) VALUES (?,?,?,?)",
-            (email.lower().strip(), username.strip(), hashed_pw, now)
+            "INSERT INTO users (email, username, hashed_pw, created_at, client_name, allowed_features) "
+            "VALUES (?,?,?,?,?,?)",
+            (email.lower().strip(), username.strip(), hashed_pw, now,
+             client_name.strip(), allowed_features.strip())
         )
         await conn.commit()
         user_id = cur.lastrowid
-    return {"id": user_id, "email": email, "username": username}
+    return {"id": user_id, "email": email, "username": username,
+            "client_name": client_name, "allowed_features": allowed_features}
 
 
 async def get_user_by_email(email: str) -> Optional[dict]:
     async with aiosqlite.connect(DB_PATH) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
-            "SELECT id, email, username, hashed_pw, created_at, last_login FROM users WHERE email=?",
+            "SELECT id, email, username, hashed_pw, role, created_at, last_login, "
+            "client_name, allowed_features FROM users WHERE email=?",
             (email.lower().strip(),)
         ) as cur:
             row = await cur.fetchone()
@@ -128,7 +366,8 @@ async def get_user_by_id(user_id: int) -> Optional[dict]:
     async with aiosqlite.connect(DB_PATH) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
-            "SELECT id, email, username, created_at, last_login FROM users WHERE id=?",
+            "SELECT id, email, username, role, created_at, last_login, "
+            "client_name, allowed_features FROM users WHERE id=?",
             (user_id,)
         ) as cur:
             row = await cur.fetchone()
@@ -187,8 +426,8 @@ async def upsert_job(job, user_id: int) -> None:
                 INSERT INTO job_history
                     (job_id, user_id, job_type, status, progress, message, error,
                      created_at, completed_at, params_json, stats_json,
-                     output_excel_path, output_json_path, output_word_path)
-                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                     output_excel_path, output_json_path, output_word_path, output_pdf_path)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                 ON CONFLICT(job_id) DO UPDATE SET
                     status            = excluded.status,
                     progress          = excluded.progress,
@@ -198,7 +437,8 @@ async def upsert_job(job, user_id: int) -> None:
                     stats_json        = excluded.stats_json,
                     output_excel_path = excluded.output_excel_path,
                     output_json_path  = excluded.output_json_path,
-                    output_word_path  = excluded.output_word_path
+                    output_word_path  = excluded.output_word_path,
+                    output_pdf_path   = excluded.output_pdf_path
             """, (
                 job.job_id,
                 user_id,
@@ -214,10 +454,29 @@ async def upsert_job(job, user_id: int) -> None:
                 getattr(job, "output_excel_path", None),
                 getattr(job, "output_json_path", None),
                 getattr(job, "output_word_path", None),
+                getattr(job, "output_pdf_path", None),
             ))
             await conn.commit()
     except Exception as e:
         logger.warning("upsert_job failed for %s: %s", getattr(job, "job_id", "?"), e)
+
+
+async def get_job_by_id(job_id: str) -> Optional[dict]:
+    """Look up a single persisted job by ID — the durable counterpart to the
+    in-memory JOB_STORE (app.py). Needed because JOB_STORE is wiped on every
+    server restart, but a completed job's output paths are already durably
+    stored here via upsert_job() and the actual files still exist on disk;
+    without this, /download/{job_id} 404s on any job older than the current
+    process even though nothing about the job or file actually changed."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute("""
+            SELECT job_id, user_id, job_type, status, output_excel_path,
+                   output_json_path, output_word_path, output_pdf_path
+            FROM job_history WHERE job_id = ?
+        """, (job_id,)) as cur:
+            row = await cur.fetchone()
+    return dict(row) if row else None
 
 
 async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
@@ -230,7 +489,7 @@ async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
         async with conn.execute(f"""
             SELECT jh.job_id, jh.job_type, jh.status, jh.progress, jh.message, jh.error,
                    jh.created_at, jh.completed_at, jh.params_json, jh.stats_json,
-                   jh.output_excel_path, jh.output_json_path, jh.output_word_path,
+                   jh.output_excel_path, jh.output_json_path, jh.output_word_path, jh.output_pdf_path,
                    u.email AS user_email, u.username AS user_name
             FROM job_history jh
             JOIN users u ON u.id = jh.user_id
@@ -262,6 +521,7 @@ async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
             "has_excel": bool(r["output_excel_path"] and _os.path.exists(r["output_excel_path"])),
             "has_json":  bool(r["output_json_path"]  and _os.path.exists(r["output_json_path"])),
             "has_word":  bool(r["output_word_path"]  and _os.path.exists(r["output_word_path"])),
+            "has_pdf":   bool(r["output_pdf_path"]    and _os.path.exists(r["output_pdf_path"])),
         })
     return result
 
@@ -300,6 +560,14 @@ def init_kb_index() -> None:
         CREATE INDEX IF NOT EXISTS idx_kbidx_entry  ON kb_tc_index(kb_entry_id);
     """)
     conn.commit()
+    # Safe migration: add feature_tags column (JSON array of taxonomy feature_ids)
+    # so impact analysis can look up existing tests by exact feature match
+    # instead of only free-text similarity.
+    try:
+        conn.execute("ALTER TABLE kb_tc_index ADD COLUMN feature_tags TEXT NOT NULL DEFAULT '[]'")
+        conn.commit()
+    except Exception:
+        pass  # Column already exists
     conn.close()
 
 
@@ -308,6 +576,12 @@ def _is_quality_tc(tc: dict) -> bool:
     name = str(tc.get("tc_name", "") or "").strip()
     steps = tc.get("steps", [])
     expected = str(tc.get("expected_result", "") or tc.get("expected_final_outcome", "") or "").strip()
+    # Manually-authored KB entries often carry the expected result on the final
+    # step instead of a top-level field — that still counts as a real outcome.
+    if not expected and isinstance(steps, list) and steps:
+        last = steps[-1]
+        if isinstance(last, dict):
+            expected = str(last.get("expected_result", "") or "").strip()
 
     # Name must be a real name (not a placeholder)
     if len(name) < 8:
@@ -336,7 +610,9 @@ def _is_quality_tc(tc: dict) -> bool:
 
 def index_test_cases_sync(kb_entry_id: str, module: str, release: str,
                            process_name: str, test_cases: list, source_filename: str) -> int:
-    """Index individual test cases for retrieval. Quality-filtered. Returns count indexed."""
+    """Index individual test cases for retrieval. Quality-filtered. Returns count indexed.
+    Each tc dict may carry a "feature_tags" list (taxonomy feature_ids) assigned
+    at generation time — persisted so impact analysis can find it by exact tag."""
     import time
     now = time.time()
     conn = _kb_sync_conn()
@@ -360,6 +636,9 @@ def index_test_cases_sync(kb_entry_id: str, module: str, release: str,
         tc_type        = str(tc.get("test_type", "") or "")
         priority       = str(tc.get("priority", "") or "")
         proc           = process_name or ""
+        feature_tags   = tc.get("feature_tags") or []
+        if not isinstance(feature_tags, list):
+            feature_tags = []
 
         search_blob = " ".join(filter(None, [
             tc_name, proc, steps_text, preconditions, expected, module, release
@@ -369,11 +648,11 @@ def index_test_cases_sync(kb_entry_id: str, module: str, release: str,
             INSERT INTO kb_tc_index
             (kb_entry_id, module, release, process_name, tc_name, tc_type, priority,
              preconditions, steps_text, expected_result, test_data_raw, source_filename,
-             search_blob, created_at)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+             search_blob, created_at, feature_tags)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         """, (kb_entry_id, module, release, proc, tc_name, tc_type, priority,
               preconditions, steps_text, expected, test_data, source_filename,
-              search_blob, now))
+              search_blob, now, json.dumps(feature_tags)))
         count += 1
     conn.commit()
     conn.close()
@@ -429,6 +708,63 @@ def search_test_cases_sync(query_text: str, module: str = "", limit: int = 10) -
 
     scored.sort(key=lambda x: -x[0])
     return [r for _, r in scored[:limit]]
+
+
+def get_full_tc_by_name_sync(tc_name: str, module: str = "") -> Optional[dict]:
+    """Resolve a semantic-search hit (tc_name + module) back to its full-detail
+    record in kb_tc_index (steps_text, preconditions, expected_result, test_data_raw).
+    Returns None if not indexed with full detail (e.g. never went through
+    index_test_cases_sync / the backfill script)."""
+    if not tc_name:
+        return None
+    conn = _kb_sync_conn()
+    try:
+        if module:
+            row = conn.execute(
+                "SELECT * FROM kb_tc_index WHERE tc_name=? AND module=? "
+                "ORDER BY created_at DESC LIMIT 1",
+                (tc_name, module),
+            ).fetchone()
+            if row:
+                return dict(row)
+        row = conn.execute(
+            "SELECT * FROM kb_tc_index WHERE tc_name=? ORDER BY created_at DESC LIMIT 1",
+            (tc_name,),
+        ).fetchone()
+        return dict(row) if row else None
+    except Exception as e:
+        logger.debug(f"get_full_tc_by_name_sync failed: {e}")
+        return None
+    finally:
+        conn.close()
+
+
+def find_tests_by_feature_tags_sync(module: str, feature_ids: list, limit: int = 20) -> list:
+    """Exact lookup of existing test cases tagged with any of feature_ids —
+    used by release impact analysis to map a change directly to the tests
+    that cover it, instead of a semantic-similarity guess. Returns
+    [] if no feature_ids given or none match (an empty result IS the signal
+    that this is a coverage gap, not a bug)."""
+    feature_ids = [f for f in (feature_ids or []) if f]
+    if not feature_ids:
+        return []
+    conn = _kb_sync_conn()
+    try:
+        clauses = " OR ".join(["feature_tags LIKE ?"] * len(feature_ids))
+        params = [f'%"{fid}"%' for fid in feature_ids]
+        query = f"SELECT * FROM kb_tc_index WHERE ({clauses})"
+        if module and module not in ("AUTO", "All", "Other", ""):
+            query += " AND module=?"
+            params.append(module)
+        query += " ORDER BY created_at DESC LIMIT ?"
+        params.append(limit)
+        rows = conn.execute(query, params).fetchall()
+        return [dict(r) for r in rows]
+    except Exception as e:
+        logger.debug(f"find_tests_by_feature_tags_sync failed: {e}")
+        return []
+    finally:
+        conn.close()
 
 
 def delete_kb_entry_index(kb_entry_id: str) -> None:
@@ -513,7 +849,7 @@ async def get_history_for_user(user_id: int, limit: int = 200) -> list:
         async with conn.execute("""
             SELECT job_id, job_type, status, progress, message, error,
                    created_at, completed_at, params_json, stats_json,
-                   output_excel_path, output_json_path, output_word_path
+                   output_excel_path, output_json_path, output_word_path, output_pdf_path
             FROM job_history
             WHERE user_id = ?
             ORDER BY created_at DESC
@@ -543,5 +879,254 @@ async def get_history_for_user(user_id: int, limit: int = 200) -> list:
             "has_excel": bool(r["output_excel_path"] and _os.path.exists(r["output_excel_path"])),
             "has_json":  bool(r["output_json_path"]  and _os.path.exists(r["output_json_path"])),
             "has_word":  bool(r["output_word_path"]  and _os.path.exists(r["output_word_path"])),
+            "has_pdf":   bool(r["output_pdf_path"]    and _os.path.exists(r["output_pdf_path"])),
         })
     return result
+
+
+# ── Copilot: project operations ───────────────────────────────────────────────
+
+async def create_project(user_id: int, name: str, client_name: str, modules_scope: list, go_live_date: str = None) -> dict:
+    now = time.time()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute(
+            "INSERT INTO copilot_projects (user_id, name, client_name, modules_scope, go_live_date, created_at) VALUES (?,?,?,?,?,?)",
+            (user_id, name, client_name, json.dumps(modules_scope), go_live_date, now)
+        )
+        await conn.commit()
+        return {"id": cur.lastrowid, "name": name, "client_name": client_name, "modules_scope": modules_scope}
+
+
+async def get_projects(user_id: int) -> list:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM copilot_projects WHERE user_id=? ORDER BY created_at DESC", (user_id,)
+        ) as cur:
+            rows = await cur.fetchall()
+            result = []
+            for r in rows:
+                d = dict(r)
+                d["modules_scope"] = json.loads(d.get("modules_scope") or "[]")
+                result.append(d)
+            return result
+
+
+async def get_project(project_id: int, user_id: int) -> Optional[dict]:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM copilot_projects WHERE id=? AND user_id=?", (project_id, user_id)
+        ) as cur:
+            row = await cur.fetchone()
+            if not row:
+                return None
+            d = dict(row)
+            d["modules_scope"] = json.loads(d.get("modules_scope") or "[]")
+            return d
+
+
+# ── Copilot: chat operations ──────────────────────────────────────────────────
+
+async def create_chat_session(user_id: int, project_id: Optional[int], title: str = "New Conversation",
+                               session_type: str = "qa") -> dict:
+    now = time.time()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute(
+            "INSERT INTO copilot_chat_sessions (user_id, project_id, title, session_type, created_at, updated_at) VALUES (?,?,?,?,?,?)",
+            (user_id, project_id, title, session_type, now, now)
+        )
+        await conn.commit()
+        return {"id": cur.lastrowid, "title": title, "session_type": session_type, "created_at": now}
+
+
+async def get_chat_sessions(user_id: int, limit: int = 50, session_type: Optional[str] = None) -> list:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        if session_type:
+            query = "SELECT * FROM copilot_chat_sessions WHERE user_id=? AND session_type=? ORDER BY updated_at DESC LIMIT ?"
+            params = (user_id, session_type, limit)
+        else:
+            query = "SELECT * FROM copilot_chat_sessions WHERE user_id=? ORDER BY updated_at DESC LIMIT ?"
+            params = (user_id, limit)
+        async with conn.execute(query, params) as cur:
+            return [dict(r) for r in await cur.fetchall()]
+
+
+async def get_chat_messages(session_id: int, limit: int = 100) -> list:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM copilot_chat_messages WHERE session_id=? ORDER BY created_at ASC LIMIT ?",
+            (session_id, limit)
+        ) as cur:
+            rows = await cur.fetchall()
+            result = []
+            for r in rows:
+                d = dict(r)
+                d["sources"] = json.loads(d.get("sources_json") or "[]")
+                d["navigation_steps"] = json.loads(d.get("nav_steps_json") or "null")
+                d["payload"] = json.loads(d.get("payload_json") or "null")
+                result.append(d)
+            return result
+
+
+async def save_chat_message(session_id: int, role: str, content: str,
+                             sources: list = None, nav_steps=None, user_role: str = "user",
+                             payload: dict = None) -> dict:
+    now = time.time()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute(
+            """INSERT INTO copilot_chat_messages
+               (session_id, role, content, sources_json, nav_steps_json, payload_json, user_role, created_at)
+               VALUES (?,?,?,?,?,?,?,?)""",
+            (session_id, role, content,
+             json.dumps(sources or []), json.dumps(nav_steps), json.dumps(payload), user_role, now)
+        )
+        await conn.execute(
+            "UPDATE copilot_chat_sessions SET updated_at=?, title=CASE WHEN title='New Conversation' THEN ? ELSE title END WHERE id=?",
+            (now, content[:60] + ("\u2026" if len(content) > 60 else ""), session_id)
+        )
+        await conn.commit()
+        return {"id": cur.lastrowid, "role": role, "content": content, "payload": payload, "created_at": now}
+
+
+async def update_message_feedback(message_id: int, feedback: str) -> None:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute("UPDATE copilot_chat_messages SET feedback=? WHERE id=?", (feedback, message_id))
+        await conn.commit()
+
+
+# ── Copilot: knowledge source tracking ───────────────────────────────────────
+
+async def upsert_knowledge_source(url: str, url_hash: str, source_type: str, title: str,
+                                   channel: str, module_tag: str, ui_type: str,
+                                   content_type: str, oracle_release: str) -> int:
+    """Insert or ignore a knowledge source. Returns the row id."""
+    now = time.time()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        await conn.execute("""
+            INSERT OR IGNORE INTO copilot_knowledge_sources
+            (url, url_hash, source_type, title, channel, module_tag, ui_type,
+             content_type, oracle_release, status, created_at)
+            VALUES (?,?,?,?,?,?,?,?,?,'pending',?)
+        """, (url, url_hash, source_type, title, channel, module_tag, ui_type,
+              content_type, oracle_release, now))
+        await conn.commit()
+        async with conn.execute("SELECT id FROM copilot_knowledge_sources WHERE url_hash=?", (url_hash,)) as cur:
+            row = await cur.fetchone()
+            return row["id"] if row else 0
+
+
+async def mark_source_ingested(source_id: int, chunk_count: int) -> None:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute(
+            "UPDATE copilot_knowledge_sources SET status='ingested', chunk_count=?, ingested_at=? WHERE id=?",
+            (chunk_count, time.time(), source_id)
+        )
+        await conn.commit()
+
+
+async def mark_source_failed(source_id: int, error_msg: str) -> None:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute(
+            "UPDATE copilot_knowledge_sources SET status='failed', error_msg=? WHERE id=?",
+            (error_msg[:500], source_id)
+        )
+        await conn.commit()
+
+
+async def get_ingested_url_hashes() -> set:
+    """Return set of all already-ingested URL hashes for deduplication."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        async with conn.execute(
+            "SELECT url_hash FROM copilot_knowledge_sources WHERE status='ingested'"
+        ) as cur:
+            return {r[0] for r in await cur.fetchall()}
+
+
+async def log_ingestion_run(run_type: str, sources_found: int, sources_ingested: int,
+                             chunks_created: int, redwood_items: int, errors: int,
+                             duration_seconds: float, summary: dict) -> None:
+    now = time.time()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute("""
+            INSERT INTO copilot_ingestion_logs
+            (run_type, sources_found, sources_ingested, chunks_created, redwood_items,
+             errors, duration_seconds, summary_json, started_at, completed_at)
+            VALUES (?,?,?,?,?,?,?,?,?,?)
+        """, (run_type, sources_found, sources_ingested, chunks_created, redwood_items,
+              errors, duration_seconds, json.dumps(summary), now - duration_seconds, now))
+        await conn.commit()
+
+
+async def get_ingestion_logs(limit: int = 20) -> list:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM copilot_ingestion_logs ORDER BY started_at DESC LIMIT ?", (limit,)
+        ) as cur:
+            rows = await cur.fetchall()
+            result = []
+            for r in rows:
+                d = dict(r)
+                d["summary"] = json.loads(d.get("summary_json") or "{}")
+                result.append(d)
+            return result
+
+
+async def get_knowledge_sources(limit: int = 200, module: str = None, status: str = None) -> list:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        q = "SELECT * FROM copilot_knowledge_sources WHERE 1=1"
+        params = []
+        if module:
+            q += " AND module_tag=?"; params.append(module)
+        if status:
+            q += " AND status=?"; params.append(status)
+        q += " ORDER BY created_at DESC LIMIT ?"
+        params.append(limit)
+        async with conn.execute(q, params) as cur:
+            return [dict(r) for r in await cur.fetchall()]
+
+
+async def get_all_users() -> list:
+    """Admin: return all registered users with role info."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT id, email, username, role, created_at, last_login FROM users ORDER BY created_at ASC"
+        ) as cur:
+            return [dict(r) for r in await cur.fetchall()]
+
+
+async def update_user_role(user_id: int, role: str) -> None:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute("UPDATE users SET role=? WHERE id=?", (role, user_id))
+        await conn.commit()
+
+
+async def get_copilot_stats() -> dict:
+    """Admin stats for the copilot dashboard."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        stats = {}
+        async with conn.execute("SELECT COUNT(*) FROM copilot_knowledge_sources WHERE status='ingested'") as c:
+            stats["sources_ingested"] = (await c.fetchone())[0]
+        async with conn.execute("SELECT SUM(chunk_count) FROM copilot_knowledge_sources WHERE status='ingested'") as c:
+            stats["total_chunks"] = (await c.fetchone())[0] or 0
+        async with conn.execute("SELECT COUNT(*) FROM copilot_chat_sessions") as c:
+            stats["total_sessions"] = (await c.fetchone())[0]
+        async with conn.execute("SELECT COUNT(*) FROM copilot_chat_messages WHERE role='user'") as c:
+            stats["total_messages"] = (await c.fetchone())[0]
+        async with conn.execute("SELECT COUNT(*) FROM copilot_ingestion_logs") as c:
+            stats["ingestion_runs"] = (await c.fetchone())[0]
+        async with conn.execute(
+            "SELECT started_at FROM copilot_ingestion_logs ORDER BY started_at DESC LIMIT 1"
+        ) as c:
+            row = await c.fetchone()
+            stats["last_ingestion"] = row[0] if row else None
+        return stats

@@ -1,0 +1,66 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python3",
+  "python.terminal.activateEnvironment": true,
+  "python.terminal.useEnvFile": true,
+  "python.envFile": "${workspaceFolder}/.env",
+
+  "[python]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "editor.rulers": [100],
+  "editor.wordWrap": "off",
+  "editor.renderWhitespace": "boundary",
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": true,
+  "editor.minimap.enabled": true,
+  "editor.smoothScrolling": true,
+
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.pyc": true,
+    "**/.pytest_cache": true,
+    "**/node_modules": true,
+    "outputs/*.xlsx": false,
+    "outputs/*.json": false
+  },
+  "files.watcherExclude": {
+    "**/__pycache__/**": true,
+    "**/uploads/**": true,
+    "**/outputs/**": true
+  },
+  "files.associations": {
+    "*.env*": "dotenv"
+  },
+
+  "emmet.includeLanguages": {
+    "jinja-html": "html"
+  },
+
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.autoImportCompletions": true,
+  "python.analysis.extraPaths": ["${workspaceFolder}"],
+
+  "terminal.integrated.cwd": "${workspaceFolder}",
+  "terminal.integrated.scrollback": 5000,
+
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "app.py": "sample_run.py",
+    "requirements.txt": "requirements*.txt, .env*, .gitignore"
+  },
+
+  "search.exclude": {
+    "**/outputs": true,
+    "**/uploads": true,
+    "**/knowledge_base": true,
+    "**/data": true,
+    "**/__pycache__": true
+  }
+}

@@ -1,0 +1,63 @@
+version: "3.9"
+
+# Oracle Fusion AI Portal — Infrastructure Services
+# Start:  docker compose up -d
+# Stop:   docker compose down
+#
+# The FastAPI app still runs directly (python3 app.py).
+# These services are optional P0/P2 dependencies.
+
+services:
+
+  # ── Redis — P0 agent memory cache ─────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: oracle_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru --save ""
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # ── PostgreSQL — P2 drop-in for SQLite (set DATABASE_URL to enable) ────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: oracle_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER:     ${POSTGRES_USER:-oracle}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-oracledev}
+      POSTGRES_DB:       ${POSTGRES_DB:-portal}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-oracle}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Qdrant — P2 vector DB for RAG hybrid retriever ────────────────────────
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: oracle_qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"   # REST API
+      - "6334:6334"   # gRPC
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:6333/readyz || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  postgres_data:
+  qdrant_data:

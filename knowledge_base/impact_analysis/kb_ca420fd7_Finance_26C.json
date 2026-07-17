@@ -1,0 +1,67 @@
+{
+  "kb_id": "ca420fd7-5603-4e2c-8175-2092bcedee2e",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-04T03:00:28.550732+00:00",
+  "oracle_version": "26C",
+  "confidence": 0.75,
+  "verified_by_human": false,
+  "expires_at": "2026-12-31T03:00:28.550732+00:00",
+  "usage_count": 0,
+  "source": "release_ingester",
+  "meta": {
+    "module": "Finance",
+    "oracle_release": "26C",
+    "source": "oracle_cloud_readiness",
+    "auto_ingested": true,
+    "ai_agents_found": 2
+  },
+  "keywords": [
+    "26c",
+    "finance",
+    "what's new",
+    "release notes",
+    "oracle cloud readiness",
+    "new feature"
+  ],
+  "summary": {
+    "module": "Finance",
+    "oracle_release": "26C",
+    "ai_agents_found": 2,
+    "content_chars": 1991,
+    "source": "oracle_cloud_readiness"
+  },
+  "release_notes_text": "Oracle Financials 26B. Home > Cloud > Cloud Applications > Financials > 26B. Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood Fusion AI AI Agents All Books APIs & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26B Oracle Financials 26B Get Started Oracle Financials delivers a comprehensive solution designed to automate and streamline your organization's financial management processes end-to-end. Select your update: Oracle Financials 26B Oracle Financials 26C Oracle Financials 26A Learn What's New in Your Update See What's New Access readiness announcements Understand Your Solution Review cumulative documentation Watch how-to videos See Oracle Architecture Center Join Communities Join Oracle Cloud Customer Connect Submit a product review of your Oracle experiences Start Your Subscription Activate your order Manage and monitor services\n\nOracle Financials 26C. Home > Cloud > Cloud Applications > Financials > 26C. Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood Fusion AI AI Agents All Books APIs, & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26C Oracle Financials 26C Get Started Oracle Financials delivers a comprehensive solution designed to automate and streamline your organization's financial management processes end-to-end. Select your update: Oracle Financials 26C Oracle Financials 26B Oracle Financials 26A Learn What's New in Your Update See What's New Access readiness announcements Understand Your Solution Review cumulative documentation Watch how-to videos See Oracle Architecture Center Join Communities Join Oracle Cloud Customer Connect Submit a product review of your Oracle experiences Start Your Subscription Activate your order Manage and monitor services",
+  "ai_agents_discovered": [
+    {
+      "agent_name": "S New Adopt Redwood Fusion Ai Ai Agent",
+      "module": "Finance",
+      "description": "Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood Fusion AI AI Agents All Books APIs & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26B Oracle Financi",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/release-guide/",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "S New Adopt Redwood Fusion Ai Ai Agent",
+      "module": "Finance",
+      "description": "Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood Fusion AI AI Agents All Books APIs, & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26C Oracle Financ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/",
+      "discovered_from": "release_ingester"
+    }
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Finance",
+      "overall_impact": "Review Required",
+      "severity": "Medium",
+      "summary": "Oracle 26C What's New for Finance \u2014 see release_notes_text for details",
+      "oracle_release": "26C"
+    }
+  ]
+}

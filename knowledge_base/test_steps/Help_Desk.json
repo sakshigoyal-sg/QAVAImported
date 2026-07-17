@@ -1,0 +1,2152 @@
+{
+  "[25C] Help Desk — Create a Help Desk Request from a Chat or Call Transcript": {
+    "tc_name": "[25C] Help Desk — Create a Help Desk Request from a Chat or Call Transcript",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Create a Help Desk Request from a Chat or Call Transcript are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create a Help Desk Request from a Chat or Call Transcript settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Create a Help Desk Request from a Chat or Call Transcript configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all Create a Help Desk Request from a Chat or Call Transcript details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; Create a Help Desk Request from a Chat or Call Transcript is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create a Help Desk Request from a Chat or Call Transcript' workflow in Help Desk as per specification."
+  },
+  "[25C] Help Desk — Hide previous responses when viewing a reply": {
+    "tc_name": "[25C] Help Desk — Hide previous responses when viewing a reply",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Hide previous responses when viewing a reply are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Hide previous responses when viewing a reply",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Customer = 'Advanced Network Devices'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Hide previous responses when viewing a reply information is complete and accurate",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All Hide previous responses when viewing a reply data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Hide previous responses when viewing a reply' workflow in Help Desk as per specification."
+  },
+  "[25C] Help Desk — Limit Knowledge by Business Units": {
+    "tc_name": "[25C] Help Desk — Limit Knowledge by Business Units",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "boundary",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Boundary values for Limit Knowledge by Business Units are documented from Oracle 26B specification",
+      "A test service request or environment is available for boundary testing"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Login successful; home page loads"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Navigator > Service > Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Help Desk page opens"
+      },
+      {
+        "step_no": 3,
+        "action": "Open the service request form to test boundary conditions for Limit Knowledge by Business Units",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Service Request form is open"
+      },
+      {
+        "step_no": 4,
+        "action": "Test with MINIMUM boundary value (e.g., 0, 1, empty string at minimum length)",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "System either accepts the minimum value or shows an appropriate message"
+      },
+      {
+        "step_no": 5,
+        "action": "Test with MAXIMUM boundary value (e.g., 999999999, maximum character length)",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "System either accepts the maximum value or shows a limit-exceeded message"
+      },
+      {
+        "step_no": 6,
+        "action": "Test with a value exactly at the boundary limit",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "System handles the boundary value correctly per Oracle Fusion 26B specification"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Limit Knowledge by Business Units behavior at each boundary point and document results",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All boundary conditions are handled correctly; no system errors or unexpected behavior"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent",
+      "Boundary Type": "Min/Max",
+      "Test Note": "Test at exact boundary limits for Limit Knowledge by Business Units"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Limit Knowledge by Business Units' boundary condition in Help Desk as per specification."
+  },
+  "[25C] Help Desk — Link from Help Desk Request to Employee Summary Page": {
+    "tc_name": "[25C] Help Desk — Link from Help Desk Request to Employee Summary Page",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Link from Help Desk Request to Employee Summary Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Link from Help Desk Request to Employee Summary Page settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Link from Help Desk Request to Employee Summary Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all Link from Help Desk Request to Employee Summary Page details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; Link from Help Desk Request to Employee Summary Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Link from Help Desk Request to Employee Summary Page' workflow in Help Desk as per specification."
+  },
+  "[25C] Help Desk — Use Quick Edit in Help Desk to Update Spotlight Attributes": {
+    "tc_name": "[25C] Help Desk — Use Quick Edit in Help Desk to Update Spotlight Attributes",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Use Quick Edit in Help Desk to Update Spotlight Attributes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing service request using filters",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the service request name to open it",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Service Request details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Service Request is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Use Quick Edit in Help Desk to Update Spotlight Attributes field with the new value: Advanced Network Devices",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success message: 'Service Request updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the service request to verify the changes",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Use Quick Edit in Help Desk to Update Spotlight Attributes is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use Quick Edit in Help Desk to Update Spotlight Attributes' workflow in Help Desk as per specification."
+  },
+  "[25D] Help Desk — Access a Help Desk Request as a Contact": {
+    "tc_name": "[25D] Help Desk — Access a Help Desk Request as a Contact",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Access a Help Desk Request as a Contact are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Access a Help Desk Request as a Contact settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Access a Help Desk Request as a Contact configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all Access a Help Desk Request as a Contact details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; Access a Help Desk Request as a Contact is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Access a Help Desk Request as a Contact' workflow in Help Desk as per specification."
+  },
+  "[25D] Help Desk — Affected Party Spotlight Template": {
+    "tc_name": "[25D] Help Desk — Affected Party Spotlight Template",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Affected Party Spotlight Template are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Affected Party Spotlight Template settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Affected Party Spotlight Template configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all Affected Party Spotlight Template details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; Affected Party Spotlight Template is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Affected Party Spotlight Template' workflow in Help Desk as per specification."
+  },
+  "[25D] Help Desk — Announcement: End-of-Life for Process Automation in Action Plans â 25D Release": {
+    "tc_name": "[25D] Help Desk — Announcement: End-of-Life for Process Automation in Action Plans â 25D Release",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Announcement: End-of-Life for Process Automation in Action Plans â 25D Release are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Announcement: End-of-Life for Process Automation in Action Plans â 25D Release",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Announcement: End-of-Life for Process Automation in Action Plans â 25D Release process/flow",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Announcement: End-of-Life for Process Automation in Action Plans â 25D Release process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Service > Help Desk > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Announcement: End-of-Life for Process Automation in Action Plans â 25D Release output and downstream data",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Announcement: End-of-Life for Process Automation in Action Plans â 25D Release has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Announcement: End-of-Life for Process Automation in Action Plans â 25D Release' workflow in Help Desk as per specification."
+  },
+  "[25D] Help Desk — Chat users can now Print the Transcript for future reference": {
+    "tc_name": "[25D] Help Desk — Chat users can now Print the Transcript for future reference",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Chat users can now Print the Transcript for future reference are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Chat users can now Print the Transcript for future reference settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Chat users can now Print the Transcript for future reference configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all Chat users can now Print the Transcript for future reference details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; Chat users can now Print the Transcript for future reference is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Chat users can now Print the Transcript for future reference' workflow in Help Desk as per specification."
+  },
+  "[25D] Help Desk — Filter the List of Requests on the Employee UI by Contact Type": {
+    "tc_name": "[25D] Help Desk — Filter the List of Requests on the Employee UI by Contact Type",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Filter the List of Requests on the Employee UI by Contact Type are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Filter the List of Requests on the Employee UI by Contact Type settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Filter the List of Requests on the Employee UI by Contact Type configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all Filter the List of Requests on the Employee UI by Contact Type details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; Filter the List of Requests on the Employee UI by Contact Type is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Filter the List of Requests on the Employee UI by Contact Type' workflow in Help Desk as per specification."
+  },
+  "[25D] Help Desk — Generative AI features in Help Desk available out-of-box": {
+    "tc_name": "[25D] Help Desk — Generative AI features in Help Desk available out-of-box",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Generative AI features in Help Desk available out-of-box are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Generative AI features in Help Desk available out-of-box",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Generative AI features in Help Desk available out-of-box process/flow",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Generative AI features in Help Desk available out-of-box process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Service > Help Desk > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Generative AI features in Help Desk available out-of-box output and downstream data",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Generative AI features in Help Desk available out-of-box has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Generative AI features in Help Desk available out-of-box' workflow in Help Desk as per specification."
+  },
+  "[25D] Help Desk — NEW DEADLINE for Classic HR Help Desk Migration to Redwood": {
+    "tc_name": "[25D] Help Desk — NEW DEADLINE for Classic HR Help Desk Migration to Redwood",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for NEW DEADLINE for Classic HR Help Desk Migration to Redwood are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the NEW DEADLINE for Classic HR Help Desk Migration to Redwood settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The NEW DEADLINE for Classic HR Help Desk Migration to Redwood configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all NEW DEADLINE for Classic HR Help Desk Migration to Redwood details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; NEW DEADLINE for Classic HR Help Desk Migration to Redwood is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'NEW DEADLINE for Classic HR Help Desk Migration to Redwood' workflow in Help Desk as per specification."
+  },
+  "[25D] Help Desk — Service AI Agents setup in 25D": {
+    "tc_name": "[25D] Help Desk — Service AI Agents setup in 25D",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Service AI Agents setup in 25D are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Service AI Agents setup in 25D settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Service AI Agents setup in 25D configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all Service AI Agents setup in 25D details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; Service AI Agents setup in 25D is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Service AI Agents setup in 25D' workflow in Help Desk as per specification."
+  },
+  "[25D] Help Desk — Use support Workflows to automate Help Desk processes": {
+    "tc_name": "[25D] Help Desk — Use support Workflows to automate Help Desk processes",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Use support Workflows to automate Help Desk processes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Use support Workflows to automate Help Desk processes",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Use support Workflows to automate Help Desk processes process/flow",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Use support Workflows to automate Help Desk processes process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Service > Help Desk > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Use support Workflows to automate Help Desk processes output and downstream data",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Use support Workflows to automate Help Desk processes has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use support Workflows to automate Help Desk processes' workflow in Help Desk as per specification."
+  },
+  "[26A] Help Desk — Configure the Supervisor Dashboard to Monitor Help Desk Queues & Agent Performance": {
+    "tc_name": "[26A] Help Desk — Configure the Supervisor Dashboard to Monitor Help Desk Queues & Agent Performance",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Configure the Supervisor Dashboard to Monitor Help Desk Queues & Agent Performance are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Queues",
+        "navigation": "Navigator > Service > Help Desk > Queues",
+        "expected_result": "The Queues page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk > Queues",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk > Queues",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Configure the Supervisor Dashboard to Monitor Help Desk Queues & Agent Performance settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk > Queues",
+        "expected_result": "The Configure the Supervisor Dashboard to Monitor Help Desk Queues & Agent Performance configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk > Queues",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk > Queues",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all Configure the Supervisor Dashboard to Monitor Help Desk Queues & Agent Performance details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk > Queues",
+        "expected_result": "All entered data is displayed accurately; Configure the Supervisor Dashboard to Monitor Help Desk Queues & Agent Performance is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configure the Supervisor Dashboard to Monitor Help Desk Queues & Agent Performance' workflow in Help Desk as per specification."
+  },
+  "[26A] Help Desk — Copy HR Help Desk Documents to Document Record": {
+    "tc_name": "[26A] Help Desk — Copy HR Help Desk Documents to Document Record",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Copy HR Help Desk Documents to Document Record are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Copy HR Help Desk Documents to Document Record settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Copy HR Help Desk Documents to Document Record configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all Copy HR Help Desk Documents to Document Record details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; Copy HR Help Desk Documents to Document Record is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Copy HR Help Desk Documents to Document Record' workflow in Help Desk as per specification."
+  },
+  "[26A] Help Desk — Limit view for Help Desk agents when they are the primary contact": {
+    "tc_name": "[26A] Help Desk — Limit view for Help Desk agents when they are the primary contact",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "boundary",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Boundary values for Limit view for Help Desk agents when they are the primary contact are documented from Oracle 26B specification",
+      "A test service request or environment is available for boundary testing"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Login successful; home page loads"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Navigator > Service > Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Help Desk page opens"
+      },
+      {
+        "step_no": 3,
+        "action": "Open the service request form to test boundary conditions for Limit view for Help Desk agents when they are the primary contact",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Service Request form is open"
+      },
+      {
+        "step_no": 4,
+        "action": "Test with MINIMUM boundary value (e.g., 0, 1, empty string at minimum length)",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "System either accepts the minimum value or shows an appropriate message"
+      },
+      {
+        "step_no": 5,
+        "action": "Test with MAXIMUM boundary value (e.g., 999999999, maximum character length)",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "System either accepts the maximum value or shows a limit-exceeded message"
+      },
+      {
+        "step_no": 6,
+        "action": "Test with a value exactly at the boundary limit",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "System handles the boundary value correctly per Oracle Fusion 26B specification"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Limit view for Help Desk agents when they are the primary contact behavior at each boundary point and document results",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All boundary conditions are handled correctly; no system errors or unexpected behavior"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent",
+      "Boundary Type": "Min/Max",
+      "Test Note": "Test at exact boundary limits for Limit view for Help Desk agents when they are the primary contact"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Limit view for Help Desk agents when they are the primary contact' boundary condition in Help Desk as per specification."
+  },
+  "[26A] Help Desk — REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 26D": {
+    "tc_name": "[26A] Help Desk — REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 26D",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 26D are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 26D settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 26D configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 26D details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 26D is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 26D' workflow in Help Desk as per specification."
+  },
+  "[26A] Help Desk — Run Queue Assignment Smart Action": {
+    "tc_name": "[26A] Help Desk — Run Queue Assignment Smart Action",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Run Queue Assignment Smart Action are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Queues",
+        "navigation": "Navigator > Service > Help Desk > Queues",
+        "expected_result": "The Queues page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Run Queue Assignment Smart Action",
+        "navigation": "Navigator > Service > Help Desk > Queues",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Run Queue Assignment Smart Action process/flow",
+        "navigation": "Navigator > Service > Help Desk > Queues",
+        "expected_result": "The Run Queue Assignment Smart Action process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High",
+        "navigation": "Navigator > Service > Help Desk > Queues",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Service > Help Desk > Queues",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Service > Help Desk > Queues > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Run Queue Assignment Smart Action output and downstream data",
+        "navigation": "Navigator > Service > Help Desk > Queues",
+        "expected_result": "The Run Queue Assignment Smart Action has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Run Queue Assignment Smart Action' workflow in Help Desk as per specification."
+  },
+  "[26A] Help Desk — Use AI Suggestions within Help Desk Chat": {
+    "tc_name": "[26A] Help Desk — Use AI Suggestions within Help Desk Chat",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Use AI Suggestions within Help Desk Chat are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Use AI Suggestions within Help Desk Chat settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Use AI Suggestions within Help Desk Chat configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all Use AI Suggestions within Help Desk Chat details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; Use AI Suggestions within Help Desk Chat is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use AI Suggestions within Help Desk Chat' workflow in Help Desk as per specification."
+  },
+  "[26A] Help Desk — Use Help Desk Get AI Assistance for Employees": {
+    "tc_name": "[26A] Help Desk — Use Help Desk Get AI Assistance for Employees",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Use Help Desk Get AI Assistance for Employees are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Use Help Desk Get AI Assistance for Employees settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Use Help Desk Get AI Assistance for Employees configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all Use Help Desk Get AI Assistance for Employees details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; Use Help Desk Get AI Assistance for Employees is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use Help Desk Get AI Assistance for Employees' workflow in Help Desk as per specification."
+  },
+  "[26B] Help Desk — Cancel Action Plans and Solo Actions on a Service Request, Help Desk Request and Case Record": {
+    "tc_name": "[26B] Help Desk — Cancel Action Plans and Solo Actions on a Service Request, Help Desk Request and Case Record",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Cancel Action Plans and Solo Actions on a Service Request, Help Desk Request and Case Record are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Cancel Action Plans and Solo Actions on a Service Request, Help Desk Request and Case Record settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Cancel Action Plans and Solo Actions on a Service Request, Help Desk Request and Case Record configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all Cancel Action Plans and Solo Actions on a Service Request, Help Desk Request and Case Record details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; Cancel Action Plans and Solo Actions on a Service Request, Help Desk Request and Case Record is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Cancel Action Plans and Solo Actions on a Service Request, Help Desk Request and Case Record' workflow in Help Desk as per specification."
+  },
+  "[26B] Help Desk — Embed the Help Desk Request Creator in Your AI Agent Team": {
+    "tc_name": "[26B] Help Desk — Embed the Help Desk Request Creator in Your AI Agent Team",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Embed the Help Desk Request Creator in Your AI Agent Team are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Embed the Help Desk Request Creator in Your AI Agent Team settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Embed the Help Desk Request Creator in Your AI Agent Team configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all Embed the Help Desk Request Creator in Your AI Agent Team details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; Embed the Help Desk Request Creator in Your AI Agent Team is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Embed the Help Desk Request Creator in Your AI Agent Team' workflow in Help Desk as per specification."
+  },
+  "[26B] Help Desk — Hide Chat Icon when No Agents are Available": {
+    "tc_name": "[26B] Help Desk — Hide Chat Icon when No Agents are Available",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Hide Chat Icon when No Agents are Available are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Hide Chat Icon when No Agents are Available settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Hide Chat Icon when No Agents are Available configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all Hide Chat Icon when No Agents are Available details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; Hide Chat Icon when No Agents are Available is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Hide Chat Icon when No Agents are Available' workflow in Help Desk as per specification."
+  },
+  "[26B] Help Desk — REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 26D": {
+    "tc_name": "[26B] Help Desk — REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 26D",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 26D are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 26D settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 26D configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 26D details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 26D is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 26D' workflow in Help Desk as per specification."
+  },
+  "[26B] Help Desk — Use AI Agent for Summarization": {
+    "tc_name": "[26B] Help Desk — Use AI Agent for Summarization",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Use AI Agent for Summarization are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Use AI Agent for Summarization settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Use AI Agent for Summarization configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all Use AI Agent for Summarization details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; Use AI Agent for Summarization is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use AI Agent for Summarization' workflow in Help Desk as per specification."
+  },
+  "[26B] Help Desk — Use Resource Teams in Queue Resource Assignment for Help Desk in the Redwood Experience": {
+    "tc_name": "[26B] Help Desk — Use Resource Teams in Queue Resource Assignment for Help Desk in the Redwood Experience",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Use Resource Teams in Queue Resource Assignment for Help Desk in the Redwood Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Queues",
+        "navigation": "Navigator > Service > Help Desk > Queues",
+        "expected_result": "The Queues page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk > Queues",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk > Queues",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Use Resource Teams in Queue Resource Assignment for Help Desk in the Redwood Experience settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk > Queues",
+        "expected_result": "The Use Resource Teams in Queue Resource Assignment for Help Desk in the Redwood Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk > Queues",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk > Queues",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all Use Resource Teams in Queue Resource Assignment for Help Desk in the Redwood Experience details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk > Queues",
+        "expected_result": "All entered data is displayed accurately; Use Resource Teams in Queue Resource Assignment for Help Desk in the Redwood Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use Resource Teams in Queue Resource Assignment for Help Desk in the Redwood Experience' workflow in Help Desk as per specification."
+  },
+  "[26B] Help Desk — Use the Improved Employee Self Service Assistant to set Product and Category": {
+    "tc_name": "[26B] Help Desk — Use the Improved Employee Self Service Assistant to set Product and Category",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Use the Improved Employee Self Service Assistant to set Product and Category are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Use the Improved Employee Self Service Assistant to set Product and Category settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Use the Improved Employee Self Service Assistant to set Product and Category configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all Use the Improved Employee Self Service Assistant to set Product and Category details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; Use the Improved Employee Self Service Assistant to set Product and Category is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use the Improved Employee Self Service Assistant to set Product and Category' workflow in Help Desk as per specification."
+  },
+  "[26C] Help Desk — Identify an employee by any of their phone numbers": {
+    "tc_name": "[26C] Help Desk — Identify an employee by any of their phone numbers",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Identify an employee by any of their phone numbers are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Identify an employee by any of their phone numbers settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Identify an employee by any of their phone numbers configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all Identify an employee by any of their phone numbers details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; Identify an employee by any of their phone numbers is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Identify an employee by any of their phone numbers' workflow in Help Desk as per specification."
+  },
+  "[26C] Help Desk — REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 27A": {
+    "tc_name": "[26C] Help Desk — REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 27A",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 27A are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 27A settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 27A configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 27A details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 27A is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 27A' workflow in Help Desk as per specification."
+  },
+  "[26C] Help Desk — Simplify maintenance request and work order creation with the Maintenance Help Desk": {
+    "tc_name": "[26C] Help Desk — Simplify maintenance request and work order creation with the Maintenance Help Desk",
+    "module": "Help Desk",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Help Desk Agent' role with appropriate privileges",
+      "Master data is available: Customer, Category",
+      "Required setups for Simplify maintenance request and work order creation with the Maintenance Help Desk are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Help Desk Agent",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Help Desk",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Help Desk page opens with the list of service requests"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new service request",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Create Service Request dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Customer: Advanced Network Devices, Category: Technical Issue, Priority: High, Summary: System Access Issue",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Simplify maintenance request and work order creation with the Maintenance Help Desk settings as per 26B specifications",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The Simplify maintenance request and work order creation with the Maintenance Help Desk configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "Success confirmation message appears: 'Service Request created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created service request in the list",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "The service request appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the service request and verify all Simplify maintenance request and work order creation with the Maintenance Help Desk details are saved correctly",
+        "navigation": "Navigator > Service > Help Desk",
+        "expected_result": "All entered data is displayed accurately; Simplify maintenance request and work order creation with the Maintenance Help Desk is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Customer": "Advanced Network Devices",
+      "Category": "Technical Issue",
+      "Priority": "High",
+      "Summary": "System Access Issue",
+      "Assigned To": "Support Agent"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Simplify maintenance request and work order creation with the Maintenance Help Desk' workflow in Help Desk as per specification."
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_cc4b2c10_Project_Planning_and_Scheduling_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.636849",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.636849",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "Project Planning and Scheduling",
+    "pillar": "Projects",
+    "oracle_release": "26B",
+    "process_name": "Project Planning and Scheduling Core Workflows",
+    "source_filename": "kb_cc4b2c10_Project_Planning_and_Scheduling_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "Project Planning and Scheduling",
+    "pillar": "Projects"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Project Plan with Valid Data — Project Planning and Scheduling",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Project Planning and Scheduling access role",
+        "Required configuration for Project Plan is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Project Planning and Scheduling",
+          "navigation_path": "Navigator > Project Management > Project Management",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Project Planning and Scheduling landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create Project Plan or equivalent action",
+          "navigation_path": "Navigator > Project Management > Project Management > Create Project Plan",
+          "ui_element": "Create Project Plan button / Add icon",
+          "test_data": "",
+          "expected_result": "Create Project Plan form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including Project Start Date and save",
+          "navigation_path": "Navigator > Project Management > Project Management > Create Project Plan",
+          "ui_element": "Project Start Date field, required fields, Save button",
+          "test_data": "Project: ERP_IMPL_PHASE2, Task: Requirements Gathering, Planned Start: 2026-09-01, Planned Finish: 2026-09-30, Duration: 30 days, Milestone: Yes",
+          "expected_result": "Project Plan is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm Project Plan and verify success status",
+          "navigation_path": "Navigator > Project Management > Project Management",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "Project Plan status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "Project Plan is successfully created and submitted in Project Planning and Scheduling. Status reflects successful processing and record is visible in the Project Planning and Scheduling list view."
+    },
+    {
+      "tc_name": "Submit Project Plan Without Required Project Start Date — Project Planning and Scheduling",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has Project Planning and Scheduling access role",
+        "Project Planning and Scheduling is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Project Planning and Scheduling",
+          "navigation_path": "Navigator > Project Management > Project Management",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Project Planning and Scheduling landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Project Plan form",
+          "navigation_path": "Navigator > Project Management > Project Management > Create Project Plan",
+          "ui_element": "Create Project Plan button",
+          "test_data": "",
+          "expected_result": "Create Project Plan form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave Project Start Date field blank and attempt to save",
+          "navigation_path": "Navigator > Project Management > Project Management > Create Project Plan",
+          "ui_element": "Project Start Date field (left empty), Save button",
+          "test_data": "Project Start Date: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > Project Management > Project Management > Create Project Plan",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'Project Start Date is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of Project Plan without the required Project Start Date. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Create Milestone Task That Depends on a Future Task (Circular Dependency) — Project Planning and Scheduling",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has Project Planning and Scheduling access role",
+        "Project Planning and Scheduling is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Project Planning and Scheduling",
+          "navigation_path": "Navigator > Project Management > Project Management",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Project Planning and Scheduling landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Project Plan form",
+          "navigation_path": "Navigator > Project Management > Project Management > Create Project Plan",
+          "ui_element": "Create Project Plan button",
+          "test_data": "",
+          "expected_result": "Create Project Plan form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > Project Management > Project Management > Create Project Plan",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "Project: TEST_PROJECT, Milestone: Go-Live, Predecessor: Testing Phase, Testing Phase Predecessor: Go-Live (circular), Expected: Dependency loop error",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > Project Management > Project Management > Create Project Plan",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Project Plan gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}

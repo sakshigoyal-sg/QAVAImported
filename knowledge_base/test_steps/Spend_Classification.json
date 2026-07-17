@@ -1,0 +1,200 @@
+{
+  "[25C] Spend Classification — Classify Pending and Approved Requisitions Using All Requisitions Data Set": {
+    "tc_name": "[25C] Spend Classification — Classify Pending and Approved Requisitions Using All Requisitions Data Set",
+    "module": "Spend Classification",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Classify Pending and Approved Requisitions Using All Requisitions Data Set are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Spend Classification",
+        "navigation": "Navigator > Spend Classification",
+        "expected_result": "The Spend Classification page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the record pending approval using relevant filters",
+        "navigation": "Navigator > Spend Classification",
+        "expected_result": "The record is listed with status 'Pending Approval'"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and review the Classify Pending and Approved Requisitions Using All Requisitions Data Set details",
+        "navigation": "Navigator > Spend Classification",
+        "expected_result": "The record details are displayed; Classify Pending and Approved Requisitions Using All Requisitions Data Set information is complete and accurate"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Approve' button",
+        "navigation": "Navigator > Spend Classification",
+        "expected_result": "Approval confirmation dialog opens"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter approval comments (optional) and click 'Submit'",
+        "navigation": "Navigator > Spend Classification",
+        "expected_result": "Success message: 'Record approved successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status is updated",
+        "navigation": "Navigator > Spend Classification",
+        "expected_result": "Status changes to 'Approved' or 'Active'; Classify Pending and Approved Requisitions Using All Requisitions Data Set is now in effect"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Classify Pending and Approved Requisitions Using All Requisitions Data Set' workflow in Spend Classification as per specification."
+  },
+  "[25C] Spend Classification — Create Rules Using Quantity and Amount Attributes": {
+    "tc_name": "[25C] Spend Classification — Create Rules Using Quantity and Amount Attributes",
+    "module": "Spend Classification",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create Rules Using Quantity and Amount Attributes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Spend Classification",
+        "navigation": "Navigator > Spend Classification",
+        "expected_result": "The Spend Classification page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Spend Classification",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Spend Classification",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create Rules Using Quantity and Amount Attributes settings as per 26B specifications",
+        "navigation": "Navigator > Spend Classification",
+        "expected_result": "The Create Rules Using Quantity and Amount Attributes configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Spend Classification",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Spend Classification",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create Rules Using Quantity and Amount Attributes details are saved correctly",
+        "navigation": "Navigator > Spend Classification",
+        "expected_result": "All entered data is displayed accurately; Create Rules Using Quantity and Amount Attributes is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create Rules Using Quantity and Amount Attributes' workflow in Spend Classification as per specification."
+  },
+  "[26A] Spend Classification — Update a Manual Corrections Training Set for an Approved Classification Batch": {
+    "tc_name": "[26A] Spend Classification — Update a Manual Corrections Training Set for an Approved Classification Batch",
+    "module": "Spend Classification",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Update a Manual Corrections Training Set for an Approved Classification Batch are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Spend Classification",
+        "navigation": "Navigator > Spend Classification",
+        "expected_result": "The Spend Classification page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Spend Classification",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Spend Classification",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Spend Classification",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Update a Manual Corrections Training Set for an Approved Classification Batch field with the new value: Test Record 26B",
+        "navigation": "Navigator > Spend Classification",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Spend Classification",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Spend Classification",
+        "expected_result": "The Update a Manual Corrections Training Set for an Approved Classification Batch is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Update a Manual Corrections Training Set for an Approved Classification Batch' workflow in Spend Classification as per specification."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "3f620e65-3da8-4abe-af6d-f17ea9871d96",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:17.619225+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:17.619225+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cash Management",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "occar",
+    "guide_title": "Using Cash Management",
+    "chapter_title": "Set a Default Currency Conversion Option for All Users",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/occar/set-a-default-currency-conversion-option-for-all-users.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "cash management",
+    "chapter",
+    "financials",
+    "occar",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Cash Management: Using Cash Management. Chapter: Set a Default Currency Conversion Option for All Users. Sections: . By default your currency is converted to the corporate currency with a method called \"User Preferred Currency Using Simple Currency Management\". The simple \"User Preferred Currency Using Simple Currency Management\" setting provides the best run-time performance because when you run a report, the application doesn't have to look up the rate for each transaction. The currency is converted to your corporate currency at that day's rate when you update and save a record. Otherwise, the application cycles through each record at run-time and converts the currency one record at a time to the exchange rate in effect at the time the report is run. For more information see, How User Preferred Currency Exchange Works . But you can also standardize the setting for all system users, by setting the default preference to another option, such as <myapplication> Currency or User Preferred Currency Using Advanced Currency Management. To change the default currency setting for all users,\nadministrators need to add a profile option and a corresponding value.\nNote that when administrators change the default currency setting\nfor users in their organization, individual users can still override\nthat setting and select their preferred currency in My Account . The following table shows the profile option code\nparameters to override the default currency setting. Profile Code Profile Value Description BI_DEFAULT_CURRENCY_CONVERSION_METHOD <myapplication>Currency - Defaults to Application Currency. BI_DEFAULT_CURRENCY_CONVERSION_METHOD User Preferred Currency\n1 - Defaults to User Preferred Currency Simple Currency\nManagement. BI_DEFAULT_CURRENCY_CONVERSION_METHOD User Preferred Currency\n2 - Defaults to User Preferred Currency Advanced Currency\nManagement.",
+  "chapter_title": "Set a Default Currency Conversion Option for All Users",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/occar/set-a-default-currency-conversion-option-for-all-users.html",
+  "guide_title": "Using Cash Management",
+  "product": "Cash Management",
+  "pillar": "Financials"
+}

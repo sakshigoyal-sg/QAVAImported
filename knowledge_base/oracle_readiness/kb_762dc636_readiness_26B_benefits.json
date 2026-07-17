@@ -1,0 +1,64 @@
+{
+  "kb_id": "762dc636",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:42:50.019592+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Benefits",
+    "area": "hcm",
+    "feature_count": 6,
+    "module_count": 1
+  },
+  "summary": "Benefits 26B What's New: 6 features across 1 modules. 6 require opt-in/setup.",
+  "keywords": [
+    "Benefits",
+    "HCM",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "Benefits"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Benefits",
+      "module": "Benefits",
+      "severity": "Low",
+      "severity_justification": "6 features, 6 require opt-in.",
+      "impact_description": "6 new features in Benefits.",
+      "affected_features": [
+        "Atom Feeds for Benefits Enrollments",
+        "Benefits Certification Agent",
+        "Court Order Intake Assistant",
+        "Display Sequence for Benefit Programs and Plans Not in Program in Redwood Self-Service",
+        "Enhancement to Translation Editor Support on Redwood Benefit Pages",
+        "Life Event Name Displayed in the Redwood Benefits Enrollment Guided Flow"
+      ],
+      "key_changes": [
+        "Atom Feeds for Benefits Enrollments",
+        "Benefits Certification Agent",
+        "Court Order Intake Assistant",
+        "Display Sequence for Benefit Programs and Plans Not in Program in Redwood Self-Service",
+        "Enhancement to Translation Editor Support on Redwood Benefit Pages",
+        "Life Event Name Displayed in the Redwood Benefits Enrollment Guided Flow"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 6
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Benefits"
+  ],
+  "recommended_actions": [
+    "Review Benefits changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Benefits 26B delivers 6 new features and enhancements across 1 functional areas. Features requiring opt-in or setup: 6.",
+  "ai_capabilities": []
+}

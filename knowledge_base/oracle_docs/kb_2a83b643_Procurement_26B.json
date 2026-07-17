@@ -1,0 +1,34 @@
+{
+  "kb_id": "2a83b643-2a70-4891-a728-d013ad90a019",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:07.958767+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:07.958767+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oapro",
+    "guide_title": "Implementing Procurement",
+    "chapter_title": "Examples of Using Conversion Rate Types in a Journal",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/examples-of-using-conversion-rate-types-in-a-journal.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapro",
+    "oracle_docs",
+    "procurement",
+    "scenario"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Implementing Procurement. Chapter: Examples of Using Conversion Rate Types in a Journal. Sections: Scenario. The following conversion rate types are predefined: Spot, Corporate, User, Fixed. Scenario You are the general ledger accountant for Vision US\nInc. You are entering a journal entry to capture three transactions\nthat were transacted in three different foreign currencies. Canadian Dollar CAD: A stable currency Mexican Peso MXP: A fluctuating currency Hong Kong Dollar HKD: An infrequently\nused currency You enter two journal lines with accounts and amounts\nfor each foreign currency transaction. Based on your company procedures,\nyou select the rate type to populate the rate for Corporate and Spot rate types from your daily rates table. You manually enter the current\nrate for the User rate type. The following table lists the currency, the rate\ntype that you select, and the reasons for the rate type selection. Selected Currency Selected Rate Type Reason CAD Corporate Entered a periodic type of transaction. Your company\nhas established a daily rate to use for the entire month across divisions\nfor all transactions in Canadian dollars, a stable currency that fluctuates\nonly slightly over the month. MXP Spot Entered a periodic type of transaction. Your company\nenters daily rates each day for the Mexican peso because the currency\nis unstable and fluctuates. HKD User Entered a one time transaction. Your company doesn't\nmaintain daily rates for Hong Kong dollars. Your company doesn't currently use the Fixed rate type. From January 1, 1999, the\nconversion rate of the French franc FRF against the Euro EUR was a\nfixed rate of 1 EUR to 6.55957 FRF. Your French operations were started\nin 2007, so you maintain all your French business records in the Euro.",
+  "chapter_title": "Examples of Using Conversion Rate Types in a Journal",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/examples-of-using-conversion-rate-types-in-a-journal.html",
+  "guide_title": "Implementing Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

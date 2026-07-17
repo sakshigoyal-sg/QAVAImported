@@ -1,0 +1,37 @@
+{
+  "kb_id": "58e79cb0-96b7-4cff-b103-445ed0a383aa",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:58.981901+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:58.981901+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Billing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjb",
+    "guide_title": "Using Project Revenue and Billing",
+    "chapter_title": "Example of Creating a Contract for Billing",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjb/example-of-creating-a-contract-for-billing.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "creating the contract",
+    "oapjb",
+    "oracle_docs",
+    "prerequisites",
+    "project billing",
+    "projects",
+    "summary of the tasks"
+  ],
+  "content": "Oracle Projects \u2014 Project Billing: Using Project Revenue and Billing. Chapter: Example of Creating a Contract for Billing. Sections: Summary of the Tasks, Prerequisites, Creating the Contract, Reviewing the Bill Plan, Reviewing the Revenue Plan. This example describes how to add an existing\nnegotiated contract to perform project work into the application so\nthat you can invoice customers and recognize revenue. Here's the table that summarizes key decisions for this scenario: Decisions to Consider In This Example What's the invoice method classification? Rate Based What's the revenue method classification? Percent Spent What are the maximum invoice and revenue amounts? 735,000 Summary of the Tasks Create a new contract by duplicating an existing contract.\nVerify the information on the bill plan and revenue plan. Verify the\nbilling controls. Associate existing projects to the contract lines.\nSubmit the contract for approval. Prerequisites Verify the setup for the cost and bill rates that\nthe project and contract use. Create a project and project plan. Create an approved cost budget. Creating the Contract On the Manage Contracts page, expand the Search:\nContract region. Select Number . Enter \"New Company TM Percent Spent Contract Template\"\nas the name. In the Search Results region, select the row for\nNew Company TM Percent Spent Contract Template. Click Actions - Duplicate . In the Duplicate Contract window, enter the values,\nas shown in this table. Field Value Contract Number Your initials, followed by New Company TM Percent Spent Contract . Start Date 1/1/2011 All other fields Select the checkboxes, except for the Associated projects and tasks. Click Ok . Click Yes in\nthe warning message that appears. Click Header . Click Parties . Confirm the Customer is New Company and Associates. Confirm that Andrew Robinson , Contract Administrator is created\nas the contact for the supplier role and is selected as the owner. If necessary, add this supplier contact. Confirm that the Bill-to Account Number, Sold-to\nAccount Number, and Ship-to Account Number are 1004. Click Save . Reviewing the Bill Plan Click Billing . In the Bill Plans region, click Rate . Verify the Method Name is Bill Rate\nInvoice. Click General Information . Verify that the information in the Customer Information, Invoice\nInformation, Invoice Summarization Options, and Associated Contract\nLines matches the information in the following table. Field Value Bill-to Customer New Company and Associates Bill-to Site Tulsa (OPS) Bill-to Contact Betty Lewis Billing Currency Contract Billing Cycle Last Day of the Month Payment Terms 30 Net Bill Set 1 Labor Format Time and Material Nonlabor Format Contract Line Project/Task Exp Event Format Event Type Format Contract Line Number 1 Line Amount in Contract Currency 735,000 Click Schedules and Overrides. Verify the information in the Schedules region matches the information\nin the following table. Field Value Person Rate Schedule T&M Employee Bill Rate Schedule Job Rate Schedule T&M Job Bill Rate Schedule Nonlabor Rate Schedule T&M Zero Markup Nonlabor Rates Click Save and Close . Reviewing the Revenue Plan In the Revenue Plans region, click Percent Spent Revenue . Verify the Method\nName is Perce",
+  "chapter_title": "Example of Creating a Contract for Billing",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjb/example-of-creating-a-contract-for-billing.html",
+  "guide_title": "Using Project Revenue and Billing",
+  "product": "Project Billing",
+  "pillar": "Projects"
+}

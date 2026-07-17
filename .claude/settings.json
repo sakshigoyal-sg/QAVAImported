@@ -1,0 +1,73 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git branch*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(git checkout develop)",
+      "Bash(git merge develop*)",
+      "Bash(git push origin develop)",
+      "Bash(git worktree*)",
+      "Bash(python3*)",
+      "Bash(.venv/bin/python3*)",
+      "Bash(.venv/bin/pip*)",
+      "Bash(pip3*)",
+      "Bash(find . *)",
+      "Bash(grep*)",
+      "Bash(cat*)",
+      "Bash(ls*)",
+      "Bash(mkdir*)",
+      "Bash(rm -rf .claude/worktrees/*)",
+      "Bash(lsof -ti:8000*)",
+      "Bash(kill *)",
+      "Bash(curl -s http://localhost:8000*)",
+      "Bash(docker compose*)",
+      "Bash(redis-cli*)"
+    ],
+    "deny": [
+      "Bash(git push origin main)",
+      "Bash(git push --force*)",
+      "Bash(git reset --hard*)",
+      "Bash(rm -rf data/portal.db*)",
+      "Bash(rm -rf knowledge_base/*)",
+      "Bash(rm -rf agent_memory/agent_state.json)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "FILE=\"${CLAUDE_TOOL_INPUT_file_path:-${CLAUDE_TOOL_INPUT_path:-}}\"; if [[ \"$FILE\" == *.py ]]; then python3 -c \"import ast; ast.parse(open('$FILE').read()); print('✅ Syntax OK: $FILE')\" 2>&1 || echo \"❌ SYNTAX ERROR in $FILE — fix before continuing\"; fi"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "CMD=\"${CLAUDE_TOOL_INPUT_command:-}\"; if echo \"$CMD\" | grep -qE 'git push (origin )?main|git push --force'; then echo '🚫 BLOCKED: Direct push to main is not allowed. Work on develop and merge via PR.' >&2; exit 2; fi"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd /Users/shailesh.goyal/my-project/oracle_test_framework && BRANCH=$(git branch --show-current 2>/dev/null); UNCOMMITTED=$(git status --porcelain 2>/dev/null | wc -l | tr -d ' '); echo \"\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\"; echo \"📌 Session ended — Oracle Test Framework\"; echo \"   Branch     : ${BRANCH:-unknown}\"; echo \"   Uncommitted : ${UNCOMMITTED} file(s)\"; if [ \"$UNCOMMITTED\" -gt 0 ]; then echo \"   ⚠️  You have uncommitted changes — run: git add & git commit\"; fi; if [ \"$BRANCH\" = \"main\" ]; then echo \"   ⚠️  You are on main — switch to develop: git checkout develop\"; fi; echo \"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\""
+          }
+        ]
+      }
+    ]
+  }
+}

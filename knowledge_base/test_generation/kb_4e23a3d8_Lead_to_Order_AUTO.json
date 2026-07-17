@@ -1,0 +1,983 @@
+{
+  "kb_id": "4e23a3d8-6141-4cc2-934b-9051e8ea3355",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:03:16.929845+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:03:16.929885+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Lead to Order",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Lead to Order \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "compensation",
+    "incentive",
+    "l3_gap_closure",
+    "lead to order",
+    "manage",
+    "negotiations",
+    "sales",
+    "seller"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 13,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 13,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure",
+    "module": "Lead to Order",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Sales > Manage Seller Negotiations > Evaluate Seller Negotiation"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Sales > Manage Seller Negotiations > Manage Seller Negotiation Lifecycle"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Sales > Manage Incentive Compensation > Model and Configure Incentive Plans"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Sales > Manage Incentive Compensation > Manage Incentive Compensation Processes and Workload"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Sales > Manage Incentive Compensation > Configure Credit and Rollup Rules"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Sales > Manage Incentive Compensation > Assign Incentive and Draw Plans"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Sales > Manage Incentive Compensation > Review and Accept Incentive Plan"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Sales > Manage Incentive Compensation > Collect Transactions and Performance Data"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Sales > Manage Incentive Compensation > Credit Participants"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Sales > Manage Incentive Compensation > Calculate Incentive Earnings"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Activate Incentive Plan",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the 'Incentive Compensation Admin' role",
+        "Sales organization hierarchy is set up",
+        "Required compensation elements (e.g., commissions) are defined in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter username and password and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test_user; Password: Test@1234",
+          "expected_result": "User is authenticated and the Fusion Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Incentive Plans work area",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation > Model and Configure Incentive Plans",
+          "ui_element": "Incentive Plans link",
+          "test_data": "",
+          "expected_result": "Incentive Plans page opens showing the list of existing plans"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button and select 'Incentive Plan'",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation > Model and Configure Incentive Plans > Incentive Plans",
+          "ui_element": "Create button, Incentive Plan option",
+          "test_data": "",
+          "expected_result": "New Incentive Plan entry form is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter plan details and save",
+          "navigation_path": "Incentive Plan Entry Form",
+          "ui_element": "Plan Name field, Plan Type dropdown, Effective Start Date, Effective End Date, Description field, Save button",
+          "test_data": "Plan Name: Q3 2026 Sales Incentive; Plan Type: Sales; Effective Start Date: 2026-07-01; Effective End Date: 2026-09-30; Description: Quarterly sales incentive for Q3 2026",
+          "expected_result": "Plan is saved and appears in the Incentive Plans list with status 'Draft'"
+        },
+        {
+          "step_no": 5,
+          "action": "Open the newly created plan and define compensation elements",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation > Model and Configure Incentive Plans > Incentive Plans > Q3 2026 Sales Incentive",
+          "ui_element": "Compensation Elements tab, Add button, Element Type dropdown, Rate field, Save button",
+          "test_data": "Element Type: Commission; Rate: 5%",
+          "expected_result": "Compensation element is added and listed under the plan with the specified rate"
+        },
+        {
+          "step_no": 6,
+          "action": "Activate the incentive plan",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation > Model and Configure Incentive Plans > Incentive Plans > Q3 2026 Sales Incentive",
+          "ui_element": "Actions menu, Activate button, Confirmation dialog, OK button",
+          "test_data": "",
+          "expected_result": "Plan status changes to 'Active' and a confirmation message 'Incentive Plan activated successfully' is displayed"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the activated plan appears in the Active Plans view",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation > Model and Configure Incentive Plans > Incentive Plans",
+          "ui_element": "Active Plans filter, Plan Name column",
+          "test_data": "Filter: Status = Active",
+          "expected_result": "Q3 2026 Sales Incentive is listed with status 'Active'"
+        }
+      ],
+      "expected_final_outcome": "A new Incentive Plan is created, compensation elements are configured, the plan is activated, and it appears correctly in the Active Plans list",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Sales > Manage Incentive Compensation > Model and Configure Incentive Plans",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Incentive Compensation > Model and Configure Incentive Plans"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Incentive Compensation Process and Assign Workload",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the role 'Incentive Compensation Manager' and is logged into Oracle Fusion Cloud",
+        "A valid Compensation Plan named 'Quarterly Sales Incentive Plan' is already defined and active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: incentive_mgr, Password: ********",
+          "expected_result": "User is authenticated and redirected to the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Incentive Compensation Processes screen",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Manage Incentive Compensation Processes",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Manage Incentive Compensation Processes' landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new incentive compensation process",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Manage Incentive Compensation Processes",
+          "ui_element": "Create button (icon with plus sign)",
+          "test_data": "",
+          "expected_result": "The 'Create Incentive Compensation Process' wizard opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter process details and save",
+          "navigation_path": "Create Incentive Compensation Process Wizard > General",
+          "ui_element": "Process Name field, Compensation Plan dropdown, Effective Start Date field, Effective End Date field, Save and Continue button",
+          "test_data": "Process Name: TC_IncentiveProc_01; Compensation Plan: Quarterly Sales Incentive Plan; Effective Start Date: 2024-10-01; Effective End Date: 2025-09-30",
+          "expected_result": "The wizard advances to the 'Workload' step without errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Define workload criteria for the process",
+          "navigation_path": "Create Incentive Compensation Process Wizard > Workload",
+          "ui_element": "Add Workload button, Criteria dropdown, Values list, Weight field, Save button",
+          "test_data": "Criteria: Region; Value: North America; Weight: 100",
+          "expected_result": "Workload entry is added to the grid and displayed correctly"
+        },
+        {
+          "step_no": 6,
+          "action": "Activate the incentive compensation process",
+          "navigation_path": "Create Incentive Compensation Process Wizard > Review and Submit",
+          "ui_element": "Submit button, Confirmation dialog",
+          "test_data": "",
+          "expected_result": "Process status changes to 'Active' and a confirmation message 'Incentive Compensation Process created successfully' appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the newly created process appears in the process list with correct details",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Manage Incentive Compensation Processes",
+          "ui_element": "Process List grid, Search bar",
+          "test_data": "Search term: TC_IncentiveProc_01",
+          "expected_result": "The process 'TC_IncentiveProc_01' is listed with Status = Active, Compensation Plan = Quarterly Sales Incentive Plan, and the defined workload displayed"
+        }
+      ],
+      "expected_final_outcome": "The incentive compensation process 'TC_IncentiveProc_01' is successfully created, activated, and visible in the Manage Incentive Compensation Processes list with the specified workload criteria",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Sales > Manage Incentive Compensation > Manage Incentive Compensation Processes and Workload",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Incentive Compensation > Manage Incentive Compensation Processes and Workload"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Configure Credit and Rollup Rule - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the Incentive Compensation Administrator role",
+        "Valid Oracle Fusion Cloud login credentials are available",
+        "Incentive Compensation module is enabled in the environment"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter username and password, then click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "admin_user / Password123!",
+          "expected_result": "User is authenticated and the Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Click the Manage Incentive Compensation link",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation",
+          "ui_element": "Manage Incentive Compensation tile",
+          "test_data": "",
+          "expected_result": "Landing page for Manage Incentive Compensation is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the Credit and Rollup Rules option",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation > Credit and Rollup Rules",
+          "ui_element": "Credit and Rollup Rules tile",
+          "test_data": "",
+          "expected_result": "Credit and Rollup Rules list page is shown"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the Create button to start a new rule",
+          "navigation_path": "Credit and Rollup Rules > Create New",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "Create Credit and Rollup Rule page appears"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter the rule name and description",
+          "navigation_path": "Create Credit and Rollup Rule page",
+          "ui_element": "Rule Name field / Description field",
+          "test_data": "CreditRule_01 / Test rule for commission credit",
+          "expected_result": "Rule name and description are accepted"
+        },
+        {
+          "step_no": 6,
+          "action": "Select Credit Type and Rollup Method",
+          "navigation_path": "Create Credit and Rollup Rule page",
+          "ui_element": "Credit Type dropdown / Rollup Method dropdown",
+          "test_data": "Commission / Sum",
+          "expected_result": "Credit Type set to Commission and Rollup Method set to Sum"
+        },
+        {
+          "step_no": 7,
+          "action": "Define applicable criteria for the rule",
+          "navigation_path": "Create Credit and Rollup Rule page > Criteria tab",
+          "ui_element": "Criteria grid",
+          "test_data": "Product Category = 'Electronics'",
+          "expected_result": "Criteria row is added and displayed correctly"
+        },
+        {
+          "step_no": 8,
+          "action": "Click Save to persist the rule",
+          "navigation_path": "Create Credit and Rollup Rule page",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Rule is saved, a confirmation message appears, and the rule shows in the Credit and Rollup Rules list with status Active"
+        }
+      ],
+      "expected_final_outcome": "A new Credit and Rollup Rule named 'CreditRule_01' is successfully created, saved, and visible in the Credit and Rollup Rules list with the correct configuration and active status.",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Sales > Manage Incentive Compensation > Configure Credit and Rollup Rules",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Incentive Compensation > Configure Credit and Rollup Rules"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Assign Incentive and Draw Plan to Sales Representative",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Compensation Administrator role",
+        "Incentive Compensation Plan \"Q2_Sales_Incentive\" is active",
+        "Draw Plan \"Standard_Draw\" is active",
+        "Sales Representative employee record with Employee ID \"EMP001\" exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: comp_admin, password: ********",
+          "expected_result": "User lands on the Fusion Home page with the Navigator displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Assign Incentive and Draw Plans page",
+          "navigation_path": "Navigator > Compensation Management > Manage Incentive Compensation > Assign Incentive and Draw Plans",
+          "ui_element": "Assign Incentive and Draw Plans link",
+          "test_data": "",
+          "expected_result": "Assign Incentive and Draw Plans page opens showing the list of existing assignments"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to start a new assignment",
+          "navigation_path": "Navigator > Compensation Management > Manage Incentive Compensation > Assign Incentive and Draw Plans",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create Assignment page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the employee to assign the plans",
+          "navigation_path": "Create Assignment page",
+          "ui_element": "Employee field (Lookup)",
+          "test_data": "EMP001",
+          "expected_result": "Employee EMP001 appears in the Employee field"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the Incentive Plan",
+          "navigation_path": "Create Assignment page",
+          "ui_element": "Incentive Plan field (Lookup)",
+          "test_data": "Q2_Sales_Incentive",
+          "expected_result": "Incentive Plan Q2_Sales_Incentive is selected"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the Draw Plan",
+          "navigation_path": "Create Assignment page",
+          "ui_element": "Draw Plan field (Lookup)",
+          "test_data": "Standard_Draw",
+          "expected_result": "Draw Plan Standard_Draw is selected"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter the Effective Date for the assignment",
+          "navigation_path": "Create Assignment page",
+          "ui_element": "Effective Date field",
+          "test_data": "01-Jul-2024",
+          "expected_result": "Effective Date is populated with 01-Jul-2024"
+        },
+        {
+          "step_no": 8,
+          "action": "Save the assignment and return to the list",
+          "navigation_path": "Create Assignment page",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Assignment is saved and the user returns to the Assign Incentive and Draw Plans list"
+        },
+        {
+          "step_no": 9,
+          "action": "Search for the newly created assignment to verify",
+          "navigation_path": "Navigator > Compensation Management > Manage Incentive Compensation > Assign Incentive and Draw Plans",
+          "ui_element": "Search field",
+          "test_data": "EMP001",
+          "expected_result": "List displays a record for Employee EMP001 with Incentive Plan Q2_Sales_Incentive and Draw Plan Standard_Draw"
+        }
+      ],
+      "expected_final_outcome": "The Incentive and Draw plans are successfully assigned to the sales representative and appear correctly in the assignment list",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Sales > Manage Incentive Compensation > Assign Incentive and Draw Plans",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Incentive Compensation > Assign Incentive and Draw Plans"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Review and Accept Incentive Plan - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the role \"Incentive Compensation Manager\"",
+        "At least one active Incentive Plan is pending review in the system",
+        "User has valid Oracle Fusion Cloud credentials",
+        "Browser cache cleared"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: incentive_mgr_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Incentive Compensation work area",
+          "navigation_path": "Navigator > Sales > Incentive Compensation",
+          "ui_element": "Navigator menu item \"Incentive Compensation\"",
+          "test_data": "",
+          "expected_result": "Incentive Compensation landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to the \"Review and Accept Incentive Plan\" task",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Plans > Review and Accept Incentive Plan",
+          "ui_element": "Task link \"Review and Accept Incentive Plan\"",
+          "test_data": "",
+          "expected_result": "List of pending incentive plans is shown"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the incentive plan to review",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Plans > Review and Accept Incentive Plan",
+          "ui_element": "Plan name hyperlink (e.g., \"Q3 2026 Sales Incentive Plan\")",
+          "test_data": "",
+          "expected_result": "Plan details page opens displaying summary, eligibility criteria, and calculation rules"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify plan details against expected values",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Plans > Review and Accept Incentive Plan > Plan Details",
+          "ui_element": "Various fields/tabs: Summary, Eligibility, Compensation Rules, Attachments",
+          "test_data": "Expected values documented in test data sheet",
+          "expected_result": "All displayed values match the expected test data"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the \"Accept\" button to approve the plan",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Plans > Review and Accept Incentive Plan > Plan Details",
+          "ui_element": "Button labeled \"Accept\" at the bottom of the page",
+          "test_data": "",
+          "expected_result": "Confirmation dialog appears asking to confirm acceptance"
+        },
+        {
+          "step_no": 7,
+          "action": "Confirm acceptance in the dialog",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Plans > Review and Accept Incentive Plan > Confirmation Dialog",
+          "ui_element": "Dialog button \"Yes, Accept\"",
+          "test_data": "",
+          "expected_result": "Plan status changes to \"Accepted\" and a success toast message \"Incentive Plan accepted successfully\" is displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "Validate that the plan is no longer listed under pending reviews",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Plans > Review and Accept Incentive Plan",
+          "ui_element": "Pending Plans list/grid",
+          "test_data": "",
+          "expected_result": "The previously accepted plan is absent from the pending list and appears in the \"Accepted Plans\" tab"
+        }
+      ],
+      "expected_final_outcome": "The selected incentive plan is successfully reviewed, accepted, and its status is updated to \"Accepted\" with appropriate confirmation messages; the plan no longer appears in the pending review queue.",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Sales > Manage Incentive Compensation > Review and Accept Incentive Plan",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Incentive Compensation > Review and Accept Incentive Plan"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Collect Transactions for Incentive Compensation Plan",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Incentive Compensation Administrator role",
+        "Incentive Compensation Plan \"Q2 2024 Sales Incentive\" is active",
+        "Relevant sales transaction data exists for the period 2024-04-01 to 2024-06-30"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "valid_user / valid_password",
+          "expected_result": "User is logged in and the Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Collect Transactions page",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation > Transaction Data Management > Collect Transactions",
+          "ui_element": "Navigator menu, Collect Transactions link",
+          "test_data": "",
+          "expected_result": "Collect Transactions page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the incentive compensation plan",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation > Transaction Data Management > Collect Transactions",
+          "ui_element": "Incentive Plan dropdown",
+          "test_data": "Q2 2024 Sales Incentive",
+          "expected_result": "Selected plan appears in the dropdown"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the transaction date range",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation > Transaction Data Management > Collect Transactions",
+          "ui_element": "Start Date field, End Date field",
+          "test_data": "2024-04-01 (Start Date), 2024-06-30 (End Date)",
+          "expected_result": "Date fields accept the entered values"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the Collect Transactions button",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation > Transaction Data Management > Collect Transactions",
+          "ui_element": "Collect Transactions button",
+          "test_data": "",
+          "expected_result": "Confirmation dialog is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Confirm the collection",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation > Transaction Data Management > Collect Transactions",
+          "ui_element": "Confirmation dialog \u2013 OK button",
+          "test_data": "",
+          "expected_result": "Message \u2018Transaction data collection job has been submitted successfully.\u2019 appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the collection job in the job list",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation > Transaction Data Management > View Collection Jobs",
+          "ui_element": "Job list grid, Status column",
+          "test_data": "Plan: Q2 2024 Sales Incentive, Date Range: 2024-04-01 to 2024-06-30",
+          "expected_result": "A new job is listed with status \u2018Pending\u2019"
+        },
+        {
+          "step_no": 8,
+          "action": "Run the job immediately",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation > Transaction Data Management > View Collection Jobs",
+          "ui_element": "Run Now button",
+          "test_data": "",
+          "expected_result": "Job status changes to \u2018Processing\u2019 then to \u2018Completed\u2019 and a success message is displayed"
+        }
+      ],
+      "expected_final_outcome": "Transaction data for the selected incentive compensation plan and date range is successfully collected and a collection job completes without errors",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Sales > Manage Incentive Compensation > Collect Transactions and Performance Data",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Incentive Compensation > Collect Transactions and Performance Data"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Credit Participant Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the 'Incentive Compensation Manager' role",
+        "Test participant record exists with ID P12345 and no pending credits",
+        "Oracle Fusion Cloud environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "username: ic_manager_user, password: ********",
+          "expected_result": "Landing page displays with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Credit Participants work area",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation > Credit Participants",
+          "ui_element": "Credit Participants tile",
+          "test_data": "",
+          "expected_result": "Credit Participants page opens displaying the search toolbar and participant list"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the search dialog to locate the participant",
+          "navigation_path": "Credit Participants page",
+          "ui_element": "Search icon (magnifier) on the toolbar",
+          "test_data": "",
+          "expected_result": "Search dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter participant identifier and execute search",
+          "navigation_path": "Search dialog",
+          "ui_element": "Participant field, Go button",
+          "test_data": "Participant ID: P12345",
+          "expected_result": "Participant row with ID P12345 appears in the results list"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the participant row",
+          "navigation_path": "Credit Participants results list",
+          "ui_element": "Checkbox at the beginning of the row",
+          "test_data": "",
+          "expected_result": "Row is highlighted and checkbox is checked"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Create Credit' button",
+          "navigation_path": "Credit Participants page",
+          "ui_element": "Create Credit button on the toolbar",
+          "test_data": "",
+          "expected_result": "Create Credit dialog opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter credit details and submit",
+          "navigation_path": "Create Credit dialog",
+          "ui_element": "Credit Amount field, Credit Reason field, Submit button",
+          "test_data": "Credit Amount: 500, Credit Reason: Performance Bonus",
+          "expected_result": "Credit record is created and a confirmation toast 'Credit submitted successfully' appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the credit appears in the participant's transaction history",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation > Participant Details",
+          "ui_element": "Transaction History grid, Credit Balance column",
+          "test_data": "",
+          "expected_result": "A new transaction line with amount $500 and reason 'Performance Bonus' is listed; Credit Balance reflects an increase of $500"
+        }
+      ],
+      "expected_final_outcome": "Participant P12345 is credited $500 successfully, the credit transaction is recorded, and the participant's credit balance is updated accordingly",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Sales > Manage Incentive Compensation > Credit Participants",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Incentive Compensation > Credit Participants"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Calculate Incentive Earnings for Sales Rep",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Role 'Incentive Compensation Manager' assigned",
+        "Compensation Plan 'Q3 2024 Sales Incentive Plan' is active and has eligible sales data loaded",
+        "User is logged out before test execution"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields + Sign In button",
+          "test_data": "Username: incentive_mgr; Password: ********",
+          "expected_result": "Home page loads and user is authenticated"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Incentive Compensation page",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Manage Incentive Compensation",
+          "ui_element": "Navigation menu item",
+          "test_data": "",
+          "expected_result": "Manage Incentive Compensation landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the Calculate Incentive Earnings task",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Manage Incentive Compensation > Calculate Incentive Earnings",
+          "ui_element": "Task tile 'Calculate Incentive Earnings'",
+          "test_data": "",
+          "expected_result": "Calculate Incentive Earnings page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the appropriate Compensation Plan",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Manage Incentive Compensation > Calculate Incentive Earnings",
+          "ui_element": "Compensation Plan dropdown",
+          "test_data": "Q3 2024 Sales Incentive Plan",
+          "expected_result": "Selected Compensation Plan is reflected in the form"
+        },
+        {
+          "step_no": 5,
+          "action": "Choose the earning period for calculation",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Manage Incentive Compensation > Calculate Incentive Earnings",
+          "ui_element": "Earning Period calendar picker",
+          "test_data": "July 2024",
+          "expected_result": "Earning period July 2024 is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the Sales Representative to calculate earnings for",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Manage Incentive Compensation > Calculate Incentive Earnings",
+          "ui_element": "Sales Rep lookup field",
+          "test_data": "John Doe (Employee ID: 12345)",
+          "expected_result": "John Doe is populated in the Sales Rep field"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Calculate' button to compute earnings",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Manage Incentive Compensation > Calculate Incentive Earnings",
+          "ui_element": "Calculate button",
+          "test_data": "",
+          "expected_result": "System processes calculation and displays a result summary grid"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the calculated incentive earnings values",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Manage Incentive Compensation > Calculate Incentive Earnings",
+          "ui_element": "Result summary grid",
+          "test_data": "",
+          "expected_result": "Grid shows correct earnings (e.g., $5,000) based on sales data for July 2024"
+        },
+        {
+          "step_no": 9,
+          "action": "Submit the calculated earnings for posting",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Manage Incentive Compensation > Calculate Incentive Earnings",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Success dialog appears confirming submission"
+        },
+        {
+          "step_no": 10,
+          "action": "Close the success dialog and return to the Manage Incentive Compensation landing page",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Manage Incentive Compensation",
+          "ui_element": "OK button on success dialog",
+          "test_data": "",
+          "expected_result": "User is returned to the Manage Incentive Compensation page with a confirmation toast 'Incentive earnings posted successfully'"
+        }
+      ],
+      "expected_final_outcome": "Incentive earnings for Sales Rep John Doe for July 2024 are calculated accurately and posted successfully, with appropriate confirmation messages displayed and records created in the incentive earnings data store.",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Sales > Manage Incentive Compensation > Calculate Incentive Earnings",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Incentive Compensation > Calculate Incentive Earnings"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Determine Incentive Payments - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned to Incentive Compensation Manager role",
+        "Active incentive compensation plan (e.g., Q2 2026 Sales Incentive Plan) is configured",
+        "Sales transaction data for the period exists in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "User: incent_manager, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Manage Incentive Compensation work area",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Manage Incentive Compensation",
+          "ui_element": "Work Area tile for Manage Incentive Compensation",
+          "test_data": "N/A",
+          "expected_result": "Manage Incentive Compensation work area opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Search and select the active compensation plan",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Manage Incentive Compensation > Plans",
+          "ui_element": "Plan Name search field, Search button, Plan list grid",
+          "test_data": "Plan Name: Q2 2026 Sales Incentive Plan",
+          "expected_result": "The plan appears in the list and is selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the 'Determine Incentive Payments' action",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Manage Incentive Compensation > Actions",
+          "ui_element": "'Determine Incentive Payments' button",
+          "test_data": "N/A",
+          "expected_result": "'Determine Incentive Payments' page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter the incentive period dates",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Determine Incentive Payments > Period",
+          "ui_element": "Start Date field, End Date field",
+          "test_data": "Start Date: 2026-04-01, End Date: 2026-06-30",
+          "expected_result": "Dates are entered and validated"
+        },
+        {
+          "step_no": 6,
+          "action": "Run the incentive calculation",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Determine Incentive Payments",
+          "ui_element": "'Run Calculation' button",
+          "test_data": "N/A",
+          "expected_result": "Calculation job is submitted; status shows 'Processing'"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify calculation results",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Determine Incentive Payments > Results",
+          "ui_element": "Results grid displaying payment lines",
+          "test_data": "N/A",
+          "expected_result": "Status changes to 'Completed' and payment rows are displayed with correct amounts"
+        },
+        {
+          "step_no": 8,
+          "action": "Approve the incentive payments",
+          "navigation_path": "Navigator > Sales > Incentive Compensation > Determine Incentive Payments > Actions",
+          "ui_element": "'Approve Payments' button",
+          "test_data": "N/A",
+          "expected_result": "Payments status changes to 'Approved'"
+        },
+        {
+          "step_no": 9,
+          "action": "Logout of the application",
+          "navigation_path": "User icon > Sign Out",
+          "ui_element": "Sign Out option",
+          "test_data": "N/A",
+          "expected_result": "User is logged out and returned to the login page"
+        }
+      ],
+      "expected_final_outcome": "Incentive payments for the selected plan and period are successfully calculated and approved, with payment records visible in the Incentive Payments grid",
+      "tc_id": "GAP-011",
+      "scenario_id": "GAP-11",
+      "requirement_id": "GAP-11",
+      "l2_process": "Sales > Manage Incentive Compensation > Determine Incentive Payments",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Incentive Compensation > Determine Incentive Payments"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Approve and Distribute Incentive Compensation Payment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with the Compensation Manager role",
+        "At least one incentive compensation payment record is in 'Pending Approval' status",
+        "Compensation period is closed and payment run completed"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: comp_manager_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Incentive Compensation work area",
+          "navigation_path": "Navigator > Compensation > Incentive Compensation > Manage Incentive Compensation",
+          "ui_element": "Navigator search box, Manage Incentive Compensation tile",
+          "test_data": "",
+          "expected_result": "Manage Incentive Compensation work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to the Payments tab",
+          "navigation_path": "Manage Incentive Compensation > Payments",
+          "ui_element": "Payments tab",
+          "test_data": "",
+          "expected_result": "Payments list view appears showing all payment records"
+        },
+        {
+          "step_no": 4,
+          "action": "Filter the payment list to show only records with status 'Pending Approval'",
+          "navigation_path": "Payments > Filter",
+          "ui_element": "Filter pane, Status dropdown",
+          "test_data": "Status = Pending Approval",
+          "expected_result": "List displays one or more payment records in Pending Approval status"
+        },
+        {
+          "step_no": 5,
+          "action": "Select a payment record to approve",
+          "navigation_path": "Payments list",
+          "ui_element": "Checkbox beside the payment row",
+          "test_data": "Select the first record in the filtered list",
+          "expected_result": "The selected payment row is highlighted"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Approve' button",
+          "navigation_path": "Payments list > Actions",
+          "ui_element": "Approve button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog 'Approve Payment?' appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Confirm approval",
+          "navigation_path": "Approve Payment dialog",
+          "ui_element": "Confirm button",
+          "test_data": "",
+          "expected_result": "Payment status changes to 'Approved' and a success toast 'Payment approved successfully' is displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "With the same payment still selected, click the 'Distribute' button",
+          "navigation_path": "Payments list > Actions",
+          "ui_element": "Distribute button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog 'Distribute Payment?' appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Confirm distribution",
+          "navigation_path": "Distribute Payment dialog",
+          "ui_element": "Confirm button",
+          "test_data": "",
+          "expected_result": "Payment status changes to 'Distributed' and a success toast 'Payment distributed successfully' is displayed"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify that the payment appears in the 'Distributed' view",
+          "navigation_path": "Payments > Filter",
+          "ui_element": "Filter pane, Status dropdown",
+          "test_data": "Status = Distributed",
+          "expected_result": "The previously approved payment is listed with status 'Distributed'"
+        }
+      ],
+      "expected_final_outcome": "The selected incentive compensation payment is approved and successfully distributed, with status updated to 'Distributed' and appropriate confirmation messages displayed",
+      "tc_id": "GAP-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "l2_process": "Sales > Manage Incentive Compensation > Approve and Distribute Payments",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Incentive Compensation > Approve and Distribute Payments"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

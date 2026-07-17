@@ -1,0 +1,36 @@
+{
+  "kb_id": "baac02c6-49ba-487e-a2ac-4c61e2208e69",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-06-30T05:48:14.185650+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:48:14.185650+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Career Development",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faucd",
+    "guide_title": "Using Career Development",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "career development",
+    "documentation",
+    "faucd",
+    "hcm",
+    "oracle_docs"
+  ],
+  "summary": {
+    "guide_title": "Using Career Development",
+    "product": "Career Development",
+    "pillar": "HCM",
+    "chapters_ingested": 15,
+    "topics_covered": "Development Plan; Career Outlook; Other Career Development Sections; Development Intents; Best-Fit Analyses Types; The Best-Fit Feature Accessibility; Filtering Best-Fit Results; Finding the Best-fit Job or Person for a Person",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/index.html"
+  }
+}

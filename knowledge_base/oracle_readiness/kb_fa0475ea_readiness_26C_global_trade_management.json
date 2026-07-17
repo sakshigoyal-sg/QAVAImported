@@ -1,0 +1,279 @@
+{
+  "kb_id": "fa0475ea",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:46:46.594061+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Global Trade Management",
+    "area": "logistics",
+    "feature_count": 30,
+    "module_count": 12
+  },
+  "summary": "Global Trade Management 26C What's New: 30 features across 12 modules. 20 require opt-in/setup.",
+  "keywords": [
+    "Global Trade Management",
+    "SCM",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "AI Infrastructure",
+    "BIP Authentication Changes",
+    "Document Management",
+    "Enhanced Workbench Improvements",
+    "Global Trade Management (Base)"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "AI Infrastructure",
+      "module": "AI Infrastructure",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in AI Infrastructure.",
+      "affected_features": [
+        "Slash Command for Prompt Selection",
+        "AI Agent Studio - Seeded Business Objects"
+      ],
+      "key_changes": [
+        "Slash Command for Prompt Selection",
+        "AI Agent Studio - Seeded Business Objects"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "BIP Authentication Changes",
+      "module": "BIP Authentication Changes",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in BIP Authentication Changes.",
+      "affected_features": [
+        "Deprecate Basic Auth for BIP SOAP Web Service",
+        "OAuth Authentication for BI Publisher SOAP Report Services"
+      ],
+      "key_changes": [
+        "Deprecate Basic Auth for BIP SOAP Web Service",
+        "OAuth Authentication for BI Publisher SOAP Report Services"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Document Management",
+      "module": "Document Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Document Management.",
+      "affected_features": [
+        "REST API Custom Action to Add/Link a Document to Multiple Objects"
+      ],
+      "key_changes": [
+        "REST API Custom Action to Add/Link a Document to Multiple Objects"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Enhanced Workbench Improvements",
+      "module": "Enhanced Workbench Improvements",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Enhanced Workbench Improvements.",
+      "affected_features": [
+        "Single Transaction Option for Workbench Inline Editing and Mass Updates",
+        "Inline Edit Always Shows External ID (XID)",
+        "Redwood Theme For Enhanced Workbench"
+      ],
+      "key_changes": [
+        "Single Transaction Option for Workbench Inline Editing and Mass Updates",
+        "Inline Edit Always Shows External ID (XID)",
+        "Redwood Theme For Enhanced Workbench"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Global Trade Management (Base)",
+      "module": "Global Trade Management (Base)",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Global Trade Management (Base).",
+      "affected_features": [
+        "Deprecate Split Line For Penalty Reporting"
+      ],
+      "key_changes": [
+        "Deprecate Split Line For Penalty Reporting"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Product Classification",
+      "module": "Product Classification",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Product Classification.",
+      "affected_features": [
+        "Enhanced Support for Penalty Codes and Penalty Exemption Codes",
+        "GTM Product Classification Assistant",
+        "New Action Definition for Item Classification"
+      ],
+      "key_changes": [
+        "Enhanced Support for Penalty Codes and Penalty Exemption Codes",
+        "GTM Product Classification Assistant",
+        "New Action Definition for Item Classification"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "REST Services",
+      "module": "REST Services",
+      "severity": "Low",
+      "severity_justification": "4 features, 4 require opt-in.",
+      "impact_description": "4 new features in REST Services.",
+      "affected_features": [
+        "Apply Custom Max Limit on REST Child Resources",
+        "Enable Req Att Validation For REST API",
+        "Honor Update Flag For REST RefNum Updates",
+        "Required Attribute Validation for REST Resource Creation and Updates"
+      ],
+      "key_changes": [
+        "Apply Custom Max Limit on REST Child Resources",
+        "Enable Req Att Validation For REST API",
+        "Honor Update Flag For REST RefNum Updates",
+        "Required Attribute Validation for REST Resource Creation and Updates"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Redwood UI",
+      "module": "Redwood UI",
+      "severity": "High",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Redwood UI.",
+      "affected_features": [
+        "Try the New Redwood Experience"
+      ],
+      "key_changes": [
+        "Try the New Redwood Experience"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Restricted Party Screening",
+      "module": "Restricted Party Screening",
+      "severity": "Low",
+      "severity_justification": "6 features, 4 require opt-in.",
+      "impact_description": "6 new features in Restricted Party Screening.",
+      "affected_features": [
+        "Asynchronous Support for Restricted Party Screening",
+        "GTM Restricted Party Pre-processing Assistant",
+        "Include/Exclude Agency Codes in Restricted Party Screening Configuration",
+        "RPLS Enhancements for Forward and Reverse Matching",
+        "Enhancement to Restricted Party Screening Workbench",
+        "Set Trusted or Prohibited Party for Restricted Party Screening"
+      ],
+      "key_changes": [
+        "Asynchronous Support for Restricted Party Screening",
+        "GTM Restricted Party Pre-processing Assistant",
+        "Include/Exclude Agency Codes in Restricted Party Screening Configuration",
+        "RPLS Enhancements for Forward and Reverse Matching",
+        "Enhancement to Restricted Party Screening Workbench",
+        "Set Trusted or Prohibited Party for Restricted Party Screening"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Trade Compliance",
+      "module": "Trade Compliance",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Trade Compliance.",
+      "affected_features": [
+        "Enhancements to License Management",
+        "Transaction Type/Declaration Type Available on Line UIs"
+      ],
+      "key_changes": [
+        "Enhancements to License Management",
+        "Transaction Type/Declaration Type Available on Line UIs"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Trade Incentive Programs",
+      "module": "Trade Incentive Programs",
+      "severity": "Low",
+      "severity_justification": "4 features, 2 require opt-in.",
+      "impact_description": "4 new features in Trade Incentive Programs.",
+      "affected_features": [
+        "Enhanced Workbench Improvements for Trade Incentive Programs",
+        "Physical Inventory Tracking Available in Trade Incentive Programs",
+        "Copy Additional Data from Inventory to Exit Declaration Line",
+        "Entry Exit Configuration on Trade Incentive Programs"
+      ],
+      "key_changes": [
+        "Enhanced Workbench Improvements for Trade Incentive Programs",
+        "Physical Inventory Tracking Available in Trade Incentive Programs",
+        "Copy Additional Data from Inventory to Exit Declaration Line",
+        "Entry Exit Configuration on Trade Incentive Programs"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "XML Integrations",
+      "module": "XML Integrations",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in XML Integrations.",
+      "affected_features": [
+        "Enable Friendly XML Schema Validation Messages"
+      ],
+      "key_changes": [
+        "Enable Friendly XML Schema Validation Messages"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "AI Infrastructure",
+    "BIP Authentication Changes",
+    "Document Management",
+    "Enhanced Workbench Improvements",
+    "Global Trade Management (Base)",
+    "Product Classification",
+    "REST Services",
+    "Redwood UI",
+    "Restricted Party Screening",
+    "Trade Compliance",
+    "Trade Incentive Programs",
+    "XML Integrations"
+  ],
+  "recommended_actions": [
+    "Review AI Infrastructure changes and run regression tests.",
+    "Review BIP Authentication Changes changes and run regression tests.",
+    "Review Document Management changes and run regression tests.",
+    "Review Enhanced Workbench Improvements changes and run regression tests.",
+    "Review Global Trade Management (Base) changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Global Trade Management 26C delivers 30 new features and enhancements across 12 functional areas. AI-driven features: 4. Features requiring opt-in or setup: 20.",
+  "ai_capabilities": [
+    "AI Agent Studio - Seeded Business Objects",
+    "Transaction Type/Declaration Type Available on Line UIs",
+    "Physical Inventory Tracking Available in Trade Incentive Programs",
+    "Enable Friendly XML Schema Validation Messages"
+  ]
+}

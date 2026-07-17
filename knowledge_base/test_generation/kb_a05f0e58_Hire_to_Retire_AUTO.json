@@ -1,0 +1,183 @@
+{
+  "kb_id": "a05f0e58-35c7-4ba6-8274-199141eb5cb6",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:21:54.569380+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:21:54.569406+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "hire to retire",
+    "l3_gap_closure",
+    "learning",
+    "lifecycle",
+    "manage",
+    "talent",
+    "worker"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Talent Lifecycle > Manage Worker Performance > Performance Check Ins"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Talent Lifecycle > Manage Worker Development > Manage Talent Profiles"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Talent Lifecycle > Manage Worker Development > Plan Career Paths & Training Requirements"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Talent Lifecycle > Manage Worker Development > Manage Individual Development Plan"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Talent Lifecycle > Manage Learning Programs > Manage Catalog Resources"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Talent Lifecycle > Manage Learning Programs > Manage External Providers"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Talent Lifecycle > Manage Learning Programs > Manage Learning Catalog"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Talent Lifecycle > Manage Learning Programs > Manage Catalog Options"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Talent Lifecycle > Manage Learning Assignments > Define Target Audience"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Talent Lifecycle > Manage Learning Assignments > Assign Training"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Assign Training to Employee - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Manager role with access to Learning Management",
+        "Employee record (Employee ID: 12345) exists and is active",
+        "Training course \"Effective Communication\" (Course ID: TC-001) is active and available for assignment"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hr_manager_user, Password: Password123!",
+          "expected_result": "User is authenticated and redirected to Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Learning Management",
+          "navigation_path": "Navigator > Learning > Learning Management",
+          "ui_element": "Learning Management tile",
+          "test_data": "",
+          "expected_result": "Learning Management landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Open Assign Training task",
+          "navigation_path": "Navigator > Learning > Learning Management > Assign Training",
+          "ui_element": "Assign Training link",
+          "test_data": "",
+          "expected_result": "Assign Training page opens with assignment form"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the 'Assign Training' button to start a new assignment",
+          "navigation_path": "Assign Training > Assign Training",
+          "ui_element": "Assign Training button",
+          "test_data": "",
+          "expected_result": "New assignment dialog appears"
+        },
+        {
+          "step_no": 5,
+          "action": "Search and select the employee to assign the training",
+          "navigation_path": "Assign Training > Assign Training Dialog",
+          "ui_element": "Employee Search field, Add button",
+          "test_data": "Employee ID: 12345",
+          "expected_result": "Employee 12345 appears in the Selected Employees list"
+        },
+        {
+          "step_no": 6,
+          "action": "Search and select the training course",
+          "navigation_path": "Assign Training > Assign Training Dialog",
+          "ui_element": "Course Search field, Add button",
+          "test_data": "Course Name: Effective Communication",
+          "expected_result": "Course 'Effective Communication' is added to the Selected Courses list"
+        },
+        {
+          "step_no": 7,
+          "action": "Set assignment dates",
+          "navigation_path": "Assign Training > Assign Training Dialog",
+          "ui_element": "Start Date field, End Date field, Due Date field",
+          "test_data": "Start Date: 2024-08-01, End Date: 2024-12-31, Due Date: 2024-09-15",
+          "expected_result": "Dates are entered and validated"
+        },
+        {
+          "step_no": 8,
+          "action": "Click the 'Assign' button to finalize the assignment",
+          "navigation_path": "Assign Training > Assign Training Dialog",
+          "ui_element": "Assign button",
+          "test_data": "",
+          "expected_result": "Confirmation message 'Training assigned successfully' appears and dialog closes"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the assignment appears in the employee's learning profile",
+          "navigation_path": "Navigator > Learning > My Learning > My Assigned Learning",
+          "ui_element": "Assigned Learning grid",
+          "test_data": "Employee ID: 12345",
+          "expected_result": "Row showing 'Effective Communication' with correct start, end, and due dates is listed for employee 12345"
+        }
+      ],
+      "expected_final_outcome": "The selected employee receives the training assignment with correct dates, and the assignment is visible in both the manager's view and the employee's My Assigned Learning page",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Talent Lifecycle > Manage Learning Assignments > Assign Training",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Learning Assignments > Assign Training"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

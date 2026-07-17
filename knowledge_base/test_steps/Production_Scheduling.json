@@ -1,0 +1,726 @@
+{
+  "[25C] Production Scheduling — Visualize and Analyze the Impact of Flow Schedules from Oracle Fusion Cloud Manufacturing": {
+    "tc_name": "[25C] Production Scheduling — Visualize and Analyze the Impact of Flow Schedules from Oracle Fusion Cloud Manufacturing",
+    "module": "Production Scheduling",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Visualize and Analyze the Impact of Flow Schedules from Oracle Fusion Cloud Manufacturing are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Production Scheduling",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Production Scheduling page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Visualize and Analyze the Impact of Flow Schedules from Oracle Fusion Cloud Manufacturing settings as per 26B specifications",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Visualize and Analyze the Impact of Flow Schedules from Oracle Fusion Cloud Manufacturing configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Visualize and Analyze the Impact of Flow Schedules from Oracle Fusion Cloud Manufacturing details are saved correctly",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "All entered data is displayed accurately; Visualize and Analyze the Impact of Flow Schedules from Oracle Fusion Cloud Manufacturing is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Visualize and Analyze the Impact of Flow Schedules from Oracle Fusion Cloud Manufacturing' workflow in Production Scheduling as per specification."
+  },
+  "[25D] Production Scheduling — Consider Under-Completion Tolerance for Process Work Orders": {
+    "tc_name": "[25D] Production Scheduling — Consider Under-Completion Tolerance for Process Work Orders",
+    "module": "Production Scheduling",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Consider Under-Completion Tolerance for Process Work Orders are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Production Scheduling",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Production Scheduling page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Consider Under-Completion Tolerance for Process Work Orders",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Consider Under-Completion Tolerance for Process Work Orders process/flow",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Consider Under-Completion Tolerance for Process Work Orders process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Production Scheduling > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Consider Under-Completion Tolerance for Process Work Orders output and downstream data",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Consider Under-Completion Tolerance for Process Work Orders has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Consider Under-Completion Tolerance for Process Work Orders' workflow in Production Scheduling as per specification."
+  },
+  "[25D] Production Scheduling — Schedule a Flow Manufacturing Production Line": {
+    "tc_name": "[25D] Production Scheduling — Schedule a Flow Manufacturing Production Line",
+    "module": "Production Scheduling",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Schedule a Flow Manufacturing Production Line are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Production Scheduling",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Production Scheduling page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Schedule a Flow Manufacturing Production Line settings as per 26B specifications",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Schedule a Flow Manufacturing Production Line configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Schedule a Flow Manufacturing Production Line details are saved correctly",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "All entered data is displayed accurately; Schedule a Flow Manufacturing Production Line is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Schedule a Flow Manufacturing Production Line' workflow in Production Scheduling as per specification."
+  },
+  "[26A] Production Scheduling — Schedule Considering Work Order Header Attributes": {
+    "tc_name": "[26A] Production Scheduling — Schedule Considering Work Order Header Attributes",
+    "module": "Production Scheduling",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Schedule Considering Work Order Header Attributes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Production Scheduling",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Production Scheduling page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Schedule Considering Work Order Header Attributes settings as per 26B specifications",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Schedule Considering Work Order Header Attributes configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Schedule Considering Work Order Header Attributes details are saved correctly",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "All entered data is displayed accurately; Schedule Considering Work Order Header Attributes is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Schedule Considering Work Order Header Attributes' workflow in Production Scheduling as per specification."
+  },
+  "[26A] Production Scheduling — Use Sequencing Rules to Schedule Production Lines": {
+    "tc_name": "[26A] Production Scheduling — Use Sequencing Rules to Schedule Production Lines",
+    "module": "Production Scheduling",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Use Sequencing Rules to Schedule Production Lines are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Production Scheduling",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Production Scheduling page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Use Sequencing Rules to Schedule Production Lines settings as per 26B specifications",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Use Sequencing Rules to Schedule Production Lines configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Use Sequencing Rules to Schedule Production Lines details are saved correctly",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "All entered data is displayed accurately; Use Sequencing Rules to Schedule Production Lines is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use Sequencing Rules to Schedule Production Lines' workflow in Production Scheduling as per specification."
+  },
+  "[26B] Production Scheduling — Configure Attribute Display": {
+    "tc_name": "[26B] Production Scheduling — Configure Attribute Display",
+    "module": "Production Scheduling",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Configure Attribute Display are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Production Scheduling",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Production Scheduling page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Configure Attribute Display",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Configure Attribute Display information is complete and accurate",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "All Configure Attribute Display data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configure Attribute Display' workflow in Production Scheduling as per specification."
+  },
+  "[26B] Production Scheduling — Schedule Considering Manufacturing Production Line Calendars": {
+    "tc_name": "[26B] Production Scheduling — Schedule Considering Manufacturing Production Line Calendars",
+    "module": "Production Scheduling",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Schedule Considering Manufacturing Production Line Calendars are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Production Scheduling",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Production Scheduling page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Schedule Considering Manufacturing Production Line Calendars settings as per 26B specifications",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Schedule Considering Manufacturing Production Line Calendars configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Schedule Considering Manufacturing Production Line Calendars details are saved correctly",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "All entered data is displayed accurately; Schedule Considering Manufacturing Production Line Calendars is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Schedule Considering Manufacturing Production Line Calendars' workflow in Production Scheduling as per specification."
+  },
+  "[26B] Production Scheduling — Schedule Considering Output of the Same Item Generated Multiple Times in a Manufacturing Process": {
+    "tc_name": "[26B] Production Scheduling — Schedule Considering Output of the Same Item Generated Multiple Times in a Manufacturing Process",
+    "module": "Production Scheduling",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Schedule Considering Output of the Same Item Generated Multiple Times in a Manufacturing Process are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Production Scheduling",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Production Scheduling page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Schedule Considering Output of the Same Item Generated Multiple Times in a Manufacturing Process",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Schedule Considering Output of the Same Item Generated Multiple Times in a Manufacturing Process process/flow",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Schedule Considering Output of the Same Item Generated Multiple Times in a Manufacturing Process process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Production Scheduling > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Schedule Considering Output of the Same Item Generated Multiple Times in a Manufacturing Process output and downstream data",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Schedule Considering Output of the Same Item Generated Multiple Times in a Manufacturing Process has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Schedule Considering Output of the Same Item Generated Multiple Times in a Manufacturing Process' workflow in Production Scheduling as per specification."
+  },
+  "[26B] Production Scheduling — Schedule Respecting Repeat Ingredients in the Same Operation": {
+    "tc_name": "[26B] Production Scheduling — Schedule Respecting Repeat Ingredients in the Same Operation",
+    "module": "Production Scheduling",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Schedule Respecting Repeat Ingredients in the Same Operation are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Production Scheduling",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Production Scheduling page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Schedule Respecting Repeat Ingredients in the Same Operation settings as per 26B specifications",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Schedule Respecting Repeat Ingredients in the Same Operation configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Schedule Respecting Repeat Ingredients in the Same Operation details are saved correctly",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "All entered data is displayed accurately; Schedule Respecting Repeat Ingredients in the Same Operation is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Schedule Respecting Repeat Ingredients in the Same Operation' workflow in Production Scheduling as per specification."
+  },
+  "[26C] Production Scheduling — Consider Item Lead Time as an Optional Constraint": {
+    "tc_name": "[26C] Production Scheduling — Consider Item Lead Time as an Optional Constraint",
+    "module": "Production Scheduling",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Consider Item Lead Time as an Optional Constraint are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Production Scheduling",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Production Scheduling page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Consider Item Lead Time as an Optional Constraint settings as per 26B specifications",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Consider Item Lead Time as an Optional Constraint configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Consider Item Lead Time as an Optional Constraint details are saved correctly",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "All entered data is displayed accurately; Consider Item Lead Time as an Optional Constraint is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Consider Item Lead Time as an Optional Constraint' workflow in Production Scheduling as per specification."
+  },
+  "[26C] Production Scheduling — Display Pegging Data Table": {
+    "tc_name": "[26C] Production Scheduling — Display Pegging Data Table",
+    "module": "Production Scheduling",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Display Pegging Data Table are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Production Scheduling",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The Production Scheduling page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Display Pegging Data Table",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Display Pegging Data Table information is complete and accurate",
+        "navigation": "Navigator > Production Scheduling",
+        "expected_result": "All Display Pegging Data Table data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Display Pegging Data Table' workflow in Production Scheduling as per specification."
+  }
+}

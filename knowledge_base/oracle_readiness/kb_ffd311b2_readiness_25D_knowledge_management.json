@@ -1,0 +1,74 @@
+{
+  "kb_id": "ffd311b2",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:46:59.018332+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Knowledge Management",
+    "area": "service",
+    "feature_count": 2,
+    "module_count": 2
+  },
+  "summary": "Knowledge Management 25D What's New: 2 features across 2 modules. 1 require opt-in/setup.",
+  "keywords": [
+    "Knowledge Management",
+    "CX",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Authoring"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Authoring",
+      "module": "Authoring",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Authoring.",
+      "affected_features": [
+        "Knowledge Management Gen AI Features General Availability"
+      ],
+      "key_changes": [
+        "Knowledge Management Gen AI Features General Availability"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Authoring"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Authoring changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Knowledge Management 25D delivers 2 new features and enhancements across 2 functional areas. AI-driven features: 1. Features requiring opt-in or setup: 1.",
+  "ai_capabilities": [
+    "Knowledge Management Gen AI Features General Availability"
+  ]
+}

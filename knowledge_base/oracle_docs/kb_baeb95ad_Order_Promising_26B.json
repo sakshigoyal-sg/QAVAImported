@@ -1,0 +1,37 @@
+{
+  "kb_id": "baeb95ad-9312-4337-9343-100832472054",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:21.911356+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:21.911356+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Promising",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fascp",
+    "guide_title": "Using Order Promising",
+    "chapter_title": "Split Order Lines When Supply Meets a Threshold",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/split-order-lines-when-supply-meets-a-threshold.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "examples",
+    "fascp",
+    "guidelines",
+    "oracle_docs",
+    "order promising",
+    "scm",
+    "try it"
+  ],
+  "content": "Oracle SCM \u2014 Order Promising: Using Order Promising. Chapter: Split Order Lines When Supply Meets a Threshold. Sections: Guidelines, Try It, Examples, Use the Manage Order Promising Demands Page, Substitutions. You can split an order line and fulfill at least some of your customer's demand even if part of the quantity becomes available after the requested date. Use this feature when: Your planned supply might change significantly from the first time you initially promise a sales order to the time when it approaches fulfillment. It's acceptable to split or reschedule an order line so that you can meet at least some of the demand through a substitution, by using a different supply source, or by fulfilling demand on different dates. How it works: Use an ATP rule to specify the minimum quantity of the item that must be available before splitting the line, and Global Order Promising will split the line, then deliver part of the quantity instead of waiting until all of it's available. Promising will do this even if supply becomes available after the requested date. Promising promises the first part of the split on the date when the minimum quantity becomes available. If the minimum quantity isn\u2019t available by the customer\u2019s request date, then Promising will delay the line until you can ship the minimum quantity. Promising promises the remaining quantity when supply becomes available. If you don't provide a minimum quantity, then Promising splits the line according to the supply that it can schedule on time, and schedules the remaining quantity when supply becomes available. If Promising finds that the remaining quantity isn't available on any future date, then it won't split the line. Realize these benefits: Fulfill items in a more timely way when you schedule or reschedule an order line. Use splits and substitutions when you reschedule the sales order. Improve your organization's flexibility in adapting to changing conditions in your supply chain. Fulfill at least some of the demand to reduce delayed quantities and improve the quality of your promising results. Streamline your end-to-end flow. Integrate split lines seamlessly across Global Order Promising, Order Management, and Oracle Backlog Management. Use this feature to promise with your: Calendars and transit times Shipment date or arrival date Transfer order File-based data import Assemble-to-order configured item Database promising or source promising Guidelines You can split according to a substitution, an organization, or the date. If Promising splits the order line according to date, then it will only split the original order line, it will split the original order line only one time, and it won't split a line that's already split. Consider whether rescheduling the sales order might delay fulfillment because of a supply constraint. You can't use the Manage Order Promising Demands page to split a line that's already split. If you use REST API to check availability or if you automatically schedule the line, and if you specify a value in the minSplitQuantity attribute in your REST API payload, then Promising will use the value in minSplitQuantity instead of the value in the Minimum Quantity for Splitti",
+  "chapter_title": "Split Order Lines When Supply Meets a Threshold",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/split-order-lines-when-supply-meets-a-threshold.html",
+  "guide_title": "Using Order Promising",
+  "product": "Order Promising",
+  "pillar": "SCM"
+}

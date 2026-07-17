@@ -1,0 +1,125 @@
+{
+  "kb_id": "66edc079-8161-49cb-bda4-c64d501bd2cf",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-02T17:50:40.193957+00:00",
+  "source": "manual",
+  "oracle_version": "26B",
+  "confidence": 0.92,
+  "verified_by_human": true,
+  "expires_at": "2027-07-02T17:50:40.193443+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "doc_type": "SIT",
+    "provider": "manual",
+    "model": "oracle-expert",
+    "source_filename": "",
+    "process_name": "Hire-to-Retire"
+  },
+  "keywords": [
+    "recruiting",
+    "recruitment",
+    "candidate",
+    "job requisition",
+    "offer",
+    "hire",
+    "talent",
+    "h2r"
+  ],
+  "summary": {
+    "test_cases_count": 2,
+    "elapsed_seconds": 0,
+    "provider": "manual"
+  },
+  "test_cases": [
+    {
+      "tc_id": "REC-001",
+      "tc_name": "Create Job Requisition and Post to Job Boards",
+      "test_type": "Positive",
+      "priority": "High",
+      "test_data": "Job: Senior Analyst, Department: Finance, Grade: G6, Location: New York, Openings: 2",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Log in as Recruiter. Navigate to Recruiting > Job Requisitions > Create",
+          "navigation_path": "Navigator > My Client Groups > Recruiting > Job Requisitions",
+          "expected_result": "Create Job Requisition page opens"
+        },
+        {
+          "step": 2,
+          "action": "Enter Job Title: Senior Analyst, Business Unit: Vision US, Department: Finance, Grade: G6",
+          "navigation_path": "Requisition details",
+          "expected_result": "Job details entered"
+        },
+        {
+          "step": 3,
+          "action": "Set Target Start Date, Number of Openings: 2, Hiring Manager: Jane Brown",
+          "navigation_path": "Additional details",
+          "expected_result": "Requisition configured"
+        },
+        {
+          "step": 4,
+          "action": "Click Activate and Post. Select job boards: LinkedIn, Internal Career Site",
+          "navigation_path": "Post > Select channels",
+          "expected_result": "Job posted to LinkedIn and internal career site"
+        }
+      ],
+      "expected_result": "Job posted to LinkedIn and internal career site",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Requisitions > Create Requisition",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_id": "REC-002",
+      "tc_name": "Move Candidate to Offer Stage and Create Offer Letter",
+      "test_type": "Positive",
+      "priority": "High",
+      "test_data": "Candidate: Mark Davis, Offer: 85000 per annum, Start: 2026-09-01, Grade: G5",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate to Candidate Record for Mark Davis in job requisition",
+          "navigation_path": "Recruiting > Job Requisitions > Candidates",
+          "expected_result": "Candidate Mark Davis displayed"
+        },
+        {
+          "step": 2,
+          "action": "Move candidate to Offer phase",
+          "navigation_path": "Pipeline > Move to Offer",
+          "expected_result": "Candidate moved to Offer stage"
+        },
+        {
+          "step": 3,
+          "action": "Create Offer Letter: Salary 85000, Start Date 01-Sep-2026, Grade G5, Location New York",
+          "navigation_path": "Create Offer",
+          "expected_result": "Offer details entered"
+        },
+        {
+          "step": 4,
+          "action": "Submit offer for approval. Hiring Manager approves",
+          "navigation_path": "Submit for Approval",
+          "expected_result": "Offer approved by Hiring Manager"
+        },
+        {
+          "step": 5,
+          "action": "Send offer letter to candidate via email",
+          "navigation_path": "Send Offer > Email",
+          "expected_result": "Offer letter emailed to Mark Davis"
+        },
+        {
+          "step": 6,
+          "action": "Candidate accepts offer online. Status updates to Offer Accepted",
+          "navigation_path": "Candidate portal",
+          "expected_result": "Offer status: Accepted \u2014 ready to initiate hire"
+        }
+      ],
+      "expected_result": "Offer status: Accepted \u2014 ready to initiate hire",
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Create Job Offer",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    }
+  ]
+}

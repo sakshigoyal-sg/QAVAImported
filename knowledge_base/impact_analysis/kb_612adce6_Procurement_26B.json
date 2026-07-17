@@ -1,0 +1,340 @@
+{
+  "kb_id": "612adce6-9077-4841-8de8-5b18f5d78cf1",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-01T01:58:26.836867+00:00",
+  "source": "auto_save",
+  "oracle_version": "26B",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-09-29T01:58:26.836873+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26b",
+    "blanket po",
+    "breaking",
+    "buyer",
+    "contract",
+    "general ledger",
+    "human capital management - core hr",
+    "po",
+    "procurement",
+    "purchase agreement",
+    "purchase order",
+    "receiving",
+    "requisition",
+    "sourcing",
+    "supplier"
+  ],
+  "summary": {
+    "total_impacted_modules": 3,
+    "high_severity_count": 3,
+    "breaking_changes": 1,
+    "elapsed_seconds": 122.2
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Procurement",
+      "pillar": "Procurement",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "The changes to 3-way matching and RFQ analysis may impact existing procurement workflows and integrations.",
+      "impact_description": "The AI-powered enhancements to purchasing and sourcing introduce new features for anomaly detection and automated RFQ analysis. This may impact existing procurement workflows and integrations, requiring regression testing to ensure correct functionality.",
+      "affected_features": [
+        "3-Way Match",
+        "RFQ Analysis"
+      ],
+      "key_changes": [
+        "AI-powered anomaly detection",
+        "Automated RFQ analysis and scoring"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Procurement > Purchasing",
+      "source_citation": "Oracle Fusion 26B Procurement What's New",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "pillar": "HCM",
+      "severity": "Medium",
+      "severity_justification": "The introduction of Redwood setup pages for supplier profile sections poses a medium risk due to the potential for incorrect or missing data.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Low",
+      "financial_impact": "Low",
+      "integration_impact": false,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": false,
+      "regression_risk_reason": "",
+      "impact_description": "The introduction of Redwood setup pages for supplier profile sections provides a more streamlined and intuitive experience for users. However, this may require opt-in configuration and testing to ensure correct functionality.",
+      "affected_features": [
+        "Supplier Profile"
+      ],
+      "key_changes": [
+        "Redwood setup pages for supplier profile sections"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Human Capital Management > Core HR",
+      "source_citation": "Oracle Fusion 26B Human Capital Management What's New",
+      "risk_score": 3,
+      "risk_level": "Medium",
+      "risk_score_label": "3/5 \u2014 Medium"
+    },
+    {
+      "module_name": "General Ledger",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "The changes to journal entry processing and integration with General Ledger may impact existing financial workflows and integrations.",
+      "impact_description": "The Ledger Agent AI feature introduces a new level of automation and intelligence to journal entry processing. However, this may impact existing financial workflows and integrations, requiring regression testing to ensure correct functionality.",
+      "affected_features": [
+        "Journal Entry"
+      ],
+      "key_changes": [
+        "Ledger Agent AI feature"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Financials > General Ledger",
+      "source_citation": "Oracle Fusion 26B General Ledger What's New",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "ORA_SUPPLIER_PROFILE_SETUP",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The introduction of Redwood setup pages for supplier profile sections requires opt-in configuration and testing to ensure correct functionality.",
+      "action_required": "Navigate to Setup and Maintenance > Human Capital Management > Core HR > Supplier Profile and configure the Redwood setup pages.",
+      "module": "Human Capital Management - Core HR",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Human Capital Management > Core HR",
+      "source_citation": "Oracle Fusion 26B Human Capital Management What's New"
+    },
+    {
+      "config_area": "AME_RULE_SET",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "The introduction of AI-powered anomaly detection in 3-way matching requires updates to existing AME rules to ensure correct functionality.",
+      "action_required": "Navigate to Setup and Maintenance > Procurement > Purchasing > AME Rules and update the existing rules to include the AI-powered anomaly detection.",
+      "module": "Procurement",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Procurement > Purchasing",
+      "source_citation": "Oracle Fusion 26B Procurement What's New"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/procurement/poApprovals",
+      "severity": "High",
+      "change_type": "Breaking",
+      "strategic_impact": "High",
+      "description": "The introduction of AI-powered anomaly detection in 3-way matching requires updates to existing integration with procurement APIs to ensure correct functionality.",
+      "recommended_action": "Update the existing integration to include the AI-powered anomaly detection and test the integration to ensure correct functionality.",
+      "module": "Procurement",
+      "affected_systems": [
+        "OIC flow name",
+        "external system"
+      ],
+      "regression_risk": true,
+      "source_citation": "Oracle Fusion 26B Procurement What's New"
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "The introduction of AI-powered anomaly detection in 3-way matching requires regression testing to ensure correct functionality.",
+      "test_scope": "Test the creation of standard POs with 3-way match validation, including AI-powered anomaly detection.",
+      "test_scenarios": [
+        "Create a standard PO with 3-way match validation and verify that the AI-powered anomaly detection correctly identifies anomalies.",
+        "Create a standard PO with 3-way match validation and verify that the AI-powered anomaly detection correctly flags high-risk transactions."
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement",
+      "linked_finding": "Procurement",
+      "source_citation": "Oracle Fusion 26B Procurement What's New"
+    },
+    {
+      "area": "Human Capital Management > Core HR > Supplier Profile",
+      "priority": "P2",
+      "rationale": "The introduction of Redwood setup pages for supplier profile sections requires regression testing to ensure correct functionality.",
+      "test_scope": "Test the creation and update of supplier profiles, including the Redwood setup pages.",
+      "test_scenarios": [
+        "Create a new supplier profile and verify that the Redwood setup pages are correctly configured.",
+        "Update an existing supplier profile and verify that the Redwood setup pages are correctly updated."
+      ],
+      "estimated_cycles": 1,
+      "module": "Human Capital Management - Core HR",
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "Oracle Fusion 26B Human Capital Management What's New"
+    },
+    {
+      "area": "Procurement > End-to-End Transaction Flow",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The AI-powered enhancements to purchasing and sourcing introduce new features for anomaly detection and automated RFQ analysis. This may impact existing procurement workflows and integrations, requiri",
+      "test_scope": "Verify End-to-End Transaction Flow in Procurement after  upgrade. Test all scenarios identified in: The AI-powered enhancements to purchasing and sourcing introduce new features for anomaly detection and automated RFQ analysis. This may impact existing procurement workflows and integrations, requiri. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify AI-powered anomaly detection in Procurement \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Automated RFQ analysis and scoring in Procurement \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test 3-Way Match \u2014 validate all existing configurations still function correctly",
+        "Test End-to-End Transaction Flow with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement",
+      "linked_finding": "Procurement",
+      "source_citation": "Oracle Fusion 26B Procurement What's New"
+    },
+    {
+      "area": "Procurement > Integration Points Validation",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The AI-powered enhancements to purchasing and sourcing introduce new features for anomaly detection and automated RFQ analysis. This may impact existing procurement workflows and integrations, requiri",
+      "test_scope": "Verify Integration Points Validation in Procurement after  upgrade. Test all scenarios identified in: The AI-powered enhancements to purchasing and sourcing introduce new features for anomaly detection and automated RFQ analysis. This may impact existing procurement workflows and integrations, requiri. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify AI-powered anomaly detection in Procurement \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Automated RFQ analysis and scoring in Procurement \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test 3-Way Match \u2014 validate all existing configurations still function correctly",
+        "Test Integration Points Validation with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement",
+      "linked_finding": "Procurement",
+      "source_citation": "Oracle Fusion 26B Procurement What's New"
+    },
+    {
+      "area": "General Ledger > Payments",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The Ledger Agent AI feature introduces a new level of automation and intelligence to journal entry processing. However, this may impact existing financial workflows and integrations, requiring regress",
+      "test_scope": "Verify Payments in General Ledger after  upgrade. Test all scenarios identified in: The Ledger Agent AI feature introduces a new level of automation and intelligence to journal entry processing. However, this may impact existing financial workflows and integrations, requiring regress. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Ledger Agent AI feature in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Journal Entry \u2014 validate all existing configurations still function correctly",
+        "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "General Ledger",
+      "linked_finding": "General Ledger",
+      "source_citation": "Oracle Fusion 26B General Ledger What's New"
+    },
+    {
+      "area": "General Ledger > AutoInvoice",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The Ledger Agent AI feature introduces a new level of automation and intelligence to journal entry processing. However, this may impact existing financial workflows and integrations, requiring regress",
+      "test_scope": "Verify AutoInvoice in General Ledger after  upgrade. Test all scenarios identified in: The Ledger Agent AI feature introduces a new level of automation and intelligence to journal entry processing. However, this may impact existing financial workflows and integrations, requiring regress. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Ledger Agent AI feature in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Journal Entry \u2014 validate all existing configurations still function correctly",
+        "Test AutoInvoice with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "General Ledger",
+      "linked_finding": "General Ledger",
+      "source_citation": "Oracle Fusion 26B General Ledger What's New"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Configure Redwood Setup Pages",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Navigate to Setup and Maintenance > Human Capital Management > Core HR > Supplier Profile and configure the Redwood setup pages.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-002"
+      ],
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "Oracle Fusion 26B Human Capital Management What's New"
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Update AME Rules",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Navigate to Setup and Maintenance > Procurement > Purchasing > AME Rules and update the existing rules to include the AI-powered anomaly detection.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ],
+      "linked_finding": "Procurement",
+      "source_citation": "Oracle Fusion 26B Procurement What's New"
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Address High Impact: Procurement",
+      "priority": "Immediate",
+      "category": "Integration",
+      "description": "High-severity finding in Procurement: The AI-powered enhancements to purchasing and sourcing introduce new features for anomaly detection and automated RFQ analysis. This may impact existing procurement workflows and integrations, requiring regression testing to ensure correct functionality.\n\nRequired changes:\n\u2022 AI-powered anomaly detection\n\u2022 Automated RFQ analysis and scoring",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Procurement",
+      "source_citation": "Oracle Fusion 26B Procurement What's New"
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Address High Impact: General Ledger",
+      "priority": "Immediate",
+      "category": "Integration",
+      "description": "High-severity finding in General Ledger: The Ledger Agent AI feature introduces a new level of automation and intelligence to journal entry processing. However, this may impact existing financial workflows and integrations, requiring regression testing to ensure correct functionality.\n\nRequired changes:\n\u2022 Ledger Agent AI feature",
+      "owner_role": "Oracle Financials Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "General Ledger",
+      "source_citation": "Oracle Fusion 26B General Ledger What's New"
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Fix Integration: /fscmRestApi/resources/procurement/poApprov",
+      "priority": "Immediate",
+      "category": "Integration",
+      "description": "Breaking change to /fscmRestApi/resources/procurement/poApprovals: The introduction of AI-powered anomaly detection in 3-way matching requires updates to existing integration with procurement APIs to ensure correct functionality.\n\nAction: Update the existing integration to include the AI-powered anomaly detection and test the integration to ensure correct functionality.",
+      "owner_role": "Technical Architect / Integration Developer",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "/fscmRestApi/resources/procurement/poApprovals",
+      "source_citation": "Oracle Fusion 26B Procurement What's New"
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to the Procurement pillar, including AI-powered enhancements to purchasing, sourcing, and contract management. The release also includes updates to the Human Capital Management, Financials, and Platform pillars. The overall risk of this release is High due to the introduction of AI-powered features and breaking changes to existing APIs. It is recommended that organizations prioritize the configuration of Redwood setup pages, update AME rules, and perform regression testing to ensure correct functionality."
+}

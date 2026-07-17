@@ -1,0 +1,35 @@
+{
+  "kb_id": "1b0707e0-1ba7-4acb-b56d-ae04f35b404c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:57.028045+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:57.028045+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Benefits",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faibf",
+    "guide_title": "Implementing Benefits",
+    "chapter_title": "Setup Tasks for Implementing Benefits",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faibf/setup-tasks-for-implementing-benefits.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "benefits",
+    "chapter",
+    "faibf",
+    "hcm",
+    "oracle_docs",
+    "security reference"
+  ],
+  "content": "Oracle HCM \u2014 Benefits: Implementing Benefits. Chapter: Setup Tasks for Implementing Benefits. Sections: Security Reference. Before you start implementing the Benefits application, review the setup tasks. To implement the Benefits application, you must have the Application Implementation Consultant role (ORA_ASM_APPLICATION_IMPLEMENTATION_CONSULTANT_JOB). You need to sign in to the Compensation Management offering in the Setup and Maintenance work area with this job role. Use the Benefits functional area in that offering to view and access the tasks. People with the Benefits Administrator job role perform each Benefits setup task. The following table describes the basic setup tasks that you must perform. Setup Tasks for Implementing Benefits Implementation Tasks List Task Name Description Recommended Help Define Benefits Configure and review benefits programs, plans, and options for participants and dependents, including eligibility profiles, rates and coverages, and life events. Overview of Objects in a Benefits Hierarchy Overview of Implementing Benefits How You Implement Benefits Define General Benefits Manage Benefit Lookups Review and maintain lookup values for benefits, such as certification types and person factors. Commonly Used Lookups in Benefits Regulations Record and update rules, policies, or statutory requirements enacted by regulatory bodies that govern benefit plans. You can associate regulations with benefit reporting groups for reporting purposes. Overview of Objects That Support a Benefits Implementation Benefit Groups You can assign employees and other benefits participants to benefit groups for purposes of eligibility or activity rate calculation. For example, you want to provide special benefits for people who donate blood. You can assign a benefit group to people who satisfy that criteria and add the group as part of an eligibility profile. Overview of Objects That Support a Benefits Implementation Benefit Reporting Groups Create and update groups of programs and plans for administrative or regulatory reporting requirements. You can associate regulations with benefit reporting groups for reporting purposes. Overview of Objects That Support a Benefits Implementation Benefit Balances Create or edit a benefit balance to associate with a person. For example, you can use a benefit balance as a compensation amount to calculate benefit coverage levels, or reference it in a derived factor or formula calculation. Overview of Objects That Support a Benefits Implementation Manage Beneficiary Organizations Create and update records of organizations that participants can designate as beneficiaries. Overview of Objects That Support a Benefits Implementation Manage Benefit Carriers Create and update contact information of benefit carriers associated with plans or elements. Benefit plan carriers are mainly third-party providers, such as your medical insurance provider. Overview of Objects That Support a Benefits Implementation Configure Default Benefits Relationships Configure how benefits relationships are associated by default when you hire a worker or add add",
+  "chapter_title": "Setup Tasks for Implementing Benefits",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faibf/setup-tasks-for-implementing-benefits.html",
+  "guide_title": "Implementing Benefits",
+  "product": "Benefits",
+  "pillar": "HCM"
+}

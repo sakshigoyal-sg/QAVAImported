@@ -1,0 +1,37 @@
+{
+  "kb_id": "b23010cf-2eb2-407e-bdac-6bd19f8d2ff6",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:46.161124+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:46.161124+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Human Resources",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigh",
+    "guide_title": "Implementing Global Human Resources",
+    "chapter_title": "Create Legal Jurisdictions, Addresses and Authorities",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/create-legal-jurisdictions-addresses-and-authorities.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigh",
+    "global human resources",
+    "hcm",
+    "legal addresses for legal entities and reporting\nunits",
+    "legal authorities",
+    "legal jurisdictions",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Global Human Resources: Implementing Global Human Resources. Chapter: Create Legal Jurisdictions, Addresses and Authorities. Sections: Legal Jurisdictions, Legal Addresses for Legal Entities and Reporting\nUnits, Legal Authorities. Define legal jurisdictions and related legal authorities to support multiple legal entity registrations, which are used by\nOracle Fusion Tax and Oracle Fusion Payroll. Legal Jurisdictions Create a legal jurisdiction by following these steps: In the Setup and Maintenance work\narea, go to the Manage Legal Jurisdictions task. Select Create . Enter a unique Name , United States Income Tax. Select a Territory , United States. Select a Legislative Category , Income tax. Select Identifying , Yes. Identifying indicates the first jurisdiction a legal entity\nmust register with to do business in a country. Enter a Start\nDate if desired. You can also add an End Date to indicate a date that the jurisdiction may\nno longer be used. Select a Legal Entity Registration Code , EIN or TIN. Select a Legal Reporting Unit Registration Code , Legal Reporting\nUnit Registration Number. Optionally enter one or more Legal Functions . Save and\nClose . Legal Addresses for Legal Entities and Reporting\nUnits Create a legal address for legal entities and reporting\nunits by following these steps: In the Setup and Maintenance work\narea, go to the Manage Legal Address task. Select Create . Select Country . Enter Address\nLine 1 , Oracle Parkway. Optionally enter Address Line 2 , and Address Line 3 . Enter or Select the postal code,\n94065. Select Geography 94065 and Parent Geography Redwood\nShores, San Mateo, CA. Optionally enter a Time Zone , US Pacific Time. OK . Save and\nClose . Legal Authorities Create a legal authority by following these steps: In the Setup and Maintenance work\narea, go to the Manage Legal Authorities task. Enter the Name , California Franchise Tax Board. Enter the Tax Authority Type , Reporting. Note: Create an address for the legal authority. Select Create . The Site\nNumber is automatically assigned. Optionally enter a Mail Stop . Select Country , United States Enter Address\nLine 1 , 121 Spear Street, Suite 400. Optionally enter Address Line 2 , and Address Line 3 . Enter or Select the postal code,\n94105. Select Geography 94105 and Parent Geography San\nFrancisco, San Francisco, CA. OK . Optionally enter a Time Zone , US Pacific Time. Optionally click the One-Time Address check box. The From\nDate displays today's date. Update if necessary. Optionally enter a To Date to indicate the last day the address\ncan be used. Note: You can optionally enter Address\nPurpose details. Select Add\nRow . Select Purpose . The Purpose\nfrom Date will default to today's date. Optionally enter a Purpose to Date . OK . Save and\nClose .",
+  "chapter_title": "Create Legal Jurisdictions, Addresses and Authorities",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/create-legal-jurisdictions-addresses-and-authorities.html",
+  "guide_title": "Implementing Global Human Resources",
+  "product": "Global Human Resources",
+  "pillar": "HCM"
+}

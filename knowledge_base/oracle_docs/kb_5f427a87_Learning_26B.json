@@ -1,0 +1,34 @@
+{
+  "kb_id": "5f427a87-f0ad-4f09-b308-d917161cefcc",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:46:56.570397+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:46:56.570397+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Learning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiml",
+    "guide_title": "Implementing Learning",
+    "chapter_title": "eLearning Setup Profile Options for Oracle Learning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faiml/elearning-setup-profile-options-for-learning.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faiml",
+    "hcm",
+    "learning",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Learning: Implementing Learning. Chapter: eLearning Setup Profile Options for Oracle Learning. Sections: . To provide learners with appropriate eLearning experiences, configure these profile options. Go to Setup and Maintenance > Tasks panel > Search > Manage Administrator Profile Values . Profile Option Code Description Default Value ORA_WLF_AUTO_LAUNCH_PDF_ACTIVITY Automatically launch self-paced offering activities after self-enrollment when the content is a PDF file. NA ORA_WLF_AUTO_LAUNCH_WEBLINK_ACTIVITY Automatically launch self-paced offering activities after self-enrollment when the content is a URL. NA ORA_WLF_ELEARNING_AICC_ENABLE_EXTERNAL_PLAYER Let learners play remote HACP (HTTP-based AICC/CMI Protocol) content in the learning catalog with the content provider's player instead of the Oracle eLearning player. Doesn't apply to LinkedIn Learning content imported using the external provider support. N ORA_WLF_ELEARNING_PLAYER_VERSION Identify the version of the Oracle eLearning player to use when learners launch applicable learning catalog content. Change the values only if directed to by Oracle Support. NA ORA_WLF_EXT_PROVIDER_SKILLSOFT_REQUEST_TIMEOUT An advanced configuration for the Skillsoft external provider integration. Change it only if directed to by Oracle Support. 36000 ORA_WLF_HACP_ENABLE_429 Handle overly aggressive progress updates sent by remote HACP (HTTP-based AICC/CMI Protocol) applications while learners are progressing through content NA ORA_WLF_HACP_SET_CORS_HEADER Add the CORS (cross-origin resource sharing) header to the response for HACP (HTTP-based AICC/CMI Protocol) content. NA ORA_WLF_JWPLAYER_VERSION Make sure that learners always use the latest version of JWPlayer. NA ORA_WLF_LEARN_ILT_ALLOW_JOIN_CONFERENCE_MINUTES_PRIOR Specify how many minutes before the activity starts to show the Join button. By default, no minutes are specified and the button always shows. NA ORA_WLF_OBS_CHCKLST_LRNR_COMPL_NOTIFY Send informational notifications to learners when observers complete their checklist task. NA ORA_WLF_UPLOAD_PLAYER_LOGS Record SCORM and HACP communications between online content and Oracle Learning for a specific learner. The communication logs are stored on the Oracle Learning server and learning administrators can retrieve the data using an Oracle Business Intelligence Publishing (BI) report. Set these profile option values at the learner level: Y : Record the communications for any SCORM or HACP content this learner launches in the eLearning player. N : Don't record anything for this learner. This is the default option. Content number, such as OLC1234567: Record communications for only this content when the learner launches it in the eLearning player. NA WLF_ROLLUP_FAILED_SCORM Specify the default setting for Recorded Attempts per SCORM or HACP content item uploaded to Oracle Learning. If the Site level isn't enabled (the default value), the import process creates all new content items with Recorded Attempts set to Unlimited . If the Site level is enabled, the import process creates all new content items with ",
+  "chapter_title": "eLearning Setup Profile Options for Oracle Learning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faiml/elearning-setup-profile-options-for-learning.html",
+  "guide_title": "Implementing Learning",
+  "product": "Learning",
+  "pillar": "HCM"
+}

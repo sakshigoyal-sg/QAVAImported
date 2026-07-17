@@ -1,0 +1,100 @@
+{
+  "kb_id": "996e780e",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:43:08.857095+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Help Desk",
+    "area": "service",
+    "feature_count": 7,
+    "module_count": 3
+  },
+  "summary": "Help Desk 25C What's New: 7 features across 3 modules. 6 require opt-in/setup.",
+  "keywords": [
+    "Help Desk",
+    "CX",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Case Management",
+    "Help Desk Request Management",
+    "Help Desk Self-Service"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Case Management",
+      "module": "Case Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Case Management.",
+      "affected_features": [
+        "Ensure Case Security and Ownership with Automatic Queue Assignment on Case Creation",
+        "Use AI to Summarize and Resolve Cases Easily"
+      ],
+      "key_changes": [
+        "Ensure Case Security and Ownership with Automatic Queue Assignment on Case Creation",
+        "Use AI to Summarize and Resolve Cases Easily"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Help Desk Request Management",
+      "module": "Help Desk Request Management",
+      "severity": "Low",
+      "severity_justification": "4 features, 3 require opt-in.",
+      "impact_description": "4 new features in Help Desk Request Management.",
+      "affected_features": [
+        "Create a Help Desk Request from a Chat or Call Transcript",
+        "Hide previous responses when viewing a reply",
+        "Use Quick Edit in Help Desk to Update Spotlight Attributes",
+        "Link from Help Desk Request to Employee Summary Page"
+      ],
+      "key_changes": [
+        "Create a Help Desk Request from a Chat or Call Transcript",
+        "Hide previous responses when viewing a reply",
+        "Use Quick Edit in Help Desk to Update Spotlight Attributes",
+        "Link from Help Desk Request to Employee Summary Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Help Desk Self-Service",
+      "module": "Help Desk Self-Service",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Help Desk Self-Service.",
+      "affected_features": [
+        "Limit Knowledge by Business Units"
+      ],
+      "key_changes": [
+        "Limit Knowledge by Business Units"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Case Management",
+    "Help Desk Request Management",
+    "Help Desk Self-Service"
+  ],
+  "recommended_actions": [
+    "Review Case Management changes and run regression tests.",
+    "Review Help Desk Request Management changes and run regression tests.",
+    "Review Help Desk Self-Service changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Help Desk 25C delivers 7 new features and enhancements across 3 functional areas. AI-driven features: 1. Features requiring opt-in or setup: 6.",
+  "ai_capabilities": [
+    "Use AI to Summarize and Resolve Cases Easily"
+  ]
+}

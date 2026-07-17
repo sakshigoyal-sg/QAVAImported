@@ -1,0 +1,172 @@
+{
+  "kb_id": "b2b40307-cbbb-4f33-8eb9-09f57ad2c1eb",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:38:57.973974+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:38:57.974011+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order to Cash",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Order to Cash \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "accounts",
+    "auto",
+    "collections",
+    "l3_gap_closure",
+    "logistics",
+    "manage",
+    "management",
+    "materials",
+    "order to cash",
+    "receivable",
+    "receivables"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure",
+    "module": "Order to Cash",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Receivables > Manage Collections > Manage Collections Policies"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Receivables > Manage Collections > Identify Delinquencies"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Receivables > Manage Collections > Manage Customer Data"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Receivables > Manage Collections > Process Collections Payments"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Receivables > Manage Collections > Process Collections Promises"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Receivables > Manage Accounts Receivable Balances > Manage Inquiries"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Receivables > Manage Accounts Receivable Balances > Process Late Charges"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Materials Management and Logistics > Manage Warehouse Administration > Define Warehouses, Zones and Stock Locations"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Materials Management and Logistics > Manage Warehouse Administration > Define Picking and Storage Location Logic"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Process Late Charges for Overdue Receivable",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the Receivables Manager role",
+        "At least one customer invoice is overdue (e.g., due date before today)",
+        "Late charge type 'Finance Charge' is configured and active",
+        "Late charge rate (e.g., 2.5%) is defined for the selected aging bucket",
+        "Valid Fusion Cloud credentials are available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter username and password and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "valid_user / valid_password",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open Navigator, expand Receivables, select Manage Accounts Receivable Balances, then click Process Late Charges",
+          "navigation_path": "Navigator > Receivables > Manage Accounts Receivable Balances > Process Late Charges",
+          "ui_element": "Navigator menu, Process Late Charges link",
+          "test_data": "N/A",
+          "expected_result": "Process Late Charges page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new late\u2011charge batch",
+          "navigation_path": "Navigator > Receivables > Manage Accounts Receivable Balances > Process Late Charges",
+          "ui_element": "Create button",
+          "test_data": "N/A",
+          "expected_result": "Create Late Charge page appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Select Late Charge Type 'Finance Charge', enter Processing Date as today, choose Invoice Aging Bucket '30\u201160 days', and accept the default Late Charge Rate",
+          "navigation_path": "Navigator > Receivables > Manage Accounts Receivable Balances > Process Late Charges > Create Late Charge",
+          "ui_element": "Late Charge Type dropdown, Processing Date field, Invoice Aging Bucket dropdown, Late Charge Rate field",
+          "test_data": "Late Charge Type=Finance Charge; Processing Date=2026-07-15; Invoice Aging Bucket=30-60 days",
+          "expected_result": "All fields accept the values and no validation errors are shown"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Run' button to submit the late\u2011charge batch",
+          "navigation_path": "Navigator > Receivables > Manage Accounts Receivable Balances > Process Late Charges > Create Late Charge",
+          "ui_element": "Run button",
+          "test_data": "N/A",
+          "expected_result": "Confirmation message 'Late charge batch submitted successfully' appears and a batch ID is generated"
+        },
+        {
+          "step_no": 6,
+          "action": "Navigate to Batch Management, locate the submitted batch using the batch ID, and open it to view status",
+          "navigation_path": "Navigator > Tools > Batch Management",
+          "ui_element": "Batch list, batch ID hyperlink",
+          "test_data": "Batch ID from step 5 confirmation",
+          "expected_result": "Batch status changes to Completed with no errors"
+        },
+        {
+          "step_no": 7,
+          "action": "Search Transactions to verify the late\u2011charge entries: go to Manage Accounts Receivable Balances > Transactions, filter by Charge Type 'Finance Charge' and Processing Date 2026-07-15",
+          "navigation_path": "Navigator > Receivables > Manage Accounts Receivable Balances > Transactions",
+          "ui_element": "Search filter fields, Results grid",
+          "test_data": "Charge Type=Finance Charge; Processing Date=2026-07-15",
+          "expected_result": "Late\u2011charge transactions are listed with correct amounts calculated according to the defined rate"
+        }
+      ],
+      "expected_final_outcome": "Late charges are successfully processed for overdue invoices, generating appropriate AR transactions and updating account balances without errors",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Receivables > Manage Accounts Receivable Balances > Process Late Charges",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Process Late Charges"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

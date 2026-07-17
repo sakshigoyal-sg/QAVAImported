@@ -1,0 +1,1474 @@
+{
+  "[25C] Self Service Procurement — AI Agent: Procurement Policy Advisor": {
+    "tc_name": "[25C] Self Service Procurement — AI Agent: Procurement Policy Advisor",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Procurement Policy Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Procurement Policy Advisor settings as per 26B specifications",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The AI Agent: Procurement Policy Advisor configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Procurement Policy Advisor details are saved correctly",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Procurement Policy Advisor is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Procurement Policy Advisor' workflow in Self Service Procurement as per specification."
+  },
+  "[25C] Self Service Procurement — AI Agent: Purchase Requisition Status Advisor": {
+    "tc_name": "[25C] Self Service Procurement — AI Agent: Purchase Requisition Status Advisor",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Purchase Requisition Status Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Purchase Requisition Status Advisor settings as per 26B specifications",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The AI Agent: Purchase Requisition Status Advisor configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Purchase Requisition Status Advisor details are saved correctly",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Purchase Requisition Status Advisor is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Purchase Requisition Status Advisor' workflow in Self Service Procurement as per specification."
+  },
+  "[25C] Self Service Procurement — Assign Hazard Class or UN Number Classifications to Requisitions During Shopping": {
+    "tc_name": "[25C] Self Service Procurement — Assign Hazard Class or UN Number Classifications to Requisitions During Shopping",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Assign Hazard Class or UN Number Classifications to Requisitions During Shopping are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Assign Hazard Class or UN Number Classifications to Requisitions During Shopping settings as per 26B specifications",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Assign Hazard Class or UN Number Classifications to Requisitions During Shopping configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Assign Hazard Class or UN Number Classifications to Requisitions During Shopping details are saved correctly",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All entered data is displayed accurately; Assign Hazard Class or UN Number Classifications to Requisitions During Shopping is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Assign Hazard Class or UN Number Classifications to Requisitions During Shopping' workflow in Self Service Procurement as per specification."
+  },
+  "[25C] Self Service Procurement — Confirm Receipts to Resolve Invoice Holds for Pending Receipts": {
+    "tc_name": "[25C] Self Service Procurement — Confirm Receipts to Resolve Invoice Holds for Pending Receipts",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Confirm Receipts to Resolve Invoice Holds for Pending Receipts are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the record pending approval using relevant filters",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record is listed with status 'Pending Approval'"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and review the Confirm Receipts to Resolve Invoice Holds for Pending Receipts details",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record details are displayed; Confirm Receipts to Resolve Invoice Holds for Pending Receipts information is complete and accurate"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Approve' button",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Approval confirmation dialog opens"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter approval comments (optional) and click 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success message: 'Record approved successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status is updated",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Status changes to 'Approved' or 'Active'; Confirm Receipts to Resolve Invoice Holds for Pending Receipts is now in effect"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Confirm Receipts to Resolve Invoice Holds for Pending Receipts' workflow in Self Service Procurement as per specification."
+  },
+  "[25C] Self Service Procurement — Feature": {
+    "tc_name": "[25C] Self Service Procurement — Feature",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Feature details are saved correctly",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Self Service Procurement as per specification."
+  },
+  "[25D] Self Service Procurement — AI Agent: Quote to Purchase Requisition Assistant": {
+    "tc_name": "[25D] Self Service Procurement — AI Agent: Quote to Purchase Requisition Assistant",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Quote to Purchase Requisition Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Quote to Purchase Requisition Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The AI Agent: Quote to Purchase Requisition Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Quote to Purchase Requisition Assistant details are saved correctly",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Quote to Purchase Requisition Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Quote to Purchase Requisition Assistant' workflow in Self Service Procurement as per specification."
+  },
+  "[25D] Self Service Procurement — Create Purchase Order Changes as a Requester Using an Enhanced Redwood Change Order Page": {
+    "tc_name": "[25D] Self Service Procurement — Create Purchase Order Changes as a Requester Using an Enhanced Redwood Change Order Page",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create Purchase Order Changes as a Requester Using an Enhanced Redwood Change Order Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create Purchase Order Changes as a Requester Using an Enhanced Redwood Change Order Page settings as per 26B specifications",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Create Purchase Order Changes as a Requester Using an Enhanced Redwood Change Order Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create Purchase Order Changes as a Requester Using an Enhanced Redwood Change Order Page details are saved correctly",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All entered data is displayed accurately; Create Purchase Order Changes as a Requester Using an Enhanced Redwood Change Order Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create Purchase Order Changes as a Requester Using an Enhanced Redwood Change Order Page' workflow in Self Service Procurement as per specification."
+  },
+  "[25D] Self Service Procurement — Create Requisitions from XML-Based Punchouts with Purchase Agreement References": {
+    "tc_name": "[25D] Self Service Procurement — Create Requisitions from XML-Based Punchouts with Purchase Agreement References",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create Requisitions from XML-Based Punchouts with Purchase Agreement References are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create Requisitions from XML-Based Punchouts with Purchase Agreement References settings as per 26B specifications",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Create Requisitions from XML-Based Punchouts with Purchase Agreement References configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create Requisitions from XML-Based Punchouts with Purchase Agreement References details are saved correctly",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All entered data is displayed accurately; Create Requisitions from XML-Based Punchouts with Purchase Agreement References is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create Requisitions from XML-Based Punchouts with Purchase Agreement References' workflow in Self Service Procurement as per specification."
+  },
+  "[25D] Self Service Procurement — Display Charge Accounts in the Table View of the Shopping Cart": {
+    "tc_name": "[25D] Self Service Procurement — Display Charge Accounts in the Table View of the Shopping Cart",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Display Charge Accounts in the Table View of the Shopping Cart are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Display Charge Accounts in the Table View of the Shopping Cart",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Display Charge Accounts in the Table View of the Shopping Cart information is complete and accurate",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All Display Charge Accounts in the Table View of the Shopping Cart data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Display Charge Accounts in the Table View of the Shopping Cart' workflow in Self Service Procurement as per specification."
+  },
+  "[25D] Self Service Procurement — Feature": {
+    "tc_name": "[25D] Self Service Procurement — Feature",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Feature details are saved correctly",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Self Service Procurement as per specification."
+  },
+  "[26A] Self Service Procurement — Check Funds from the Requisition Details Page": {
+    "tc_name": "[26A] Self Service Procurement — Check Funds from the Requisition Details Page",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Check Funds from the Requisition Details Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Check Funds from the Requisition Details Page settings as per 26B specifications",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Check Funds from the Requisition Details Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Check Funds from the Requisition Details Page details are saved correctly",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All entered data is displayed accurately; Check Funds from the Requisition Details Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Check Funds from the Requisition Details Page' workflow in Self Service Procurement as per specification."
+  },
+  "[26A] Self Service Procurement — Get the Best-Fit Purchasing Category Recommendation for a Noncatalog Request": {
+    "tc_name": "[26A] Self Service Procurement — Get the Best-Fit Purchasing Category Recommendation for a Noncatalog Request",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Get the Best-Fit Purchasing Category Recommendation for a Noncatalog Request are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Get the Best-Fit Purchasing Category Recommendation for a Noncatalog Request settings as per 26B specifications",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Get the Best-Fit Purchasing Category Recommendation for a Noncatalog Request configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Get the Best-Fit Purchasing Category Recommendation for a Noncatalog Request details are saved correctly",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All entered data is displayed accurately; Get the Best-Fit Purchasing Category Recommendation for a Noncatalog Request is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Get the Best-Fit Purchasing Category Recommendation for a Noncatalog Request' workflow in Self Service Procurement as per specification."
+  },
+  "[26A] Self Service Procurement — Procure Goods from Preferred Sources Using Shopping Lists": {
+    "tc_name": "[26A] Self Service Procurement — Procure Goods from Preferred Sources Using Shopping Lists",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Procure Goods from Preferred Sources Using Shopping Lists are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Procure Goods from Preferred Sources Using Shopping Lists settings as per 26B specifications",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Procure Goods from Preferred Sources Using Shopping Lists configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Procure Goods from Preferred Sources Using Shopping Lists details are saved correctly",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All entered data is displayed accurately; Procure Goods from Preferred Sources Using Shopping Lists is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Procure Goods from Preferred Sources Using Shopping Lists' workflow in Self Service Procurement as per specification."
+  },
+  "[26A] Self Service Procurement — Procure Items from GHX Healthcare Catalog via Oracle Healthcare Marketplace": {
+    "tc_name": "[26A] Self Service Procurement — Procure Items from GHX Healthcare Catalog via Oracle Healthcare Marketplace",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Procure Items from GHX Healthcare Catalog via Oracle Healthcare Marketplace are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Procure Items from GHX Healthcare Catalog via Oracle Healthcare Marketplace settings as per 26B specifications",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Procure Items from GHX Healthcare Catalog via Oracle Healthcare Marketplace configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Procure Items from GHX Healthcare Catalog via Oracle Healthcare Marketplace details are saved correctly",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All entered data is displayed accurately; Procure Items from GHX Healthcare Catalog via Oracle Healthcare Marketplace is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Procure Items from GHX Healthcare Catalog via Oracle Healthcare Marketplace' workflow in Self Service Procurement as per specification."
+  },
+  "[26B] Self Service Procurement — AI Agent: Purchase Requisition Creation Guide": {
+    "tc_name": "[26B] Self Service Procurement — AI Agent: Purchase Requisition Creation Guide",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Purchase Requisition Creation Guide are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Purchase Requisition Creation Guide settings as per 26B specifications",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The AI Agent: Purchase Requisition Creation Guide configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Purchase Requisition Creation Guide details are saved correctly",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Purchase Requisition Creation Guide is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Purchase Requisition Creation Guide' workflow in Self Service Procurement as per specification."
+  },
+  "[26B] Self Service Procurement — AI Agent: Purchase Requisition Status Advisor - Get Current Approver": {
+    "tc_name": "[26B] Self Service Procurement — AI Agent: Purchase Requisition Status Advisor - Get Current Approver",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Purchase Requisition Status Advisor - Get Current Approver are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the record pending approval using relevant filters",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record is listed with status 'Pending Approval'"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and review the AI Agent: Purchase Requisition Status Advisor - Get Current Approver details",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record details are displayed; AI Agent: Purchase Requisition Status Advisor - Get Current Approver information is complete and accurate"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Approve' button",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Approval confirmation dialog opens"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter approval comments (optional) and click 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success message: 'Record approved successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status is updated",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Status changes to 'Approved' or 'Active'; AI Agent: Purchase Requisition Status Advisor - Get Current Approver is now in effect"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Purchase Requisition Status Advisor - Get Current Approver' workflow in Self Service Procurement as per specification."
+  },
+  "[26B] Self Service Procurement — AI Agent: Quote to Purchase Requisition Chat Assistant": {
+    "tc_name": "[26B] Self Service Procurement — AI Agent: Quote to Purchase Requisition Chat Assistant",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Quote to Purchase Requisition Chat Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Quote to Purchase Requisition Chat Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The AI Agent: Quote to Purchase Requisition Chat Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Quote to Purchase Requisition Chat Assistant details are saved correctly",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Quote to Purchase Requisition Chat Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Quote to Purchase Requisition Chat Assistant' workflow in Self Service Procurement as per specification."
+  },
+  "[26B] Self Service Procurement — Allow Nonworkers to Create Requisitions as Preparers": {
+    "tc_name": "[26B] Self Service Procurement — Allow Nonworkers to Create Requisitions as Preparers",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Allow Nonworkers to Create Requisitions as Preparers are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Allow Nonworkers to Create Requisitions as Preparers settings as per 26B specifications",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Allow Nonworkers to Create Requisitions as Preparers configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Allow Nonworkers to Create Requisitions as Preparers details are saved correctly",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All entered data is displayed accurately; Allow Nonworkers to Create Requisitions as Preparers is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Allow Nonworkers to Create Requisitions as Preparers' workflow in Self Service Procurement as per specification."
+  },
+  "[26C] Self Service Procurement — AI Agent: Purchase Requisition Creation Guide â Additional Capabilities and Policy Compliance": {
+    "tc_name": "[26C] Self Service Procurement — AI Agent: Purchase Requisition Creation Guide â Additional Capabilities and Policy Compliance",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Purchase Requisition Creation Guide â Additional Capabilities and Policy Compliance are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Purchase Requisition Creation Guide â Additional Capabilities and Policy Compliance settings as per 26B specifications",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The AI Agent: Purchase Requisition Creation Guide â Additional Capabilities and Policy Compliance configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Purchase Requisition Creation Guide â Additional Capabilities and Policy Compliance details are saved correctly",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Purchase Requisition Creation Guide â Additional Capabilities and Policy Compliance is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Purchase Requisition Creation Guide â Additional Capabilities and Policy Compliance' workflow in Self Service Procurement as per specification."
+  },
+  "[26C] Self Service Procurement — Access Noncatalog Request from the Actions Menu on the Home Page": {
+    "tc_name": "[26C] Self Service Procurement — Access Noncatalog Request from the Actions Menu on the Home Page",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Access Noncatalog Request from the Actions Menu on the Home Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Access Noncatalog Request from the Actions Menu on the Home Page settings as per 26B specifications",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Access Noncatalog Request from the Actions Menu on the Home Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Access Noncatalog Request from the Actions Menu on the Home Page details are saved correctly",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All entered data is displayed accurately; Access Noncatalog Request from the Actions Menu on the Home Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Access Noncatalog Request from the Actions Menu on the Home Page' workflow in Self Service Procurement as per specification."
+  },
+  "[26C] Self Service Procurement — Create a Noncatalog Request Without Copying Supplier Details From a Previous Request": {
+    "tc_name": "[26C] Self Service Procurement — Create a Noncatalog Request Without Copying Supplier Details From a Previous Request",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create a Noncatalog Request Without Copying Supplier Details From a Previous Request are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create a Noncatalog Request Without Copying Supplier Details From a Previous Request settings as per 26B specifications",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Create a Noncatalog Request Without Copying Supplier Details From a Previous Request configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create a Noncatalog Request Without Copying Supplier Details From a Previous Request details are saved correctly",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All entered data is displayed accurately; Create a Noncatalog Request Without Copying Supplier Details From a Previous Request is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create a Noncatalog Request Without Copying Supplier Details From a Previous Request' workflow in Self Service Procurement as per specification."
+  },
+  "[26C] Self Service Procurement — Launch Quote to Purchase Requisition Assistant from Menu": {
+    "tc_name": "[26C] Self Service Procurement — Launch Quote to Purchase Requisition Assistant from Menu",
+    "module": "Self Service Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Launch Quote to Purchase Requisition Assistant from Menu are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Self Service Procurement",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Self Service Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Launch Quote to Purchase Requisition Assistant from Menu settings as per 26B specifications",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The Launch Quote to Purchase Requisition Assistant from Menu configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Launch Quote to Purchase Requisition Assistant from Menu details are saved correctly",
+        "navigation": "Navigator > Self Service Procurement",
+        "expected_result": "All entered data is displayed accurately; Launch Quote to Purchase Requisition Assistant from Menu is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Launch Quote to Purchase Requisition Assistant from Menu' workflow in Self Service Procurement as per specification."
+  }
+}

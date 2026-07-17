@@ -1,0 +1,141 @@
+{
+  "kb_id": "1718dbe4",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:46:56.324156+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Field Service",
+    "area": "service",
+    "feature_count": 11,
+    "module_count": 5
+  },
+  "summary": "Field Service 26A What's New: 11 features across 5 modules. 7 require opt-in/setup.",
+  "keywords": [
+    "Field Service",
+    "CX",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "APIs",
+    "Administration",
+    "Android and iOS Applications",
+    "Integration",
+    "Plugin Framework"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "APIs",
+      "module": "APIs",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in APIs.",
+      "affected_features": [
+        "Message Scenarios Integration Event Delivery Channel",
+        "Oracle Fusion Field Service-Specific Fields of User and Resource"
+      ],
+      "key_changes": [
+        "Message Scenarios Integration Event Delivery Channel",
+        "Oracle Fusion Field Service-Specific Fields of User and Resource"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Administration",
+      "module": "Administration",
+      "severity": "High",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Administration.",
+      "affected_features": [
+        "Adjustment of Map-Based Travel Estimations Based on Historical Data",
+        "Fusion Attachments Configuration Simplified"
+      ],
+      "key_changes": [
+        "Adjustment of Map-Based Travel Estimations Based on Historical Data",
+        "Fusion Attachments Configuration Simplified"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Android and iOS Applications",
+      "module": "Android and iOS Applications",
+      "severity": "High",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Android and iOS Applications.",
+      "affected_features": [
+        "Android Auto for Mobile Workers",
+        "Apple CarPlay for Mobile Workers",
+        "Open Forms from Plugins"
+      ],
+      "key_changes": [
+        "Android Auto for Mobile Workers",
+        "Apple CarPlay for Mobile Workers",
+        "Open Forms from Plugins"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Integration",
+      "module": "Integration",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Integration.",
+      "affected_features": [
+        "Generative AI Knowledge Assistance",
+        "Unified Oracle Fusion Field Service and Oracle Fusion Service Flows",
+        "Visibility of Maintenance Work Order Fields in Oracle Fusion Field Service"
+      ],
+      "key_changes": [
+        "Generative AI Knowledge Assistance",
+        "Unified Oracle Fusion Field Service and Oracle Fusion Service Flows",
+        "Visibility of Maintenance Work Order Fields in Oracle Fusion Field Service"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Plugin Framework",
+      "module": "Plugin Framework",
+      "severity": "High",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Plugin Framework.",
+      "affected_features": [
+        "Standardized API Connectivity for Plugins"
+      ],
+      "key_changes": [
+        "Standardized API Connectivity for Plugins"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "APIs",
+    "Administration",
+    "Android and iOS Applications",
+    "Integration",
+    "Plugin Framework"
+  ],
+  "recommended_actions": [
+    "Review APIs changes and run regression tests.",
+    "Review Administration changes and run regression tests.",
+    "Review Android and iOS Applications changes and run regression tests.",
+    "Review Integration changes and run regression tests.",
+    "Review Plugin Framework changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Field Service 26A delivers 11 new features and enhancements across 5 functional areas. AI-driven features: 2. Features requiring opt-in or setup: 7.",
+  "ai_capabilities": [
+    "Generative AI Knowledge Assistance",
+    "Visibility of Maintenance Work Order Fields in Oracle Fusion Field Service"
+  ]
+}

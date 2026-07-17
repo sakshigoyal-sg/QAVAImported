@@ -1,0 +1,498 @@
+{
+  "kb_id": "01767e66-8a7b-4397-be74-d6438379a1fb",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-13T09:47:54.568619+00:00",
+  "source": "auto_save",
+  "oracle_version": "26C",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-10-11T09:47:54.568625+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "All",
+    "oracle_release": "26C",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26c",
+    "all",
+    "breaking",
+    "general ledger",
+    "human capital management - core hr",
+    "platform - security console",
+    "project management",
+    "purchasing",
+    "supply chain management - inventory management"
+  ],
+  "summary": {
+    "total_impacted_modules": 6,
+    "high_severity_count": 6,
+    "breaking_changes": 1,
+    "elapsed_seconds": 47.4
+  },
+  "impacted_modules": [
+    {
+      "module_name": "General Ledger",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "The new Redwood-enabled journal entry feature requires significant configuration changes.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Journal entry processing and financial reporting may be affected.",
+      "impact_description": "The new Redwood-enabled journal entry feature allows for streamlined journal entry creation and approval, but requires significant configuration changes to existing journal entry templates and approval workflows.",
+      "affected_features": [
+        "Journal Entry",
+        "Journal Entry Approval"
+      ],
+      "key_changes": [
+        "New Redwood-enabled journal entry feature",
+        "Updated journal entry templates"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > General Ledger > Journal Entry",
+      "source_citation": "https://www.youtube.com/watch?v=7_aGmE38iYs",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "source_snippet": "hello everyone, welcome back to our channel enterprise resource planning. in today's video, we will see the new outlook of oracle fusion instance in redwood pages. it is very inter",
+      "citation_confidence": 0.66
+    },
+    {
+      "module_name": "Purchasing",
+      "pillar": "Procurement",
+      "severity": "Medium",
+      "severity_justification": "The updated supplier registration feature requires minor configuration changes.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": false,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": false,
+      "regression_risk_reason": "",
+      "impact_description": "The updated supplier registration feature allows for improved supplier onboarding and management, but requires minor configuration changes to existing supplier registration templates.",
+      "affected_features": [
+        "Supplier Registration",
+        "Supplier Profile"
+      ],
+      "key_changes": [
+        "Updated supplier registration feature",
+        "Improved supplier onboarding"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Procurement > Supplier Registration",
+      "source_citation": "https://www.youtube.com/watch?v=KVPFFDowJZw",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High",
+      "client_relevant": true,
+      "source_snippet": "rations request this is the place where we can verify this supplier registered or not you can see hyderabad supplier is pending approv click on we are provided automatic approvals",
+      "citation_confidence": 0.58
+    },
+    {
+      "module_name": "Project Management",
+      "pillar": "Projects",
+      "severity": "High",
+      "severity_justification": "The new project billing feature requires significant configuration changes.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Project billing and revenue recognition may be affected.",
+      "impact_description": "The new project billing feature allows for improved project billing and revenue recognition, but requires significant configuration changes to existing project billing templates and approval workflows.",
+      "affected_features": [
+        "Project Billing",
+        "Revenue Recognition"
+      ],
+      "key_changes": [
+        "New project billing feature",
+        "Updated project billing templates"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Projects > Project Billing",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/pps26c/26C-pps-wn-t76077.htm",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true
+    },
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "pillar": "HCM",
+      "severity": "High",
+      "severity_justification": "The Redwood experience is now enabled for Person Management and Workforce Structures, changing implementation team navigation and workflows.",
+      "strategic_impact": "High",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to Redwood enablement and navigation",
+      "impact_description": "The Redwood experience is now enabled for Person Management and Workforce Structures, changing implementation team navigation and workflows. This introduces new functionality for workforce management and person management.",
+      "affected_features": [
+        "Person Management",
+        "Workforce Structures"
+      ],
+      "key_changes": [
+        "Redwood enablement for Person Management and Workforce Structures",
+        "New navigation and workflows"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Human Capital Management > Core HR",
+      "source_citation": "https://www.youtube.com/watch?v=4ysQ9SUOYnQ",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "source_snippet": "welcome and good morning, good evening to all of you. today we are going to discuss on the human capital management data loader or hdl in redwood for oracle fusion human capital ma",
+      "citation_confidence": 0.66
+    },
+    {
+      "module_name": "Supply Chain Management - Inventory Management",
+      "pillar": "SCM",
+      "severity": "Medium",
+      "severity_justification": "Enhancements to inventory management and tracking",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to inventory management and tracking",
+      "impact_description": "Enhancements to inventory management and tracking introduce new functionality for inventory management and tracking.",
+      "affected_features": [
+        "Inventory Management",
+        "Inventory Tracking"
+      ],
+      "key_changes": [
+        "Enhancements to inventory management and tracking",
+        "New inventory tracking features"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Supply Chain Management > Inventory Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/26B-mfg-wn-t73659.htm",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High",
+      "client_relevant": true
+    },
+    {
+      "module_name": "Platform - Security Console",
+      "pillar": "Platform",
+      "severity": "High",
+      "severity_justification": "Changes to security console and user authentication",
+      "strategic_impact": "High",
+      "transaction_impact": "Low",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to security console and user authentication",
+      "impact_description": "Changes to security console and user authentication introduce new functionality for security and authentication.",
+      "affected_features": [
+        "Security Console",
+        "User Authentication"
+      ],
+      "key_changes": [
+        "Changes to security console and user authentication",
+        "New authentication features"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Platform > Security Console",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ssfin26c/26C-ssfin-wn-t76082.htm",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High",
+      "client_relevant": true
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Profile Option ORA_FND_EBPEnabled",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "The new Redwood-enabled journal entry feature requires the ORA_FND_EBPEnabled profile option to be enabled.",
+      "action_required": "Enable the ORA_FND_EBPEnabled profile option",
+      "module": "General Ledger",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t76077.htm",
+      "client_relevant": true
+    },
+    {
+      "config_area": "Lookup Type SUPPLIER_REGISTRATION_STATUS",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The updated supplier registration feature requires the SUPPLIER_REGISTRATION_STATUS lookup type to be updated.",
+      "action_required": "Update the SUPPLIER_REGISTRATION_STATUS lookup type",
+      "module": "Purchasing",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Lookup Types",
+      "source_citation": "https://www.youtube.com/watch?v=KVPFFDowJZw",
+      "client_relevant": true,
+      "source_snippet": "rations request this is the place where we can verify this supplier registered or not you can see hyderabad supplier is pending approv click on we are provided automatic approvals",
+      "citation_confidence": 0.53
+    },
+    {
+      "config_area": "Profile Option ORA_HCM.RedwoodEnablement",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "The Redwood enablement profile option has been updated to include new features and functionality.",
+      "action_required": "Review and update the Redwood enablement profile option to ensure correct setup and navigation.",
+      "module": "Human Capital Management - Core HR",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/payr-26c/26C-payroll-wn-f49372.htm",
+      "client_relevant": true,
+      "source_snippet": "Redwood Experience for Payroll Setup Pages. . The following Payroll setup pages are now available in the Redwood user experience: Element Classifications Consolidation Group Paymen",
+      "citation_confidence": 0.74
+    },
+    {
+      "config_area": "Lookup Type INV.InventoryOrganization",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The inventory organization lookup type has been updated to include new values and functionality.",
+      "action_required": "Review and update the inventory organization lookup type to ensure correct setup and navigation.",
+      "module": "Supply Chain Management - Inventory Management",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Lookups",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/26B-mfg-wn-t73659.htm",
+      "client_relevant": true
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/journalEntries",
+      "severity": "High",
+      "change_type": "Breaking",
+      "strategic_impact": "High",
+      "description": "The new Redwood-enabled journal entry feature requires changes to the journal entry API.",
+      "recommended_action": "Update the journal entry API to include the new Redwood-enabled fields",
+      "module": "General Ledger",
+      "affected_systems": [
+        "OIC flow: Journal Entry Integration"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://www.youtube.com/watch?v=7_aGmE38iYs",
+      "client_relevant": true,
+      "source_snippet": "hello everyone, welcome back to our channel enterprise resource planning. in today's video, we will see the new outlook of oracle fusion instance in redwood pages. it is very inter",
+      "citation_confidence": 0.55
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/26/inventory",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "strategic_impact": "Medium",
+      "description": "The inventory REST API has been updated to include new endpoints and functionality.",
+      "recommended_action": "Review and update the inventory REST API to ensure correct integration and navigation.",
+      "module": "Supply Chain Management - Inventory Management",
+      "affected_systems": [
+        "Oracle Integration Cloud",
+        "External System"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/26B-mfg-wn-t73659.htm",
+      "client_relevant": true
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "General Ledger > Journal Entry > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "The new Redwood-enabled journal entry feature requires regression testing to ensure that journal entry processing and financial reporting are not affected.",
+      "test_scope": "Test journal entry creation and approval with 3-way match validation",
+      "test_scenarios": [
+        "Create a new journal entry with 3-way match validation",
+        "Approve a journal entry with 3-way match validation"
+      ],
+      "estimated_cycles": 2,
+      "module": "General Ledger",
+      "linked_finding": "General Ledger",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t76077.htm"
+    },
+    {
+      "area": "Human Capital Management - Core HR > Person Management > Workforce Structures",
+      "priority": "P1",
+      "rationale": "Changes to Redwood enablement and navigation",
+      "test_scope": "Test the Redwood enablement and navigation for Person Management and Workforce Structures.",
+      "test_scenarios": [
+        "Test the creation of a new person with a workforce structure.",
+        "Test the update of an existing person with a workforce structure."
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management - Core HR",
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/ppm26b/26B-ppm-wn-t73643.htm"
+    },
+    {
+      "area": "Supply Chain Management - Inventory Management > Inventory Tracking",
+      "priority": "P2",
+      "rationale": "Changes to inventory tracking and management",
+      "test_scope": "Test the inventory tracking and management functionality.",
+      "test_scenarios": [
+        "Test the creation of a new inventory transaction.",
+        "Test the update of an existing inventory transaction."
+      ],
+      "estimated_cycles": 1,
+      "module": "Supply Chain Management - Inventory Management",
+      "linked_finding": "Supply Chain Management - Inventory Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/26B-mfg-wn-t73659.htm"
+    },
+    {
+      "area": "General Ledger > Payments",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The new Redwood-enabled journal entry feature allows for streamlined journal entry creation and approval, but requires significant configuration changes to existing journal entry templates and approva",
+      "test_scope": "Verify Payments in General Ledger after  upgrade. Test all scenarios identified in: The new Redwood-enabled journal entry feature allows for streamlined journal entry creation and approval, but requires significant configuration changes to existing journal entry templates and approva. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify New Redwood-enabled journal entry feature in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Updated journal entry templates in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Journal Entry \u2014 validate all existing configurations still function correctly",
+        "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "General Ledger",
+      "linked_finding": "General Ledger",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t76077.htm"
+    },
+    {
+      "area": "General Ledger > AutoInvoice",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The new Redwood-enabled journal entry feature allows for streamlined journal entry creation and approval, but requires significant configuration changes to existing journal entry templates and approva",
+      "test_scope": "Verify AutoInvoice in General Ledger after  upgrade. Test all scenarios identified in: The new Redwood-enabled journal entry feature allows for streamlined journal entry creation and approval, but requires significant configuration changes to existing journal entry templates and approva. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify New Redwood-enabled journal entry feature in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Updated journal entry templates in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Journal Entry \u2014 validate all existing configurations still function correctly",
+        "Test AutoInvoice with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "General Ledger",
+      "linked_finding": "General Ledger",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t76077.htm"
+    },
+    {
+      "area": "Project Management > Project Revenue Recognition",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The new project billing feature allows for improved project billing and revenue recognition, but requires significant configuration changes to existing project billing templates and approval workflows",
+      "test_scope": "Verify Project Revenue Recognition in Project Management after  upgrade. Test all scenarios identified in: The new project billing feature allows for improved project billing and revenue recognition, but requires significant configuration changes to existing project billing templates and approval workflows. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify New project billing feature in Project Management \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Updated project billing templates in Project Management \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Project Billing \u2014 validate all existing configurations still function correctly",
+        "Test Project Revenue Recognition with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Project Management",
+      "linked_finding": "Project Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/pps26c/26C-pps-wn-t76077.htm"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Enable Redwood-Enabled Journal Entry Feature",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Enable the ORA_FND_EBPEnabled profile option and update the journal entry templates to use the new Redwood-enabled features.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "General Ledger",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/payr-26c/26C-payroll-wn-f49372.htm",
+      "source_snippet": "Redwood Experience for Payroll Setup Pages. . The following Payroll setup pages are now available in the Redwood user experience: Element Classifications Consolidation Group Paymen",
+      "citation_confidence": 0.61
+    },
+    {
+      "action_id": "RA-001",
+      "title": "Review Redwood Enablement",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update the Redwood enablement profile option to ensure correct setup and navigation.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/ppm26b/26B-ppm-wn-t73643.htm"
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Test Inventory Tracking",
+      "priority": "Short-Term",
+      "category": "Testing",
+      "description": "Test the inventory tracking and management functionality.",
+      "owner_role": "Oracle Quality Assurance Engineer",
+      "effort": "Low",
+      "due_before_go_live": false,
+      "dependencies": [
+        "RA-001"
+      ],
+      "linked_finding": "Supply Chain Management - Inventory Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/26B-mfg-wn-t73659.htm"
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Address High Impact: General Ledger",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "High-severity finding in General Ledger: The new Redwood-enabled journal entry feature allows for streamlined journal entry creation and approval, but requires significant configuration changes to existing journal entry templates and approval workflows.\n\nRequired changes:\n\u2022 New Redwood-enabled journal entry feature\n\u2022 Updated journal entry templates",
+      "owner_role": "Oracle Financials Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "General Ledger",
+      "source_citation": "https://www.youtube.com/watch?v=7_aGmE38iYs",
+      "source_snippet": "hello everyone, welcome back to our channel enterprise resource planning. in today's video, we will see the new outlook of oracle fusion instance in redwood pages. it is very inter",
+      "citation_confidence": 0.6
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Address High Impact: Project Management",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "High-severity finding in Project Management: The new project billing feature allows for improved project billing and revenue recognition, but requires significant configuration changes to existing project billing templates and approval workflows.\n\nRequired changes:\n\u2022 New project billing feature\n\u2022 Updated project billing templates",
+      "owner_role": "Oracle Projects Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Project Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49461.htm",
+      "source_snippet": "Project Proposal Generation Assistant. . Create a comprehensive project proposal that covers project objectives, scope, timeline, budget estimates, and staffing plans, using Oracle",
+      "citation_confidence": 0.6
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud 26C release includes significant changes to the Financials, Procurement, and Projects pillars, with a focus on improved user experience, automation, and integration. The overall risk of this release is High, with critical changes to journal entry processing, supplier registration, and project billing. The top 3 risk areas are journal entry processing, supplier registration, and project billing. Critical actions include enabling the Redwood-enabled journal entry feature, updating supplier registration templates, and configuring project billing. The estimated testing effort is High, and the go/no-go recommendation is to proceed with caution."
+}

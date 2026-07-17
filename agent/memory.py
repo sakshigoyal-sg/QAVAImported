@@ -244,6 +244,17 @@ class AgentMemory:
     # ── Persistence ────────────────────────────────────────────────────────────
 
     def _load(self):
+        # P0: try Redis first for warm-start (falls through to JSON if unavailable)
+        try:
+            from .redis_memory import redis_layer
+            cached = redis_layer.pull_state()
+            if cached:
+                self._state = cached
+                logger.info("[Memory] Warm-loaded from Redis")
+                return
+        except Exception:
+            pass  # Redis failure → load from JSON normally
+
         if self.path.exists():
             try:
                 with open(self.path) as f:
@@ -273,11 +284,17 @@ class AgentMemory:
         logger.info("[Memory] Initialized fresh memory at %s", self.path)
 
     def _save(self):
-        """Atomic write: write to .tmp then rename."""
+        """Atomic write: write to .tmp then rename. Also pushes to Redis if enabled."""
         tmp = self.path.with_suffix(".tmp")
         with open(tmp, "w") as f:
             json.dump(self._state, f, indent=2, default=str)
         os.replace(tmp, self.path)
+        # P0: hybrid write to Redis (no-op when ENABLE_REDIS=false or Redis unavailable)
+        try:
+            from .redis_memory import redis_layer
+            redis_layer.push_state(self._state)
+        except Exception:
+            pass  # Redis failure must never affect JSON persistence
 
     # ── Oracle Knowledge ───────────────────────────────────────────────────────
 

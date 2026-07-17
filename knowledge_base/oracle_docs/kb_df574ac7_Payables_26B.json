@@ -1,0 +1,37 @@
+{
+  "kb_id": "df574ac7-a7fc-494d-9197-4168a1678618",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:49.019878+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:49.019878+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faipp",
+    "guide_title": "Implementing Payables Invoice to Pay",
+    "chapter_title": "Guidelines for Common Options for Payables and Procurement",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/guidelines-for-common-options-for-payables-and-procurement.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "currency conversion",
+    "default distributions",
+    "faipp",
+    "financials",
+    "offset segments",
+    "oracle_docs",
+    "payables"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Implementing Payables Invoice to Pay. Chapter: Guidelines for Common Options for Payables and Procurement. Sections: Default Distributions, Offset Segments, Currency Conversion, Expense Accruals, Self-Billed Invoices. You can set options common to the procure-to-pay business flow on the Manage Common Options for Payables and Procurement page. These options are available for invoice business units and requisitioning business units. Here are the categories of the common options: Default distributions Automatic offsets Currency conversion Expense accruals Self-billed invoices Legal entity information Default Distributions Use default distributions to define accounts for payables transaction accounting. Note: You can also specify some default distributions for\na supplier on the Edit Site page. Offset Segments If you enter invoices for expenses or asset purchases with more than one primary balancing segment value, consider using automatic offsets. Automatic offsets balance accounting entries for Oracle Fusion Payables transactions. If you don't use automatic offsets, an invoice transaction has a single liability accounting entry, and a payment transaction has a single cash accounting entry. Currency Conversion This table describes the options that you can set for currency conversion. Option Description Require conversion rate entry On enabling this option, you must provide a conversion rate while entering an invoice or a payment in a currency other than the ledger currency. If you maintain daily rates, the date and rate type you enter help in automatically deriving the conversion rate. If daily rates don't exist for that date and rate type, you can't enter or save the transaction. If the conversion rate type is User , then you must enter a conversion rate. You can't create accounting entries for, or pay foreign currency invoices without conversion rates. If you don't enable this option, you can enter conversion\nrates manually on invoices and payments, or submit the Apply Missing\nConversion Rates process. When you create a bills payable document,\nyou must still provide a maturity rate, rate type, and date. Conversion rate type This setting provides the default conversion rate\ntype when you enter invoices or create payments. You can change the\nconversion rate type at invoice entry or payment creation time. Realized Gain or Loss Distributions These distributions represent the default realized gain and loss accounts for payments from each of your bank accounts. If the conversion rate changes between invoice entry and payment time, it results in automatic calculation of the realized gain or loss. The realized gain and loss accounts automatically record these values. Expense Accruals Determine when to accrue for expense items. Self-Billed Invoices This table lists the options for self-billed\ninvoices. Option Description Gapless invoice numbering You can enable gapless, that's, no breaks in numbering,\ninvoice number generation for your buying organization during pay\non receipt processing. You can enable gapless numbering for the entire\nbusiness unit with this setting or limit it to a supplier site. Buying Company Identifier A unique identifier included in the invoice numb",
+  "chapter_title": "Guidelines for Common Options for Payables and Procurement",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/guidelines-for-common-options-for-payables-and-procurement.html",
+  "guide_title": "Implementing Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

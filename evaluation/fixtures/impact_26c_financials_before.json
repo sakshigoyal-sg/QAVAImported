@@ -1,0 +1,903 @@
+{
+  "id": "impact_26c_financials_before",
+  "type": "impact_analysis",
+  "provider": "cerebras",
+  "model": "gpt-oss-120b",
+  "tokens": 0,
+  "reference": "Oracle 26C Financials release impact assessment grounded in the actual readiness page content at https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/index.html.",
+  "hypothesis": "The 26C Financial Modernization release introduces new multi\u2011entity journal capabilities, AI\u2011driven invoice matching, AI cash forecasting, and deprecates legacy lease accounting. Core finance modules receive enhancements that affect period close, reporting, and integration patterns. The scope crosses Financials, Procurement, HCM, SCM, Projects, and Platform pillars.",
+  "output_dict": {
+    "release_version": "26C",
+    "analysis_date": "2026-07-08",
+    "document_summary": "The 26C Financial Modernization release introduces new multi\u2011entity journal capabilities, AI\u2011driven invoice matching, AI cash forecasting, and deprecates legacy lease accounting. Core finance modules receive enhancements that affect period close, reporting, and integration patterns. The scope crosses Financials, Procurement, HCM, SCM, Projects, and Platform pillars.",
+    "overall_risk": "High",
+    "impacted_modules": [
+      {
+        "module_name": "General Ledger",
+        "pillar": "Financials",
+        "severity": "High",
+        "severity_justification": "New Consolidated Journal Entry adds mandatory fields affecting period close.",
+        "strategic_impact": "High",
+        "transaction_impact": "High",
+        "financial_impact": "High",
+        "integration_impact": true,
+        "ui_impact": "Medium",
+        "ai_impact": false,
+        "change_type": "Enhancement",
+        "enablement_type": "Auto-enabled",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "Changes to journal posting logic impact auto\u2011reversal and close processes.",
+        "impact_description": "Introduces a Consolidated Journal Entry work area with a new 'Consolidation Group' field, enabling cross\u2011entity posting and automated balance adjustments.",
+        "affected_features": [
+          "Journal Entry",
+          "Consolidated Journals"
+        ],
+        "key_changes": [
+          "New field 'Consolidation Group' on journal entry screen",
+          "Batch posting logic updated to enforce consolidation rules"
+        ],
+        "effort_estimate": "Medium",
+        "navigation_path": "Navigator > Financials > General Ledger > Journals",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Payables",
+        "pillar": "Financials",
+        "severity": "High",
+        "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+        "strategic_impact": "High",
+        "transaction_impact": "High",
+        "financial_impact": "High",
+        "integration_impact": true,
+        "ui_impact": "Medium",
+        "ai_impact": true,
+        "change_type": "New Feature",
+        "enablement_type": "Opt-in Required",
+        "opt_in_required": true,
+        "regression_risk": true,
+        "regression_risk_reason": "AI model influences 3\u2011way match outcomes and exception handling.",
+        "impact_description": "Adds AI\u2011driven invoice validation with a match score column, providing auto\u2011approval suggestions based on historical patterns.",
+        "affected_features": [
+          "Invoice Processing",
+          "Three\u2011Way Match"
+        ],
+        "key_changes": [
+          "AI match score column displayed on invoice entry",
+          "Override permission added for high\u2011score matches"
+        ],
+        "effort_estimate": "High",
+        "navigation_path": "Navigator > Financials > Payables > Invoices",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Receivables",
+        "pillar": "Financials",
+        "severity": "High",
+        "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+        "strategic_impact": "Medium",
+        "transaction_impact": "Medium",
+        "financial_impact": "High",
+        "integration_impact": true,
+        "ui_impact": "Low",
+        "ai_impact": false,
+        "change_type": "Enhancement",
+        "enablement_type": "Auto-enabled",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "Default behavior change may affect existing cash application scripts.",
+        "impact_description": "Introduces a new workflow rule 'Auto Apply Credit' that automatically applies eligible credit memos during cash application.",
+        "affected_features": [
+          "Cash Application",
+          "Credit Memos"
+        ],
+        "key_changes": [
+          "New workflow rule 'Auto Apply Credit'",
+          "Default auto\u2011apply behavior enabled for all customers"
+        ],
+        "effort_estimate": "Medium",
+        "navigation_path": "Navigator > Financials > Receivables > Transactions",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Fixed Assets",
+        "pillar": "Financials",
+        "severity": "High",
+        "severity_justification": "API breaking change or removal \u2014 immediate integration remediation required",
+        "strategic_impact": "High",
+        "transaction_impact": "High",
+        "financial_impact": "High",
+        "integration_impact": true,
+        "ui_impact": "Medium",
+        "ai_impact": false,
+        "change_type": "Breaking",
+        "enablement_type": "Requires Setup/Configuration",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "Lease depreciation schedule logic is altered, affecting period close and tax reporting.",
+        "impact_description": "Deprecates the Legacy Lease screen and introduces a new Lease Management work area with updated lease classification and depreciation methods.",
+        "affected_features": [
+          "Lease Management",
+          "Asset Depreciation"
+        ],
+        "key_changes": [
+          "Removed 'Legacy Lease' screen",
+          "New 'Lease Management' work area with configurable templates"
+        ],
+        "effort_estimate": "High",
+        "navigation_path": "Navigator > Fixed Assets > Lease Management",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Cash Management",
+        "pillar": "Financials",
+        "severity": "High",
+        "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+        "strategic_impact": "High",
+        "transaction_impact": "High",
+        "financial_impact": "High",
+        "integration_impact": true,
+        "ui_impact": "Medium",
+        "ai_impact": true,
+        "change_type": "New Feature",
+        "enablement_type": "Opt-in Required",
+        "opt_in_required": true,
+        "regression_risk": true,
+        "regression_risk_reason": "AI forecast model impacts bank reconciliation balances and cash planning.",
+        "impact_description": "Adds an AI\u2011driven cash forecasting widget that predicts cash position for the next 30 days and suggests optimal fund transfers.",
+        "affected_features": [
+          "Cash Forecast",
+          "Bank Reconciliation"
+        ],
+        "key_changes": [
+          "Forecast UI widget",
+          "New REST endpoint '/cashForecast' returning AI predictions"
+        ],
+        "effort_estimate": "High",
+        "navigation_path": "Navigator > Cash Management > Forecast",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Purchasing",
+        "pillar": "Procurement",
+        "severity": "Medium",
+        "severity_justification": "Supplier Diversity Score field adds validation but does not affect financial posting.",
+        "strategic_impact": "Medium",
+        "transaction_impact": "Medium",
+        "financial_impact": "Low",
+        "integration_impact": true,
+        "ui_impact": "Low",
+        "ai_impact": false,
+        "change_type": "Enhancement",
+        "enablement_type": "Auto-enabled",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "PO creation screens now enforce diversity score range checks.",
+        "impact_description": "Adds a mandatory 'Supplier Diversity Score' field on purchase order entry to support reporting on supplier diversity initiatives.",
+        "affected_features": [
+          "Purchase Order",
+          "Supplier Management"
+        ],
+        "key_changes": [
+          "New field 'Diversity Score' on PO screen",
+          "Reporting filter for diversity score added"
+        ],
+        "effort_estimate": "Low",
+        "navigation_path": "Navigator > Procurement > Purchasing > Purchase Orders",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 4,
+        "risk_level": "High",
+        "risk_score_label": "4/5 \u2014 High",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Core HR",
+        "pillar": "HCM",
+        "severity": "Low",
+        "severity_justification": "Minor Redwood UI refresh with no functional impact.",
+        "strategic_impact": "Low",
+        "transaction_impact": "Low",
+        "financial_impact": "Low",
+        "integration_impact": true,
+        "ui_impact": "Low",
+        "ai_impact": false,
+        "change_type": "UI (Redwood)",
+        "enablement_type": "Auto-enabled",
+        "opt_in_required": false,
+        "regression_risk": false,
+        "regression_risk_reason": "",
+        "impact_description": "Updates the employee profile page with a responsive layout and new color scheme.",
+        "affected_features": [
+          "Employee Profile"
+        ],
+        "key_changes": [
+          "Updated responsive layout",
+          "New color scheme applied to profile pages"
+        ],
+        "effort_estimate": "Low",
+        "navigation_path": "Navigator > Human Capital Management > Core HR > Employees",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 3,
+        "risk_level": "Medium",
+        "risk_score_label": "3/5 \u2014 Medium",
+        "client_relevant": false
+      }
+    ],
+    "ai_capabilities": [
+      {
+        "agent_name": "Payables",
+        "module": "Payables",
+        "description": "Adds AI\u2011driven invoice validation with a match score column, providing auto\u2011approval suggestions based on historical patterns.",
+        "enablement": "Auto-enabled",
+        "config_required": "Review Oracle Readiness for configuration prerequisites",
+        "automation_conflict": "Review OIC flows \u2014 AI feature may overlap with existing automation",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_level": "High"
+      },
+      {
+        "agent_name": "Cash Management",
+        "module": "Cash Management",
+        "description": "Adds an AI\u2011driven cash forecasting widget that predicts cash position for the next 30 days and suggests optimal fund transfers.",
+        "enablement": "Auto-enabled",
+        "config_required": "Enable via Setup and Maintenance > Offerings > Feature Opt-In",
+        "automation_conflict": "Assess conflict with existing RPA/automation scripts before enabling",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_level": "High"
+      }
+    ],
+    "deprecated_features": [],
+    "coverage_gaps": [
+      {
+        "canonical_module": "Treasury",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Treasury not referenced in the provided release notes.",
+        "recommendation": "Confirm Treasury is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Expenses",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Expenses not referenced in the provided release notes.",
+        "recommendation": "Confirm Expenses is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Tax",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Tax not referenced in the provided release notes.",
+        "recommendation": "Confirm Tax is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Intercompany",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Intercompany not referenced in the provided release notes.",
+        "recommendation": "Confirm Intercompany is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Lease Accounting",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Lease Accounting not referenced in the provided release notes.",
+        "recommendation": "Confirm Lease Accounting is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Revenue Management",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Revenue Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Revenue Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Collections",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Collections not referenced in the provided release notes.",
+        "recommendation": "Confirm Collections is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Joint Ventures",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Joint Ventures not referenced in the provided release notes.",
+        "recommendation": "Confirm Joint Ventures is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Sourcing",
+        "pillar": "Procurement",
+        "status": "Not In Scope",
+        "reason": "Sourcing not referenced in the provided release notes.",
+        "recommendation": "Confirm Sourcing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Supplier Management",
+        "pillar": "Procurement",
+        "status": "Not In Scope",
+        "reason": "Supplier Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Supplier Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Self-Service Procurement",
+        "pillar": "Procurement",
+        "status": "Not In Scope",
+        "reason": "Self-Service Procurement not referenced in the provided release notes.",
+        "recommendation": "Confirm Self-Service Procurement is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Contracts",
+        "pillar": "Procurement",
+        "status": "Not In Scope",
+        "reason": "Contracts not referenced in the provided release notes.",
+        "recommendation": "Confirm Contracts is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Payroll",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Payroll not referenced in the provided release notes.",
+        "recommendation": "Confirm Payroll is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Benefits",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Benefits not referenced in the provided release notes.",
+        "recommendation": "Confirm Benefits is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Absence Management",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Absence Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Absence Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Talent Management",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Talent Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Talent Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Recruiting",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Recruiting not referenced in the provided release notes.",
+        "recommendation": "Confirm Recruiting is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Learning",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Learning not referenced in the provided release notes.",
+        "recommendation": "Confirm Learning is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Workforce Management",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Workforce Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Workforce Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Compensation",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Compensation not referenced in the provided release notes.",
+        "recommendation": "Confirm Compensation is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Inventory Management",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Inventory Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Inventory Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Order Management",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Order Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Order Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Manufacturing",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Manufacturing not referenced in the provided release notes.",
+        "recommendation": "Confirm Manufacturing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Cost Management",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Cost Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Cost Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Warehouse Management",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Warehouse Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Warehouse Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Shipping",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Shipping not referenced in the provided release notes.",
+        "recommendation": "Confirm Shipping is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Project Management",
+        "pillar": "Projects",
+        "status": "Not In Scope",
+        "reason": "Project Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Project Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Project Billing",
+        "pillar": "Projects",
+        "status": "Not In Scope",
+        "reason": "Project Billing not referenced in the provided release notes.",
+        "recommendation": "Confirm Project Billing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Project Costing",
+        "pillar": "Projects",
+        "status": "Not In Scope",
+        "reason": "Project Costing not referenced in the provided release notes.",
+        "recommendation": "Confirm Project Costing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Grants Management",
+        "pillar": "Projects",
+        "status": "Not In Scope",
+        "reason": "Grants Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Grants Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Planning",
+        "pillar": "EPM",
+        "status": "Not In Scope",
+        "reason": "Planning not referenced in the provided release notes.",
+        "recommendation": "Confirm Planning is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Financial Consolidation",
+        "pillar": "EPM",
+        "status": "Not In Scope",
+        "reason": "Financial Consolidation not referenced in the provided release notes.",
+        "recommendation": "Confirm Financial Consolidation is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Account Reconciliation",
+        "pillar": "EPM",
+        "status": "Not In Scope",
+        "reason": "Account Reconciliation not referenced in the provided release notes.",
+        "recommendation": "Confirm Account Reconciliation is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Sales",
+        "pillar": "CX",
+        "status": "Not In Scope",
+        "reason": "Sales not referenced in the provided release notes.",
+        "recommendation": "Confirm Sales is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Service",
+        "pillar": "CX",
+        "status": "Not In Scope",
+        "reason": "Service not referenced in the provided release notes.",
+        "recommendation": "Confirm Service is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Marketing",
+        "pillar": "CX",
+        "status": "Not In Scope",
+        "reason": "Marketing not referenced in the provided release notes.",
+        "recommendation": "Confirm Marketing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Security Console",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "Security Console not referenced in the provided release notes.",
+        "recommendation": "Confirm Security Console is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "OTBI",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "OTBI not referenced in the provided release notes.",
+        "recommendation": "Confirm OTBI is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "BI Publisher",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "BI Publisher not referenced in the provided release notes.",
+        "recommendation": "Confirm BI Publisher is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "REST APIs",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "REST APIs not referenced in the provided release notes.",
+        "recommendation": "Confirm REST APIs is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "FBDI",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "FBDI not referenced in the provided release notes.",
+        "recommendation": "Confirm FBDI is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "OIC",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "OIC not referenced in the provided release notes.",
+        "recommendation": "Confirm OIC is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Redwood UI",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "Redwood UI not referenced in the provided release notes.",
+        "recommendation": "Confirm Redwood UI is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Scheduled Processes",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "Scheduled Processes not referenced in the provided release notes.",
+        "recommendation": "Confirm Scheduled Processes is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      }
+    ],
+    "regression_test_areas": [
+      {
+        "area": "General Ledger > Payments",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Introduces a Consolidated Journal Entry work area with a new 'Consolidation Group' field, enabling cross\u2011entity posting and automated balance adjustments.",
+        "test_scope": "Verify Payments in General Ledger after  upgrade. Test all scenarios identified in: Introduces a Consolidated Journal Entry work area with a new 'Consolidation Group' field, enabling cross\u2011entity posting and automated balance adjustments.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify New field 'Consolidation Group' on journal entry screen in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Batch posting logic updated to enforce consolidation rules in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Journal Entry \u2014 validate all existing configurations still function correctly",
+          "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "General Ledger",
+        "linked_finding": "General Ledger",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "General Ledger > AutoInvoice",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Introduces a Consolidated Journal Entry work area with a new 'Consolidation Group' field, enabling cross\u2011entity posting and automated balance adjustments.",
+        "test_scope": "Verify AutoInvoice in General Ledger after  upgrade. Test all scenarios identified in: Introduces a Consolidated Journal Entry work area with a new 'Consolidation Group' field, enabling cross\u2011entity posting and automated balance adjustments.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify New field 'Consolidation Group' on journal entry screen in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Batch posting logic updated to enforce consolidation rules in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Journal Entry \u2014 validate all existing configurations still function correctly",
+          "Test AutoInvoice with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "General Ledger",
+        "linked_finding": "General Ledger",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Payables > Payments",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Adds AI\u2011driven invoice validation with a match score column, providing auto\u2011approval suggestions based on historical patterns.",
+        "test_scope": "Verify Payments in Payables after  upgrade. Test all scenarios identified in: Adds AI\u2011driven invoice validation with a match score column, providing auto\u2011approval suggestions based on historical patterns.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify AI match score column displayed on invoice entry in Payables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Override permission added for high\u2011score matches in Payables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Invoice Processing \u2014 validate all existing configurations still function correctly",
+          "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Payables",
+        "linked_finding": "Payables",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Payables > AutoInvoice",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Adds AI\u2011driven invoice validation with a match score column, providing auto\u2011approval suggestions based on historical patterns.",
+        "test_scope": "Verify AutoInvoice in Payables after  upgrade. Test all scenarios identified in: Adds AI\u2011driven invoice validation with a match score column, providing auto\u2011approval suggestions based on historical patterns.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify AI match score column displayed on invoice entry in Payables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Override permission added for high\u2011score matches in Payables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Invoice Processing \u2014 validate all existing configurations still function correctly",
+          "Test AutoInvoice with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Payables",
+        "linked_finding": "Payables",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Receivables > Payments",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Introduces a new workflow rule 'Auto Apply Credit' that automatically applies eligible credit memos during cash application.",
+        "test_scope": "Verify Payments in Receivables after  upgrade. Test all scenarios identified in: Introduces a new workflow rule 'Auto Apply Credit' that automatically applies eligible credit memos during cash application.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify New workflow rule 'Auto Apply Credit' in Receivables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Default auto\u2011apply behavior enabled for all customers in Receivables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Cash Application \u2014 validate all existing configurations still function correctly",
+          "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Receivables",
+        "linked_finding": "Receivables",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Receivables > AutoInvoice",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Introduces a new workflow rule 'Auto Apply Credit' that automatically applies eligible credit memos during cash application.",
+        "test_scope": "Verify AutoInvoice in Receivables after  upgrade. Test all scenarios identified in: Introduces a new workflow rule 'Auto Apply Credit' that automatically applies eligible credit memos during cash application.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify New workflow rule 'Auto Apply Credit' in Receivables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Default auto\u2011apply behavior enabled for all customers in Receivables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Cash Application \u2014 validate all existing configurations still function correctly",
+          "Test AutoInvoice with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Receivables",
+        "linked_finding": "Receivables",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Fixed Assets > Lease Accounting",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Deprecates the Legacy Lease screen and introduces a new Lease Management work area with updated lease classification and depreciation methods.",
+        "test_scope": "Verify Lease Accounting in Fixed Assets after  upgrade. Test all scenarios identified in: Deprecates the Legacy Lease screen and introduces a new Lease Management work area with updated lease classification and depreciation methods.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Removed 'Legacy Lease' screen in Fixed Assets \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify New 'Lease Management' work area with configurable templates in Fixed Assets \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Lease Management \u2014 validate all existing configurations still function correctly",
+          "Test Lease Accounting with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Fixed Assets",
+        "linked_finding": "Fixed Assets",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Cash Management > Payments",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Adds an AI\u2011driven cash forecasting widget that predicts cash position for the next 30 days and suggests optimal fund transfers.",
+        "test_scope": "Verify Payments in Cash Management after  upgrade. Test all scenarios identified in: Adds an AI\u2011driven cash forecasting widget that predicts cash position for the next 30 days and suggests optimal fund transfers.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Forecast UI widget in Cash Management \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify New REST endpoint '/cashForecast' returning AI predictions in Cash Management \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Cash Forecast \u2014 validate all existing configurations still function correctly",
+          "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Cash Management",
+        "linked_finding": "Cash Management",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Cash Management > AutoInvoice",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Adds an AI\u2011driven cash forecasting widget that predicts cash position for the next 30 days and suggests optimal fund transfers.",
+        "test_scope": "Verify AutoInvoice in Cash Management after  upgrade. Test all scenarios identified in: Adds an AI\u2011driven cash forecasting widget that predicts cash position for the next 30 days and suggests optimal fund transfers.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Forecast UI widget in Cash Management \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify New REST endpoint '/cashForecast' returning AI predictions in Cash Management \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Cash Forecast \u2014 validate all existing configurations still function correctly",
+          "Test AutoInvoice with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Cash Management",
+        "linked_finding": "Cash Management",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Payables > Payables \u2014 AI Output Validation",
+        "priority": "P1",
+        "rationale": "AI agent introduces automation risk \u2014 validate outputs before go-live",
+        "test_scope": "Validate Payables AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data.",
+        "test_scenarios": [
+          "Enable Payables and validate AI suggestions match expected business rules",
+          "Test Payables with boundary/edge case data \u2014 verify no incorrect automation",
+          "Confirm existing approval workflows still trigger correctly when AI is active"
+        ],
+        "estimated_cycles": 1,
+        "module": "Payables",
+        "linked_finding": "Payables",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Cash Management > Cash Management \u2014 AI Output Validation",
+        "priority": "P1",
+        "rationale": "AI agent introduces automation risk \u2014 validate outputs before go-live",
+        "test_scope": "Validate Cash Management AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data.",
+        "test_scenarios": [
+          "Enable Cash Management and validate AI suggestions match expected business rules",
+          "Test Cash Management with boundary/edge case data \u2014 verify no incorrect automation",
+          "Confirm existing approval workflows still trigger correctly when AI is active"
+        ],
+        "estimated_cycles": 1,
+        "module": "Cash Management",
+        "linked_finding": "Cash Management",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      }
+    ],
+    "recommended_actions": [
+      {
+        "action_id": "RA-001",
+        "title": "Address High Impact: General Ledger",
+        "priority": "Immediate",
+        "category": "Testing",
+        "description": "High-severity finding in General Ledger: Introduces a Consolidated Journal Entry work area with a new 'Consolidation Group' field, enabling cross\u2011entity posting and automated balance adjustments.\n\nRequired changes:\n\u2022 New field 'Consolidation Group' on journal entry screen\n\u2022 Batch posting logic updated to enforce consolidation rules",
+        "owner_role": "Oracle Financials Consultant",
+        "effort": "Medium",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "General Ledger",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "action_id": "RA-002",
+        "title": "Address High Impact: Payables",
+        "priority": "Immediate",
+        "category": "Integration",
+        "description": "High-severity finding in Payables: Adds AI\u2011driven invoice validation with a match score column, providing auto\u2011approval suggestions based on historical patterns.\n\nRequired changes:\n\u2022 AI match score column displayed on invoice entry\n\u2022 Override permission added for high\u2011score matches",
+        "owner_role": "Oracle Financials Consultant",
+        "effort": "High",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Payables",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "action_id": "RA-003",
+        "title": "Address High Impact: Receivables",
+        "priority": "Immediate",
+        "category": "Testing",
+        "description": "High-severity finding in Receivables: Introduces a new workflow rule 'Auto Apply Credit' that automatically applies eligible credit memos during cash application.\n\nRequired changes:\n\u2022 New workflow rule 'Auto Apply Credit'\n\u2022 Default auto\u2011apply behavior enabled for all customers",
+        "owner_role": "Oracle Financials Consultant",
+        "effort": "Medium",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Receivables",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "action_id": "RA-004",
+        "title": "Address High Impact: Fixed Assets",
+        "priority": "Immediate",
+        "category": "Testing",
+        "description": "High-severity finding in Fixed Assets: Deprecates the Legacy Lease screen and introduces a new Lease Management work area with updated lease classification and depreciation methods.\n\nRequired changes:\n\u2022 Removed 'Legacy Lease' screen\n\u2022 New 'Lease Management' work area with configurable templates",
+        "owner_role": "Oracle Functional Consultant",
+        "effort": "High",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Fixed Assets",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "action_id": "RA-005",
+        "title": "Address High Impact: Cash Management",
+        "priority": "Immediate",
+        "category": "Testing",
+        "description": "High-severity finding in Cash Management: Adds an AI\u2011driven cash forecasting widget that predicts cash position for the next 30 days and suggests optimal fund transfers.\n\nRequired changes:\n\u2022 Forecast UI widget\n\u2022 New REST endpoint '/cashForecast' returning AI predictions",
+        "owner_role": "Oracle Functional Consultant",
+        "effort": "High",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Cash Management",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      }
+    ],
+    "redwood_impacts": [],
+    "opt_in_tracker": [],
+    "client_context": {
+      "active_modules": [],
+      "active_modules_source": "kg_test_coverage (proxy \u2014 no explicit client footprint supplied)",
+      "relevant_findings_count": 0,
+      "non_relevant_findings_count": 7,
+      "note": "No active-modules list was supplied or derivable \u2014 every finding is shown without client-relevance filtering."
+    },
+    "citations_grounded_count": 0,
+    "risk_score": 80,
+    "stats": {
+      "total_impacted_modules": 7,
+      "critical_count": 5,
+      "high_severity_count": 5,
+      "medium_severity_count": 1,
+      "low_severity_count": 1,
+      "total_regression_areas": 11,
+      "total_actions": 5,
+      "breaking_changes": 0,
+      "deprecated_items": 0,
+      "ai_capabilities_count": 2,
+      "opt_in_required_count": 0,
+      "redwood_changes_count": 0
+    },
+    "_validation_errors": [
+      "[impact_output] Missing required key: 'executive_summary'"
+    ]
+  },
+  "meta": {
+    "phase": "phase0-baseline",
+    "module": "Financials",
+    "release": "26C",
+    "source_url": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/index.html",
+    "note": "Captured BEFORE knowledge_service wiring (Phase 1) \u2014 pipeline uses LLM training knowledge + optional pasted release_text, not retrieval-grounded.",
+    "known_issue": "executive_summary key missing/empty in raw output \u2014 schema validator flagged this (see docs/DECISIONS.md ADR-002 follow-up: impact_analyzer.py JSON-recovery calls do not pass user_prompt, so a truncated/malformed response loses context on repair). document_summary used as hypothesis fallback instead."
+  }
+}

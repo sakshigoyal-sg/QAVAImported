@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_97bdc627_Sales_and_Operations_Planning_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.626162",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.626162",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "Sales and Operations Planning",
+    "pillar": "SCM",
+    "oracle_release": "26B",
+    "process_name": "Sales and Operations Planning Core Workflows",
+    "source_filename": "kb_97bdc627_Sales_and_Operations_Planning_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "Sales and Operations Planning",
+    "pillar": "SCM"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit S&OP Plan with Valid Data — Sales and Operations Planning",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sales and Operations Planning access role",
+        "Required configuration for S&OP Plan is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Sales and Operations Planning",
+          "navigation_path": "Navigator > Supply Chain Management > Sales and Operations Planning",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Sales and Operations Planning landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create S&OP Plan or equivalent action",
+          "navigation_path": "Navigator > Supply Chain Management > Sales and Operations Planning > Create S&OP Plan",
+          "ui_element": "Create S&OP Plan button / Add icon",
+          "test_data": "",
+          "expected_result": "Create S&OP Plan form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including Plan Horizon and save",
+          "navigation_path": "Navigator > Supply Chain Management > Sales and Operations Planning > Create S&OP Plan",
+          "ui_element": "Plan Horizon field, required fields, Save button",
+          "test_data": "Plan Name: S&OP_FY2027_Q1, Horizon: 18 months, Planning Level: Product Family, Demand Input: Statistical Forecast + Sales Override",
+          "expected_result": "S&OP Plan is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm S&OP Plan and verify success status",
+          "navigation_path": "Navigator > Supply Chain Management > Sales and Operations Planning",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "S&OP Plan status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "S&OP Plan is successfully created and submitted in Sales and Operations Planning. Status reflects successful processing and record is visible in the Sales and Operations Planning list view."
+    },
+    {
+      "tc_name": "Submit S&OP Plan Without Required Plan Horizon — Sales and Operations Planning",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sales and Operations Planning access role",
+        "Sales and Operations Planning is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Sales and Operations Planning",
+          "navigation_path": "Navigator > Supply Chain Management > Sales and Operations Planning",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Sales and Operations Planning landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create S&OP Plan form",
+          "navigation_path": "Navigator > Supply Chain Management > Sales and Operations Planning > Create S&OP Plan",
+          "ui_element": "Create S&OP Plan button",
+          "test_data": "",
+          "expected_result": "Create S&OP Plan form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave Plan Horizon field blank and attempt to save",
+          "navigation_path": "Navigator > Supply Chain Management > Sales and Operations Planning > Create S&OP Plan",
+          "ui_element": "Plan Horizon field (left empty), Save button",
+          "test_data": "Plan Horizon: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > Supply Chain Management > Sales and Operations Planning > Create S&OP Plan",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'Plan Horizon is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of S&OP Plan without the required Plan Horizon. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Run S&OP Consensus Meeting with Conflicting Demand and Supply Signals — Sales and Operations Planning",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has Sales and Operations Planning access role",
+        "Sales and Operations Planning is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Sales and Operations Planning",
+          "navigation_path": "Navigator > Supply Chain Management > Sales and Operations Planning",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Sales and Operations Planning landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create S&OP Plan form",
+          "navigation_path": "Navigator > Supply Chain Management > Sales and Operations Planning > Create S&OP Plan",
+          "ui_element": "Create S&OP Plan button",
+          "test_data": "",
+          "expected_result": "Create S&OP Plan form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > Supply Chain Management > Sales and Operations Planning > Create S&OP Plan",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "Plan: S&OP_CONFLICT_SCENARIO, Demand: 10000 units, Supply Capacity: 7500 units, Gap: 2500 units, Consensus Action required",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > Supply Chain Management > Sales and Operations Planning > Create S&OP Plan",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for S&OP Plan gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}

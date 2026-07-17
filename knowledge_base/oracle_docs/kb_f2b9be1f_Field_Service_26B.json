@@ -1,0 +1,34 @@
+{
+  "kb_id": "f2b9be1f-719c-40dc-bfb1-5f81d62166b4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:44.309957+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:44.309957+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "fagsf",
+    "guide_title": "Getting Started with Oracle Fusion Field Service",
+    "chapter_title": "Manage Legal Entity",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/fagsf/t-manage-legal-entity.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "fagsf",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Getting Started with Oracle Fusion Field Service. Chapter: Manage Legal Entity. Sections: . A legal entity is a registered company or an organization recognized by law. Each legal entity can serve as a legal employer, which is required when creating users such as Field Service Mobile Workers or Field Service Managers. You must define at least one legal entity as a legal employer. Navigation: Navigator > My Enterprise > Setup and Maintenance > Company Profile To verify or create a legal entity: Click Manage Legal Entity . Select Search Legal Entities , then click Apply and Go to Task . Review the list of legal entities or search for a specific one to verify that it exists. To create a legal entity, click Create and complete these required fields: Country: Country where the legal entity is found. This selection decides the applicable registration information. Name: Legal name as registered with the government. (For example, Supremo Fitness Corporation.) Legal Entity Identifier: Unique code for the legal entity. Identifying Jurisdiction: Main juridiction where the business is registered. Legal Address: The address for the legal entity that you verified or created in the Manage Legal Address step. EIN or TIN: For US entities, enter the Employer Identification Number; for other countries, this field adjusts to your country's required information. Legal Reporting Unit Registration Number Optionally, if the entity reports payroll tax and social insurance, select the Payroll statutory unit checkbox. (This setting applies to Fusion Global Payroll users.). Ensure to select the Legal employer checkbox for at least one legal entity. This is required when you create users. Click Save and Close or Done to return to the Functional Areas task list. For more information about setting up legal addresses and/or entities or setting up other modules, see the Implementing Applications guide available in the Common Books section in Oracle Fusion Cloud Applications Suite .",
+  "chapter_title": "Manage Legal Entity",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/fagsf/t-manage-legal-entity.html",
+  "guide_title": "Getting Started with Oracle Fusion Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

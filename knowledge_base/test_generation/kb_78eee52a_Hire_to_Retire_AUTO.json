@@ -1,0 +1,750 @@
+{
+  "kb_id": "78eee52a-86d0-4852-81c2-5ca83afd286e",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T02:17:48.644579+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T02:17:48.644623+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "employee",
+    "hire to retire",
+    "l3_gap_closure",
+    "lifecycle",
+    "manage",
+    "resources",
+    "workforce"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Employee Lifecycle > Add Resources > Manage Employment Start Dates"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Employee Lifecycle > Manage Workforce Lifecycle > Manage Temporary Assignment"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Employee Lifecycle > Manage Workforce Lifecycle > Manage Work Relationships"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Employee Lifecycle > Manage Workforce Lifecycle > Manage Areas of Responsibility"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Employee Lifecycle > Manage Workforce Lifecycle > Promote Worker"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Employee Lifecycle > Manage Workforce Lifecycle > Manage Direct Reports"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Employee Lifecycle > Manage Workforce Lifecycle > Add Secondary Assignment"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Employee Lifecycle > Manage Workforce Lifecycle > Manage Existing Assignment"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Employee Lifecycle > Manage Workforce Lifecycle > End Assignment"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Verify Manage Employment Start Dates",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the necessary roles and privileges to manage employment start dates",
+        "An employee is already created in the system",
+        "The employee's job and employment information are up-to-date"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the Oracle Fusion Cloud dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Employment Start Dates page",
+          "navigation_path": "Navigator > Human Capital Management > Employee Lifecycle > Add Resources > Manage Employment Start Dates",
+          "ui_element": "Manage Employment Start Dates link",
+          "test_data": "None",
+          "expected_result": "The Manage Employment Start Dates page is displayed with the list of employees"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for an existing employee",
+          "navigation_path": "Navigator > Human Capital Management > Employee Lifecycle > Add Resources > Manage Employment Start Dates",
+          "ui_element": "Search criteria fields (e.g. Employee Name, Employee Number)",
+          "test_data": "Existing employee's name or employee number",
+          "expected_result": "The employee's details are displayed in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Update the employment start date",
+          "navigation_path": "Navigator > Human Capital Management > Employee Lifecycle > Add Resources > Manage Employment Start Dates",
+          "ui_element": "Employment Start Date field",
+          "test_data": "New employment start date",
+          "expected_result": "The employment start date is updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the updated employment start date",
+          "navigation_path": "Navigator > Human Capital Management > Employee Lifecycle > Add Resources > Manage Employment Start Dates",
+          "ui_element": "Employment Start Date field",
+          "test_data": "None",
+          "expected_result": "The updated employment start date is reflected in the employee's details"
+        }
+      ],
+      "expected_final_outcome": "The employment start date of an existing employee is updated successfully, and the changes are reflected in the system",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Employee Lifecycle > Add Resources > Manage Employment Start Dates",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Manage Temporary Assignment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee record exists",
+        "Job and position are defined",
+        "User has necessary permissions to manage workforce lifecycle"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Login successful and homepage is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Workforce Lifecycle",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Deployment > Manage Workforce Lifecycle",
+          "ui_element": "Workforce Lifecycle Management link",
+          "test_data": "None",
+          "expected_result": "Manage Workforce Lifecycle page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the employee",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Deployment > Manage Workforce Lifecycle",
+          "ui_element": "Search field",
+          "test_data": "Employee name or ID",
+          "expected_result": "Employee record is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Create Temporary Assignment",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Deployment > Manage Workforce Lifecycle > Actions > Create Temporary Assignment",
+          "ui_element": "Create Temporary Assignment button",
+          "test_data": "Temporary assignment details (e.g. job, position, start and end dates)",
+          "expected_result": "Temporary assignment is created successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify Temporary Assignment details",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Deployment > Manage Workforce Lifecycle > Actions > View Temporary Assignment",
+          "ui_element": "Temporary Assignment details page",
+          "test_data": "None",
+          "expected_result": "Temporary assignment details are displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Temporary assignment is created and managed successfully for the employee",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Employee Lifecycle > Manage Workforce Lifecycle > Manage Temporary Assignment",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Temporary Assignment"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Manage Work Relationship",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee and manager accounts are already created in the system",
+        "Work relationship type is already configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Work Relationships page",
+          "navigation_path": "Navigator > Workforce Management > Workforce Structures > Manage Work Relationships",
+          "ui_element": "Search and Create buttons",
+          "test_data": "Employee name or person number",
+          "expected_result": "Work Relationships page is displayed with search functionality"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new work relationship",
+          "navigation_path": "Navigator > Workforce Management > Workforce Structures > Manage Work Relationships",
+          "ui_element": "Create button",
+          "test_data": "Employee name, manager name, and work relationship type",
+          "expected_result": "New work relationship is created and displayed in the list"
+        },
+        {
+          "step_no": 4,
+          "action": "Update the work relationship",
+          "navigation_path": "Navigator > Workforce Management > Workforce Structures > Manage Work Relationships",
+          "ui_element": "Edit button",
+          "test_data": "Updated work relationship details, such as job title or manager",
+          "expected_result": "Work relationship is updated successfully and changes are reflected in the list"
+        },
+        {
+          "step_no": 5,
+          "action": "End the work relationship",
+          "navigation_path": "Navigator > Workforce Management > Workforce Structures > Manage Work Relationships",
+          "ui_element": "End button",
+          "test_data": "End date and reason for ending the work relationship",
+          "expected_result": "Work relationship is ended successfully and status is updated in the list"
+        }
+      ],
+      "expected_final_outcome": "A work relationship is created, updated, and ended successfully, and all changes are reflected in the system",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Employee Lifecycle > Manage Workforce Lifecycle > Manage Work Relationships",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Work Relationships"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Manage Areas of Responsibility",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee records are already created in the system",
+        "User has necessary permissions to manage workforce lifecycle"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Workforce Lifecycle",
+          "navigation_path": "Navigator > Workforce Development > Manage Workforce Lifecycle",
+          "ui_element": "Manage Workforce Lifecycle link",
+          "test_data": "None",
+          "expected_result": "Manage Workforce Lifecycle page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for an employee",
+          "navigation_path": "Navigator > Workforce Development > Manage Workforce Lifecycle",
+          "ui_element": "Search box",
+          "test_data": "Employee name or ID",
+          "expected_result": "Search results are displayed with the employee's information"
+        },
+        {
+          "step_no": 4,
+          "action": "Manage Areas of Responsibility",
+          "navigation_path": "Navigator > Workforce Development > Manage Workforce Lifecycle > Employee Name > Manage Work Relationship",
+          "ui_element": "Areas of Responsibility tab",
+          "test_data": "Add a new area of responsibility",
+          "expected_result": "New area of responsibility is added successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the updated areas of responsibility",
+          "navigation_path": "Navigator > Workforce Development > Manage Workforce Lifecycle > Employee Name > Manage Work Relationship > Areas of Responsibility",
+          "ui_element": "Areas of Responsibility table",
+          "test_data": "None",
+          "expected_result": "Updated areas of responsibility are reflected in the table"
+        }
+      ],
+      "expected_final_outcome": "Areas of responsibility are successfully managed for an employee",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Employee Lifecycle > Manage Workforce Lifecycle > Manage Areas of Responsibility",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Areas of Responsibility"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Promote Worker",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary roles and permissions to manage workforce lifecycle",
+        "A worker exists in the system with a current job assignment"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Login successful and dashboard page displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Workforce Management",
+          "navigation_path": "Navigator > Workforce Management > Workforce Structures",
+          "ui_element": "Workforce Structures link",
+          "test_data": "None",
+          "expected_result": "Workforce Structures page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the worker to promote",
+          "navigation_path": "Navigator > Workforce Management > Workforce Structures > Workers",
+          "ui_element": "Search Workers page",
+          "test_data": "Worker name or employee number",
+          "expected_result": "Worker details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Initiate promotion process",
+          "navigation_path": "Navigator > Workforce Management > Workforce Lifecycle > Manage Workforce Lifecycle",
+          "ui_element": "Manage Workforce Lifecycle link",
+          "test_data": "Worker name or employee number",
+          "expected_result": "Manage Workforce Lifecycle page displayed with worker details"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the Promote Worker action",
+          "navigation_path": "Navigator > Workforce Management > Workforce Lifecycle > Manage Workforce Lifecycle",
+          "ui_element": "Actions menu",
+          "test_data": "Promote Worker action",
+          "expected_result": "Promote Worker page displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter promotion details",
+          "navigation_path": "Navigator > Workforce Management > Workforce Lifecycle > Manage Workforce Lifecycle > Promote Worker",
+          "ui_element": "Promotion details fields (e.g. new job, effective date)",
+          "test_data": "Valid promotion details",
+          "expected_result": "Promotion details validated and saved"
+        },
+        {
+          "step_no": 7,
+          "action": "Submit the promotion for approval",
+          "navigation_path": "Navigator > Workforce Management > Workforce Lifecycle > Manage Workforce Lifecycle > Promote Worker",
+          "ui_element": "Submit button",
+          "test_data": "None",
+          "expected_result": "Promotion submitted for approval and confirmation message displayed"
+        }
+      ],
+      "expected_final_outcome": "The worker is successfully promoted to the new job and the change is reflected in the system",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Employee Lifecycle > Manage Workforce Lifecycle > Promote Worker",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Promote Worker"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Manage Direct Reports",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the necessary roles and permissions to manage direct reports",
+        "Employee data is already set up in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to the system",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the system"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Employees page",
+          "navigation_path": "Navigator > Workforce Management > Manage Employees",
+          "ui_element": "Search field",
+          "test_data": "Existing employee name or ID",
+          "expected_result": "Employee record is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Access the direct reports of the selected employee",
+          "navigation_path": "Navigator > Workforce Management > Manage Employees > [Select Employee] > Direct Reports",
+          "ui_element": "Direct Reports tab",
+          "test_data": "None",
+          "expected_result": "List of direct reports is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Add a new direct report",
+          "navigation_path": "Navigator > Workforce Management > Manage Employees > [Select Employee] > Direct Reports > Add Direct Report",
+          "ui_element": "Add Direct Report button",
+          "test_data": "New employee ID or name",
+          "expected_result": "New direct report is added to the list"
+        },
+        {
+          "step_no": 5,
+          "action": "Update an existing direct report",
+          "navigation_path": "Navigator > Workforce Management > Manage Employees > [Select Employee] > Direct Reports > [Select Direct Report] > Edit",
+          "ui_element": "Edit button",
+          "test_data": "Updated job title or other employee information",
+          "expected_result": "Direct report information is updated successfully"
+        },
+        {
+          "step_no": 6,
+          "action": "Remove a direct report",
+          "navigation_path": "Navigator > Workforce Management > Manage Employees > [Select Employee] > Direct Reports > [Select Direct Report] > Remove",
+          "ui_element": "Remove button",
+          "test_data": "None",
+          "expected_result": "Direct report is removed from the list"
+        }
+      ],
+      "expected_final_outcome": "The direct reports of the selected employee are successfully managed, including adding, updating, and removing direct reports.",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Employee Lifecycle > Manage Workforce Lifecycle > Manage Direct Reports",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Direct Reports"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Add Secondary Assignment to Existing Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee record already exists in the system",
+        "User has necessary permissions to manage workforce lifecycle"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the Oracle Fusion Cloud application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "User is logged in successfully and navigated to the home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Workforce Lifecycle page",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Lifecycle > Manage Workforce Lifecycle",
+          "ui_element": "Manage Workforce Lifecycle link",
+          "test_data": "None",
+          "expected_result": "Manage Workforce Lifecycle page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the existing employee",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Lifecycle > Manage Workforce Lifecycle",
+          "ui_element": "Search bar",
+          "test_data": "Existing employee name or employee ID",
+          "expected_result": "Employee record is displayed in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the employee record and click on the Actions button",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Lifecycle > Manage Workforce Lifecycle",
+          "ui_element": "Actions button",
+          "test_data": "None",
+          "expected_result": "Actions menu is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Click on the Add Secondary Assignment option",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Lifecycle > Manage Workforce Lifecycle",
+          "ui_element": "Add Secondary Assignment option",
+          "test_data": "None",
+          "expected_result": "Add Secondary Assignment page is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter the secondary assignment details",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Lifecycle > Manage Workforce Lifecycle",
+          "ui_element": "Assignment details fields (e.g. Job, Location, etc.)",
+          "test_data": "Valid secondary assignment details (e.g. Job: HR Manager, Location: New York, etc.)",
+          "expected_result": "Secondary assignment details are saved successfully"
+        },
+        {
+          "step_no": 7,
+          "action": "Submit the secondary assignment for approval",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Lifecycle > Manage Workforce Lifecycle",
+          "ui_element": "Submit button",
+          "test_data": "None",
+          "expected_result": "Secondary assignment is submitted for approval and the employee record is updated"
+        }
+      ],
+      "expected_final_outcome": "Secondary assignment is successfully added to the existing employee record and is submitted for approval",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Employee Lifecycle > Manage Workforce Lifecycle > Add Secondary Assignment",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Add Secondary Assignment"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Update Existing Assignment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "An employee with an existing assignment is required",
+        "User has the necessary roles and permissions to update assignments"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to the Oracle Fusion Cloud application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the application"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Workforce Lifecycle page",
+          "navigation_path": "Navigator > Workforce Management > Manage Workforce Lifecycle",
+          "ui_element": "Manage Workforce Lifecycle link",
+          "test_data": "None",
+          "expected_result": "Manage Workforce Lifecycle page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for an existing employee assignment",
+          "navigation_path": "Navigator > Workforce Management > Manage Workforce Lifecycle",
+          "ui_element": "Search panel",
+          "test_data": "Employee name or assignment ID",
+          "expected_result": "Search results display the existing assignment"
+        },
+        {
+          "step_no": 4,
+          "action": "Update the existing assignment",
+          "navigation_path": "Navigator > Workforce Management > Manage Workforce Lifecycle > Update Existing Assignment",
+          "ui_element": "Update Assignment button",
+          "test_data": "New job, location, or other assignment details",
+          "expected_result": "Update Existing Assignment page is displayed with current assignment details"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the updated assignment",
+          "navigation_path": "Navigator > Workforce Management > Manage Workforce Lifecycle > Update Existing Assignment",
+          "ui_element": "Save button",
+          "test_data": "None",
+          "expected_result": "Updated assignment is saved successfully"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the updated assignment",
+          "navigation_path": "Navigator > Workforce Management > Manage Workforce Lifecycle",
+          "ui_element": "Search panel",
+          "test_data": "Employee name or assignment ID",
+          "expected_result": "Updated assignment details are reflected in the search results"
+        }
+      ],
+      "expected_final_outcome": "The existing employee assignment is updated successfully and the changes are reflected in the application",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Employee Lifecycle > Manage Workforce Lifecycle > Manage Existing Assignment",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Existing Assignment"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "End Assignment for an Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "An employee is already hired and has an active assignment",
+        "The user has the necessary roles and permissions to end an assignment"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the system",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the Oracle Fusion Cloud homepage"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Workforce Lifecycle page",
+          "navigation_path": "Navigator > Workforce Management > Manage Workforce Lifecycle",
+          "ui_element": "Manage Workforce Lifecycle link",
+          "test_data": "None",
+          "expected_result": "Manage Workforce Lifecycle page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the employee",
+          "navigation_path": "Navigator > Workforce Management > Manage Workforce Lifecycle",
+          "ui_element": "Search box",
+          "test_data": "Employee name or person ID",
+          "expected_result": "Employee details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "End the assignment for the employee",
+          "navigation_path": "Navigator > Workforce Management > Manage Workforce Lifecycle > End Assignment",
+          "ui_element": "End Assignment button",
+          "test_data": "Effective date and reason for ending the assignment",
+          "expected_result": "Assignment end page is displayed with the details populated"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit the assignment end request",
+          "navigation_path": "Navigator > Workforce Management > Manage Workforce Lifecycle > End Assignment",
+          "ui_element": "Submit button",
+          "test_data": "None",
+          "expected_result": "Confirmation message is displayed indicating that the assignment end request has been submitted successfully"
+        }
+      ],
+      "expected_final_outcome": "The assignment for the employee is ended successfully and the employee's lifecycle status is updated accordingly",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Employee Lifecycle > Manage Workforce Lifecycle > End Assignment",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > End Assignment"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Transfer Worker to Different Legal Entity",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "A worker is already hired and has an active assignment",
+        "At least two legal entities are set up in the system",
+        "User has the necessary roles and permissions to manage workforce lifecycle"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the Oracle Fusion Cloud application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the application"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Workforce Lifecycle page",
+          "navigation_path": "Navigator > Workforce Management > Manage Workforce Lifecycle",
+          "ui_element": "Search and Results table",
+          "test_data": "Search for the worker to be transferred",
+          "expected_result": "Worker details are displayed in the search results"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the worker to be transferred and click on the Transfer button",
+          "navigation_path": "Navigator > Workforce Management > Manage Workforce Lifecycle",
+          "ui_element": "Transfer button",
+          "test_data": "Select the worker and click Transfer",
+          "expected_result": "Transfer Worker page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the transfer details, including the new legal entity",
+          "navigation_path": "Navigator > Workforce Management > Manage Workforce Lifecycle > Transfer Worker",
+          "ui_element": "Transfer Details section",
+          "test_data": "New legal entity, transfer date, and other required details",
+          "expected_result": "Transfer details are saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit the transfer request for approval",
+          "navigation_path": "Navigator > Workforce Management > Manage Workforce Lifecycle > Transfer Worker",
+          "ui_element": "Submit button",
+          "test_data": "Submit the transfer request",
+          "expected_result": "Transfer request is submitted successfully and the worker's status is updated"
+        }
+      ],
+      "expected_final_outcome": "The worker is successfully transferred to the new legal entity, and the change is reflected in the system",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

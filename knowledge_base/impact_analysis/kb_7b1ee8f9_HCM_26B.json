@@ -1,0 +1,535 @@
+{
+  "kb_id": "7b1ee8f9-f664-4333-9c3e-a3d6ee51cd96",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-01T01:59:31.833394+00:00",
+  "source": "auto_save",
+  "oracle_version": "26B",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-09-29T01:59:31.833401+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM",
+    "oracle_release": "26B",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26b",
+    "absence",
+    "benefits",
+    "compensation",
+    "employee",
+    "financials - general ledger",
+    "financials - payables",
+    "hcm",
+    "human capital",
+    "human capital management - absence management",
+    "human capital management - core hr",
+    "human capital management - learning",
+    "human capital management - talent management",
+    "learning",
+    "payroll",
+    "performance",
+    "procurement - contracts",
+    "procurement - purchasing",
+    "recruiting",
+    "succession",
+    "supply chain management - inventory management",
+    "talent",
+    "workforce"
+  ],
+  "summary": {
+    "total_impacted_modules": 9,
+    "high_severity_count": 6,
+    "breaking_changes": 0,
+    "elapsed_seconds": 187.4
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "pillar": "HCM",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Integration with existing benefits and payroll systems may require updates or testing.",
+      "impact_description": "The introduction of AI-driven benefits enrollment recommendations may alter the benefits enrollment process for employees, requiring review and potential updates to existing benefit plans and policies. This feature is opt-in, allowing organizations to decide when to enable it.",
+      "affected_features": [
+        "Benefits Enrollment",
+        "AI Recommendations"
+      ],
+      "key_changes": [
+        "AI-driven recommendations",
+        "Opt-in feature"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Human Capital Management > Benefits",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B HCM What's New",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Low",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Updates to budgeting and forecasting may affect financial reporting and planning.",
+      "impact_description": "Enhancements to budgeting and forecasting capabilities allow for more detailed and accurate financial planning, which may require updates to existing financial plans and reports.",
+      "affected_features": [
+        "Budgeting",
+        "Forecasting"
+      ],
+      "key_changes": [
+        "Enhanced budgeting and forecasting capabilities"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Financials > General Ledger",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B Financials What's New",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Procurement - Purchasing",
+      "pillar": "Procurement",
+      "severity": "Low",
+      "severity_justification": "Minor UI changes to the purchasing interface do not significantly impact business processes.",
+      "strategic_impact": "Low",
+      "transaction_impact": "Low",
+      "financial_impact": "Low",
+      "integration_impact": false,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "UI (Redwood)",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": false,
+      "regression_risk_reason": "Minor UI changes are unlikely to cause regression issues.",
+      "impact_description": "Minor UI changes to the purchasing interface improve user experience but do not significantly impact business processes.",
+      "affected_features": [
+        "Purchasing Interface"
+      ],
+      "key_changes": [
+        "Updated UI layout"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Procurement > Purchasing",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B Procurement What's New",
+      "risk_score": 3,
+      "risk_level": "Medium",
+      "risk_score_label": "3/5 \u2014 Medium"
+    },
+    {
+      "module_name": "Human Capital Management - Talent Management",
+      "pillar": "HCM",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Integration with existing HR systems and processes may require updates or testing.",
+      "impact_description": "The introduction of skills-based hiring with AI scoring may alter the hiring process, requiring review and potential updates to existing talent management processes. This feature is opt-in, allowing organizations to decide when to enable it.",
+      "affected_features": [
+        "Talent Management",
+        "AI Scoring"
+      ],
+      "key_changes": [
+        "Skills-based hiring",
+        "AI scoring"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Human Capital Management > Talent Management",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B HCM What's New",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Human Capital Management - Learning",
+      "pillar": "HCM",
+      "severity": "Medium",
+      "severity_justification": "Introduction of mandatory compliance training automation may impact training management processes.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Low",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Integration with existing learning management systems may require updates or testing.",
+      "impact_description": "The introduction of mandatory compliance training automation may alter training management processes, requiring review and potential updates to existing compliance training programs.",
+      "affected_features": [
+        "Compliance Training"
+      ],
+      "key_changes": [
+        "Mandatory compliance training automation"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Human Capital Management > Learning",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B HCM What's New",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High"
+    },
+    {
+      "module_name": "Financials - Payables",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Changes to invoice validation and payment processing may significantly impact financial operations.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Updates to invoice validation and payment processing may affect financial reporting and compliance.",
+      "impact_description": "Changes to invoice validation and payment processing improve financial operations but may require updates to existing financial processes and controls.",
+      "affected_features": [
+        "Invoice Validation",
+        "Payment Processing"
+      ],
+      "key_changes": [
+        "Enhanced invoice validation",
+        "Updated payment processing"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Financials > Payables",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B Financials What's New",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Procurement - Contracts",
+      "pillar": "Procurement",
+      "severity": "Medium",
+      "severity_justification": "Enhancements to contract management capabilities may require updates to existing contract processes.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Low",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Updates to contract management may affect procurement and sourcing processes.",
+      "impact_description": "Enhancements to contract management capabilities allow for more effective contract management, which may require updates to existing contract processes and controls.",
+      "affected_features": [
+        "Contract Management"
+      ],
+      "key_changes": [
+        "Enhanced contract management capabilities"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Procurement > Contracts",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B Procurement What's New",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High"
+    },
+    {
+      "module_name": "Supply Chain Management - Inventory Management",
+      "pillar": "SCM",
+      "severity": "Low",
+      "severity_justification": "Minor UI changes to the inventory management interface do not significantly impact business processes.",
+      "strategic_impact": "Low",
+      "transaction_impact": "Low",
+      "financial_impact": "Low",
+      "integration_impact": false,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "UI (Redwood)",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": false,
+      "regression_risk_reason": "Minor UI changes are unlikely to cause regression issues.",
+      "impact_description": "Minor UI changes to the inventory management interface improve user experience but do not significantly impact business processes.",
+      "affected_features": [
+        "Inventory Management Interface"
+      ],
+      "key_changes": [
+        "Updated UI layout"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Supply Chain Management > Inventory Management",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B SCM What's New",
+      "risk_score": 3,
+      "risk_level": "Medium",
+      "risk_score_label": "3/5 \u2014 Medium"
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Profile Option: HCM ABSSENCE TRACKING",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The automated absence tracking feature requires configuration of the HCM absence tracking profile option.",
+      "action_required": "Update the HCM absence tracking profile option to enable automated absence tracking.",
+      "module": "Human Capital Management - Absence Management",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B HCM What's New"
+    },
+    {
+      "config_area": "Lookup Type: PAYROLL_COSTING",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "The enhanced payroll costing feature requires updates to the payroll costing lookup type.",
+      "action_required": "Update the payroll costing lookup type to reflect the new costing structures.",
+      "module": "Human Capital Management - Core HR",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Lookup Types",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B HCM What's New"
+    },
+    {
+      "config_area": "BIP Path: CONTRACT_MANAGEMENT",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The enhanced contract management capabilities require updates to the contract management BIP path.",
+      "action_required": "Update the contract management BIP path to reflect the new contract management capabilities.",
+      "module": "Procurement - Contracts",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > BIP Paths",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B Procurement What's New"
+    },
+    {
+      "config_area": "AME Rule Set: PAYROLL_PROCESSING",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "The enhanced payroll processing capabilities require updates to the payroll processing AME rule set.",
+      "action_required": "Update the payroll processing AME rule set to reflect the new payroll processing capabilities.",
+      "module": "Human Capital Management - Core HR",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > AME Rule Sets",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B HCM What's New"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/employee",
+      "severity": "High",
+      "change_type": "Enhanced",
+      "strategic_impact": "High",
+      "description": "The enhanced employee API requires updates to the existing employee integration to reflect the new API structure.",
+      "recommended_action": "Update the employee integration to use the new API structure.",
+      "module": "Human Capital Management - Core HR",
+      "affected_systems": [
+        "HR System",
+        "Payroll System"
+      ],
+      "regression_risk": true,
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B HCM What's New"
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/contract",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "strategic_impact": "Medium",
+      "description": "The enhanced contract API requires updates to the existing contract integration to reflect the new API structure.",
+      "recommended_action": "Update the contract integration to use the new API structure.",
+      "module": "Procurement - Contracts",
+      "affected_systems": [
+        "Contract Management System",
+        "Procurement System"
+      ],
+      "regression_risk": true,
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B Procurement What's New"
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "The enhanced procurement capabilities may impact the 3-way match validation process.",
+      "test_scope": "Test the 3-way match validation process for standard POs.",
+      "test_scenarios": [
+        "Create a standard PO with a 3-way match validation",
+        "Verify that the 3-way match validation is performed correctly"
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement - Purchasing",
+      "linked_finding": "Procurement - Purchasing",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B Procurement What's New"
+    },
+    {
+      "area": "HCM > Benefits Enrollment > AI Recommendations",
+      "priority": "P1",
+      "rationale": "The introduction of AI-driven benefits enrollment recommendations may impact the benefits enrollment process.",
+      "test_scope": "Test the benefits enrollment process with AI recommendations.",
+      "test_scenarios": [
+        "Enroll in a benefit with AI recommendations",
+        "Verify that the AI recommendations are accurate and relevant"
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management - Core HR",
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B HCM What's New"
+    },
+    {
+      "area": "Financials > Payables > Invoice Validation",
+      "priority": "P1",
+      "rationale": "The enhanced invoice validation capabilities may impact the payables process.",
+      "test_scope": "Test the invoice validation process for payables.",
+      "test_scenarios": [
+        "Create an invoice with invalid data",
+        "Verify that the invoice is rejected correctly"
+      ],
+      "estimated_cycles": 2,
+      "module": "Financials - Payables",
+      "linked_finding": "Financials - Payables",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B Financials What's New"
+    },
+    {
+      "area": "Human Capital Management - Core HR > Payroll Processing",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The introduction of AI-driven benefits enrollment recommendations may alter the benefits enrollment process for employees, requiring review and potential updates to existing benefit plans and policies",
+      "test_scope": "Verify Payroll Processing in Human Capital Management - Core HR after  upgrade. Test all scenarios identified in: The introduction of AI-driven benefits enrollment recommendations may alter the benefits enrollment process for employees, requiring review and potential updates to existing benefit plans and policies. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify AI-driven recommendations in Human Capital Management - Core HR \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Opt-in feature in Human Capital Management - Core HR \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Benefits Enrollment \u2014 validate all existing configurations still function correctly",
+        "Test Payroll Processing with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management - Core HR",
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B HCM What's New"
+    },
+    {
+      "area": "Human Capital Management - Core HR > Fast Formula",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The introduction of AI-driven benefits enrollment recommendations may alter the benefits enrollment process for employees, requiring review and potential updates to existing benefit plans and policies",
+      "test_scope": "Verify Fast Formula in Human Capital Management - Core HR after  upgrade. Test all scenarios identified in: The introduction of AI-driven benefits enrollment recommendations may alter the benefits enrollment process for employees, requiring review and potential updates to existing benefit plans and policies. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify AI-driven recommendations in Human Capital Management - Core HR \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Opt-in feature in Human Capital Management - Core HR \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Benefits Enrollment \u2014 validate all existing configurations still function correctly",
+        "Test Fast Formula with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management - Core HR",
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B HCM What's New"
+    },
+    {
+      "area": "Financials - General Ledger > Payments",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: Enhancements to budgeting and forecasting capabilities allow for more detailed and accurate financial planning, which may require updates to existing financial plans and reports.",
+      "test_scope": "Verify Payments in Financials - General Ledger after  upgrade. Test all scenarios identified in: Enhancements to budgeting and forecasting capabilities allow for more detailed and accurate financial planning, which may require updates to existing financial plans and reports.. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Enhanced budgeting and forecasting capabilities in Financials - General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Budgeting \u2014 validate all existing configurations still function correctly",
+        "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Financials - General Ledger",
+      "linked_finding": "Financials - General Ledger",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B Financials What's New"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Review and Update HCM Benefits Enrollment Processes",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update the benefits enrollment processes to ensure that they are aligned with the new AI-driven benefits enrollment recommendations.",
+      "owner_role": "HCM Administrator",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B HCM What's New"
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Test and Validate Procurement 3-Way Match Validation",
+      "priority": "Immediate",
+      "category": "Testing",
+      "description": "Test and validate the 3-way match validation process for standard POs to ensure that it is working correctly.",
+      "owner_role": "Procurement Administrator",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Procurement - Purchasing",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B Procurement What's New"
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Address High Impact: Human Capital Management - Core HR",
+      "priority": "Immediate",
+      "category": "Integration",
+      "description": "High-severity finding in Human Capital Management - Core HR: The introduction of AI-driven benefits enrollment recommendations may alter the benefits enrollment process for employees, requiring review and potential updates to existing benefit plans and policies. This feature is opt-in, allowing organizations to decide when to enable it.\n\nRequired changes:\n\u2022 AI-driven recommendations\n\u2022 Opt-in feature",
+      "owner_role": "Technical Architect / OIC Developer",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B HCM What's New"
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Address High Impact: Financials - General Ledger",
+      "priority": "Immediate",
+      "category": "Training",
+      "description": "High-severity finding in Financials - General Ledger: Enhancements to budgeting and forecasting capabilities allow for more detailed and accurate financial planning, which may require updates to existing financial plans and reports.\n\nRequired changes:\n\u2022 Enhanced budgeting and forecasting capabilities",
+      "owner_role": "Oracle Financials Consultant",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Financials - General Ledger",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B Financials What's New"
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Address High Impact: Financials - Payables",
+      "priority": "Immediate",
+      "category": "Integration",
+      "description": "High-severity finding in Financials - Payables: Changes to invoice validation and payment processing improve financial operations but may require updates to existing financial processes and controls.\n\nRequired changes:\n\u2022 Enhanced invoice validation\n\u2022 Updated payment processing",
+      "owner_role": "Oracle Financials Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Financials - Payables",
+      "source_citation": "Oracle Readiness: Oracle Fusion 26B Financials What's New"
+    }
+  ],
+  "executive_summary": "The Oracle Fusion 26B release introduces significant changes to the HCM, Procurement, and Financials modules, with a focus on AI-driven benefits enrollment recommendations, enhanced procurement capabilities, and updated financial reporting. The overall risk of this release is High, due to the potential impact on business processes and integrations. Critical actions include reviewing and updating HCM benefits enrollment processes, testing and validating procurement 3-way match validation, and updating financial reporting and controls. The estimated testing effort is Medium, and it is recommended to perform thorough testing before go-live."
+}

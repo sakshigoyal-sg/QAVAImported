@@ -1,0 +1,34 @@
+{
+  "kb_id": "6b5f89fd-37f8-4682-8aeb-cb651e0be08b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:52.392725+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:52.392725+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Benefits",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "facmb",
+    "guide_title": "Using Benefits",
+    "chapter_title": "Manage Action Items Process",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/manage-action-items-process.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "benefits",
+    "chapter",
+    "facmb",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Benefits: Using Benefits. Chapter: Manage Action Items Process. Sections: . You can use this process to close participant action items that have no suspensions set up. To run this process, in the Evaluation and Reporting work area, click the Processes tab. Then, expand the Election Processes section, and click Manage Action Items. When a person record with a past due action item is detected, the process lists that person record in the log file. If suspensions are in place, they will remain, and that person record appears on the audit log. A benefits administrator can then follow up with the employee to resolve the action item. If there is a suspended action item, no future life event processing can occur for that person, until that action item is resolved. The Manage Action Items process also tracks, in a log file, any past-due action items that have suspensions set up. It also records information on any enrollment that was suspended as a result of past-due action items.",
+  "chapter_title": "Manage Action Items Process",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/manage-action-items-process.html",
+  "guide_title": "Using Benefits",
+  "product": "Benefits",
+  "pillar": "HCM"
+}

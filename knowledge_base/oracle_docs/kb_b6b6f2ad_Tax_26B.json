@@ -1,0 +1,35 @@
+{
+  "kb_id": "b6b6f2ad-431a-41a1-848e-29d6f253b0b8",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:58.591413+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:58.591413+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Tax",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fautx",
+    "guide_title": "Using Tax",
+    "chapter_title": "Tax Determination",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/tax-determination.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautx",
+    "financials",
+    "oracle_docs",
+    "tax",
+    "tax determination process steps"
+  ],
+  "content": "Oracle Financials \u2014 Tax: Using Tax. Chapter: Tax Determination. Sections: Tax Determination Process Steps. Taxes are levied on transactions as per the legislations in a country or region. They are seldom uniformly applied on all transactions and tax legislation may seek differential levy, treatment, and administration of taxes based on various transaction attributes. Configure Oracle Fusion Tax to evaluate transactions based on transaction attributes. The transaction attributes determine which taxes apply to a transaction and how to calculate tax amount for each tax that applies to the transaction. The tax determination process evaluates transaction\nheader and line information to derive tax lines for taxes applicable\nto the transactions. The evaluation process is subdivided into the\nfollowing processes: Determine Applicable Tax Regimes\nand Candidate Taxes Determine Place of Supply and Tax\nJurisdiction Determine Tax Applicability Determine Tax Registration Determine Tax Status Determine Tax Rate Determine Taxable Basis Determine Tax Calculation Determine Tax Recovery The tax determination process utilizes the tax foundation\nconfiguration in conjunction with configuration options and tax rules\nto process transactions for tax applicability and calculation. Tax\nconfiguration ranges from simple models to complex models. Simple\nmodels make use of default values without extensive processing while\ncomplex models consider each tax requirement related to a transaction\nbefore making the final calculation. When setting up a tax, examine the regulations that\ngovern the determination of the tax amount, from identifying applicability\ndrivers to how the tax is calculated. Organize the regulations into\none or more rule types for each tax. When the regulations indicate\nthat more than one result is possible for a given rule type, you need\nto define rules within that rule type. Otherwise you can defer to\na default value for that rule type associated to the tax. The complexity of setup can be classified as follows: No tax rules required: Oracle Fusion\nTax uses the default tax status, tax rate, and tax recovery rate defined\nfor the tax. Tax rules aren't required. However, tax rates can vary\nby: Class of products set up using\ntax exceptions Location set up using tax jurisdictions Party set up using exemption definitions In addition, applicability can still be controlled\nwithout the use of tax rules such as through the party tax profile\nthat you define for a supplier. Simple tax rule regimes: The tax\nauthority levies tax on your transactions at the same rate, with a\nsimple set of identifiable exceptions. The exceptions either apply\nto: One part of the transaction only,\nsuch as to certain parties Combination of parties, products,\nand transaction processes that you can summarize in a simple way. In such cases, use a simple set of tax rules, for\nexample, to identify place of supply and tax registration, and use\ndefault values for other processes. Complex tax regimes: Tax regimes\nin certain countries require a complex logic to determine the applicable\ntaxes and rates on a transa",
+  "chapter_title": "Tax Determination",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/tax-determination.html",
+  "guide_title": "Using Tax",
+  "product": "Tax",
+  "pillar": "Financials"
+}

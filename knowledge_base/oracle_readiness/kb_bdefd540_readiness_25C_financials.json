@@ -1,0 +1,375 @@
+{
+  "kb_id": "bdefd540",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:42:27.089537+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Finance",
+    "product": "Financials",
+    "area": "erp",
+    "feature_count": 37,
+    "module_count": 18
+  },
+  "summary": "Financials 25C What's New: 37 features across 18 modules. 24 require opt-in/setup.",
+  "keywords": [
+    "Financials",
+    "Finance",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Account Rules Management",
+    "Accounting Processing",
+    "Asset Acquisition, Maintenance, and Lease",
+    "Cash and Receipt Processing"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Account Rules Management",
+      "module": "Account Rules Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Account Rules Management.",
+      "affected_features": [
+        "Ledger Derivation on Accounting Hub Transaction Import"
+      ],
+      "key_changes": [
+        "Ledger Derivation on Accounting Hub Transaction Import"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Accounting Processing",
+      "module": "Accounting Processing",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Accounting Processing.",
+      "affected_features": [
+        "Automatic Posting Upon Approval of Manual Subledger Entry",
+        "Enhanced Auto Post Submission Options for Journal Approvals",
+        "Optimized Create Accounting Orchestration for Multi-Ledger Processing in Accounting Automation"
+      ],
+      "key_changes": [
+        "Automatic Posting Upon Approval of Manual Subledger Entry",
+        "Enhanced Auto Post Submission Options for Journal Approvals",
+        "Optimized Create Accounting Orchestration for Multi-Ledger Processing in Accounting Automation"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Asset Acquisition, Maintenance, and Lease",
+      "module": "Asset Acquisition, Maintenance, and Lease",
+      "severity": "Low",
+      "severity_justification": "4 features, 2 require opt-in.",
+      "impact_description": "4 new features in Asset Acquisition, Maintenance, and Lease.",
+      "affected_features": [
+        "Asset Transfer to Another Book Across Ledgers",
+        "Mass Activation and Cancellation of Lease Contracts and Amendments",
+        "BICC Extract View Objects for Lease Accounting",
+        "Lease Reporting for Prior Periods"
+      ],
+      "key_changes": [
+        "Asset Transfer to Another Book Across Ledgers",
+        "Mass Activation and Cancellation of Lease Contracts and Amendments",
+        "BICC Extract View Objects for Lease Accounting",
+        "Lease Reporting for Prior Periods"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Cash and Receipt Processing",
+      "module": "Cash and Receipt Processing",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Cash and Receipt Processing.",
+      "affected_features": [
+        "Miscellaneous Cash Receipt Creation with Multiple Distributions Using a SOAP Service"
+      ],
+      "key_changes": [
+        "Miscellaneous Cash Receipt Creation with Multiple Distributions Using a SOAP Service"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Collaboration Messaging Framework",
+      "module": "Collaboration Messaging Framework",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Collaboration Messaging Framework.",
+      "affected_features": [
+        "AI Agent: B2B Message Processor",
+        "Selected Collaboration Messaging Framework Bug Fixes in This Update"
+      ],
+      "key_changes": [
+        "AI Agent: B2B Message Processor",
+        "Selected Collaboration Messaging Framework Bug Fixes in This Update"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Collections and Delinquency Management",
+      "module": "Collections and Delinquency Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Collections and Delinquency Management.",
+      "affected_features": [
+        "Collection Strategy Updates for Individual Transactions Using a Rest API",
+        "Individual Transaction Collection Strategy Tasks for External Systems"
+      ],
+      "key_changes": [
+        "Collection Strategy Updates for Individual Transactions Using a Rest API",
+        "Individual Transaction Collection Strategy Tasks for External Systems"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Expense Management",
+      "module": "Expense Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Expense Management.",
+      "affected_features": [
+        "Expense Policy Inquiry Using Expenses Policy Agent for Touchless Expenses with J.P. Morgan Corporate Cards"
+      ],
+      "key_changes": [
+        "Expense Policy Inquiry Using Expenses Policy Agent for Touchless Expenses with J.P. Morgan Corporate Cards"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Intercompany Processing",
+      "module": "Intercompany Processing",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Intercompany Processing.",
+      "affected_features": [
+        "Automated Intercompany Cross Charge of Payables Invoices"
+      ],
+      "key_changes": [
+        "Automated Intercompany Cross Charge of Payables Invoices"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Joint Venture Settlement",
+      "module": "Joint Venture Settlement",
+      "severity": "Low",
+      "severity_justification": "6 features, 1 require opt-in.",
+      "impact_description": "6 new features in Joint Venture Settlement.",
+      "affected_features": [
+        "Financial Reporting by Joint Venture Stakeholder",
+        "Joint Venture Account Set Filter Enhancements",
+        "Joint Venture Distributions Spreadsheet Simplification",
+        "Joint Venture Project Set Enhancements",
+        "Partner Contributions for Selected Joint Ventures and Legal Entity",
+        "Project Detail Updates for Joint Venture Transactions"
+      ],
+      "key_changes": [
+        "Financial Reporting by Joint Venture Stakeholder",
+        "Joint Venture Account Set Filter Enhancements",
+        "Joint Venture Distributions Spreadsheet Simplification",
+        "Joint Venture Project Set Enhancements",
+        "Partner Contributions for Selected Joint Ventures and Legal Entity",
+        "Project Detail Updates for Joint Venture Transactions"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Local Compliance & Reporting",
+      "module": "Local Compliance & Reporting",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Local Compliance & Reporting.",
+      "affected_features": [
+        "Fiscal Document Generation Update for Brazilian VAT Reform",
+        "Redwood: Comply with French E-Reporting Requirements"
+      ],
+      "key_changes": [
+        "Fiscal Document Generation Update for Brazilian VAT Reform",
+        "Redwood: Comply with French E-Reporting Requirements"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Manage Cash Activities and Operations",
+      "module": "Manage Cash Activities and Operations",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Manage Cash Activities and Operations.",
+      "affected_features": [
+        "Integrated Banking and Payments with Bank of America"
+      ],
+      "key_changes": [
+        "Integrated Banking and Payments with Bank of America"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Manage Payment Configuration",
+      "module": "Manage Payment Configuration",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Manage Payment Configuration.",
+      "affected_features": [
+        "Redwood: Validate Supplier Bank Accounts"
+      ],
+      "key_changes": [
+        "Redwood: Validate Supplier Bank Accounts"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Performance and Stability",
+      "module": "Performance and Stability",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Performance and Stability.",
+      "affected_features": [
+        "Service Excellence Continuing Investments"
+      ],
+      "key_changes": [
+        "Service Excellence Continuing Investments"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Predictive Cash Forecasting",
+      "module": "Predictive Cash Forecasting",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Predictive Cash Forecasting.",
+      "affected_features": [
+        "Predictive Cash Forecasting"
+      ],
+      "key_changes": [
+        "Predictive Cash Forecasting"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Streamline Configuration and Processing of B2B Messaging",
+      "module": "Streamline Configuration and Processing of B2B Messaging",
+      "severity": "Low",
+      "severity_justification": "5 features, 5 require opt-in.",
+      "impact_description": "5 new features in Streamline Configuration and Processing of B2B Messaging.",
+      "affected_features": [
+        "Redwood: Comply with French E-Reporting Requirements",
+        "Redwood: Define Default Connection and Message Routing Options for B2B Messages",
+        "Redwood: Eliminate Account and Site Specific Setup for E-Invoicing",
+        "Redwood: Eliminate Supplier Setup for Purchasing and Receiving",
+        "Redwood: Simplify Configuration and Processing for B2B Messaging"
+      ],
+      "key_changes": [
+        "Redwood: Comply with French E-Reporting Requirements",
+        "Redwood: Define Default Connection and Message Routing Options for B2B Messages",
+        "Redwood: Eliminate Account and Site Specific Setup for E-Invoicing",
+        "Redwood: Eliminate Supplier Setup for Purchasing and Receiving",
+        "Redwood: Simplify Configuration and Processing for B2B Messaging"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "U.S. Federal Treasury Reporting and Interfaces",
+      "module": "U.S. Federal Treasury Reporting and Interfaces",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in U.S. Federal Treasury Reporting and Interfaces.",
+      "affected_features": [
+        "GTAS Accumulation Process with Receivables Transactions",
+        "Payables Reclassifications Status for CTA",
+        "Purchase Order Change Orders in Prior Periods"
+      ],
+      "key_changes": [
+        "GTAS Accumulation Process with Receivables Transactions",
+        "Payables Reclassifications Status for CTA",
+        "Purchase Order Change Orders in Prior Periods"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Virtual Card",
+      "module": "Virtual Card",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Virtual Card.",
+      "affected_features": [
+        "Integrated Virtual Card Payments for Supplier Invoices - Additional Bank"
+      ],
+      "key_changes": [
+        "Integrated Virtual Card Payments for Supplier Invoices - Additional Bank"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Account Rules Management",
+    "Accounting Processing",
+    "Asset Acquisition, Maintenance, and Lease",
+    "Cash and Receipt Processing",
+    "Collaboration Messaging Framework",
+    "Collections and Delinquency Management",
+    "Expense Management",
+    "Intercompany Processing",
+    "Joint Venture Settlement",
+    "Local Compliance & Reporting",
+    "Manage Cash Activities and Operations",
+    "Manage Payment Configuration",
+    "Performance and Stability",
+    "Predictive Cash Forecasting",
+    "Streamline Configuration and Processing of B2B Messaging",
+    "U.S. Federal Treasury Reporting and Interfaces",
+    "Virtual Card"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Account Rules Management changes and run regression tests.",
+    "Review Accounting Processing changes and run regression tests.",
+    "Review Asset Acquisition, Maintenance, and Lease changes and run regression tests.",
+    "Review Cash and Receipt Processing changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Financials 25C delivers 37 new features and enhancements across 18 functional areas. AI-driven features: 2. Features requiring opt-in or setup: 24.",
+  "ai_capabilities": [
+    "AI Agent: B2B Message Processor",
+    "Project Detail Updates for Joint Venture Transactions"
+  ]
+}

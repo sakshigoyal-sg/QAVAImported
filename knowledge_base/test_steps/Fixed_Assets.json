@@ -1,0 +1,215 @@
+{
+  "[26C] Fixed Assets — Fixed Asset Inquiry Assistant": {
+    "tc_name": "[26C] Fixed Assets — Fixed Asset Inquiry Assistant",
+    "module": "Fixed Assets",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Asset Accountant' role with appropriate privileges",
+      "Master data is available: Asset Number, Asset Category",
+      "Required setups for Fixed Asset Inquiry Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Asset Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Assets",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "The Assets page opens with the list of assets"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new asset",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "Create Asset dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Asset Number: FA-26B-001, Asset Category: Computer Equipment, Cost: 10000.00, Date Placed in Service: 01/01/2026",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Fixed Asset Inquiry Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "The Fixed Asset Inquiry Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "Success confirmation message appears: 'Asset created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created asset in the list",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "The asset appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the asset and verify all Fixed Asset Inquiry Assistant details are saved correctly",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "All entered data is displayed accurately; Fixed Asset Inquiry Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Asset Number": "FA-26B-001",
+      "Asset Category": "Computer Equipment",
+      "Cost": "10000.00",
+      "Date Placed in Service": "01/01/2026",
+      "Depreciation Method": "Straight Line",
+      "Life (Years)": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Fixed Asset Inquiry Assistant' workflow in Fixed Assets as per specification."
+  },
+  "[26C] Fixed Assets — Retirement Assistant": {
+    "tc_name": "[26C] Fixed Assets — Retirement Assistant",
+    "module": "Fixed Assets",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Asset Accountant' role with appropriate privileges",
+      "Master data is available: Asset Number, Asset Category",
+      "Required setups for Retirement Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Asset Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Assets",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "The Assets page opens with the list of assets"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new asset",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "Create Asset dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Asset Number: FA-26B-001, Asset Category: Computer Equipment, Cost: 10000.00, Date Placed in Service: 01/01/2026",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Retirement Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "The Retirement Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "Success confirmation message appears: 'Asset created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created asset in the list",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "The asset appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the asset and verify all Retirement Assistant details are saved correctly",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "All entered data is displayed accurately; Retirement Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Asset Number": "FA-26B-001",
+      "Asset Category": "Computer Equipment",
+      "Cost": "10000.00",
+      "Date Placed in Service": "01/01/2026",
+      "Depreciation Method": "Straight Line",
+      "Life (Years)": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Retirement Assistant' workflow in Fixed Assets as per specification."
+  },
+  "[26C] Fixed Assets — Retirement Request Assistant": {
+    "tc_name": "[26C] Fixed Assets — Retirement Request Assistant",
+    "module": "Fixed Assets",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Asset Accountant' role with appropriate privileges",
+      "Master data is available: Asset Number, Asset Category",
+      "Required setups for Retirement Request Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Asset Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Assets",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "The Assets page opens with the list of assets"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new asset",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "Create Asset dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Asset Number: FA-26B-001, Asset Category: Computer Equipment, Cost: 10000.00, Date Placed in Service: 01/01/2026",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Retirement Request Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "The Retirement Request Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "Success confirmation message appears: 'Asset created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created asset in the list",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "The asset appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the asset and verify all Retirement Request Assistant details are saved correctly",
+        "navigation": "Navigator > Financials > Assets > Assets",
+        "expected_result": "All entered data is displayed accurately; Retirement Request Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Asset Number": "FA-26B-001",
+      "Asset Category": "Computer Equipment",
+      "Cost": "10000.00",
+      "Date Placed in Service": "01/01/2026",
+      "Depreciation Method": "Straight Line",
+      "Life (Years)": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Retirement Request Assistant' workflow in Fixed Assets as per specification."
+  }
+}

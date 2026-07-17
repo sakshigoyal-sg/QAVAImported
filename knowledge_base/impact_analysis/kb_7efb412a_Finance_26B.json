@@ -1,0 +1,419 @@
+{
+  "kb_id": "7efb412a-8daa-46ec-85b2-1ad6714d74d9",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-08T16:02:28.598813+00:00",
+  "oracle_version": "26B",
+  "confidence": 0.75,
+  "verified_by_human": false,
+  "expires_at": "2027-01-04T16:02:28.598813+00:00",
+  "usage_count": 0,
+  "source": "release_ingester",
+  "meta": {
+    "module": "Finance",
+    "oracle_release": "26B",
+    "source": "oracle_cloud_readiness",
+    "auto_ingested": true,
+    "ai_agents_found": 34
+  },
+  "keywords": [
+    "26b",
+    "finance",
+    "what's new",
+    "release notes",
+    "oracle cloud readiness",
+    "new feature"
+  ],
+  "summary": {
+    "module": "Finance",
+    "oracle_release": "26B",
+    "ai_agents_found": 34,
+    "content_chars": 11444,
+    "source": "oracle_cloud_readiness"
+  },
+  "release_notes_text": "Oracle Fusion Cloud Financials 26B What's New. . What's New Update 26B G49185-17 Title and Copyright Information Oracle Fusion Cloud Financials 26B What's New G49185-17 Copyright \u00a9 2026, Oracle and/or its affiliates.\n\nRevision History. . Revision History This document will continue to evolve as existing sections change and new information is added. All updates appear in the following table: Date Module Feature Notes 29 JUN 2026 Revenue Management Standalone Selling Price Repository Population Using a REST API Revised Key resources. 29 JUN 2026 Receivables Invoice Processing Automated Revenue Recognition for Sales Invoices with Prepayment Applications Revised Key resources. 29 JUN 2026 Local Compliance & Reporting Legislative Updates for Fiscal Document Generation Layout supporting Brazil VAT Reform Revised Key resources. 29 JUN 2026 Local Compliance & Reporting E-Reporting for France Revised Key resources. 29 JUN 2026 Legislative Updates Japanese Corporate Tax Schedule 16 Reports Compliance Revised Key \n\nOverview. . Overview Have an idea? We're here and we're listening. If you have a suggestion on how to make our cloud services even better then go ahead and tell us. There are several ways to submit your ideas, for example, through the Ideas Lab on Oracle Customer Connect. Wherever you see this icon before the feature name it means we delivered one of your ideas. Give us feedback We welcome your comments and suggestions to improve the content. Please send us your feedback at oracle_fusion_applications_help_ww_grp@oracle.com . Disclaimer The information contained in this document may include statements about Oracle's product development plans. Many factors can materially affect Oracle's product development plans and the nature and timing of future product releases. Accordingly, this Informat\n\nOptional Uptake of New Features (Opt In). . Optional Uptake of New Features (Opt In) Oracle Cloud Applications delivers new updates every quarter. This means every three months you'll receive new functionality to help you efficiently and effectively manage your business. Some features are delivered Enabled meaning they are immediately available to end users. Other features are delivered Disabled meaning you have to take action to make available. Features delivered Disabled can be activated for end users by stepping through the following instructions using the following privileges: Review Applications Offering (ASM_REVIEW_APPLICATIONS_OFFERINGS_PRIV) Configure Oracle Fusion Applications Offering (ASM_CONFIGURE_OFFERING_PRIV) Here\u2019s how you opt in to new features: Click Navigator > My Enterp\n\nFeature Summary. . Feature Summary Impact to Existing Processes Definitions Large scale: These features have a higher potential impact on users due to their complex designs. Focus your acceptance testing on these features. Small scale: These features have minimal impact on users and typically involve minor changes to fields, validations, or programs. Report: These features have minimal impact on users and include new or modified, Oracle-delivered, ready-to-run reports. None: These features are not delivered enabled. These features will need steps to use. You can choose if and when to enable them. Potential Setup: Features showing Potential Setup in Actions to Enable indicate that there is prerequisite or optional configuration to consider. This may change the feature's impact to your busin\n\nAI Agent: B2B Message Converter - Enrich Workflow Features Along with Upload and Download Capabilities. . You can use the B2B Message Converter AI agent to streamline the conversion of B2B messages such as shipments from a Fusion Application REST resource into industry-standard formats. Shipments are currently supported in OAGIS 10.1. Users can perform a complete sequence of messaging conversion steps within the agent, including uploading and downloading mapping files. All actions, ranging from entering instructions and uploading mapping files, to initiating conversions and downloading outputs are performed through the AI Agent Studio chat interface. Sample Prompts Convert Shipment Number 67891 to OAGIS Once the request is successfully completed, you have the option to download documents a\n\nRedwood: Define Processing Rules for B2B Messages. . Set up message processing rules to automatically modify inbound messages to meet your enterprise-specific collaboration requirements. You can now set default values or set fields as required, all without complex development. You now have: Increased Flexibility : Easily adapt message processing to specific business or trading partner requirements without needing to custom write your code. Reduced Development Overhead : Nontechnical users or functional administrators can manage rules, minimizing the need for complex development efforts. Steps to enable and configure You can access this functionality by enabling the feature Simplify Configuration and Processing for B2B Messaging . After you opt in, perform the following steps to add and con\n\nRedwood: Receive an Order from Oracle Configure, Price, Quote (CPQ). . Use the new predefined Oracle CPQ message definition Oracle-1-0-A2A-CPQ-Quote-In to receive quote messages from Oracle CPQ and seamlessly transform them into the appropriate payload format required by Fusion Order Management for order ingestion. You can now send status update notifications about the processing of the Oracle-1-0-A2A-CPQ-Quote-In message automatically to the initiating user in CPQ by leveraging the outbound application response message, Oracle-1-0-A2A-Application-Response-Out. Here are some of the benefits of this feature: Streamlined Data Transfer : This integration simplifies the quote-to-order process, reducing manual effort, and enabling a smoother transition from configured quotes to actionable sales\n\nRedwood: Configure Collaboration Messaging. . You can now use a Redwood page to configure parameter values that control how Collaboration Messaging processes outbound and inbound messages. These are the parameters that can be defined on the page: Trading Partner Search Configuration Default Service Provider : The drop-down list shows predefined service providers in Collaboration Messaging. The selected provider becomes the default in the Trading Partner ID selection dialog when editing supplier B2B configurations. Message Storage: If these options are deselected, the system will not store the source or transformed outbound and inbound documents. Message Payload Logging Maximum Message Payload Size : If the original or transformed payload exceeds the specified size, it won\u2019t be logged. If n\n\nRedwood: Set up Supplier and Customer Collaboration Messaging Using a Redwood Page. . Use the B2B Documents task to set up default B2B connections for outbound order forecasts and supply forecasts. Collaboration messaging can now use the default settings to route messages, eliminating the need to configure connection details for each customer and supplier. Here are the messages covered by this feature: Supply Planning Data - Inbound Order Forecast - Outbound Order Forecast Commit - Inbound Order Forecast - Inbound Supply Forecast - Outbound You can reduce the setup time by defining a default connection for each outbound document and getting partner identification from the message payload. If you're using a single service provider, there is no other customer or supplier specific setup requi\n\nRedwood: Override Inbound Message Definitions. . You can now override a service provider\u2019s inbound message definition to customize how messages received from a particular trading partner are processed. Instead of using the default inbound message definition set by the service provider, you can define alternate formats, standards, or data mappings for that partner\u2019s inbound communications. This ensures seamless integration with your business processes without impacting other partners or the overall service provider configuration. Here are some of the benefits of this feature: Flexibility to meet partner-specific requirements: You can tailor the message structure, content, and transformation to meet individual trading partner requirements. This customization is helpful because not all tradin\n\nLedger Agent. . Ledger Agent What is Ledger Agent Uplift your financial management and accounting operations with Ledger Agent\u2014the new General Ledger experience designed to modernize how accounting teams manage day-to-day work. By combining advanced automation, proactive insights, and natural language interaction in an intuitive interface, Ledger Agent delivers continuous, high-quality financial visibility and enables truly agent-driven operations. Read the Ledger Agent \u2013 Adoption Guidance doc for more information and detailed adoption approach. Ledger Agent extends well beyond the capabilities of traditional accounting tools. Proactive Monitoring and Insights Ledger Agent brings continuous monitoring to the forefront, scanning financial balances, journals, and transactions in real time to\n\nLedger Agent for Agentic AI-Powered General Ledger Experience. . Proactively monitor balances, journals, and transactions to streamline finance operations using the Ledger Agent. With prompt-assisted monitoring, Ledger Agent provides clear AI-generated insights and explanations across Ledger and Subledger data, surfacing them to accountants only when intervention is required. Accountants can ask natural language questions about balances, variances, insights, and process statuses, and receive precise responses powered by advanced financial entity recognition and dynamic query generation-significantly improving efficiency and business insight into General Ledger processes. Key Capabilities Proactive Monitoring Use predefined monitoring prompts to surface operational process exceptions, such \n\nPayables Agent for Invoice Ingestion, Compliance, and Control. . Overview The Payables Agent delivers automation and best practices across the invoice lifecycle, enabling near-touchless processing. By reducing manual effort, organizations lower errors, improve efficiency, and allow teams to focus on strategic activities. Over time, Payables shifts from a cost center to a value-generating function through faster cycle times, early payment discounts, and reduced leakage via better exception management and anomaly detection. The touchless experience is built on unified invoice ingestion, automated processing, intuitive exception handling, and straight-through processing from capture to payment readiness. It standardizes and accelerates invoice handling with automated data enrichment, strong c\n\nPartner E-Invoice Integration with Thomson Reuters. . There is a global regulatory trend towards e-invoicing and continuous transaction controls, as governments seek to drive operational efficiency and reduce tax leakage. Businesses operating across multiple countries face significant challenges: Processing e-invoices from suppliers worldwide, each using different standards Interfacing with the various service providers Maintaining compliance with diverse regulations Traditionally, this required organizations to manually set up connectivity parameters, exchange credentials, and conduct integration testing with one or more service providers. To help simplify these complexities, businesses need a robust, scalable solution that streamlines connectivity and ensures reliable compliance. The pre",
+  "ai_agents_discovered": [
+    {
+      "agent_name": "Payments Agent Payments Agent",
+      "module": "Finance",
+      "description": "ve Updates Japanese Corporate Tax Schedule 16 Reports Compliance Revised Key resources. 29 JUN 2026 Accounting Processing Optimized Maintenance for Account Balances Revised Key resources. 29 JUN 2026 Payments Agent Payments Agent for Payment Options, Offers, and Execution Revised Steps to enable and",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t72749.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Payables Agent Payables Agent",
+      "module": "Finance",
+      "description": "e for Account Balances Revised Key resources. 29 JUN 2026 Payments Agent Payments Agent for Payment Options, Offers, and Execution Revised Steps to enable and configure and Key resources. 29 JUN 2026 Payables Agent Payables Agent for Invoice Ingestion, Compliance, and Control Revised Steps to enable",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t72749.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Cash Processing Agent",
+      "module": "Finance",
+      "description": "on Revised Steps to enable and configure and Key resources. 29 JUN 2026 Payables Agent Payables Agent for Invoice Ingestion, Compliance, and Control Revised Steps to enable and configure. 29 JUN 2026 Cash Processing Agent Cash Processing from Bank Statements and Remittance Advices Revised Descriptio",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t72749.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ledger Agent Ledger Agent",
+      "module": "Finance",
+      "description": "ngestion, Compliance, and Control Revised Steps to enable and configure. 29 JUN 2026 Cash Processing Agent Cash Processing from Bank Statements and Remittance Advices Revised Description. 19 JUN 2026 Ledger Agent Ledger Agent for Agentic AI-Powered General Ledger Experience Revised Access requiremen",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t72749.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Expenses Agent",
+      "module": "Finance",
+      "description": "essing from Bank Statements and Remittance Advices Revised Description. 19 JUN 2026 Ledger Agent Ledger Agent for Agentic AI-Powered General Ledger Experience Revised Access requirements. 15 JUN 2026 Expenses Agent Revised module description. 15 JUN 2026 Expenses Agent Expenses Agent for Email-Based",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t72749.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Expenses Agent Expenses Agent",
+      "module": "Finance",
+      "description": "sed Description. 19 JUN 2026 Ledger Agent Ledger Agent for Agentic AI-Powered General Ledger Experience Revised Access requirements. 15 JUN 2026 Expenses Agent Revised module description. 15 JUN 2026 Expenses Agent Expenses Agent for Email-Based Expense Completion Revised Steps to enable and configu",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t72749.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Setup Cash Processing Agent",
+      "module": "Finance",
+      "description": "Acquisition, Maintenance, and Lease Lease Transactions and Balances Report Improvements Small scale Potential Setup Asset Acquisition, Maintenance, and Lease Revenue Equipment Leases None Opt In plus Setup Cash Processing Agent Cash Processing from Bank Statements and Remittance Advices None Service",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t72751.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Required Collaboration Messaging Ai Agent",
+      "module": "Finance",
+      "description": "Setup Asset Acquisition, Maintenance, and Lease Revenue Equipment Leases None Opt In plus Setup Cash Processing Agent Cash Processing from Bank Statements and Remittance Advices None Service Request Required Collaboration Messaging AI Agent: B2B Message Converter - Enrich Workflow Features Along wit",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t72751.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "None Setup Required Expenses Agent",
+      "module": "Finance",
+      "description": "ging Redwood: Receive an Order from Oracle Configure, Price, Quote (CPQ) None Setup Required Collaboration Messaging Redwood: Set up Supplier and Customer Collaboration Messaging Using a Redwood Page None Setup Required Expenses Agent Expense Policy Inquiry Enhancements Using Expenses Agent None Opt",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t72751.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Inquiry Enhancements Using Expenses Agent",
+      "module": "Finance",
+      "description": "re, Price, Quote (CPQ) None Setup Required Collaboration Messaging Redwood: Set up Supplier and Customer Collaboration Messaging Using a Redwood Page None Setup Required Expenses Agent Expense Policy Inquiry Enhancements Using Expenses Agent None Opt In Expenses Agent Expenses Agent Enhancements for",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t72751.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "None Opt In Expenses Agent",
+      "module": "Finance",
+      "description": "Collaboration Messaging Redwood: Set up Supplier and Customer Collaboration Messaging Using a Redwood Page None Setup Required Expenses Agent Expense Policy Inquiry Enhancements Using Expenses Agent None Opt In Expenses Agent Expenses Agent Enhancements for Receipt Capture and Matching None Opt In E",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t72751.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Expenses Agent",
+      "module": "Finance",
+      "description": "dwood: Set up Supplier and Customer Collaboration Messaging Using a Redwood Page None Setup Required Expenses Agent Expense Policy Inquiry Enhancements Using Expenses Agent None Opt In Expenses Agent Expenses Agent Enhancements for Receipt Capture and Matching None Opt In Expenses Agent Expenses Age",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t72751.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "None Ledger Agent Ledger Agent",
+      "module": "Finance",
+      "description": "e Settlement Accounting for Multiple Partner Contributions in Stakeholder Billing Small scale None Joint Venture Settlement Partner Contribution Invoice for Distribution Only Stakeholders Small scale None Ledger Agent Ledger Agent for Agentic AI-Powered General Ledger Experience None Setup Required ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t72751.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "None Setup Required Payables Agent",
+      "module": "Finance",
+      "description": "ompliance & Reporting Legislative Updates for Fiscal Document Generation Layout supporting Brazil VAT Reform Larger scale None Manage Tax Partners Turnkey Indirect Tax Automation with Thomson Reuters None Setup Required Payables Agent Partner E-Invoice Integration with Thomson Reuters None Setup Req",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t72751.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Payables Agent",
+      "module": "Finance",
+      "description": "None Manage Tax Partners Turnkey Indirect Tax Automation with Thomson Reuters None Setup Required Payables Agent Partner E-Invoice Integration with Thomson Reuters None Setup Required Payables Agent Payables Agent for Invoice Ingestion, Compliance, and Control None Setup Required Payables Invoice Pr",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t72751.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "None Opt In Payments Agent",
+      "module": "Finance",
+      "description": "ssing Landed Cost Line Classification of Payables Invoices from File-Based Data Import Larger scale None Payment Execution Options Additional Governance for Bank Account Transfers and Ad Hoc Payments None Opt In Payments Agent Payments Agent for Payment Options, Offers, and Execution None Setup Requ",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t72751.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Payments Agent",
+      "module": "Finance",
+      "description": "sification of Payables Invoices from File-Based Data Import Larger scale None Payment Execution Options Additional Governance for Bank Account Transfers and Ad Hoc Payments None Opt In Payments Agent Payments Agent for Payment Options, Offers, and Execution None Setup Required Performance and Stabil",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t72751.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "Finance",
+      "description": "uding uploading and downloading mapping files. All actions, ranging from entering instructions and uploading mapping files, to initiating conversions and downloading outputs are performed through the AI Agent Studio chat interface. Sample Prompts Convert Shipment Number 67891 to OAGIS Once the reque",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-f43221.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "File Processor Agent",
+      "module": "Finance",
+      "description": "to provide the missing information. Is File Upload Required IF conditional This node is used to check whether a mapping file was detected or indicated as present during the processing of user input. File Processor Agent If a file is present, the agent uploads it using the Multi-File Processor tool, ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-f43221.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Oracle Ai Agent",
+      "module": "Finance",
+      "description": "e mapping files and created a duplicate message definition to upload your changes, the agent will use the most recent duplicate message definition during conversion. Access requirements To access the Oracle AI Agent Studio for Fusion Applications and manage SCM AI agents, users must be assigned a co",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-f43221.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Scm Intelligent Agent",
+      "module": "Finance",
+      "description": "ing conversion. Access requirements To access the Oracle AI Agent Studio for Fusion Applications and manage SCM AI agents, users must be assigned a configured job role that contains these duty roles: SCM Intelligent Agent Management Duty (ORA_RCS_SCM_AI_AGENT_MANAGEMENT_DUTY and ORA_RCS_SCM_AI_AGENT",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-f43221.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Fai Genai Agent",
+      "module": "Finance",
+      "description": "job role that contains these duty roles: SCM Intelligent Agent Management Duty (ORA_RCS_SCM_AI_AGENT_MANAGEMENT_DUTY and ORA_RCS_SCM_AI_AGENT_MANAGEMENT_DUTY_HCM \u2013 both duty role codes are required) Fai Genai Agent SCM Administrator Duty (ORA_DR_FAI_GENERATIVE_AI_AGENT_SCM_ADMINISTRATOR_DUTY) In the",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-f43221.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ledger Agent",
+      "module": "Finance",
+      "description": "Ledger Agent What is Ledger Agent Uplift your financial management and accounting operations with Ledger Agent\u2014the new General Ledger experience designed to modernize how accounting teams manage day-to-day work. By combining advanced automation, proactive insights, and natural language interaction i",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t73594.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Insights Ledger Agent",
+      "module": "Finance",
+      "description": "e Ledger Agent \u2013 Adoption Guidance doc for more information and detailed adoption approach. Ledger Agent extends well beyond the capabilities of traditional accounting tools. Proactive Monitoring and Insights Ledger Agent brings continuous monitoring to the forefront, scanning financial balances, jo",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t73594.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Conversational Inquiry With Ledger Agent",
+      "module": "Finance",
+      "description": "- analyses operational data, to identify discrepancies or variances, and explain results using GenAI-powered narratives\u2014streamlining previously manual, time-intensive activities. Natural Language and Conversational Inquiry With Ledger Agent, finance teams interact with their data using everyday natu",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t73594.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Agent",
+      "module": "Finance",
+      "description": "tives\u2014streamlining previously manual, time-intensive activities. Natural Language and Conversational Inquiry With Ledger Agent, finance teams interact with their data using everyday natural language. The Agent responds to questions and requests, delivering relevant results, detailed breakdowns, visu",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t73594.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ledger Agent",
+      "module": "Finance",
+      "description": "Proactively monitor balances, journals, and transactions to streamline finance operations using the Ledger Agent. With prompt-assisted monitoring, Ledger Agent provides clear AI-generated insights and explanations across Ledger and Subledger data, surfacing them to accountants only when intervention",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-f43814.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Establish Ledger Agent",
+      "module": "Finance",
+      "description": "edger Agent (traditionally checklists and reports). Pick the monitors that are most relevant for your tracking and tailor them to create the essential tracking of financials for accuracy and control. Establish Ledger Agent as the preferred choice for all ad hoc inquiries and investigations (traditio",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-f43814.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ledger Inquiry Assistant",
+      "module": "Finance",
+      "description": "itions through ongoing monitoring and faster analysis, while applying strong security and access controls so users only see or act on what they are authorized to access. Steps to enable and configure Ledger Inquiry Assistant role is needed to navigate to Ledger Agent. Refer to the Access Requirement",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-f43814.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Add Ledger Inquiry Assistant",
+      "module": "Finance",
+      "description": "e. Search for the custom job role you wish to use for Ledger Agent. Click Edit Role. Enable the option \u201cEnable Permission Groups\u201d. Save the changes. Navigate to Role Hierarchy > Roles and Privileges. Add Ledger Inquiry Assistant discretionary job role. Navigate to Role Hierarchy > Roles and Permissi",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-f43814.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Overview The Payables Agent",
+      "module": "Finance",
+      "description": "Overview The Payables Agent delivers automation and best practices across the invoice lifecycle, enabling near-touchless processing. By reducing manual effort, organizations lower errors, improve efficiency, and allow teams to focus on strategic activities. Over time, Payables shifts from a cost cen",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-f43769.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Payables Agent",
+      "module": "Finance",
+      "description": "th proactive automation and supplier collaboration, organizations achieve faster processing, stronger compliance, improved supplier satisfaction, and better financial outcomes. Powered by Gen AI, the Payables Agent automates invoice ingestion, compliance, and control across multiple sources and form",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-f43769.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Agent",
+      "module": "Finance",
+      "description": "s feature is enabled by default. After the required security roles and privileges described below are configured, users can access the feature through the new \u201cPayables Agent\u201d navigation entry. Note: This Agent requires certain Oracle-managed technology prerequisites to be enabled in your environmen",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-f43769.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ingestion Assistant",
+      "module": "Finance",
+      "description": "oice Image Document Ingestion and Electronic Invoice Ingestion Assistants, providing a centralized view with key details such as Stream Name, File Type, File Name, Supplier, Amount, Date, and Status. The Ingestion Assistant ingests invoices from multiple channels\u2014such as email or integration service",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-f43769.htm",
+      "discovered_from": "release_ingester"
+    }
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Finance",
+      "overall_impact": "Review Required",
+      "severity": "Medium",
+      "summary": "Oracle 26B What's New for Finance \u2014 see release_notes_text for details",
+      "oracle_release": "26B"
+    }
+  ]
+}

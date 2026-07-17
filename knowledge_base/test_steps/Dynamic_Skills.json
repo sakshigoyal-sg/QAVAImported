@@ -1,0 +1,2138 @@
+{
+  "[25C] Dynamic Skills — Ability to Select All as Skill Assignment Type": {
+    "tc_name": "[25C] Dynamic Skills — Ability to Select All as Skill Assignment Type",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Ability to Select All as Skill Assignment Type are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Ability to Select All as Skill Assignment Type settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Ability to Select All as Skill Assignment Type configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Ability to Select All as Skill Assignment Type details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; Ability to Select All as Skill Assignment Type is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Ability to Select All as Skill Assignment Type' workflow in Dynamic Skills as per specification."
+  },
+  "[25C] Dynamic Skills — Ability to Set Number of Skills to Show in the Skill River": {
+    "tc_name": "[25C] Dynamic Skills — Ability to Set Number of Skills to Show in the Skill River",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Ability to Set Number of Skills to Show in the Skill River are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Ability to Set Number of Skills to Show in the Skill River settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Ability to Set Number of Skills to Show in the Skill River configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Ability to Set Number of Skills to Show in the Skill River details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; Ability to Set Number of Skills to Show in the Skill River is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Ability to Set Number of Skills to Show in the Skill River' workflow in Dynamic Skills as per specification."
+  },
+  "[25C] Dynamic Skills — Create and Manage Skill Rating Assessments": {
+    "tc_name": "[25C] Dynamic Skills — Create and Manage Skill Rating Assessments",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create and Manage Skill Rating Assessments are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create and Manage Skill Rating Assessments settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Create and Manage Skill Rating Assessments configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create and Manage Skill Rating Assessments details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; Create and Manage Skill Rating Assessments is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create and Manage Skill Rating Assessments' workflow in Dynamic Skills as per specification."
+  },
+  "[25C] Dynamic Skills — Display Skill Description, Domain, Business Capability, and Business Driver": {
+    "tc_name": "[25C] Dynamic Skills — Display Skill Description, Domain, Business Capability, and Business Driver",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Display Skill Description, Domain, Business Capability, and Business Driver are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Display Skill Description, Domain, Business Capability, and Business Driver",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Display Skill Description, Domain, Business Capability, and Business Driver information is complete and accurate",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All Display Skill Description, Domain, Business Capability, and Business Driver data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Display Skill Description, Domain, Business Capability, and Business Driver' workflow in Dynamic Skills as per specification."
+  },
+  "[25C] Dynamic Skills — Generate Skill Description": {
+    "tc_name": "[25C] Dynamic Skills — Generate Skill Description",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Generate Skill Description are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Generate Skill Description",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Generate Skill Description process/flow",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Generate Skill Description process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Dynamic Skills > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Generate Skill Description output and downstream data",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Generate Skill Description has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Generate Skill Description' workflow in Dynamic Skills as per specification."
+  },
+  "[25C] Dynamic Skills — Use Skill Rating Advisor to Rate Your Skills": {
+    "tc_name": "[25C] Dynamic Skills — Use Skill Rating Advisor to Rate Your Skills",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Use Skill Rating Advisor to Rate Your Skills are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Use Skill Rating Advisor to Rate Your Skills settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Use Skill Rating Advisor to Rate Your Skills configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Use Skill Rating Advisor to Rate Your Skills details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; Use Skill Rating Advisor to Rate Your Skills is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use Skill Rating Advisor to Rate Your Skills' workflow in Dynamic Skills as per specification."
+  },
+  "[25C] Dynamic Skills — When Assigning Core Skills, Managers Now Only See Employees and Organizations Theyâre Allowed to Assign Skills To": {
+    "tc_name": "[25C] Dynamic Skills — When Assigning Core Skills, Managers Now Only See Employees and Organizations Theyâre Allowed to Assign Skills To",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for When Assigning Core Skills, Managers Now Only See Employees and Organizations Theyâre Allowed to Assign Skills To are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the When Assigning Core Skills, Managers Now Only See Employees and Organizations Theyâre Allowed to Assign Skills To settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The When Assigning Core Skills, Managers Now Only See Employees and Organizations Theyâre Allowed to Assign Skills To configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all When Assigning Core Skills, Managers Now Only See Employees and Organizations Theyâre Allowed to Assign Skills To details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; When Assigning Core Skills, Managers Now Only See Employees and Organizations Theyâre Allowed to Assign Skills To is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'When Assigning Core Skills, Managers Now Only See Employees and Organizations Theyâre Allowed to Assign Skills To' workflow in Dynamic Skills as per specification."
+  },
+  "[25D] Dynamic Skills — Ability to Search Skills in Item Catalog Using Business Driver, Business Capability, and Domain": {
+    "tc_name": "[25D] Dynamic Skills — Ability to Search Skills in Item Catalog Using Business Driver, Business Capability, and Domain",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Ability to Search Skills in Item Catalog Using Business Driver, Business Capability, and Domain are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Ability to Search Skills in Item Catalog Using Business Driver, Business Capability, and Domain",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Ability to Search Skills in Item Catalog Using Business Driver, Business Capability, and Domain information is complete and accurate",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All Ability to Search Skills in Item Catalog Using Business Driver, Business Capability, and Domain data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Ability to Search Skills in Item Catalog Using Business Driver, Business Capability, and Domain' workflow in Dynamic Skills as per specification."
+  },
+  "[25D] Dynamic Skills — Add Skill Descriptions Using the Skills Library Description Agent": {
+    "tc_name": "[25D] Dynamic Skills — Add Skill Descriptions Using the Skills Library Description Agent",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Add Skill Descriptions Using the Skills Library Description Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Add Skill Descriptions Using the Skills Library Description Agent settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Add Skill Descriptions Using the Skills Library Description Agent configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Add Skill Descriptions Using the Skills Library Description Agent details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; Add Skill Descriptions Using the Skills Library Description Agent is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Add Skill Descriptions Using the Skills Library Description Agent' workflow in Dynamic Skills as per specification."
+  },
+  "[25D] Dynamic Skills — Alerts to Notify a Manager When an Employee Self Rates on a Skill": {
+    "tc_name": "[25D] Dynamic Skills — Alerts to Notify a Manager When an Employee Self Rates on a Skill",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Alerts to Notify a Manager When an Employee Self Rates on a Skill are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Alerts to Notify a Manager When an Employee Self Rates on a Skill settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Alerts to Notify a Manager When an Employee Self Rates on a Skill configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Alerts to Notify a Manager When an Employee Self Rates on a Skill details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; Alerts to Notify a Manager When an Employee Self Rates on a Skill is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Alerts to Notify a Manager When an Employee Self Rates on a Skill' workflow in Dynamic Skills as per specification."
+  },
+  "[25D] Dynamic Skills — Associate Skills with Learning Items as Outcomes Using HCM Data Loader": {
+    "tc_name": "[25D] Dynamic Skills — Associate Skills with Learning Items as Outcomes Using HCM Data Loader",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Associate Skills with Learning Items as Outcomes Using HCM Data Loader are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Associate Skills with Learning Items as Outcomes Using HCM Data Loader test",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Associate Skills with Learning Items as Outcomes Using HCM Data Loader action",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Associate Skills with Learning Items as Outcomes Using HCM Data Loader process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Associate Skills with Learning Items as Outcomes Using HCM Data Loader result in the system",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "System reflects the Associate Skills with Learning Items as Outcomes Using HCM Data Loader changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Associate Skills with Learning Items as Outcomes Using HCM Data Loader' workflow in Dynamic Skills as per specification."
+  },
+  "[25D] Dynamic Skills — Create and Manage Skill Rating Assessments": {
+    "tc_name": "[25D] Dynamic Skills — Create and Manage Skill Rating Assessments",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create and Manage Skill Rating Assessments are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create and Manage Skill Rating Assessments settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Create and Manage Skill Rating Assessments configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create and Manage Skill Rating Assessments details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; Create and Manage Skill Rating Assessments is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create and Manage Skill Rating Assessments' workflow in Dynamic Skills as per specification."
+  },
+  "[25D] Dynamic Skills — Display Description, Business Driver, Business Capability, and Domain on the Rating Guidance and Skill Details Page": {
+    "tc_name": "[25D] Dynamic Skills — Display Description, Business Driver, Business Capability, and Domain on the Rating Guidance and Skill Details Page",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Display Description, Business Driver, Business Capability, and Domain on the Rating Guidance and Skill Details Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Display Description, Business Driver, Business Capability, and Domain on the Rating Guidance and Skill Details Page",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Display Description, Business Driver, Business Capability, and Domain on the Rating Guidance and Skill Details Page information is complete and accurate",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All Display Description, Business Driver, Business Capability, and Domain on the Rating Guidance and Skill Details Page data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Display Description, Business Driver, Business Capability, and Domain on the Rating Guidance and Skill Details Page' workflow in Dynamic Skills as per specification."
+  },
+  "[25D] Dynamic Skills — Import Skills from Lightcast Open Skills Library": {
+    "tc_name": "[25D] Dynamic Skills — Import Skills from Lightcast Open Skills Library",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Import Skills from Lightcast Open Skills Library are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Import Skills from Lightcast Open Skills Library test",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Import Skills from Lightcast Open Skills Library action",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Import Skills from Lightcast Open Skills Library process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Import Skills from Lightcast Open Skills Library result in the system",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "System reflects the Import Skills from Lightcast Open Skills Library changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Import Skills from Lightcast Open Skills Library' workflow in Dynamic Skills as per specification."
+  },
+  "[25D] Dynamic Skills — Use Skill Rating Advisor to Rate Your Skills": {
+    "tc_name": "[25D] Dynamic Skills — Use Skill Rating Advisor to Rate Your Skills",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Use Skill Rating Advisor to Rate Your Skills are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Use Skill Rating Advisor to Rate Your Skills settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Use Skill Rating Advisor to Rate Your Skills configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Use Skill Rating Advisor to Rate Your Skills details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; Use Skill Rating Advisor to Rate Your Skills is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use Skill Rating Advisor to Rate Your Skills' workflow in Dynamic Skills as per specification."
+  },
+  "[26A] Dynamic Skills — Create and Manage Skill Rating Assessments": {
+    "tc_name": "[26A] Dynamic Skills — Create and Manage Skill Rating Assessments",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create and Manage Skill Rating Assessments are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create and Manage Skill Rating Assessments settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Create and Manage Skill Rating Assessments configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create and Manage Skill Rating Assessments details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; Create and Manage Skill Rating Assessments is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create and Manage Skill Rating Assessments' workflow in Dynamic Skills as per specification."
+  },
+  "[26A] Dynamic Skills — Flexibility to Propagate Core or Role Skills": {
+    "tc_name": "[26A] Dynamic Skills — Flexibility to Propagate Core or Role Skills",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Flexibility to Propagate Core or Role Skills are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Flexibility to Propagate Core or Role Skills settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Flexibility to Propagate Core or Role Skills configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Flexibility to Propagate Core or Role Skills details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; Flexibility to Propagate Core or Role Skills is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Flexibility to Propagate Core or Role Skills' workflow in Dynamic Skills as per specification."
+  },
+  "[26A] Dynamic Skills — Redwood: Configurable Free-Form Entry for Nonlibrary Skills": {
+    "tc_name": "[26A] Dynamic Skills — Redwood: Configurable Free-Form Entry for Nonlibrary Skills",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Configurable Free-Form Entry for Nonlibrary Skills are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Configurable Free-Form Entry for Nonlibrary Skills settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Redwood: Configurable Free-Form Entry for Nonlibrary Skills configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Configurable Free-Form Entry for Nonlibrary Skills details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; Redwood: Configurable Free-Form Entry for Nonlibrary Skills is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Configurable Free-Form Entry for Nonlibrary Skills' workflow in Dynamic Skills as per specification."
+  },
+  "[26A] Dynamic Skills — Redwood: Improved Skill Search Results": {
+    "tc_name": "[26A] Dynamic Skills — Redwood: Improved Skill Search Results",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Improved Skill Search Results are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: Improved Skill Search Results",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: Improved Skill Search Results information is complete and accurate",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All Redwood: Improved Skill Search Results data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Improved Skill Search Results' workflow in Dynamic Skills as per specification."
+  },
+  "[26A] Dynamic Skills — Redwood: Notification to Employee when a Manager Assigns a Core Skill": {
+    "tc_name": "[26A] Dynamic Skills — Redwood: Notification to Employee when a Manager Assigns a Core Skill",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Notification to Employee when a Manager Assigns a Core Skill are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Notification to Employee when a Manager Assigns a Core Skill settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Redwood: Notification to Employee when a Manager Assigns a Core Skill configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Notification to Employee when a Manager Assigns a Core Skill details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; Redwood: Notification to Employee when a Manager Assigns a Core Skill is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Notification to Employee when a Manager Assigns a Core Skill' workflow in Dynamic Skills as per specification."
+  },
+  "[26A] Dynamic Skills — Redwood: View Enhanced Skill Suggestions in Skills Center Using Generative AI": {
+    "tc_name": "[26A] Dynamic Skills — Redwood: View Enhanced Skill Suggestions in Skills Center Using Generative AI",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: View Enhanced Skill Suggestions in Skills Center Using Generative AI are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: View Enhanced Skill Suggestions in Skills Center Using Generative AI",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: View Enhanced Skill Suggestions in Skills Center Using Generative AI information is complete and accurate",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All Redwood: View Enhanced Skill Suggestions in Skills Center Using Generative AI data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: View Enhanced Skill Suggestions in Skills Center Using Generative AI' workflow in Dynamic Skills as per specification."
+  },
+  "[26A] Dynamic Skills — Updates to the Skills Library Enrichment Agent": {
+    "tc_name": "[26A] Dynamic Skills — Updates to the Skills Library Enrichment Agent",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Updates to the Skills Library Enrichment Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Updates to the Skills Library Enrichment Agent field with the new value: Test Record 26B",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Updates to the Skills Library Enrichment Agent is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Updates to the Skills Library Enrichment Agent' workflow in Dynamic Skills as per specification."
+  },
+  "[26A] Dynamic Skills — Use Skill Rating Advisor to Rate Your Skills": {
+    "tc_name": "[26A] Dynamic Skills — Use Skill Rating Advisor to Rate Your Skills",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Use Skill Rating Advisor to Rate Your Skills are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Use Skill Rating Advisor to Rate Your Skills settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Use Skill Rating Advisor to Rate Your Skills configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Use Skill Rating Advisor to Rate Your Skills details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; Use Skill Rating Advisor to Rate Your Skills is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use Skill Rating Advisor to Rate Your Skills' workflow in Dynamic Skills as per specification."
+  },
+  "[26A] Dynamic Skills — View Skill Suggestions for Learning Items Using Generative AI": {
+    "tc_name": "[26A] Dynamic Skills — View Skill Suggestions for Learning Items Using Generative AI",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for View Skill Suggestions for Learning Items Using Generative AI are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to View Skill Suggestions for Learning Items Using Generative AI",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the View Skill Suggestions for Learning Items Using Generative AI information is complete and accurate",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All View Skill Suggestions for Learning Items Using Generative AI data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'View Skill Suggestions for Learning Items Using Generative AI' workflow in Dynamic Skills as per specification."
+  },
+  "[26B] Dynamic Skills — Dynamic Skills to Enhanced Dynamic Skills: Migration Script": {
+    "tc_name": "[26B] Dynamic Skills — Dynamic Skills to Enhanced Dynamic Skills: Migration Script",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Dynamic Skills to Enhanced Dynamic Skills: Migration Script are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Dynamic Skills to Enhanced Dynamic Skills: Migration Script settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills to Enhanced Dynamic Skills: Migration Script configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Dynamic Skills to Enhanced Dynamic Skills: Migration Script details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; Dynamic Skills to Enhanced Dynamic Skills: Migration Script is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Dynamic Skills to Enhanced Dynamic Skills: Migration Script' workflow in Dynamic Skills as per specification."
+  },
+  "[26B] Dynamic Skills — ESS Job for Moving Nonpublic Skills to Skill Center Skills Section": {
+    "tc_name": "[26B] Dynamic Skills — ESS Job for Moving Nonpublic Skills to Skill Center Skills Section",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for ESS Job for Moving Nonpublic Skills to Skill Center Skills Section are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the ESS Job for Moving Nonpublic Skills to Skill Center Skills Section settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The ESS Job for Moving Nonpublic Skills to Skill Center Skills Section configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all ESS Job for Moving Nonpublic Skills to Skill Center Skills Section details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; ESS Job for Moving Nonpublic Skills to Skill Center Skills Section is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'ESS Job for Moving Nonpublic Skills to Skill Center Skills Section' workflow in Dynamic Skills as per specification."
+  },
+  "[26B] Dynamic Skills — Enhanced Skills Library Translation Agent": {
+    "tc_name": "[26B] Dynamic Skills — Enhanced Skills Library Translation Agent",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced Skills Library Translation Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhanced Skills Library Translation Agent settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Enhanced Skills Library Translation Agent configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhanced Skills Library Translation Agent details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; Enhanced Skills Library Translation Agent is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Skills Library Translation Agent' workflow in Dynamic Skills as per specification."
+  },
+  "[26B] Dynamic Skills — Simplified and Intuitive Skill Chip for Learning Outcomes and Prerequisites in Self Service": {
+    "tc_name": "[26B] Dynamic Skills — Simplified and Intuitive Skill Chip for Learning Outcomes and Prerequisites in Self Service",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Simplified and Intuitive Skill Chip for Learning Outcomes and Prerequisites in Self Service are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Simplified and Intuitive Skill Chip for Learning Outcomes and Prerequisites in Self Service settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Simplified and Intuitive Skill Chip for Learning Outcomes and Prerequisites in Self Service configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Simplified and Intuitive Skill Chip for Learning Outcomes and Prerequisites in Self Service details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; Simplified and Intuitive Skill Chip for Learning Outcomes and Prerequisites in Self Service is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Simplified and Intuitive Skill Chip for Learning Outcomes and Prerequisites in Self Service' workflow in Dynamic Skills as per specification."
+  },
+  "[26C] Dynamic Skills — AI Agent: Intelligent Talent Profile Search for Team Skills Center": {
+    "tc_name": "[26C] Dynamic Skills — AI Agent: Intelligent Talent Profile Search for Team Skills Center",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Intelligent Talent Profile Search for Team Skills Center are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to AI Agent: Intelligent Talent Profile Search for Team Skills Center",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the AI Agent: Intelligent Talent Profile Search for Team Skills Center information is complete and accurate",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All AI Agent: Intelligent Talent Profile Search for Team Skills Center data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Intelligent Talent Profile Search for Team Skills Center' workflow in Dynamic Skills as per specification."
+  },
+  "[26C] Dynamic Skills — Redwood: Display Side Panel for Adding Skills": {
+    "tc_name": "[26C] Dynamic Skills — Redwood: Display Side Panel for Adding Skills",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Display Side Panel for Adding Skills are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: Display Side Panel for Adding Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: Display Side Panel for Adding Skills information is complete and accurate",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All Redwood: Display Side Panel for Adding Skills data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Display Side Panel for Adding Skills' workflow in Dynamic Skills as per specification."
+  },
+  "[26C] Dynamic Skills — Redwood: New Administrator Skills Center Experience": {
+    "tc_name": "[26C] Dynamic Skills — Redwood: New Administrator Skills Center Experience",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: New Administrator Skills Center Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: New Administrator Skills Center Experience settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Redwood: New Administrator Skills Center Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: New Administrator Skills Center Experience details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; Redwood: New Administrator Skills Center Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: New Administrator Skills Center Experience' workflow in Dynamic Skills as per specification."
+  },
+  "[26C] Dynamic Skills — Redwood: New Employee Skills Center Experience": {
+    "tc_name": "[26C] Dynamic Skills — Redwood: New Employee Skills Center Experience",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: New Employee Skills Center Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: New Employee Skills Center Experience settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Redwood: New Employee Skills Center Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: New Employee Skills Center Experience details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; Redwood: New Employee Skills Center Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: New Employee Skills Center Experience' workflow in Dynamic Skills as per specification."
+  },
+  "[26C] Dynamic Skills — Redwood: New Manager Skills Center Experience": {
+    "tc_name": "[26C] Dynamic Skills — Redwood: New Manager Skills Center Experience",
+    "module": "Dynamic Skills",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: New Manager Skills Center Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Dynamic Skills",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Dynamic Skills page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: New Manager Skills Center Experience settings as per 26B specifications",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The Redwood: New Manager Skills Center Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: New Manager Skills Center Experience details are saved correctly",
+        "navigation": "Navigator > Dynamic Skills",
+        "expected_result": "All entered data is displayed accurately; Redwood: New Manager Skills Center Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: New Manager Skills Center Experience' workflow in Dynamic Skills as per specification."
+  }
+}

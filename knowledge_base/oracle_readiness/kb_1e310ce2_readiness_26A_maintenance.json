@@ -1,0 +1,131 @@
+{
+  "kb_id": "1e310ce2",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:46:37.226254+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Maintenance",
+    "area": "scm",
+    "feature_count": 21,
+    "module_count": 3
+  },
+  "summary": "Maintenance 26A What's New: 21 features across 3 modules. 15 require opt-in/setup.",
+  "keywords": [
+    "Maintenance",
+    "SCM",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Maintenance",
+    "SCM Common Components",
+    "Service Logistics"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Maintenance",
+      "module": "Maintenance",
+      "severity": "High",
+      "severity_justification": "16 features, 13 require opt-in.",
+      "impact_description": "16 new features in Maintenance.",
+      "affected_features": [
+        "Redwood: Define Asset Maintenance Parameters",
+        "Redwood: Manage Asset Groups",
+        "Redwood: Manage Maintenance Exceptions",
+        "Redwood: Manage Maintenance Programs",
+        "Redwood: Manage Material Availability Rules",
+        "Redwood: Manage Materials Availability and Allocation",
+        "Redwood: Manage Work Order Release Approvals Using Oracle Electronic Records and Electronic Signatures",
+        "Redwood: Reserve Materials for Work Orders in Maintenance Supervision",
+        "Redwood: Review Maintenance Transaction History",
+        "Redwood: Review Work Order Status History in Maintenance Supervision"
+      ],
+      "key_changes": [
+        "Redwood: Define Asset Maintenance Parameters",
+        "Redwood: Manage Asset Groups",
+        "Redwood: Manage Maintenance Exceptions",
+        "Redwood: Manage Maintenance Programs",
+        "Redwood: Manage Material Availability Rules",
+        "Redwood: Manage Materials Availability and Allocation",
+        "Redwood: Manage Work Order Release Approvals Using Oracle Electronic Records and Electronic Signatures",
+        "Redwood: Reserve Materials for Work Orders in Maintenance Supervision",
+        "Redwood: Review Maintenance Transaction History",
+        "Redwood: Review Work Order Status History in Maintenance Supervision",
+        "Redwood: Set Up Maintenance Organization Relationships",
+        "Redwood: View and Edit Asset Details",
+        "Redwood: View and Edit Asset Structure and Hierarchy",
+        "Review Anomaly and Prediction Events from Connected Equipment",
+        "Navigate to Redwood Self Service Procurement from Manage Maintenance Work Orders",
+        "Redwood: Navigate Back to Maintenance Management and Execution Landing Pages"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 13
+    },
+    {
+      "module_name": "SCM Common Components",
+      "module": "SCM Common Components",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in SCM Common Components.",
+      "affected_features": [
+        "Redwood: Extract Application Data from a Read-Optimized Data Store Using a Redwood Page"
+      ],
+      "key_changes": [
+        "Redwood: Extract Application Data from a Read-Optimized Data Store Using a Redwood Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Service Logistics",
+      "module": "Service Logistics",
+      "severity": "High",
+      "severity_justification": "4 features, 1 require opt-in.",
+      "impact_description": "4 new features in Service Logistics.",
+      "affected_features": [
+        "AI Agent: Service Parts Advisor",
+        "Redwood: Capture Asset Meter Readings",
+        "Redwood: Enhance Disposition and Processing of Returns",
+        "Redwood: Improve Usability with Additional Service Logistics Setup Pages"
+      ],
+      "key_changes": [
+        "AI Agent: Service Parts Advisor",
+        "Redwood: Capture Asset Meter Readings",
+        "Redwood: Enhance Disposition and Processing of Returns",
+        "Redwood: Improve Usability with Additional Service Logistics Setup Pages"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Maintenance",
+    "SCM Common Components",
+    "Service Logistics"
+  ],
+  "recommended_actions": [
+    "Review Maintenance changes and run regression tests.",
+    "Review SCM Common Components changes and run regression tests.",
+    "Review Service Logistics changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Maintenance 26A delivers 21 new features and enhancements across 3 functional areas. AI-driven features: 13. Features requiring opt-in or setup: 15.",
+  "ai_capabilities": [
+    "Redwood: Define Asset Maintenance Parameters",
+    "Redwood: Manage Maintenance Exceptions",
+    "Redwood: Manage Maintenance Programs",
+    "Redwood: Manage Material Availability Rules",
+    "Redwood: Manage Materials Availability and Allocation",
+    "Redwood: Reserve Materials for Work Orders in Maintenance Supervision",
+    "Redwood: Review Maintenance Transaction History",
+    "Redwood: Review Work Order Status History in Maintenance Supervision",
+    "Redwood: Set Up Maintenance Organization Relationships",
+    "Redwood: View and Edit Asset Details"
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "kb_id": "f09b419b",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:46:55.925013+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Field Service",
+    "area": "service",
+    "feature_count": 20,
+    "module_count": 9
+  },
+  "summary": "Field Service 25D What's New: 20 features across 9 modules. 12 require opt-in/setup.",
+  "keywords": [
+    "Field Service",
+    "CX",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "APIs",
+    "Administration",
+    "Android and iOS Applications",
+    "Collaboration"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "APIs",
+      "module": "APIs",
+      "severity": "Low",
+      "severity_justification": "5 features, 3 require opt-in.",
+      "impact_description": "5 new features in APIs.",
+      "affected_features": [
+        "Optimized Event Generation for Indirect Activity Updates",
+        "Resource Preferences Handling in Direct Assignment",
+        "Role-Based Access to Field Service Booking APIs",
+        "Bulk Inventory Upload - Additional Key to Identify Serialised Inventory",
+        "Retrieve Fields Needed for Booking"
+      ],
+      "key_changes": [
+        "Optimized Event Generation for Indirect Activity Updates",
+        "Resource Preferences Handling in Direct Assignment",
+        "Role-Based Access to Field Service Booking APIs",
+        "Bulk Inventory Upload - Additional Key to Identify Serialised Inventory",
+        "Retrieve Fields Needed for Booking"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Administration",
+      "module": "Administration",
+      "severity": "High",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Administration.",
+      "affected_features": [
+        "User Types Management Simplified"
+      ],
+      "key_changes": [
+        "User Types Management Simplified"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Android and iOS Applications",
+      "module": "Android and iOS Applications",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Android and iOS Applications.",
+      "affected_features": [
+        "iOS Voice Command Collaboration"
+      ],
+      "key_changes": [
+        "iOS Voice Command Collaboration"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Collaboration",
+      "module": "Collaboration",
+      "severity": "High",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Collaboration.",
+      "affected_features": [
+        "Enhanced Collaboration Group Management",
+        "Initiate Chat with Visible Resources",
+        "Enhanced Group Messaging Experience"
+      ],
+      "key_changes": [
+        "Enhanced Collaboration Group Management",
+        "Initiate Chat with Visible Resources",
+        "Enhanced Group Messaging Experience"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Core Application",
+      "module": "Core Application",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Core Application.",
+      "affected_features": [
+        "Assignment Assistant Segment Mover",
+        "Assignment Assistant Enablement & Overnight Scheduling"
+      ],
+      "key_changes": [
+        "Assignment Assistant Segment Mover",
+        "Assignment Assistant Enablement & Overnight Scheduling"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Integration",
+      "module": "Integration",
+      "severity": "High",
+      "severity_justification": "4 features, 3 require opt-in.",
+      "impact_description": "4 new features in Integration.",
+      "affected_features": [
+        "Enhanced HCM Accelerator for Oracle Fusion Field Service",
+        "Native interaction between Fusion Field Service and Fusion Project Management",
+        "Unified Workflows Across Fusion Field Service and Fusion Service",
+        "Enhanced Maintenance Cloud Accelerator for Oracle Fusion Field Service"
+      ],
+      "key_changes": [
+        "Enhanced HCM Accelerator for Oracle Fusion Field Service",
+        "Native interaction between Fusion Field Service and Fusion Project Management",
+        "Unified Workflows Across Fusion Field Service and Fusion Service",
+        "Enhanced Maintenance Cloud Accelerator for Oracle Fusion Field Service"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Routing",
+      "module": "Routing",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Routing.",
+      "affected_features": [
+        "Continuous Routing Consolidated Reporting and Overnight Scheduling",
+        "Routing Configuration Simplification"
+      ],
+      "key_changes": [
+        "Continuous Routing Consolidated Reporting and Overnight Scheduling",
+        "Routing Configuration Simplification"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Service Logistics",
+      "module": "Service Logistics",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Service Logistics.",
+      "affected_features": [
+        "Enable Native Integration of Debriefing in Fusion Field Service with Service Logistics"
+      ],
+      "key_changes": [
+        "Enable Native Integration of Debriefing in Fusion Field Service with Service Logistics"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "APIs",
+    "Administration",
+    "Android and iOS Applications",
+    "Collaboration",
+    "Core Application",
+    "Integration",
+    "Routing",
+    "Service Logistics"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review APIs changes and run regression tests.",
+    "Review Administration changes and run regression tests.",
+    "Review Android and iOS Applications changes and run regression tests.",
+    "Review Collaboration changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Field Service 25D delivers 20 new features and enhancements across 9 functional areas. AI-driven features: 1. Features requiring opt-in or setup: 12.",
+  "ai_capabilities": [
+    "Enhanced Maintenance Cloud Accelerator for Oracle Fusion Field Service"
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "kb_id": "8f00fdca-4d39-432d-9b17-50bc6b8f30b0",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:26:01.723391+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:26:01.723418+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Lifecycle Management",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Product Lifecycle Management \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Product Lifecycle Management \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "administer",
+    "auto",
+    "l3_gap_closure",
+    "manage",
+    "management",
+    "product",
+    "product lifecycle management"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Product Lifecycle Management \u2014 Coverage Gap Closure",
+    "module": "Product Lifecycle Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Product Management > Manage Product Portfolio > Manage Product Portfolio Strategy"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Product Management > Manage Product Portfolio > Manage Product Portfolio"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Product Management > Administer Product Master Data > Manage Master Data"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Product Management > Administer Product Master Data > Manage Reference Data"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Product Management > Administer Product Master Data > Manage Product Data Tools"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Product Management > Manage Product Innovation > Manage Product Ideas"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Product Management > Manage Product Innovation > Manage Product Concepts and Proposals"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Product Management > Manage Product Innovation > Manage Product Requirements"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Product Management > Manage Product Development > Manage Development Items"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Product Management > Manage Product Development > Manage Third Party Collaboration"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create New Product Concept and Proposal",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned to Business Analyst role with Product Management access",
+        "Product categories and Business Units are defined in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: analyst_user, Password: Password123!",
+          "expected_result": "User is authenticated and redirected to home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Product Concepts and Proposals page",
+          "navigation_path": "Navigator > Product Management > Manage Product Innovation > Manage Product Concepts and Proposals",
+          "ui_element": "Menu items",
+          "test_data": "",
+          "expected_result": "Manage Product Concepts and Proposals landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new concept",
+          "navigation_path": "Navigator > Product Management > Manage Product Innovation > Manage Product Concepts and Proposals > Create Button",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "New Product Concept entry form is opened"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required concept details",
+          "navigation_path": "Create Product Concept Form",
+          "ui_element": "Concept Name field, Category dropdown, Business Unit dropdown, Description textarea, Estimated Launch Date picker",
+          "test_data": "Concept Name: EcoSmart Water Bottle, Category: Packaging, Business Unit: Consumer Goods, Description: A recyclable smart water bottle with tracking, Estimated Launch Date: 2025-06-01",
+          "expected_result": "All fields accept the input and validation passes"
+        },
+        {
+          "step_no": 5,
+          "action": "Attach supporting document",
+          "navigation_path": "Create Product Concept Form > Attachments section",
+          "ui_element": "Attach File button",
+          "test_data": "File: EcoSmart_Proposal.pdf (PDF, <2MB)",
+          "expected_result": "File is uploaded and listed under attachments"
+        },
+        {
+          "step_no": 6,
+          "action": "Submit the concept for review",
+          "navigation_path": "Create Product Concept Form",
+          "ui_element": "Submit for Review button",
+          "test_data": "",
+          "expected_result": "System displays confirmation message 'Product concept submitted successfully' and returns to concepts list"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the newly created concept appears in the list with correct status",
+          "navigation_path": "Navigator > Product Management > Manage Product Innovation > Manage Product Concepts and Proposals > Concepts List",
+          "ui_element": "Concepts table row",
+          "test_data": "Search term: EcoSmart Water Bottle",
+          "expected_result": "Row displays Concept Name 'EcoSmart Water Bottle' with Status 'Submitted'"
+        }
+      ],
+      "expected_final_outcome": "A new product concept 'EcoSmart Water Bottle' is created, attached with supporting document, submitted for review, and appears in the concepts list with status 'Submitted'",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Product Management > Manage Product Innovation > Manage Product Concepts and Proposals",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Innovation > Manage Product Concepts and Proposals"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

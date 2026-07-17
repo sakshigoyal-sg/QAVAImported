@@ -1,0 +1,35 @@
+{
+  "kb_id": "1bc37f28-1b25-4eec-8aa9-53b221f77456",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:42:52.440820+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:42:52.440820+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Journeys",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faijh",
+    "guide_title": "Implementing and Using Journeys",
+    "chapter_title": "Journey Lookups",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/journey-lookups.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "checklist lookups",
+    "faijh",
+    "hcm",
+    "journeys",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Journeys: Implementing and Using Journeys. Chapter: Journey Lookups. Sections: Checklist Lookups. This topic identifies lookups related to onboarding and have user or extensible configuration levels. Review these lookups, and update them as appropriate to suit your requirements. You review lookups using the Checklist Lookups task in the Setup and Maintenance work area. Checklist Lookups Here's a list of checklists lookups you can use: Lookup type Description Configuration Level CHECKLIST_CATEGORY Categories of checklists, such as on boarding and off boarding. Extensible (not in use) ORA_PER_CHK_SUB_CATEGORY Sub category of a checklist. Extensible (not in use) ORA_PER_CHK_TASK_ACTION_LIST Supported application task list for a checklist task. Extensible (not in use) ORA_PER_CHK_TASK_CATEGORY Category of task in the task library. Extensible ORA_PER_ONB_CONTACT_TITLE Title of the onboarding sponsor. Extensible ORA_PER_ONB_CONTENT_CATEGORY Content category indicates the onboarding event. Extensible ORA_CHK_SURVEY_CATEGORIES Types of survey categories. Extensible",
+  "chapter_title": "Journey Lookups",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/journey-lookups.html",
+  "guide_title": "Implementing and Using Journeys",
+  "product": "Journeys",
+  "pillar": "HCM"
+}

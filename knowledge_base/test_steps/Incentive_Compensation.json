@@ -1,0 +1,1344 @@
+{
+  "[25C] Incentive Compensation — Create expressions using Generative AI": {
+    "tc_name": "[25C] Incentive Compensation — Create expressions using Generative AI",
+    "module": "Incentive Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create expressions using Generative AI are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Incentive Compensation",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create expressions using Generative AI settings as per 26B specifications",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Create expressions using Generative AI configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create expressions using Generative AI details are saved correctly",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All entered data is displayed accurately; Create expressions using Generative AI is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create expressions using Generative AI' workflow in Incentive Compensation as per specification."
+  },
+  "[25C] Incentive Compensation — Redwood Compensation Administration": {
+    "tc_name": "[25C] Incentive Compensation — Redwood Compensation Administration",
+    "module": "Incentive Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Compensation Administration are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Incentive Compensation",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood Compensation Administration settings as per 26B specifications",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Redwood Compensation Administration configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood Compensation Administration details are saved correctly",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All entered data is displayed accurately; Redwood Compensation Administration is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Compensation Administration' workflow in Incentive Compensation as per specification."
+  },
+  "[25C] Incentive Compensation — Upload participant paysheets to payment batch in bulk": {
+    "tc_name": "[25C] Incentive Compensation — Upload participant paysheets to payment batch in bulk",
+    "module": "Incentive Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Upload participant paysheets to payment batch in bulk are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Incentive Compensation",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Upload participant paysheets to payment batch in bulk test",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Upload participant paysheets to payment batch in bulk action",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Upload participant paysheets to payment batch in bulk process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Upload participant paysheets to payment batch in bulk result in the system",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "System reflects the Upload participant paysheets to payment batch in bulk changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Upload participant paysheets to payment batch in bulk' workflow in Incentive Compensation as per specification."
+  },
+  "[25C] Incentive Compensation — Use Generative AI to explain compensation plans": {
+    "tc_name": "[25C] Incentive Compensation — Use Generative AI to explain compensation plans",
+    "module": "Incentive Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Use Generative AI to explain compensation plans are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Incentive Compensation",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Use Generative AI to explain compensation plans",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Use Generative AI to explain compensation plans process/flow",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Use Generative AI to explain compensation plans process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Incentive Compensation > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Use Generative AI to explain compensation plans output and downstream data",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Use Generative AI to explain compensation plans has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use Generative AI to explain compensation plans' workflow in Incentive Compensation as per specification."
+  },
+  "[25D] Incentive Compensation — Create Compensation Plans Using Redwood Compensation Administration": {
+    "tc_name": "[25D] Incentive Compensation — Create Compensation Plans Using Redwood Compensation Administration",
+    "module": "Incentive Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create Compensation Plans Using Redwood Compensation Administration are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Incentive Compensation",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create Compensation Plans Using Redwood Compensation Administration settings as per 26B specifications",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Create Compensation Plans Using Redwood Compensation Administration configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create Compensation Plans Using Redwood Compensation Administration details are saved correctly",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All entered data is displayed accurately; Create Compensation Plans Using Redwood Compensation Administration is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create Compensation Plans Using Redwood Compensation Administration' workflow in Incentive Compensation as per specification."
+  },
+  "[25D] Incentive Compensation — Create Rate Tables using Generative AI": {
+    "tc_name": "[25D] Incentive Compensation — Create Rate Tables using Generative AI",
+    "module": "Incentive Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create Rate Tables using Generative AI are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Incentive Compensation",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create Rate Tables using Generative AI settings as per 26B specifications",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Create Rate Tables using Generative AI configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create Rate Tables using Generative AI details are saved correctly",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All entered data is displayed accurately; Create Rate Tables using Generative AI is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create Rate Tables using Generative AI' workflow in Incentive Compensation as per specification."
+  },
+  "[25D] Incentive Compensation — Incentive Administration Assistant": {
+    "tc_name": "[25D] Incentive Compensation — Incentive Administration Assistant",
+    "module": "Incentive Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Incentive Administration Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Incentive Compensation",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Incentive Administration Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Administration Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Incentive Administration Assistant details are saved correctly",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All entered data is displayed accurately; Incentive Administration Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Incentive Administration Assistant' workflow in Incentive Compensation as per specification."
+  },
+  "[25D] Incentive Compensation — Incentive Payee Advisor": {
+    "tc_name": "[25D] Incentive Compensation — Incentive Payee Advisor",
+    "module": "Incentive Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Incentive Payee Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Incentive Compensation",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Incentive Payee Advisor settings as per 26B specifications",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Payee Advisor configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Incentive Payee Advisor details are saved correctly",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All entered data is displayed accurately; Incentive Payee Advisor is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Incentive Payee Advisor' workflow in Incentive Compensation as per specification."
+  },
+  "[26A] Incentive Compensation — Calculate Specific Participants within a Pay Group or Compensation Plan.": {
+    "tc_name": "[26A] Incentive Compensation — Calculate Specific Participants within a Pay Group or Compensation Plan.",
+    "module": "Incentive Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Calculate Specific Participants within a Pay Group or Compensation Plan. are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Incentive Compensation",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Calculate Specific Participants within a Pay Group or Compensation Plan.",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Calculate Specific Participants within a Pay Group or Compensation Plan. process/flow",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Calculate Specific Participants within a Pay Group or Compensation Plan. process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Incentive Compensation > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Calculate Specific Participants within a Pay Group or Compensation Plan. output and downstream data",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Calculate Specific Participants within a Pay Group or Compensation Plan. has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Calculate Specific Participants within a Pay Group or Compensation Plan.' workflow in Incentive Compensation as per specification."
+  },
+  "[26A] Incentive Compensation — Incentive Compensation Credits Investigation Advisor": {
+    "tc_name": "[26A] Incentive Compensation — Incentive Compensation Credits Investigation Advisor",
+    "module": "Incentive Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Incentive Compensation Credits Investigation Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Incentive Compensation",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Incentive Compensation Credits Investigation Advisor field with the new value: Test Record 26B",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation Credits Investigation Advisor is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Incentive Compensation Credits Investigation Advisor' workflow in Incentive Compensation as per specification."
+  },
+  "[26A] Incentive Compensation — Incentive Dispute Research Assistant": {
+    "tc_name": "[26A] Incentive Compensation — Incentive Dispute Research Assistant",
+    "module": "Incentive Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Incentive Dispute Research Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Incentive Compensation",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Incentive Dispute Research Assistant",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Incentive Dispute Research Assistant information is complete and accurate",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All Incentive Dispute Research Assistant data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Incentive Dispute Research Assistant' workflow in Incentive Compensation as per specification."
+  },
+  "[26A] Incentive Compensation — Incentive Process Submitter Assistant": {
+    "tc_name": "[26A] Incentive Compensation — Incentive Process Submitter Assistant",
+    "module": "Incentive Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Incentive Process Submitter Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Incentive Compensation",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Incentive Process Submitter Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Process Submitter Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Incentive Process Submitter Assistant details are saved correctly",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All entered data is displayed accurately; Incentive Process Submitter Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Incentive Process Submitter Assistant' workflow in Incentive Compensation as per specification."
+  },
+  "[26B] Incentive Compensation — Assign Participants to Plans Conversationally": {
+    "tc_name": "[26B] Incentive Compensation — Assign Participants to Plans Conversationally",
+    "module": "Incentive Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Assign Participants to Plans Conversationally are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Incentive Compensation",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Assign Participants to Plans Conversationally settings as per 26B specifications",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Assign Participants to Plans Conversationally configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Assign Participants to Plans Conversationally details are saved correctly",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All entered data is displayed accurately; Assign Participants to Plans Conversationally is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Assign Participants to Plans Conversationally' workflow in Incentive Compensation as per specification."
+  },
+  "[26B] Incentive Compensation — Get Plan Insights for Administrator": {
+    "tc_name": "[26B] Incentive Compensation — Get Plan Insights for Administrator",
+    "module": "Incentive Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Get Plan Insights for Administrator are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Incentive Compensation",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Get Plan Insights for Administrator settings as per 26B specifications",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Get Plan Insights for Administrator configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Get Plan Insights for Administrator details are saved correctly",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All entered data is displayed accurately; Get Plan Insights for Administrator is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Get Plan Insights for Administrator' workflow in Incentive Compensation as per specification."
+  },
+  "[26B] Incentive Compensation — Payee Incentive Advisor & Coach": {
+    "tc_name": "[26B] Incentive Compensation — Payee Incentive Advisor & Coach",
+    "module": "Incentive Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Payee Incentive Advisor & Coach are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Incentive Compensation",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Payee Incentive Advisor & Coach settings as per 26B specifications",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Payee Incentive Advisor & Coach configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Payee Incentive Advisor & Coach details are saved correctly",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All entered data is displayed accurately; Payee Incentive Advisor & Coach is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Payee Incentive Advisor & Coach' workflow in Incentive Compensation as per specification."
+  },
+  "[26B] Incentive Compensation — Retire Old Rule Hierarchies": {
+    "tc_name": "[26B] Incentive Compensation — Retire Old Rule Hierarchies",
+    "module": "Incentive Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Retire Old Rule Hierarchies are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Incentive Compensation",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Retire Old Rule Hierarchies settings as per 26B specifications",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Retire Old Rule Hierarchies configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Retire Old Rule Hierarchies details are saved correctly",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All entered data is displayed accurately; Retire Old Rule Hierarchies is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Retire Old Rule Hierarchies' workflow in Incentive Compensation as per specification."
+  },
+  "[26C] Incentive Compensation — An AI Agent for Multiplan Migration": {
+    "tc_name": "[26C] Incentive Compensation — An AI Agent for Multiplan Migration",
+    "module": "Incentive Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for An AI Agent for Multiplan Migration are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Incentive Compensation",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the An AI Agent for Multiplan Migration settings as per 26B specifications",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The An AI Agent for Multiplan Migration configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all An AI Agent for Multiplan Migration details are saved correctly",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All entered data is displayed accurately; An AI Agent for Multiplan Migration is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'An AI Agent for Multiplan Migration' workflow in Incentive Compensation as per specification."
+  },
+  "[26C] Incentive Compensation — Estimate Compensation Conversationally using AI Agent": {
+    "tc_name": "[26C] Incentive Compensation — Estimate Compensation Conversationally using AI Agent",
+    "module": "Incentive Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Estimate Compensation Conversationally using AI Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Incentive Compensation",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Estimate Compensation Conversationally using AI Agent settings as per 26B specifications",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Estimate Compensation Conversationally using AI Agent configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Estimate Compensation Conversationally using AI Agent details are saved correctly",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All entered data is displayed accurately; Estimate Compensation Conversationally using AI Agent is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Estimate Compensation Conversationally using AI Agent' workflow in Incentive Compensation as per specification."
+  },
+  "[26C] Incentive Compensation — Maintain Credit and Rollup Rule Assignments using AI Agent": {
+    "tc_name": "[26C] Incentive Compensation — Maintain Credit and Rollup Rule Assignments using AI Agent",
+    "module": "Incentive Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Maintain Credit and Rollup Rule Assignments using AI Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Incentive Compensation",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Maintain Credit and Rollup Rule Assignments using AI Agent field with the new value: Test Record 26B",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Maintain Credit and Rollup Rule Assignments using AI Agent is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Maintain Credit and Rollup Rule Assignments using AI Agent' workflow in Incentive Compensation as per specification."
+  },
+  "[26C] Incentive Compensation — Summarize Earnings Tables": {
+    "tc_name": "[26C] Incentive Compensation — Summarize Earnings Tables",
+    "module": "Incentive Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Summarize Earnings Tables are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Incentive Compensation",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Incentive Compensation page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Summarize Earnings Tables settings as per 26B specifications",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The Summarize Earnings Tables configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Summarize Earnings Tables details are saved correctly",
+        "navigation": "Navigator > Incentive Compensation",
+        "expected_result": "All entered data is displayed accurately; Summarize Earnings Tables is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Summarize Earnings Tables' workflow in Incentive Compensation as per specification."
+  }
+}

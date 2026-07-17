@@ -1,0 +1,176 @@
+{
+  "kb_id": "480dc7f0-75fe-4165-81a3-c38bdeff433e",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:35:19.813910+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:35:19.813984+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Source to Pay",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Source to Pay \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Source to Pay \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "cards",
+    "invoices",
+    "l3_gap_closure",
+    "manage",
+    "payables",
+    "payments",
+    "procurement",
+    "purchasing",
+    "source to pay"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Source to Pay \u2014 Coverage Gap Closure",
+    "module": "Source to Pay",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Purchasing > Manage Procurement Cards > Verify Procurement Card Transactions"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Purchasing > Manage Procurement Cards > Process Procurement Card Transactions"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Payables > Manage Invoices > Submit Invoices"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Payables > Manage Invoices > Receive and Process Invoices"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Payables > Manage Invoices > Audit Invoices"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Payables > Manage Invoices > Approve Invoices"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Payables > Manage Invoices > Record Accounting for Invoices"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Payables > Manage Invoices > Process Invoices for Rebate Claims"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Payables > Manage Payments > Prepare and Record Payments"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Payables > Manage Payments > Process Payment Files"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Approve a Pending Invoice in Payables",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the role 'Procurement Super User' and login credentials",
+        "An invoice exists in Payables with status 'Approved' and is assigned to the logged\u2011in user\u2019s task queue"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: test.user@company.com, password: ********",
+          "expected_result": "User is authenticated and redirected to the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Payables work area",
+          "navigation_path": "Navigator > Payables > Payables",
+          "ui_element": "Payables work area tile",
+          "test_data": "",
+          "expected_result": "Payables landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to the 'Approve Invoices' task page",
+          "navigation_path": "Navigator > Payables > Tasks > Approve Invoices",
+          "ui_element": "Approve Invoices link",
+          "test_data": "",
+          "expected_result": "Approve Invoices list page is displayed with a search bar"
+        },
+        {
+          "step_no": 4,
+          "action": "Search for the pending invoice",
+          "navigation_path": "Navigator > Payables > Tasks > Approve Invoices",
+          "ui_element": "Search field, Search button",
+          "test_data": "Invoice Number: INV123456",
+          "expected_result": "Invoice INV123456 appears in the results with status 'Approved' and action column showing 'Approve'"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the invoice row",
+          "navigation_path": "Navigator > Payables > Tasks > Approve Invoices",
+          "ui_element": "Invoice row checkbox",
+          "test_data": "",
+          "expected_result": "Checkbox is selected and the toolbar becomes active"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Approve' button on the toolbar",
+          "navigation_path": "Navigator > Payables > Tasks > Approve Invoices",
+          "ui_element": "Approve button (toolbar)",
+          "test_data": "",
+          "expected_result": "Approve Invoice dialog opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter approval comments (optional) and confirm approval",
+          "navigation_path": "Navigator > Payables > Tasks > Approve Invoices",
+          "ui_element": "Comments text area, OK button",
+          "test_data": "Comments: Approved for payment",
+          "expected_result": "Dialog closes and a processing message appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Refresh the invoice list and verify status change",
+          "navigation_path": "Navigator > Payables > Tasks > Approve Invoices",
+          "ui_element": "Refresh button",
+          "test_data": "",
+          "expected_result": "Invoice INV123456 now shows status 'Approved \u2013 Completed' (or 'Approved') indicating successful approval"
+        }
+      ],
+      "expected_final_outcome": "The selected invoice is approved successfully and its status is updated to reflect the approval, making it available for subsequent payment processing",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Payables > Manage Invoices > Approve Invoices",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Invoices > Approve Invoices"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

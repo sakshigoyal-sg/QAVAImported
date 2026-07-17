@@ -323,5 +323,10 @@
       ]
     }
   ],
-  "executive_summary": "Oracle Fusion Cloud release 26A introduces significant changes across all pillars, with a high overall risk rating due to the adoption of Redwood experience and changes to accounting rules. The top three concerns are the updates to AME rules, profile options, and BIP report templates. Immediate actions are required to review the Redwood experience, update AME rules, and review profile options. The estimated total testing effort is high, and a go/no-go recommendation is contingent on the successful completion of these actions. The release requires careful planning and execution to ensure a successful upgrade."
+  "executive_summary": "Oracle Fusion Cloud release 26A introduces significant changes across all pillars, with a high overall risk rating due to the adoption of Redwood experience and changes to accounting rules. The top three concerns are the updates to AME rules, profile options, and BIP report templates. Immediate actions are required to review the Redwood experience, update AME rules, and review profile options. The estimated total testing effort is high, and a go/no-go recommendation is contingent on the successful completion of these actions. The release requires careful planning and execution to ensure a successful upgrade.",
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-28T06:38:00.269024+00:00",
+  "usage_count": 0
 }

@@ -1,0 +1,185 @@
+{
+  "kb_id": "f1792f1f-1ad9-4020-abb9-5e7097a2c0e3",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:40:36.448603+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:40:36.448624+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Target to Lead",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Target to Lead \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "campaigns",
+    "define",
+    "develop",
+    "l3_gap_closure",
+    "marketing",
+    "strategy,",
+    "tactical",
+    "target to lead"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure",
+    "module": "Target to Lead",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Strategy"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Enterprise Contact Strategy"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define High-Level Objectives and Initiatives and Establish Budgets"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Plans"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Partner Business Plans"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Plan and Source Marketing Collateral"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define End-to-End Customer Experience Strategy"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Advertising Strategy"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Marketing > Develop Tactical Campaigns > Define Communication Strategy"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Marketing > Develop Tactical Campaigns > Approve Marketing Content"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Approve Marketing Collateral Plan",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Marketing Manager role assigned",
+        "Budget for FY2026 allocated in Marketing Budget (minimum $10,000)",
+        "Supplier catalog containing at least one approved supplier for printed collateral is loaded",
+        "Browser cache cleared"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "username: marketing_mgr; password: *****",
+          "expected_result": "User is authenticated and lands on the home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Collateral Planning work area",
+          "navigation_path": "Navigator > Marketing > Define Marketing Strategy, Plan and Budget > Plan and Source Marketing Collateral",
+          "ui_element": "Plan and Source Marketing Collateral link",
+          "test_data": "",
+          "expected_result": "The 'Plan and Source Marketing Collateral' page is displayed with a list of existing plans and a 'Create Collateral Plan' button"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create Collateral Plan' button",
+          "navigation_path": "Navigator > Marketing > Define Marketing Strategy, Plan and Budget > Plan and Source Marketing Collateral",
+          "ui_element": "Create Collateral Plan button",
+          "test_data": "",
+          "expected_result": "The 'Create Collateral Plan' dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter mandatory plan details",
+          "navigation_path": "Create Collateral Plan Dialog",
+          "ui_element": "Plan Name field, Description field, Fiscal Year dropdown, Budget Amount field",
+          "test_data": "Plan Name: Q3 Brochure Launch; Description: Quarterly brochure for product XYZ; Fiscal Year: FY2026; Budget Amount: 8000",
+          "expected_result": "All entered values are accepted and displayed in their respective fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Add a new collateral item",
+          "navigation_path": "Create Collateral Plan Dialog > Collateral Items tab",
+          "ui_element": "Add Item button, Item Type dropdown, Item Name field, Quantity field, Unit Cost field, Upload File button",
+          "test_data": "Item Type: Printed Brochure; Item Name: XYZ Brochure Q3; Quantity: 5000; Unit Cost: 1.20; Upload File: brochure_design.pdf",
+          "expected_result": "Item appears in the Collateral Items grid with calculated total cost (Quantity \u00d7 Unit Cost) = $6,000"
+        },
+        {
+          "step_no": 6,
+          "action": "Select a supplier for the item",
+          "navigation_path": "Create Collateral Plan Dialog > Collateral Items grid > Select Supplier action",
+          "ui_element": "Supplier search box, Supplier result list, Choose button",
+          "test_data": "Supplier search: 'PrintCo'; selected supplier: PrintCo Ltd.",
+          "expected_result": "Supplier PrintCo Ltd. is linked to the collateral item and displayed in the Supplier column"
+        },
+        {
+          "step_no": 7,
+          "action": "Submit the collateral plan for approval",
+          "navigation_path": "Create Collateral Plan Dialog",
+          "ui_element": "Submit for Approval button",
+          "test_data": "",
+          "expected_result": "A confirmation message 'Collateral plan submitted for approval' appears and the plan status changes to 'Pending Approval'"
+        },
+        {
+          "step_no": 8,
+          "action": "Log out and log in as Marketing Approver to approve the plan",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign Out link, Username field, Password field, Sign In button",
+          "test_data": "username: marketing_approver; password: *****",
+          "expected_result": "Approver lands on the home page"
+        },
+        {
+          "step_no": 9,
+          "action": "Navigate to pending collateral plans and approve",
+          "navigation_path": "Navigator > Marketing > Define Marketing Strategy, Plan and Budget > Plan and Source Marketing Collateral > Pending Approvals",
+          "ui_element": "Pending Approvals list, Approve button",
+          "test_data": "",
+          "expected_result": "The selected collateral plan status changes to 'Approved' and a notification 'Plan approved successfully' is shown"
+        }
+      ],
+      "expected_final_outcome": "A marketing collateral plan is created, linked to a supplier, submitted, and approved, with the final plan status set to 'Approved' and total cost remaining within the allocated budget",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Plan and Source Marketing Collateral",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Plan and Source Marketing Collateral"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "kb_id": "339f89f3",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:47:01.432267+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Digital Customer Service",
+    "area": "service",
+    "feature_count": 2,
+    "module_count": 1
+  },
+  "summary": "Digital Customer Service 26B What's New: 2 features across 1 modules. 2 require opt-in/setup.",
+  "keywords": [
+    "Digital Customer Service",
+    "CX",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "Digital Customer Service"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Digital Customer Service",
+      "module": "Digital Customer Service",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Digital Customer Service.",
+      "affected_features": [
+        "Support for AI Agent Service Survey for DCS Portal",
+        "Support for AI Agent Service Survey for Embedded Service Chat"
+      ],
+      "key_changes": [
+        "Support for AI Agent Service Survey for DCS Portal",
+        "Support for AI Agent Service Survey for Embedded Service Chat"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Digital Customer Service"
+  ],
+  "recommended_actions": [
+    "Review Digital Customer Service changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Digital Customer Service 26B delivers 2 new features and enhancements across 1 functional areas. AI-driven features: 2. Features requiring opt-in or setup: 2.",
+  "ai_capabilities": [
+    "Support for AI Agent Service Survey for DCS Portal",
+    "Support for AI Agent Service Survey for Embedded Service Chat"
+  ]
+}

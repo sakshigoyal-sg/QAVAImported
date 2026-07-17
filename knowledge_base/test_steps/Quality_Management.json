@@ -1,0 +1,470 @@
+{
+  "[25C] Quality Management — AI Agent: Quality Inspection Standards Advisor": {
+    "tc_name": "[25C] Quality Management — AI Agent: Quality Inspection Standards Advisor",
+    "module": "Quality Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Quality Inspector' role with appropriate privileges",
+      "Master data is available: Inspection Plan, Item",
+      "Required setups for AI Agent: Quality Inspection Standards Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Quality Inspector",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Quality Results",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "The Quality Results page opens with the list of quality results"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new quality result",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "Create Quality Result dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Inspection Plan: Incoming Material Inspection, Item: AS54888, Lot Number: LOT-26B-001, Result: Pass",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Quality Inspection Standards Advisor settings as per 26B specifications",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "The AI Agent: Quality Inspection Standards Advisor configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "Success confirmation message appears: 'Quality Result created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created quality result in the list",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "The quality result appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the quality result and verify all AI Agent: Quality Inspection Standards Advisor details are saved correctly",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Quality Inspection Standards Advisor is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Inspection Plan": "Incoming Material Inspection",
+      "Item": "AS54888",
+      "Lot Number": "LOT-26B-001",
+      "Result": "Pass",
+      "Inspector": "Quality Inspector"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Quality Inspection Standards Advisor' workflow in Quality Management as per specification."
+  },
+  "[25C] Quality Management — Redwood: Define Additional Fields for Data Entry while Performing an Inspection": {
+    "tc_name": "[25C] Quality Management — Redwood: Define Additional Fields for Data Entry while Performing an Inspection",
+    "module": "Quality Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Quality Inspector' role with appropriate privileges",
+      "Master data is available: Inspection Plan, Item",
+      "Required setups for Redwood: Define Additional Fields for Data Entry while Performing an Inspection are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Quality Inspector",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Quality Results",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "The Quality Results page opens with the list of quality results"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new quality result",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "Create Quality Result dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Inspection Plan: Incoming Material Inspection, Item: AS54888, Lot Number: LOT-26B-001, Result: Pass",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Define Additional Fields for Data Entry while Performing an Inspection settings as per 26B specifications",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "The Redwood: Define Additional Fields for Data Entry while Performing an Inspection configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "Success confirmation message appears: 'Quality Result created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created quality result in the list",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "The quality result appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the quality result and verify all Redwood: Define Additional Fields for Data Entry while Performing an Inspection details are saved correctly",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "All entered data is displayed accurately; Redwood: Define Additional Fields for Data Entry while Performing an Inspection is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Inspection Plan": "Incoming Material Inspection",
+      "Item": "AS54888",
+      "Lot Number": "LOT-26B-001",
+      "Result": "Pass",
+      "Inspector": "Quality Inspector"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Define Additional Fields for Data Entry while Performing an Inspection' workflow in Quality Management as per specification."
+  },
+  "[25D] Quality Management — Redwood: Inspect Received Goods Using Industrial Handheld Devices": {
+    "tc_name": "[25D] Quality Management — Redwood: Inspect Received Goods Using Industrial Handheld Devices",
+    "module": "Quality Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Quality Inspector' role with appropriate privileges",
+      "Master data is available: Inspection Plan, Item",
+      "Required setups for Redwood: Inspect Received Goods Using Industrial Handheld Devices are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Quality Inspector",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Quality",
+        "navigation": "Navigator > Manufacturing > Quality",
+        "expected_result": "The Quality page opens with the list of quality results"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the source document (PO/Order) to Receive",
+        "navigation": "Navigator > Manufacturing > Quality",
+        "expected_result": "Source document is found with eligible lines"
+      },
+      {
+        "step_no": 4,
+        "action": "Select the lines and click 'Receive'",
+        "navigation": "Navigator > Manufacturing > Quality",
+        "expected_result": "Receive page opens showing the eligible lines"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required details: Inspection Plan: Incoming Material Inspection, Item: AS54888, Lot Number: LOT-26B-001",
+        "navigation": "Navigator > Manufacturing > Quality",
+        "expected_result": "All details are entered without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Review the Redwood: Inspect Received Goods Using Industrial Handheld Devices settings and click 'Confirm' or 'Submit'",
+        "navigation": "Navigator > Manufacturing > Quality",
+        "expected_result": "Success message: 'Receive completed successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify inventory/fulfillment balances are updated",
+        "navigation": "Navigator > Manufacturing > Quality",
+        "expected_result": "Quantities and statuses are updated correctly; Redwood: Inspect Received Goods Using Industrial Handheld Devices is reflected"
+      }
+    ],
+    "test_data": {
+      "Inspection Plan": "Incoming Material Inspection",
+      "Item": "AS54888",
+      "Lot Number": "LOT-26B-001",
+      "Result": "Pass",
+      "Inspector": "Quality Inspector"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Inspect Received Goods Using Industrial Handheld Devices' workflow in Quality Management as per specification."
+  },
+  "[25D] Quality Management — Redwood: Use Electronic Records and Electronic Signatures When Reporting Quality Inspection Results": {
+    "tc_name": "[25D] Quality Management — Redwood: Use Electronic Records and Electronic Signatures When Reporting Quality Inspection Results",
+    "module": "Quality Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Quality Inspector' role with appropriate privileges",
+      "Master data is available: Inspection Plan, Item",
+      "Required setups for Redwood: Use Electronic Records and Electronic Signatures When Reporting Quality Inspection Results are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Quality Inspector",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Quality Results",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "The Quality Results page opens with the list of quality results"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new quality result",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "Create Quality Result dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Inspection Plan: Incoming Material Inspection, Item: AS54888, Lot Number: LOT-26B-001, Result: Pass",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Use Electronic Records and Electronic Signatures When Reporting Quality Inspection Results settings as per 26B specifications",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "The Redwood: Use Electronic Records and Electronic Signatures When Reporting Quality Inspection Results configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "Success confirmation message appears: 'Quality Result created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created quality result in the list",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "The quality result appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the quality result and verify all Redwood: Use Electronic Records and Electronic Signatures When Reporting Quality Inspection Results details are saved correctly",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "All entered data is displayed accurately; Redwood: Use Electronic Records and Electronic Signatures When Reporting Quality Inspection Results is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Inspection Plan": "Incoming Material Inspection",
+      "Item": "AS54888",
+      "Lot Number": "LOT-26B-001",
+      "Result": "Pass",
+      "Inspector": "Quality Inspector"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use Electronic Records and Electronic Signatures When Reporting Quality Inspection Results' workflow in Quality Management as per specification."
+  },
+  "[25D] Quality Management — Redwood: Use Global Search on the Quality Management Landing Page": {
+    "tc_name": "[25D] Quality Management — Redwood: Use Global Search on the Quality Management Landing Page",
+    "module": "Quality Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Quality Inspector' role with appropriate privileges",
+      "Master data is available: Inspection Plan, Item",
+      "Required setups for Redwood: Use Global Search on the Quality Management Landing Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Quality Inspector",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Quality",
+        "navigation": "Navigator > Manufacturing > Quality",
+        "expected_result": "The Quality page opens with the list of quality results"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: Use Global Search on the Quality Management Landing Page",
+        "navigation": "Navigator > Manufacturing > Quality",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Inspection Plan = 'Incoming Material Inspection'",
+        "navigation": "Navigator > Manufacturing > Quality",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Manufacturing > Quality",
+        "expected_result": "The quality result details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: Use Global Search on the Quality Management Landing Page information is complete and accurate",
+        "navigation": "Navigator > Manufacturing > Quality",
+        "expected_result": "All Redwood: Use Global Search on the Quality Management Landing Page data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Inspection Plan": "Incoming Material Inspection",
+      "Item": "AS54888",
+      "Lot Number": "LOT-26B-001",
+      "Result": "Pass",
+      "Inspector": "Quality Inspector"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use Global Search on the Quality Management Landing Page' workflow in Quality Management as per specification."
+  },
+  "[26A] Quality Management — Define and Run Zero Acceptance Sampling": {
+    "tc_name": "[26A] Quality Management — Define and Run Zero Acceptance Sampling",
+    "module": "Quality Management",
+    "release": "26B",
+    "scenario_type": "boundary",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Quality Inspector' role with appropriate privileges",
+      "Boundary values for Define and Run Zero Acceptance Sampling are documented from Oracle 26B specification",
+      "A test quality result or environment is available for boundary testing"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Quality Inspector",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Login successful; home page loads"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Navigator > Manufacturing > Quality",
+        "navigation": "Navigator > Manufacturing > Quality",
+        "expected_result": "Quality page opens"
+      },
+      {
+        "step_no": 3,
+        "action": "Open the quality result form to test boundary conditions for Define and Run Zero Acceptance Sampling",
+        "navigation": "Navigator > Manufacturing > Quality",
+        "expected_result": "Quality Result form is open"
+      },
+      {
+        "step_no": 4,
+        "action": "Test with MINIMUM boundary value (e.g., 0, 1, empty string at minimum length)",
+        "navigation": "Navigator > Manufacturing > Quality",
+        "expected_result": "System either accepts the minimum value or shows an appropriate message"
+      },
+      {
+        "step_no": 5,
+        "action": "Test with MAXIMUM boundary value (e.g., 999999999, maximum character length)",
+        "navigation": "Navigator > Manufacturing > Quality",
+        "expected_result": "System either accepts the maximum value or shows a limit-exceeded message"
+      },
+      {
+        "step_no": 6,
+        "action": "Test with a value exactly at the boundary limit",
+        "navigation": "Navigator > Manufacturing > Quality",
+        "expected_result": "System handles the boundary value correctly per Oracle Fusion 26B specification"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Define and Run Zero Acceptance Sampling behavior at each boundary point and document results",
+        "navigation": "Navigator > Manufacturing > Quality",
+        "expected_result": "All boundary conditions are handled correctly; no system errors or unexpected behavior"
+      }
+    ],
+    "test_data": {
+      "Inspection Plan": "Incoming Material Inspection",
+      "Item": "AS54888",
+      "Lot Number": "LOT-26B-001",
+      "Result": "Pass",
+      "Inspector": "Quality Inspector",
+      "Boundary Type": "Min/Max",
+      "Test Note": "Test at exact boundary limits for Define and Run Zero Acceptance Sampling"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Define and Run Zero Acceptance Sampling' boundary condition in Quality Management as per specification."
+  },
+  "[26C] Quality Management — Redwood: Build an Expression to Calculate an Inspection Result": {
+    "tc_name": "[26C] Quality Management — Redwood: Build an Expression to Calculate an Inspection Result",
+    "module": "Quality Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Quality Inspector' role with appropriate privileges",
+      "Master data is available: Inspection Plan, Item",
+      "Required setups for Redwood: Build an Expression to Calculate an Inspection Result are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Quality Inspector",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Quality Results",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "The Quality Results page opens with the list of quality results"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Redwood: Build an Expression to Calculate an Inspection Result",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Redwood: Build an Expression to Calculate an Inspection Result process/flow",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "The Redwood: Build an Expression to Calculate an Inspection Result process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Inspection Plan: Incoming Material Inspection, Item: AS54888, Lot Number: LOT-26B-001",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Redwood: Build an Expression to Calculate an Inspection Result output and downstream data",
+        "navigation": "Navigator > Manufacturing > Quality > Quality Results",
+        "expected_result": "The Redwood: Build an Expression to Calculate an Inspection Result has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Inspection Plan": "Incoming Material Inspection",
+      "Item": "AS54888",
+      "Lot Number": "LOT-26B-001",
+      "Result": "Pass",
+      "Inspector": "Quality Inspector"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Build an Expression to Calculate an Inspection Result' workflow in Quality Management as per specification."
+  }
+}

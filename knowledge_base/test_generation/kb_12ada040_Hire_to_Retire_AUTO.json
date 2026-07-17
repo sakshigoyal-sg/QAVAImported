@@ -1,0 +1,962 @@
+{
+  "kb_id": "12ada040-40d5-4749-b761-2a4fc4a6d042",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T02:43:22.552396+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T02:43:22.552446+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "compensation",
+    "create",
+    "employee",
+    "hire to retire",
+    "l3_gap_closure",
+    "lifecycle",
+    "plan",
+    "rewards"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Employee Lifecycle > Create and Manage Staffing Schedules > Publish Schedule"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Employee Lifecycle > Create and Manage Staffing Schedules > Employee Schedule Updates"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Rewards Lifecycle > Plan Compensation Strategy > Define Compensation Strategy"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Compensation Market Data"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Compensation Plans"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Benefit Plans"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Pension Plans"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Compensation Strategy"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Publish Staffing Schedule - Happy Path",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with HR Specialist role and appropriate security privileges",
+        "A staffing schedule exists in Draft status named 'Week 42 Schedule'",
+        "All required staffing shifts have been entered and validated",
+        "System date is set to a date before the schedule's start date"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hr_specialist, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion homepage"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Staffing Schedules page",
+          "navigation_path": "Navigator > Staffing > Staffing Schedules > Manage Schedules",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Schedules landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the draft schedule 'Week 42 Schedule'",
+          "navigation_path": "Navigator > Staffing > Staffing Schedules > Manage Schedules > Search",
+          "ui_element": "Search field, Search button",
+          "test_data": "Schedule Name: Week 42 Schedule",
+          "expected_result": "The draft schedule appears in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the schedule by clicking its name",
+          "navigation_path": "Navigator > Staffing > Staffing Schedules > Manage Schedules > Schedule Details",
+          "ui_element": "Schedule name hyperlink",
+          "test_data": "",
+          "expected_result": "Schedule Details page opens showing schedule information and status='Draft'"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Publish' button",
+          "navigation_path": "Navigator > Staffing > Staffing Schedules > Manage Schedules > Schedule Details",
+          "ui_element": "Publish button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears prompting to confirm publishing"
+        },
+        {
+          "step_no": 6,
+          "action": "Confirm publishing by clicking 'Yes' in the dialog",
+          "navigation_path": "Navigator > Staffing > Staffing Schedules > Manage Schedules > Publish Confirmation Dialog",
+          "ui_element": "Yes button on confirmation dialog",
+          "test_data": "",
+          "expected_result": "The system processes the publish request and returns to the Schedule Details page"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify that the schedule status changes to 'Published'",
+          "navigation_path": "Navigator > Staffing > Staffing Schedules > Manage Schedules > Schedule Details",
+          "ui_element": "Status field on Schedule Details page",
+          "test_data": "",
+          "expected_result": "Status field shows 'Published' and a success toast message 'Schedule published successfully' is displayed"
+        }
+      ],
+      "expected_final_outcome": "The staffing schedule 'Week 42 Schedule' is successfully published and visible to employees, with status set to 'Published' and no errors encountered",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Employee Lifecycle > Create and Manage Staffing Schedules > Publish Schedule",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Create and Manage Staffing Schedules > Publish Schedule"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Update Employee Schedule - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned HR Manager role with access to Workforce Management",
+        "Employee record exists (Employee ID: 12345, John Doe)",
+        "Shift definitions (Morning Shift, Evening Shift) are already configured in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "username: HR_Manager, password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Staffing Schedules",
+          "navigation_path": "Navigator > Workforce Management > Staffing > Staffing Schedules",
+          "ui_element": "Navigation menu",
+          "test_data": "",
+          "expected_result": "Staffing Schedules landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button",
+          "navigation_path": "Navigator > Workforce Management > Staffing > Staffing Schedules",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create Staffing Schedule dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter schedule details",
+          "navigation_path": "Create Staffing Schedule dialog",
+          "ui_element": "Schedule Name field, Effective Start Date field, Effective End Date field, Employee lookup, Shift lookup",
+          "test_data": "Schedule Name: Test Schedule 001; Effective Start Date: 2024-08-01; Effective End Date: 2024-08-31; Employee: 12345 - John Doe; Shift: Morning Shift (08:00-16:00)",
+          "expected_result": "All fields accept input and display the entered values"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new schedule",
+          "navigation_path": "Create Staffing Schedule dialog",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Schedule is saved and appears in the Staffing Schedules list with status 'Active'"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the schedule appears in the list",
+          "navigation_path": "Navigator > Workforce Management > Staffing > Staffing Schedules",
+          "ui_element": "Schedule grid",
+          "test_data": "Filter by Schedule Name: Test Schedule 001",
+          "expected_result": "Schedule row shows Employee ID 12345, dates 08/01/2024\u201108/31/2024, and Shift 'Morning Shift'"
+        },
+        {
+          "step_no": 7,
+          "action": "Open the schedule for update",
+          "navigation_path": "Navigator > Workforce Management > Staffing > Staffing Schedules > row actions",
+          "ui_element": "Update link in the Actions column",
+          "test_data": "",
+          "expected_result": "Update Staffing Schedule page loads with the previously entered values"
+        },
+        {
+          "step_no": 8,
+          "action": "Change the shift to Evening Shift",
+          "navigation_path": "Update Staffing Schedule page",
+          "ui_element": "Shift lookup field",
+          "test_data": "Shift: Evening Shift (16:00-00:00)",
+          "expected_result": "Shift selection updates to Evening Shift and the time fields reflect 16:00\u201100:00"
+        },
+        {
+          "step_no": 9,
+          "action": "Save the updated schedule",
+          "navigation_path": "Update Staffing Schedule page",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Update is persisted and the schedule list now shows the new shift"
+        },
+        {
+          "step_no": 10,
+          "action": "Confirm the update in the schedule grid",
+          "navigation_path": "Navigator > Workforce Management > Staffing > Staffing Schedules",
+          "ui_element": "Schedule grid row for Test Schedule 001",
+          "test_data": "",
+          "expected_result": "Schedule row displays Shift 'Evening Shift'; audit log records the change"
+        }
+      ],
+      "expected_final_outcome": "Employee schedule is created and subsequently updated successfully, reflecting the new Evening Shift details and maintaining correct audit information.",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Employee Lifecycle > Create and Manage Staffing Schedules > Employee Schedule Updates",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Create and Manage Staffing Schedules > Employee Schedule Updates"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Define New Compensation Strategy - Base Salary & Variable Pay",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Compensation Manager' role assigned",
+        "Job Profiles, Grades, and Locations are already set up in the system",
+        "No existing compensation strategy with the same name exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: comp_manager_user | Password: ******",
+          "expected_result": "User is authenticated and taken to the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Define Compensation Strategy page",
+          "navigation_path": "Navigator > Compensation > Compensation Plans > Define Compensation Strategy",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Define Compensation Strategy' landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new strategy",
+          "navigation_path": "Navigator > Compensation > Compensation Plans > Define Compensation Strategy",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "The 'Create Compensation Strategy' dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter basic strategy information and save",
+          "navigation_path": "Create Compensation Strategy dialog",
+          "ui_element": "Strategy Name field, Description field, Effective Start Date picker, Effective End Date picker, Save button",
+          "test_data": "Strategy Name: 'Annual Salary 2025' | Description: 'Base salary and variable pay for FY2025' | Effective Start Date: 01-01-2025 | Effective End Date: 12-31-2025",
+          "expected_result": "Strategy record is saved and appears in the strategy list with status 'Draft'"
+        },
+        {
+          "step_no": 5,
+          "action": "Select Compensation Types to include",
+          "navigation_path": "Navigator > Compensation > Compensation Plans > Define Compensation Strategy > Annual Salary 2025",
+          "ui_element": "Compensation Type multi\u2011select list",
+          "test_data": "Base Salary, Variable Pay",
+          "expected_result": "Both 'Base Salary' and 'Variable Pay' are highlighted as selected"
+        },
+        {
+          "step_no": 6,
+          "action": "Add Eligibility Criteria",
+          "navigation_path": "Navigator > Compensation > Compensation Plans > Define Compensation Strategy > Annual Salary 2025 > Eligibility",
+          "ui_element": "Add Criteria button, Job Profile lookup, Grade lookup, Location lookup, Save button",
+          "test_data": "Job Profile: 'Software Engineer' | Grade: 'G5' | Location: 'United States'",
+          "expected_result": "Eligibility rule is saved and listed under the strategy"
+        },
+        {
+          "step_no": 7,
+          "action": "Define Compensation Elements for Base Salary",
+          "navigation_path": "Navigator > Compensation > Compensation Plans > Define Compensation Strategy > Annual Salary 2025 > Compensation Elements",
+          "ui_element": "Add Element button, Element Type dropdown, Value field, Formula editor, Save button",
+          "test_data": "Element Type: 'Base Salary' | Value: '85000' | Currency: 'USD'",
+          "expected_result": "Base Salary element appears with the defined amount"
+        },
+        {
+          "step_no": 8,
+          "action": "Define Compensation Elements for Variable Pay",
+          "navigation_path": "Navigator > Compensation > Compensation Plans > Define Compensation Strategy > Annual Salary 2025 > Compensation Elements",
+          "ui_element": "Add Element button, Element Type dropdown, Percentage field, Target Amount field, Save button",
+          "test_data": "Element Type: 'Variable Pay' | Percentage: '10' | Target Amount: '8500' | Currency: 'USD'",
+          "expected_result": "Variable Pay element is listed with 10% of the base salary (target $8,500)"
+        },
+        {
+          "step_no": 9,
+          "action": "Validate the strategy summary and activate",
+          "navigation_path": "Navigator > Compensation > Compensation Plans > Define Compensation Strategy > Annual Salary 2025",
+          "ui_element": "Summary tab, Activate button, Confirmation dialog",
+          "test_data": "",
+          "expected_result": "Summary shows both elements and eligibility criteria; after confirming activation, strategy status changes to 'Active'"
+        }
+      ],
+      "expected_final_outcome": "A new compensation strategy named 'Annual Salary 2025' is created, contains Base Salary and Variable Pay elements, is linked to the specified eligibility criteria, and is successfully activated with status 'Active' visible in the strategy list",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Define Compensation Strategy",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Define Compensation Strategy"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Analyze Compensation Market Data - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Manager role and access to Compensation Management",
+        "A compensation plan named \"2025 Sales Incentive Plan\" is already defined in the system",
+        "Compensation market data file (CSV) prepared and stored at C:\\TestData\\MarketData_2025.csv",
+        "Oracle Fusion Cloud environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "Username: hr_manager_user, Password: SecurePass!2024",
+          "expected_result": "Dashboard loads and user is authenticated successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Compensation Management",
+          "navigation_path": "Navigator > My Workforce > Compensation > Compensation Management",
+          "ui_element": "Compensation Management tile",
+          "test_data": "",
+          "expected_result": "Compensation Management landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the Analyze Compensation Market Data page",
+          "navigation_path": "Navigator > My Workforce > Compensation > Compensation Management > Plan Compensation Strategy > Analyze Compensation Market Data",
+          "ui_element": "Analyze Compensation Market Data link",
+          "test_data": "",
+          "expected_result": "Analyze Compensation Market Data screen appears with filter options"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the compensation plan to analyze",
+          "navigation_path": "Analyze Compensation Market Data > Plan Selection section",
+          "ui_element": "Compensation Plan dropdown",
+          "test_data": "2025 Sales Incentive Plan",
+          "expected_result": "The selected plan \"2025 Sales Incentive Plan\" is displayed in the dropdown"
+        },
+        {
+          "step_no": 5,
+          "action": "Upload the market data file",
+          "navigation_path": "Analyze Compensation Market Data > Market Data Upload section",
+          "ui_element": "Choose File button",
+          "test_data": "C:\\TestData\\MarketData_2025.csv",
+          "expected_result": "File name \"MarketData_2025.csv\" is shown as attached"
+        },
+        {
+          "step_no": 6,
+          "action": "Initiate the market data analysis",
+          "navigation_path": "Analyze Compensation Market Data > Actions toolbar",
+          "ui_element": "Run Analysis button",
+          "test_data": "",
+          "expected_result": "Progress indicator appears and analysis runs; after completion a confirmation toast \"Analysis completed successfully\" is displayed"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the analysis summary results",
+          "navigation_path": "Analyze Compensation Market Data > Results tab",
+          "ui_element": "Market Data Summary grid",
+          "test_data": "",
+          "expected_result": "Summary grid shows rows for each market data point with columns such as Job Grade, Median Salary, Percentile 75, and values match the uploaded CSV data"
+        },
+        {
+          "step_no": 8,
+          "action": "Export the analysis results to Excel",
+          "navigation_path": "Analyze Compensation Market Data > Results tab > Export button",
+          "ui_element": "Export to Excel icon",
+          "test_data": "",
+          "expected_result": "An Excel file named \"Compensation_Market_Analysis_2025_Sales_Incentive.xlsx\" is downloaded and opens with the same data shown in the grid"
+        }
+      ],
+      "expected_final_outcome": "Compensation market data is successfully analyzed for the selected plan, the results are displayed accurately, and the user can export the analysis without errors",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Compensation Market Data",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Compensation Market Data"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Analyze Compensation Plan for FY2025",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Compensation Analyst' role assigned",
+        "Compensation plan 'FY2025 Salary Structure' is already created and active",
+        "All required employee data (job, grade, location) is loaded in the HR data hub"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: comp_analyst, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Compensation Management work area",
+          "navigation_path": "Navigator > Compensation Management > Compensation Plans",
+          "ui_element": "Navigator menu, Compensation Management link, Compensation Plans tile",
+          "test_data": "",
+          "expected_result": "Compensation Plans list page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the compensation plan named 'FY2025 Salary Structure' and open it",
+          "navigation_path": "Navigator > Compensation Management > Compensation Plans > Search",
+          "ui_element": "Search bar, Plan Name filter, Go button, Plan hyperlink",
+          "test_data": "Plan Name = FY2025 Salary Structure",
+          "expected_result": "Plan details page for 'FY2025 Salary Structure' opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the 'Analyze' button to start a new analysis",
+          "navigation_path": "Compensation Plan Details > Actions > Analyze",
+          "ui_element": "Analyze button",
+          "test_data": "",
+          "expected_result": "Analyze Compensation Plan dialog appears"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter analysis criteria: Fiscal Year = 2025, Job Grade = all, Currency = USD, and select 'Include Bonus Eligibility'",
+          "navigation_path": "Analyze Compensation Plan dialog",
+          "ui_element": "Fiscal Year dropdown, Job Grade multi\u2011select, Currency dropdown, Include Bonus Eligibility checkbox, Run Analysis button",
+          "test_data": "Fiscal Year: 2025; Job Grade: *; Currency: USD; Include Bonus Eligibility: Checked",
+          "expected_result": "All fields accept the input and the Run Analysis button becomes enabled"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Run Analysis' and wait for the job to complete",
+          "navigation_path": "Analyze Compensation Plan dialog > Run Analysis",
+          "ui_element": "Run Analysis button, Progress spinner",
+          "test_data": "",
+          "expected_result": "Analysis job is submitted and a success notification 'Analysis completed successfully' appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Open the 'Analysis Results' tab to review the generated report",
+          "navigation_path": "Compensation Plan Details > Analysis Results",
+          "ui_element": "Analysis Results tab, Result grid",
+          "test_data": "",
+          "expected_result": "Result grid displays rows for each employee with columns: Employee ID, Name, Job Grade, Base Salary, Bonus Eligibility, Total Compensation"
+        },
+        {
+          "step_no": 8,
+          "action": "Validate that total compensation values match expected calculations for sample employees",
+          "navigation_path": "Compensation Plan Details > Analysis Results",
+          "ui_element": "Result grid cells",
+          "test_data": "Employee ID 001234 -> Base Salary $80,000, Bonus $8,000, Total $88,000",
+          "expected_result": "Calculated totals in the grid match the expected values"
+        },
+        {
+          "step_no": 9,
+          "action": "Export the analysis report to Excel",
+          "navigation_path": "Compensation Plan Details > Analysis Results > Export",
+          "ui_element": "Export button, Export format dropdown",
+          "test_data": "Format: Excel (.xlsx)",
+          "expected_result": "File 'FY2025_Salary_Structure_Analysis.xlsx' is downloaded and opens without errors"
+        }
+      ],
+      "expected_final_outcome": "The compensation plan analysis for FY2025 runs successfully, displays correct calculation results, and the exported report contains accurate data for all employees",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Compensation Plans",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Compensation Plans"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Analyze Performance Incentive Plan - Valid Data",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned the HR Manager role with access to Compensation Management",
+        "At least one active Performance Incentive Plan is configured in the system",
+        "Employee records with performance ratings are loaded for the selected plan period"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: hr_manager_user, Password: ******",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Analyze Performance Incentive Plans page",
+          "navigation_path": "Navigator > Compensation Management > Compensation Management > Plans > Analyze Performance Incentive Plans",
+          "ui_element": "Navigation menu items",
+          "test_data": "",
+          "expected_result": "Analyze Performance Incentive Plans screen is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the incentive plan to analyze",
+          "navigation_path": "Analyze Performance Incentive Plans > Plan Selection",
+          "ui_element": "Plan dropdown list",
+          "test_data": "Plan Name: Q4_2025_Incentive_Plan",
+          "expected_result": "Selected plan is highlighted and its details are loaded"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter analysis parameters",
+          "navigation_path": "Analyze Performance Incentive Plans > Parameters Section",
+          "ui_element": "Start Date field, End Date field, Performance Rating filter",
+          "test_data": "Start Date: 2025-10-01, End Date: 2025-12-31, Performance Rating: >= \"Exceeds Expectations\"",
+          "expected_result": "Parameters are accepted without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Run Analysis' button",
+          "navigation_path": "Analyze Performance Incentive Plans > Action Bar",
+          "ui_element": "Run Analysis button",
+          "test_data": "",
+          "expected_result": "The system processes the request and displays a loading indicator"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify that analysis results are displayed",
+          "navigation_path": "Analyze Performance Incentive Plans > Results Grid",
+          "ui_element": "Results table with columns: Employee, Rating, Incentive Amount",
+          "test_data": "",
+          "expected_result": "Results grid shows rows only for employees meeting the rating filter, with calculated incentive amounts"
+        },
+        {
+          "step_no": 7,
+          "action": "Export the analysis results to Excel",
+          "navigation_path": "Analyze Performance Incentive Plans > Action Bar",
+          "ui_element": "Export button",
+          "test_data": "",
+          "expected_result": "An Excel file download starts, containing the same data displayed in the results grid"
+        }
+      ],
+      "expected_final_outcome": "Performance incentive plan analysis completes successfully, showing correct incentive amounts for qualified employees and allowing export of the results",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Analyze Sales Compensation Incentive Plan - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Manager role with access to Rewards -> Compensation Management",
+        "Sales Compensation Incentive Plan \"Q3 2024 Sales Incentive\" is configured and active",
+        "Fiscal year 2024 is open for analysis"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log into Oracle Fusion Cloud with valid credentials.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "username: hr_manager@example.com, password: ********",
+          "expected_result": "Landing page shows user successfully logged in and the Navigator is visible."
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Rewards application.",
+          "navigation_path": "Navigator > Workforce Rewards > Compensation Management",
+          "ui_element": "Compensation Management tile",
+          "test_data": "",
+          "expected_result": "Compensation Management home page is displayed."
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to the Analyze Sales Compensation Incentive Plans work area.",
+          "navigation_path": "Compensation Management > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+          "ui_element": "Analyze Sales Compensation Incentive Plans link",
+          "test_data": "",
+          "expected_result": "The \"Analyze Sales Compensation Incentive Plans\" page loads with filter section and results grid."
+        },
+        {
+          "step_no": 4,
+          "action": "Select the incentive plan to analyze.",
+          "navigation_path": "Analyze Sales Compensation Incentive Plans > Plan Selector",
+          "ui_element": "Plan dropdown",
+          "test_data": "\"Q3 2024 Sales Incentive\"",
+          "expected_result": "The selected plan is displayed in the Plan field."
+        },
+        {
+          "step_no": 5,
+          "action": "Set the analysis period.",
+          "navigation_path": "Analyze Sales Compensation Incentive Plans > Fiscal Year Filter",
+          "ui_element": "Fiscal Year dropdown",
+          "test_data": "\"2024\"",
+          "expected_result": "Fiscal Year is set to 2024."
+        },
+        {
+          "step_no": 6,
+          "action": "Apply additional filters (Region).",
+          "navigation_path": "Analyze Sales Compensation Incentive Plans > Region Filter",
+          "ui_element": "Region multi\u2011select list",
+          "test_data": "\"North America\"",
+          "expected_result": "Region filter displays only North America."
+        },
+        {
+          "step_no": 7,
+          "action": "Click the Run Analysis button.",
+          "navigation_path": "Analyze Sales Compensation Incentive Plans > Action Bar",
+          "ui_element": "Run Analysis button",
+          "test_data": "",
+          "expected_result": "The system processes the request and displays a loading indicator."
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the analysis results appear in the results grid.",
+          "navigation_path": "Analyze Sales Compensation Incentive Plans > Results Grid",
+          "ui_element": "Results grid rows and columns",
+          "test_data": "",
+          "expected_result": "Grid shows rows for each sales rep with columns for Target Amount, Achieved Amount, Incentive Rate, and Calculated Incentive. Values match expected calculations for the selected plan, fiscal year, and region."
+        },
+        {
+          "step_no": 9,
+          "action": "Export the analysis report to Excel.",
+          "navigation_path": "Analyze Sales Compensation Incentive Plans > Action Bar",
+          "ui_element": "Export to Excel button",
+          "test_data": "",
+          "expected_result": "An Excel file named \"Q3 2024 Sales Incentive_Analysis.xlsx\" is downloaded, containing the same data as displayed in the results grid."
+        }
+      ],
+      "expected_final_outcome": "The sales compensation incentive plan is successfully analyzed for FY 2024 North America region, the results grid displays correct incentive calculations, and the report can be exported without error.",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Analyze Benefit Plan - Health Insurance 2025",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Compensation Administrator role",
+        "Benefit Plan 'Health Insurance 2025' is created and active in the system",
+        "Compensation Calendar for fiscal year 2025 is defined"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: comp_admin_user, Password: ********",
+          "expected_result": "User successfully logged in and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Analyze Benefit Plans page",
+          "navigation_path": "Navigator > Compensation > Compensation Planning > Analyze Benefit Plans",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Analyze Benefit Plans screen is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the benefit plan to analyze",
+          "navigation_path": "Navigator > Compensation > Compensation Planning > Analyze Benefit Plans > Benefit Plan Filter",
+          "ui_element": "Benefit Plan dropdown",
+          "test_data": "Health Insurance 2025",
+          "expected_result": "Benefit Plan 'Health Insurance 2025' is selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter analysis parameters and run the analysis",
+          "navigation_path": "Navigator > Compensation > Compensation Planning > Analyze Benefit Plans > Analysis Parameters",
+          "ui_element": "Effective Date field, Run Analysis button",
+          "test_data": "Effective Date: 01-Jan-2025",
+          "expected_result": "Analysis runs and a progress indicator appears"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the analysis results summary",
+          "navigation_path": "Navigator > Compensation > Compensation Planning > Analyze Benefit Plans > Results Summary",
+          "ui_element": "Results grid showing Total Eligible Employees, Total Cost, Cost per Employee",
+          "test_data": "",
+          "expected_result": "Results grid displays correct summary values for the selected plan (e.g., Total Eligible Employees = 150, Total Cost = $750,000, Cost per Employee = $5,000)"
+        }
+      ],
+      "expected_final_outcome": "Benefit plan analysis completes successfully and displays accurate summary metrics for 'Health Insurance 2025' as per the entered parameters",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Benefit Plans",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Benefit Plans"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Analyze Pension Plan - Positive Scenario",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Compensation Manager role assigned",
+        "User is provisioned in Oracle Fusion Cloud with access to Rewards Lifecycle",
+        "At least one active pension plan (e.g., 'RetirementPlan2025') is configured with employee enrollment data",
+        "Browser is cleared of cache and cookies"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid user credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: HR_Manager1, Password: ********",
+          "expected_result": "User is authenticated and lands on Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select Rewards",
+          "navigation_path": "Home > Navigator",
+          "ui_element": "Navigator icon, Rewards link",
+          "test_data": "",
+          "expected_result": "Navigator expands and displays Rewards domain options"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Plan Compensation Strategy workspace",
+          "navigation_path": "Navigator > Rewards > Plan Compensation Strategy > Analyze Pension Plans",
+          "ui_element": "Analyze Pension Plans tile",
+          "test_data": "",
+          "expected_result": "Analyze Pension Plans work area loads with list of available pension plans"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the pension plan 'RetirementPlan2025' from the list",
+          "navigation_path": "Analyze Pension Plans work area",
+          "ui_element": "Pension Plan drop\u2011down list",
+          "test_data": "RetirementPlan2025",
+          "expected_result": "The selected plan is highlighted and details pane displays plan summary"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Run Analysis' button",
+          "navigation_path": "Analyze Pension Plans > Selected Plan Details",
+          "ui_element": "Run Analysis button",
+          "test_data": "",
+          "expected_result": "System starts the analysis job and displays a progress indicator"
+        },
+        {
+          "step_no": 6,
+          "action": "Wait for analysis to complete and verify the results grid appears",
+          "navigation_path": "Analyze Pension Plans > Results Tab",
+          "ui_element": "Results grid",
+          "test_data": "",
+          "expected_result": "Results grid shows rows for each employee with calculated pension contributions and projected liabilities"
+        },
+        {
+          "step_no": 7,
+          "action": "Export the analysis report to PDF",
+          "navigation_path": "Analyze Pension Plans > Results Tab",
+          "ui_element": "Export button > PDF option",
+          "test_data": "",
+          "expected_result": "A PDF file named 'RetirementPlan2025_Analysis.pdf' is downloaded"
+        },
+        {
+          "step_no": 8,
+          "action": "Log out of the application",
+          "navigation_path": "User icon > Sign Out",
+          "ui_element": "User profile icon, Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and returned to the login page"
+        }
+      ],
+      "expected_final_outcome": "Pension plan 'RetirementPlan2025' is successfully analyzed, accurate contribution calculations are displayed, and the PDF report is generated without errors.",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Pension Plans",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Pension Plans"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Analyze Compensation Strategy for Annual Salary Increase Plan",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "HR admin user with Compensation Administrator role is available",
+        "Compensation plan named \"Annual Salary Increase 2025\" is already created and active",
+        "Employee master data with salary information is loaded into the system",
+        "User is able to access Oracle Fusion Cloud via supported browser"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: HRAdmin, Password: Password123",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Compensation Plans list",
+          "navigation_path": "Navigator > Rewards > Compensation Management > Compensation Plans",
+          "ui_element": "Compensation Plans link in the navigation pane",
+          "test_data": "",
+          "expected_result": "Compensation Plans page is displayed with search toolbar"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific plan",
+          "navigation_path": "Compensation Plans > Search",
+          "ui_element": "Search field, Search button",
+          "test_data": "Plan Name: Annual Salary Increase 2025",
+          "expected_result": "The plan \"Annual Salary Increase 2025\" appears in the result grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the plan details",
+          "navigation_path": "Compensation Plans > Result Grid",
+          "ui_element": "Plan Name hyperlink",
+          "test_data": "",
+          "expected_result": "Plan Details page for \"Annual Salary Increase 2025\" is opened"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the Analyze tab to view strategy analysis",
+          "navigation_path": "Compensation Plan Details > Tabs",
+          "ui_element": "Analyze tab",
+          "test_data": "",
+          "expected_result": "Analyze Compensation Strategy page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify summary metrics displayed on the Analysis page",
+          "navigation_path": "Compensation Plan > Analyze Compensation Strategy",
+          "ui_element": "Summary fields: Total Budget, % Increase, Number of Employees",
+          "test_data": "",
+          "expected_result": "Total Budget = $5,000,000, % Increase = 3.5%, Number of Employees = 250"
+        },
+        {
+          "step_no": 7,
+          "action": "Validate the Salary Increase Distribution chart renders correctly",
+          "navigation_path": "Compensation Plan > Analyze Compensation Strategy > Charts",
+          "ui_element": "Salary Increase Distribution chart",
+          "test_data": "",
+          "expected_result": "Chart displays distribution bars for each grade with correct percentages"
+        },
+        {
+          "step_no": 8,
+          "action": "Export the analysis data to CSV",
+          "navigation_path": "Compensation Plan > Analyze Compensation Strategy > Actions",
+          "ui_element": "Export button",
+          "test_data": "",
+          "expected_result": "CSV file is downloaded and contains rows matching the on\u2011screen analysis data"
+        },
+        {
+          "step_no": 9,
+          "action": "Sign out of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User icon dropdown, Sign Out option",
+          "test_data": "",
+          "expected_result": "User is logged out and returns to the login page"
+        }
+      ],
+      "expected_final_outcome": "The Analyze Compensation Strategy page accurately reflects the compensation plan metrics, the distribution chart displays correct data, and the export functionality provides a matching CSV file",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Compensation Strategy",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Compensation Strategy"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

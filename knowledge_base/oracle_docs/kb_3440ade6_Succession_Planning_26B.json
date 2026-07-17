@@ -1,0 +1,37 @@
+{
+  "kb_id": "3440ade6-5245-472b-aa50-33be0c80464a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:47:12.177656+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:47:12.177656+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Succession Planning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fautr",
+    "guide_title": "Using Talent Review and Succession Management",
+    "chapter_title": "Talent Review Life Cycle",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fautr/talent-review-life-cycle.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "create a meeting",
+    "create talent review template",
+    "fautr",
+    "hcm",
+    "oracle_docs",
+    "prepare review content",
+    "succession planning"
+  ],
+  "content": "Oracle HCM \u2014 Succession Planning: Using Talent Review and Succession Management. Chapter: Talent Review Life Cycle. Sections: Create Talent Review Template, Create a Meeting, Prepare Review Content, Conduct the Talent Review Meeting, Manage Notes and Tasks. The talent review process includes tasks from creating the meeting template through conducting the review meeting to managing notes and tasks created for the meeting. Manage talent reviews in the Talent Review work area. Select My Client Groups > Talent Review . This image shows the different stages of the talent\nreview process and identifies responsibilities. Let's now see what each stage involves. Create Talent Review Template The human resource (HR) specialist creates a talent\nreview template in the Setup and Maintenance work area. Facilitators\ncan use the same template for many talent reviews. In the template,\nthe HR specialist can specify these attributes of a meeting: The size of the review population The box-chart matrix options and\ndefault presentation The data available to meeting participants The actions that participants can\nperform The HR specialist can also indicate if the review\ncan include succession\nplans and talent\npools. Create a Meeting Meeting facilitators, who have\nthe HR specialist role can create talent review meetings. A meeting\ncan have multiple facilitators, any of whom can perform these tasks\nwhen creating a meeting: Select a talent review template. Schedule the meeting. Select the content available for\nreviewers to prepare before the meeting, from the options specified\nin the talent review template. Select meeting participants and\ndesignate them as either reviewers or participants who act as observers. Identify the review population. When a facilitator submits the meeting configuration,\nif New meeting scheduled notification is enabled, the participants receive notifications to prepare review\ncontent for the meeting. Prepare Review Content Participants who are designated as reviewers submit\ncontent for their direct and indirect reports before the meeting is\nconducted. The content can include ratings for these profile data: Performance Potential Overall competencies Overall goals Impact of loss Risk of loss Talent score Reviewers can grant access to other managers below\nthem in their hierarchy to submit data for their own direct reports.\nWhen reviewers submit the data, any changes to the ratings appear\nin the profiles of reviewed workers. These talent review notifications can be enabled\nfor tracking content submission: Talent\nreview content preparation reminder notification : Facilitators\ncan send reminder notifications to reviewers when the submission deadline\napproaches. Submit\ntalent review meeting content notification : Facilitators\nreceive a notification when reviewers submit their ratings. Conduct the Talent Review Meeting The facilitator starts the meeting in the Talent Review\nwork area. During the meeting, participants provide information about\nthe worker ratings. The facilitator then calibrates the ratings on\nthe dashboard. Workers in the review population who weren't assessed\nbefore the facilitator started the meeting appear in the meeting Holding Area, if it's\navailable. The facilitator, after consulting with ",
+  "chapter_title": "Talent Review Life Cycle",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fautr/talent-review-life-cycle.html",
+  "guide_title": "Using Talent Review and Succession Management",
+  "product": "Succession Planning",
+  "pillar": "HCM"
+}

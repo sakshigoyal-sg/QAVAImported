@@ -1,0 +1,237 @@
+{
+  "kb_id": "3d8de6fc",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:42:42.442643+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Manufacturing",
+    "product": "Manufacturing",
+    "area": "scm",
+    "feature_count": 39,
+    "module_count": 8
+  },
+  "summary": "Manufacturing 26B What's New: 39 features across 8 modules. 27 require opt-in/setup.",
+  "keywords": [
+    "Manufacturing",
+    "Manufacturing",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "Configure to Order",
+    "Flow Manufacturing (Redwood Experience)",
+    "Manufacturing",
+    "Mobile Manufacturing",
+    "Process Manufacturing (Redwood Experience)"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Configure to Order",
+      "module": "Configure to Order",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Configure to Order.",
+      "affected_features": [
+        "Redwood: Manage Configured Items and Review Their Structures",
+        "AI Agent: Configuration Advisor"
+      ],
+      "key_changes": [
+        "Redwood: Manage Configured Items and Review Their Structures",
+        "AI Agent: Configuration Advisor"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Flow Manufacturing (Redwood Experience)",
+      "module": "Flow Manufacturing (Redwood Experience)",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Flow Manufacturing (Redwood Experience).",
+      "affected_features": [
+        "Report Scrap Without Inspection Against a Flow Schedule",
+        "View Sales Order Transactional Item Attributes in Flow Schedules"
+      ],
+      "key_changes": [
+        "Report Scrap Without Inspection Against a Flow Schedule",
+        "View Sales Order Transactional Item Attributes in Flow Schedules"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Manufacturing",
+      "module": "Manufacturing",
+      "severity": "Low",
+      "severity_justification": "19 features, 15 require opt-in.",
+      "impact_description": "19 new features in Manufacturing.",
+      "affected_features": [
+        "AI Agent: Work Definition Change Management Assistant",
+        "AI Agent: Work Order Completion Assistant",
+        "AI Agentic App: Production Shift Operations Workspace",
+        "Control Access to Reopen Closed Work Orders",
+        "Inherit Phantom Operations in the Parent Assembly Work Order",
+        "Redwood: Complete an Item Multiple Times in a Discrete Manufacturing Work Order",
+        "Redwood: Enforce Inspections for Work in Process Items from Intermediate Operations",
+        "Redwood: Execute Work Order Operations with Enhanced Options",
+        "Redwood: Issue an Item Multiple Times in an Operation for Discrete Manufacturing Work Orders and Flow Schedules",
+        "Redwood: Manage Global Work Definitions in an Item Master Organization"
+      ],
+      "key_changes": [
+        "AI Agent: Work Definition Change Management Assistant",
+        "AI Agent: Work Order Completion Assistant",
+        "AI Agentic App: Production Shift Operations Workspace",
+        "Control Access to Reopen Closed Work Orders",
+        "Inherit Phantom Operations in the Parent Assembly Work Order",
+        "Redwood: Complete an Item Multiple Times in a Discrete Manufacturing Work Order",
+        "Redwood: Enforce Inspections for Work in Process Items from Intermediate Operations",
+        "Redwood: Execute Work Order Operations with Enhanced Options",
+        "Redwood: Issue an Item Multiple Times in an Operation for Discrete Manufacturing Work Orders and Flow Schedules",
+        "Redwood: Manage Global Work Definitions in an Item Master Organization",
+        "Redwood: Pause and Resume Operations During Production Execution Without Workstations",
+        "Redwood: Plan, Schedule, and Execute Parallel Operations in a Manufacturing Work Order",
+        "Redwood: Report Material Scrap in a Discrete Manufacturing Work Order",
+        "Redwood: Split a Work Order into Execution Runs",
+        "Redwood: Track Work in Process Between Operations During Production Execution",
+        "Redwood: Use the Lot Information from Material Reservations When Issuing Material",
+        "Redwood: Enforce Integer Quantities for Materials when Checking Material Availability for Work Orders",
+        "Redwood: Group Work Orders for Material Availability, Reservation, and Picking",
+        "Redwood: Track Rework Costs in a Standard or Nonstandard Discrete Manufacturing Work Order"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 15
+    },
+    {
+      "module_name": "Mobile Manufacturing",
+      "module": "Mobile Manufacturing",
+      "severity": "Low",
+      "severity_justification": "3 features, 0 require opt-in.",
+      "impact_description": "3 new features in Mobile Manufacturing.",
+      "affected_features": [
+        "Charge and Reverse Charge Resources Using Industrial Handheld Devices",
+        "Print Product or LPN Labels from Handheld Devices",
+        "Reverse Operation Completions, Rejections, and Scrap Using Industrial Handheld Devices"
+      ],
+      "key_changes": [
+        "Charge and Reverse Charge Resources Using Industrial Handheld Devices",
+        "Print Product or LPN Labels from Handheld Devices",
+        "Reverse Operation Completions, Rejections, and Scrap Using Industrial Handheld Devices"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Process Manufacturing (Redwood Experience)",
+      "module": "Process Manufacturing (Redwood Experience)",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Process Manufacturing (Redwood Experience).",
+      "affected_features": [
+        "Support Contract Manufacturing in Process Manufacturing",
+        "Use Process Manufacturing Terminology with the Redwood User Experience"
+      ],
+      "key_changes": [
+        "Support Contract Manufacturing in Process Manufacturing",
+        "Use Process Manufacturing Terminology with the Redwood User Experience"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "SCM Common Components",
+      "module": "SCM Common Components",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in SCM Common Components.",
+      "affected_features": [
+        "Create Facility Schedule Data Using an Improved Workday Pattern Algorithm",
+        "Redwood: Define Schedules Using a New User Experience",
+        "Redwood: Use Oracle Object Storage for Data Extract Scheduled Output"
+      ],
+      "key_changes": [
+        "Create Facility Schedule Data Using an Improved Workday Pattern Algorithm",
+        "Redwood: Define Schedules Using a New User Experience",
+        "Redwood: Use Oracle Object Storage for Data Extract Scheduled Output"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Smart Operations for Manufacturing (Redwood Experience)",
+      "module": "Smart Operations for Manufacturing (Redwood Experience)",
+      "severity": "Low",
+      "severity_justification": "6 features, 6 require opt-in.",
+      "impact_description": "6 new features in Smart Operations for Manufacturing (Redwood Experience).",
+      "affected_features": [
+        "Collect Production Parameter Data Manually Using Digital Work Instructions",
+        "Enforce Confirmation of Work Instruction Step When Executing Production at a Workstation",
+        "Move Materials from Staging Locations in the Factory Floor to Workstations",
+        "Report Flow Schedule Completions Using Connected Equipment at Workstations",
+        "Stop an Operation and Correct Resource Usage During Production Supervision",
+        "Track Equipment and Operator Related Activities During Production Execution"
+      ],
+      "key_changes": [
+        "Collect Production Parameter Data Manually Using Digital Work Instructions",
+        "Enforce Confirmation of Work Instruction Step When Executing Production at a Workstation",
+        "Move Materials from Staging Locations in the Factory Floor to Workstations",
+        "Report Flow Schedule Completions Using Connected Equipment at Workstations",
+        "Stop an Operation and Correct Resource Usage During Production Supervision",
+        "Track Equipment and Operator Related Activities During Production Execution"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Redwood: Enable Supply Chain Orchestration's Redesigned Landing Page",
+        "Use Supply Chain Orchestration to Support Contract Manufacturing for Process Manufacturing In Your Plan-to-Produce Flows"
+      ],
+      "key_changes": [
+        "Redwood: Enable Supply Chain Orchestration's Redesigned Landing Page",
+        "Use Supply Chain Orchestration to Support Contract Manufacturing for Process Manufacturing In Your Plan-to-Produce Flows"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Configure to Order",
+    "Flow Manufacturing (Redwood Experience)",
+    "Manufacturing",
+    "Mobile Manufacturing",
+    "Process Manufacturing (Redwood Experience)",
+    "SCM Common Components",
+    "Smart Operations for Manufacturing (Redwood Experience)",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Configure to Order changes and run regression tests.",
+    "Review Flow Manufacturing (Redwood Experience) changes and run regression tests.",
+    "Review Manufacturing changes and run regression tests.",
+    "Review Mobile Manufacturing changes and run regression tests.",
+    "Review Process Manufacturing (Redwood Experience) changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Manufacturing 26B delivers 39 new features and enhancements across 8 functional areas. AI-driven features: 9. Features requiring opt-in or setup: 27.",
+  "ai_capabilities": [
+    "AI Agent: Configuration Advisor",
+    "Report Scrap Without Inspection Against a Flow Schedule",
+    "AI Agent: Work Definition Change Management Assistant",
+    "AI Agent: Work Order Completion Assistant",
+    "AI Agentic App: Production Shift Operations Workspace",
+    "Redwood: Enforce Integer Quantities for Materials when Checking Material Availability for Work Orders",
+    "Redwood: Group Work Orders for Material Availability, Reservation, and Picking",
+    "Redwood: Enable Supply Chain Orchestration's Redesigned Landing Page",
+    "Use Supply Chain Orchestration to Support Contract Manufacturing for Process Manufacturing In Your Plan-to-Produce Flows"
+  ]
+}

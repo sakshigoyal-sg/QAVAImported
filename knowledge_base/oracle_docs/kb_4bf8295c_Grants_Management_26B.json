@@ -1,0 +1,35 @@
+{
+  "kb_id": "4bf8295c-eb16-44c3-8a83-f9e914f915de",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:00.643411+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:00.643411+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Grants Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "faugr",
+    "guide_title": "Using Grants Management",
+    "chapter_title": "Award Validations",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/faugr/award-validations.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faugr",
+    "grants management",
+    "oracle_docs",
+    "projects",
+    "validations"
+  ],
+  "content": "Oracle Projects \u2014 Grants Management: Using Grants Management. Chapter: Award Validations. Sections: Validations. When you create an award using the QuickCreate Award page, the award, award project, the award funding, and the award budget data is validated to ensure that the award is created correctly. Use the Create Award from Template action or the Create icon in the Manage Awards page. Specify the details to create an award, award project, and award funding. Then click Submit Contract on the Review Award page to validate the award. If the validation is successful, the contract is submitted for approval and the award is created. If the validation fails, messages appear. Review and resolve the error and then click Submit Contract . Note: You can also click Validate to validate the award. Validations Here's the list of critical validations and tasks to perform if the validation fails. Most of these validations apply to the Quick Create Award page unless noted in the specific validation. Award and Award Objects Validations Tasks to Perform if the Validation Fails Award Checks if the award duration can be broken into the\nyearly budget periods that are specified in the award template. Change either the award duration or the number of\nbudget periods in the award template and then create the award. For example, if an award has 5 yearly budget periods, but you want to create an award with a duration of 4 years (01/01/2030 until 12/31/2033), then make one of the following changes: Change the length of the award\nto 5 years. Modify the award template such\nthat it has only 4 budget periods. Award billing attributes Checks if the award uses the business unit specified in the award template, and if the following billing attributes are defined in the business unit implementation options: Invoice method Revenue method Billing cycle Net Invoice Labor format Nonlabor format Event format Invoice grouping Generated invoice status Transaction type Note: The above attributes are defaulted from the customer or the BU options. If you're creating the award using Create Award from Template or Create icon in the Manage Awards page, you can modify these in the Submit Contract window, if needed. The Project Application Administrator must update\nthe business unit implementation options in the Setup and Maintenance\nwork area. Award sponsor attributes Checks if the following sponsor attributes are defined\nin the Manage Customers page: Default payment term Primary bill-to site for the sponsor\nand account Bill-to account Ship-to account Primary bill-to site for the related\nsponsor and account Primary bill-to contact Primary ship-to site for the customer,\naccount, and business unit Note: The above attributes are defaulted from the customer or the BU options. If you're creating the award using Create Award from Template or the Create icon in the Manage Awards page, you can modify these in the Submit Contract window, if needed. The Project Application Administrator must update the sponsor details in the Manage Customers page in the Setup and Maintenance work area. Note: If a primary contact e",
+  "chapter_title": "Award Validations",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/faugr/award-validations.html",
+  "guide_title": "Using Grants Management",
+  "product": "Grants Management",
+  "pillar": "Projects"
+}

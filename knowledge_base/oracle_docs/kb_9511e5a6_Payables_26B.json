@@ -1,0 +1,35 @@
+{
+  "kb_id": "9511e5a6-d2c5-4e45-a5c2-2d9aa1c70e76",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:47.675959+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:47.675959+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faipp",
+    "guide_title": "Implementing Payables Invoice to Pay",
+    "chapter_title": "Payables Security",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/payables-security.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faipp",
+    "financials",
+    "oracle_docs",
+    "payables",
+    "why do i see a blank page on clicking view invoice from approval\n            notification?"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Implementing Payables Invoice to Pay. Chapter: Payables Security. Sections: Why do I see a blank page on clicking View Invoice from Approval\n            Notification?. Oracle Fusion Payables improves security by limiting access to invoices and payments by business unit. You can access invoices and payments for viewing or processing only for the business units to which you've permission. The permission must be explicitly granted to each user. Assign users to the appropriate security context,\nsuch as a business unit, for job roles from the Manage Data Access\nfor Users page. Oracle Payables is integrated to the document repository for processing scanned invoices. To edit any invoices in the repository, you can create a custom role with the Edit Payables Invoice (AP_EDIT_PAYABLES_INVOICE_PRIV) or Create Payables Invoice (AP_CREATE_PAYABLES_INVOICE_PRIV) privileges. Keeping up with the security requirements, the following\npredefined roles have view-only access to the document repository: Financial Application Administrator Cost Accountant Project Accountant Note: For further information, see the chapter Role Configuration Using the Security Console in the Securing ERP guide. Why do I see a blank page on clicking View Invoice from Approval Notification? A user must have these privileges to view an invoice by clicking the View Invoice button on the notification. View Payables Invoice Manage Payables Invoices Manage Payables Invoices Activities If you've a custom user role, you might be missing these privileges, which results in the blank page being displayed.",
+  "chapter_title": "Payables Security",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/payables-security.html",
+  "guide_title": "Implementing Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

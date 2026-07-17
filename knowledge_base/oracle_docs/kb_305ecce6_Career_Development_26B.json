@@ -1,0 +1,36 @@
+{
+  "kb_id": "305ecce6-4272-48d2-ad14-853468edfbb4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:48:12.857227+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:48:12.857227+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Career Development",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faucd",
+    "guide_title": "Using Career Development",
+    "chapter_title": "How You Track Progress of Learning Items Associated with a Development Goal",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/how-you-track-progress-of-learning-items-associated-with-a-development-goal.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "actions for learning items",
+    "career development",
+    "chapter",
+    "faucd",
+    "hcm",
+    "oracle_docs",
+    "status of learning items"
+  ],
+  "content": "Oracle HCM \u2014 Career Development: Using Career Development. Chapter: How You Track Progress of Learning Items Associated with a Development Goal. Sections: Status of Learning Items, Actions for Learning Items. You might have added some learning items to your development goal and enrolled in them. You might not have started some learning items but might have completed some. You can track your progress for the learning items associated with your development goal in Career Development. This will enable you to complete your development goals successfully. You can add and view learning items in the Learning section of your development goal. Status of Learning Items The status of learning items can be one of these depending on your progress: Pending Approval : You requested to enroll for the learning item added to your development goal, but your manager is yet to approve. Pending Fulfillment : Your manager approved your request to enroll for the learning item but the enrollment isn't automatically activated. Pending Prerequisites : You don't meet the prerequisites specified for the learning item. Not Started : You didn't start any of the components of the learning item. In Progress : You started at least one component of the learning item. Completed : You completed all the required components of the learning item. Bypass Completed : Your administrator set the learning item as completed for you. Not Passed : You didn't meet the completion criteria of the learning item's components. Note: You may have added some learning items that were imported from LinkedIn or Skillsoft into the Oracle learning catalog. Note that you can track only the start and completion status of such learning items in Career Development. Actions for Learning Items The actions you see for a learning item depends on the current status of the learning item you added to your development goal. Action for Learning Items Learning Item Status Action You See Page You Navigate To Pending Approval View Enrollment Enrollment detail page Pending Fulfillment View Enrollment Enrollment detail page Pending Prerequisites View Prerequisites Prerequisites section of the learning catalog page Not Started View Enrollment Enrollment detail page In Progress View Enrollment Enrollment detail page Completed View Enrollment Enrollment detail page Bypass Completed View Enrollment Enrollment detail page Not Passed View Enrollment Enrollment detail page",
+  "chapter_title": "How You Track Progress of Learning Items Associated with a Development Goal",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/how-you-track-progress-of-learning-items-associated-with-a-development-goal.html",
+  "guide_title": "Using Career Development",
+  "product": "Career Development",
+  "pillar": "HCM"
+}

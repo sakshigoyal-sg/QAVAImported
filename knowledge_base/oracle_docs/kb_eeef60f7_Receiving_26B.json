@@ -1,0 +1,37 @@
+{
+  "kb_id": "eeef60f7-8dba-4dfb-a517-28ef01e5ebb9",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:42:10.118597+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:42:10.118597+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receiving",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famli",
+    "guide_title": "Using Receiving",
+    "chapter_title": "Parent and Child Receiving Transactions",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famli/parent-and-child-receiving-transactions.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "famli",
+    "oracle_docs",
+    "parent and child relationship conditions",
+    "parent and child relationship example",
+    "receiving",
+    "scm",
+    "transaction history"
+  ],
+  "content": "Oracle SCM \u2014 Receiving: Using Receiving. Chapter: Parent and Child Receiving Transactions. Sections: Parent and Child Relationship Conditions, Parent and Child Relationship Example, Transaction History. Use the Transaction History page to view an item's transaction history as if it were a family tree with parent and child transactions. From the time of receipt, many transactions may be required to record the movement of an item through the receiving and inspection process. For example, after being received, you can transfer, inspect, and then put away an item. You can keep track of an item since these transactions are linked together. These aspects are important regarding parent and child\nrelationships for receiving transactions: Parent and child relationship conditions Parent and child relationship example Transaction history Parent and Child Relationship Conditions A parent transaction can have one or more\nchild transactions, but a child transaction has only one parent transaction. Parent and Child Relationship Example A receipt is received and then transferred.\nThe receipt transaction is the parent of the transfer transaction,\nwhile the transfer transaction is the child of the receipt transaction. Transaction History The Transaction History page displays parent\ntransaction information to help you determine the status of the item\nfor which you're entering a transaction. For example, if you're about\nto transfer an item from Receiving Dock 1 to Inspection Area A, you\ncan verify that the parent transaction's location is Receiving Dock\n1. The Transaction History page also displays the parent transaction's\nunit of measure (UOM) and available quantity. The Transaction History\npage shows the individual transaction quantities in transaction UOMs.\nThis is particularly helpful for receipts with inspection, put away,\nand return transactions in different UOMs since the Receipt (Summary)\npage shows the quantities in an item's primary UOM. The available\nquantity is significant because you can't enter a quantity for a current\ntransaction that's greater than the parent transaction's available\nquantity. For example, if you have received 10, you can inspect only\nup to a quantity of 10. The Transaction History page also displays\nthe inspection result for a parent transaction if the given material\nhas been accepted or rejected as part of an inspection.",
+  "chapter_title": "Parent and Child Receiving Transactions",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famli/parent-and-child-receiving-transactions.html",
+  "guide_title": "Using Receiving",
+  "product": "Receiving",
+  "pillar": "SCM"
+}

@@ -1,0 +1,35 @@
+{
+  "kb_id": "10ed8343-abb2-4344-83e9-d63406def9d4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:00.408132+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:00.408132+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Help Desk",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "farhd",
+    "guide_title": "Implementing Help Desk",
+    "chapter_title": "What functional areas are supported by the Help Desk offering?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/functional-areas-of-the-help-desk-offering.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "farhd",
+    "help desk",
+    "help desk functional areas",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Help Desk: Implementing Help Desk. Chapter: What functional areas are supported by the Help Desk offering?. Sections: Help Desk Functional Areas. To start implementing Help Desk, a user with\nthe Application Implementation Consultant role must opt into the offerings\nyou want to use. Help Desk Functional Areas The following table shows the primary functional\nareas of the Help Desk offering. Caution: Changes in tasks for that are shared with the Service offering will impact the setup for existing service requests (used in CRM and the Classic HR Help Desk). If your company is using the CRM Service application or the Classic HR Help Desk, be sure to coordinate any changes to shared tasks with the Service Administrator. Functional Area Description Help Desk Request Manage lookup values for requests, for example severity,\nstatus, or priority values. You can opt into auditing of help desk\nrequests, or change default action for areas such as assignment, auto-close,\nand default values. Assignment and Routing Manage the Help Desk request assignment objects and\nassignment rules. You can use attributes of the request as well as\nthe employee to create the rules. Email Communication Channel Manage the channels you use to communicate with customers,\nconfigure each channel, and manage the Omnichannel toolbar and assignment\nrules. Other Communication Channels Manage settings for the tools that make agents more productive, including global search, collaboration, and standard text. Service Catalog Manage the product hierarchy used for categorizing\nthe product of a help desk request. Knowledge Management Enable knowledge management features, set up locales\nand users, and create and manage the knowledge base for authors, agents,\nand external users. Service Entitlements Manage the configuration of milestones tracked for\nHelp Desk requests. Action Plans Associate action plans with help desk requests to\nhelp facilitate a series of steps or a sequence of events that may\nbe required to resolve requests. Productivity Tools Manage settings for the tools that make agents more productive, including global search, collaboration, and standard text. Business Units Set profile options to enable the multi-BU functionality,\ndefine and add internal resource organizations, create business units,\nand BUs associated with resource organizations. Application Extensions Manage the common functions that help in maintaining\nthe core application data, establishing security, maintaining transactional\nand shared data, and setting the user general preferences.",
+  "chapter_title": "What functional areas are supported by the Help Desk offering?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/functional-areas-of-the-help-desk-offering.html",
+  "guide_title": "Implementing Help Desk",
+  "product": "Help Desk",
+  "pillar": "CX"
+}

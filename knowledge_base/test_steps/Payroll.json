@@ -1,0 +1,884 @@
+{
+  "[25C] Payroll — Adjust Change Effective On for Elements Deletions - ADP Workforce Now": {
+    "tc_name": "[25C] Payroll — Adjust Change Effective On for Elements Deletions - ADP Workforce Now",
+    "module": "Payroll",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Payroll Manager' role with appropriate privileges",
+      "Master data is available: Payroll, Period",
+      "Required setups for Adjust Change Effective On for Elements Deletions - ADP Workforce Now are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Payroll Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Element Entries",
+        "navigation": "Navigator > My Team > Payroll > Element Entries",
+        "expected_result": "The Element Entries page opens with the list of payroll flows"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing payroll flow using filters",
+        "navigation": "Navigator > My Team > Payroll > Element Entries",
+        "expected_result": "The payroll flow is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the payroll flow name to open it",
+        "navigation": "Navigator > My Team > Payroll > Element Entries",
+        "expected_result": "Payroll Flow details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > My Team > Payroll > Element Entries",
+        "expected_result": "Payroll Flow is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Adjust Change Effective On for Elements Deletions - ADP Workforce Now field with the new value: Monthly Payroll",
+        "navigation": "Navigator > My Team > Payroll > Element Entries",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > My Team > Payroll > Element Entries",
+        "expected_result": "Success message: 'Payroll Flow updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the payroll flow to verify the changes",
+        "navigation": "Navigator > My Team > Payroll > Element Entries",
+        "expected_result": "The Adjust Change Effective On for Elements Deletions - ADP Workforce Now is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Payroll": "Monthly Payroll",
+      "Period": "January 2026",
+      "Legislative Data Group": "US LDG",
+      "Process Date": "01/31/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Adjust Change Effective On for Elements Deletions - ADP Workforce Now' workflow in Payroll as per specification."
+  },
+  "[25C] Payroll — Adjust Change Effective On for Elements Deletions - ADP Workforce Now V2": {
+    "tc_name": "[25C] Payroll — Adjust Change Effective On for Elements Deletions - ADP Workforce Now V2",
+    "module": "Payroll",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Payroll Manager' role with appropriate privileges",
+      "Master data is available: Payroll, Period",
+      "Required setups for Adjust Change Effective On for Elements Deletions - ADP Workforce Now V2 are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Payroll Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Element Entries",
+        "navigation": "Navigator > My Team > Payroll > Element Entries",
+        "expected_result": "The Element Entries page opens with the list of payroll flows"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing payroll flow using filters",
+        "navigation": "Navigator > My Team > Payroll > Element Entries",
+        "expected_result": "The payroll flow is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the payroll flow name to open it",
+        "navigation": "Navigator > My Team > Payroll > Element Entries",
+        "expected_result": "Payroll Flow details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > My Team > Payroll > Element Entries",
+        "expected_result": "Payroll Flow is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Adjust Change Effective On for Elements Deletions - ADP Workforce Now V2 field with the new value: Monthly Payroll",
+        "navigation": "Navigator > My Team > Payroll > Element Entries",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > My Team > Payroll > Element Entries",
+        "expected_result": "Success message: 'Payroll Flow updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the payroll flow to verify the changes",
+        "navigation": "Navigator > My Team > Payroll > Element Entries",
+        "expected_result": "The Adjust Change Effective On for Elements Deletions - ADP Workforce Now V2 is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Payroll": "Monthly Payroll",
+      "Period": "January 2026",
+      "Legislative Data Group": "US LDG",
+      "Process Date": "01/31/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Adjust Change Effective On for Elements Deletions - ADP Workforce Now V2' workflow in Payroll as per specification."
+  },
+  "[25C] Payroll — Bank Account Approvals Uptake In Global Payroll Interface Template": {
+    "tc_name": "[25C] Payroll — Bank Account Approvals Uptake In Global Payroll Interface Template",
+    "module": "Payroll",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Payroll Manager' role with appropriate privileges",
+      "Master data is available: Payroll, Period",
+      "Required setups for Bank Account Approvals Uptake In Global Payroll Interface Template are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Payroll Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Payroll",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The Payroll page opens with the list of payroll flows"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the payroll flow pending approval using relevant filters",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The payroll flow is listed with status 'Pending Approval'"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the payroll flow and review the Bank Account Approvals Uptake In Global Payroll Interface Template details",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The payroll flow details are displayed; Bank Account Approvals Uptake In Global Payroll Interface Template information is complete and accurate"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Approve' button",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Approval confirmation dialog opens"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter approval comments (optional) and click 'Submit'",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Success message: 'Payroll Flow approved successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the payroll flow status is updated",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Status changes to 'Approved' or 'Active'; Bank Account Approvals Uptake In Global Payroll Interface Template is now in effect"
+      }
+    ],
+    "test_data": {
+      "Payroll": "Monthly Payroll",
+      "Period": "January 2026",
+      "Legislative Data Group": "US LDG",
+      "Process Date": "01/31/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Bank Account Approvals Uptake In Global Payroll Interface Template' workflow in Payroll as per specification."
+  },
+  "[25C] Payroll — Global Payroll Interface Template: Fast Formulas Support For Custom Flexfields": {
+    "tc_name": "[25C] Payroll — Global Payroll Interface Template: Fast Formulas Support For Custom Flexfields",
+    "module": "Payroll",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Payroll Manager' role with appropriate privileges",
+      "Master data is available: Payroll, Period",
+      "Required setups for Global Payroll Interface Template: Fast Formulas Support For Custom Flexfields are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Payroll Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Payroll",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The Payroll page opens with the list of payroll flows"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new payroll flow",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Create Payroll Flow dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Payroll: Monthly Payroll, Period: January 2026, Legislative Data Group: US LDG, Process Date: 01/31/2026",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Global Payroll Interface Template: Fast Formulas Support For Custom Flexfields settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The Global Payroll Interface Template: Fast Formulas Support For Custom Flexfields configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Success confirmation message appears: 'Payroll Flow created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created payroll flow in the list",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The payroll flow appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the payroll flow and verify all Global Payroll Interface Template: Fast Formulas Support For Custom Flexfields details are saved correctly",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "All entered data is displayed accurately; Global Payroll Interface Template: Fast Formulas Support For Custom Flexfields is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Payroll": "Monthly Payroll",
+      "Period": "January 2026",
+      "Legislative Data Group": "US LDG",
+      "Process Date": "01/31/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Global Payroll Interface Template: Fast Formulas Support For Custom Flexfields' workflow in Payroll as per specification."
+  },
+  "[25D] Payroll — Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll V2 for Canada": {
+    "tc_name": "[25D] Payroll — Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll V2 for Canada",
+    "module": "Payroll",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Payroll Manager' role with appropriate privileges",
+      "Master data is available: Payroll, Period",
+      "Required setups for Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll V2 for Canada are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Payroll Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Payroll",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The Payroll page opens with the list of payroll flows"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the payroll flows related to Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll V2 for Canada",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll V2 for Canada data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Payroll": "Monthly Payroll",
+      "Period": "January 2026",
+      "Legislative Data Group": "US LDG",
+      "Process Date": "01/31/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll V2 for Canada' workflow in Payroll as per specification."
+  },
+  "[25D] Payroll — Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll for Canada": {
+    "tc_name": "[25D] Payroll — Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll for Canada",
+    "module": "Payroll",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Payroll Manager' role with appropriate privileges",
+      "Master data is available: Payroll, Period",
+      "Required setups for Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll for Canada are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Payroll Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Payroll",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The Payroll page opens with the list of payroll flows"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the payroll flows related to Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll for Canada",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll for Canada data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Payroll": "Monthly Payroll",
+      "Period": "January 2026",
+      "Legislative Data Group": "US LDG",
+      "Process Date": "01/31/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll for Canada' workflow in Payroll as per specification."
+  },
+  "[25D] Payroll — Save Payload Rules for Canada for Payroll Interface for ADP Global Payroll V2": {
+    "tc_name": "[25D] Payroll — Save Payload Rules for Canada for Payroll Interface for ADP Global Payroll V2",
+    "module": "Payroll",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Payroll Manager' role with appropriate privileges",
+      "Master data is available: Payroll, Period",
+      "Required setups for Save Payload Rules for Canada for Payroll Interface for ADP Global Payroll V2 are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Payroll Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Payroll",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The Payroll page opens with the list of payroll flows"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant payroll flow for the Save Payload Rules for Canada for Payroll Interface for ADP Global Payroll V2 test",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Payroll Flow is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Save Payload Rules for Canada for Payroll Interface for ADP Global Payroll V2 action",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The Save Payload Rules for Canada for Payroll Interface for ADP Global Payroll V2 process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Payroll: Monthly Payroll, Period: January 2026, Legislative Data Group: US LDG",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Save Payload Rules for Canada for Payroll Interface for ADP Global Payroll V2 result in the system",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "System reflects the Save Payload Rules for Canada for Payroll Interface for ADP Global Payroll V2 changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Payroll": "Monthly Payroll",
+      "Period": "January 2026",
+      "Legislative Data Group": "US LDG",
+      "Process Date": "01/31/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Save Payload Rules for Canada for Payroll Interface for ADP Global Payroll V2' workflow in Payroll as per specification."
+  },
+  "[26A] Payroll — Global Payroll Interface - Payroll Connect By Events": {
+    "tc_name": "[26A] Payroll — Global Payroll Interface - Payroll Connect By Events",
+    "module": "Payroll",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Payroll Manager' role with appropriate privileges",
+      "Master data is available: Payroll, Period",
+      "Required setups for Global Payroll Interface - Payroll Connect By Events are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Payroll Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Payroll",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The Payroll page opens with the list of payroll flows"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new payroll flow",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Create Payroll Flow dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Payroll: Monthly Payroll, Period: January 2026, Legislative Data Group: US LDG, Process Date: 01/31/2026",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Global Payroll Interface - Payroll Connect By Events settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The Global Payroll Interface - Payroll Connect By Events configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Success confirmation message appears: 'Payroll Flow created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created payroll flow in the list",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The payroll flow appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the payroll flow and verify all Global Payroll Interface - Payroll Connect By Events details are saved correctly",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "All entered data is displayed accurately; Global Payroll Interface - Payroll Connect By Events is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Payroll": "Monthly Payroll",
+      "Period": "January 2026",
+      "Legislative Data Group": "US LDG",
+      "Process Date": "01/31/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Global Payroll Interface - Payroll Connect By Events' workflow in Payroll as per specification."
+  },
+  "[26A] Payroll — Global Payroll Interface Enhanced With Output Value Transformation": {
+    "tc_name": "[26A] Payroll — Global Payroll Interface Enhanced With Output Value Transformation",
+    "module": "Payroll",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Payroll Manager' role with appropriate privileges",
+      "Master data is available: Payroll, Period",
+      "Required setups for Global Payroll Interface Enhanced With Output Value Transformation are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Payroll Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Payroll",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The Payroll page opens with the list of payroll flows"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new payroll flow",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Create Payroll Flow dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Payroll: Monthly Payroll, Period: January 2026, Legislative Data Group: US LDG, Process Date: 01/31/2026",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Global Payroll Interface Enhanced With Output Value Transformation settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The Global Payroll Interface Enhanced With Output Value Transformation configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Success confirmation message appears: 'Payroll Flow created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created payroll flow in the list",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The payroll flow appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the payroll flow and verify all Global Payroll Interface Enhanced With Output Value Transformation details are saved correctly",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "All entered data is displayed accurately; Global Payroll Interface Enhanced With Output Value Transformation is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Payroll": "Monthly Payroll",
+      "Period": "January 2026",
+      "Legislative Data Group": "US LDG",
+      "Process Date": "01/31/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Global Payroll Interface Enhanced With Output Value Transformation' workflow in Payroll as per specification."
+  },
+  "[26A] Payroll — Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll V2": {
+    "tc_name": "[26A] Payroll — Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll V2",
+    "module": "Payroll",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Payroll Manager' role with appropriate privileges",
+      "Master data is available: Payroll, Period",
+      "Required setups for Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll V2 are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Payroll Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Payroll",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The Payroll page opens with the list of payroll flows"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the payroll flows related to Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll V2",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll V2 data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Payroll": "Monthly Payroll",
+      "Period": "January 2026",
+      "Legislative Data Group": "US LDG",
+      "Process Date": "01/31/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll V2' workflow in Payroll as per specification."
+  },
+  "[26B] Payroll — Regenerate Custom Interfaces Generated after 26A Upgrade": {
+    "tc_name": "[26B] Payroll — Regenerate Custom Interfaces Generated after 26A Upgrade",
+    "module": "Payroll",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Payroll Manager' role with appropriate privileges",
+      "Master data is available: Payroll, Period",
+      "Required setups for Regenerate Custom Interfaces Generated after 26A Upgrade are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Payroll Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Payroll",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The Payroll page opens with the list of payroll flows"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Regenerate Custom Interfaces Generated after 26A Upgrade",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Regenerate Custom Interfaces Generated after 26A Upgrade process/flow",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The Regenerate Custom Interfaces Generated after 26A Upgrade process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Payroll: Monthly Payroll, Period: January 2026, Legislative Data Group: US LDG",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > My Team > Payroll > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Regenerate Custom Interfaces Generated after 26A Upgrade output and downstream data",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The Regenerate Custom Interfaces Generated after 26A Upgrade has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Payroll": "Monthly Payroll",
+      "Period": "January 2026",
+      "Legislative Data Group": "US LDG",
+      "Process Date": "01/31/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Regenerate Custom Interfaces Generated after 26A Upgrade' workflow in Payroll as per specification."
+  },
+  "[26C] Payroll — Perform a Baseline Extraction of Global Payroll Interface V2": {
+    "tc_name": "[26C] Payroll — Perform a Baseline Extraction of Global Payroll Interface V2",
+    "module": "Payroll",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Payroll Manager' role with appropriate privileges",
+      "Master data is available: Payroll, Period",
+      "Required setups for Perform a Baseline Extraction of Global Payroll Interface V2 are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Payroll Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Payroll",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The Payroll page opens with the list of payroll flows"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the payroll flows related to Perform a Baseline Extraction of Global Payroll Interface V2",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Perform a Baseline Extraction of Global Payroll Interface V2 data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Payroll": "Monthly Payroll",
+      "Period": "January 2026",
+      "Legislative Data Group": "US LDG",
+      "Process Date": "01/31/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Perform a Baseline Extraction of Global Payroll Interface V2' workflow in Payroll as per specification."
+  },
+  "[26C] Payroll — Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll": {
+    "tc_name": "[26C] Payroll — Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll",
+    "module": "Payroll",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Payroll Manager' role with appropriate privileges",
+      "Master data is available: Payroll, Period",
+      "Required setups for Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Payroll Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Payroll",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The Payroll page opens with the list of payroll flows"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the payroll flows related to Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Payroll": "Monthly Payroll",
+      "Period": "January 2026",
+      "Legislative Data Group": "US LDG",
+      "Process Date": "01/31/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll' workflow in Payroll as per specification."
+  },
+  "[26C] Payroll — Perform a Baseline Extraction of Payroll Interface for ADP Workforce Now": {
+    "tc_name": "[26C] Payroll — Perform a Baseline Extraction of Payroll Interface for ADP Workforce Now",
+    "module": "Payroll",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Payroll Manager' role with appropriate privileges",
+      "Master data is available: Payroll, Period",
+      "Required setups for Perform a Baseline Extraction of Payroll Interface for ADP Workforce Now are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Payroll Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Payroll",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "The Payroll page opens with the list of payroll flows"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the payroll flows related to Perform a Baseline Extraction of Payroll Interface for ADP Workforce Now",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > My Team > Payroll",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Perform a Baseline Extraction of Payroll Interface for ADP Workforce Now data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Payroll": "Monthly Payroll",
+      "Period": "January 2026",
+      "Legislative Data Group": "US LDG",
+      "Process Date": "01/31/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Perform a Baseline Extraction of Payroll Interface for ADP Workforce Now' workflow in Payroll as per specification."
+  }
+}

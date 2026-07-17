@@ -1,0 +1,445 @@
+{
+  "kb_id": "5c2683e3",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:42:28.210096+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Finance",
+    "product": "Financials",
+    "area": "erp",
+    "feature_count": 43,
+    "module_count": 22
+  },
+  "summary": "Financials 26B What's New: 43 features across 22 modules. 24 require opt-in/setup.",
+  "keywords": [
+    "Financials",
+    "Finance",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "Accounting Processing",
+    "Asset Acquisition, Maintenance, and Lease",
+    "Cash Processing Agent",
+    "Collaboration Messaging",
+    "Expenses Agent"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Accounting Processing",
+      "module": "Accounting Processing",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Accounting Processing.",
+      "affected_features": [
+        "Optimized Maintenance for Account Balances"
+      ],
+      "key_changes": [
+        "Optimized Maintenance for Account Balances"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Asset Acquisition, Maintenance, and Lease",
+      "module": "Asset Acquisition, Maintenance, and Lease",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Asset Acquisition, Maintenance, and Lease.",
+      "affected_features": [
+        "Lease Payables Processing for Approved Payments",
+        "Lease Transactions and Balances Report Improvements",
+        "Revenue Equipment Leases"
+      ],
+      "key_changes": [
+        "Lease Payables Processing for Approved Payments",
+        "Lease Transactions and Balances Report Improvements",
+        "Revenue Equipment Leases"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Cash Processing Agent",
+      "module": "Cash Processing Agent",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Cash Processing Agent.",
+      "affected_features": [
+        "Cash Processing from Bank Statements and Remittance Advices"
+      ],
+      "key_changes": [
+        "Cash Processing from Bank Statements and Remittance Advices"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Collaboration Messaging",
+      "module": "Collaboration Messaging",
+      "severity": "Low",
+      "severity_justification": "6 features, 6 require opt-in.",
+      "impact_description": "6 new features in Collaboration Messaging.",
+      "affected_features": [
+        "AI Agent: B2B Message Converter - Enrich Workflow Features Along with Upload and Download Capabilities",
+        "Redwood: Configure Collaboration Messaging",
+        "Redwood: Define Processing Rules for B2B Messages",
+        "Redwood: Override Inbound Message Definitions",
+        "Redwood: Receive an Order from Oracle Configure, Price, Quote (CPQ)",
+        "Redwood: Set up Supplier and Customer Collaboration Messaging Using a Redwood Page"
+      ],
+      "key_changes": [
+        "AI Agent: B2B Message Converter - Enrich Workflow Features Along with Upload and Download Capabilities",
+        "Redwood: Configure Collaboration Messaging",
+        "Redwood: Define Processing Rules for B2B Messages",
+        "Redwood: Override Inbound Message Definitions",
+        "Redwood: Receive an Order from Oracle Configure, Price, Quote (CPQ)",
+        "Redwood: Set up Supplier and Customer Collaboration Messaging Using a Redwood Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Expenses Agent",
+      "module": "Expenses Agent",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Expenses Agent.",
+      "affected_features": [
+        "Expense Policy Inquiry Enhancements Using Expenses Agent",
+        "Expenses Agent Enhancements for Receipt Capture and Matching",
+        "Expenses Agent for Email-Based Expense Completion"
+      ],
+      "key_changes": [
+        "Expense Policy Inquiry Enhancements Using Expenses Agent",
+        "Expenses Agent Enhancements for Receipt Capture and Matching",
+        "Expenses Agent for Email-Based Expense Completion"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Integration & Extensibility",
+      "module": "Integration & Extensibility",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Integration & Extensibility.",
+      "affected_features": [
+        "Data Extraction Using Read-Only Replicated Data"
+      ],
+      "key_changes": [
+        "Data Extraction Using Read-Only Replicated Data"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Joint Venture Settlement",
+      "module": "Joint Venture Settlement",
+      "severity": "Low",
+      "severity_justification": "5 features, 2 require opt-in.",
+      "impact_description": "5 new features in Joint Venture Settlement.",
+      "affected_features": [
+        "Joint Venture Invoice Netting",
+        "Project Costing Adjustments for Burdened Transactions",
+        "Account Alias for Joint Venture Accounts",
+        "Accounting for Multiple Partner Contributions in Stakeholder Billing",
+        "Partner Contribution Invoice for Distribution Only Stakeholders"
+      ],
+      "key_changes": [
+        "Joint Venture Invoice Netting",
+        "Project Costing Adjustments for Burdened Transactions",
+        "Account Alias for Joint Venture Accounts",
+        "Accounting for Multiple Partner Contributions in Stakeholder Billing",
+        "Partner Contribution Invoice for Distribution Only Stakeholders"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Ledger Agent",
+      "module": "Ledger Agent",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Ledger Agent.",
+      "affected_features": [
+        "Ledger Agent for Agentic AI-Powered General Ledger Experience"
+      ],
+      "key_changes": [
+        "Ledger Agent for Agentic AI-Powered General Ledger Experience"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Legislative Updates",
+      "module": "Legislative Updates",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Legislative Updates.",
+      "affected_features": [
+        "Japanese Corporate Tax Schedule 16 Reports Compliance"
+      ],
+      "key_changes": [
+        "Japanese Corporate Tax Schedule 16 Reports Compliance"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Local Compliance & Reporting",
+      "module": "Local Compliance & Reporting",
+      "severity": "High",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Local Compliance & Reporting.",
+      "affected_features": [
+        "E-Reporting for France",
+        "Legislative Updates for Fiscal Document Generation Layout supporting Brazil VAT Reform"
+      ],
+      "key_changes": [
+        "E-Reporting for France",
+        "Legislative Updates for Fiscal Document Generation Layout supporting Brazil VAT Reform"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Manage Tax Partners",
+      "module": "Manage Tax Partners",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Manage Tax Partners.",
+      "affected_features": [
+        "Turnkey Indirect Tax Automation with Thomson Reuters"
+      ],
+      "key_changes": [
+        "Turnkey Indirect Tax Automation with Thomson Reuters"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Payables Agent",
+      "module": "Payables Agent",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Payables Agent.",
+      "affected_features": [
+        "Partner E-Invoice Integration with Thomson Reuters",
+        "Payables Agent for Invoice Ingestion, Compliance, and Control"
+      ],
+      "key_changes": [
+        "Partner E-Invoice Integration with Thomson Reuters",
+        "Payables Agent for Invoice Ingestion, Compliance, and Control"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Payables Invoice Processing",
+      "module": "Payables Invoice Processing",
+      "severity": "High",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Payables Invoice Processing.",
+      "affected_features": [
+        "Landed Cost Line Classification of Payables Invoices from File-Based Data Import"
+      ],
+      "key_changes": [
+        "Landed Cost Line Classification of Payables Invoices from File-Based Data Import"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Payment Execution Options",
+      "module": "Payment Execution Options",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Payment Execution Options.",
+      "affected_features": [
+        "Additional Governance for Bank Account Transfers and Ad Hoc Payments"
+      ],
+      "key_changes": [
+        "Additional Governance for Bank Account Transfers and Ad Hoc Payments"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Payments Agent",
+      "module": "Payments Agent",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Payments Agent.",
+      "affected_features": [
+        "Payments Agent for Payment Options, Offers, and Execution"
+      ],
+      "key_changes": [
+        "Payments Agent for Payment Options, Offers, and Execution"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Performance and Stability",
+      "module": "Performance and Stability",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Performance and Stability.",
+      "affected_features": [
+        "Service Excellence Continuing Investments"
+      ],
+      "key_changes": [
+        "Service Excellence Continuing Investments"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Planning and Budgeting",
+      "module": "Planning and Budgeting",
+      "severity": "High",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Planning and Budgeting.",
+      "affected_features": [
+        "Payroll Encumbrance and Liquidation",
+        "Deep Links for Budget Entries and Budgetary Control Balances"
+      ],
+      "key_changes": [
+        "Payroll Encumbrance and Liquidation",
+        "Deep Links for Budget Entries and Budgetary Control Balances"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Predictive Cash Forecasting",
+      "module": "Predictive Cash Forecasting",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Predictive Cash Forecasting.",
+      "affected_features": [
+        "Predictive Cash Forecasting with Subledger Transaction Traceability"
+      ],
+      "key_changes": [
+        "Predictive Cash Forecasting with Subledger Transaction Traceability"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Receivables Invoice Processing",
+      "module": "Receivables Invoice Processing",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Receivables Invoice Processing.",
+      "affected_features": [
+        "Embedded Receivables E-Invoice Integration with Thomson Reuters",
+        "Automated Revenue Recognition for Sales Invoices with Prepayment Applications",
+        "Receivables Invoice Installment Creation Using a REST API"
+      ],
+      "key_changes": [
+        "Embedded Receivables E-Invoice Integration with Thomson Reuters",
+        "Automated Revenue Recognition for Sales Invoices with Prepayment Applications",
+        "Receivables Invoice Installment Creation Using a REST API"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Revenue Management",
+      "module": "Revenue Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Revenue Management.",
+      "affected_features": [
+        "Standalone Selling Price Repository Population Using a REST API"
+      ],
+      "key_changes": [
+        "Standalone Selling Price Repository Population Using a REST API"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "U.S. Federal Treasury Reporting and Interfaces",
+      "module": "U.S. Federal Treasury Reporting and Interfaces",
+      "severity": "Low",
+      "severity_justification": "3 features, 0 require opt-in.",
+      "impact_description": "3 new features in U.S. Federal Treasury Reporting and Interfaces.",
+      "affected_features": [
+        "Payment Justification and Program Record Inclusion in PAM Payment File",
+        "Supplier and Customer Default Trading Partner TAS Update",
+        "System for Award Management Import for Customers"
+      ],
+      "key_changes": [
+        "Payment Justification and Program Record Inclusion in PAM Payment File",
+        "Supplier and Customer Default Trading Partner TAS Update",
+        "System for Award Management Import for Customers"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Virtual Card",
+      "module": "Virtual Card",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Virtual Card.",
+      "affected_features": [
+        "Integrated Virtual Card Payments for Supplier Invoices - Additional Banks",
+        "Virtual Card Reconciliation with Multiple Settlements"
+      ],
+      "key_changes": [
+        "Integrated Virtual Card Payments for Supplier Invoices - Additional Banks",
+        "Virtual Card Reconciliation with Multiple Settlements"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Accounting Processing",
+    "Asset Acquisition, Maintenance, and Lease",
+    "Cash Processing Agent",
+    "Collaboration Messaging",
+    "Expenses Agent",
+    "Integration & Extensibility",
+    "Joint Venture Settlement",
+    "Ledger Agent",
+    "Legislative Updates",
+    "Local Compliance & Reporting",
+    "Manage Tax Partners",
+    "Payables Agent",
+    "Payables Invoice Processing",
+    "Payment Execution Options",
+    "Payments Agent",
+    "Performance and Stability",
+    "Planning and Budgeting",
+    "Predictive Cash Forecasting",
+    "Receivables Invoice Processing",
+    "Revenue Management",
+    "U.S. Federal Treasury Reporting and Interfaces",
+    "Virtual Card"
+  ],
+  "recommended_actions": [
+    "Review Accounting Processing changes and run regression tests.",
+    "Review Asset Acquisition, Maintenance, and Lease changes and run regression tests.",
+    "Review Cash Processing Agent changes and run regression tests.",
+    "Review Collaboration Messaging changes and run regression tests.",
+    "Review Expenses Agent changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Financials 26B delivers 43 new features and enhancements across 22 functional areas. AI-driven features: 4. Features requiring opt-in or setup: 24.",
+  "ai_capabilities": [
+    "Optimized Maintenance for Account Balances",
+    "AI Agent: B2B Message Converter - Enrich Workflow Features Along with Upload and Download Capabilities",
+    "Expenses Agent for Email-Based Expense Completion",
+    "Ledger Agent for Agentic AI-Powered General Ledger Experience"
+  ]
+}

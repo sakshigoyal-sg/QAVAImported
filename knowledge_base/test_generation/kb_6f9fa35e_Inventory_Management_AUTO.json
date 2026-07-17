@@ -1,0 +1,3072 @@
+{
+  "kb_id": "6f9fa35e-5831-4223-a614-07bcfe2c61b3",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-09T10:05:15.490211+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-07T10:05:15.490226+00:00",
+  "usage_count": 26,
+  "meta": {
+    "module": "Inventory Management",
+    "oracle_release": "AUTO",
+    "doc_type": "TDD",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "source_filename": "a891a1d6-ab9d-4f55-bc2a-a1ac47a1d804_SE Inventory Management Foundation Design V3.2.pdf",
+    "process_name": ""
+  },
+  "keywords": [
+    "(asn)",
+    "advance",
+    "advanced",
+    "also",
+    "asn,",
+    "asns",
+    "auto",
+    "case",
+    "configuration,",
+    "create",
+    "created",
+    "creating",
+    "distributed",
+    "enter",
+    "extension",
+    "inventory",
+    "inventory management",
+    "manage",
+    "management",
+    "notifications",
+    "operates",
+    "shipment",
+    "suppliers",
+    "tdd",
+    "through",
+    "upon",
+    "used",
+    "warehouse",
+    "when",
+    "will"
+  ],
+  "summary": {
+    "scenarios_count": 1,
+    "test_cases_count": 15,
+    "requirements_count": 118,
+    "elapsed_seconds": 1076.0,
+    "positive_count": 2,
+    "negative_count": 6,
+    "boundary_count": 3,
+    "security_count": 3
+  },
+  "requirements": {
+    "process_name": "",
+    "module": "Inventory Management",
+    "business_processes": [
+      {
+        "id": "BP-001",
+        "name": "Communicate Receiving Messages and Updates with Trading Partners",
+        "description": "Suppliers enter and manage Advance Shipment Notices (ASN) either by sending electronic messages in a standardized format or by using Oracle Supplier Portal. In a distributed warehouse configuration, communicate electronic receipt information with a Logistics Service Provider (3PL) or an external Warehouse Management System.",
+        "roles": [
+          "Inventory Manager",
+          "Warehouse Manager"
+        ],
+        "preconditions": [
+          "Supplier record exists with communication preferences",
+          "3PL/WMS integration configured"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Receipts > Manage Advanced Shipment Notices",
+        "workflow_steps": [
+          "Supplier sends electronic messages or uses Oracle Supplier Portal for ASN",
+          "Oracle Inventory Management receives and processes ASN",
+          "ASN data distributed to appropriate execution system (3PL/WMS) for receiving process",
+          "ASN data extracted based on Incoterm and sent to SE TMS application via integration"
+        ],
+        "business_rules": [
+          "ASNs are used to account for stock traveling to SolarEdge locations (example from external suppliers)",
+          "ASNs are used to provide an accurate inventory valuation",
+          "Depending on the Incoterms agreed for a shipment, the ownership of the goods in transit may already be included in SolarEdge inventory value",
+          "Based on ASN messages captured in Inventory Management, considering the Incoterms conditions agreed with the supplier in the purchasing document, and taking in consideration the purchasing price, estimate the value of the goods in transit and include it in the inventory valuation",
+          "For CM, Transfer Order will be created for RM requirements to SE upon supply request (through an extension)",
+          "For PO created by SE for CM, PO receipt is done in an asset sub-inventory (in SE accounts)",
+          "Based on a CM PO, a SO will be created in Oracle Inventory and will be issued out from RM-Asset sub-inventory",
+          "Through an extension for the RM issued out quantity will be made available in RM-Non asset subinventory, which is not in SE accounts",
+          "Material issued out from RM-Non asset subinventory will be managed by on-hand balance interface",
+          "On hand Balance interface is to make the stock sync between CM/3PL warehouse and Oracle inventory"
+        ],
+        "complexity": "High",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-002",
+        "name": "Receive Load",
+        "description": "Receive inventory items using one screen and monitor inbound receiving activities. Receive inventory items to expense or asset sub inventories and receive and record expense items to the requester. Receipts and record of expense items to the requester will be executed in Self Service Receipts (My Receipts in Oracle Procurement).",
+        "roles": [
+          "Receiving Agent",
+          "Warehouse Operator"
+        ],
+        "preconditions": [
+          "Purchase Order or Return Material Authorization exists",
+          "Internal Material Transfer exists",
+          "Expected serial numbers stored in an extensible flexfield (EFF) for RMAs (for WMS Cloud facilities)"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Receipts > Receive Expected Shipments",
+        "workflow_steps": [
+          "Click 'Navigator' icon",
+          "Click 'Inventory Management' link",
+          "Click 'Receipts' link",
+          "Click 'Receive Expected Shipments' task",
+          "Select 'Receipt Header' or 'Receipt Line' from search criteria",
+          "Enter 'Purchase Order Number' or 'RMA Number' or 'Transfer Order Number'",
+          "Click 'Search' button",
+          "Select the relevant receipt line(s)",
+          "Enter 'Quantity Received'",
+          "Enter 'Subinventory'",
+          "Enter 'Locator' (if applicable)",
+          "Enter 'Lot Number' (if lot controlled item)",
+          "Enter 'Serial Number' (if serial controlled item)",
+          "Click 'Create Receipt' button"
+        ],
+        "business_rules": [
+          "Record receipt of predefined substitute items if allowed",
+          "Record and/or match unordered receipts",
+          "Correct discrepancies on receipts",
+          "Receipts of Return Material Authorization capturing the associated serial numbers",
+          "Receipt of internal material transfer (Transfer Orders)",
+          "For most SolarEdge Inventory Organizations, receipt may be executed by an external system (3PL/WMS or Contract Manufacturer) and interfaced through integration to Inventory Management",
+          "For receipt of RMAs in facilities managed by Oracle WMS Cloud, SolarEdge expectation is to be able to receive by scanning the expected serial number only",
+          "ASN file including expected serial numbers will be created automatically in the integration layer for WMS Cloud RMA receipts",
+          "RMAs (return lines) are generated in the existing CRM system (CREdge) by logging a case",
+          "The case always refers to one or multiple serial numbers that need to be returned (usually for refurbishment)",
+          "CREdge will share the expected serial number to Oracle Order Management, where return lines will be created",
+          "One line will be created for each expected serial number (potentially multiple lines in the same order if the originating case is for multiple serials)",
+          "The expected serial number must be shared by CREdge to Oracle Order Management, so that can be stored in an extensible flexfield (EFF)",
+          "When extracting through Generate Receipt Advice job the expected receipt lines, ASNs files will be created reading the expected serial from the EFF",
+          "If a different serial is returned, it will not be recognized (for WMS Cloud RMA receipts)",
+          "This solution will only apply when receiving the RMA in the first destination distribution center suggested to the customer, but will not apply to the subsequent internal transfers",
+          "Optionally the same can be done for RMA lines that must be received by 3PL facilities",
+          "While receiving, 3PL may communicate only Pallet/Box level information but not serial numbers, in this case, serial numbers will be derived from the PaaS table",
+          "In case the 3PL receiving a partial LPN, the partial LPN data with serial numbers need to be created manually by SE in Oracle Fusion in case 3PL will not be communicating serial number level details"
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-003",
+        "name": "Manage and Disposition Inventory Returns",
+        "description": "Process items returned by customers (Return Material Authorizations, RMAs) and execution of a refurbishment process if appropriate. The Refurbishment process is described in the Manufacturing Foundation Design Document. The creation of RMAs is described in the Order Management Foundation Design Document.",
+        "roles": [
+          "Warehouse Manager",
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Return Material Authorization (RMA) created in Oracle Order Management",
+          "RMA has expected serial numbers (if applicable) in EFF",
+          "Refurbishment process defined in Manufacturing"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Receipts > Manage Returns",
+        "workflow_steps": [
+          "Click 'Navigator' icon",
+          "Click 'Inventory Management' link",
+          "Click 'Receipts' link",
+          "Click 'Manage Returns' task",
+          "Search for RMA or receipt",
+          "Select item to return or disposition",
+          "Perform inspection (if needed)",
+          "Select disposition action (e.g., return to stock, scrap, refurbishment)"
+        ],
+        "business_rules": [
+          "Refurbishment process is handled in Manufacturing Foundation Design Document",
+          "Creation of RMAs is handled in Order Management Foundation Design Document"
+        ],
+        "complexity": "Medium",
+        "priority": "P2"
+      },
+      {
+        "id": "BP-004",
+        "name": "Inspect Material",
+        "description": "Inspect material received from a supplier. Accept or reject items and provide detailed information about the inspection for quality purposes. Refer to Quality Management and Warehouse Management System Foundation Design Document for further information.",
+        "roles": [
+          "Warehouse Operator",
+          "Quality Inspector"
+        ],
+        "preconditions": [
+          "Material received in receiving area or quarantine subinventory",
+          "Quality Management setup (inspection plans, material statuses)",
+          "WMS Cloud integration (if applicable)"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Receipts > Inspect Receipts",
+        "workflow_steps": [
+          "Click 'Navigator' icon",
+          "Click 'Inventory Management' link",
+          "Click 'Receipts' link",
+          "Click 'Inspect Receipts' task",
+          "Search for the receipt to inspect",
+          "Select the item and quantity to inspect",
+          "Enter 'Inspection Result' (Accept/Reject)",
+          "Enter 'Reason' for rejection (if applicable)",
+          "Enter 'Disposition Action' (e.g., put away, return to supplier, quarantine)",
+          "Update 'Material Status' based on inspection result"
+        ],
+        "business_rules": [
+          "Whenever transactions are not directly entered into Inventory Management screens (interfaced from external execution systems), inspection details will be captured through the execution systems",
+          "A material reject may translate as a receipt of a locked (unavailable) lot of materials or goods",
+          "For SolarEdge, materials will be often received by 3PLs or in a central warehouse managed through WMS Cloud",
+          "3PL/WMS are expected to do a quality check to determine if the material is conformant or not",
+          "Depending on this first quality check, material will be delivered with or without a 'lock code'",
+          "If quality control failed, material will be locked, so that it cannot be used",
+          "This will be reflected in ERP when 3PL/WMS share receipt execution through integration, either to an allocatable or non-allocatable subinventory, depending if there is a lock code or not",
+          "For WMS facilities run directly for SolarEdge, some materials may be subjected to a deeper quality control (e.g., in a laboratory, passing through some testing)",
+          "Such material may have default material status 'Awaiting Quality Control', an item attribute that can be set at item-organization level",
+          "Even if material passed first quality control in WMS, it will not be considered available if 'Awaiting Quality Control'",
+          "Put-away strategy will drive such materials to a 'quarantine' area, waiting for deeper quality inspection done with SCM Cloud Quality Management",
+          "Inspection plans will be setup to determine the characteristics to be inspected and the acceptable range of values or conditions",
+          "Lots which do not pass inspection will be automatically assigned a material status in ERP that makes the lot not available",
+          "If passing all inspections, lot will get automatically 'Active' status",
+          "Visual controls in quarantine area will be used to let Warehouse operators know which lots have passed control successfully and which are still on hold",
+          "Operators will then pick only material declared as conformant and move to final storage location (or conformant material)",
+          "Refer to Quality Management Foundation Design document for additional details"
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-005",
+        "name": "Put Away Loads",
+        "description": "Put away material either to an expense or inventory destination followed by a receiving transaction. For inventory items, provide the sub inventory and locator. For expense items, to be received using My Receipts screen in Procurement, provide the deliver-to location. During put away transactions the inventory stock balances are updated.",
+        "roles": [
+          "Warehouse Operator"
+        ],
+        "preconditions": [
+          "Material has been received and inspected (if applicable)",
+          "Subinventories and locators configured"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Receipts > Put Away Receipts",
+        "workflow_steps": [
+          "Click 'Navigator' icon",
+          "Click 'Inventory Management' link",
+          "Click 'Receipts' link",
+          "Click 'Put Away Receipts' task",
+          "Search for received material",
+          "Select the material to put away",
+          "Enter 'Subinventory'",
+          "Enter 'Locator' (if applicable)",
+          "Enter 'Lot Number' (if lot controlled)",
+          "Enter 'Serial Number' (if serial controlled)",
+          "Enter 'Packing Unit' (if tracked)",
+          "Click 'Put Away' button"
+        ],
+        "business_rules": [
+          "Lot and serial number information must be captured for most materials",
+          "Most materials purchased by SolarEdge will be lot controlled",
+          "All finished products will be serial number controlled",
+          "Inventory or expense destinations depend on the configuration of the destination subinventory",
+          "Packing units to be communicated by the external execution system, when available, otherwise will not be tracked",
+          "Ability to split lines during put away",
+          "Inventory stock balances are updated",
+          "Most SolarEdge Inventory Organizations will be supported by external execution systems enabling complex put-away logic",
+          "This will reflect on Inventory Management in terms of specific subinventories used (example: one for available material and one for locked material)",
+          "For those organizations supported by 3PL/WMS, stock locators will not be configured in Inventory Management",
+          "Lot, Serial Numbers and Packing Units will also be reported to Inventory Management"
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      }
+    ],
+    "functional_requirements": [
+      {
+        "id": "FR-001",
+        "description": "Suppliers enter and manage Advance Shipment Notices either by sending electronic messages in a standardized format or by using Oracle Supplier Portal (part of Procurement Cloud).",
+        "process_id": "BP-001",
+        "acceptance_criteria": "ASN successfully created and visible in Inventory Management, either via electronic message or Supplier Portal.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [
+          "Advance Shipment Notice (ASN)"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Integration"
+        ]
+      },
+      {
+        "id": "FR-002",
+        "description": "In a distributed warehouse configuration, communicate electronic receipt information with a Logistics Service Provider (3PL) or an external Warehouse Management System.",
+        "process_id": "BP-001",
+        "acceptance_criteria": "Electronic receipt information is successfully transmitted to 3PL/WMS.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [
+          "Electronic Receipt Information"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Integration"
+        ]
+      },
+      {
+        "id": "FR-003",
+        "description": "When Inventory Management operates as hub system for external 3PL/WMS, Advanced Shipment Notifications will be received and processed in Inventory and from there distributed to the appropriate execution system.",
+        "process_id": "BP-001",
+        "acceptance_criteria": "ASN received in Inventory Management, processed, and distributed to 3PL/WMS.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [
+          "Advanced Shipment Notification (ASN)"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Integration"
+        ]
+      },
+      {
+        "id": "FR-004",
+        "description": "Advanced Shipment Notifications (ASN) may be collected through electronic messages, EDI messages, Supplier Portal upload or even manual upload in Inventory Management.",
+        "process_id": "BP-001",
+        "acceptance_criteria": "ASN successfully collected and stored in Inventory Management via various methods.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [
+          "Advanced Shipment Notification (ASN)"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Integration",
+          "Usability"
+        ]
+      },
+      {
+        "id": "FR-005",
+        "description": "ASNs are also used to account for stock traveling to SolarEdge locations (example from external suppliers), to provide an accurate inventory valuation.",
+        "process_id": "BP-001",
+        "acceptance_criteria": "In-transit inventory valuation accurately reflects goods based on ASN and Incoterms.",
+        "validation_rules": [],
+        "business_rules": [
+          "Depending on the Incoterms agreed for a shipment, the ownership of the goods in transit may be already to be included in SolarEdge inventory value.",
+          "This is specifically needed for long transit times, such as from the Far East.",
+          "Based on ASN messages captured in Inventory Management, considering the Incoterms conditions agreed with the supplier in the purchasing document, and taking in consideration the purchasing price, we can estimate the value of the goods in transit and include it in the inventory valuation."
+        ],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [
+          "Incoterms",
+          "Purchasing Price",
+          "Inventory Valuation"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Reconciliation"
+        ]
+      },
+      {
+        "id": "FR-006",
+        "description": "Upon creating an ASN, the data will be extracted based on the incoterm and send it to SE TMS application via integration. This data will be used by TMS application to arrange logistics operation.",
+        "process_id": "BP-001",
+        "acceptance_criteria": "ASN data successfully extracted and sent to SE TMS application with correct Incoterm information.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [
+          "ASN data",
+          "Incoterm"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Integration"
+        ]
+      },
+      {
+        "id": "FR-007",
+        "description": "In case of CM , there will be supply request from CM for their RM requirements to SE and upon the supply request there will be Transfer Order will be created to transfer RM from front warehouse to CM warehouse. This will be achieved through an extension.",
+        "process_id": "BP-001",
+        "acceptance_criteria": "Transfer Order is automatically created in Oracle Fusion upon receiving a supply request from a CM for RM, transferring material from SolarEdge's front warehouse to the CM warehouse.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [
+          "Supply Request (from CM)",
+          "Transfer Order (in Oracle Fusion)",
+          "Raw Material (RM)"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Integration",
+          "Functional Extension"
+        ]
+      },
+      {
+        "id": "FR-008",
+        "description": "In case of PO created by SE for CM, the PO receipt is done in an asset sub-inventory where it is in SE accounts.",
+        "process_id": "BP-001",
+        "acceptance_criteria": "Purchase Order (PO) receipt for CM material is recorded in an asset sub-inventory, correctly reflecting as SolarEdge's owned assets.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [
+          {
+            "field": "Destination Type",
+            "type": "lookup",
+            "mandatory": true,
+            "valid_values": [
+              "Inventory",
+              "Expense"
+            ]
+          },
+          {
+            "field": "Subinventory",
+            "type": "text",
+            "mandatory": true,
+            "valid_values": [
+              "Asset Sub-inventory"
+            ]
+          }
+        ],
+        "error_conditions": [],
+        "data_elements": [
+          "Purchase Order (PO)",
+          "Asset Sub-inventory"
+        ],
+        "test_types_needed": [
+          "Positive"
+        ]
+      },
+      {
+        "id": "FR-009",
+        "description": "CM will create a PO to facilitate the buy sell process of RM and based on a CM PO a SO will be created in in Oracle Inventory and will be issued out from RM-Asset sub-inventory.",
+        "process_id": "BP-001",
+        "acceptance_criteria": "Sales Order (SO) is automatically created in Oracle Inventory based on a CM's PO for Raw Material, and the RM is issued out from the RM-Asset sub-inventory.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [
+          {
+            "field": "Subinventory",
+            "type": "text",
+            "mandatory": true,
+            "valid_values": [
+              "RM-Asset sub-inventory"
+            ]
+          }
+        ],
+        "error_conditions": [],
+        "data_elements": [
+          "CM Purchase Order",
+          "Sales Order (SO)",
+          "Raw Material (RM)"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Integration"
+        ]
+      },
+      {
+        "id": "FR-010",
+        "description": "Through an extension for the RM issued out quantity will be made available in RM-Non asset subinventory, which is not in SE accounts.",
+        "process_id": "BP-001",
+        "acceptance_criteria": "Issued out Raw Material quantity is made available in a RM-Non asset sub-inventory via an extension, accurately reflecting non-SolarEdge owned inventory.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [
+          {
+            "field": "Subinventory",
+            "type": "text",
+            "mandatory": true,
+            "valid_values": [
+              "RM-Non asset subinventory"
+            ]
+          }
+        ],
+        "error_conditions": [],
+        "data_elements": [
+          "RM issued out quantity",
+          "RM-Non asset subinventory"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Functional Extension",
+          "Reconciliation"
+        ]
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "s_no": 134,
+      "tc_id": "INV-134",
+      "scenario_id": "TS-INV-001",
+      "requirement_id": "FR-004",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Receipts",
+      "summary": "Validate successful creation of an ASN with all valid fields, ensuring the workflow completes and the record is created.",
+      "tc_name": "Create Advanced Shipment Notice with All Valid Fields and Receive Confirmation",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Warehouse Manager role",
+        "Supplier 'SE_SUPPLIER_001' exists with electronic messaging capabilities",
+        "Purchase Order 'PO_ASN_001' exists for 'SE_ITEM_001' to 'SE_ORG_001'"
+      ],
+      "test_data": {
+        "Supplier": "SE_SUPPLIER_001",
+        "Purchase Order": "PO_ASN_001",
+        "Shipment Number": "SHP-001001",
+        "Expected Receipt Date": "2024-07-25",
+        "Item": "SE_ITEM_001",
+        "Quantity": "100",
+        "UOM": "EA",
+        "Packing Unit": "BOX-001",
+        "Incoterm": "DDP",
+        "Shipment Method": "Truck"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management'",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receipts'",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Receipts link",
+          "test_data_value": null,
+          "expected_result": "Receipts page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Advanced Shipment Notices' task",
+          "navigation_path": "Receipts page",
+          "ui_element": "Manage Advanced Shipment Notices link",
+          "test_data_value": null,
+          "expected_result": "Manage Advanced Shipment Notices page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Advanced Shipment Notices page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Advanced Shipment Notice page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Supplier' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": null,
+          "expected_result": "Supplier field active"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'SE_SUPPLIER_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": "SE_SUPPLIER_001",
+          "expected_result": "Supplier field displays 'SE_SUPPLIER_001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Purchase Order' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": null,
+          "expected_result": "Purchase Order field active"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter 'PO_ASN_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": "PO_ASN_001",
+          "expected_result": "Purchase Order field displays 'PO_ASN_001'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Shipment Number' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": null,
+          "expected_result": "Shipment Number field active"
+        },
+        {
+          "step_no": 12,
+          "action": "Enter 'SHP-001001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": "SHP-001001",
+          "expected_result": "Shipment Number field displays 'SHP-001001'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Expected Receipt Date' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Expected Receipt Date date picker",
+          "test_data_value": null,
+          "expected_result": "Expected Receipt Date date picker active"
+        },
+        {
+          "step_no": 14,
+          "action": "Select '2024-07-25'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Expected Receipt Date date picker",
+          "test_data_value": "2024-07-25",
+          "expected_result": "Expected Receipt Date field displays '2024-07-25'"
+        },
+        {
+          "step_no": 15,
+          "action": "Click 'Add Row' button in Lines section",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Add Row button",
+          "test_data_value": null,
+          "expected_result": "New line added to Lines section"
+        },
+        {
+          "step_no": 16,
+          "action": "Click 'Item' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Item field",
+          "test_data_value": null,
+          "expected_result": "Item field active"
+        },
+        {
+          "step_no": 17,
+          "action": "Enter 'SE_ITEM_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Item field",
+          "test_data_value": "SE_ITEM_001",
+          "expected_result": "Item field displays 'SE_ITEM_001'"
+        },
+        {
+          "step_no": 18,
+          "action": "Click 'Quantity' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Quantity field",
+          "test_data_value": null,
+          "expected_result": "Quantity field active"
+        },
+        {
+          "step_no": 19,
+          "action": "Enter '100'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Quantity field",
+          "test_data_value": "100",
+          "expected_result": "Quantity field displays '100'"
+        },
+        {
+          "step_no": 20,
+          "action": "Click 'UOM' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "UOM field",
+          "test_data_value": null,
+          "expected_result": "UOM field active"
+        },
+        {
+          "step_no": 21,
+          "action": "Enter 'EA'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "UOM field",
+          "test_data_value": "EA",
+          "expected_result": "UOM field displays 'EA'"
+        },
+        {
+          "step_no": 22,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation: 'ASN SHP-001001 was created successfully.' message displayed; Manage Advanced Shipment Notices page loads with new ASN listed"
+        }
+      ],
+      "expected_final_outcome": "ASN SHP-001001 created successfully and available for receipt processing, with status 'Expected'.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Purchase Order PO_ASN_001 created with line for SE_ITEM_001, quantity 100 EA.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard UI flow, all fields are easily locatable. Verification of ASN creation and status via search is straightforward.",
+      "oracle_notes": "ASNs created directly in Oracle are immediately available for receipt processing. Electronic ASNs from suppliers would follow a similar internal processing logic.",
+      "created_date": "2026-07-09",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 135,
+      "tc_id": "INV-135",
+      "scenario_id": "TS-INV-001",
+      "requirement_id": "FR-004",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Receipts",
+      "summary": "Verify the system prevents ASN creation when a mandatory field (Supplier) is left blank.",
+      "tc_name": "Prevent Advanced Shipment Notice Creation When Supplier Field Is Blank",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Warehouse Manager role"
+      ],
+      "test_data": {
+        "Supplier": "",
+        "Purchase Order": "PO_ASN_002",
+        "Shipment Number": "SHP-001002",
+        "Expected Receipt Date": "2024-07-26",
+        "Item": "SE_ITEM_001",
+        "Quantity": "50",
+        "UOM": "EA"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management'",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receipts'",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Receipts link",
+          "test_data_value": null,
+          "expected_result": "Receipts page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Advanced Shipment Notices' task",
+          "navigation_path": "Receipts page",
+          "ui_element": "Manage Advanced Shipment Notices link",
+          "test_data_value": null,
+          "expected_result": "Manage Advanced Shipment Notices page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Advanced Shipment Notices page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Advanced Shipment Notice page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Shipment Number' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": null,
+          "expected_result": "Shipment Number field active"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'SHP-001002'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": "SHP-001002",
+          "expected_result": "Shipment Number field displays 'SHP-001002'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Add Row' button in Lines section",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Add Row button",
+          "test_data_value": null,
+          "expected_result": "New line added to Lines section"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Item' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Item field",
+          "test_data_value": null,
+          "expected_result": "Item field active"
+        },
+        {
+          "step_no": 11,
+          "action": "Enter 'SE_ITEM_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Item field",
+          "test_data_value": "SE_ITEM_001",
+          "expected_result": "Item field displays 'SE_ITEM_001'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Quantity' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Quantity field",
+          "test_data_value": null,
+          "expected_result": "Quantity field active"
+        },
+        {
+          "step_no": 13,
+          "action": "Enter '50'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Quantity field",
+          "test_data_value": "50",
+          "expected_result": "Quantity field displays '50'"
+        },
+        {
+          "step_no": 14,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message displayed: 'You must enter a value for the Supplier field.' or similar validation message"
+        }
+      ],
+      "expected_final_outcome": "ASN not created, error message for missing Supplier is displayed.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You must enter a value for the Supplier field.",
+      "test_data_setup": "None.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard UI field validation. Error message is a predictable popup.",
+      "oracle_notes": "Oracle's standard validation framework ensures mandatory fields are populated before saving.",
+      "created_date": "2026-07-09",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 136,
+      "tc_id": "INV-136",
+      "scenario_id": "TS-INV-001",
+      "requirement_id": "FR-004",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Receipts",
+      "summary": "Verify the system prevents duplicate ASN creation for the same shipment number and supplier.",
+      "tc_name": "Prevent Duplicate Advanced Shipment Notice Creation for Same Shipment Number",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Warehouse Manager role",
+        "Existing ASN 'SHP-DUP-001' from 'SE_SUPPLIER_001' for 'PO_ASN_003' already created"
+      ],
+      "test_data": {
+        "Supplier": "SE_SUPPLIER_001",
+        "Purchase Order": "PO_ASN_003",
+        "Shipment Number": "SHP-DUP-001",
+        "Expected Receipt Date": "2024-07-27",
+        "Item": "SE_ITEM_001",
+        "Quantity": "20",
+        "UOM": "EA"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management'",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receipts'",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Receipts link",
+          "test_data_value": null,
+          "expected_result": "Receipts page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Advanced Shipment Notices' task",
+          "navigation_path": "Receipts page",
+          "ui_element": "Manage Advanced Shipment Notices link",
+          "test_data_value": null,
+          "expected_result": "Manage Advanced Shipment Notices page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Advanced Shipment Notices page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Advanced Shipment Notice page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Supplier' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": null,
+          "expected_result": "Supplier field active"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'SE_SUPPLIER_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": "SE_SUPPLIER_001",
+          "expected_result": "Supplier field displays 'SE_SUPPLIER_001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Purchase Order' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": null,
+          "expected_result": "Purchase Order field active"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter 'PO_ASN_003'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": "PO_ASN_003",
+          "expected_result": "Purchase Order field displays 'PO_ASN_003'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Shipment Number' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": null,
+          "expected_result": "Shipment Number field active"
+        },
+        {
+          "step_no": 12,
+          "action": "Enter 'SHP-DUP-001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": "SHP-DUP-001",
+          "expected_result": "Shipment Number field displays 'SHP-DUP-001'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Add Row' button in Lines section",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Add Row button",
+          "test_data_value": null,
+          "expected_result": "New line added to Lines section"
+        },
+        {
+          "step_no": 14,
+          "action": "Click 'Item' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Item field",
+          "test_data_value": null,
+          "expected_result": "Item field active"
+        },
+        {
+          "step_no": 15,
+          "action": "Enter 'SE_ITEM_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Item field",
+          "test_data_value": "SE_ITEM_001",
+          "expected_result": "Item field displays 'SE_ITEM_001'"
+        },
+        {
+          "step_no": 16,
+          "action": "Click 'Quantity' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Quantity field",
+          "test_data_value": null,
+          "expected_result": "Quantity field active"
+        },
+        {
+          "step_no": 17,
+          "action": "Enter '20'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Quantity field",
+          "test_data_value": "20",
+          "expected_result": "Quantity field displays '20'"
+        },
+        {
+          "step_no": 18,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message displayed: 'The combination of shipment number and supplier already exists.' or similar validation message"
+        }
+      ],
+      "expected_final_outcome": "Duplicate ASN not created, error message for existing shipment number is displayed.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The combination of shipment number and supplier already exists.",
+      "test_data_setup": "Pre-create an ASN with Supplier 'SE_SUPPLIER_001' and Shipment Number 'SHP-DUP-001' for PO_ASN_003.",
+      "automation_feasibility": "High",
+      "automation_notes": "Requires setup of a pre-existing ASN. The error message is a standard Oracle validation popup.",
+      "oracle_notes": "Oracle ensures uniqueness for key identifiers like Shipment Number per supplier to prevent data redundancy and errors in receiving.",
+      "created_date": "2026-07-09",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 137,
+      "tc_id": "INV-137",
+      "scenario_id": "TS-INV-001",
+      "requirement_id": "FR-004",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Receipts",
+      "summary": "Validate ASN creation with a future expected receipt date, ensuring it is accepted and processed correctly.",
+      "tc_name": "Create Advanced Shipment Notice with Expected Receipt Date Set to Future Year",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "Warehouse Manager role",
+        "Purchase Order 'PO_ASN_004' exists for 'SE_ITEM_001' to 'SE_ORG_001'"
+      ],
+      "test_data": {
+        "Supplier": "SE_SUPPLIER_001",
+        "Purchase Order": "PO_ASN_004",
+        "Shipment Number": "SHP-FUTR-001",
+        "Expected Receipt Date": "2026-12-31",
+        "Item": "SE_ITEM_001",
+        "Quantity": "75",
+        "UOM": "EA"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management'",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receipts'",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Receipts link",
+          "test_data_value": null,
+          "expected_result": "Receipts page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Advanced Shipment Notices' task",
+          "navigation_path": "Receipts page",
+          "ui_element": "Manage Advanced Shipment Notices link",
+          "test_data_value": null,
+          "expected_result": "Manage Advanced Shipment Notices page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Advanced Shipment Notices page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Advanced Shipment Notice page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Supplier' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": null,
+          "expected_result": "Supplier field active"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'SE_SUPPLIER_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": "SE_SUPPLIER_001",
+          "expected_result": "Supplier field displays 'SE_SUPPLIER_001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Purchase Order' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": null,
+          "expected_result": "Purchase Order field active"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter 'PO_ASN_004'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": "PO_ASN_004",
+          "expected_result": "Purchase Order field displays 'PO_ASN_004'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Shipment Number' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": null,
+          "expected_result": "Shipment Number field active"
+        },
+        {
+          "step_no": 12,
+          "action": "Enter 'SHP-FUTR-001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": "SHP-FUTR-001",
+          "expected_result": "Shipment Number field displays 'SHP-FUTR-001'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Expected Receipt Date' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Expected Receipt Date date picker",
+          "test_data_value": null,
+          "expected_result": "Expected Receipt Date date picker active"
+        },
+        {
+          "step_no": 14,
+          "action": "Select '2026-12-31'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Expected Receipt Date date picker",
+          "test_data_value": "2026-12-31",
+          "expected_result": "Expected Receipt Date field displays '2026-12-31'"
+        },
+        {
+          "step_no": 15,
+          "action": "Click 'Add Row' button in Lines section",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Add Row button",
+          "test_data_value": null,
+          "expected_result": "New line added to Lines section"
+        },
+        {
+          "step_no": 16,
+          "action": "Click 'Item' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Item field",
+          "test_data_value": null,
+          "expected_result": "Item field active"
+        },
+        {
+          "step_no": 17,
+          "action": "Enter 'SE_ITEM_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Item field",
+          "test_data_value": "SE_ITEM_001",
+          "expected_result": "Item field displays 'SE_ITEM_001'"
+        },
+        {
+          "step_no": 18,
+          "action": "Click 'Quantity' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Quantity field",
+          "test_data_value": null,
+          "expected_result": "Quantity field active"
+        },
+        {
+          "step_no": 19,
+          "action": "Enter '75'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Quantity field",
+          "test_data_value": "75",
+          "expected_result": "Quantity field displays '75'"
+        },
+        {
+          "step_no": 20,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation: 'ASN SHP-FUTR-001 was created successfully.' message displayed; Manage Advanced Shipment Notices page loads with new ASN listed"
+        }
+      ],
+      "expected_final_outcome": "ASN SHP-FUTR-001 created successfully with a future receipt date and available for future receipt processing.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Purchase Order PO_ASN_004 created with line for SE_ITEM_001, quantity 75 EA.",
+      "automation_feasibility": "High",
+      "automation_notes": "Date picker interaction is standard. Verification involves checking the listed ASN and its date.",
+      "oracle_notes": "Oracle allows future-dated ASNs to support long-lead time planning and advanced inventory visibility.",
+      "created_date": "2026-07-09",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 138,
+      "tc_id": "INV-138",
+      "scenario_id": "TS-INV-001",
+      "requirement_id": "FR-004",
+      "pillar": "Security",
+      "module": "Inventory Management",
+      "sub_module": "Receipts",
+      "summary": "Verify a user with the Shipping Clerk role cannot access or create Advanced Shipment Notices.",
+      "tc_name": "Block Shipping Clerk From Accessing Manage Advanced Shipment Notices Task",
+      "test_type": "Security",
+      "priority": "P2",
+      "preconditions": [
+        "Shipping Clerk role"
+      ],
+      "test_data": {},
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Shipping Clerk at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management'",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receipts'",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Receipts link",
+          "test_data_value": null,
+          "expected_result": "Receipts page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Attempt to click 'Manage Advanced Shipment Notices' task",
+          "navigation_path": "Receipts page",
+          "ui_element": "Manage Advanced Shipment Notices link",
+          "test_data_value": null,
+          "expected_result": "The 'Manage Advanced Shipment Notices' task is not visible or disabled, or an error message 'You are not authorized to access this page' appears."
+        }
+      ],
+      "expected_final_outcome": "Shipping Clerk is unable to access the 'Manage Advanced Shipment Notices' task, upholding role-based security.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You are not authorized to access this page.",
+      "test_data_setup": "User 'Shipping Clerk' assigned the standard Oracle Shipping Clerk role, without additional Inventory Management privileges.",
+      "automation_feasibility": "Medium",
+      "automation_notes": "Verification of element visibility or existence is required. Error messages for unauthorized access can vary by configuration.",
+      "oracle_notes": "Role-based access control (RBAC) is fundamental to Oracle Fusion Cloud. Specific privileges are required for ASN management, typically tied to 'Warehouse Manager' or 'Receiving Agent' roles.",
+      "created_date": "2026-07-09",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 139,
+      "tc_id": "INV-139",
+      "scenario_id": "TS-INV-001",
+      "requirement_id": "FR-005",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Receipts",
+      "summary": "Validate successful ASN creation for incoming stock to a SolarEdge location, ensuring accurate inventory valuation with a DDP Incoterm.",
+      "tc_name": "Create Advanced Shipment Notice for Incoming Stock with DDP Incoterm to Ensure Accurate Valuation",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Warehouse Manager role",
+        "Supplier 'SE_SUPPLIER_001' exists",
+        "Purchase Order 'PO_SE_LOC_001' exists for 'SE_ITEM_001' to 'SE_ORG_001' with DDP Incoterm configured"
+      ],
+      "test_data": {
+        "Supplier": "SE_SUPPLIER_001",
+        "Purchase Order": "PO_SE_LOC_001",
+        "Shipment Number": "SHP-SE-DDP-001",
+        "Expected Receipt Date": "2024-07-28",
+        "Item": "SE_ITEM_001",
+        "Quantity": "200",
+        "UOM": "EA",
+        "Incoterm": "DDP"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management'",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receipts'",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Receipts link",
+          "test_data_value": null,
+          "expected_result": "Receipts page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Advanced Shipment Notices' task",
+          "navigation_path": "Receipts page",
+          "ui_element": "Manage Advanced Shipment Notices link",
+          "test_data_value": null,
+          "expected_result": "Manage Advanced Shipment Notices page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Advanced Shipment Notices page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Advanced Shipment Notice page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Supplier' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": null,
+          "expected_result": "Supplier field active"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'SE_SUPPLIER_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": "SE_SUPPLIER_001",
+          "expected_result": "Supplier field displays 'SE_SUPPLIER_001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Purchase Order' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": null,
+          "expected_result": "Purchase Order field active"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter 'PO_SE_LOC_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": "PO_SE_LOC_001",
+          "expected_result": "Purchase Order field displays 'PO_SE_LOC_001'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Shipment Number' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": null,
+          "expected_result": "Shipment Number field active"
+        },
+        {
+          "step_no": 12,
+          "action": "Enter 'SHP-SE-DDP-001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": "SHP-SE-DDP-001",
+          "expected_result": "Shipment Number field displays 'SHP-SE-DDP-001'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Expected Receipt Date' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Expected Receipt Date date picker",
+          "test_data_value": null,
+          "expected_result": "Expected Receipt Date date picker active"
+        },
+        {
+          "step_no": 14,
+          "action": "Select '2024-07-28'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Expected Receipt Date date picker",
+          "test_data_value": "2024-07-28",
+          "expected_result": "Expected Receipt Date field displays '2024-07-28'"
+        },
+        {
+          "step_no": 15,
+          "action": "Click 'Incoterm' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Incoterm dropdown",
+          "test_data_value": null,
+          "expected_result": "Incoterm field active"
+        },
+        {
+          "step_no": 16,
+          "action": "Select 'DDP'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Incoterm dropdown",
+          "test_data_value": "DDP",
+          "expected_result": "Incoterm field displays 'DDP'"
+        },
+        {
+          "step_no": 17,
+          "action": "Click 'Add Row' button in Lines section",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Add Row button",
+          "test_data_value": null,
+          "expected_result": "New line added to Lines section"
+        },
+        {
+          "step_no": 18,
+          "action": "Click 'Item' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Item field",
+          "test_data_value": null,
+          "expected_result": "Item field active"
+        },
+        {
+          "step_no": 19,
+          "action": "Enter 'SE_ITEM_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Item field",
+          "test_data_value": "SE_ITEM_001",
+          "expected_result": "Item field displays 'SE_ITEM_001'"
+        },
+        {
+          "step_no": 20,
+          "action": "Click 'Quantity' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Quantity field",
+          "test_data_value": null,
+          "expected_result": "Quantity field active"
+        },
+        {
+          "step_no": 21,
+          "action": "Enter '200'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Quantity field",
+          "test_data_value": "200",
+          "expected_result": "Quantity field displays '200'"
+        },
+        {
+          "step_no": 22,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation: 'ASN SHP-SE-DDP-001 was created successfully.' message displayed; Manage Advanced Shipment Notices page loads with new ASN listed"
+        }
+      ],
+      "expected_final_outcome": "ASN SHP-SE-DDP-001 created successfully. The DDP Incoterm indicates SolarEdge ownership, contributing to inventory valuation.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Purchase Order PO_SE_LOC_001 created with line for SE_ITEM_001, quantity 200 EA, and DDP Incoterm on PO header or line. Incoterms configured in Fusion.",
+      "automation_feasibility": "High",
+      "automation_notes": "All UI elements are standard. Post-creation verification is sufficient to confirm success.",
+      "oracle_notes": "Incoterms play a crucial role in determining when ownership transfers and thus impact inventory valuation and landed cost calculations. This is often handled through financial integration rather than direct UI display in Inventory.",
+      "created_date": "2026-07-09",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 140,
+      "tc_id": "INV-140",
+      "scenario_id": "TS-INV-001",
+      "requirement_id": "FR-005",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Receipts",
+      "summary": "Verify the system blocks ASN creation when the mandatory 'Purchase Order' field is intentionally left blank.",
+      "tc_name": "Prevent Advanced Shipment Notice Creation When Purchase Order Field Is Missing",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Warehouse Manager role"
+      ],
+      "test_data": {
+        "Supplier": "SE_SUPPLIER_001",
+        "Purchase Order": "",
+        "Shipment Number": "SHP-NOPO-001",
+        "Expected Receipt Date": "2024-07-29",
+        "Item": "SE_ITEM_001",
+        "Quantity": "10"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management'",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receipts'",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Receipts link",
+          "test_data_value": null,
+          "expected_result": "Receipts page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Advanced Shipment Notices' task",
+          "navigation_path": "Receipts page",
+          "ui_element": "Manage Advanced Shipment Notices link",
+          "test_data_value": null,
+          "expected_result": "Manage Advanced Shipment Notices page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Advanced Shipment Notices page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Advanced Shipment Notice page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Supplier' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": null,
+          "expected_result": "Supplier field active"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'SE_SUPPLIER_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": "SE_SUPPLIER_001",
+          "expected_result": "Supplier field displays 'SE_SUPPLIER_001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Shipment Number' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": null,
+          "expected_result": "Shipment Number field active"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter 'SHP-NOPO-001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": "SHP-NOPO-001",
+          "expected_result": "Shipment Number field displays 'SHP-NOPO-001'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Add Row' button in Lines section",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Add Row button",
+          "test_data_value": null,
+          "expected_result": "New line added to Lines section"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Item' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Item field",
+          "test_data_value": null,
+          "expected_result": "Item field active"
+        },
+        {
+          "step_no": 13,
+          "action": "Enter 'SE_ITEM_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Item field",
+          "test_data_value": "SE_ITEM_001",
+          "expected_result": "Item field displays 'SE_ITEM_001'"
+        },
+        {
+          "step_no": 14,
+          "action": "Click 'Quantity' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Quantity field",
+          "test_data_value": null,
+          "expected_result": "Quantity field active"
+        },
+        {
+          "step_no": 15,
+          "action": "Enter '10'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Quantity field",
+          "test_data_value": "10",
+          "expected_result": "Quantity field displays '10'"
+        },
+        {
+          "step_no": 16,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message displayed: 'You must enter a value for the Purchase Order field.' or similar validation message"
+        }
+      ],
+      "expected_final_outcome": "ASN not created, error message for missing Purchase Order is displayed.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You must enter a value for the Purchase Order field.",
+      "test_data_setup": "None.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard UI field validation. Error message is a predictable popup.",
+      "oracle_notes": "ASNs are typically linked to a Purchase Order to provide context for expected receipts and facilitate matching during receiving.",
+      "created_date": "2026-07-09",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 141,
+      "tc_id": "INV-141",
+      "scenario_id": "TS-INV-001",
+      "requirement_id": "FR-005",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Receipts",
+      "summary": "Verify the system rejects ASN line creation when the item quantity exceeds the remaining open quantity on the linked Purchase Order.",
+      "tc_name": "Reject Advanced Shipment Notice Line When Quantity Exceeds Open Purchase Order Quantity",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Warehouse Manager role",
+        "Purchase Order 'PO_OVER_QTY_001' exists for 'SE_ITEM_001' with open quantity 50"
+      ],
+      "test_data": {
+        "Supplier": "SE_SUPPLIER_001",
+        "Purchase Order": "PO_OVER_QTY_001",
+        "Shipment Number": "SHP-OVER-001",
+        "Expected Receipt Date": "2024-07-30",
+        "Item": "SE_ITEM_001",
+        "Quantity": "60",
+        "UOM": "EA"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management'",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receipts'",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Receipts link",
+          "test_data_value": null,
+          "expected_result": "Receipts page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Advanced Shipment Notices' task",
+          "navigation_path": "Receipts page",
+          "ui_element": "Manage Advanced Shipment Notices link",
+          "test_data_value": null,
+          "expected_result": "Manage Advanced Shipment Notices page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Advanced Shipment Notices page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Advanced Shipment Notice page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Supplier' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": null,
+          "expected_result": "Supplier field active"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'SE_SUPPLIER_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": "SE_SUPPLIER_001",
+          "expected_result": "Supplier field displays 'SE_SUPPLIER_001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Purchase Order' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": null,
+          "expected_result": "Purchase Order field active"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter 'PO_OVER_QTY_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": "PO_OVER_QTY_001",
+          "expected_result": "Purchase Order field displays 'PO_OVER_QTY_001'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Shipment Number' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": null,
+          "expected_result": "Shipment Number field active"
+        },
+        {
+          "step_no": 12,
+          "action": "Enter 'SHP-OVER-001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": "SHP-OVER-001",
+          "expected_result": "Shipment Number field displays 'SHP-OVER-001'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Add Row' button in Lines section",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Add Row button",
+          "test_data_value": null,
+          "expected_result": "New line added to Lines section"
+        },
+        {
+          "step_no": 14,
+          "action": "Click 'Item' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Item field",
+          "test_data_value": null,
+          "expected_result": "Item field active"
+        },
+        {
+          "step_no": 15,
+          "action": "Enter 'SE_ITEM_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Item field",
+          "test_data_value": "SE_ITEM_001",
+          "expected_result": "Item field displays 'SE_ITEM_001'"
+        },
+        {
+          "step_no": 16,
+          "action": "Click 'Quantity' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Quantity field",
+          "test_data_value": null,
+          "expected_result": "Quantity field active"
+        },
+        {
+          "step_no": 17,
+          "action": "Enter '60'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Quantity field",
+          "test_data_value": "60",
+          "expected_result": "Quantity field displays '60'"
+        },
+        {
+          "step_no": 18,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message displayed: 'The quantity entered for item SE_ITEM_001 exceeds the remaining open quantity of 50 on the purchase order.' or similar validation message"
+        }
+      ],
+      "expected_final_outcome": "ASN line not created, error message for exceeding PO quantity is displayed.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The quantity entered for item SE_ITEM_001 exceeds the remaining open quantity of 50 on the purchase order.",
+      "test_data_setup": "Purchase Order PO_OVER_QTY_001 created with line for SE_ITEM_001, total quantity 50 EA, no previous receipts.",
+      "automation_feasibility": "High",
+      "automation_notes": "Requires setting up a PO with a specific open quantity. The validation occurs upon save.",
+      "oracle_notes": "Oracle enforces quantity matching between ASNs and Purchase Orders to prevent over-receipts and maintain data integrity. Over-receipt tolerances can be configured but are assumed not active here.",
+      "created_date": "2026-07-09",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 142,
+      "tc_id": "INV-142",
+      "scenario_id": "TS-INV-001",
+      "requirement_id": "FR-005",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Receipts",
+      "summary": "Validate ASN creation with zero quantity for a line, ensuring the system accepts it if partial shipments are allowed.",
+      "tc_name": "Create Advanced Shipment Notice with Zero Quantity Line for Partial Shipment Allowed Item",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "Warehouse Manager role",
+        "Purchase Order 'PO_ZERO_QTY_001' exists for 'SE_ITEM_002' with open quantity 100, allowing partial receipts"
+      ],
+      "test_data": {
+        "Supplier": "SE_SUPPLIER_001",
+        "Purchase Order": "PO_ZERO_QTY_001",
+        "Shipment Number": "SHP-ZERO-001",
+        "Expected Receipt Date": "2024-07-31",
+        "Item": "SE_ITEM_002",
+        "Quantity": "0",
+        "UOM": "EA"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management'",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receipts'",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Receipts link",
+          "test_data_value": null,
+          "expected_result": "Receipts page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Advanced Shipment Notices' task",
+          "navigation_path": "Receipts page",
+          "ui_element": "Manage Advanced Shipment Notices link",
+          "test_data_value": null,
+          "expected_result": "Manage Advanced Shipment Notices page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Advanced Shipment Notices page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Advanced Shipment Notice page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Supplier' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": null,
+          "expected_result": "Supplier field active"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'SE_SUPPLIER_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": "SE_SUPPLIER_001",
+          "expected_result": "Supplier field displays 'SE_SUPPLIER_001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Purchase Order' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": null,
+          "expected_result": "Purchase Order field active"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter 'PO_ZERO_QTY_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": "PO_ZERO_QTY_001",
+          "expected_result": "Purchase Order field displays 'PO_ZERO_QTY_001'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Shipment Number' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": null,
+          "expected_result": "Shipment Number field active"
+        },
+        {
+          "step_no": 12,
+          "action": "Enter 'SHP-ZERO-001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": "SHP-ZERO-001",
+          "expected_result": "Shipment Number field displays 'SHP-ZERO-001'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Add Row' button in Lines section",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Add Row button",
+          "test_data_value": null,
+          "expected_result": "New line added to Lines section"
+        },
+        {
+          "step_no": 14,
+          "action": "Click 'Item' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Item field",
+          "test_data_value": null,
+          "expected_result": "Item field active"
+        },
+        {
+          "step_no": 15,
+          "action": "Enter 'SE_ITEM_002'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Item field",
+          "test_data_value": "SE_ITEM_002",
+          "expected_result": "Item field displays 'SE_ITEM_002'"
+        },
+        {
+          "step_no": 16,
+          "action": "Click 'Quantity' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Quantity field",
+          "test_data_value": null,
+          "expected_result": "Quantity field active"
+        },
+        {
+          "step_no": 17,
+          "action": "Enter '0'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Quantity field",
+          "test_data_value": "0",
+          "expected_result": "Quantity field displays '0'"
+        },
+        {
+          "step_no": 18,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation: 'ASN SHP-ZERO-001 was created successfully.' message displayed; Manage Advanced Shipment Notices page loads with new ASN listed"
+        }
+      ],
+      "expected_final_outcome": "ASN SHP-ZERO-001 created successfully with a zero-quantity line, indicating a planned shipment with no items for that line.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Purchase Order PO_ZERO_QTY_001 created with line for SE_ITEM_002, total quantity 100 EA, partial receipts allowed.",
+      "automation_feasibility": "High",
+      "automation_notes": "A '0' quantity is a valid input for a line if the item allows partial shipments and the system treats it as an informational line.",
+      "oracle_notes": "Zero quantity on an ASN line can be used to indicate a scheduled shipment that is not expected to contain that specific item, or a line that has been fully received previously. It generally doesn't block the ASN if other lines are valid or if the system allows informational lines.",
+      "created_date": "2026-07-09",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 143,
+      "tc_id": "INV-143",
+      "scenario_id": "TS-INV-001",
+      "requirement_id": "FR-005",
+      "pillar": "Security",
+      "module": "Inventory Management",
+      "sub_module": "Receipts",
+      "summary": "Verify an Inventory Analyst cannot create or modify Advanced Shipment Notices, enforcing role separation.",
+      "tc_name": "Prevent Inventory Analyst From Creating or Modifying Advanced Shipment Notices",
+      "test_type": "Security",
+      "priority": "P2",
+      "preconditions": [
+        "Inventory Analyst role"
+      ],
+      "test_data": {},
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Analyst at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management'",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receipts'",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Receipts link",
+          "test_data_value": null,
+          "expected_result": "Receipts page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Attempt to click 'Manage Advanced Shipment Notices' task",
+          "navigation_path": "Receipts page",
+          "ui_element": "Manage Advanced Shipment Notices link",
+          "test_data_value": null,
+          "expected_result": "The 'Manage Advanced Shipment Notices' task is not visible or disabled, or an error message 'You are not authorized to access this page' appears."
+        }
+      ],
+      "expected_final_outcome": "Inventory Analyst is unable to access the 'Manage Advanced Shipment Notices' task, upholding role-based security.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You are not authorized to access this page.",
+      "test_data_setup": "User 'Inventory Analyst' assigned the standard Oracle Inventory Analyst role, without additional ASN management privileges.",
+      "automation_feasibility": "Medium",
+      "automation_notes": "Similar to INV-105, checking visibility or error message is the approach.",
+      "oracle_notes": "The Inventory Analyst role focuses on inventory balances, movements, and reconciliation, but typically does not have transactional privileges for creating inbound documents like ASNs, which are usually handled by receiving or warehouse personnel.",
+      "created_date": "2026-07-09",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 144,
+      "tc_id": "INV-144",
+      "scenario_id": "TS-INV-001",
+      "requirement_id": "FR-006",
+      "pillar": "Integration",
+      "module": "Inventory Management",
+      "sub_module": "Receipts",
+      "summary": "Validate successful ASN creation with Incoterm 'EXW', ensuring data is prepared for extraction to TMS upon save.",
+      "tc_name": "Create Advanced Shipment Notice with EXW Incoterm for TMS Integration",
+      "test_type": "Integration",
+      "priority": "P1",
+      "preconditions": [
+        "Warehouse Manager role",
+        "Supplier 'SE_SUPPLIER_001' exists",
+        "Purchase Order 'PO_TMS_EXW_001' exists for 'SE_ITEM_001' to 'SE_ORG_001' with EXW Incoterm configured",
+        "TMS integration configured and active"
+      ],
+      "test_data": {
+        "Supplier": "SE_SUPPLIER_001",
+        "Purchase Order": "PO_TMS_EXW_001",
+        "Shipment Number": "SHP-TMS-EXW-001",
+        "Expected Receipt Date": "2024-08-01",
+        "Item": "SE_ITEM_001",
+        "Quantity": "150",
+        "UOM": "EA",
+        "Incoterm": "EXW"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management'",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receipts'",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Receipts link",
+          "test_data_value": null,
+          "expected_result": "Receipts page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Advanced Shipment Notices' task",
+          "navigation_path": "Receipts page",
+          "ui_element": "Manage Advanced Shipment Notices link",
+          "test_data_value": null,
+          "expected_result": "Manage Advanced Shipment Notices page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Advanced Shipment Notices page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Advanced Shipment Notice page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Supplier' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": null,
+          "expected_result": "Supplier field active"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'SE_SUPPLIER_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": "SE_SUPPLIER_001",
+          "expected_result": "Supplier field displays 'SE_SUPPLIER_001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Purchase Order' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": null,
+          "expected_result": "Purchase Order field active"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter 'PO_TMS_EXW_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": "PO_TMS_EXW_001",
+          "expected_result": "Purchase Order field displays 'PO_TMS_EXW_001'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Shipment Number' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": null,
+          "expected_result": "Shipment Number field active"
+        },
+        {
+          "step_no": 12,
+          "action": "Enter 'SHP-TMS-EXW-001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": "SHP-TMS-EXW-001",
+          "expected_result": "Shipment Number field displays 'SHP-TMS-EXW-001'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Expected Receipt Date' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Expected Receipt Date date picker",
+          "test_data_value": null,
+          "expected_result": "Expected Receipt Date date picker active"
+        },
+        {
+          "step_no": 14,
+          "action": "Select '2024-08-01'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Expected Receipt Date date picker",
+          "test_data_value": "2024-08-01",
+          "expected_result": "Expected Receipt Date field displays '2024-08-01'"
+        },
+        {
+          "step_no": 15,
+          "action": "Click 'Incoterm' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Incoterm dropdown",
+          "test_data_value": null,
+          "expected_result": "Incoterm field active"
+        },
+        {
+          "step_no": 16,
+          "action": "Select 'EXW'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Incoterm dropdown",
+          "test_data_value": "EXW",
+          "expected_result": "Incoterm field displays 'EXW'"
+        },
+        {
+          "step_no": 17,
+          "action": "Click 'Add Row' button in Lines section",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Add Row button",
+          "test_data_value": null,
+          "expected_result": "New line added to Lines section"
+        },
+        {
+          "step_no": 18,
+          "action": "Click 'Item' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Item field",
+          "test_data_value": null,
+          "expected_result": "Item field active"
+        },
+        {
+          "step_no": 19,
+          "action": "Enter 'SE_ITEM_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Item field",
+          "test_data_value": "SE_ITEM_001",
+          "expected_result": "Item field displays 'SE_ITEM_001'"
+        },
+        {
+          "step_no": 20,
+          "action": "Click 'Quantity' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Quantity field",
+          "test_data_value": null,
+          "expected_result": "Quantity field active"
+        },
+        {
+          "step_no": 21,
+          "action": "Enter '150'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Quantity field",
+          "test_data_value": "150",
+          "expected_result": "Quantity field displays '150'"
+        },
+        {
+          "step_no": 22,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation: 'ASN SHP-TMS-EXW-001 was created successfully.' message displayed; Manage Advanced Shipment Notices page loads with new ASN listed. (Verification of data extraction to TMS to be done in integration layer)"
+        }
+      ],
+      "expected_final_outcome": "ASN SHP-TMS-EXW-001 created. Data, including EXW Incoterm, is queued for extraction and transmission to the SE TMS application.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Purchase Order PO_TMS_EXW_001 created with line for SE_ITEM_001, quantity 150 EA, and EXW Incoterm. Integration configuration to TMS is active.",
+      "automation_feasibility": "High",
+      "automation_notes": "UI interaction is standard. Verification of TMS integration requires checking logs or endpoints outside of Fusion UI.",
+      "oracle_notes": "The integration trigger for TMS is an internal event upon ASN creation/update. The UI confirms creation, but external validation is needed for the integration itself.",
+      "created_date": "2026-07-09",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 145,
+      "tc_id": "INV-145",
+      "scenario_id": "TS-INV-001",
+      "requirement_id": "FR-006",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Receipts",
+      "summary": "Verify the system prevents ASN creation when the mandatory 'Expected Receipt Date' is left blank.",
+      "tc_name": "Prevent Advanced Shipment Notice Creation When Expected Receipt Date Is Missing",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Warehouse Manager role"
+      ],
+      "test_data": {
+        "Supplier": "SE_SUPPLIER_001",
+        "Purchase Order": "PO_ASN_005",
+        "Shipment Number": "SHP-NODATE-001",
+        "Expected Receipt Date": "",
+        "Item": "SE_ITEM_001",
+        "Quantity": "30",
+        "UOM": "EA"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management'",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receipts'",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Receipts link",
+          "test_data_value": null,
+          "expected_result": "Receipts page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Advanced Shipment Notices' task",
+          "navigation_path": "Receipts page",
+          "ui_element": "Manage Advanced Shipment Notices link",
+          "test_data_value": null,
+          "expected_result": "Manage Advanced Shipment Notices page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Advanced Shipment Notices page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Advanced Shipment Notice page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Supplier' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": null,
+          "expected_result": "Supplier field active"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'SE_SUPPLIER_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": "SE_SUPPLIER_001",
+          "expected_result": "Supplier field displays 'SE_SUPPLIER_001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Purchase Order' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": null,
+          "expected_result": "Purchase Order field active"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter 'PO_ASN_005'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": "PO_ASN_005",
+          "expected_result": "Purchase Order field displays 'PO_ASN_005'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Shipment Number' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": null,
+          "expected_result": "Shipment Number field active"
+        },
+        {
+          "step_no": 12,
+          "action": "Enter 'SHP-NODATE-001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": "SHP-NODATE-001",
+          "expected_result": "Shipment Number field displays 'SHP-NODATE-001'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Add Row' button in Lines section",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Add Row button",
+          "test_data_value": null,
+          "expected_result": "New line added to Lines section"
+        },
+        {
+          "step_no": 14,
+          "action": "Click 'Item' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Item field",
+          "test_data_value": null,
+          "expected_result": "Item field active"
+        },
+        {
+          "step_no": 15,
+          "action": "Enter 'SE_ITEM_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Item field",
+          "test_data_value": "SE_ITEM_001",
+          "expected_result": "Item field displays 'SE_ITEM_001'"
+        },
+        {
+          "step_no": 16,
+          "action": "Click 'Quantity' field for new line",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Quantity field",
+          "test_data_value": null,
+          "expected_result": "Quantity field active"
+        },
+        {
+          "step_no": 17,
+          "action": "Enter '30'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Quantity field",
+          "test_data_value": "30",
+          "expected_result": "Quantity field displays '30'"
+        },
+        {
+          "step_no": 18,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message displayed: 'You must enter a value for the Expected Receipt Date field.' or similar validation message"
+        }
+      ],
+      "expected_final_outcome": "ASN not created, error message for missing Expected Receipt Date is displayed.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You must enter a value for the Expected Receipt Date field.",
+      "test_data_setup": "None.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard UI field validation. Error message is a predictable popup.",
+      "oracle_notes": "The Expected Receipt Date is a critical field for inventory planning and scheduling of inbound logistics, making it a mandatory field for ASNs.",
+      "created_date": "2026-07-09",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 146,
+      "tc_id": "INV-146",
+      "scenario_id": "TS-INV-001",
+      "requirement_id": "FR-006",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Receipts",
+      "summary": "Verify the system rejects ASN creation when the selected Incoterm is invalid or not configured.",
+      "tc_name": "Reject Advanced Shipment Notice Creation for Unconfigured Incoterm Value",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Warehouse Manager role",
+        "Purchase Order 'PO_INVALID_INC_001' exists for 'SE_ITEM_001'"
+      ],
+      "test_data": {
+        "Supplier": "SE_SUPPLIER_001",
+        "Purchase Order": "PO_INVALID_INC_001",
+        "Shipment Number": "SHP-INV-INC-001",
+        "Expected Receipt Date": "2024-08-02",
+        "Item": "SE_ITEM_001",
+        "Quantity": "40",
+        "UOM": "EA",
+        "Incoterm": "INVALID_INC"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management'",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receipts'",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Receipts link",
+          "test_data_value": null,
+          "expected_result": "Receipts page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Advanced Shipment Notices' task",
+          "navigation_path": "Receipts page",
+          "ui_element": "Manage Advanced Shipment Notices link",
+          "test_data_value": null,
+          "expected_result": "Manage Advanced Shipment Notices page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Advanced Shipment Notices page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Advanced Shipment Notice page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Supplier' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": null,
+          "expected_result": "Supplier field active"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'SE_SUPPLIER_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": "SE_SUPPLIER_001",
+          "expected_result": "Supplier field displays 'SE_SUPPLIER_001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Purchase Order' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": null,
+          "expected_result": "Purchase Order field active"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter 'PO_INVALID_INC_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": "PO_INVALID_INC_001",
+          "expected_result": "Purchase Order field displays 'PO_INVALID_INC_001'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Shipment Number' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": null,
+          "expected_result": "Shipment Number field active"
+        },
+        {
+          "step_no": 12,
+          "action": "Enter 'SHP-INV-INC-001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": "SHP-INV-INC-001",
+          "expected_result": "Shipment Number field displays 'SHP-INV-INC-001'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Expected Receipt Date' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Expected Receipt Date date picker",
+          "test_data_value": null,
+          "expected_result": "Expected Receipt Date date picker active"
+        },
+        {
+          "step_no": 14,
+          "action": "Select '2024-08-02'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Expected Receipt Date date picker",
+          "test_data_value": "2024-08-02",
+          "expected_result": "Expected Receipt Date field displays '2024-08-02'"
+        },
+        {
+          "step_no": 15,
+          "action": "Click 'Incoterm' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Incoterm dropdown",
+          "test_data_value": null,
+          "expected_result": "Incoterm field active"
+        },
+        {
+          "step_no": 16,
+          "action": "Enter 'INVALID_INC'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Incoterm dropdown",
+          "test_data_value": "INVALID_INC",
+          "expected_result": "Incoterm field displays 'INVALID_INC'"
+        },
+        {
+          "step_no": 17,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message displayed: 'The Incoterm value INVALID_INC is not valid. Please select a valid Incoterm from the list.' or similar validation message"
+        }
+      ],
+      "expected_final_outcome": "ASN not created, error message for invalid Incoterm is displayed.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The Incoterm value INVALID_INC is not valid. Please select a valid Incoterm from the list.",
+      "test_data_setup": "Purchase Order PO_INVALID_INC_001 created. Ensure 'INVALID_INC' is NOT configured as a valid Incoterm in Fusion.",
+      "automation_feasibility": "High",
+      "automation_notes": "UI element for Incoterm is typically a dropdown. Entering a non-existent value should trigger client-side or server-side validation.",
+      "oracle_notes": "Incoterms are critical for international trade compliance and financial calculations. Oracle enforces the use of predefined, valid Incoterms.",
+      "created_date": "2026-07-09",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 147,
+      "tc_id": "INV-147",
+      "scenario_id": "TS-INV-001",
+      "requirement_id": "FR-006",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Receipts",
+      "summary": "Validate the ASN 'Shipment Number' field accepts maximum character length (e.g., 30 characters).",
+      "tc_name": "Create Advanced Shipment Notice with Maximum Character Length for Shipment Number Field",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "Warehouse Manager role",
+        "Purchase Order 'PO_MAX_SHP_001' exists for 'SE_ITEM_001'"
+      ],
+      "test_data": {
+        "Supplier": "SE_SUPPLIER_001",
+        "Purchase Order": "PO_MAX_SHP_001",
+        "Shipment Number": "ABCDEFGHIJKLMNOPQRSTUVWXYZABC",
+        "Expected Receipt Date": "2024-08-03",
+        "Item": "SE_ITEM_001",
+        "Quantity": "80",
+        "UOM": "EA",
+        "Incoterm": "DDP"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management'",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receipts'",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Receipts link",
+          "test_data_value": null,
+          "expected_result": "Receipts page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Advanced Shipment Notices' task",
+          "navigation_path": "Receipts page",
+          "ui_element": "Manage Advanced Shipment Notices link",
+          "test_data_value": null,
+          "expected_result": "Manage Advanced Shipment Notices page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Advanced Shipment Notices page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Advanced Shipment Notice page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Supplier' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": null,
+          "expected_result": "Supplier field active"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'SE_SUPPLIER_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": "SE_SUPPLIER_001",
+          "expected_result": "Supplier field displays 'SE_SUPPLIER_001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Purchase Order' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": null,
+          "expected_result": "Purchase Order field active"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter 'PO_MAX_SHP_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": "PO_MAX_SHP_001",
+          "expected_result": "Purchase Order field displays 'PO_MAX_SHP_001'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Shipment Number' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": null,
+          "expected_result": "Shipment Number field active"
+        },
+        {
+          "step_no": 12,
+          "action": "Enter 'ABCDEFGHIJKLMNOPQRSTUVWXYZABC'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": "ABCDEFGHIJKLMNOPQRSTUVWXYZABC",
+          "expected_result": "Shipment Number field displays 'ABCDEFGHIJKLMNOPQRSTUVWXYZABC'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation: 'ASN ABCDEFGHIJKLMNOPQRSTUVWXYZABC was created successfully.' message displayed; Manage Advanced Shipment Notices page loads with new ASN listed"
+        }
+      ],
+      "expected_final_outcome": "ASN SHP-MAX-001 created successfully with the maximum allowed characters in the Shipment Number field.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Purchase Order PO_MAX_SHP_001 created with line for SE_ITEM_001, quantity 80 EA.",
+      "automation_feasibility": "High",
+      "automation_notes": "Inputting long strings and verifying acceptance is straightforward. Assumes 30 chars is the max for Shipment Number.",
+      "oracle_notes": "Oracle fields have defined maximum lengths. Testing at these boundaries ensures data integrity and prevents unexpected truncations or errors.",
+      "created_date": "2026-07-09",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 148,
+      "tc_id": "INV-148",
+      "scenario_id": "TS-INV-001",
+      "requirement_id": "FR-006",
+      "pillar": "Security",
+      "module": "Inventory Management",
+      "sub_module": "Receipts",
+      "summary": "Verify a user with the Receiving Clerk role can create an ASN, ensuring proper access for transactional roles.",
+      "tc_name": "Allow Receiving Clerk to Successfully Create Advanced Shipment Notice with Valid Data",
+      "test_type": "Security",
+      "priority": "P2",
+      "preconditions": [
+        "Receiving Clerk role",
+        "Supplier 'SE_SUPPLIER_001' exists",
+        "Purchase Order 'PO_RCV_CLERK_001' exists for 'SE_ITEM_001' to 'SE_ORG_001'"
+      ],
+      "test_data": {
+        "Supplier": "SE_SUPPLIER_001",
+        "Purchase Order": "PO_RCV_CLERK_001",
+        "Shipment Number": "SHP-RCV-001",
+        "Expected Receipt Date": "2024-08-04",
+        "Item": "SE_ITEM_001",
+        "Quantity": "90",
+        "UOM": "EA",
+        "Incoterm": "DDP"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Receiving Clerk at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management'",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receipts'",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Receipts link",
+          "test_data_value": null,
+          "expected_result": "Receipts page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Advanced Shipment Notices' task",
+          "navigation_path": "Receipts page",
+          "ui_element": "Manage Advanced Shipment Notices link",
+          "test_data_value": null,
+          "expected_result": "Manage Advanced Shipment Notices page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Advanced Shipment Notices page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Advanced Shipment Notice page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Supplier' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": null,
+          "expected_result": "Supplier field active"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'SE_SUPPLIER_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Supplier dropdown",
+          "test_data_value": "SE_SUPPLIER_001",
+          "expected_result": "Supplier field displays 'SE_SUPPLIER_001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Purchase Order' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": null,
+          "expected_result": "Purchase Order field active"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter 'PO_RCV_CLERK_001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Purchase Order field",
+          "test_data_value": "PO_RCV_CLERK_001",
+          "expected_result": "Purchase Order field displays 'PO_RCV_CLERK_001'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Shipment Number' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": null,
+          "expected_result": "Shipment Number field active"
+        },
+        {
+          "step_no": 12,
+          "action": "Enter 'SHP-RCV-001'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Shipment Number field",
+          "test_data_value": "SHP-RCV-001",
+          "expected_result": "Shipment Number field displays 'SHP-RCV-001'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Expected Receipt Date' field",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Expected Receipt Date date picker",
+          "test_data_value": null,
+          "expected_result": "Expected Receipt Date date picker active"
+        },
+        {
+          "step_no": 14,
+          "action": "Select '2024-08-04'",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Expected Receipt Date date picker",
+          "test_data_value": "2024-08-04",
+          "expected_result": "Expected Receipt Date field displays '2024-08-04'"
+        },
+        {
+          "step_no": 15,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Advanced Shipment Notice page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation: 'ASN SHP-RCV-001 was created successfully.' message displayed; Manage Advanced Shipment Notices page loads with new ASN listed"
+        }
+      ],
+      "expected_final_outcome": "Receiving Clerk successfully creates ASN SHP-RCV-001, confirming appropriate access for their role.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "User 'Receiving Clerk' assigned the standard Oracle Receiving Clerk role. Purchase Order PO_RCV_CLERK_001 created.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard positive flow, verifying access and success. This is a positive security test.",
+      "oracle_notes": "The Receiving Clerk role typically has privileges to manage inbound receipts, which includes creating and managing ASNs. This test confirms that expected behavior.",
+      "created_date": "2026-07-09",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 101,
+  "review_notes": "",
+  "reviewed_by": 1,
+  "reviewed_at": "2026-07-15T03:01:00.853762+00:00"
+}

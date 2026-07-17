@@ -1,0 +1,35 @@
+{
+  "kb_id": "c7510569-3f33-4cb3-bc49-96ba062d7227",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:44:33.422920+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:44:33.422920+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Maintenance",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumm",
+    "guide_title": "Using Maintenance",
+    "chapter_title": "How You Manage Maintenance Resource Instances",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/how-you-manage-maintenance-resource-instances.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faumm",
+    "how you manage resource instances",
+    "maintenance",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Maintenance: Using Maintenance. Chapter: How You Manage Maintenance Resource Instances. Sections: How You Manage Resource Instances. A resource instance is granular representation of a resource and is represented by a unique code and name. A resource instance may or may not be associated with a work center. A resource instance can be of labor type or equipment type based on the resource with which it's associated. Labor Resource Instances A labor resource instance is the name of a person working in the maintenance shop floor. You can associate specific person types to a labor resource instance. A person type in Oracle Maintenance must be an employee, a contingent worker, or a partner contact. Here's how each person type is set up: Person Type How It's Set Up Employee and Contingent Worker Employees and contingent workers are defined in Oracle Fusion Cloud Human Capital Management and are automatically propagated by the auto-sync process to the Oracle Trading Community Model. Partner Contact A partner contact is set up in an Oracle Fusion Cloud Customer Relationship Management, which is automatically available in the Oracle Trading Community Model Note: A labor resource instance can only be assigned to\na single resource. Equipment Resource Instances An equipment resource instance is the name of a machinery\nbeing used on the maintenance shop floor. You can associate assets to your equipment resource instances. You must define assets in Maintenance with a location corresponding to your maintenance plant and a location type of Work Center. If you intend to use the equipment qualification feature, then you must associate an asset number to the equipment resource instance. You can view the qualifications defined for the asset number in Maintenance Management using the View Asset qualifications button. How You Manage Resource Instances On the Resource Instances tab of the Edit\nResource page, you can create, edit, and delete the resource instances. You can access the Edit Resource page using either\nof the following steps: On the Maintenance Management work\narea, in the Tasks pane, click the Manage Maintenance Resources link.\nOn the Manage Resources page, click the resource name to open the\nEdit Resource page. In the Setup and Maintenance work\narea, go to the following: Offering: Manufacturing and Supply\nChain Materials Management Functional Area: Maintenance Management Task: Manage Maintenance Resources\nor Manage Maintenance Resources Instances On the Manage Resources page, click the resource\nname to open the Edit Resource page. Create a Labor Resource\nInstance Here's how you create a labor resource instance: On the Manage Resources page, click\nthe resource link for which you want to create a resource instance. On the Edit Resource page, in the\nResource Instances section, click the Add icon. Now you have one of two options: Select a person as the basis for\nthe resource instance. The person is unique to the maintenance plant\nlocation in HCM. If you select a person, then,\nthe identifier and name will automatically get populated from HCM.\nYou can edit these values as required, but the id",
+  "chapter_title": "How You Manage Maintenance Resource Instances",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/how-you-manage-maintenance-resource-instances.html",
+  "guide_title": "Using Maintenance",
+  "product": "Maintenance",
+  "pillar": "SCM"
+}

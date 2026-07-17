@@ -1,0 +1,36 @@
+{
+  "kb_id": "ac8874a5-ef70-4483-a49e-30e225cac4c7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:37:47.279610+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:37:47.279610+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faofc",
+    "guide_title": "Using Receivables Credit to Cash",
+    "chapter_title": "Document Number Audit Report",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/document-number-audit-report.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faofc",
+    "financials",
+    "oracle_docs",
+    "receivables",
+    "report output",
+    "report parameters"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Using Receivables Credit to Cash. Chapter: Document Number Audit Report. Sections: Report Parameters, Report Output. Use the Document Number Audit Report to identify\nmissing document numbers. The report identifies missing numbers in\na given sequence. If you\u2019re using manual or partial automatic numbering,\nthe report only validates that the numbers are unique. You enable document sequencing in the Sequencing\nsection of the Specify Options page of your primary ledger. If you\nenable both of the following options, then document sequencing is\nalways used in all legal entities assigned to the ledger: Set the Sequencing By option to Legal Entity. Enable the Enforce Document Sequencing option for Receivables. However, even with these settings enabled, missing\ndocument numbers are still possible. For example, a rollback of your\ndatabase can cause missing document numbers. When you roll back a\ntransaction after a document number was assigned, the document number\nis removed. When you resume entering data for the transaction, a new\nsequence number is assigned. Run this report according to your document audit\nrequirements. Report Parameters Report Type Adjustment, Invoice, or Receipt. Sequence Name The name of the document sequence that you want to\naudit. From/To Document Number The document number range to include in the report. Report Output This table describes the important column headings\nin the Document Number Audit Report. Column Heading Description Document Number The missing document number. Status The status of the missing document number: Entered: Both the Audit table and\nthe Transaction table have an entry for this document number. Not Entered: No entry for this\ndocument number exists in either the Audit table or the Transaction\ntable. Deleted: The Audit table contains\nan entry for this document number but not the Transaction table.",
+  "chapter_title": "Document Number Audit Report",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/document-number-audit-report.html",
+  "guide_title": "Using Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

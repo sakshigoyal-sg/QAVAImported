@@ -1,0 +1,151 @@
+{
+  "kb_id": "b904d861-b8b7-4bc2-80ab-18e8d6246257",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-10T13:07:36.378205+00:00",
+  "source": "sme_approved",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-08T13:07:36.378213+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Inventory Management",
+    "oracle_release": "26B",
+    "doc_type": "TDD",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": ""
+  },
+  "keywords": [
+    "26b",
+    "against",
+    "inventory management",
+    "receive",
+    "tdd"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 1,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 1,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "",
+    "module": "Inventory Management",
+    "business_processes": [
+      {
+        "id": "BP-001",
+        "name": "Receive Load",
+        "description": "d",
+        "roles": [],
+        "preconditions": [],
+        "navigation_path": "n",
+        "workflow_steps": [],
+        "business_rules": [],
+        "complexity": "Medium",
+        "priority": "P1"
+      }
+    ],
+    "functional_requirements": [
+      {
+        "id": "FR-001",
+        "description": "Receive against PO",
+        "process_id": "BP-001",
+        "acceptance_criteria": "AC1",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [],
+        "test_types_needed": [
+          "Positive",
+          "Negative"
+        ]
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Receive against PO - Positive",
+      "test_type": "Positive",
+      "priority": "P2",
+      "requirement_id": "FR-001",
+      "preconditions": [
+        "PO exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Open Receiving",
+          "navigation_path": "Navigator > Inventory > Receiving",
+          "ui_element": "Receipt",
+          "test_data_value": "PO-1001",
+          "expected_result": "ok"
+        },
+        {
+          "step_no": 1,
+          "action": "Match PO",
+          "navigation_path": "Navigator > Inventory > Receiving",
+          "ui_element": "Receipt",
+          "test_data_value": "PO-1001",
+          "expected_result": "ok"
+        }
+      ],
+      "expected_final_outcome": "Receipt created",
+      "created_date": "2026-07-10",
+      "actual_result": "",
+      "status": "Not Executed",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "",
+      "summary": "Receive against PO - Positive",
+      "l2_process": "Inventory Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Receive against PO - Negative",
+      "test_type": "Negative",
+      "priority": "P2",
+      "requirement_id": "FR-001",
+      "preconditions": [
+        "PO exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Attempt over-receipt",
+          "navigation_path": "Navigator > Inventory > Receiving",
+          "ui_element": "Receipt",
+          "test_data_value": "PO-1001",
+          "expected_result": "ok"
+        }
+      ],
+      "expected_final_outcome": "System rejects over-receipt",
+      "created_date": "2026-07-10",
+      "actual_result": "",
+      "status": "Not Executed",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "",
+      "summary": "Receive against PO - Negative",
+      "l2_process": "Inventory Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 1,
+  "reviewed_at": "2026-07-15T03:00:57.974952+00:00"
+}

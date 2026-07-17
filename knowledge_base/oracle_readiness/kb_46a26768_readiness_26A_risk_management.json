@@ -1,0 +1,134 @@
+{
+  "kb_id": "46a26768",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:42:34.286678+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Finance",
+    "product": "Risk Management",
+    "area": "erp",
+    "feature_count": 8,
+    "module_count": 5
+  },
+  "summary": "Risk Management 26A What's New: 8 features across 5 modules. 5 require opt-in/setup.",
+  "keywords": [
+    "Risk Management",
+    "Finance",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Access Certification",
+    "Advanced Access Controls",
+    "Advanced Financial Controls",
+    "Security Snapshot Report",
+    "Transactional Business Intelligence for Risk Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Access Certification",
+      "module": "Access Certification",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Access Certification.",
+      "affected_features": [
+        "Security Briefings Recommend Certification Actions"
+      ],
+      "key_changes": [
+        "Security Briefings Recommend Certification Actions"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Advanced Access Controls",
+      "module": "Advanced Access Controls",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Advanced Access Controls.",
+      "affected_features": [
+        "Create Application Connectors for Deep SOD Analysis",
+        "Configuration Improvement for EPM Data Sources"
+      ],
+      "key_changes": [
+        "Create Application Connectors for Deep SOD Analysis",
+        "Configuration Improvement for EPM Data Sources"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Advanced Financial Controls",
+      "module": "Advanced Financial Controls",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Advanced Financial Controls.",
+      "affected_features": [
+        "Changes Are Made to Business Objects",
+        "Revised Models in Content Library"
+      ],
+      "key_changes": [
+        "Changes Are Made to Business Objects",
+        "Revised Models in Content Library"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Security Snapshot Report",
+      "module": "Security Snapshot Report",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Security Snapshot Report.",
+      "affected_features": [
+        "AI Agents Promote Understanding of Business-Process Risk",
+        "Snapshot Report Improves Depiction of Analysis Scope"
+      ],
+      "key_changes": [
+        "AI Agents Promote Understanding of Business-Process Risk",
+        "Snapshot Report Improves Depiction of Analysis Scope"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Transactional Business Intelligence for Risk Management",
+      "module": "Transactional Business Intelligence for Risk Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Transactional Business Intelligence for Risk Management.",
+      "affected_features": [
+        "New Risk Management Dashboard Page"
+      ],
+      "key_changes": [
+        "New Risk Management Dashboard Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Access Certification",
+    "Advanced Access Controls",
+    "Advanced Financial Controls",
+    "Security Snapshot Report",
+    "Transactional Business Intelligence for Risk Management"
+  ],
+  "recommended_actions": [
+    "Review Access Certification changes and run regression tests.",
+    "Review Advanced Access Controls changes and run regression tests.",
+    "Review Advanced Financial Controls changes and run regression tests.",
+    "Review Security Snapshot Report changes and run regression tests.",
+    "Review Transactional Business Intelligence for Risk Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Risk Management 26A delivers 8 new features and enhancements across 5 functional areas. AI-driven features: 1. Features requiring opt-in or setup: 5.",
+  "ai_capabilities": [
+    "AI Agents Promote Understanding of Business-Process Risk"
+  ]
+}

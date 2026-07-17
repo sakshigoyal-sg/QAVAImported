@@ -1,0 +1,34 @@
+{
+  "kb_id": "8b42d9f4-ee19-4e00-bd44-1dbc61a1ec0c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:34.467237+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:34.467237+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapfm",
+    "guide_title": "Implementing Project Financial Management and Grants Management",
+    "chapter_title": "What happens if I remove organization classifications from the list of selected classifications that are available for project applications?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/what-happens-if-i-remove-organization-classifications-from-the.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapfm",
+    "oracle_docs",
+    "project management",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Implementing Project Financial Management and Grants Management. Chapter: What happens if I remove organization classifications from the list of selected classifications that are available for project applications?. Sections: . The organization classifications no longer appear in the list of organization values that are available\nfor selection in the application. Selected organization classifications on the Manage\nOrganization Hierarchies and Classifications page are available for\nselection in areas of the application where a specific organization\nclassification is not required, such as setting up capitalized interest\nrate schedules, burden schedules, and transfer price schedules.",
+  "chapter_title": "What happens if I remove organization classifications from the list of selected classifications that are available for project applications?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/what-happens-if-i-remove-organization-classifications-from-the.html",
+  "guide_title": "Implementing Project Financial Management and Grants Management",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

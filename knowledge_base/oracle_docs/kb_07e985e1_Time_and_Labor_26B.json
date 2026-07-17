@@ -1,0 +1,34 @@
+{
+  "kb_id": "07e985e1-04fe-4971-8cf2-549ffa2f3c86",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:42:35.091403+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:42:35.091403+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Time and Labor",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faitl",
+    "guide_title": "Implementing Time and Labor",
+    "chapter_title": "Time and Labor Profile Options",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/time-and-labor-profile-options.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faitl",
+    "hcm",
+    "oracle_docs",
+    "time and labor"
+  ],
+  "content": "Oracle HCM \u2014 Time and Labor: Implementing Time and Labor. Chapter: Time and Labor Profile Options. Sections: . To enable actionable and informational notifications about time cards, and to enable certain search features, configure these profile options. To edit the site-level profile values, go to Setup and Maintenance > Tasks panel > Search > Manage Administrator Profile Values . Profile Option Code Description Default Value BIP_EMAIL_NOTIFICATION_FIN_HXT Enable Oracle Business Intelligence Publisher email notifications for time cards. None BIP_EMAIL_NOTIFICATION_HCM_HXT Enable Oracle Business Intelligence Publisher email notifications for time cards. False BIP_ONLINE_NOTIFICATION_HCM_HXT Enable Oracle Business Intelligence Publisher worklist notifications for Oracle Human Capital Management Cloud applications. true HXT_LOV_SEARCH_TIMECARDFIELDVALUES_STARTSWITH Enable people to search for time card field values that start with the specified characters. N HXT_LOV_SEARCH_TIMECARDS_STARTSWITH Enable people to search for time cards that start with the specified characters. N",
+  "chapter_title": "Time and Labor Profile Options",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/time-and-labor-profile-options.html",
+  "guide_title": "Implementing Time and Labor",
+  "product": "Time and Labor",
+  "pillar": "HCM"
+}

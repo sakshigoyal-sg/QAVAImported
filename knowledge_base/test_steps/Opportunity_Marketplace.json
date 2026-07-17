@@ -1,0 +1,1086 @@
+{
+  "[25C] Opportunity Marketplace — Allow Navigation to the Career Roles Details Page": {
+    "tc_name": "[25C] Opportunity Marketplace — Allow Navigation to the Career Roles Details Page",
+    "module": "Opportunity Marketplace",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Allow Navigation to the Career Roles Details Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Opportunity Marketplace",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Opportunity Marketplace page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Allow Navigation to the Career Roles Details Page settings as per 26B specifications",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Allow Navigation to the Career Roles Details Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Allow Navigation to the Career Roles Details Page details are saved correctly",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All entered data is displayed accurately; Allow Navigation to the Career Roles Details Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Allow Navigation to the Career Roles Details Page' workflow in Opportunity Marketplace as per specification."
+  },
+  "[25C] Opportunity Marketplace — Change Gig Start Dates to the Current or Future Date": {
+    "tc_name": "[25C] Opportunity Marketplace — Change Gig Start Dates to the Current or Future Date",
+    "module": "Opportunity Marketplace",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Change Gig Start Dates to the Current or Future Date are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Opportunity Marketplace",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Opportunity Marketplace page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Change Gig Start Dates to the Current or Future Date field with the new value: Test Record 26B",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Change Gig Start Dates to the Current or Future Date is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Change Gig Start Dates to the Current or Future Date' workflow in Opportunity Marketplace as per specification."
+  },
+  "[25C] Opportunity Marketplace — Configure Synonyms for Keyword Search": {
+    "tc_name": "[25C] Opportunity Marketplace — Configure Synonyms for Keyword Search",
+    "module": "Opportunity Marketplace",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Configure Synonyms for Keyword Search are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Opportunity Marketplace",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Opportunity Marketplace page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Configure Synonyms for Keyword Search",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Configure Synonyms for Keyword Search information is complete and accurate",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All Configure Synonyms for Keyword Search data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configure Synonyms for Keyword Search' workflow in Opportunity Marketplace as per specification."
+  },
+  "[25C] Opportunity Marketplace — Feature": {
+    "tc_name": "[25C] Opportunity Marketplace — Feature",
+    "module": "Opportunity Marketplace",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Opportunity Marketplace",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Opportunity Marketplace page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Feature details are saved correctly",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Opportunity Marketplace as per specification."
+  },
+  "[25C] Opportunity Marketplace — Redwood Experience: Customize Gigs Using Visual Builder Studio": {
+    "tc_name": "[25C] Opportunity Marketplace — Redwood Experience: Customize Gigs Using Visual Builder Studio",
+    "module": "Opportunity Marketplace",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Experience: Customize Gigs Using Visual Builder Studio are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Opportunity Marketplace",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Opportunity Marketplace page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood Experience: Customize Gigs Using Visual Builder Studio settings as per 26B specifications",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Redwood Experience: Customize Gigs Using Visual Builder Studio configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood Experience: Customize Gigs Using Visual Builder Studio details are saved correctly",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All entered data is displayed accurately; Redwood Experience: Customize Gigs Using Visual Builder Studio is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Experience: Customize Gigs Using Visual Builder Studio' workflow in Opportunity Marketplace as per specification."
+  },
+  "[26A] Opportunity Marketplace — Configure Career Role Filters Using Search Views": {
+    "tc_name": "[26A] Opportunity Marketplace — Configure Career Role Filters Using Search Views",
+    "module": "Opportunity Marketplace",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Configure Career Role Filters Using Search Views are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Opportunity Marketplace",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Opportunity Marketplace page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Configure Career Role Filters Using Search Views",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Configure Career Role Filters Using Search Views information is complete and accurate",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All Configure Career Role Filters Using Search Views data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configure Career Role Filters Using Search Views' workflow in Opportunity Marketplace as per specification."
+  },
+  "[26A] Opportunity Marketplace — Control the Display of the Hiring Manager or Recruiter Details on the Job Details and View Offer Pages": {
+    "tc_name": "[26A] Opportunity Marketplace — Control the Display of the Hiring Manager or Recruiter Details on the Job Details and View Offer Pages",
+    "module": "Opportunity Marketplace",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Control the Display of the Hiring Manager or Recruiter Details on the Job Details and View Offer Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Opportunity Marketplace",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Opportunity Marketplace page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Control the Display of the Hiring Manager or Recruiter Details on the Job Details and View Offer Pages",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Control the Display of the Hiring Manager or Recruiter Details on the Job Details and View Offer Pages information is complete and accurate",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All Control the Display of the Hiring Manager or Recruiter Details on the Job Details and View Offer Pages data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Control the Display of the Hiring Manager or Recruiter Details on the Job Details and View Offer Pages' workflow in Opportunity Marketplace as per specification."
+  },
+  "[26A] Opportunity Marketplace — Display Job Profiles, Position Profiles, or Both in Career Roles": {
+    "tc_name": "[26A] Opportunity Marketplace — Display Job Profiles, Position Profiles, or Both in Career Roles",
+    "module": "Opportunity Marketplace",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Display Job Profiles, Position Profiles, or Both in Career Roles are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Opportunity Marketplace",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Opportunity Marketplace page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Display Job Profiles, Position Profiles, or Both in Career Roles",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Display Job Profiles, Position Profiles, or Both in Career Roles information is complete and accurate",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All Display Job Profiles, Position Profiles, or Both in Career Roles data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Display Job Profiles, Position Profiles, or Both in Career Roles' workflow in Opportunity Marketplace as per specification."
+  },
+  "[26A] Opportunity Marketplace — Hierarchy Menu Updated in Visual Builder Studio": {
+    "tc_name": "[26A] Opportunity Marketplace — Hierarchy Menu Updated in Visual Builder Studio",
+    "module": "Opportunity Marketplace",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Hierarchy Menu Updated in Visual Builder Studio are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Opportunity Marketplace",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Opportunity Marketplace page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Hierarchy Menu Updated in Visual Builder Studio field with the new value: Test Record 26B",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Hierarchy Menu Updated in Visual Builder Studio is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Hierarchy Menu Updated in Visual Builder Studio' workflow in Opportunity Marketplace as per specification."
+  },
+  "[26B] Opportunity Marketplace — Browse and View Career Paths": {
+    "tc_name": "[26B] Opportunity Marketplace — Browse and View Career Paths",
+    "module": "Opportunity Marketplace",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Browse and View Career Paths are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Opportunity Marketplace",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Opportunity Marketplace page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Browse and View Career Paths",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Browse and View Career Paths information is complete and accurate",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All Browse and View Career Paths data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Browse and View Career Paths' workflow in Opportunity Marketplace as per specification."
+  },
+  "[26B] Opportunity Marketplace — Redwood Experience: Control Which Business Units Admins Can Use to Manage Gigs": {
+    "tc_name": "[26B] Opportunity Marketplace — Redwood Experience: Control Which Business Units Admins Can Use to Manage Gigs",
+    "module": "Opportunity Marketplace",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Experience: Control Which Business Units Admins Can Use to Manage Gigs are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Opportunity Marketplace",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Opportunity Marketplace page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood Experience: Control Which Business Units Admins Can Use to Manage Gigs settings as per 26B specifications",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Redwood Experience: Control Which Business Units Admins Can Use to Manage Gigs configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood Experience: Control Which Business Units Admins Can Use to Manage Gigs details are saved correctly",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All entered data is displayed accurately; Redwood Experience: Control Which Business Units Admins Can Use to Manage Gigs is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Experience: Control Which Business Units Admins Can Use to Manage Gigs' workflow in Opportunity Marketplace as per specification."
+  },
+  "[26B] Opportunity Marketplace — Redwood Experience: Control the Display of Job Code and Management Level Fields": {
+    "tc_name": "[26B] Opportunity Marketplace — Redwood Experience: Control the Display of Job Code and Management Level Fields",
+    "module": "Opportunity Marketplace",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Experience: Control the Display of Job Code and Management Level Fields are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Opportunity Marketplace",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Opportunity Marketplace page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood Experience: Control the Display of Job Code and Management Level Fields",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood Experience: Control the Display of Job Code and Management Level Fields information is complete and accurate",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All Redwood Experience: Control the Display of Job Code and Management Level Fields data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Experience: Control the Display of Job Code and Management Level Fields' workflow in Opportunity Marketplace as per specification."
+  },
+  "[26B] Opportunity Marketplace — Redwood Experience: Unified Interests Page for Career Roles, Jobs, and Gigs": {
+    "tc_name": "[26B] Opportunity Marketplace — Redwood Experience: Unified Interests Page for Career Roles, Jobs, and Gigs",
+    "module": "Opportunity Marketplace",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Experience: Unified Interests Page for Career Roles, Jobs, and Gigs are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Opportunity Marketplace",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Opportunity Marketplace page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood Experience: Unified Interests Page for Career Roles, Jobs, and Gigs settings as per 26B specifications",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Redwood Experience: Unified Interests Page for Career Roles, Jobs, and Gigs configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood Experience: Unified Interests Page for Career Roles, Jobs, and Gigs details are saved correctly",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All entered data is displayed accurately; Redwood Experience: Unified Interests Page for Career Roles, Jobs, and Gigs is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Experience: Unified Interests Page for Career Roles, Jobs, and Gigs' workflow in Opportunity Marketplace as per specification."
+  },
+  "[26C] Opportunity Marketplace — Career Advancement Command Center": {
+    "tc_name": "[26C] Opportunity Marketplace — Career Advancement Command Center",
+    "module": "Opportunity Marketplace",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Career Advancement Command Center are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Opportunity Marketplace",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Opportunity Marketplace page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Career Advancement Command Center settings as per 26B specifications",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Career Advancement Command Center configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Career Advancement Command Center details are saved correctly",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All entered data is displayed accurately; Career Advancement Command Center is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Career Advancement Command Center' workflow in Opportunity Marketplace as per specification."
+  },
+  "[26C] Opportunity Marketplace — Control Visibility of Favorite Career Roles": {
+    "tc_name": "[26C] Opportunity Marketplace — Control Visibility of Favorite Career Roles",
+    "module": "Opportunity Marketplace",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Control Visibility of Favorite Career Roles are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Opportunity Marketplace",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Opportunity Marketplace page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Control Visibility of Favorite Career Roles settings as per 26B specifications",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Control Visibility of Favorite Career Roles configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Control Visibility of Favorite Career Roles details are saved correctly",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All entered data is displayed accurately; Control Visibility of Favorite Career Roles is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Control Visibility of Favorite Career Roles' workflow in Opportunity Marketplace as per specification."
+  },
+  "[26C] Opportunity Marketplace — Internal Hiring Events": {
+    "tc_name": "[26C] Opportunity Marketplace — Internal Hiring Events",
+    "module": "Opportunity Marketplace",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Internal Hiring Events are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Opportunity Marketplace",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Opportunity Marketplace page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Internal Hiring Events settings as per 26B specifications",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Internal Hiring Events configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Internal Hiring Events details are saved correctly",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All entered data is displayed accurately; Internal Hiring Events is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Internal Hiring Events' workflow in Opportunity Marketplace as per specification."
+  },
+  "[26C] Opportunity Marketplace — My Career Recommendations": {
+    "tc_name": "[26C] Opportunity Marketplace — My Career Recommendations",
+    "module": "Opportunity Marketplace",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for My Career Recommendations are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Opportunity Marketplace",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The Opportunity Marketplace page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the My Career Recommendations settings as per 26B specifications",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The My Career Recommendations configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all My Career Recommendations details are saved correctly",
+        "navigation": "Navigator > Opportunity Marketplace",
+        "expected_result": "All entered data is displayed accurately; My Career Recommendations is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'My Career Recommendations' workflow in Opportunity Marketplace as per specification."
+  }
+}

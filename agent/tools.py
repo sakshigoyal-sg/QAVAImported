@@ -168,6 +168,36 @@ TOOL_DEFINITIONS = [
         },
     },
     {
+        "name": "ingest_document",
+        "description": (
+            "AI-powered ingestion of an uploaded document (PDF, DOCX, XLSX, CSV) into the "
+            "Oracle Knowledge Base. The agent reads the file, uses an LLM to extract structured "
+            "test cases, best practices, navigator paths, and module context, then stores everything "
+            "in the training KB so future test generation and impact analysis can use it as few-shot "
+            "context. Use this whenever the user uploads a document that should be remembered."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Absolute path to the uploaded file.",
+                },
+                "module": {
+                    "type": "string",
+                    "description": "Oracle module hint (e.g. Procurement, HCM, SCM). Leave blank for auto-detect.",
+                    "default": "",
+                },
+                "oracle_release": {
+                    "type": "string",
+                    "description": "Oracle release (e.g. 26A). Leave blank for auto-detect.",
+                    "default": "",
+                },
+            },
+            "required": ["file_path"],
+        },
+    },
+    {
         "name": "generate_insights_report",
         "description": (
             "Generate a comprehensive insights report about the portal's usage, "
@@ -526,6 +556,52 @@ class ToolExecutor:
                 f"Critical gaps in test generation: {', '.join(tg_gaps[:3])}" if tg_gaps
                 else "Good coverage. Focus on OIC fault handling and security test cases."
             ),
+        }
+
+    async def _tool_ingest_document(self, inp: dict) -> dict:
+        from .document_memory_agent import DocumentMemoryAgent
+
+        file_path = inp.get("file_path", "")
+        module = inp.get("module", "")
+        oracle_release = inp.get("oracle_release", "")
+
+        agent_obj = self.agent
+        provider = getattr(agent_obj, "provider", "anthropic")
+        api_key = getattr(agent_obj, "api_key", "")
+        model = getattr(agent_obj, "model", "")
+
+        doc_agent = DocumentMemoryAgent(memory=agent_obj.memory)
+        analysis = await asyncio.to_thread(
+            doc_agent.analyze_document,
+            file_path,
+            module_hint=module,
+            provider=provider,
+            api_key=api_key,
+            model=model,
+        )
+
+        if not analysis.get("success"):
+            return {"success": False, "error": analysis.get("error")}
+
+        if oracle_release:
+            analysis["oracle_release"] = oracle_release
+
+        # Store in KB
+        from core.knowledge_base import KnowledgeBase
+        _kb = KnowledgeBase()
+        kb_id = _kb.save_smart_upload(analysis)
+
+        agent_obj.memory.record_run(kb_entries_added=1)
+        return {
+            "success": True,
+            "kb_id": kb_id,
+            "module": analysis["module"],
+            "oracle_release": analysis["oracle_release"],
+            "document_type": analysis["document_type"],
+            "test_case_count": analysis["test_case_count"],
+            "best_practices_count": len(analysis.get("best_practices", [])),
+            "navigator_paths": analysis.get("navigator_paths", [])[:5],
+            "module_context": analysis.get("module_context", "")[:200],
         }
 
     async def _tool_generate_insights_report(self, inp: dict) -> dict:

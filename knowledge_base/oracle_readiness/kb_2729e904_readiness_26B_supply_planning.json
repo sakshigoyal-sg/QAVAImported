@@ -1,0 +1,219 @@
+{
+  "kb_id": "2729e904",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:46:36.003907+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Supply Planning",
+    "area": "scm",
+    "feature_count": 53,
+    "module_count": 6
+  },
+  "summary": "Supply Planning 26B What's New: 53 features across 6 modules. 18 require opt-in/setup.",
+  "keywords": [
+    "Supply Planning",
+    "SCM",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "Backlog Management",
+    "Configure to Order",
+    "Production Scheduling",
+    "SCM Common Components",
+    "Supply Chain Orchestration"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Backlog Management",
+      "module": "Backlog Management",
+      "severity": "Low",
+      "severity_justification": "9 features, 9 require opt-in.",
+      "impact_description": "9 new features in Backlog Management.",
+      "affected_features": [
+        "Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems",
+        "Redwood: Collect Planning Data Using a New User Experience",
+        "Redwood: Diagnose Scheduling Delays in Backlog Management",
+        "Redwood: Enable Deep Links to Source Data from Supplies and Demands Page",
+        "Redwood: Load Planning Data from Flat Files Using a New User Experience",
+        "Redwood: Manage Planning Attributes Using a New User Experience",
+        "Redwood: Manage Planning Data Security Using a New User Experience",
+        "Redwood: Manage Planning Source Systems Using a New User Experience",
+        "Redwood: Manage Supply Allocation Rules Using a New User Experience"
+      ],
+      "key_changes": [
+        "Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems",
+        "Redwood: Collect Planning Data Using a New User Experience",
+        "Redwood: Diagnose Scheduling Delays in Backlog Management",
+        "Redwood: Enable Deep Links to Source Data from Supplies and Demands Page",
+        "Redwood: Load Planning Data from Flat Files Using a New User Experience",
+        "Redwood: Manage Planning Attributes Using a New User Experience",
+        "Redwood: Manage Planning Data Security Using a New User Experience",
+        "Redwood: Manage Planning Source Systems Using a New User Experience",
+        "Redwood: Manage Supply Allocation Rules Using a New User Experience"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 9
+    },
+    {
+      "module_name": "Configure to Order",
+      "module": "Configure to Order",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Configure to Order.",
+      "affected_features": [
+        "Redwood: Manage Configured Items and Review Their Structures",
+        "AI Agent: Configuration Advisor"
+      ],
+      "key_changes": [
+        "Redwood: Manage Configured Items and Review Their Structures",
+        "AI Agent: Configuration Advisor"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Production Scheduling",
+      "module": "Production Scheduling",
+      "severity": "Low",
+      "severity_justification": "5 features, 5 require opt-in.",
+      "impact_description": "5 new features in Production Scheduling.",
+      "affected_features": [
+        "Configure Attribute Display",
+        "Schedule Considering Manufacturing Production Line Calendars",
+        "Schedule Considering Output of the Same Item Generated Multiple Times in a Manufacturing Process",
+        "Schedule Respecting Repeat Ingredients in the Same Operation",
+        "Schedule and Execute Parallel Operations"
+      ],
+      "key_changes": [
+        "Configure Attribute Display",
+        "Schedule Considering Manufacturing Production Line Calendars",
+        "Schedule Considering Output of the Same Item Generated Multiple Times in a Manufacturing Process",
+        "Schedule Respecting Repeat Ingredients in the Same Operation",
+        "Schedule and Execute Parallel Operations"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "SCM Common Components",
+      "module": "SCM Common Components",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in SCM Common Components.",
+      "affected_features": [
+        "Redwood: Use Oracle Object Storage for Data Extract Scheduled Output"
+      ],
+      "key_changes": [
+        "Redwood: Use Oracle Object Storage for Data Extract Scheduled Output"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Redwood: Enable Supply Chain Orchestration's Redesigned Landing Page",
+        "Use Supply Chain Orchestration to Support Contract Manufacturing for Process Manufacturing In Your Plan-to-Produce Flows"
+      ],
+      "key_changes": [
+        "Redwood: Enable Supply Chain Orchestration's Redesigned Landing Page",
+        "Use Supply Chain Orchestration to Support Contract Manufacturing for Process Manufacturing In Your Plan-to-Produce Flows"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Supply Planning",
+      "module": "Supply Planning",
+      "severity": "High",
+      "severity_justification": "34 features, 2 require opt-in.",
+      "impact_description": "34 new features in Supply Planning.",
+      "affected_features": [
+        "AI Agent: Planning Order Release Assistant - Batch Processing of Orders",
+        "Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems",
+        "Redwood: Configure Exceptions Using a New User Experience",
+        "Redwood: Display Alternate UOM Quantities for On-Hand Lots Using Lot-Specific UOM Conversion Rates",
+        "Redwood: Manage Attribute-Based Netting Rules Using a New User Experience",
+        "Redwood: Manage Measure Groups Using a New User Experience",
+        "Redwood: Manage Planning Attributes Using a New User Experience",
+        "Redwood: Manage Project Groups Using a New User Experience",
+        "Redwood: Manage Publish Order Forecast Using a New User Experience",
+        "Redwood: Manage Supply Planning Policy Assignment Set Using a New User Experience"
+      ],
+      "key_changes": [
+        "AI Agent: Planning Order Release Assistant - Batch Processing of Orders",
+        "Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems",
+        "Redwood: Configure Exceptions Using a New User Experience",
+        "Redwood: Display Alternate UOM Quantities for On-Hand Lots Using Lot-Specific UOM Conversion Rates",
+        "Redwood: Manage Attribute-Based Netting Rules Using a New User Experience",
+        "Redwood: Manage Measure Groups Using a New User Experience",
+        "Redwood: Manage Planning Attributes Using a New User Experience",
+        "Redwood: Manage Project Groups Using a New User Experience",
+        "Redwood: Manage Publish Order Forecast Using a New User Experience",
+        "Redwood: Manage Supply Planning Policy Assignment Set Using a New User Experience",
+        "Redwood: Review Demand Classes Using a New User Experience",
+        "Repeat Components in the Same Operation",
+        "Create Rule-Based Work Definition for Work Orders",
+        "Plan Considering Manufacturing Production Line Calendars",
+        "Plan Considering Output of the Same Item Generated in Multiple Times in a Manufacturing Process",
+        "Redwood: Assign Any Public Page Group as the Default Page Group",
+        "Redwood: Collect Planning Data Using a New User Experience",
+        "Redwood: Enable Deep Links to Source Data from Supplies and Demands Page",
+        "Redwood: Export Plan Data Using a New User Experience",
+        "Redwood: Import Data into Pivot Tables Without Macros",
+        "Redwood: Load Planning Data from Flat Files Using a New User Experience",
+        "Redwood: Manage Item Costs Using a New User Experience",
+        "Redwood: Manage Levels and Attributes Using a New User Experience",
+        "Redwood: Manage Measure Catalogs Using a New User Experience",
+        "Redwood: Manage Measures Using the Expression Builder and Measure Context",
+        "Redwood: Manage Planning Data Security Using a New User Experience",
+        "Redwood: Manage Planning Source Systems Using a New User Experience",
+        "Redwood: Manage Resource Availability Using a New User Experience",
+        "Redwood: Manage Supplier Capacity Using a New User Experience",
+        "Redwood: Manage Supply Chain Bill Using a New User Experience",
+        "Redwood: Review Currencies Using a New User Experience",
+        "Redwood: Review Currency-Conversion Rates Using a New User Experience",
+        "Redwood: Review Units of Measure Using a New User Experience",
+        "Redwood: Use Lead Time Insights from Planning Advisor"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 2
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Backlog Management",
+    "Configure to Order",
+    "Production Scheduling",
+    "SCM Common Components",
+    "Supply Chain Orchestration",
+    "Supply Planning"
+  ],
+  "recommended_actions": [
+    "Review Backlog Management changes and run regression tests.",
+    "Review Configure to Order changes and run regression tests.",
+    "Review Production Scheduling changes and run regression tests.",
+    "Review SCM Common Components changes and run regression tests.",
+    "Review Supply Chain Orchestration changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Supply Planning 26B delivers 53 new features and enhancements across 6 functional areas. AI-driven features: 6. Features requiring opt-in or setup: 18.",
+  "ai_capabilities": [
+    "AI Agent: Configuration Advisor",
+    "Redwood: Enable Supply Chain Orchestration's Redesigned Landing Page",
+    "Use Supply Chain Orchestration to Support Contract Manufacturing for Process Manufacturing In Your Plan-to-Produce Flows",
+    "AI Agent: Planning Order Release Assistant - Batch Processing of Orders",
+    "Redwood: Manage Resource Availability Using a New User Experience",
+    "Redwood: Manage Supply Chain Bill Using a New User Experience"
+  ]
+}

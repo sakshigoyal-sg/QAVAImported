@@ -1,0 +1,86 @@
+{
+  "kb_id": "65aafe98",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:46:49.956640+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Sales Performance Management",
+    "area": "sales",
+    "feature_count": 8,
+    "module_count": 2
+  },
+  "summary": "Sales Performance Management 26A What's New: 8 features across 2 modules. 3 require opt-in/setup.",
+  "keywords": [
+    "Sales Performance Management",
+    "CX",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Application Composer",
+    "Incentive Compensation"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Application Composer",
+      "module": "Application Composer",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Application Composer.",
+      "affected_features": [
+        "Enhanced Index Creation and Reindexing via ESS Job"
+      ],
+      "key_changes": [
+        "Enhanced Index Creation and Reindexing via ESS Job"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Incentive Compensation",
+      "module": "Incentive Compensation",
+      "severity": "Low",
+      "severity_justification": "7 features, 3 require opt-in.",
+      "impact_description": "7 new features in Incentive Compensation.",
+      "affected_features": [
+        "Incentive Compensation Credits Investigation Advisor",
+        "Incentive Dispute Research Assistant",
+        "Incentive Process Submitter Assistant",
+        "Calculate Specific Participants within a Pay Group or Compensation Plan.",
+        "Create Multi-Measure Plan Components Using Redwood Administration",
+        "Create expressions in Redwood UI using Generative AI",
+        "Multi-plan Migration"
+      ],
+      "key_changes": [
+        "Incentive Compensation Credits Investigation Advisor",
+        "Incentive Dispute Research Assistant",
+        "Incentive Process Submitter Assistant",
+        "Calculate Specific Participants within a Pay Group or Compensation Plan.",
+        "Create Multi-Measure Plan Components Using Redwood Administration",
+        "Create expressions in Redwood UI using Generative AI",
+        "Multi-plan Migration"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Application Composer",
+    "Incentive Compensation"
+  ],
+  "recommended_actions": [
+    "Review Application Composer changes and run regression tests.",
+    "Review Incentive Compensation changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Sales Performance Management 26A delivers 8 new features and enhancements across 2 functional areas. AI-driven features: 1. Features requiring opt-in or setup: 3.",
+  "ai_capabilities": [
+    "Create expressions in Redwood UI using Generative AI"
+  ]
+}

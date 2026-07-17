@@ -1,0 +1,121 @@
+# Skill: Providers & Model Configuration
+
+Use this skill when the user asks about adding a new AI provider, model selection, API key setup, OCI configuration, provider fallback behaviour, or which provider/model to use for a specific task.
+
+---
+
+## Supported Providers (8 total)
+
+| Provider | Key Env Var | Best For | Vision |
+|---|---|---|---|
+| `anthropic` | `ANTHROPIC_API_KEY` | Quality generation, synthesis, debate primary | ✅ |
+| `openai` | `OPENAI_API_KEY` | General purpose, vision | ✅ |
+| `groq` | `GROQ_API_KEY` | Speed, debate secondary, cheap | ❌ |
+| `gemini` | `GOOGLE_API_KEY` | Long context, video, cheap | ✅ |
+| `oci` | see OCI section | Enterprise / no internet | ❌ |
+| `openrouter` | `OPENROUTER_API_KEY` | Access to many models via one key | ✅ |
+| `togetherai` | `TOGETHER_API_KEY` | Open-source models | ✅ |
+| `cerebras` | `CEREBRAS_API_KEY` | Ultra-fast inference | ❌ |
+
+Provider discovery: `get_enterprise_providers()` in `core/enterprise_provider.py` returns all providers with a set API key, sorted by priority.
+
+---
+
+## Provider Priority (for auto-selection)
+
+1. Anthropic (highest quality)
+2. OCI (enterprise, secure)
+3. OpenAI
+4. Gemini
+5. Groq (fastest, cheapest)
+6. OpenRouter / TogetherAI / Cerebras
+
+---
+
+## Model Recommendations per Task
+
+| Task | Recommended | Reason |
+|---|---|---|
+| Test generation (full) | `claude-opus-4-8` | Best structured JSON + Oracle knowledge |
+| Impact analysis | `claude-opus-4-8` | Complex multi-module reasoning |
+| Video analysis (vision) | `claude-opus-4-8` or `gpt-4o` | Vision quality |
+| Document extraction | `claude-haiku-4-5-20251001` | Fast, cheap, good enough |
+| Copilot queries | Primary provider default | Context-dependent |
+| Agent monitoring | `claude-haiku-4-5-20251001` | Cost-efficient, simple tasks |
+| Debate secondary | `llama-3.3-70b-versatile` (Groq) | Different architecture = better disagreement |
+
+---
+
+## OCI Configuration (.env)
+
+```bash
+OCI_COMPARTMENT_ID=ocid1.compartment.oc1..xxxxx
+OCI_CONFIG_PROFILE=DEFAULT           # or path to config file
+OCI_REGION=us-chicago-1
+OCI_MODEL_ID=cohere.command-r-plus   # or meta.llama-3-70b-instruct
+```
+
+OCI uses Oracle's GenAI service. Requires OCI CLI configured and `oci-sdk` installed.
+
+---
+
+## Fallback Chain (debate + copilot)
+
+When a provider call fails with billing/quota/auth error:
+1. Log warning
+2. Try next available provider (in priority order, same key check)
+3. If all exhausted → raise `RuntimeError`
+
+Transient errors (network timeout, 500) are retried 2× with backoff via `_call_with_retry()` in `core/test_generator.py`.
+
+---
+
+## Adding a New Provider
+
+1. Add API key env var to `.env` and `core/settings.py`
+2. Add `_has_key()` check in `core/debate_engine.py`
+3. Add `_call_<provider>()` function in `core/debate_engine.py` and `core/copilot/rag/query_engine.py`
+4. Add to `PROVIDER_PRIORITY` in `core/enterprise_provider.py`
+5. Add to `get_enterprise_providers()` list
+
+---
+
+## Default Models per Provider (if user doesn't specify)
+
+```python
+# In core/test_generator.py
+DEFAULT_MODELS = {
+    "anthropic":  "claude-opus-4-8",
+    "openai":     "gpt-4o",
+    "groq":       "llama-3.3-70b-versatile",
+    "gemini":     "gemini-2.0-flash",
+    "openrouter": "anthropic/claude-opus-4-8",
+    "togetherai": "meta-llama/Llama-3-70b-chat-hf",
+    "cerebras":   "llama3.3-70b",
+}
+```
+
+---
+
+## Checking Provider Status
+
+```bash
+# Via health endpoint
+curl http://localhost:8000/health
+# → supported_providers lists all providers with valid keys
+
+# Via enterprise status
+curl -H "Authorization: Bearer <token>" http://localhost:8000/enterprise/status
+```
+
+---
+
+## Key Files
+
+| File | Role |
+|---|---|
+| `core/enterprise_provider.py` | `get_enterprise_providers()`, provider priority, `call_ai` |
+| `core/settings.py` | All env var bindings (Pydantic) |
+| `core/debate_engine.py` | `_has_key()`, `_call_provider()` — provider-by-name calling |
+| `core/copilot/rag/query_engine.py` | Copilot provider fallback chain |
+| `.env` | API keys and configuration (never commit) |

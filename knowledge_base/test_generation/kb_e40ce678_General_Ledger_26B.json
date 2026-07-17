@@ -1,0 +1,145 @@
+{
+  "kb_id": "e40ce678-c751-4d26-981d-d67448938e06",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-02T17:50:40.193957+00:00",
+  "source": "manual",
+  "oracle_version": "26B",
+  "confidence": 0.92,
+  "verified_by_human": true,
+  "expires_at": "2027-07-02T17:50:40.193443+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "doc_type": "SIT",
+    "provider": "manual",
+    "model": "oracle-expert",
+    "source_filename": "",
+    "process_name": "Record-to-Report"
+  },
+  "keywords": [
+    "general ledger",
+    "gl",
+    "journal entry",
+    "period close",
+    "trial balance",
+    "subledger",
+    "r2r",
+    "finance"
+  ],
+  "summary": {
+    "test_cases_count": 3,
+    "elapsed_seconds": 0,
+    "provider": "manual"
+  },
+  "test_cases": [
+    {
+      "tc_id": "GL-001",
+      "tc_name": "Create and Post Manual Journal Entry",
+      "test_type": "Positive",
+      "priority": "Critical",
+      "test_data": "Ledger: Vision US CORP, Journal: Accrual \u2014 Aug 2026 Marketing Expense 5000",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Log in as General Accountant. Navigate to General Ledger > Journals > Create",
+          "navigation_path": "Navigator > Financials > General Ledger > Journals",
+          "expected_result": "Create Journal page opens"
+        },
+        {
+          "step": 2,
+          "action": "Enter Journal Name: Aug 2026 Marketing Accrual, Ledger: Vision US CORP, Period: Aug-2026, Category: Accrual",
+          "navigation_path": "Journal header",
+          "expected_result": "Header created"
+        },
+        {
+          "step": 3,
+          "action": "Enter journal lines: Dr Marketing Expense 01-700-63000: 5000 / Cr Accrued Expenses 01-700-21000: 5000",
+          "navigation_path": "Journal lines",
+          "expected_result": "Debit and Credit entered \u2014 total debits = credits = 5000"
+        },
+        {
+          "step": 4,
+          "action": "Submit for approval. Controller approves",
+          "navigation_path": "Submit > Approve",
+          "expected_result": "Journal approved by Controller"
+        },
+        {
+          "step": 5,
+          "action": "Post journal. Verify GL account balances updated",
+          "navigation_path": "Post",
+          "expected_result": "Journal posted \u2014 Marketing Expense balance increased by 5000"
+        }
+      ],
+      "expected_result": "Journal posted \u2014 Marketing Expense balance increased by 5000",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances",
+        "Record to Report > Financial Control > Manage Direct Taxes > Prepare Tax Journal Entry"
+      ]
+    },
+    {
+      "tc_id": "GL-002",
+      "tc_name": "Close Accounting Period",
+      "test_type": "Positive",
+      "priority": "Critical",
+      "test_data": "Ledger: Vision US CORP, Period: Aug 2026, Sub-ledgers: AP, AR, Assets all closed",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Verify all sub-ledgers are closed: AP period closed, AR period closed, FA depreciation run",
+          "navigation_path": "Period Close Checklist",
+          "expected_result": "All sub-ledgers confirmed closed"
+        },
+        {
+          "step": 2,
+          "action": "Navigate to GL > Period Close > Open/Close Periods",
+          "navigation_path": "General Ledger > Period Close",
+          "expected_result": "Period Status page opens \u2014 Aug 2026 showing Open"
+        },
+        {
+          "step": 3,
+          "action": "Set Period Aug-2026 status to Closed for ledger Vision US CORP",
+          "navigation_path": "Close Period",
+          "expected_result": "Period status: Closed. No further posting permitted for Aug 2026"
+        },
+        {
+          "step": 4,
+          "action": "Verify future period Sep-2026 is Open for next month's transactions",
+          "navigation_path": "Period list",
+          "expected_result": "Sep-2026 status: Open"
+        }
+      ],
+      "expected_result": "Sep-2026 status: Open",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Close Receivables Accounting Period",
+        "Record to Report > Financial Control > Manage Revenue > Close Revenue Accounting Period"
+      ]
+    },
+    {
+      "tc_id": "GL-003",
+      "tc_name": "Attempt to Post Journal to Closed Period",
+      "test_type": "Negative",
+      "priority": "High",
+      "test_data": "Journal for period Jul 2026 (already closed)",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Create journal with period Jul-2026 in a closed ledger",
+          "navigation_path": "Create Journal > Period: Jul-2026",
+          "expected_result": "Period field shows Jul-2026"
+        },
+        {
+          "step": 2,
+          "action": "Attempt to post the journal",
+          "navigation_path": "Post",
+          "expected_result": "Error: Period Jul-2026 is closed \u2014 posting not permitted. User redirected to select an open period"
+        }
+      ],
+      "expected_result": "Error: Period Jul-2026 is closed \u2014 posting not permitted. User redirected to select an open period",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances",
+        "Hire to Retire > Applicant Lifecycle > Create and Manage Job Requisitions > Post Job Requisitions"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1196 @@
+{
+  "[25C] Service Request Management — AI Assist and AI Overview UI Extensibility": {
+    "tc_name": "[25C] Service Request Management — AI Assist and AI Overview UI Extensibility",
+    "module": "Service Request Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Assist and AI Overview UI Extensibility are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Request Management",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Service Request Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to AI Assist and AI Overview UI Extensibility",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the AI Assist and AI Overview UI Extensibility information is complete and accurate",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All AI Assist and AI Overview UI Extensibility data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Assist and AI Overview UI Extensibility' workflow in Service Request Management as per specification."
+  },
+  "[25C] Service Request Management — Ability to view and associate related objects to conversation messages": {
+    "tc_name": "[25C] Service Request Management — Ability to view and associate related objects to conversation messages",
+    "module": "Service Request Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Ability to view and associate related objects to conversation messages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Request Management",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Service Request Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Ability to view and associate related objects to conversation messages",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Ability to view and associate related objects to conversation messages information is complete and accurate",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All Ability to view and associate related objects to conversation messages data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Ability to view and associate related objects to conversation messages' workflow in Service Request Management as per specification."
+  },
+  "[25C] Service Request Management — Allow retries for the notification dispatcher": {
+    "tc_name": "[25C] Service Request Management — Allow retries for the notification dispatcher",
+    "module": "Service Request Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Allow retries for the notification dispatcher are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Request Management",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Service Request Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the source document (PO/Order) to Ship",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Source document is found with eligible lines"
+      },
+      {
+        "step_no": 4,
+        "action": "Select the lines and click 'Ship'",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Ship page opens showing the eligible lines"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required details: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All details are entered without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Review the Allow retries for the notification dispatcher settings and click 'Confirm' or 'Submit'",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Success message: 'Ship completed successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify inventory/fulfillment balances are updated",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Quantities and statuses are updated correctly; Allow retries for the notification dispatcher is reflected"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Allow retries for the notification dispatcher' workflow in Service Request Management as per specification."
+  },
+  "[25C] Service Request Management — Enhance the Service Agent experience with the new SR Details Page design": {
+    "tc_name": "[25C] Service Request Management — Enhance the Service Agent experience with the new SR Details Page design",
+    "module": "Service Request Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhance the Service Agent experience with the new SR Details Page design are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Request Management",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Service Request Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhance the Service Agent experience with the new SR Details Page design settings as per 26B specifications",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Enhance the Service Agent experience with the new SR Details Page design configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhance the Service Agent experience with the new SR Details Page design details are saved correctly",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All entered data is displayed accurately; Enhance the Service Agent experience with the new SR Details Page design is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhance the Service Agent experience with the new SR Details Page design' workflow in Service Request Management as per specification."
+  },
+  "[25D] Service Request Management — Automatic Expansion of Service Request Messages in the Redwood Service Center": {
+    "tc_name": "[25D] Service Request Management — Automatic Expansion of Service Request Messages in the Redwood Service Center",
+    "module": "Service Request Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Automatic Expansion of Service Request Messages in the Redwood Service Center are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Request Management",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Service Request Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Automatic Expansion of Service Request Messages in the Redwood Service Center settings as per 26B specifications",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Automatic Expansion of Service Request Messages in the Redwood Service Center configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Automatic Expansion of Service Request Messages in the Redwood Service Center details are saved correctly",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All entered data is displayed accurately; Automatic Expansion of Service Request Messages in the Redwood Service Center is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Automatic Expansion of Service Request Messages in the Redwood Service Center' workflow in Service Request Management as per specification."
+  },
+  "[25D] Service Request Management — CX Service Action Chain: Sentiment Analysis": {
+    "tc_name": "[25D] Service Request Management — CX Service Action Chain: Sentiment Analysis",
+    "module": "Service Request Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for CX Service Action Chain: Sentiment Analysis are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Request Management",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Service Request Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the CX Service Action Chain: Sentiment Analysis settings as per 26B specifications",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The CX Service Action Chain: Sentiment Analysis configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all CX Service Action Chain: Sentiment Analysis details are saved correctly",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All entered data is displayed accurately; CX Service Action Chain: Sentiment Analysis is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'CX Service Action Chain: Sentiment Analysis' workflow in Service Request Management as per specification."
+  },
+  "[25D] Service Request Management — Configurable Attachment Option in Service Center Message Composer": {
+    "tc_name": "[25D] Service Request Management — Configurable Attachment Option in Service Center Message Composer",
+    "module": "Service Request Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Configurable Attachment Option in Service Center Message Composer are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Request Management",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Service Request Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Configurable Attachment Option in Service Center Message Composer settings as per 26B specifications",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Configurable Attachment Option in Service Center Message Composer configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Configurable Attachment Option in Service Center Message Composer details are saved correctly",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All entered data is displayed accurately; Configurable Attachment Option in Service Center Message Composer is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configurable Attachment Option in Service Center Message Composer' workflow in Service Request Management as per specification."
+  },
+  "[25D] Service Request Management — Configurable Filtered LOV in Service": {
+    "tc_name": "[25D] Service Request Management — Configurable Filtered LOV in Service",
+    "module": "Service Request Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Configurable Filtered LOV in Service are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Request Management",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Service Request Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Configurable Filtered LOV in Service settings as per 26B specifications",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Configurable Filtered LOV in Service configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Configurable Filtered LOV in Service details are saved correctly",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All entered data is displayed accurately; Configurable Filtered LOV in Service is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configurable Filtered LOV in Service' workflow in Service Request Management as per specification."
+  },
+  "[26A] Service Request Management — Provide Service Center and Help Desk surveys via conversational AI agents": {
+    "tc_name": "[26A] Service Request Management — Provide Service Center and Help Desk surveys via conversational AI agents",
+    "module": "Service Request Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Provide Service Center and Help Desk surveys via conversational AI agents are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Request Management",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Service Request Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Provide Service Center and Help Desk surveys via conversational AI agents settings as per 26B specifications",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Provide Service Center and Help Desk surveys via conversational AI agents configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Provide Service Center and Help Desk surveys via conversational AI agents details are saved correctly",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All entered data is displayed accurately; Provide Service Center and Help Desk surveys via conversational AI agents is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Provide Service Center and Help Desk surveys via conversational AI agents' workflow in Service Request Management as per specification."
+  },
+  "[26A] Service Request Management — Rapidly create Service Center and Help Desk surveys": {
+    "tc_name": "[26A] Service Request Management — Rapidly create Service Center and Help Desk surveys",
+    "module": "Service Request Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Rapidly create Service Center and Help Desk surveys are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Request Management",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Service Request Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Rapidly create Service Center and Help Desk surveys settings as per 26B specifications",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Rapidly create Service Center and Help Desk surveys configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Rapidly create Service Center and Help Desk surveys details are saved correctly",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All entered data is displayed accurately; Rapidly create Service Center and Help Desk surveys is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Rapidly create Service Center and Help Desk surveys' workflow in Service Request Management as per specification."
+  },
+  "[26B] Service Request Management — AI-Powered Action Suggestions in the Action Bar": {
+    "tc_name": "[26B] Service Request Management — AI-Powered Action Suggestions in the Action Bar",
+    "module": "Service Request Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI-Powered Action Suggestions in the Action Bar are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Request Management",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Service Request Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI-Powered Action Suggestions in the Action Bar settings as per 26B specifications",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The AI-Powered Action Suggestions in the Action Bar configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI-Powered Action Suggestions in the Action Bar details are saved correctly",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All entered data is displayed accurately; AI-Powered Action Suggestions in the Action Bar is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI-Powered Action Suggestions in the Action Bar' workflow in Service Request Management as per specification."
+  },
+  "[26B] Service Request Management — CX Service: Drag-and-Drop Relation Object Tables for SR Pages": {
+    "tc_name": "[26B] Service Request Management — CX Service: Drag-and-Drop Relation Object Tables for SR Pages",
+    "module": "Service Request Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for CX Service: Drag-and-Drop Relation Object Tables for SR Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Request Management",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Service Request Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the CX Service: Drag-and-Drop Relation Object Tables for SR Pages settings as per 26B specifications",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The CX Service: Drag-and-Drop Relation Object Tables for SR Pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all CX Service: Drag-and-Drop Relation Object Tables for SR Pages details are saved correctly",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All entered data is displayed accurately; CX Service: Drag-and-Drop Relation Object Tables for SR Pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'CX Service: Drag-and-Drop Relation Object Tables for SR Pages' workflow in Service Request Management as per specification."
+  },
+  "[26B] Service Request Management — Cancel Action Plans and Solo Actions on a Service Request, Help Desk Request and Case Record": {
+    "tc_name": "[26B] Service Request Management — Cancel Action Plans and Solo Actions on a Service Request, Help Desk Request and Case Record",
+    "module": "Service Request Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Cancel Action Plans and Solo Actions on a Service Request, Help Desk Request and Case Record are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Request Management",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Service Request Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Cancel Action Plans and Solo Actions on a Service Request, Help Desk Request and Case Record settings as per 26B specifications",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Cancel Action Plans and Solo Actions on a Service Request, Help Desk Request and Case Record configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Cancel Action Plans and Solo Actions on a Service Request, Help Desk Request and Case Record details are saved correctly",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All entered data is displayed accurately; Cancel Action Plans and Solo Actions on a Service Request, Help Desk Request and Case Record is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Cancel Action Plans and Solo Actions on a Service Request, Help Desk Request and Case Record' workflow in Service Request Management as per specification."
+  },
+  "[26B] Service Request Management — Compose Message Field Automation for Service Requests": {
+    "tc_name": "[26B] Service Request Management — Compose Message Field Automation for Service Requests",
+    "module": "Service Request Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Compose Message Field Automation for Service Requests are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Request Management",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Service Request Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Compose Message Field Automation for Service Requests settings as per 26B specifications",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Compose Message Field Automation for Service Requests configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Compose Message Field Automation for Service Requests details are saved correctly",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All entered data is displayed accurately; Compose Message Field Automation for Service Requests is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Compose Message Field Automation for Service Requests' workflow in Service Request Management as per specification."
+  },
+  "[26C] Service Request Management — CX Service Global Functions Now Powered by Runnable AI Agents": {
+    "tc_name": "[26C] Service Request Management — CX Service Global Functions Now Powered by Runnable AI Agents",
+    "module": "Service Request Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for CX Service Global Functions Now Powered by Runnable AI Agents are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Request Management",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Service Request Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for CX Service Global Functions Now Powered by Runnable AI Agents",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the CX Service Global Functions Now Powered by Runnable AI Agents process/flow",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The CX Service Global Functions Now Powered by Runnable AI Agents process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Service Request Management > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the CX Service Global Functions Now Powered by Runnable AI Agents output and downstream data",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The CX Service Global Functions Now Powered by Runnable AI Agents has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'CX Service Global Functions Now Powered by Runnable AI Agents' workflow in Service Request Management as per specification."
+  },
+  "[26C] Service Request Management — Differentiate Contacts vs Partner Contacts in the Service Request Contacts Table": {
+    "tc_name": "[26C] Service Request Management — Differentiate Contacts vs Partner Contacts in the Service Request Contacts Table",
+    "module": "Service Request Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Differentiate Contacts vs Partner Contacts in the Service Request Contacts Table are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Request Management",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Service Request Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Differentiate Contacts vs Partner Contacts in the Service Request Contacts Table settings as per 26B specifications",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Differentiate Contacts vs Partner Contacts in the Service Request Contacts Table configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Differentiate Contacts vs Partner Contacts in the Service Request Contacts Table details are saved correctly",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All entered data is displayed accurately; Differentiate Contacts vs Partner Contacts in the Service Request Contacts Table is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Differentiate Contacts vs Partner Contacts in the Service Request Contacts Table' workflow in Service Request Management as per specification."
+  },
+  "[26C] Service Request Management — Extensible Recommendation Cards for the Service Request Details Page and other SR pages": {
+    "tc_name": "[26C] Service Request Management — Extensible Recommendation Cards for the Service Request Details Page and other SR pages",
+    "module": "Service Request Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Extensible Recommendation Cards for the Service Request Details Page and other SR pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Request Management",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Service Request Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Extensible Recommendation Cards for the Service Request Details Page and other SR pages settings as per 26B specifications",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Extensible Recommendation Cards for the Service Request Details Page and other SR pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Extensible Recommendation Cards for the Service Request Details Page and other SR pages details are saved correctly",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All entered data is displayed accurately; Extensible Recommendation Cards for the Service Request Details Page and other SR pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Extensible Recommendation Cards for the Service Request Details Page and other SR pages' workflow in Service Request Management as per specification."
+  },
+  "[26C] Service Request Management — Filter Recent Service Requests by Primary Contact for Improved Performance": {
+    "tc_name": "[26C] Service Request Management — Filter Recent Service Requests by Primary Contact for Improved Performance",
+    "module": "Service Request Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Filter Recent Service Requests by Primary Contact for Improved Performance are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Request Management",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Service Request Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Filter Recent Service Requests by Primary Contact for Improved Performance settings as per 26B specifications",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The Filter Recent Service Requests by Primary Contact for Improved Performance configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Filter Recent Service Requests by Primary Contact for Improved Performance details are saved correctly",
+        "navigation": "Navigator > Service Request Management",
+        "expected_result": "All entered data is displayed accurately; Filter Recent Service Requests by Primary Contact for Improved Performance is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Filter Recent Service Requests by Primary Contact for Improved Performance' workflow in Service Request Management as per specification."
+  }
+}

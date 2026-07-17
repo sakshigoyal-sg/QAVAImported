@@ -1,0 +1,166 @@
+{
+  "kb_id": "d82fbfbb",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:46:56.416167+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Field Service",
+    "area": "service",
+    "feature_count": 11,
+    "module_count": 7
+  },
+  "summary": "Field Service 26B What's New: 11 features across 7 modules. 3 require opt-in/setup.",
+  "keywords": [
+    "Field Service",
+    "CX",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "APIs",
+    "Administration",
+    "Capacity",
+    "Collaboration",
+    "Core Application"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "APIs",
+      "module": "APIs",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in APIs.",
+      "affected_features": [
+        "Role Based Access to Collaboration and Rescheduling Related APIs",
+        "Routing Configuration and Reporting APIs",
+        "Streamline Fusion Field Service API Access - No additional configuration setup"
+      ],
+      "key_changes": [
+        "Role Based Access to Collaboration and Rescheduling Related APIs",
+        "Routing Configuration and Reporting APIs",
+        "Streamline Fusion Field Service API Access - No additional configuration setup"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Administration",
+      "module": "Administration",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Administration.",
+      "affected_features": [
+        "Auto Configuration of Travel Areas for Oracle Fusion Field Service"
+      ],
+      "key_changes": [
+        "Auto Configuration of Travel Areas for Oracle Fusion Field Service"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Capacity",
+      "module": "Capacity",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Capacity.",
+      "affected_features": [
+        "Move Capacity Categories Configuration to Quota-Capacity Workflow"
+      ],
+      "key_changes": [
+        "Move Capacity Categories Configuration to Quota-Capacity Workflow"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Collaboration",
+      "module": "Collaboration",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Collaboration.",
+      "affected_features": [
+        "Message Management in Collaboration"
+      ],
+      "key_changes": [
+        "Message Management in Collaboration"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Core Application",
+      "module": "Core Application",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Core Application.",
+      "affected_features": [
+        "Start of the Day Mobile Worker Pre-brief",
+        "My Route Page User Experience"
+      ],
+      "key_changes": [
+        "Start of the Day Mobile Worker Pre-brief",
+        "My Route Page User Experience"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Integration",
+      "module": "Integration",
+      "severity": "High",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Integration.",
+      "affected_features": [
+        "Update Labor Hours to Oracle Time and Labor Using Debrief",
+        "Fusion Inventory Support"
+      ],
+      "key_changes": [
+        "Update Labor Hours to Oracle Time and Labor Using Debrief",
+        "Fusion Inventory Support"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Plugin Framework",
+      "module": "Plugin Framework",
+      "severity": "High",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Plugin Framework.",
+      "affected_features": [
+        "Support for Allow offline sync and update activities after overnight in Plugin API"
+      ],
+      "key_changes": [
+        "Support for Allow offline sync and update activities after overnight in Plugin API"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "APIs",
+    "Administration",
+    "Capacity",
+    "Collaboration",
+    "Core Application",
+    "Integration",
+    "Plugin Framework"
+  ],
+  "recommended_actions": [
+    "Review APIs changes and run regression tests.",
+    "Review Administration changes and run regression tests.",
+    "Review Capacity changes and run regression tests.",
+    "Review Collaboration changes and run regression tests.",
+    "Review Core Application changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Field Service 26B delivers 11 new features and enhancements across 7 functional areas. Features requiring opt-in or setup: 3.",
+  "ai_capabilities": []
+}

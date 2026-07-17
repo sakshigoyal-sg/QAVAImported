@@ -1,0 +1,17 @@
+{
+  "id": "testgen_context_inventory_after",
+  "type": "test_generation_context",
+  "provider": "knowledge_service",
+  "model": "context-builder",
+  "tokens": 0,
+  "reference": "Context block injected into test-case generation prompt when no KB few-shot examples exist yet (e.g. a brand-new module/project).",
+  "hypothesis": "\n\nGROUNDED CONTEXT (from ingested Oracle documentation):\nCanonical Oracle module: Inventory Management (pillar: SCM)\nRetrieved Oracle documentation excerpts:\n- [https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/overview-of-tasks-from-the-inventory-management-work-area.html] n between\ntwo projects. Manage Reservations and Picks Search, review, and maintain reservations and picks. Create linkages between supply and demand sources\nby using reservations and picks. Manage Movement Requests Search, review, and maintain movement requests. Movement requests are requests for the movement of\nmaterial within an inventory organization. Manage Transfer Orders Search, review, and \n- [https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famli/overview-of-tasks-from-the-inventory-management-work-area.html] . Manage Reservations and Picks Search, review, and maintain reservations and picks. Create linkages between supply and demand sources\nby using reservations and picks. Manage Movement Requests Search, review, and maintain movement requests. Movement requests are requests for the movement of\nmaterial within an inventory organization. Manage Transfer Orders Search, review, and maintain transfer orde\n- [https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famlo/overview-of-tasks-from-the-inventory-management-work-area.html] Manage Reservations and Picks Search, review, and maintain reservations and picks. Create linkages between supply and demand sources\nby using reservations and picks. Manage Movement Requests Search, review, and maintain movement requests. Movement requests are requests for the movement of\nmaterial within an inventory organization. Manage Transfer Orders Search, review, and maintain transfer orders\n- [https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/set-up-back-to-back-transfer-flow.html] Oracle SCM \u2014 Manufacturing: Implementing Manufacturing and Supply Chain Materials Management. Chapter: Set Up Back-to-Back Transfer Flow",
+  "output_dict": {
+    "context_length": 2057,
+    "has_real_citation": true
+  },
+  "meta": {
+    "phase": "phase3-after",
+    "module": "Inventory Management"
+  }
+}

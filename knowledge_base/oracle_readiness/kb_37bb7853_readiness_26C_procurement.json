@@ -1,0 +1,272 @@
+{
+  "kb_id": "37bb7853",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:41:55.692739+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Procurement",
+    "product": "Procurement",
+    "area": "scm",
+    "feature_count": 49,
+    "module_count": 9
+  },
+  "summary": "Procurement 26C What's New: 49 features across 9 modules. 35 require opt-in/setup.",
+  "keywords": [
+    "Procurement",
+    "Procurement",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Collaboration Messaging",
+    "Common Procurement",
+    "External Purchase Prices",
+    "Procurement Contracts",
+    "Purchasing"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Collaboration Messaging",
+      "module": "Collaboration Messaging",
+      "severity": "Low",
+      "severity_justification": "6 features, 6 require opt-in.",
+      "impact_description": "6 new features in Collaboration Messaging.",
+      "affected_features": [
+        "Purge Expired Outbound and Inbound Message Files from the Oracle Content Repository",
+        "Redwood: Manage B2B Certificates",
+        "Redwood: Migrate B2B Location Codes to Customer B2B properties",
+        "Report Sales Order Import Errors",
+        "Streamline the Import and Export of Messaging Setup Data",
+        "Use Message Converter Service for Outbound Flows"
+      ],
+      "key_changes": [
+        "Purge Expired Outbound and Inbound Message Files from the Oracle Content Repository",
+        "Redwood: Manage B2B Certificates",
+        "Redwood: Migrate B2B Location Codes to Customer B2B properties",
+        "Report Sales Order Import Errors",
+        "Streamline the Import and Export of Messaging Setup Data",
+        "Use Message Converter Service for Outbound Flows"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Common Procurement",
+      "module": "Common Procurement",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Common Procurement.",
+      "affected_features": [
+        "Initiate Procurement Activities with Intake Requests",
+        "Integrate and Extend Procurement Using REST Resources"
+      ],
+      "key_changes": [
+        "Initiate Procurement Activities with Intake Requests",
+        "Integrate and Extend Procurement Using REST Resources"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "External Purchase Prices",
+      "module": "External Purchase Prices",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in External Purchase Prices.",
+      "affected_features": [
+        "Selected External Purchase Prices Bug Fixes in This Update"
+      ],
+      "key_changes": [
+        "Selected External Purchase Prices Bug Fixes in This Update"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Procurement Contracts",
+      "module": "Procurement Contracts",
+      "severity": "Low",
+      "severity_justification": "4 features, 4 require opt-in.",
+      "impact_description": "4 new features in Procurement Contracts.",
+      "affected_features": [
+        "Author Contract Terms using Policy Playbook in the Word Add-In",
+        "Contract Collaboration using Microsoft SharePoint",
+        "Contract Compliance Workspace",
+        "Redwood: Manage Contract Fulfillment Lines"
+      ],
+      "key_changes": [
+        "Author Contract Terms using Policy Playbook in the Word Add-In",
+        "Contract Collaboration using Microsoft SharePoint",
+        "Contract Compliance Workspace",
+        "Redwood: Manage Contract Fulfillment Lines"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Purchasing",
+      "module": "Purchasing",
+      "severity": "Low",
+      "severity_justification": "14 features, 6 require opt-in.",
+      "impact_description": "14 new features in Purchasing.",
+      "affected_features": [
+        "Automatically Populate Descriptive Flexfields Using Reference Parameters for Purchase Orders Created from Backing Requisitions",
+        "Redwood: Cancel an Approved Work Confirmation as a Buyer",
+        "Redwood: Communicate Purchase Agreements to Multiple Email Recipients",
+        "Redwood: Edit Charge Account Segments on Multiple Purchase Order Schedules",
+        "Redwood: Get Category Suggestions for Description-Based Lines Using AI",
+        "Redwood: Review B2B Account Number on Purchasing Documents",
+        "Redwood: Set Up Buyer Assignment Rules and Approved Supplier List Statuses",
+        "Redwood: Show Latest Item and Category Descriptions on Blanket Purchase Agreement Lines",
+        "Redwood: Suggest Alternate Suppliers in Staged Documents Using AI",
+        "Redwood: Use Extensibility Capabilities to Default Document Styles When Creating Purchasing Documents"
+      ],
+      "key_changes": [
+        "Automatically Populate Descriptive Flexfields Using Reference Parameters for Purchase Orders Created from Backing Requisitions",
+        "Redwood: Cancel an Approved Work Confirmation as a Buyer",
+        "Redwood: Communicate Purchase Agreements to Multiple Email Recipients",
+        "Redwood: Edit Charge Account Segments on Multiple Purchase Order Schedules",
+        "Redwood: Get Category Suggestions for Description-Based Lines Using AI",
+        "Redwood: Review B2B Account Number on Purchasing Documents",
+        "Redwood: Set Up Buyer Assignment Rules and Approved Supplier List Statuses",
+        "Redwood: Show Latest Item and Category Descriptions on Blanket Purchase Agreement Lines",
+        "Redwood: Suggest Alternate Suppliers in Staged Documents Using AI",
+        "Redwood: Use Extensibility Capabilities to Default Document Styles When Creating Purchasing Documents",
+        "Redwood: View Additional Information About Location and Supplier",
+        "Restrict Deliver-To Locations to Valid Delivery Sites When Creating Requisitions and Purchase Orders",
+        "Selected Purchasing Bug Fixes in This Update",
+        "View Additional Information About Preparers, Requesters, Buyers, and Approvers"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Sourcing",
+      "module": "Sourcing",
+      "severity": "High",
+      "severity_justification": "12 features, 10 require opt-in.",
+      "impact_description": "12 new features in Sourcing.",
+      "affected_features": [
+        "AI Agent: Negotiation Surrogate Response Assistant",
+        "AI Agent: Research Suppliers Using Products and Services Categories",
+        "Redwood: Associate Item to Awarded Alternate Line",
+        "Redwood: Manage Seller Auctions",
+        "Redwood: Mark Collaboration Task as Complete",
+        "Redwood: Research and Add Suppliers in Draft Negotiations",
+        "Redwood: Respond to Seller Auctions in Supplier Portal",
+        "Redwood: Restrict Supplier Line Access",
+        "Redwood: Use Negotiations Calendar",
+        "Redwood: Use Products and Services Categories for AI Supplier Suggestions"
+      ],
+      "key_changes": [
+        "AI Agent: Negotiation Surrogate Response Assistant",
+        "AI Agent: Research Suppliers Using Products and Services Categories",
+        "Redwood: Associate Item to Awarded Alternate Line",
+        "Redwood: Manage Seller Auctions",
+        "Redwood: Mark Collaboration Task as Complete",
+        "Redwood: Research and Add Suppliers in Draft Negotiations",
+        "Redwood: Respond to Seller Auctions in Supplier Portal",
+        "Redwood: Restrict Supplier Line Access",
+        "Redwood: Use Negotiations Calendar",
+        "Redwood: Use Products and Services Categories for AI Supplier Suggestions",
+        "Redwood: View Competing Supplier Responses in Supplier Portal",
+        "Selected Sourcing Bug Fixes in This Update"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 10
+    },
+    {
+      "module_name": "Supplier Model",
+      "module": "Supplier Model",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Supplier Model.",
+      "affected_features": [
+        "Redwood: Confirm Supplier Business Classification",
+        "Redwood: Manage Supplier Registrations",
+        "Redwood: Validate Taxpayer ID in Supplier Registration with TINCheck by Sovos"
+      ],
+      "key_changes": [
+        "Redwood: Confirm Supplier Business Classification",
+        "Redwood: Manage Supplier Registrations",
+        "Redwood: Validate Taxpayer ID in Supplier Registration with TINCheck by Sovos"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Supplier Qualification Management",
+      "module": "Supplier Qualification Management",
+      "severity": "Low",
+      "severity_justification": "5 features, 5 require opt-in.",
+      "impact_description": "5 new features in Supplier Qualification Management.",
+      "affected_features": [
+        "AI Agentic App: Supplier Qualification Workspace",
+        "Redwood: Assess Supplier Eligibility",
+        "Redwood: Create and Monitor Assessment Initiatives",
+        "Redwood: Evaluate Assessments",
+        "Redwood: Qualify Suppliers After Spend Authorized Registration Approval"
+      ],
+      "key_changes": [
+        "AI Agentic App: Supplier Qualification Workspace",
+        "Redwood: Assess Supplier Eligibility",
+        "Redwood: Create and Monitor Assessment Initiatives",
+        "Redwood: Evaluate Assessments",
+        "Redwood: Qualify Suppliers After Spend Authorized Registration Approval"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Create Transfer Orders with Header Level Descriptive Flexfields",
+        "Create Work Orders with Find Numbers for Substituted Components"
+      ],
+      "key_changes": [
+        "Create Transfer Orders with Header Level Descriptive Flexfields",
+        "Create Work Orders with Find Numbers for Substituted Components"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Collaboration Messaging",
+    "Common Procurement",
+    "External Purchase Prices",
+    "Procurement Contracts",
+    "Purchasing",
+    "Sourcing",
+    "Supplier Model",
+    "Supplier Qualification Management",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Collaboration Messaging changes and run regression tests.",
+    "Review Common Procurement changes and run regression tests.",
+    "Review External Purchase Prices changes and run regression tests.",
+    "Review Procurement Contracts changes and run regression tests.",
+    "Review Purchasing changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Procurement 26C delivers 49 new features and enhancements across 9 functional areas. AI-driven features: 7. Features requiring opt-in or setup: 35.",
+  "ai_capabilities": [
+    "Redwood: Communicate Purchase Agreements to Multiple Email Recipients",
+    "Redwood: Get Category Suggestions for Description-Based Lines Using AI",
+    "Redwood: Suggest Alternate Suppliers in Staged Documents Using AI",
+    "AI Agent: Negotiation Surrogate Response Assistant",
+    "AI Agent: Research Suppliers Using Products and Services Categories",
+    "Redwood: Use Products and Services Categories for AI Supplier Suggestions",
+    "AI Agentic App: Supplier Qualification Workspace"
+  ]
+}

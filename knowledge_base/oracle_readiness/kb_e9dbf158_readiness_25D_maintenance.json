@@ -1,0 +1,103 @@
+{
+  "kb_id": "e9dbf158",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:46:37.688138+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Maintenance",
+    "area": "scm",
+    "feature_count": 13,
+    "module_count": 2
+  },
+  "summary": "Maintenance 25D What's New: 13 features across 2 modules. 5 require opt-in/setup.",
+  "keywords": [
+    "Maintenance",
+    "SCM",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Maintenance",
+    "Service Logistics"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Maintenance",
+      "module": "Maintenance",
+      "severity": "High",
+      "severity_justification": "10 features, 4 require opt-in.",
+      "impact_description": "10 new features in Maintenance.",
+      "affected_features": [
+        "AI Agent: Maintenance Work Order Builder",
+        "AI Agent: Postmaintenance Work Recorder",
+        "Manage Operation Attachments in Maintenance Supervision Using a REST Service",
+        "Record Meter Readings Automatically When Using Connected Equipment",
+        "Redwood: Manage Additional Attributes for Maintenance Work Definitions",
+        "Use The New Attributes of OTBI for Improved Analysis and Reporting",
+        "Redwood: Group Maintenance Work Orders to Perform Actions",
+        "Redwood: Manage Operation Attachments in Maintenance Supervision",
+        "Redwood: Perform Additional Functions in Maintenance Supervision",
+        "Redwood: Perform Additional Functions in My Maintenance Work"
+      ],
+      "key_changes": [
+        "AI Agent: Maintenance Work Order Builder",
+        "AI Agent: Postmaintenance Work Recorder",
+        "Manage Operation Attachments in Maintenance Supervision Using a REST Service",
+        "Record Meter Readings Automatically When Using Connected Equipment",
+        "Redwood: Manage Additional Attributes for Maintenance Work Definitions",
+        "Use The New Attributes of OTBI for Improved Analysis and Reporting",
+        "Redwood: Group Maintenance Work Orders to Perform Actions",
+        "Redwood: Manage Operation Attachments in Maintenance Supervision",
+        "Redwood: Perform Additional Functions in Maintenance Supervision",
+        "Redwood: Perform Additional Functions in My Maintenance Work"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Service Logistics",
+      "module": "Service Logistics",
+      "severity": "High",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Service Logistics.",
+      "affected_features": [
+        "Redwood: Improve Usability with New Service Logistics Setup Pages",
+        "Redwood: Incorporate New Subscription Coverage Adjustment Types for Service Charges",
+        "Redwood: Initiate Disposition and Processing of Returns"
+      ],
+      "key_changes": [
+        "Redwood: Improve Usability with New Service Logistics Setup Pages",
+        "Redwood: Incorporate New Subscription Coverage Adjustment Types for Service Charges",
+        "Redwood: Initiate Disposition and Processing of Returns"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Maintenance",
+    "Service Logistics"
+  ],
+  "recommended_actions": [
+    "Review Maintenance changes and run regression tests.",
+    "Review Service Logistics changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Maintenance 25D delivers 13 new features and enhancements across 2 functional areas. AI-driven features: 8. Features requiring opt-in or setup: 5.",
+  "ai_capabilities": [
+    "AI Agent: Maintenance Work Order Builder",
+    "AI Agent: Postmaintenance Work Recorder",
+    "Manage Operation Attachments in Maintenance Supervision Using a REST Service",
+    "Redwood: Manage Additional Attributes for Maintenance Work Definitions",
+    "Redwood: Group Maintenance Work Orders to Perform Actions",
+    "Redwood: Manage Operation Attachments in Maintenance Supervision",
+    "Redwood: Perform Additional Functions in Maintenance Supervision",
+    "Redwood: Perform Additional Functions in My Maintenance Work"
+  ]
+}

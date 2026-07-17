@@ -1,0 +1,34 @@
+{
+  "kb_id": "a6866ff2-b28e-4833-b8be-301bee7f1d09",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:39.753605+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:39.753605+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oaprc",
+    "guide_title": "Using Procurement",
+    "chapter_title": "Create an Approved Supplier List Entry for a Category",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/create-an-approved-supplier-list-entry-for-a-category.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "create an approved supplier list entry",
+    "oaprc",
+    "oracle_docs",
+    "procurement"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Using Procurement. Chapter: Create an Approved Supplier List Entry for a Category. Sections: Create an Approved Supplier List Entry. This example demonstrates how to create an\napproved supplier list entry for a category. This entry links a procurement\ncategory with a supplier to ensure orders are placed with authorized\nsuppliers. Your company, InFusion America, has had success ordering\nits desktop computers from Big Computers. As category manager you\nhave decided to create an approved supplier list entry for this combination\nfor shipments to the Seattle Manufacturing division. Use the following\nsteps to create the entry for this category and supplier. Create an Approved Supplier List Entry In the Purchase Agreements work area, use the Create\nAgreement task to create a contract purchase agreement 1002362 for\nBig Computers. Use the Manage Approved Supplier List Entries task\nto open the page of the same name. Click the Create icon, or select the Create link\nfrom the Actions menu. On the Create Approved Supplier List Entry page,\nenter the information listed in the following table. Verify and accept\nthe application entered values in the other fields as is. Field Data Scope Ship-to Organization Ship-to Organization Seattle Manufacturing Type Category Category Computers Supplier Big Computers Supplier Site Big Computers Main Status Approved In the Seattle Manufacturing: Source Documents region,\nclick the Add icon, or select Add Row from the Actions menu, to create\na new source document line. For this source document line, select Contract\nPurchase Agreement for the Type, and enter the contract purchase agreement\nnumber 1002362 for Agreement. Click Save and Close , then click OK on the confirmation\nmessage.",
+  "chapter_title": "Create an Approved Supplier List Entry for a Category",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/create-an-approved-supplier-list-entry-for-a-category.html",
+  "guide_title": "Using Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

@@ -1,0 +1,554 @@
+{
+  "[25C] Reporting and Analytics — Deprecated and New BI View Objects in Oracle BI Cloud Connector": {
+    "tc_name": "[25C] Reporting and Analytics — Deprecated and New BI View Objects in Oracle BI Cloud Connector",
+    "module": "Reporting and Analytics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Deprecated and New BI View Objects in Oracle BI Cloud Connector are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Reporting and Analytics",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "The Reporting and Analytics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Deprecated and New BI View Objects in Oracle BI Cloud Connector settings as per 26B specifications",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "The Deprecated and New BI View Objects in Oracle BI Cloud Connector configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Deprecated and New BI View Objects in Oracle BI Cloud Connector details are saved correctly",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "All entered data is displayed accurately; Deprecated and New BI View Objects in Oracle BI Cloud Connector is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Deprecated and New BI View Objects in Oracle BI Cloud Connector' workflow in Reporting and Analytics as per specification."
+  },
+  "[25C] Reporting and Analytics — What's notable and different in Oracle Transactional Business Intelligence": {
+    "tc_name": "[25C] Reporting and Analytics — What's notable and different in Oracle Transactional Business Intelligence",
+    "module": "Reporting and Analytics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for What's notable and different in Oracle Transactional Business Intelligence are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Reporting and Analytics",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "The Reporting and Analytics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to What's notable and different in Oracle Transactional Business Intelligence",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify What's notable and different in Oracle Transactional Business Intelligence data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'What's notable and different in Oracle Transactional Business Intelligence' workflow in Reporting and Analytics as per specification."
+  },
+  "[25D] Reporting and Analytics — Deprecated and New BI View Objects in Oracle BI Cloud Connector": {
+    "tc_name": "[25D] Reporting and Analytics — Deprecated and New BI View Objects in Oracle BI Cloud Connector",
+    "module": "Reporting and Analytics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Deprecated and New BI View Objects in Oracle BI Cloud Connector are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Reporting and Analytics",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "The Reporting and Analytics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Deprecated and New BI View Objects in Oracle BI Cloud Connector settings as per 26B specifications",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "The Deprecated and New BI View Objects in Oracle BI Cloud Connector configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Deprecated and New BI View Objects in Oracle BI Cloud Connector details are saved correctly",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "All entered data is displayed accurately; Deprecated and New BI View Objects in Oracle BI Cloud Connector is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Deprecated and New BI View Objects in Oracle BI Cloud Connector' workflow in Reporting and Analytics as per specification."
+  },
+  "[25D] Reporting and Analytics — What's notable and different in Oracle Transactional Business Intelligence": {
+    "tc_name": "[25D] Reporting and Analytics — What's notable and different in Oracle Transactional Business Intelligence",
+    "module": "Reporting and Analytics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for What's notable and different in Oracle Transactional Business Intelligence are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Reporting and Analytics",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "The Reporting and Analytics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to What's notable and different in Oracle Transactional Business Intelligence",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify What's notable and different in Oracle Transactional Business Intelligence data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'What's notable and different in Oracle Transactional Business Intelligence' workflow in Reporting and Analytics as per specification."
+  },
+  "[26A] Reporting and Analytics — Deprecated and New BI View Objects in Oracle BI Cloud Connector": {
+    "tc_name": "[26A] Reporting and Analytics — Deprecated and New BI View Objects in Oracle BI Cloud Connector",
+    "module": "Reporting and Analytics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Deprecated and New BI View Objects in Oracle BI Cloud Connector are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Reporting and Analytics",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "The Reporting and Analytics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Deprecated and New BI View Objects in Oracle BI Cloud Connector settings as per 26B specifications",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "The Deprecated and New BI View Objects in Oracle BI Cloud Connector configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Deprecated and New BI View Objects in Oracle BI Cloud Connector details are saved correctly",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "All entered data is displayed accurately; Deprecated and New BI View Objects in Oracle BI Cloud Connector is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Deprecated and New BI View Objects in Oracle BI Cloud Connector' workflow in Reporting and Analytics as per specification."
+  },
+  "[26A] Reporting and Analytics — What's Notable and Different in Oracle Transactional Business Intelligence": {
+    "tc_name": "[26A] Reporting and Analytics — What's Notable and Different in Oracle Transactional Business Intelligence",
+    "module": "Reporting and Analytics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for What's Notable and Different in Oracle Transactional Business Intelligence are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Reporting and Analytics",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "The Reporting and Analytics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to What's Notable and Different in Oracle Transactional Business Intelligence",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify What's Notable and Different in Oracle Transactional Business Intelligence data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'What's Notable and Different in Oracle Transactional Business Intelligence' workflow in Reporting and Analytics as per specification."
+  },
+  "[26B] Reporting and Analytics — What's Notable and Different in Oracle Transactional Business Intelligence": {
+    "tc_name": "[26B] Reporting and Analytics — What's Notable and Different in Oracle Transactional Business Intelligence",
+    "module": "Reporting and Analytics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for What's Notable and Different in Oracle Transactional Business Intelligence are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Reporting and Analytics",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "The Reporting and Analytics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to What's Notable and Different in Oracle Transactional Business Intelligence",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify What's Notable and Different in Oracle Transactional Business Intelligence data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'What's Notable and Different in Oracle Transactional Business Intelligence' workflow in Reporting and Analytics as per specification."
+  },
+  "[26C] Reporting and Analytics — Deprecated and New BI View Objects in Oracle BI Cloud Connector": {
+    "tc_name": "[26C] Reporting and Analytics — Deprecated and New BI View Objects in Oracle BI Cloud Connector",
+    "module": "Reporting and Analytics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Deprecated and New BI View Objects in Oracle BI Cloud Connector are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Reporting and Analytics",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "The Reporting and Analytics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Deprecated and New BI View Objects in Oracle BI Cloud Connector settings as per 26B specifications",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "The Deprecated and New BI View Objects in Oracle BI Cloud Connector configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Deprecated and New BI View Objects in Oracle BI Cloud Connector details are saved correctly",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "All entered data is displayed accurately; Deprecated and New BI View Objects in Oracle BI Cloud Connector is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Deprecated and New BI View Objects in Oracle BI Cloud Connector' workflow in Reporting and Analytics as per specification."
+  },
+  "[26C] Reporting and Analytics — What's Notable and Different in Oracle Transactional Business Intelligence": {
+    "tc_name": "[26C] Reporting and Analytics — What's Notable and Different in Oracle Transactional Business Intelligence",
+    "module": "Reporting and Analytics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for What's Notable and Different in Oracle Transactional Business Intelligence are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Reporting and Analytics",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "The Reporting and Analytics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to What's Notable and Different in Oracle Transactional Business Intelligence",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Reporting and Analytics",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify What's Notable and Different in Oracle Transactional Business Intelligence data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'What's Notable and Different in Oracle Transactional Business Intelligence' workflow in Reporting and Analytics as per specification."
+  }
+}

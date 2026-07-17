@@ -1,0 +1,192 @@
+{
+  "kb_id": "ad4e9e7c-add0-4d14-89b8-ec7dcca669fd",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:37:13.900263+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:37:13.900292+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Target to Lead",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Target to Lead \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "campaigns",
+    "define",
+    "develop",
+    "l3_gap_closure",
+    "marketing",
+    "strategy,",
+    "tactical",
+    "target to lead"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure",
+    "module": "Target to Lead",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Strategy"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Enterprise Contact Strategy"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define High-Level Objectives and Initiatives and Establish Budgets"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Plans"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Partner Business Plans"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Plan and Source Marketing Collateral"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define End-to-End Customer Experience Strategy"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Advertising Strategy"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Marketing > Develop Tactical Campaigns > Define Communication Strategy"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Marketing > Develop Tactical Campaigns > Design and Develop Marketing Content"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Publish Marketing Content for Tactical Campaign",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Marketing Manager role assigned",
+        "User is logged out of Oracle Fusion Cloud",
+        "Tactical campaign 'Q3 Promo' already exists and is in Draft status"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: marketing_user, Password: ********",
+          "expected_result": "User is authenticated and home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Marketing work area",
+          "navigation_path": "Home Page > Navigator > Marketing",
+          "ui_element": "Navigator menu item 'Marketing'",
+          "test_data": null,
+          "expected_result": "Marketing landing page loads with tiles for campaign management"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to the Tactical Campaigns list",
+          "navigation_path": "Navigator > Marketing > Manage Tactical Campaigns > Tactical Campaigns",
+          "ui_element": "Tactical Campaigns tile, List view",
+          "test_data": null,
+          "expected_result": "List of tactical campaigns is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Search for and open the tactical campaign 'Q3 Promo'",
+          "navigation_path": "Tactical Campaigns List > Search Bar",
+          "ui_element": "Search field, Campaign Name link",
+          "test_data": "Campaign Name: Q3 Promo",
+          "expected_result": "Campaign details page for 'Q3 Promo' opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Design Content' button to launch the content design wizard",
+          "navigation_path": "Campaign Details > Actions > Design Content",
+          "ui_element": "Design Content button",
+          "test_data": null,
+          "expected_result": "Design Content wizard opens with tabs for 'Assets' and 'Copy'"
+        },
+        {
+          "step_no": 6,
+          "action": "Add a new image asset",
+          "navigation_path": "Design Content Wizard > Assets Tab > Add Asset",
+          "ui_element": "Add Asset button, File Upload dialog",
+          "test_data": "File: summer_banner.jpg (1024x768 PNG)",
+          "expected_result": "Image asset appears in the Assets list with status 'Uploaded'"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter marketing copy for the banner",
+          "navigation_path": "Design Content Wizard > Copy Tab",
+          "ui_element": "Copy text area",
+          "test_data": "Copy: 'Enjoy Summer Savings \u2013 Up to 30% Off All Items!'",
+          "expected_result": "Copy text is saved and displayed in the preview pane"
+        },
+        {
+          "step_no": 8,
+          "action": "Set the content title and associate it with the campaign",
+          "navigation_path": "Design Content Wizard > General Tab",
+          "ui_element": "Content Title field, Associate with Campaign dropdown",
+          "test_data": "Content Title: Summer Sale Banner, Associate with: Q3 Promo",
+          "expected_result": "Content title is entered and campaign association is reflected"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Save and Publish' to finalize the content",
+          "navigation_path": "Design Content Wizard > Footer",
+          "ui_element": "Save and Publish button",
+          "test_data": null,
+          "expected_result": "A confirmation message 'Content saved and published successfully' appears and wizard closes"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify the newly created content appears in the campaign assets list",
+          "navigation_path": "Campaign Details > Assets",
+          "ui_element": "Assets grid",
+          "test_data": null,
+          "expected_result": "Asset 'Summer Sale Banner' with image thumbnail and copy is listed with status 'Published'"
+        }
+      ],
+      "expected_final_outcome": "Marketing content (image and copy) is created, published, and linked to the 'Q3 Promo' tactical campaign without errors",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Marketing > Develop Tactical Campaigns > Design and Develop Marketing Content",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Design and Develop Marketing Content"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

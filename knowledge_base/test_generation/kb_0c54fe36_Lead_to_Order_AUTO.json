@@ -1,0 +1,913 @@
+{
+  "kb_id": "0c54fe36-ea59-4931-8883-85d0f8a4723e",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:10:39.102031+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:10:39.102085+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Lead to Order",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Lead to Order \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "accounts",
+    "auto",
+    "l3_gap_closure",
+    "lead to order",
+    "leads",
+    "manage",
+    "operations",
+    "pursue",
+    "sales"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure",
+    "module": "Lead to Order",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Sales > Manage Sales Accounts > Approve Account Plan"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Sales > Manage Sales Accounts > Manage Customers and Prospects"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Sales > Manage Sales Accounts > Manage Contacts"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Sales > Manage Sales Accounts > Manage Sales Competitors"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Sales > Manage Sales Accounts > Manage Sales References"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Sales > Manage Sales Operations > Manage Sales System/User Access"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Sales > Manage Sales Operations > Manage Sales System Configurations"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Sales > Manage Sales Operations > Manage Export/Import Jobs"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Sales > Pursue Leads and Opportunities > Manage Opportunities"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Approve Pending Account Plan for Sales Account",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Sales Manager role and appropriate security privileges",
+        "A sales account exists with a pending Account Plan awaiting approval",
+        "Account Plan contains valid data (revenue forecast, product mix, target dates)"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: sales_manager_user, Password: ********",
+          "expected_result": "User is authenticated and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Approve Account Plan screen",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Approve Account Plan",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Approve Account Plan work area is opened with the search filter panel visible"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the sales account with the pending plan",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Approve Account Plan > Search",
+          "ui_element": "Account Name field, Status dropdown, Search button",
+          "test_data": "Account Name: ACME Corp, Status: Pending Approval",
+          "expected_result": "Search results display the ACME Corp account entry with a pending Account Plan"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the pending Account Plan",
+          "navigation_path": "Search Results > Account Row > View Account Plan link",
+          "ui_element": "View Account Plan hyperlink",
+          "test_data": "",
+          "expected_result": "Account Plan details page opens showing all plan sections (Revenue, Products, Milestones) in read\u2011only mode"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the Approve button",
+          "navigation_path": "Account Plan Page > Footer Toolbar",
+          "ui_element": "Approve button",
+          "test_data": "",
+          "expected_result": "Approval confirmation dialog appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Confirm approval",
+          "navigation_path": "Approval Confirmation Dialog",
+          "ui_element": "Confirm button",
+          "test_data": "",
+          "expected_result": "Account Plan status changes to Approved, a success toast message 'Account Plan approved successfully' is displayed, and the user is returned to the Approve Account Plan work area"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the approved status in the search results",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Approve Account Plan > Search",
+          "ui_element": "Status column in results grid",
+          "test_data": "Account Name: ACME Corp",
+          "expected_result": "The status for ACME Corp now shows 'Approved'"
+        }
+      ],
+      "expected_final_outcome": "The pending Account Plan for the selected sales account is successfully approved, status is updated to Approved, and appropriate confirmation messages are displayed",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Sales > Manage Sales Accounts > Approve Account Plan",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Accounts > Approve Account Plan"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Prospect and Convert to Customer",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sales Manager role with access to Sales > Manage Sales Accounts > Manage Customers and Prospects",
+        "Oracle Fusion Cloud environment is up and reachable"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test.user@company.com; Password: TestPassword123!",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Customers and Prospects",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Customers and Prospects",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The Manage Customers and Prospects page is displayed with the list of existing customers/prospects"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to start a new prospect record",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Customers and Prospects",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "The Create Prospect dialog/form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required prospect details and save",
+          "navigation_path": "Create Prospect Dialog",
+          "ui_element": "Customer Name field, Type dropdown, Primary Contact field, Email field, Phone field, Save button",
+          "test_data": "Customer Name: Acme Prospect; Type: Prospect; Primary Contact: John Doe; Email: john.doe@acme.com; Phone: 555-0100",
+          "expected_result": "Prospect record is saved and appears in the list with Status = Prospect"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the newly created prospect appears in the grid",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Customers and Prospects",
+          "ui_element": "Prospects grid row for \"Acme Prospect\"",
+          "test_data": "",
+          "expected_result": "Row shows Customer Name = Acme Prospect and Status = Prospect"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the prospect row and click Convert to Customer",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Customers and Prospects",
+          "ui_element": "Checkbox for row selection, Convert to Customer button",
+          "test_data": "",
+          "expected_result": "Convert to Customer dialog opens"
+        },
+        {
+          "step_no": 7,
+          "action": "In the conversion dialog, select Customer Type and confirm conversion",
+          "navigation_path": "Convert to Customer Dialog",
+          "ui_element": "Customer Type dropdown, Confirm button",
+          "test_data": "Customer Type: Business",
+          "expected_result": "Conversion is processed and the record status updates to Customer"
+        },
+        {
+          "step_no": 8,
+          "action": "Refresh the list and verify the status change",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Customers and Prospects",
+          "ui_element": "Refresh button, Prospects grid",
+          "test_data": "",
+          "expected_result": "Row for Acme Prospect now shows Status = Customer and displays Business Customer Type"
+        }
+      ],
+      "expected_final_outcome": "A new prospect is created successfully and then converted to a Business customer; the final record reflects correct customer details and status in the Manage Customers and Prospects page",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Sales > Manage Sales Accounts > Manage Customers and Prospects",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Accounts > Manage Customers and Prospects"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Update Contact Phone Number for Existing Sales Account",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sales Rep role and can access Sales functional area",
+        "Existing sales account named 'Acme Corp' with at least one contact (e.g., John Doe)"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and log in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "sales_user / Password123!",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Contacts",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Contacts",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Contacts page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the sales account",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Contacts",
+          "ui_element": "Search box",
+          "test_data": "Acme Corp",
+          "expected_result": "Account list filters to show 'Acme Corp'"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the account row",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Contacts",
+          "ui_element": "Account row (Acme Corp)",
+          "test_data": "",
+          "expected_result": "Account Details panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Open the Contacts tab for the account",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Contacts",
+          "ui_element": "Contacts tab",
+          "test_data": "",
+          "expected_result": "List of contacts associated with Acme Corp is shown"
+        },
+        {
+          "step_no": 6,
+          "action": "Open the contact record for 'John Doe'",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Contacts",
+          "ui_element": "Contact name link (John Doe)",
+          "test_data": "",
+          "expected_result": "Contact Detail page for John Doe opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Edit the Phone Number field",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Contacts",
+          "ui_element": "Phone Number field",
+          "test_data": "555-123-4567",
+          "expected_result": "Phone Number field displays the new value"
+        },
+        {
+          "step_no": 8,
+          "action": "Save the contact record",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Contacts",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Success message 'Contact updated successfully' appears and changes are persisted"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the updated phone number",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Contacts",
+          "ui_element": "Contact Detail view",
+          "test_data": "",
+          "expected_result": "Phone Number displayed as 555-123-4567"
+        }
+      ],
+      "expected_final_outcome": "Contact information for John Doe is updated with the new phone number and the change is reflected in the Manage Contacts view",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Sales > Manage Sales Accounts > Manage Contacts",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Accounts > Manage Contacts"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Verify New Sales Competitor",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sales Manager role with access to Manage Sales Accounts",
+        "No existing competitor named 'Acme Corp' in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test.user@company.com, Password: CorrectPassword123",
+          "expected_result": "User successfully logs in and is redirected to the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Sales Competitors",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Sales Competitors",
+          "ui_element": "Navigator menu items",
+          "test_data": "N/A",
+          "expected_result": "Manage Sales Competitors page loads displaying the list of existing competitors"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to add a new competitor",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Sales Competitors",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "N/A",
+          "expected_result": "New Competitor entry form is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required competitor details",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Sales Competitors > Create Competitor",
+          "ui_element": "Competitor Name field, Competitor Type dropdown, Status dropdown, Comments text area",
+          "test_data": "Competitor Name: Acme Corp, Competitor Type: Direct, Status: Active, Comments: Test competitor entry",
+          "expected_result": "All entered values are accepted and displayed correctly in the form fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new competitor record",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Sales Competitors > Create Competitor",
+          "ui_element": "Save button",
+          "test_data": "N/A",
+          "expected_result": "Competitor is saved and the user returns to the competitor list with a success message"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created competitor to verify its existence",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Sales Competitors",
+          "ui_element": "Search field, Search button",
+          "test_data": "Acme Corp",
+          "expected_result": "The competitor 'Acme Corp' appears in the search results with the correct Type (Direct) and Status (Active)"
+        },
+        {
+          "step_no": 7,
+          "action": "Logout from the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User profile icon, Sign Out option",
+          "test_data": "N/A",
+          "expected_result": "User is logged out and redirected to the login page"
+        }
+      ],
+      "expected_final_outcome": "A new sales competitor named 'Acme Corp' is successfully created, saved, and visible in the Manage Sales Competitors list, confirming that the competitor creation process works as expected.",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Sales > Manage Sales Accounts > Manage Sales Competitors",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Accounts > Manage Sales Competitors"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Sales Reference for Existing Sales Account",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sales Manager role with access to Manage Sales Accounts",
+        "Existing Sales Account named \"Test Account\" is present in the system",
+        "Test data: Reference Type = \"Customer\", Reference Name = \"Acme Corp\", Phone = \"555-1234\", Email = \"contact@acme.com\""
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test.user@company.com, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Sales References",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Sales References",
+          "ui_element": "Manage Sales References link",
+          "test_data": "",
+          "expected_result": "Manage Sales References landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the existing Sales Account",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Sales References > Search",
+          "ui_element": "Search field, Search button",
+          "test_data": "Account Name: Test Account",
+          "expected_result": "The list shows the Sales Account \"Test Account\""
+        },
+        {
+          "step_no": 4,
+          "action": "Select the Sales Account row and click \"New\" to create a reference",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Sales References > Results",
+          "ui_element": "Checkbox next to Test Account, New button",
+          "test_data": "",
+          "expected_result": "New Sales Reference entry form opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter mandatory reference details and save",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Sales References > New Reference",
+          "ui_element": "Reference Type dropdown, Reference Name field, Phone field, Email field, Save button",
+          "test_data": "Reference Type: Customer, Reference Name: Acme Corp, Phone: 555-1234, Email: contact@acme.com",
+          "expected_result": "System validates the input and displays a success toast message \"Sales Reference created successfully\""
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the newly created reference appears in the reference list",
+          "navigation_path": "Navigator > Sales > Manage Sales Accounts > Manage Sales References > Search Results",
+          "ui_element": "Reference list grid",
+          "test_data": "",
+          "expected_result": "A row with Reference Name \"Acme Corp\" and Reference Type \"Customer\" is present"
+        }
+      ],
+      "expected_final_outcome": "The new Sales Reference is successfully created, saved, and visible in the Manage Sales References list for the selected Sales Account",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Sales > Manage Sales Accounts > Manage Sales References",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Accounts > Manage Sales References"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Configure Sales Planning & Forecasting Settings",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sales Manager role with permission to Manage Configuration for Sales Planning & Forecasting",
+        "Oracle Fusion Cloud environment is up and accessible (e.g., Test or Production)",
+        "All required master data (e.g., Sales Organizations, Forecast Models) is already loaded"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud using valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: sales_manager@test.com, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Manage Configuration for Sales Planning & Forecasting page",
+          "navigation_path": "Navigator > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting",
+          "ui_element": "Navigation menu items",
+          "test_data": "",
+          "expected_result": "The 'Manage Configuration for Sales Planning & Forecasting' landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the target Sales Organization",
+          "navigation_path": "Navigator > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting > Organization Selector",
+          "ui_element": "Organization dropdown list",
+          "test_data": "Organization: North America Sales",
+          "expected_result": "The selected organization is reflected in the header and all subsequent configuration fields are scoped to this organization"
+        },
+        {
+          "step_no": 4,
+          "action": "Set the Forecast Method to 'Weighted Moving Average'",
+          "navigation_path": "Navigator > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting > Forecast Method Section",
+          "ui_element": "Forecast Method dropdown",
+          "test_data": "Weighted Moving Average",
+          "expected_result": "The dropdown shows 'Weighted Moving Average' as the selected value"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter the Forecast Horizon (in months)",
+          "navigation_path": "Navigator > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting > Forecast Settings",
+          "ui_element": "Forecast Horizon input field",
+          "test_data": "12",
+          "expected_result": "The input field accepts the value and displays '12'"
+        },
+        {
+          "step_no": 6,
+          "action": "Enable Sales Planning by checking the 'Allow Sales Planning' checkbox",
+          "navigation_path": "Navigator > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting > Planning Options",
+          "ui_element": "Allow Sales Planning checkbox",
+          "test_data": "Checked",
+          "expected_result": "Checkbox is marked and the Planning Options section becomes active"
+        },
+        {
+          "step_no": 7,
+          "action": "Define the Planning Cycle start date",
+          "navigation_path": "Navigator > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting > Planning Cycle",
+          "ui_element": "Start Date calendar picker",
+          "test_data": "2024-10-01",
+          "expected_result": "The selected date is displayed in the Start Date field"
+        },
+        {
+          "step_no": 8,
+          "action": "Click the 'Save' button to persist configuration",
+          "navigation_path": "Navigator > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting > Page Toolbar",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "A confirmation toast appears stating 'Configuration saved successfully' and the page returns to view mode"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify that the saved settings are retained after a page refresh",
+          "navigation_path": "Refresh browser or navigate away then return to Navigator > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting",
+          "ui_element": "All configuration fields",
+          "test_data": "",
+          "expected_result": "Forecast Method = Weighted Moving Average, Forecast Horizon = 12, Allow Sales Planning = checked, Planning Cycle Start Date = 2024-10-01"
+        }
+      ],
+      "expected_final_outcome": "Sales Planning & Forecasting configuration is successfully created and persisted for the selected sales organization, enabling downstream forecasting and planning processes",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Assign Sales System Access to New User",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User 'john.doe' exists in Oracle Fusion HCM with employee status 'Active'",
+        "Tester has Role: System Administrator and access to Sales Management"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username=admin_user, Password=Admin#1234",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Sales System/User Access",
+          "navigation_path": "Navigator > Sales Management > Manage Sales Operations > Manage Sales System/User Access",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Manage Sales System/User Access' page is displayed with a list of existing user accesses"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Add User Access' button",
+          "navigation_path": "Manage Sales System/User Access",
+          "ui_element": "Add User Access button",
+          "test_data": "",
+          "expected_result": "A modal dialog titled 'Create User Access' opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Search for the user and select",
+          "navigation_path": "Create User Access dialog",
+          "ui_element": "User Search field, Search button, Result list",
+          "test_data": "User Name = john.doe",
+          "expected_result": "User 'john.doe' appears in the search results and is selectable"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the user 'john.doe'",
+          "navigation_path": "Create User Access dialog",
+          "ui_element": "User result row, Select checkbox",
+          "test_data": "",
+          "expected_result": "User 'john.doe' is highlighted/checked for access assignment"
+        },
+        {
+          "step_no": 6,
+          "action": "Choose the Sales System and assign role",
+          "navigation_path": "Create User Access dialog",
+          "ui_element": "System dropdown, Role dropdown",
+          "test_data": "System = Sales, Role = Sales Representative",
+          "expected_result": "System field displays 'Sales' and Role field displays 'Sales Representative'"
+        },
+        {
+          "step_no": 7,
+          "action": "Set the Effective Date",
+          "navigation_path": "Create User Access dialog",
+          "ui_element": "Effective Date calendar picker",
+          "test_data": "Effective Date = today\u2019s date",
+          "expected_result": "Effective Date is populated with the chosen date"
+        },
+        {
+          "step_no": 8,
+          "action": "Click the 'Save' button",
+          "navigation_path": "Create User Access dialog",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "The dialog closes and a success toast message 'User access successfully created' appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the new access appears in the list",
+          "navigation_path": "Manage Sales System/User Access",
+          "ui_element": "User Access grid",
+          "test_data": "",
+          "expected_result": "A new row is present showing User = john.doe, System = Sales, Role = Sales Representative, Effective Date = today\u2019s date"
+        }
+      ],
+      "expected_final_outcome": "John Doe is granted Sales System access with the Sales Representative role, and the access is visible and active in the Manage Sales System/User Access page",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Sales > Manage Sales Operations > Manage Sales System/User Access",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Operations > Manage Sales System/User Access"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Activate Sales System Configuration",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the 'Sales Manager' role with access to Sales > Manage Sales Operations",
+        "Login credentials for a valid Fusion Cloud user",
+        "At least one active Sales Organization defined in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test.user@example.com; Password: ********",
+          "expected_result": "User is authenticated and redirected to the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select Manage Sales System Configurations",
+          "navigation_path": "Navigator > Sales > Manage Sales Operations > Manage Sales System Configurations",
+          "ui_element": "Navigator menu item 'Manage Sales System Configurations'",
+          "test_data": "",
+          "expected_result": "The 'Manage Sales System Configurations' page is displayed with a list of existing configurations"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new configuration",
+          "navigation_path": "Navigator > Sales > Manage Sales Operations > Manage Sales System Configurations",
+          "ui_element": "Create button (plus icon) in the toolbar",
+          "test_data": "",
+          "expected_result": "A new 'Create Sales System Configuration' dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter mandatory fields for the new configuration",
+          "navigation_path": "Create Sales System Configuration Dialog",
+          "ui_element": "Configuration Name field, Description field, Sales Organization drop\u2011down, Sales Channel drop\u2011down, Effective Date field",
+          "test_data": "Configuration Name: AutoTestConfig01; Description: Baseline test config; Sales Organization: NorthAmerica; Sales Channel: Direct; Effective Date: 01\u2011Jul\u20112026",
+          "expected_result": "All entered values are accepted and displayed correctly in the respective fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Set the configuration status to 'Active' and click 'Save and Close'",
+          "navigation_path": "Create Sales System Configuration Dialog",
+          "ui_element": "Status drop\u2011down, Save and Close button",
+          "test_data": "Status: Active",
+          "expected_result": "The dialog closes and a success toast message 'Sales System Configuration created successfully' appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created configuration in the list",
+          "navigation_path": "Navigator > Sales > Manage Sales Operations > Manage Sales System Configurations",
+          "ui_element": "Search filter box, Search button",
+          "test_data": "Search term: AutoTestConfig01",
+          "expected_result": "The configuration appears in the result set with Status = Active"
+        },
+        {
+          "step_no": 7,
+          "action": "Open the configuration record to verify details",
+          "navigation_path": "Navigator > Sales > Manage Sales Operations > Manage Sales System Configurations",
+          "ui_element": "Configuration row hyperlink (AutoTestConfig01)",
+          "test_data": "",
+          "expected_result": "The configuration detail page shows all entered data and the status as Active"
+        },
+        {
+          "step_no": 8,
+          "action": "Log out of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User icon (top right), Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and the login page is displayed"
+        }
+      ],
+      "expected_final_outcome": "A new Sales System Configuration named 'AutoTestConfig01' is created, saved, and visible as Active in the Manage Sales System Configurations list, confirming that the configuration process works end\u2011to\u2011end.",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Sales > Manage Sales Operations > Manage Sales System Configurations",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Operations > Manage Sales System Configurations"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Export Job and Verify Listing",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Sales Manager role",
+        "Export Job Type 'Standard Export' is defined in the system",
+        "Destination location 'Warehouse A' is set up"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "username: sales_mgr, password: ********",
+          "expected_result": "User is successfully logged in and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Export/Import Jobs",
+          "navigation_path": "Navigator > Sales > Manage Sales Operations > Manage Export/Import Jobs",
+          "ui_element": "Manage Export/Import Jobs link",
+          "test_data": "",
+          "expected_result": "Manage Export/Import Jobs landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button",
+          "navigation_path": "Navigator > Sales > Manage Sales Operations > Manage Export/Import Jobs > Create Export/Import Job",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create Export Job dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required job details",
+          "navigation_path": "Navigator > Sales > Manage Sales Operations > Manage Export/Import Jobs > Create Export/Import Job",
+          "ui_element": "Job Name field, Job Type dropdown, Destination field, Delivery Method dropdown, Start Date field",
+          "test_data": "Job Name: AUTO_EXPORT_001; Job Type: Standard Export; Destination: Warehouse A; Delivery Method: FTP; Start Date: today",
+          "expected_result": "All fields accept the input without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new Export Job",
+          "navigation_path": "Navigator > Sales > Manage Sales Operations > Manage Export/Import Jobs > Create Export/Import Job",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Job is saved and user returns to the Manage Export/Import Jobs list page"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the newly created job appears in the list",
+          "navigation_path": "Navigator > Sales > Manage Sales Operations > Manage Export/Import Jobs",
+          "ui_element": "Export Jobs table",
+          "test_data": "Search criteria: Job Name = AUTO_EXPORT_001",
+          "expected_result": "Record 'AUTO_EXPORT_001' appears with Status 'Pending' and correct details"
+        }
+      ],
+      "expected_final_outcome": "Export job is successfully created and visible in the Manage Export/Import Jobs list with correct details",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Sales > Manage Sales Operations > Manage Export/Import Jobs",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Operations > Manage Export/Import Jobs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Opportunity from Qualified Lead",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is logged into Oracle Fusion Cloud with a Sales role",
+        "A lead with status 'Qualified' exists (e.g., Lead ID: Lead001)"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field; Password field; Sign In button",
+          "test_data": "Username: sales_user, Password: ********",
+          "expected_result": "User is authenticated and the Fusion Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Select Manage Opportunities from the Navigator",
+          "navigation_path": "Navigator > Sales > Pursue Leads and Opportunities > Manage Opportunities",
+          "ui_element": "Manage Opportunities link",
+          "test_data": "",
+          "expected_result": "Opportunities work area opens displaying the list of existing opportunities"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to start a new opportunity",
+          "navigation_path": "Navigator > Sales > Pursue Leads and Opportunities > Manage Opportunities",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "New Opportunity page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required opportunity details",
+          "navigation_path": "Navigator > Sales > Pursue Leads and Opportunities > Manage Opportunities > Create Opportunity",
+          "ui_element": "Opportunity Name field; Primary Customer field; Estimated Revenue field; Close Date field; Sales Stage dropdown; Lead Source dropdown",
+          "test_data": "Opportunity Name: Test Opportunity 001; Primary Customer: ABC Corp; Estimated Revenue: 50000; Close Date: 2024-12-31; Sales Stage: Prospecting; Lead Source: Qualified Lead",
+          "expected_result": "All entered values are accepted without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Associate the qualified lead to the opportunity",
+          "navigation_path": "Navigator > Sales > Pursue Leads and Opportunities > Manage Opportunities > Create Opportunity > Lead Association",
+          "ui_element": "Associate Lead button; Search box; Lead result list; Select checkbox; OK button",
+          "test_data": "Lead ID: Lead001",
+          "expected_result": "Lead001 appears in the Lead Association section as linked to the opportunity"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the Save button to create the opportunity",
+          "navigation_path": "Navigator > Sales > Pursue Leads and Opportunities > Manage Opportunities > Create Opportunity",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Confirmation message 'Opportunity created successfully' is shown and the new opportunity appears in the list with Status 'Open'"
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the created opportunity and verify its details",
+          "navigation_path": "Navigator > Sales > Pursue Leads and Opportunities > Manage Opportunities",
+          "ui_element": "Search box; Opportunity Name link",
+          "test_data": "Opportunity Name: Test Opportunity 001",
+          "expected_result": "Opportunity detail page opens and displays all data entered in steps 4\u20115 correctly"
+        }
+      ],
+      "expected_final_outcome": "Opportunity is successfully created from the qualified lead with all entered details persisted, and it appears in the Manage Opportunities list with status 'Open'",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Sales > Pursue Leads and Opportunities > Manage Opportunities",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Manage Opportunities"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "kb_id": "0e1f9e9d-40b3-4b2b-889a-5aaf1832fe61",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-06-30T05:41:19.457485+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:19.457485+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "oapay",
+    "guide_title": "Using Global Payroll for Employees",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/index.html",
+    "chapters_ingested": 14,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "hcm",
+    "oapay",
+    "oracle_docs",
+    "payroll"
+  ],
+  "summary": {
+    "guide_title": "Using Global Payroll for Employees",
+    "product": "Payroll",
+    "pillar": "HCM",
+    "chapters_ingested": 14,
+    "topics_covered": "Payslips; Payment Methods; Payment Method Processing Order; Exception Payment Methods; Payroll Relationship Switcher; Prenote Process; Year-End Documents; Document Delivery Preferences",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/index.html"
+  }
+}

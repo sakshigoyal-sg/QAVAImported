@@ -1,0 +1,158 @@
+{
+  "kb_id": "c653db67-82ee-49c7-992b-45f82eb74a70",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:20:08.643953+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:20:08.643977+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Target to Lead",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Target to Lead \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "define",
+    "l3_gap_closure",
+    "marketing",
+    "strategy,",
+    "target to lead"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure",
+    "module": "Target to Lead",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Strategy"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Enterprise Contact Strategy"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define High-Level Objectives and Initiatives and Establish Budgets"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Approve Campaigns and Budget Requests"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Establish Marketing Calendar"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Establish Marketing Measurement Criteria"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Plans"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Campaigns"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Partner Business Plans"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Plan and Source Marketing Collateral"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Save Marketing Measurement Criteria",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Marketing Manager role and appropriate security privileges",
+        "Oracle Fusion Cloud environment is up and accessible",
+        "At least one Marketing Campaign is already defined in the system",
+        "Budget for the campaign has been approved and is active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log into Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: marketing_mgr, password: ********",
+          "expected_result": "User is authenticated and redirected to the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Marketing Measurement Criteria screen",
+          "navigation_path": "Navigator > Marketing > Define Marketing Strategy, Plan and Budget > Establish Marketing Measurement Criteria",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Establish Marketing Measurement Criteria' page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new measurement criteria record",
+          "navigation_path": "Navigator > Marketing > Define Marketing Strategy, Plan and Budget > Establish Marketing Measurement Criteria",
+          "ui_element": "Create button (icon with plus sign)",
+          "test_data": "",
+          "expected_result": "The 'Create Measurement Criteria' dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter measurement details",
+          "navigation_path": "Navigator > Marketing > Define Marketing Strategy, Plan and Budget > Establish Marketing Measurement Criteria > Create Measurement Criteria dialog",
+          "ui_element": "Measurement Name field, Description field, KPI dropdown, Target Value field, Effective Date picker",
+          "test_data": "Measurement Name: 'Lead Conversion Rate', Description: 'Percentage of leads converted to opportunities', KPI: 'Lead to Opportunity Conversion', Target Value: '15', Effective Date: '01\u2011Jul\u20112026'",
+          "expected_result": "All entered values are accepted and displayed in their respective fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new measurement criteria",
+          "navigation_path": "Navigator > Marketing > Define Marketing Strategy, Plan and Budget > Establish Marketing Measurement Criteria > Create Measurement Criteria dialog",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "A confirmation toast 'Measurement Criteria saved successfully' appears and the dialog closes"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the newly created measurement criteria appears in the list",
+          "navigation_path": "Navigator > Marketing > Define Marketing Strategy, Plan and Budget > Establish Marketing Measurement Criteria",
+          "ui_element": "Measurement Criteria list grid",
+          "test_data": "",
+          "expected_result": "A row with Measurement Name 'Lead Conversion Rate' is visible with correct KPI and Target Value"
+        }
+      ],
+      "expected_final_outcome": "The marketing measurement criteria is successfully created, saved, and listed, ready to be used for campaign performance tracking",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Establish Marketing Measurement Criteria",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Establish Marketing Measurement Criteria"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

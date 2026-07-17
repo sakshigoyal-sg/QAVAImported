@@ -1,0 +1,37 @@
+{
+  "kb_id": "82572bc2-b953-4f24-8ce4-ce3d133baee9",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:48:06.953205+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:48:06.953205+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Career Development",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faucd",
+    "guide_title": "Using Career Development",
+    "chapter_title": "How the Overall Score in a Best-Fit Analysis is Calculated",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/how-the-overall-score-in-a-best-fit-analysis-is-calculated.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "career development",
+    "chapter",
+    "faucd",
+    "hcm",
+    "individual score",
+    "oracle_docs",
+    "selected profile",
+    "target profile"
+  ],
+  "content": "Oracle HCM \u2014 Career Development: Using Career Development. Chapter: How the Overall Score in a Best-Fit Analysis is Calculated. Sections: Selected Profile, Target Profile, Individual Score, Overall Score Calculation Rule. The Best-Fit feature calculates the overall score for a target profile using an algorithm rule. The overall score appears in the Overall Fit column in the results section on the Find Best Fit page. The algorithm for the best-fit analysis is automatically processed by the application. The following image shows the best-fit algorithm\nrule. Selected Profile The selected profile for which you want to find the\nprofile that is the best-fit is source profile. Target Profile The target profile is the profile for which the overall\nscore is calculated. The application compares the content items of the target profile\nwith those of the source profile. Individual Score The individual score is the number assigned to each matching content\nitem of the content\ntypes for which you specify the priority or importance. The\nindividual score calculation algorithm depends on the best-fit analysis\ntype. Overall Score Calculation Rule The overall score is the total of all individual\nscores of all matching content items. If the total of all individual\nscores includes decimals, then the application rounds off the total\nscore to derive the overall score. The application rounds down the\nscore if the decimal digit is less than 5. However, it increases the\nscore by 1 if the decimal digit is 5 or more. Examples: If the total score is 56.4, the\noverall score is 56. If the total score is 56.7, the\noverall score is 57.",
+  "chapter_title": "How the Overall Score in a Best-Fit Analysis is Calculated",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/how-the-overall-score-in-a-best-fit-analysis-is-calculated.html",
+  "guide_title": "Using Career Development",
+  "product": "Career Development",
+  "pillar": "HCM"
+}

@@ -1,0 +1,267 @@
+{
+  "kb_id": "2345f37d",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:46:39.843288+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Order Management",
+    "area": "scm",
+    "feature_count": 46,
+    "module_count": 9
+  },
+  "summary": "Order Management 26C What's New: 46 features across 9 modules. 35 require opt-in/setup.",
+  "keywords": [
+    "Order Management",
+    "SCM",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Collaboration Messaging",
+    "Configurator",
+    "Customer Channel Management",
+    "Deductions and Settlement",
+    "Global Order Promising"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Collaboration Messaging",
+      "module": "Collaboration Messaging",
+      "severity": "Low",
+      "severity_justification": "6 features, 6 require opt-in.",
+      "impact_description": "6 new features in Collaboration Messaging.",
+      "affected_features": [
+        "Purge Expired Outbound and Inbound Message Files from the Oracle Content Repository",
+        "Redwood: Manage B2B Certificates",
+        "Redwood: Migrate B2B Location Codes to Customer B2B properties",
+        "Report Sales Order Import Errors",
+        "Streamline the Import and Export of Messaging Setup Data",
+        "Use Message Converter Service for Outbound Flows"
+      ],
+      "key_changes": [
+        "Purge Expired Outbound and Inbound Message Files from the Oracle Content Repository",
+        "Redwood: Manage B2B Certificates",
+        "Redwood: Migrate B2B Location Codes to Customer B2B properties",
+        "Report Sales Order Import Errors",
+        "Streamline the Import and Export of Messaging Setup Data",
+        "Use Message Converter Service for Outbound Flows"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Configurator",
+      "module": "Configurator",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Configurator.",
+      "affected_features": [
+        "Redwood: Manage Configurator Rules in Commercial Change Orders",
+        "Redwood: Use Transactional Item Attributes in Configurator Rules"
+      ],
+      "key_changes": [
+        "Redwood: Manage Configurator Rules in Commercial Change Orders",
+        "Redwood: Use Transactional Item Attributes in Configurator Rules"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Customer Channel Management",
+      "module": "Customer Channel Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Customer Channel Management.",
+      "affected_features": [
+        "Redwood: Configure Custom Qualifiers in Customer Program Eligibility Rules when Interfacing Invoiced Sales Orders"
+      ],
+      "key_changes": [
+        "Redwood: Configure Custom Qualifiers in Customer Program Eligibility Rules when Interfacing Invoiced Sales Orders"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Deductions and Settlement",
+      "module": "Deductions and Settlement",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Deductions and Settlement.",
+      "affected_features": [
+        "AI Agent: Claim Settlement Assistant"
+      ],
+      "key_changes": [
+        "AI Agent: Claim Settlement Assistant"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Global Order Promising",
+      "module": "Global Order Promising",
+      "severity": "High",
+      "severity_justification": "5 features, 2 require opt-in.",
+      "impact_description": "5 new features in Global Order Promising.",
+      "affected_features": [
+        "Redwood: Diagnose Scheduling Delays for Configure-to-Order, Allocated, and Source-Promised Items",
+        "Schedule PTO Kits at Any Level of a PTO Model's Configuration",
+        "Generate Bills of Resources Incrementally for New Assembly Items",
+        "Redwood: Deep Links to Planning Pages and Visualizations with Context",
+        "Redwood: Manage Order Promising Demands from External Source Systems"
+      ],
+      "key_changes": [
+        "Redwood: Diagnose Scheduling Delays for Configure-to-Order, Allocated, and Source-Promised Items",
+        "Schedule PTO Kits at Any Level of a PTO Model's Configuration",
+        "Generate Bills of Resources Incrementally for New Assembly Items",
+        "Redwood: Deep Links to Planning Pages and Visualizations with Context",
+        "Redwood: Manage Order Promising Demands from External Source Systems"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Order Management",
+      "module": "Order Management",
+      "severity": "High",
+      "severity_justification": "13 features, 10 require opt-in.",
+      "impact_description": "13 new features in Order Management.",
+      "affected_features": [
+        "AI Agent: Order Exception Assistant Enhancements",
+        "AI Agent: Purchase Order to Sales Order Converter via email",
+        "AI Agentic App: Sales Order Command Center",
+        "Redwood: Asset Picker to Add Assets to be Covered",
+        "Redwood: Attach Subscription or Coverage Line to Existing Subscription",
+        "Redwood: Manage Business Event Trigger Points",
+        "Redwood: Manage External Interface Web Service Details",
+        "Redwood: Manage Hold Definitions",
+        "Redwood: Manage Pick-to-Order Configured Items\u00a0with Kits on Sales Orders",
+        "Redwood: Search Attributes and Filters for Project Details"
+      ],
+      "key_changes": [
+        "AI Agent: Order Exception Assistant Enhancements",
+        "AI Agent: Purchase Order to Sales Order Converter via email",
+        "AI Agentic App: Sales Order Command Center",
+        "Redwood: Asset Picker to Add Assets to be Covered",
+        "Redwood: Attach Subscription or Coverage Line to Existing Subscription",
+        "Redwood: Manage Business Event Trigger Points",
+        "Redwood: Manage External Interface Web Service Details",
+        "Redwood: Manage Hold Definitions",
+        "Redwood: Manage Pick-to-Order Configured Items\u00a0with Kits on Sales Orders",
+        "Redwood: Search Attributes and Filters for Project Details",
+        "Redwood: Use the Transaction Console to Manage Approval Rules for Sales Orders",
+        "AI Agent: Sales Order Correction Assistant",
+        "Send Import Errors and Statuses from Order Management to Collaboration Messaging"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 10
+    },
+    {
+      "module_name": "Pricing",
+      "module": "Pricing",
+      "severity": "Low",
+      "severity_justification": "14 features, 12 require opt-in.",
+      "impact_description": "14 new features in Pricing.",
+      "affected_features": [
+        "AI Agent: Price Administration Assistant",
+        "Redwood: Add Pricing Matrix to Shipping Charges",
+        "Redwood: Automate How You Generate Price Books",
+        "Redwood: Create and Manage Price Elements",
+        "Redwood: Create and Manage Pricing Bases",
+        "Redwood: Create and Manage Pricing Charge Definitions",
+        "Redwood: Create and Manage Pricing Process Assignments",
+        "Redwood: Customer Strategies, Segments, and Profiles",
+        "Redwood: Generate Price Books That Have Coverages and Promotions",
+        "Redwood: Manage Shipping Charge Lists"
+      ],
+      "key_changes": [
+        "AI Agent: Price Administration Assistant",
+        "Redwood: Add Pricing Matrix to Shipping Charges",
+        "Redwood: Automate How You Generate Price Books",
+        "Redwood: Create and Manage Price Elements",
+        "Redwood: Create and Manage Pricing Bases",
+        "Redwood: Create and Manage Pricing Charge Definitions",
+        "Redwood: Create and Manage Pricing Process Assignments",
+        "Redwood: Customer Strategies, Segments, and Profiles",
+        "Redwood: Generate Price Books That Have Coverages and Promotions",
+        "Redwood: Manage Shipping Charge Lists",
+        "Redwood: Use More Ways to Set Up Shipping Charges",
+        "Redwood: Use Price Books to Price Coverages and Promotions",
+        "Redwood: Do More Actions on Cost Lists",
+        "Support More Pricing Entities in Pricing Formulas"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 12
+    },
+    {
+      "module_name": "Supplier Channel Management",
+      "module": "Supplier Channel Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Supplier Channel Management.",
+      "affected_features": [
+        "Redwood: Manage Supplier Claims",
+        "Redwood: View Program Checkbook for Supplier Rebate and Supplier Ship and Debit Programs"
+      ],
+      "key_changes": [
+        "Redwood: Manage Supplier Claims",
+        "Redwood: View Program Checkbook for Supplier Rebate and Supplier Ship and Debit Programs"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Create Transfer Orders with Header Level Descriptive Flexfields",
+        "Create Work Orders with Find Numbers for Substituted Components"
+      ],
+      "key_changes": [
+        "Create Transfer Orders with Header Level Descriptive Flexfields",
+        "Create Work Orders with Find Numbers for Substituted Components"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Collaboration Messaging",
+    "Configurator",
+    "Customer Channel Management",
+    "Deductions and Settlement",
+    "Global Order Promising",
+    "Order Management",
+    "Pricing",
+    "Supplier Channel Management",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Collaboration Messaging changes and run regression tests.",
+    "Review Configurator changes and run regression tests.",
+    "Review Customer Channel Management changes and run regression tests.",
+    "Review Deductions and Settlement changes and run regression tests.",
+    "Review Global Order Promising changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Order Management 26C delivers 46 new features and enhancements across 9 functional areas. AI-driven features: 9. Features requiring opt-in or setup: 35.",
+  "ai_capabilities": [
+    "AI Agent: Claim Settlement Assistant",
+    "AI Agent: Order Exception Assistant Enhancements",
+    "AI Agent: Purchase Order to Sales Order Converter via email",
+    "AI Agentic App: Sales Order Command Center",
+    "Redwood: Manage External Interface Web Service Details",
+    "Redwood: Search Attributes and Filters for Project Details",
+    "AI Agent: Sales Order Correction Assistant",
+    "AI Agent: Price Administration Assistant",
+    "Redwood: Manage Supplier Claims"
+  ]
+}

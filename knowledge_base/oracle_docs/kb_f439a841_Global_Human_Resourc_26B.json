@@ -1,0 +1,37 @@
+{
+  "kb_id": "f439a841-1b37-4527-9a21-03b286b7a8e1",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:05.287113+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:05.287113+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Human Resources",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fawhr",
+    "guide_title": "Using Global Human Resources",
+    "chapter_title": "Overview of Using Global Human Resources",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/overview-of-using-global-human-resources.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "create and maintain person records",
+    "fawhr",
+    "global human resources",
+    "hcm",
+    "hire and manage your workforce",
+    "oracle_docs",
+    "set up workforce structures"
+  ],
+  "content": "Oracle HCM \u2014 Global Human Resources: Using Global Human Resources. Chapter: Overview of Using Global Human Resources. Sections: Set Up Workforce Structures, Create and Maintain Person Records, Hire and Manage Your Workforce, Analyze Workforce Deployment. This overview outlines the tasks you can\ndo through the workforce deployment cycle, from setting up workforce\nstructures, creating and maintaining person records, hiring and managing\nyour workforce to analyzing the workforce deployment. Set Up Workforce Structures You set up basic workforce structures such\nas divisions, departments, jobs, positions, and grades to manage your\nworkforce. You can revise the initial setup of your enterprise if\nyou want to add more workforce structures to your enterprise. Create and Maintain Person Records If you're an HR specialist, you can create\nperson records, maintain user accounts, and hire people. Managers\ncan manage their teams, promote, transfer, and terminate their direct\nreports. As a worker, you can manage your personal information, give\nfeedback to coworkers, and report time off. Hire and Manage Your Workforce You can get new hires onboard, manage their\nemployment cycle within the enterprise, associate employment contracts\nwith assignments, and award compensation. Analyze Workforce Deployment You can view statistical and employment-related\ninformation for your workforce and generate reports in OTBI and deliver\nthe reports using dashboards, Infolets, or email.",
+  "chapter_title": "Overview of Using Global Human Resources",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/overview-of-using-global-human-resources.html",
+  "guide_title": "Using Global Human Resources",
+  "product": "Global Human Resources",
+  "pillar": "HCM"
+}

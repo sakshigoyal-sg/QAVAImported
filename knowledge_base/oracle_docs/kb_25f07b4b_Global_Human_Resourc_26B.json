@@ -1,0 +1,34 @@
+{
+  "kb_id": "25f07b4b-2426-4701-a372-230690a5f9d1",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:15.401881+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:15.401881+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Human Resources",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fawhr",
+    "guide_title": "Using Global Human Resources",
+    "chapter_title": "How can I notify users of their user names and passwords?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/how-can-i-notify-users-of-their-user-names-and-passwords.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fawhr",
+    "global human resources",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Global Human Resources: Using Global Human Resources. Chapter: How can I notify users of their user names and passwords?. Sections: . You can run the Send User Name and Password Email Notifications process in the Scheduled Processes work area. For users for whom you haven't so far requested an email, this process sends out user names and reset-password links. The email goes to the work email of the user or the user's line manager. You can send the user name and password once only to any user. A notification template for this event must exist and be enabled.",
+  "chapter_title": "How can I notify users of their user names and passwords?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/how-can-i-notify-users-of-their-user-names-and-passwords.html",
+  "guide_title": "Using Global Human Resources",
+  "product": "Global Human Resources",
+  "pillar": "HCM"
+}

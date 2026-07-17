@@ -1,0 +1,155 @@
+{
+  "kb_id": "f7d65590",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:46:40.314210+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Product Lifecycle Management",
+    "area": "scm",
+    "feature_count": 31,
+    "module_count": 4
+  },
+  "summary": "Product Lifecycle Management 25C What's New: 31 features across 4 modules. 21 require opt-in/setup.",
+  "keywords": [
+    "Product Lifecycle Management",
+    "SCM",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Product Development & Product Hub Common",
+    "Product Management",
+    "Quality Management",
+    "Sustainability"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Product Development & Product Hub Common",
+      "module": "Product Development & Product Hub Common",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Product Development & Product Hub Common.",
+      "affected_features": [
+        "Increase Productivity Using Generative AI Capabilities"
+      ],
+      "key_changes": [
+        "Increase Productivity Using Generative AI Capabilities"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Product Management",
+      "module": "Product Management",
+      "severity": "High",
+      "severity_justification": "26 features, 18 require opt-in.",
+      "impact_description": "26 new features in Product Management.",
+      "affected_features": [
+        "AI Agent: Manufacturer Onboarding and Risk Assessment Advisor",
+        "AI Agent: Master Data Governance Standards Advisor",
+        "AI Agent: Product Regulatory and Compliance Advisor",
+        "AI Agent: Workflow Policy Advisor",
+        "Redwood: Compare Item Structures",
+        "Redwood: Create Change Approval Summary Using Generative AI",
+        "Redwood: Create and Edit Documents Using the Redwood User Experience",
+        "Redwood: Create and Edit Items",
+        "Redwood: Create and Edit Manufacturer Parts",
+        "Redwood: Create and Edit Workflows"
+      ],
+      "key_changes": [
+        "AI Agent: Manufacturer Onboarding and Risk Assessment Advisor",
+        "AI Agent: Master Data Governance Standards Advisor",
+        "AI Agent: Product Regulatory and Compliance Advisor",
+        "AI Agent: Workflow Policy Advisor",
+        "Redwood: Compare Item Structures",
+        "Redwood: Create Change Approval Summary Using Generative AI",
+        "Redwood: Create and Edit Documents Using the Redwood User Experience",
+        "Redwood: Create and Edit Items",
+        "Redwood: Create and Edit Manufacturer Parts",
+        "Redwood: Create and Edit Workflows",
+        "Redwood: Mass Assign Items Using Guided Tasks",
+        "Redwood: Perform Mass Replacement of an Approver or Assignee Using a Guided Task",
+        "Redwood: Quality Workflow Summary using Generative AI",
+        "Redwood: Refine Search Using Match Item Number and Additional Filter Operators",
+        "Redwood: Secure Items Using Access Control Lists",
+        "Redwood: Use Redwood-Style Approval and FYI Notifications for Innovation Management",
+        "Redwood: Use Redwood-Style Approval and FYI Notifications for Quality Management",
+        "Redwood: Use Redwood-Style Definition Required Notifications",
+        "Redwood: Accelerate Structure Building and Editing",
+        "Redwood: Compare Items",
+        "Redwood: Leverage the Improved Product Management Navigator",
+        "Redwood: Transform Data Using Functions in Publication Maps",
+        "Redwood: Transition from Product Development and Product Information Management to Product Management",
+        "Redwood: View Revision-Specific Values for Item in Pending Revisions",
+        "Selected Product Management Bug Fixes in This Update",
+        "Update Predefined Healthcare Attribute Groups and Attributes"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 18
+    },
+    {
+      "module_name": "Quality Management",
+      "module": "Quality Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Quality Management.",
+      "affected_features": [
+        "AI Agent: Quality Inspection Standards Advisor",
+        "Redwood: Define Additional Fields for Data Entry while Performing an Inspection"
+      ],
+      "key_changes": [
+        "AI Agent: Quality Inspection Standards Advisor",
+        "Redwood: Define Additional Fields for Data Entry while Performing an Inspection"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Sustainability",
+      "module": "Sustainability",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Sustainability.",
+      "affected_features": [
+        "Edit Activities in Bulk Using FBDI",
+        "Extend the Activities Dashboard with OTBI KPIs and Visualizations"
+      ],
+      "key_changes": [
+        "Edit Activities in Bulk Using FBDI",
+        "Extend the Activities Dashboard with OTBI KPIs and Visualizations"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Product Development & Product Hub Common",
+    "Product Management",
+    "Quality Management",
+    "Sustainability"
+  ],
+  "recommended_actions": [
+    "Review Product Development & Product Hub Common changes and run regression tests.",
+    "Review Product Management changes and run regression tests.",
+    "Review Quality Management changes and run regression tests.",
+    "Review Sustainability changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Product Lifecycle Management 25C delivers 31 new features and enhancements across 4 functional areas. AI-driven features: 8. Features requiring opt-in or setup: 21.",
+  "ai_capabilities": [
+    "Increase Productivity Using Generative AI Capabilities",
+    "AI Agent: Manufacturer Onboarding and Risk Assessment Advisor",
+    "AI Agent: Master Data Governance Standards Advisor",
+    "AI Agent: Product Regulatory and Compliance Advisor",
+    "AI Agent: Workflow Policy Advisor",
+    "Redwood: Create Change Approval Summary Using Generative AI",
+    "Redwood: Quality Workflow Summary using Generative AI",
+    "AI Agent: Quality Inspection Standards Advisor"
+  ]
+}

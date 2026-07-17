@@ -1,0 +1,34 @@
+{
+  "kb_id": "b5c1a2d8-a470-4d38-92f8-d6034ce19b0a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:42:56.733826+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:42:56.733826+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapim",
+    "guide_title": "Using Product Master Data Management",
+    "chapter_title": "Introduction to Product Management Work Area",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/introduction-to-product-management-work-area.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fapim",
+    "oracle_docs",
+    "product management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Product Management: Using Product Master Data Management. Chapter: Introduction to Product Management Work Area. Sections: . In Oracle Fusion Cloud Applications, the Product Management work area is part of the Product Management Cloud suite, which is a modern and intuitive interface designed to streamline product life cycle processes. It\u2019s primarily used by product managers and product data stewards to manage product-related information across the life cycle\u2014from ideation to release. Key Features of Product Management Work Area Create and manage product master data. Define and maintain product and item structures. Manage item categories and attributes. Manage item lifecycle states Define item relationships and configurations Assign items to categories Track product design documents, Bill of Materials (BOMs), and changes. Define and manage Change Orders (COs) and Change Requests (CRs). Route changes for approvals using workflows. Use smart search that provides intelligent keyword matching, comprehensive filters, and automatic suggestions for quick information retrieval Configure and save personalized search views to streamline frequent tasks Roles Required The availability of the features in the Product Management work area depends on your role and privileges. To access and manage the Product Management work area, you typically need roles such as: Product Manager Item Data Steward Product Data Hub Administrator Product Development Manager For information about the privileges, see the Security Reference for Product Management Guide. Key Tabs in the Product Management Work Area The Product Management work area that three main tabs: Product Management tab (that displays the Landing page by default) Navigator tab Search tab",
+  "chapter_title": "Introduction to Product Management Work Area",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/introduction-to-product-management-work-area.html",
+  "guide_title": "Using Product Master Data Management",
+  "product": "Product Management",
+  "pillar": "SCM"
+}

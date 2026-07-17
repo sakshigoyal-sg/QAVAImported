@@ -1,0 +1,974 @@
+{
+  "kb_id": "b76a4123-9e58-4ce5-a1e2-628d219aad01",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T02:40:22.463729+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T02:40:22.463770+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order to Cash",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Order to Cash \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "customers",
+    "fulfillment",
+    "l3_gap_closure",
+    "landed",
+    "manage",
+    "order",
+    "order to cash",
+    "returns",
+    "sales"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure",
+    "module": "Order to Cash",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Order Fulfillment > Manage Sales Orders > Process Sales Orders"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Order Fulfillment > Manage Returns > Authorize Return"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Order Fulfillment > Manage Returns > Analyze Return"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Order Fulfillment > Manage Customers > Define Customer Account"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Order Fulfillment > Manage Customers > Manage Receivables Customer Profile Class"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Order Fulfillment > Manage Customers > Manage Customers"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Order Fulfillment > Manage Customers > Manage Customer Data Uploads"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Order Fulfillment > Manage Customers > Manage Data Imports"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Order Fulfillment > Manage Landed Costs > Manage Landed Cost Estimates"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Order Fulfillment > Manage Landed Costs > Manage Actual Landed Costs"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Process a pending Sales Order to Processed status",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Sales Order with status 'Pending' exists in the system",
+        "User has role 'Order Fulfillment Manager' assigned",
+        "Test data: Sales Order #SO12345 with line items and inventory available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: order_mgr@example.com, Password: ******",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Sales Orders page",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Sales Orders > Process Sales Orders",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Sales Orders landing page is displayed with search criteria panel"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter Sales Order number in the Search field and execute search",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Sales Orders > Process Sales Orders",
+          "ui_element": "Search bar, Search button",
+          "test_data": "Sales Order #: SO12345",
+          "expected_result": "Search results list displays the Sales Order SO12345 with status 'Pending'"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the Sales Order row and click 'Open'",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Sales Orders > Process Sales Orders",
+          "ui_element": "Sales Order row, Open button",
+          "test_data": "",
+          "expected_result": "Sales Order detail page opens showing order lines"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify inventory availability for each line item",
+          "navigation_path": "Sales Order Detail > Line Items tab",
+          "ui_element": "Inventory Available column",
+          "test_data": "",
+          "expected_result": "Inventory Available = Yes for all line items"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Process' action button",
+          "navigation_path": "Sales Order Detail > Actions menu > Process",
+          "ui_element": "Process button in Actions menu",
+          "test_data": "",
+          "expected_result": "Process Order dialog appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Confirm processing by clicking 'OK' in the dialog",
+          "navigation_path": "Process Order dialog",
+          "ui_element": "OK button",
+          "test_data": "",
+          "expected_result": "System validates and updates order status"
+        },
+        {
+          "step_no": 8,
+          "action": "Validate that the Sales Order status changed to 'Processed'",
+          "navigation_path": "Sales Order Detail header",
+          "ui_element": "Status field",
+          "test_data": "",
+          "expected_result": "Status shows 'Processed'"
+        },
+        {
+          "step_no": 9,
+          "action": "Logout of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "Sign Out option",
+          "test_data": "",
+          "expected_result": "User is logged out and returned to login page"
+        }
+      ],
+      "expected_final_outcome": "The selected Sales Order moves from 'Pending' to 'Processed' status, indicating successful order processing and readiness for fulfillment.",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Order Fulfillment > Manage Sales Orders > Process Sales Orders",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Authorize Return - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Fusion Cloud credentials with Order Management role",
+        "A return order exists in status 'Pending Authorization' (Return #RET123456)"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "User Name field, Password field, Sign In button",
+          "test_data": "Username: order_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open Manage Returns work area",
+          "navigation_path": "Navigator > Order Management > Returns > Manage Returns",
+          "ui_element": "Navigator menu, Manage Returns link",
+          "test_data": "",
+          "expected_result": "Manage Returns page is displayed with search criteria section"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific return",
+          "navigation_path": "Navigator > Order Management > Returns > Manage Returns",
+          "ui_element": "Return Number field, Search button",
+          "test_data": "Return Number: RET123456",
+          "expected_result": "Return record appears in the results grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the return details",
+          "navigation_path": "Navigator > Order Management > Returns > Manage Returns > Results Grid",
+          "ui_element": "Return Number link (RET123456)",
+          "test_data": "",
+          "expected_result": "Return Detail page opens showing header information"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify current Return Status",
+          "navigation_path": "Return Detail > Summary",
+          "ui_element": "Return Status field",
+          "test_data": "",
+          "expected_result": "Return Status = 'Pending Authorization'"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the Authorize button",
+          "navigation_path": "Return Detail > Actions",
+          "ui_element": "Authorize button",
+          "test_data": "",
+          "expected_result": "Authorize Return dialog opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Provide authorization reason and confirm",
+          "navigation_path": "Return Detail > Authorize Return Dialog",
+          "ui_element": "Reason text box, OK button",
+          "test_data": "Reason: Customer returned item in original condition",
+          "expected_result": "Dialog closes and system processes the authorization"
+        },
+        {
+          "step_no": 8,
+          "action": "Save the return (if required)",
+          "navigation_path": "Return Detail > Actions",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Changes are persisted and a confirmation toast appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Validate Return Status after authorization",
+          "navigation_path": "Return Detail > Summary",
+          "ui_element": "Return Status field",
+          "test_data": "",
+          "expected_result": "Return Status = 'Authorized'"
+        }
+      ],
+      "expected_final_outcome": "The return is successfully authorized, status changes to 'Authorized', and no errors are displayed",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Order Fulfillment > Manage Returns > Authorize Return",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Returns > Authorize Return"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Analyze Return \u2013 Verify Return Analysis Details",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Order Fulfillment role with access to Manage Returns and Analyze Return tasks",
+        "A sales order has been fulfilled and a return (RMA) has been created with Return Number R123456",
+        "Return status is set to 'Approved' and contains items with known return reasons and quantities"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test_user, Password: ********",
+          "expected_result": "User is authenticated and the Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Returns work area",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Returns",
+          "ui_element": "Manage Returns link",
+          "test_data": "",
+          "expected_result": "Manage Returns work area opens with the search header displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific return record",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Returns > Search",
+          "ui_element": "Return Number search field, Search button",
+          "test_data": "Return Number: R123456",
+          "expected_result": "Return record R123456 appears in the result list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the Return details page",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Returns > Search Results",
+          "ui_element": "Return Number link in result row",
+          "test_data": "",
+          "expected_result": "Return details page for R123456 is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the Analyze Return task",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Returns > Return Details > Actions",
+          "ui_element": "Analyze Return button",
+          "test_data": "",
+          "expected_result": "Return Analysis page opens showing the analysis grid"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the analysis data matches expected values",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Returns > Return Analysis",
+          "ui_element": "Analysis Grid columns: Return Reason, Quantity, Status",
+          "test_data": "",
+          "expected_result": "Grid shows Return Reason = 'Damaged', Quantity = 5, Status = 'Approved' for the line items"
+        },
+        {
+          "step_no": 7,
+          "action": "Export the analysis data to CSV",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Returns > Return Analysis > Toolbar",
+          "ui_element": "Export button, CSV format option",
+          "test_data": "",
+          "expected_result": "CSV file is downloaded and contains the same rows and values displayed in the analysis grid"
+        }
+      ],
+      "expected_final_outcome": "Return analysis is displayed correctly with accurate data and can be exported, confirming that the Analyze Return functionality works as intended for a valid return record",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Order Fulfillment > Manage Returns > Analyze Return",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Returns > Analyze Return"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Customer Account - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the role 'Order Management Super User' and login credentials",
+        "Legal Entity 'US-001' is already defined in the system",
+        "Customer Type 'Business' is available in the drop\u2011down list"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field; Password field; Sign In button",
+          "test_data": "Username=order_user; Password=Pwd@1234",
+          "expected_result": "Login successful and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Define Customer Account screen",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Customers > Customers > Define Customer Account",
+          "ui_element": "Define Customer Account link",
+          "test_data": "",
+          "expected_result": "Define Customer Account landing page is displayed with a 'Create' button"
+        },
+        {
+          "step_no": 3,
+          "action": "Initiate creation of a new customer account",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Customers > Customers > Define Customer Account",
+          "ui_element": "Create button (green plus icon)",
+          "test_data": "",
+          "expected_result": "Customer Account creation form opens in edit mode"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter mandatory account details",
+          "navigation_path": "Define Customer Account > Create",
+          "ui_element": "Customer Name field; Legal Entity drop\u2011down; Customer Type drop\u2011down",
+          "test_data": "Customer Name=Acme Corp; Legal Entity=US-001; Customer Type=Business",
+          "expected_result": "Fields are populated with the provided values and no validation errors appear"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter primary contact information",
+          "navigation_path": "Define Customer Account > Create > Primary Contact Section",
+          "ui_element": "Primary Contact Name field; Primary Contact Phone field; Primary Contact Email field",
+          "test_data": "Contact Name=John Doe; Phone=555-1234; Email=john.doe@acme.com",
+          "expected_result": "Primary contact details are recorded without errors"
+        },
+        {
+          "step_no": 6,
+          "action": "Save the new customer account",
+          "navigation_path": "Define Customer Account > Create",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Success message 'Customer account created successfully.' is displayed and the form closes"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the newly created account appears in the customer list",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Customers > Customers > Find Customers",
+          "ui_element": "Search field; Result grid",
+          "test_data": "Search=Acme Corp",
+          "expected_result": "The customer account 'Acme Corp' is listed with correct Legal Entity and Customer Type"
+        }
+      ],
+      "expected_final_outcome": "A new customer account for Acme Corp is created successfully and is searchable in the customer list with all entered details correctly stored",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Order Fulfillment > Manage Customers > Define Customer Account",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Customers > Define Customer Account"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Assign Receivables Customer Profile Class",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Order Fulfillment functional security roles (e.g., Order Management, Receivables)",
+        "User is logged out of Oracle Fusion Cloud",
+        "At least one customer record (e.g., Acme Corp) exists in the system",
+        "The profile class code to be used (RC001) does not already exist"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid username and password, then click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: OFC_User, password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Receivables Customer Profile Class",
+          "navigation_path": "Navigator > Order Management > Receivables > Manage Receivables Customer Profile Class",
+          "ui_element": "Task List tile",
+          "test_data": "",
+          "expected_result": "The Manage Receivables Customer Profile Class page is displayed with a list of existing profile classes"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button",
+          "navigation_path": "Navigator > Order Management > Receivables > Manage Receivables Customer Profile Class",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "A Create Receivables Customer Profile Class dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter profile class details and save",
+          "navigation_path": "Create Receivables Customer Profile Class dialog",
+          "ui_element": "Profile Class Code field, Profile Class Description field, Credit Limit field, Save button",
+          "test_data": "Profile Class Code: RC001; Description: Preferred Customer; Credit Limit: 100000",
+          "expected_result": "The new profile class RC001 is saved and appears in the profile class list"
+        },
+        {
+          "step_no": 5,
+          "action": "Navigate to Manage Customers to locate an existing customer",
+          "navigation_path": "Navigator > Order Management > Receivables > Manage Customers",
+          "ui_element": "Search bar, Results grid",
+          "test_data": "Customer Name: Acme Corp",
+          "expected_result": "Customer Acme Corp appears in the results grid"
+        },
+        {
+          "step_no": 6,
+          "action": "Open the customer record and click Edit",
+          "navigation_path": "Navigator > Order Management > Receivables > Manage Customers",
+          "ui_element": "Customer record row, Edit button (pencil icon)",
+          "test_data": "",
+          "expected_result": "Customer Edit page for Acme Corp is displayed"
+        },
+        {
+          "step_no": 7,
+          "action": "Assign the newly created receivables customer profile class",
+          "navigation_path": "Customer Edit page",
+          "ui_element": "Profile Class dropdown list",
+          "test_data": "Select RC001 - Preferred Customer",
+          "expected_result": "RC001 is shown as the selected profile class"
+        },
+        {
+          "step_no": 8,
+          "action": "Save the customer record",
+          "navigation_path": "Customer Edit page",
+          "ui_element": "Save button (disk icon)",
+          "test_data": "",
+          "expected_result": "Customer Acme Corp is saved without errors and returns to the Manage Customers page"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify that the profile class assignment persisted",
+          "navigation_path": "Navigator > Order Management > Receivables > Manage Customers",
+          "ui_element": "Customer record row, Profile Class column",
+          "test_data": "",
+          "expected_result": "The Profile Class column for Acme Corp displays RC001 - Preferred Customer"
+        }
+      ],
+      "expected_final_outcome": "Receivables Customer Profile Class RC001 is successfully created and assigned to the selected customer, confirming that the Manage Receivables Customer Profile Class functionality works as intended",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Order Fulfillment > Manage Customers > Manage Receivables Customer Profile Class",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Customers > Manage Receivables Customer Profile Class"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Customer - Positive Scenario",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Order Management Super User role",
+        "No existing customer with same Customer Name"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid_user / valid_password",
+          "expected_result": "User successfully logged in and lands on Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Customers",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Customers",
+          "ui_element": "Manage Customers link",
+          "test_data": "",
+          "expected_result": "Manage Customers landing page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Create' button",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Customers > Create Customer",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create Customer page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter mandatory customer details",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Customers > Create Customer",
+          "ui_element": "Customer Name, Customer Type, Legal Entity, Primary Contact Email fields",
+          "test_data": "Acme Corp, Business, Acme Legal Entity, contact@acme.com",
+          "expected_result": "All entered data is accepted without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new customer record",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Customers > Create Customer",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Customer record is saved and a confirmation message 'Customer created successfully' appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created customer",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Customers",
+          "ui_element": "Search bar",
+          "test_data": "Acme Corp",
+          "expected_result": "Customer appears in the result list with status 'Active'"
+        }
+      ],
+      "expected_final_outcome": "New customer is successfully created, visible in Manage Customers list with Active status and can be used in subsequent Order to Cash processes",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Order Fulfillment > Manage Customers > Manage Customers",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Customers > Manage Customers"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Upload Valid Customer Data File",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Order Fulfillment Manager role assigned",
+        "Valid customer data CSV file (customer_data_valid.csv) prepared according to upload template",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Open browser and navigate to the Oracle Fusion Cloud login page",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "URL address bar",
+          "test_data": "https://<instance>.oraclecloud.com/fscmUI/",
+          "expected_result": "Login page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: order_fulfillment_mgr, Password: ********",
+          "expected_result": "User is authenticated and home page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the Navigator and select the Manage Customer Data Uploads page",
+          "navigation_path": "Navigator > Order Fulfillment > Customers > Manage Customer Data Uploads",
+          "ui_element": "Navigator icon, Order Fulfillment tile, Customers link, Manage Customer Data Uploads tile",
+          "test_data": "",
+          "expected_result": "Manage Customer Data Uploads landing page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the Create button to start a new upload",
+          "navigation_path": "Navigator > Order Fulfillment > Customers > Manage Customer Data Uploads > Create",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Upload dialog appears with file selection controls"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the Browse button and select the prepared CSV file",
+          "navigation_path": "Navigator > Order Fulfillment > Customers > Manage Customer Data Uploads > Upload Dialog",
+          "ui_element": "Browse button, File selection window",
+          "test_data": "customer_data_valid.csv",
+          "expected_result": "Selected file name is displayed in the file field"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the Validate button to run file validation",
+          "navigation_path": "Navigator > Order Fulfillment > Customers > Manage Customer Data Uploads > Upload Dialog",
+          "ui_element": "Validate button",
+          "test_data": "",
+          "expected_result": "Validation completes with a green checkmark and message \"Validation Successful\""
+        },
+        {
+          "step_no": 7,
+          "action": "Click the Process button to import the customer records",
+          "navigation_path": "Navigator > Order Fulfillment > Customers > Manage Customer Data Uploads > Upload Dialog",
+          "ui_element": "Process button",
+          "test_data": "",
+          "expected_result": "Processing starts and a progress bar shows; upon completion a success toast \"Upload Completed Successfully\" appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Close the upload dialog",
+          "navigation_path": "Navigator > Order Fulfillment > Customers > Manage Customer Data Uploads > Upload Dialog",
+          "ui_element": "Close (X) button",
+          "test_data": "",
+          "expected_result": "Dialog closes and user returns to the Manage Customer Data Uploads list page"
+        },
+        {
+          "step_no": 9,
+          "action": "Refresh the Uploads list and locate the newly uploaded file entry",
+          "navigation_path": "Navigator > Order Fulfillment > Customers > Manage Customer Data Uploads > List",
+          "ui_element": "Refresh button, Uploads table",
+          "test_data": "",
+          "expected_result": "New entry appears with Status = \"Completed\" and Record Count matching the CSV file"
+        },
+        {
+          "step_no": 10,
+          "action": "Open the newly uploaded entry and verify the summary details",
+          "navigation_path": "Navigator > Order Fulfillment > Customers > Manage Customer Data Uploads > List > <uploaded file row> > View Details",
+          "ui_element": "View Details link",
+          "test_data": "",
+          "expected_result": "Detail page shows no errors, total records processed, and a link to view the imported customer records"
+        }
+      ],
+      "expected_final_outcome": "Customer data file is uploaded, validated, and processed without errors; all customer records become available in the system",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Order Fulfillment > Manage Customers > Manage Customer Data Uploads",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Import New Customers via Manage Data Imports",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has System Administrator role in Oracle Fusion Cloud",
+        "Valid CSV file (customer_import.csv) prepared with required customer fields",
+        "Order Management functional and enabled in the Fusion environment"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: OFC_Admin, Password: ********",
+          "expected_result": "User is authenticated and redirected to the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Data Imports page",
+          "navigation_path": "Navigator > Order Management > Customers > Manage Data Imports",
+          "ui_element": "Manage Data Imports link in the navigation pane",
+          "test_data": "",
+          "expected_result": "Manage Data Imports page is displayed with toolbar options"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to start a new import",
+          "navigation_path": "Navigator > Order Management > Customers > Manage Data Imports",
+          "ui_element": "Create button (icon + label) on the toolbar",
+          "test_data": "",
+          "expected_result": "Create Import wizard opens in a dialog window"
+        },
+        {
+          "step_no": 4,
+          "action": "Select 'Customer' as the Import Type",
+          "navigation_path": "Create Import wizard > General",
+          "ui_element": "Import Type dropdown list",
+          "test_data": "Customer",
+          "expected_result": "Customer import type is selected and next step is enabled"
+        },
+        {
+          "step_no": 5,
+          "action": "Upload the CSV file containing new customer records",
+          "navigation_path": "Create Import wizard > File",
+          "ui_element": "Browse button and file name display field",
+          "test_data": "customer_import.csv (contains 2 new customers)",
+          "expected_result": "File is uploaded and its name appears in the file field"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify and adjust source-to-target field mappings if necessary",
+          "navigation_path": "Create Import wizard > Mapping",
+          "ui_element": "Field mapping grid with source column and target field columns",
+          "test_data": "Source columns: Customer Name, Email, Phone",
+          "expected_result": "All mandatory target fields are mapped correctly; no unmapped required fields"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the Validate button to validate the import data",
+          "navigation_path": "Create Import wizard > Mapping",
+          "ui_element": "Validate button on the toolbar",
+          "test_data": "",
+          "expected_result": "Validation completes successfully with a 'No errors found' message"
+        },
+        {
+          "step_no": 8,
+          "action": "Click the Submit button to execute the import",
+          "navigation_path": "Create Import wizard > Mapping",
+          "ui_element": "Submit button on the toolbar",
+          "test_data": "",
+          "expected_result": "Import job is submitted and appears in the Import History list with status 'Processing'"
+        },
+        {
+          "step_no": 9,
+          "action": "Navigate to Import History and verify the job status",
+          "navigation_path": "Navigator > Order Management > Customers > Import History",
+          "ui_element": "Import History table",
+          "test_data": "Job ID shown after submission",
+          "expected_result": "Job status shows 'Completed', Records Processed = 2, Errors = 0"
+        },
+        {
+          "step_no": 10,
+          "action": "Search for the newly imported customers to confirm they exist",
+          "navigation_path": "Navigator > Order Management > Customers > Manage Customers",
+          "ui_element": "Search bar and results grid",
+          "test_data": "Customer names from the CSV file",
+          "expected_result": "Both newly imported customers are displayed in the search results"
+        }
+      ],
+      "expected_final_outcome": "Customer data import completes without errors and the new customers are available in the Manage Customers list",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Order Fulfillment > Manage Customers > Manage Data Imports",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Customers > Manage Data Imports"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Submit Landed Cost Estimate",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the 'Order Management Super User' role",
+        "At least one purchase order (e.g., PO12345) exists with landed cost lines",
+        "Supplier record (e.g., ACME Corp) is active in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: order_user, Password: ********",
+          "expected_result": "System authenticates and displays the Home page."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Landed Cost Estimates.",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Landed Costs > Manage Landed Cost Estimates",
+          "ui_element": "Navigator menu",
+          "test_data": "N/A",
+          "expected_result": "Manage Landed Cost Estimates page loads showing existing estimates."
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new landed cost estimate.",
+          "navigation_path": "Manage Landed Cost Estimates > Create",
+          "ui_element": "Create button",
+          "test_data": "N/A",
+          "expected_result": "Create Landed Cost Estimate page opens."
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required header information.",
+          "navigation_path": "Create Landed Cost Estimate > Header",
+          "ui_element": "Cost Estimate Name field, Cost Type dropdown, Supplier lookup, Purchase Order lookup",
+          "test_data": "Cost Estimate Name: TestEstimate001, Cost Type: Freight, Supplier: ACME Corp, Purchase Order: PO12345",
+          "expected_result": "All mandatory header fields are populated and validated."
+        },
+        {
+          "step_no": 5,
+          "action": "Add a cost line to the estimate.",
+          "navigation_path": "Create Landed Cost Estimate > Cost Lines",
+          "ui_element": "Add Line button, Transaction Type dropdown, Amount field",
+          "test_data": "Transaction Type: Freight, Amount: 1500.00",
+          "expected_result": "Line appears in the grid with the specified transaction type and amount."
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Submit' to save the landed cost estimate.",
+          "navigation_path": "Create Landed Cost Estimate > Submit",
+          "ui_element": "Submit button",
+          "test_data": "N/A",
+          "expected_result": "System saves the estimate and returns to the Manage Landed Cost Estimates page; the new estimate is listed with status 'Submitted'."
+        },
+        {
+          "step_no": 7,
+          "action": "Search for and verify the newly created estimate.",
+          "navigation_path": "Manage Landed Cost Estimates > Search",
+          "ui_element": "Search field, Results grid",
+          "test_data": "Search Term: TestEstimate001",
+          "expected_result": "The estimate appears in the results with correct details and status 'Submitted'."
+        }
+      ],
+      "expected_final_outcome": "A new landed cost estimate is successfully created, submitted, and visible in the Manage Landed Cost Estimates list with accurate data and correct status.",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Order Fulfillment > Manage Landed Costs > Manage Landed Cost Estimates",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Landed Costs > Manage Landed Cost Estimates"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Actual Landed Cost for Purchase Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Order Fulfillment Manager role assigned",
+        "Purchase Order PO12345 exists with landed cost lines and receipt posted",
+        "Oracle Fusion Cloud environment is up and reachable"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: otm_user, Password: ********",
+          "expected_result": "User is authenticated and redirected to the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Actual Landed Costs",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Landed Costs > Manage Actual Landed Costs",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The \"Manage Actual Landed Costs\" landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the Search panel to locate the landed cost record",
+          "navigation_path": "Manage Actual Landed Costs > Search",
+          "ui_element": "Search icon (magnifying glass)",
+          "test_data": "",
+          "expected_result": "Search panel expands showing input fields"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter Purchase Order number and execute the search",
+          "navigation_path": "Manage Actual Landed Costs > Search",
+          "ui_element": "Purchase Order field, Find button",
+          "test_data": "PO Number: PO12345",
+          "expected_result": "A list containing the landed cost lines for PO12345 is returned"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the landed cost line that requires actual cost entry",
+          "navigation_path": "Manage Actual Landed Costs > Result List",
+          "ui_element": "Checkbox next to landed cost line",
+          "test_data": "",
+          "expected_result": "The line is highlighted and ready for action"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the Edit button to open the landed cost detail page",
+          "navigation_path": "Manage Actual Landed Costs > Result List",
+          "ui_element": "Edit button (pencil icon)",
+          "test_data": "",
+          "expected_result": "The \"Landed Cost Details\" page opens in edit mode"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter actual cost values for each cost component",
+          "navigation_path": "Landed Cost Details > Actual Cost Section",
+          "ui_element": "Freight field, Duty field, Customs field, Other field",
+          "test_data": "Freight: 150.00, Duty: 75.00, Customs: 30.00, Other: 10.00",
+          "expected_result": "All entered values are accepted and displayed in their respective fields"
+        },
+        {
+          "step_no": 8,
+          "action": "Save the changes and close the dialog",
+          "navigation_path": "Landed Cost Details",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "The system validates the entries, saves the record, and returns to the Manage Actual Landed Costs list"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify that the landed cost status updates to Completed and the actual cost values are shown",
+          "navigation_path": "Manage Actual Landed Costs > Result List",
+          "ui_element": "Status column, Actual Cost columns",
+          "test_data": "",
+          "expected_result": "Status column displays \"Completed\" and the entered actual cost values appear correctly"
+        }
+      ],
+      "expected_final_outcome": "Actual landed cost is recorded for PO12345, the landed cost status changes to Completed, and the entered cost values are persisted in the system",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Order Fulfillment > Manage Landed Costs > Manage Actual Landed Costs",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Landed Costs > Manage Actual Landed Costs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

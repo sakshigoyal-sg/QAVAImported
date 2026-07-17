@@ -1,0 +1,1669 @@
+{
+  "kb_id": "9d85c72f-e9bb-45c5-ba32-c789ffdcac8e",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-06T10:28:17.287038+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-04T10:28:17.287045+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "SCM",
+    "oracle_release": "AUTO",
+    "doc_type": "TDD",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "source_filename": "3e36c108-5a86-4b91-aa3e-d121aaff40af_SE Inventory Management Foundation Design V3.2.pdf",
+    "process_name": ""
+  },
+  "keywords": [
+    "allow",
+    "auto",
+    "consigned",
+    "counting",
+    "customers",
+    "cycle",
+    "from",
+    "fulfillment",
+    "inspect",
+    "inventory",
+    "item master",
+    "items",
+    "lot number",
+    "manage",
+    "material",
+    "movement",
+    "must",
+    "order management",
+    "perform",
+    "receive",
+    "received",
+    "requests",
+    "scm",
+    "serial number",
+    "shipping",
+    "subinventory",
+    "suppliers",
+    "supply chain",
+    "system",
+    "tdd",
+    "using",
+    "warehouse"
+  ],
+  "summary": {
+    "scenarios_count": 3,
+    "test_cases_count": 13,
+    "requirements_count": 8,
+    "elapsed_seconds": 514.6,
+    "positive_count": 3,
+    "negative_count": 4,
+    "boundary_count": 2,
+    "security_count": 2
+  },
+  "requirements": {
+    "process_name": "",
+    "module": "SCM",
+    "business_processes": [
+      {
+        "id": "BP-001",
+        "name": "Inbound Materials Management",
+        "description": "The Inventory Inbound Material Management processes involve Receiving Agent, Warehouse Operator, Warehouse Manager and Inventory Manager roles. Inbound Logistics Management involves creation of Purchase Order & Transfer Order Receipts, Inspect, Put-Away, Correction and Returns.",
+        "roles": [
+          "Receiving Agent",
+          "Warehouse Operator",
+          "Warehouse Manager",
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Active supplier with payment terms",
+          "Purchase order created"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Receiving",
+        "workflow_steps": [
+          "Receive Load",
+          "Inspect Material",
+          "Put Away Loads"
+        ],
+        "business_rules": [
+          "Validate receipt quantity and quality",
+          "Update purchase order with physical quantities received"
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-002",
+        "name": "Manage Inventory",
+        "description": "Manage inventory to improve inventory visibility, ensure inventory accuracy, reduce inventory levels, and control inventory operations.",
+        "roles": [
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Inventory organization set up"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Inventory",
+        "workflow_steps": [
+          "View and manage inventory transactions",
+          "Define inventory ABC classifications"
+        ],
+        "business_rules": [
+          "Monitor inventory work area to proactively manage inventory"
+        ],
+        "complexity": "Low",
+        "priority": "P2"
+      },
+      {
+        "id": "BP-003",
+        "name": "Outbound Materials Management",
+        "description": "Transfers of material from one organization to another, including organizations mapping 3PLs, WMS, Priority WMS, Contract Manufacturers and Customers using Internal Material Transfers.",
+        "roles": [
+          "Warehouse Manager",
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Active customer with shipping terms",
+          "Internal material transfer created"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Shipping",
+        "workflow_steps": [
+          "Reserve Inventory",
+          "Manage and Release Pick Waves"
+        ],
+        "business_rules": [
+          "Validate shipment quantity and quality",
+          "Update inventory balances"
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-004",
+        "name": "Manage Movement Requests",
+        "description": "Create and manage movement requests for inventory organizations not managed by 3PL/WMS.",
+        "roles": [
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Inventory organization setup",
+          "Item master data available"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Workarea > Tasks",
+        "workflow_steps": [
+          "Create Movement Request",
+          "Approve Movement Request"
+        ],
+        "business_rules": [
+          "Movement requests can only be created for non-3PL/WMS inventory organizations"
+        ],
+        "complexity": "Medium",
+        "priority": "P2"
+      },
+      {
+        "id": "BP-005",
+        "name": "Perform Cycle Counting",
+        "description": "Periodically reconcile actual inventory against what is recorded by performing cycle counts.",
+        "roles": [
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Cycle count setup",
+          "Item master data available"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Workarea > Cycle Counting",
+        "workflow_steps": [
+          "Create Cycle Count",
+          "Complete Cycle Count"
+        ],
+        "business_rules": [
+          "Cycle counts can only be performed for inventory organizations not supported by 3PL/WMS"
+        ],
+        "complexity": "High",
+        "priority": "P1"
+      }
+    ],
+    "functional_requirements": [
+      {
+        "id": "FR-001",
+        "description": "Receive inventory items using one screen and monitor inbound receiving activities.",
+        "process_id": "BP-001",
+        "acceptance_criteria": "Receipts are accurately recorded and inventory balances are updated",
+        "validation_rules": [
+          "Receipt quantity: mandatory, numeric"
+        ],
+        "business_rules": [
+          "Validate receipt quantity and quality"
+        ],
+        "field_definitions": [
+          {
+            "field": "Receipt Quantity",
+            "type": "number",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Invalid receipt quantity: Please enter a valid receipt quantity"
+        ],
+        "data_elements": [
+          "Receipt Quantity",
+          "Inventory Balance"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative"
+        ]
+      },
+      {
+        "id": "FR-002",
+        "description": "Inspect material received from a supplier. Accept or reject items and provide detailed information about the inspection for quality purposes.",
+        "process_id": "BP-001",
+        "acceptance_criteria": "Inspection results are accurately recorded and inventory balances are updated",
+        "validation_rules": [
+          "Inspection result: mandatory, text"
+        ],
+        "business_rules": [
+          "Validate inspection result and update inventory balances"
+        ],
+        "field_definitions": [
+          {
+            "field": "Inspection Result",
+            "type": "text",
+            "mandatory": true,
+            "max_length": 240,
+            "valid_values": [],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Invalid inspection result: Please enter a valid inspection result"
+        ],
+        "data_elements": [
+          "Inspection Result",
+          "Inventory Balance"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative"
+        ]
+      },
+      {
+        "id": "FR-003",
+        "description": "Manage Movement Requests",
+        "process_id": "BP-001",
+        "acceptance_criteria": "Movement requests are created and approved successfully",
+        "validation_rules": [
+          "Movement Request Number: mandatory, max 20 chars"
+        ],
+        "business_rules": [
+          "Movement requests can only be created for non-3PL/WMS inventory organizations"
+        ],
+        "field_definitions": [
+          {
+            "field": "Movement Request Number",
+            "type": "text",
+            "mandatory": true,
+            "max_length": 20,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Inventory Organization",
+            "type": "lookup",
+            "mandatory": true,
+            "max_length": 0,
+            "valid_values": [
+              "Inventory Organization 1",
+              "Inventory Organization 2"
+            ],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Invalid Inventory Organization: Please select a valid inventory organization"
+        ],
+        "data_elements": [
+          "Movement Request Number",
+          "Inventory Organization"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Boundary"
+        ]
+      },
+      {
+        "id": "FR-004",
+        "description": "Perform Cycle Counting",
+        "process_id": "BP-002",
+        "acceptance_criteria": "Cycle count is completed successfully",
+        "validation_rules": [
+          "Cycle Count Number: mandatory, max 20 chars"
+        ],
+        "business_rules": [
+          "Cycle counts can only be performed for inventory organizations not supported by 3PL/WMS"
+        ],
+        "field_definitions": [
+          {
+            "field": "Cycle Count Number",
+            "type": "text",
+            "mandatory": true,
+            "max_length": 20,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Inventory Organization",
+            "type": "lookup",
+            "mandatory": true,
+            "max_length": 0,
+            "valid_values": [
+              "Inventory Organization 1",
+              "Inventory Organization 2"
+            ],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Invalid Inventory Organization: Please select a valid inventory organization"
+        ],
+        "data_elements": [
+          "Cycle Count Number",
+          "Inventory Organization"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Boundary"
+        ]
+      },
+      {
+        "id": "FR-005",
+        "description": "Manage Consigned Inventory from Suppliers",
+        "process_id": "BP-003",
+        "acceptance_criteria": "Consigned inventory is created and tracked successfully",
+        "validation_rules": [
+          "Consigned Inventory Number: mandatory, max 20 chars"
+        ],
+        "business_rules": [
+          "Consigned inventory can only be created for approved suppliers"
+        ],
+        "field_definitions": [
+          {
+            "field": "Consigned Inventory Number",
+            "type": "text",
+            "mandatory": true,
+            "max_length": 20,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Supplier",
+            "type": "lookup",
+            "mandatory": true,
+            "max_length": 0,
+            "valid_values": [
+              "Supplier 1",
+              "Supplier 2"
+            ],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Invalid Supplier: Please select a valid supplier"
+        ],
+        "data_elements": [
+          "Consigned Inventory Number",
+          "Supplier"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Boundary"
+        ]
+      },
+      {
+        "id": "FR-006",
+        "description": "Manage Consigned Inventory to Customers",
+        "process_id": "BP-004",
+        "acceptance_criteria": "Consigned inventory is created and tracked successfully",
+        "validation_rules": [
+          "Consigned Inventory Number: mandatory, max 20 chars"
+        ],
+        "business_rules": [
+          "Consigned inventory can only be created for approved customers"
+        ],
+        "field_definitions": [
+          {
+            "field": "Consigned Inventory Number",
+            "type": "text",
+            "mandatory": true,
+            "max_length": 20,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Customer",
+            "type": "lookup",
+            "mandatory": true,
+            "max_length": 0,
+            "valid_values": [
+              "Customer 1",
+              "Customer 2"
+            ],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Invalid Customer: Please select a valid customer"
+        ],
+        "data_elements": [
+          "Consigned Inventory Number",
+          "Customer"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Boundary"
+        ]
+      },
+      {
+        "id": "FR-007",
+        "description": "The system must allow the Receiving Agent to receive expected shipment lines.",
+        "process_id": "BP-001",
+        "acceptance_criteria": "The system updates the inventory levels correctly after receiving the shipment.",
+        "validation_rules": [
+          "Shipment Number: mandatory, max 20 chars"
+        ],
+        "business_rules": [
+          "The receiving agent must inspect the received lines before correcting"
+        ],
+        "field_definitions": [
+          {
+            "field": "Shipment Number",
+            "type": "text",
+            "mandatory": true,
+            "max_length": 20,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Expected Quantity",
+            "type": "number",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Invalid Shipment Number: please enter a valid shipment number"
+        ],
+        "data_elements": [
+          "Shipment Number",
+          "Expected Quantity"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Boundary"
+        ]
+      },
+      {
+        "id": "FR-008",
+        "description": "The system must allow the Warehouse Operator to process movement requests.",
+        "process_id": "BP-002",
+        "acceptance_criteria": "The system updates the inventory levels correctly after processing the movement request.",
+        "validation_rules": [
+          "Movement Request Number: mandatory, max 20 chars"
+        ],
+        "business_rules": [
+          "The warehouse operator must process the movement request before recording cycle count"
+        ],
+        "field_definitions": [
+          {
+            "field": "Movement Request Number",
+            "type": "text",
+            "mandatory": true,
+            "max_length": 20,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Quantity to Move",
+            "type": "number",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Invalid Movement Request Number: please enter a valid movement request number"
+        ],
+        "data_elements": [
+          "Movement Request Number",
+          "Quantity to Move"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Boundary"
+        ]
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "s_no": 2,
+      "tc_id": "SCM-002",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Receiving",
+      "summary": "Validate error message when Receipt Quantity is blank",
+      "tc_name": "Error Message When Receipt Quantity Is Blank",
+      "test_type": "Negative",
+      "priority": "P1",
+      "preconditions": [
+        "Receiving Clerk",
+        "Active supplier with payment terms",
+        "Inventory organization set up"
+      ],
+      "test_data": {
+        "Receipt Quantity": "",
+        "Inventory Organization": "Inventory Organization 1"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Receiving Clerk",
+          "navigation_path": "https://example.oraclecloud.com",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion Cloud home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Receiving in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Receiving link",
+          "test_data_value": null,
+          "expected_result": "Receiving workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Create Receipt button",
+          "navigation_path": "Receiving workarea > Create Receipt",
+          "ui_element": "Create Receipt button",
+          "test_data_value": null,
+          "expected_result": "Create Receipt page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Leave Receipt Quantity blank",
+          "navigation_path": "Create Receipt page > Receipt Quantity field",
+          "ui_element": "Receipt Quantity field",
+          "test_data_value": "",
+          "expected_result": "Error message 'Receipt Quantity is required' appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Click Save and Close",
+          "navigation_path": "Create Receipt page > Save and Close button",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message 'Receipt Quantity is required' appears"
+        }
+      ],
+      "expected_final_outcome": "Error message 'Receipt Quantity is required' appears",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Receipt Quantity is required",
+      "test_data_setup": "Active supplier with payment terms, Inventory organization set up",
+      "automation_feasibility": "High",
+      "automation_notes": "Can be automated using Oracle Fusion Cloud APIs",
+      "oracle_notes": "Oracle Fusion Cloud version 22A or later",
+      "l2_process": "Inbound Materials Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-06",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Pre-Processing > Manage Inbound Interfaces",
+        "Order to Cash > Materials Management and Logistics > Analyze Materials Management and Logistics > Generate Materials Management and Logistics Intelligence"
+      ]
+    },
+    {
+      "s_no": 3,
+      "tc_id": "SCM-003",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Receiving",
+      "summary": "Validate duplicate receipt error message",
+      "tc_name": "Duplicate Receipt Error Message",
+      "test_type": "Negative",
+      "priority": "P1",
+      "preconditions": [
+        "Receiving Clerk",
+        "Active supplier with payment terms",
+        "Inventory organization set up"
+      ],
+      "test_data": {
+        "Receipt Quantity": "100",
+        "Inventory Organization": "Inventory Organization 1"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Receiving Clerk",
+          "navigation_path": "https://example.oraclecloud.com",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion Cloud home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Receiving in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Receiving link",
+          "test_data_value": null,
+          "expected_result": "Receiving workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Create Receipt button",
+          "navigation_path": "Receiving workarea > Create Receipt",
+          "ui_element": "Create Receipt button",
+          "test_data_value": null,
+          "expected_result": "Create Receipt page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter Receipt Quantity",
+          "navigation_path": "Create Receipt page > Receipt Quantity field",
+          "ui_element": "Receipt Quantity field",
+          "test_data_value": "100",
+          "expected_result": "Receipt Quantity field displays '100'"
+        },
+        {
+          "step_no": 6,
+          "action": "Click Save and Close",
+          "navigation_path": "Create Receipt page > Save and Close button",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Duplicate receipt error message appears"
+        }
+      ],
+      "expected_final_outcome": "Duplicate receipt error message appears",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Duplicate receipt found",
+      "test_data_setup": "Active supplier with payment terms, Inventory organization set up",
+      "automation_feasibility": "High",
+      "automation_notes": "Can be automated using Oracle Fusion Cloud APIs",
+      "oracle_notes": "Oracle Fusion Cloud version 22A or later",
+      "l2_process": "Inbound Materials Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-06",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Pre-Processing > Manage Inbound Interfaces",
+        "Lead to Order > Sales > Manage Trading Community Data Quality > Identify Duplicate Trading Community Information"
+      ]
+    },
+    {
+      "s_no": 4,
+      "tc_id": "SCM-004",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Receiving",
+      "summary": "Validate max character length for Receipt Quantity",
+      "tc_name": "Max Character Length For Receipt Quantity",
+      "test_type": "Boundary",
+      "priority": "P1",
+      "preconditions": [
+        "Receiving Clerk",
+        "Active supplier with payment terms",
+        "Inventory organization set up"
+      ],
+      "test_data": {
+        "Receipt Quantity": "100000000000000000",
+        "Inventory Organization": "Inventory Organization 1"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Receiving Clerk",
+          "navigation_path": "https://example.oraclecloud.com",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion Cloud home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Receiving in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Receiving link",
+          "test_data_value": null,
+          "expected_result": "Receiving workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Create Receipt button",
+          "navigation_path": "Receiving workarea > Create Receipt",
+          "ui_element": "Create Receipt button",
+          "test_data_value": null,
+          "expected_result": "Create Receipt page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter Receipt Quantity",
+          "navigation_path": "Create Receipt page > Receipt Quantity field",
+          "ui_element": "Receipt Quantity field",
+          "test_data_value": "100000000000000000",
+          "expected_result": "Error message 'Receipt Quantity exceeds max character length' appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Click Save and Close",
+          "navigation_path": "Create Receipt page > Save and Close button",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message 'Receipt Quantity exceeds max character length' appears"
+        }
+      ],
+      "expected_final_outcome": "Error message 'Receipt Quantity exceeds max character length' appears",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Receipt Quantity exceeds max character length",
+      "test_data_setup": "Active supplier with payment terms, Inventory organization set up",
+      "automation_feasibility": "High",
+      "automation_notes": "Can be automated using Oracle Fusion Cloud APIs",
+      "oracle_notes": "Oracle Fusion Cloud version 22A or later",
+      "l2_process": "Inbound Materials Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-06",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Pre-Processing > Manage Inbound Interfaces",
+        "Order to Cash > Materials Management and Logistics > Analyze Materials Management and Logistics > Generate Materials Management and Logistics Intelligence"
+      ]
+    },
+    {
+      "s_no": 5,
+      "tc_id": "SCM-005",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Security",
+      "module": "SCM",
+      "sub_module": "Receiving",
+      "summary": "Validate security access for Receiving Clerk",
+      "tc_name": "Security Access For Receiving Clerk",
+      "test_type": "Security",
+      "priority": "P1",
+      "preconditions": [
+        "Shipping Clerk",
+        "Active supplier with payment terms",
+        "Inventory organization set up"
+      ],
+      "test_data": {
+        "Receipt Quantity": "100",
+        "Inventory Organization": "Inventory Organization 1"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Shipping Clerk",
+          "navigation_path": "https://example.oraclecloud.com",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion Cloud home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Receiving in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Receiving link",
+          "test_data_value": null,
+          "expected_result": "Access denied error message appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Create Receipt button",
+          "navigation_path": "Receiving workarea > Create Receipt",
+          "ui_element": "Create Receipt button",
+          "test_data_value": null,
+          "expected_result": "Access denied error message appears"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter Receipt Quantity",
+          "navigation_path": "Create Receipt page > Receipt Quantity field",
+          "ui_element": "Receipt Quantity field",
+          "test_data_value": "100",
+          "expected_result": "Access denied error message appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Click Save and Close",
+          "navigation_path": "Create Receipt page > Save and Close button",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Access denied error message appears"
+        }
+      ],
+      "expected_final_outcome": "Access denied error message appears",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Access denied",
+      "test_data_setup": "Active supplier with payment terms, Inventory organization set up",
+      "automation_feasibility": "High",
+      "automation_notes": "Can be automated using Oracle Fusion Cloud APIs",
+      "oracle_notes": "Oracle Fusion Cloud version 22A or later",
+      "l2_process": "Inbound Materials Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-06",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
+      ]
+    },
+    {
+      "s_no": 6,
+      "tc_id": "SCM-006",
+      "scenario_id": "TS-002",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Inspection",
+      "summary": "Validate inspection of material received from a supplier",
+      "tc_name": "Inspect Material Received From Supplier Successfully",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Inventory Analyst",
+        "Active supplier with payment terms",
+        "Inventory organization set up"
+      ],
+      "test_data": {
+        "Inspection Result": "Pass",
+        "Inventory Organization": "Inventory Organization 1"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Analyst",
+          "navigation_path": "https://example.oraclecloud.com",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion Cloud home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Inspection in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution > Inspection",
+          "ui_element": "Inspection link",
+          "test_data_value": null,
+          "expected_result": "Inspection workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Create Inspection button",
+          "navigation_path": "Inspection workarea > Create Inspection",
+          "ui_element": "Create Inspection button",
+          "test_data_value": null,
+          "expected_result": "Create Inspection page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter Inspection Result",
+          "navigation_path": "Create Inspection page > Inspection Result field",
+          "ui_element": "Inspection Result field",
+          "test_data_value": "Pass",
+          "expected_result": "Inspection Result field displays 'Pass'"
+        },
+        {
+          "step_no": 6,
+          "action": "Click Save and Close",
+          "navigation_path": "Create Inspection page > Save and Close button",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Inspection created successfully"
+        }
+      ],
+      "expected_final_outcome": "Inspection created successfully",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Active supplier with payment terms, Inventory organization set up",
+      "automation_feasibility": "High",
+      "automation_notes": "Can be automated using Oracle Fusion Cloud APIs",
+      "oracle_notes": "Oracle Fusion Cloud version 22A or later",
+      "l2_process": "Inbound Materials Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-06",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier",
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Supplier Managed Inventory from Supplier"
+      ]
+    },
+    {
+      "s_no": 7,
+      "tc_id": "SCM-007",
+      "scenario_id": "TS-002",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Inspection",
+      "summary": "Validate error message when Inspection Result is blank",
+      "tc_name": "Error Message When Inspection Result Is Blank",
+      "test_type": "Negative",
+      "priority": "P1",
+      "preconditions": [
+        "Inventory Analyst",
+        "Active supplier with payment terms",
+        "Inventory organization set up"
+      ],
+      "test_data": {
+        "Inspection Result": "",
+        "Inventory Organization": "Inventory Organization 1"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Analyst",
+          "navigation_path": "https://example.oraclecloud.com",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion Cloud home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Inspection in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution > Inspection",
+          "ui_element": "Inspection link",
+          "test_data_value": null,
+          "expected_result": "Inspection workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Create Inspection button",
+          "navigation_path": "Inspection workarea > Create Inspection",
+          "ui_element": "Create Inspection button",
+          "test_data_value": null,
+          "expected_result": "Create Inspection page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Leave Inspection Result blank",
+          "navigation_path": "Create Inspection page > Inspection Result field",
+          "ui_element": "Inspection Result field",
+          "test_data_value": "",
+          "expected_result": "Error message 'Inspection Result is required' appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Click Save and Close",
+          "navigation_path": "Create Inspection page > Save and Close button",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message 'Inspection Result is required' appears"
+        }
+      ],
+      "expected_final_outcome": "Error message 'Inspection Result is required' appears",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Inspection Result is required",
+      "test_data_setup": "Active supplier with payment terms, Inventory organization set up",
+      "automation_feasibility": "High",
+      "automation_notes": "Can be automated using Oracle Fusion Cloud APIs",
+      "oracle_notes": "Oracle Fusion Cloud version 22A or later",
+      "l2_process": "Inbound Materials Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-06",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Pre-Processing > Manage Inbound Interfaces",
+        "Order to Cash > Materials Management and Logistics > Analyze Materials Management and Logistics > Generate Materials Management and Logistics Intelligence"
+      ]
+    },
+    {
+      "s_no": 8,
+      "tc_id": "SCM-008",
+      "scenario_id": "TS-002",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Inspection",
+      "summary": "Validate duplicate inspection error message",
+      "tc_name": "Duplicate Inspection Error Message",
+      "test_type": "Negative",
+      "priority": "P1",
+      "preconditions": [
+        "Inventory Analyst",
+        "Active supplier with payment terms",
+        "Inventory organization set up"
+      ],
+      "test_data": {
+        "Inspection Result": "Pass",
+        "Inventory Organization": "Inventory Organization 1"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Analyst",
+          "navigation_path": "https://example.oraclecloud.com",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion Cloud home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Inspection in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution > Inspection",
+          "ui_element": "Inspection link",
+          "test_data_value": null,
+          "expected_result": "Inspection workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Create Inspection button",
+          "navigation_path": "Inspection workarea > Create Inspection",
+          "ui_element": "Create Inspection button",
+          "test_data_value": null,
+          "expected_result": "Create Inspection page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter Inspection Result",
+          "navigation_path": "Create Inspection page > Inspection Result field",
+          "ui_element": "Inspection Result field",
+          "test_data_value": "Pass",
+          "expected_result": "Inspection Result field displays 'Pass'"
+        },
+        {
+          "step_no": 6,
+          "action": "Click Save and Close",
+          "navigation_path": "Create Inspection page > Save and Close button",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Duplicate inspection error message appears"
+        }
+      ],
+      "expected_final_outcome": "Duplicate inspection error message appears",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Duplicate inspection found",
+      "test_data_setup": "Active supplier with payment terms, Inventory organization set up",
+      "automation_feasibility": "High",
+      "automation_notes": "Can be automated using Oracle Fusion Cloud APIs",
+      "oracle_notes": "Oracle Fusion Cloud version 22A or later",
+      "l2_process": "Inbound Materials Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-06",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Pre-Processing > Manage Inbound Interfaces",
+        "Lead to Order > Sales > Manage Trading Community Data Quality > Identify Duplicate Trading Community Information"
+      ]
+    },
+    {
+      "s_no": 9,
+      "tc_id": "SCM-009",
+      "scenario_id": "TS-002",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Inspection",
+      "summary": "Validate max character length for Inspection Result",
+      "tc_name": "Max Character Length For Inspection Result",
+      "test_type": "Boundary",
+      "priority": "P1",
+      "preconditions": [
+        "Inventory Analyst",
+        "Active supplier with payment terms",
+        "Inventory organization set up"
+      ],
+      "test_data": {
+        "Inspection Result": "PassPassPassPassPassPassPassPassPassPassPass",
+        "Inventory Organization": "Inventory Organization 1"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Analyst",
+          "navigation_path": "https://example.oraclecloud.com",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion Cloud home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Inspection in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution > Inspection",
+          "ui_element": "Inspection link",
+          "test_data_value": null,
+          "expected_result": "Inspection workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Create Inspection button",
+          "navigation_path": "Inspection workarea > Create Inspection",
+          "ui_element": "Create Inspection button",
+          "test_data_value": null,
+          "expected_result": "Create Inspection page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter Inspection Result",
+          "navigation_path": "Create Inspection page > Inspection Result field",
+          "ui_element": "Inspection Result field",
+          "test_data_value": "PassPassPassPassPassPassPassPassPassPassPass",
+          "expected_result": "Error message 'Inspection Result exceeds max character length' appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Click Save and Close",
+          "navigation_path": "Create Inspection page > Save and Close button",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message 'Inspection Result exceeds max character length' appears"
+        }
+      ],
+      "expected_final_outcome": "Error message 'Inspection Result exceeds max character length' appears",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Inspection Result exceeds max character length",
+      "test_data_setup": "Active supplier with payment terms, Inventory organization set up",
+      "automation_feasibility": "High",
+      "automation_notes": "Can be automated using Oracle Fusion Cloud APIs",
+      "oracle_notes": "Oracle Fusion Cloud version 22A or later",
+      "l2_process": "Inbound Materials Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-06",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Pre-Processing > Manage Inbound Interfaces",
+        "Order to Cash > Materials Management and Logistics > Analyze Materials Management and Logistics > Generate Materials Management and Logistics Intelligence"
+      ]
+    },
+    {
+      "s_no": 10,
+      "tc_id": "SCM-010",
+      "scenario_id": "TS-002",
+      "requirement_id": "FR-002",
+      "pillar": "Security",
+      "module": "SCM",
+      "sub_module": "Inspection",
+      "summary": "Validate security access for Inventory Manager",
+      "tc_name": "Security Access For Inventory Manager",
+      "test_type": "Security",
+      "priority": "P1",
+      "preconditions": [
+        "Receiving Clerk",
+        "Active supplier with payment terms",
+        "Inventory organization set up"
+      ],
+      "test_data": {
+        "Inspection Result": "Pass",
+        "Inventory Organization": "Inventory Organization 1"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Receiving Clerk",
+          "navigation_path": "https://example.oraclecloud.com",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion Cloud home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Inspection in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution > Inspection",
+          "ui_element": "Inspection link",
+          "test_data_value": null,
+          "expected_result": "Access denied error message appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Create Inspection button",
+          "navigation_path": "Inspection workarea > Create Inspection",
+          "ui_element": "Create Inspection button",
+          "test_data_value": null,
+          "expected_result": "Access denied error message appears"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter Inspection Result",
+          "navigation_path": "Create Inspection page > Inspection Result field",
+          "ui_element": "Inspection Result field",
+          "test_data_value": "Pass",
+          "expected_result": "Access denied error message appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Click Save and Close",
+          "navigation_path": "Create Inspection page > Save and Close button",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Access denied error message appears"
+        }
+      ],
+      "expected_final_outcome": "Access denied error message appears",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Access denied",
+      "test_data_setup": "Active supplier with payment terms, Inventory organization set up",
+      "automation_feasibility": "High",
+      "automation_notes": "Can be automated using Oracle Fusion Cloud APIs",
+      "oracle_notes": "Oracle Fusion Cloud version 22A or later",
+      "l2_process": "Inbound Materials Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-06",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
+      ]
+    },
+    {
+      "s_no": 11,
+      "tc_id": "SCM-011",
+      "scenario_id": "TS-003",
+      "requirement_id": "FR-003",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Movement Requests",
+      "summary": "Validate creation of Movement Requests",
+      "tc_name": "Create Movement Request Successfully",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Supply Chain Manager",
+        "Active supplier with payment terms",
+        "Inventory organization set up"
+      ],
+      "test_data": {
+        "Movement Request Number": "MR-001",
+        "Inventory Organization": "Inventory Organization 1"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Supply Chain Manager",
+          "navigation_path": "https://example.oraclecloud.com",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion Cloud home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Movement Requests in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution > Movement Requests",
+          "ui_element": "Movement Requests link",
+          "test_data_value": null,
+          "expected_result": "Movement Requests workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Create Movement Request button",
+          "navigation_path": "Movement Requests workarea > Create Movement Request",
+          "ui_element": "Create Movement Request button",
+          "test_data_value": null,
+          "expected_result": "Create Movement Request page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter Movement Request Number",
+          "navigation_path": "Create Movement Request page > Movement Request Number field",
+          "ui_element": "Movement Request Number field",
+          "test_data_value": "MR-001",
+          "expected_result": "Movement Request Number field displays 'MR-001'"
+        },
+        {
+          "step_no": 6,
+          "action": "Click Save and Close",
+          "navigation_path": "Create Movement Request page > Save and Close button",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Movement Request created successfully"
+        }
+      ],
+      "expected_final_outcome": "Movement Request created successfully",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Active supplier with payment terms, Inventory organization set up",
+      "automation_feasibility": "High",
+      "automation_notes": "Can be automated using Oracle Fusion Cloud APIs",
+      "oracle_notes": "Oracle Fusion Cloud version 22A or later",
+      "l2_process": "Inbound Materials Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-06",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Approve Asset Acquisition Request"
+      ]
+    },
+    {
+      "tc_name": "Create New Warehouse with Maximum Length Description",
+      "preconditions": {
+        "role": "Warehouse Manager",
+        "data_prerequisite": "Existing organization and location"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Login",
+          "url": "https://example.com",
+          "role": "Warehouse Manager",
+          "result": "Home page loads"
+        },
+        {
+          "step": 2,
+          "action": "Navigate",
+          "panel": "Navigator",
+          "result": "Navigator panel expands"
+        },
+        {
+          "step": 3,
+          "action": "Open module",
+          "module": "Supply Chain Execution",
+          "workarea": "Inventory Management",
+          "result": "Inventory Management page loads"
+        },
+        {
+          "step": 4,
+          "action": "Click Tasks panel",
+          "panel": "Tasks",
+          "result": "Tasks panel expands"
+        },
+        {
+          "step": 5,
+          "action": "Click Manage Warehouses",
+          "result": "Manage Warehouses page loads"
+        },
+        {
+          "step": 6,
+          "action": "Click Create Warehouse",
+          "result": "Create Warehouse page loads"
+        },
+        {
+          "step": 7,
+          "action": "Enter warehouse name",
+          "field": "Name",
+          "value": "New Warehouse",
+          "result": "New Warehouse"
+        },
+        {
+          "step": 8,
+          "action": "Enter warehouse description",
+          "field": "Description",
+          "value": "This is a new warehouse with a very long description that is exactly 240 characters in length to test the maximum allowed length, this is a test",
+          "result": "This is a new warehouse with a very long description that is exactly 240 characters in length to test the maximum allowed length, this is a test"
+        },
+        {
+          "step": 9,
+          "action": "Click Save and Close",
+          "result": "Warehouse created successfully"
+        }
+      ],
+      "expected_results": {
+        "screen_name": "Manage Warehouses",
+        "confirmation_text": "Warehouse created successfully"
+      },
+      "created_date": "2026-07-06",
+      "actual_result": "",
+      "status": "Not Executed",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "",
+      "summary": "Create New Warehouse with Maximum Length Description",
+      "l2_process": "Inbound Materials Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "s_no": 12,
+      "tc_id": "SCM-012",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Create Warehouse with Empty Required Field",
+      "preconditions": {
+        "role": "Warehouse Manager",
+        "data_prerequisite": "Existing organization and location"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Login",
+          "url": "https://example.com",
+          "role": "Warehouse Manager",
+          "result": "Home page loads"
+        },
+        {
+          "step": 2,
+          "action": "Navigate",
+          "panel": "Navigator",
+          "result": "Navigator panel expands"
+        },
+        {
+          "step": 3,
+          "action": "Open module",
+          "module": "Supply Chain Execution",
+          "workarea": "Inventory Management",
+          "result": "Inventory Management page loads"
+        },
+        {
+          "step": 4,
+          "action": "Click Tasks panel",
+          "panel": "Tasks",
+          "result": "Tasks panel expands"
+        },
+        {
+          "step": 5,
+          "action": "Click Manage Warehouses",
+          "result": "Manage Warehouses page loads"
+        },
+        {
+          "step": 6,
+          "action": "Click Create Warehouse",
+          "result": "Create Warehouse page loads"
+        },
+        {
+          "step": 7,
+          "action": "Click Save and Close without entering required field",
+          "result": "You must enter a value for Name"
+        }
+      ],
+      "expected_results": {
+        "screen_name": "Create Warehouse",
+        "error_text": "You must enter a value for Name"
+      },
+      "created_date": "2026-07-06",
+      "actual_result": "",
+      "status": "Not Executed",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "",
+      "summary": "Attempt to Create Warehouse with Empty Required Field",
+      "l2_process": "Inbound Materials Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "s_no": 13,
+      "tc_id": "SCM-013",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Create New Inventory Item with Valid Parameters",
+      "preconditions": {
+        "role": "Inventory Analyst",
+        "data_prerequisite": "Existing warehouse and organization"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Login",
+          "url": "https://example.com",
+          "role": "Inventory Analyst",
+          "result": "Home page loads"
+        },
+        {
+          "step": 2,
+          "action": "Navigate",
+          "panel": "Navigator",
+          "result": "Navigator panel expands"
+        },
+        {
+          "step": 3,
+          "action": "Open module",
+          "module": "Supply Chain Execution",
+          "workarea": "Inventory Management",
+          "result": "Inventory Management page loads"
+        },
+        {
+          "step": 4,
+          "action": "Click Tasks panel",
+          "panel": "Tasks",
+          "result": "Tasks panel expands"
+        },
+        {
+          "step": 5,
+          "action": "Click Manage Inventory Items",
+          "result": "Manage Inventory Items page loads"
+        },
+        {
+          "step": 6,
+          "action": "Click Create Inventory Item",
+          "result": "Create Inventory Item page loads"
+        },
+        {
+          "step": 7,
+          "action": "Enter item name",
+          "field": "Name",
+          "value": "New Item",
+          "result": "New Item"
+        },
+        {
+          "step": 8,
+          "action": "Enter item description",
+          "field": "Description",
+          "value": "This is a new inventory item",
+          "result": "This is a new inventory item"
+        },
+        {
+          "step": 9,
+          "action": "Click Save and Close",
+          "result": "Inventory item created successfully"
+        }
+      ],
+      "expected_results": {
+        "screen_name": "Manage Inventory Items",
+        "confirmation_text": "Inventory item created successfully"
+      },
+      "created_date": "2026-07-06",
+      "actual_result": "",
+      "status": "Not Executed",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "",
+      "summary": "Create New Inventory Item with Valid Parameters",
+      "l2_process": "Inbound Materials Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "s_no": 14,
+      "tc_id": "SCM-014",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 1,
+  "reviewed_at": "2026-07-08T06:19:23.242324+00:00"
+}

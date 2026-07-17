@@ -1,0 +1,930 @@
+{
+  "[25C] Digital Customer Service — Depot repair RMA List and Detail View in DCS Portal": {
+    "tc_name": "[25C] Digital Customer Service — Depot repair RMA List and Detail View in DCS Portal",
+    "module": "Digital Customer Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Depot repair RMA List and Detail View in DCS Portal are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Digital Customer Service",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Digital Customer Service page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Depot repair RMA List and Detail View in DCS Portal",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Depot repair RMA List and Detail View in DCS Portal information is complete and accurate",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All Depot repair RMA List and Detail View in DCS Portal data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Depot repair RMA List and Detail View in DCS Portal' workflow in Digital Customer Service as per specification."
+  },
+  "[25C] Digital Customer Service — Embedded Service 25C Enhancements": {
+    "tc_name": "[25C] Digital Customer Service — Embedded Service 25C Enhancements",
+    "module": "Digital Customer Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Embedded Service 25C Enhancements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Digital Customer Service",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Digital Customer Service page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Embedded Service 25C Enhancements settings as per 26B specifications",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Embedded Service 25C Enhancements configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Embedded Service 25C Enhancements details are saved correctly",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All entered data is displayed accurately; Embedded Service 25C Enhancements is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Embedded Service 25C Enhancements' workflow in Digital Customer Service as per specification."
+  },
+  "[25C] Digital Customer Service — Feature": {
+    "tc_name": "[25C] Digital Customer Service — Feature",
+    "module": "Digital Customer Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Digital Customer Service",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Digital Customer Service page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Feature details are saved correctly",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Digital Customer Service as per specification."
+  },
+  "[25C] Digital Customer Service — SMS & WhatsApp For Fusion Service": {
+    "tc_name": "[25C] Digital Customer Service — SMS & WhatsApp For Fusion Service",
+    "module": "Digital Customer Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for SMS & WhatsApp For Fusion Service are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Digital Customer Service",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Digital Customer Service page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the SMS & WhatsApp For Fusion Service settings as per 26B specifications",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The SMS & WhatsApp For Fusion Service configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all SMS & WhatsApp For Fusion Service details are saved correctly",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All entered data is displayed accurately; SMS & WhatsApp For Fusion Service is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'SMS & WhatsApp For Fusion Service' workflow in Digital Customer Service as per specification."
+  },
+  "[25C] Digital Customer Service — Social Login Support in DCS Sign-In component": {
+    "tc_name": "[25C] Digital Customer Service — Social Login Support in DCS Sign-In component",
+    "module": "Digital Customer Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Social Login Support in DCS Sign-In component are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Digital Customer Service",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Digital Customer Service page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Social Login Support in DCS Sign-In component settings as per 26B specifications",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Social Login Support in DCS Sign-In component configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Social Login Support in DCS Sign-In component details are saved correctly",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All entered data is displayed accurately; Social Login Support in DCS Sign-In component is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Social Login Support in DCS Sign-In component' workflow in Digital Customer Service as per specification."
+  },
+  "[25D] Digital Customer Service — Navigational Sidebar on DCS Portal": {
+    "tc_name": "[25D] Digital Customer Service — Navigational Sidebar on DCS Portal",
+    "module": "Digital Customer Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Navigational Sidebar on DCS Portal are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Digital Customer Service",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Digital Customer Service page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Navigational Sidebar on DCS Portal settings as per 26B specifications",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Navigational Sidebar on DCS Portal configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Navigational Sidebar on DCS Portal details are saved correctly",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All entered data is displayed accurately; Navigational Sidebar on DCS Portal is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Navigational Sidebar on DCS Portal' workflow in Digital Customer Service as per specification."
+  },
+  "[25D] Digital Customer Service — Personalized Visual Navigator on DCS Portal": {
+    "tc_name": "[25D] Digital Customer Service — Personalized Visual Navigator on DCS Portal",
+    "module": "Digital Customer Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Personalized Visual Navigator on DCS Portal are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Digital Customer Service",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Digital Customer Service page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Personalized Visual Navigator on DCS Portal settings as per 26B specifications",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Personalized Visual Navigator on DCS Portal configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Personalized Visual Navigator on DCS Portal details are saved correctly",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All entered data is displayed accurately; Personalized Visual Navigator on DCS Portal is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Personalized Visual Navigator on DCS Portal' workflow in Digital Customer Service as per specification."
+  },
+  "[25D] Digital Customer Service — Smart Text suggestions for chat based on categories": {
+    "tc_name": "[25D] Digital Customer Service — Smart Text suggestions for chat based on categories",
+    "module": "Digital Customer Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Smart Text suggestions for chat based on categories are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Digital Customer Service",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Digital Customer Service page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Smart Text suggestions for chat based on categories settings as per 26B specifications",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Smart Text suggestions for chat based on categories configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Smart Text suggestions for chat based on categories details are saved correctly",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All entered data is displayed accurately; Smart Text suggestions for chat based on categories is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Smart Text suggestions for chat based on categories' workflow in Digital Customer Service as per specification."
+  },
+  "[26A] Digital Customer Service — Chat History on DCS Portal": {
+    "tc_name": "[26A] Digital Customer Service — Chat History on DCS Portal",
+    "module": "Digital Customer Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Chat History on DCS Portal are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Digital Customer Service",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Digital Customer Service page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Chat History on DCS Portal settings as per 26B specifications",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Chat History on DCS Portal configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Chat History on DCS Portal details are saved correctly",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All entered data is displayed accurately; Chat History on DCS Portal is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Chat History on DCS Portal' workflow in Digital Customer Service as per specification."
+  },
+  "[26A] Digital Customer Service — Embedded Service 26A Reference Implementation with Rules Engine": {
+    "tc_name": "[26A] Digital Customer Service — Embedded Service 26A Reference Implementation with Rules Engine",
+    "module": "Digital Customer Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Embedded Service 26A Reference Implementation with Rules Engine are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Digital Customer Service",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Digital Customer Service page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Embedded Service 26A Reference Implementation with Rules Engine settings as per 26B specifications",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Embedded Service 26A Reference Implementation with Rules Engine configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Embedded Service 26A Reference Implementation with Rules Engine details are saved correctly",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All entered data is displayed accurately; Embedded Service 26A Reference Implementation with Rules Engine is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Embedded Service 26A Reference Implementation with Rules Engine' workflow in Digital Customer Service as per specification."
+  },
+  "[26A] Digital Customer Service — Provide an AI Agent Generated Answer as the Top Search Result in Portal": {
+    "tc_name": "[26A] Digital Customer Service — Provide an AI Agent Generated Answer as the Top Search Result in Portal",
+    "module": "Digital Customer Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Provide an AI Agent Generated Answer as the Top Search Result in Portal are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Digital Customer Service",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Digital Customer Service page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Provide an AI Agent Generated Answer as the Top Search Result in Portal",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Provide an AI Agent Generated Answer as the Top Search Result in Portal information is complete and accurate",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All Provide an AI Agent Generated Answer as the Top Search Result in Portal data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Provide an AI Agent Generated Answer as the Top Search Result in Portal' workflow in Digital Customer Service as per specification."
+  },
+  "[26A] Digital Customer Service — Support new AI homepage for Agentic AI on DCS portal": {
+    "tc_name": "[26A] Digital Customer Service — Support new AI homepage for Agentic AI on DCS portal",
+    "module": "Digital Customer Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Support new AI homepage for Agentic AI on DCS portal are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Digital Customer Service",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Digital Customer Service page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Support new AI homepage for Agentic AI on DCS portal settings as per 26B specifications",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Support new AI homepage for Agentic AI on DCS portal configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Support new AI homepage for Agentic AI on DCS portal details are saved correctly",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All entered data is displayed accurately; Support new AI homepage for Agentic AI on DCS portal is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Support new AI homepage for Agentic AI on DCS portal' workflow in Digital Customer Service as per specification."
+  },
+  "[26B] Digital Customer Service — Support for AI Agent Service Survey for DCS Portal": {
+    "tc_name": "[26B] Digital Customer Service — Support for AI Agent Service Survey for DCS Portal",
+    "module": "Digital Customer Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Support for AI Agent Service Survey for DCS Portal are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Digital Customer Service",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Digital Customer Service page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Support for AI Agent Service Survey for DCS Portal settings as per 26B specifications",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Support for AI Agent Service Survey for DCS Portal configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Support for AI Agent Service Survey for DCS Portal details are saved correctly",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All entered data is displayed accurately; Support for AI Agent Service Survey for DCS Portal is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Support for AI Agent Service Survey for DCS Portal' workflow in Digital Customer Service as per specification."
+  },
+  "[26B] Digital Customer Service — Support for AI Agent Service Survey for Embedded Service Chat": {
+    "tc_name": "[26B] Digital Customer Service — Support for AI Agent Service Survey for Embedded Service Chat",
+    "module": "Digital Customer Service",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Support for AI Agent Service Survey for Embedded Service Chat are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Digital Customer Service",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Digital Customer Service page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Support for AI Agent Service Survey for Embedded Service Chat settings as per 26B specifications",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The Support for AI Agent Service Survey for Embedded Service Chat configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Support for AI Agent Service Survey for Embedded Service Chat details are saved correctly",
+        "navigation": "Navigator > Digital Customer Service",
+        "expected_result": "All entered data is displayed accurately; Support for AI Agent Service Survey for Embedded Service Chat is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Support for AI Agent Service Survey for Embedded Service Chat' workflow in Digital Customer Service as per specification."
+  }
+}

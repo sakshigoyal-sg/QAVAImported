@@ -1,0 +1,287 @@
+{
+  "kb_id": "fdda6795-dc8d-49ee-946d-097afe15ca0d",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-08T16:02:28.608063+00:00",
+  "oracle_version": "26B",
+  "confidence": 0.75,
+  "verified_by_human": false,
+  "expires_at": "2027-01-04T16:02:28.608063+00:00",
+  "usage_count": 0,
+  "source": "release_ingester",
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "source": "oracle_cloud_readiness",
+    "auto_ingested": true,
+    "ai_agents_found": 22
+  },
+  "keywords": [
+    "26b",
+    "procurement",
+    "what's new",
+    "release notes",
+    "oracle cloud readiness",
+    "new feature"
+  ],
+  "summary": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "ai_agents_found": 22,
+    "content_chars": 11448,
+    "source": "oracle_cloud_readiness"
+  },
+  "release_notes_text": "Oracle Fusion Cloud Procurement 26B What's New. . What's New Update 26B G49192-04 Title and Copyright Information Oracle Fusion Cloud Procurement 26B What's New G49192-04 Copyright \u00a9 0, 2026 Oracle and/or its affiliates.\n\nRevision History. . Revision History This document will continue to evolve as existing sections change and new information is added. All updates appear in the following table: Date Module Feature Notes 22 MAY 2026 Supplier Model Redwood: Register Suppliers with Trusted Data from Moody's Added feature. 01 MAY 2026 Common Procurement Redwood: Set Up Purchasing Moved feature from Purchasing to Common Procurement. 01 MAY 2026 Common Procurement Integrate and Extend Procurement Using REST Resources Revised Description. 01 MAY 2026 Sourcing AI Agent: Research Suppliers with AI Revised entire feature. 01 MAY 2026 Sourcing AI Agentic App: Sourcing Command Center Revised Steps to Enable and Access Requirements. 01 MAY 2026 Procurement Contracts Author Contract Terms with AI Powered Word Add-In Adde\n\nOverview. . Overview Have an idea? We're here and we're listening. If you have a suggestion on how to make our cloud services even better then go ahead and tell us. There are several ways to submit your ideas, for example, through the Ideas Lab on Oracle Customer Connect. Wherever you see this icon before the feature name it means we delivered one of your ideas. Give us feedback We welcome your comments and suggestions to improve the content. Please send us your feedback at oracle_fusion_applications_help_ww_grp@oracle.com . Disclaimer The information contained in this document may include statements about Oracle's product development plans. Many factors can materially affect Oracle's product development plans and the nature and timing of future product releases. Accordingly, this Informat\n\nOptional Uptake of New Features (Opt In). . Optional Uptake of New Features (Opt In) Oracle Cloud Applications delivers new updates every quarter. This means every three months you'll receive new functionality to help you efficiently and effectively manage your business. Some features are delivered Enabled meaning they are immediately available to end users. Other features are delivered Disabled meaning you have to take action to make available. Features delivered Disabled can be activated for end users by stepping through the following instructions using the following privileges: Review Applications Offering (ASM_REVIEW_APPLICATIONS_OFFERINGS_PRIV) Configure Oracle Fusion Applications Offering (ASM_CONFIGURE_OFFERING_PRIV) Here\u2019s how you opt in to new features: Click Navigator > My Enterp\n\nFeature Summary. . Feature Summary Impact to Existing Processes Definitions Large scale: These features have a higher potential impact on users due to their complex designs. Focus your acceptance testing on these features. Small scale: These features have minimal impact on users and typically involve minor changes to fields, validations, or programs. Report: These features have minimal impact on users and include new or modified, Oracle-delivered, ready-to-run reports. None: These features are not delivered enabled. These features will need steps to use. You can choose if and when to enable them. Potential Setup: Features showing Potential Setup in Actions to Enable indicate that there is prerequisite or optional configuration to consider. This may change the feature's impact to your busin\n\nAI Agent: Configuration Advisor. . Use an AI agent to help you identify the optimal configuration for a configured item according to your inputs. Use the agent to compare two or more configurations and select the best one. Realize these benefits: Deliver faster, data-driven configuration recommendations . Enable CSRs to respond quickly and accurately to customer needs. Improve customer satisfaction . Provide personalized, easy-to-explain solutions with clear alternative options. Enhance CSR productivity . Automate complex configuration analysis and streamline access to detailed information. Ensure consistent and accuracy . Provide error-free recommendations across the service team to support higher service quality and upsell opportunities. Use the Configuration Advisor AI Assistant to quic\n\nRedwood: Manage Configured Items and Review Their Structures. . Use a redesigned page to view your configured items. View each item's sales structure and complete structure. Use generative AI to update the item's description according to the options that you select when you configure that item. Manage exceptions that might come up while creating the configured item. Realize these benefits: Search for and manage configured items on a single page. View each configured item\u2019s sales structure and complete structure. Manage the configured item's exceptions. Use generative AI to update the configured item's description. Steps to enable and configure Use the Opt In UI to enable this feature. For instructions, refer to the Optional Uptake of New Features section of this document. Offering: Manufac\n\nRedwood: Enable Supply Chain Orchestration's Redesigned Landing Page. . Use Supply Chain Orchestration's redesigned landing page as the starting point to manage your supply requests. Get a summary of the supply requests that you recently received or need your attention. Modify the page to meet your needs. Realize these benefits: Monitor and manage supply requests . Gain visibility into supply requests to efficiently track and control activity. Navigate to key tasks quickly . Access essential actions such as creating a new supply requests, searching existing supply requests, and monitoring supply exceptions or alerts. Customize your dashboard with relevant KPIs . Add business-specific key performance indicators using OTBI to tailor the page to your operational needs. Supply Chain Orchestrat\n\nUse Supply Chain Orchestration to Support Contract Manufacturing for Process Manufacturing In Your Plan-to-Produce Flows. . Oracle Supply Chain Planning will send a planned order to Oracle Supply Chain Orchestration, then Supply Chain Orchestration will create a process work order to track the manufacturing progress at the contract manufacturers facility and a purchase order on the contract manufacturer to pay for the manufacturing services. Supply Chain Orchestration will also manage the demand changes that it receives from Supply Chain Planning and supply changes from the Contract Manufacturer to keep demand and supply synchronized with each other. Realize these benefits: End-to-End Supply Chain Visibility and Control Real-time Progress Tracking: Oracle Supply Chain Orchestration provide\n\nAI Agent: B2B Message Converter - Enrich Workflow Features Along with Upload and Download Capabilities. . You can use the B2B Message Converter AI agent to streamline the conversion of B2B messages such as shipments from a Fusion Application REST resource into industry-standard formats. Shipments are currently supported in OAGIS 10.1. Users can perform a complete sequence of messaging conversion steps within the agent, including uploading and downloading mapping files. All actions, ranging from entering instructions and uploading mapping files, to initiating conversions and downloading outputs are performed through the AI Agent Studio chat interface. Sample Prompts Convert Shipment Number 67891 to OAGIS Once the request is successfully completed, you have the option to download documents a\n\nRedwood: Define Processing Rules for B2B Messages. . Set up message processing rules to automatically modify inbound messages to meet your enterprise-specific collaboration requirements. You can now set default values or set fields as required, all without complex development. You now have: Increased Flexibility : Easily adapt message processing to specific business or trading partner requirements without needing to custom write your code. Reduced Development Overhead : Nontechnical users or functional administrators can manage rules, minimizing the need for complex development efforts. Steps to enable and configure You can access this functionality by enabling the feature Simplify Configuration and Processing for B2B Messaging . After you opt in, perform the following steps to add and con\n\nRedwood: Receive an Order from Oracle Configure, Price, Quote (CPQ). . Use the new predefined Oracle CPQ message definition Oracle-1-0-A2A-CPQ-Quote-In to receive quote messages from Oracle CPQ and seamlessly transform them into the appropriate payload format required by Fusion Order Management for order ingestion. You can now send status update notifications about the processing of the Oracle-1-0-A2A-CPQ-Quote-In message automatically to the initiating user in CPQ by leveraging the outbound application response message, Oracle-1-0-A2A-Application-Response-Out. Here are some of the benefits of this feature: Streamlined Data Transfer : This integration simplifies the quote-to-order process, reducing manual effort, and enabling a smoother transition from configured quotes to actionable sales\n\nRedwood: Configure Collaboration Messaging. . You can now use a Redwood page to configure parameter values that control how Collaboration Messaging processes outbound and inbound messages. These are the parameters that can be defined on the page: Trading Partner Search Configuration Default Service Provider : The drop-down list shows predefined service providers in Collaboration Messaging. The selected provider becomes the default in the Trading Partner ID selection dialog when editing supplier B2B configurations. Message Storage: If these options are deselected, the system will not store the source or transformed outbound and inbound documents. Message Payload Logging Maximum Message Payload Size : If the original or transformed payload exceeds the specified size, it won\u2019t be logged. If n\n\nRedwood: Set up Supplier and Customer Collaboration Messaging Using a Redwood Page. . Use the B2B Documents task to set up default B2B connections for outbound order forecasts and supply forecasts. Collaboration messaging can now use the default settings to route messages, eliminating the need to configure connection details for each customer and supplier. Here are the messages covered by this feature: Supply Planning Data - Inbound Order Forecast - Outbound Order Forecast Commit - Inbound Order Forecast - Inbound Supply Forecast - Outbound You can reduce the setup time by defining a default connection for each outbound document and getting partner identification from the message payload. If you're using a single service provider, there is no other customer or supplier specific setup requi\n\nRedwood: Override Inbound Message Definitions. . You can now override a service provider\u2019s inbound message definition to customize how messages received from a particular trading partner are processed. Instead of using the default inbound message definition set by the service provider, you can define alternate formats, standards, or data mappings for that partner\u2019s inbound communications. This ensures seamless integration with your business processes without impacting other partners or the overall service provider configuration. Here are some of the benefits of this feature: Flexibility to meet partner-specific requirements: You can tailor the message structure, content, and transformation to meet individual trading partner requirements. This customization is helpful because not all tradin",
+  "ai_agents_discovered": [
+    {
+      "agent_name": "Sourcing Ai Agent",
+      "module": "Procurement",
+      "description": "t Redwood: Set Up Purchasing Moved feature from Purchasing to Common Procurement. 01 MAY 2026 Common Procurement Integrate and Extend Procurement Using REST Resources Revised Description. 01 MAY 2026 Sourcing AI Agent: Research Suppliers with AI Revised entire feature. 01 MAY 2026 Sourcing AI Agenti",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-t71382.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Purchasing Ai Agent",
+      "module": "Procurement",
+      "description": "urement Contracts and Enterprise Contracts Bug Fixes in This Update Added an entry to the feature. 01 MAY 2026 Purchasing Redwood: Search When Editing Purchase Orders Revised Description. 01 MAY 2026 Purchasing AI Agent: Purchase Order Status Advisor Revised Description, Tips and Considerations, and",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-t71382.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Purchase Order Status Advisor",
+      "module": "Procurement",
+      "description": "Enterprise Contracts Bug Fixes in This Update Added an entry to the feature. 01 MAY 2026 Purchasing Redwood: Search When Editing Purchase Orders Revised Description. 01 MAY 2026 Purchasing AI Agent: Purchase Order Status Advisor Revised Description, Tips and Considerations, and Access Requirements 0",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-t71382.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Enable Collaboration Messaging Ai Agent",
+      "module": "Procurement",
+      "description": "requisite or optional configuration to consider. This may change the feature's impact to your business processes. Download feature summary table. Module Feature Impact to Existing Processes Action to Enable Collaboration Messaging AI Agent: B2B Message Converter - Enrich Workflow Features Along with",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-t73758.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Order Ai Agent",
+      "module": "Procurement",
+      "description": "Resources None REST APIs Common Procurement Redwood: Set Up Purchasing None Opt In plus Setup Configure to Order Redwood: Manage Configured Items and Review Their Structures None Opt In Configure to Order AI Agent: Configuration Advisor Small scale None Procurement Contracts Author Contract Terms wi",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-t73758.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "None Purchasing Ai Agent",
+      "module": "Procurement",
+      "description": "ts Redwood: Manage Structured Terms, Notes and Related Contracts None Setup Required Procurement Contracts Selected Procurement Contracts and Enterprise Contracts Bug Fixes in This Update Small scale None Purchasing AI Agent: Purchase Order Status Advisor None Setup Required Purchasing Redwood: Add ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-t73758.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "None Sourcing Ai Agent",
+      "module": "Procurement",
+      "description": "Small scale Potential Setup Purchasing Redwood: View an Expired Status for Inactive Purchase Agreements Small scale Potential Setup Purchasing Selected Purchasing Bug Fixes in This Update Small scale None Sourcing AI Agent: Autonomous Sourcing Assistant Enhancements None Setup Required Sourcing AI A",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-t73758.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Setup Required Sourcing Ai Agent",
+      "module": "Procurement",
+      "description": "or Inactive Purchase Agreements Small scale Potential Setup Purchasing Selected Purchasing Bug Fixes in This Update Small scale None Sourcing AI Agent: Autonomous Sourcing Assistant Enhancements None Setup Required Sourcing AI Agent: Research Suppliers with AI None Setup Required Sourcing AI Agentic",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-t73758.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Configuration Advisor",
+      "module": "Procurement",
+      "description": "REST APIs Common Procurement Redwood: Set Up Purchasing None Opt In plus Setup Configure to Order Redwood: Manage Configured Items and Review Their Structures None Opt In Configure to Order AI Agent: Configuration Advisor Small scale None Procurement Contracts Author Contract Terms with AI Powered W",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-t73758.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Purchase Order Status Advisor",
+      "module": "Procurement",
+      "description": "red Terms, Notes and Related Contracts None Setup Required Procurement Contracts Selected Procurement Contracts and Enterprise Contracts Bug Fixes in This Update Small scale None Purchasing AI Agent: Purchase Order Status Advisor None Setup Required Purchasing Redwood: Add Ad Hoc Approvers on Purcha",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-t73758.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Autonomous Sourcing Assistant",
+      "module": "Procurement",
+      "description": "tup Purchasing Redwood: View an Expired Status for Inactive Purchase Agreements Small scale Potential Setup Purchasing Selected Purchasing Bug Fixes in This Update Small scale None Sourcing AI Agent: Autonomous Sourcing Assistant Enhancements None Setup Required Sourcing AI Agent: Research Suppliers",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-t73758.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "Procurement",
+      "description": "view of Setting Up Supply Chain Orchestration Using Supply Chain Orchestration Manage Exceptions for Configured Items Overview of Guided Journey Enable a Guided Journey for Redwood Pages How do I use AI Agent Studio? Access requirements To access the Oracle AI Agent Studio for Fusion Applications an",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-f42445.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Oracle Ai Agent",
+      "module": "Procurement",
+      "description": "Supply Chain Orchestration Manage Exceptions for Configured Items Overview of Guided Journey Enable a Guided Journey for Redwood Pages How do I use AI Agent Studio? Access requirements To access the Oracle AI Agent Studio for Fusion Applications and manage SCM AI agents, users must be assigned a con",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-f42445.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Scm Intelligent Agent",
+      "module": "Procurement",
+      "description": "I Agent Studio? Access requirements To access the Oracle AI Agent Studio for Fusion Applications and manage SCM AI agents, users must be assigned a configured job role that contains these duty roles: SCM Intelligent Agent Management Duty (ORA_RCS_SCM_AI_AGENT_MANAGEMENT_DUTY and ORA_RCS_SCM_AI_AGENT",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-f42445.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Fai Genai Agent",
+      "module": "Procurement",
+      "description": "job role that contains these duty roles: SCM Intelligent Agent Management Duty (ORA_RCS_SCM_AI_AGENT_MANAGEMENT_DUTY and ORA_RCS_SCM_AI_AGENT_MANAGEMENT_DUTY_HCM - both duty role codes are required) Fai Genai Agent SCM Administrator Duty (ORA_DR_FAI_GENERATIVE_AI_AGENT_SCM_ADMINISTRATOR_DUTY) In the",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-f42445.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Configuration Advisor",
+      "module": "Procurement",
+      "description": "eamline access to detailed information. Ensure consistent and accuracy . Provide error-free recommendations across the service team to support higher service quality and upsell opportunities. Use the Configuration Advisor AI Assistant to quickly identify and compare the most suitable product configu",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-f42445.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Configuration Advisor Ai Assistant",
+      "module": "Procurement",
+      "description": "eamline access to detailed information. Ensure consistent and accuracy . Provide error-free recommendations across the service team to support higher service quality and upsell opportunities. Use the Configuration Advisor AI Assistant to quickly identify and compare the most suitable product configu",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-f42445.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "Procurement",
+      "description": "uding uploading and downloading mapping files. All actions, ranging from entering instructions and uploading mapping files, to initiating conversions and downloading outputs are performed through the AI Agent Studio chat interface. Sample Prompts Convert Shipment Number 67891 to OAGIS Once the reque",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-f43221.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "File Processor Agent",
+      "module": "Procurement",
+      "description": "to provide the missing information. Is File Upload Required IF conditional This node is used to check whether a mapping file was detected or indicated as present during the processing of user input. File Processor Agent If a file is present, the agent uploads it using the Multi-File Processor tool, ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-f43221.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Oracle Ai Agent",
+      "module": "Procurement",
+      "description": "e mapping files and created a duplicate message definition to upload your changes, the agent will use the most recent duplicate message definition during conversion. Access requirements To access the Oracle AI Agent Studio for Fusion Applications and manage SCM AI agents, users must be assigned a co",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-f43221.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Scm Intelligent Agent",
+      "module": "Procurement",
+      "description": "ing conversion. Access requirements To access the Oracle AI Agent Studio for Fusion Applications and manage SCM AI agents, users must be assigned a configured job role that contains these duty roles: SCM Intelligent Agent Management Duty (ORA_RCS_SCM_AI_AGENT_MANAGEMENT_DUTY and ORA_RCS_SCM_AI_AGENT",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-f43221.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Fai Genai Agent",
+      "module": "Procurement",
+      "description": "job role that contains these duty roles: SCM Intelligent Agent Management Duty (ORA_RCS_SCM_AI_AGENT_MANAGEMENT_DUTY and ORA_RCS_SCM_AI_AGENT_MANAGEMENT_DUTY_HCM \u2013 both duty role codes are required) Fai Genai Agent SCM Administrator Duty (ORA_DR_FAI_GENERATIVE_AI_AGENT_SCM_ADMINISTRATOR_DUTY) In the",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-f43221.htm",
+      "discovered_from": "release_ingester"
+    }
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Procurement",
+      "overall_impact": "Review Required",
+      "severity": "Medium",
+      "summary": "Oracle 26B What's New for Procurement \u2014 see release_notes_text for details",
+      "oracle_release": "26B"
+    }
+  ]
+}

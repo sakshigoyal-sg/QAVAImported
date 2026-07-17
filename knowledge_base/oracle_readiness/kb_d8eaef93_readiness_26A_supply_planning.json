@@ -1,0 +1,168 @@
+{
+  "kb_id": "d8eaef93",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:46:35.760042+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Supply Planning",
+    "area": "scm",
+    "feature_count": 39,
+    "module_count": 4
+  },
+  "summary": "Supply Planning 26A What's New: 39 features across 4 modules. 14 require opt-in/setup.",
+  "keywords": [
+    "Supply Planning",
+    "SCM",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Backlog Management",
+    "Production Scheduling",
+    "Supply Chain Orchestration",
+    "Supply Planning"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Backlog Management",
+      "module": "Backlog Management",
+      "severity": "Low",
+      "severity_justification": "7 features, 7 require opt-in.",
+      "impact_description": "7 new features in Backlog Management.",
+      "affected_features": [
+        "Redwood: Manage Backlog Planning Rules Using a New User Experience",
+        "Redwood: Manage Bills of Distribution Using a New User Experience",
+        "Redwood: Manage Deep Links to Planning Pages and Visualizations",
+        "Redwood: Manage Item Descriptive Attributes Using a New User Experience",
+        "Redwood: Manage Sourcing Assignments Using a New User Experience",
+        "Redwood: Manage Sourcing Rules Using a New User Experience",
+        "Redwood: Override Planned Dates for Reserved Order Lines"
+      ],
+      "key_changes": [
+        "Redwood: Manage Backlog Planning Rules Using a New User Experience",
+        "Redwood: Manage Bills of Distribution Using a New User Experience",
+        "Redwood: Manage Deep Links to Planning Pages and Visualizations",
+        "Redwood: Manage Item Descriptive Attributes Using a New User Experience",
+        "Redwood: Manage Sourcing Assignments Using a New User Experience",
+        "Redwood: Manage Sourcing Rules Using a New User Experience",
+        "Redwood: Override Planned Dates for Reserved Order Lines"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 7
+    },
+    {
+      "module_name": "Production Scheduling",
+      "module": "Production Scheduling",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Production Scheduling.",
+      "affected_features": [
+        "Schedule Considering Work Order Header Attributes",
+        "Use Sequencing Rules to Schedule Production Lines"
+      ],
+      "key_changes": [
+        "Schedule Considering Work Order Header Attributes",
+        "Use Sequencing Rules to Schedule Production Lines"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "5 features, 2 require opt-in.",
+      "impact_description": "5 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Use Direct Integrations Between Supply Chain Orchestration and Inventory",
+        "Use Direct Integrations Between Supply Chain Orchestration and Manufacturing",
+        "Create Intraorganization Transfer Requests Without Selecting Source Subinventory",
+        "Delete Temporary Data Created When Exploding Configured Items",
+        "Read Subinventory Descriptions in Your Language"
+      ],
+      "key_changes": [
+        "Use Direct Integrations Between Supply Chain Orchestration and Inventory",
+        "Use Direct Integrations Between Supply Chain Orchestration and Manufacturing",
+        "Create Intraorganization Transfer Requests Without Selecting Source Subinventory",
+        "Delete Temporary Data Created When Exploding Configured Items",
+        "Read Subinventory Descriptions in Your Language"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Supply Planning",
+      "module": "Supply Planning",
+      "severity": "High",
+      "severity_justification": "25 features, 3 require opt-in.",
+      "impact_description": "25 new features in Supply Planning.",
+      "affected_features": [
+        "AI Agent: Planning Measure Expression Assistant",
+        "AI Agent: Planning Order Release Assistant",
+        "Redwood: Manage Attribute-Based Transfer Recommendations Using a New User Experience",
+        "Honor the Validity Dates of Process Manufacturing Outputs Specified on a Formula",
+        "Plan Considering Operational Yields and Calculated Batch Quantities in Process Manufacturing",
+        "Plan Process Work Orders for Material that is Both an Ingredient and an Output",
+        "Redwood: Analyze Supplies and Demands Using Additional Capabilities",
+        "Redwood: Compare Orders with More Flexibility",
+        "Redwood: Configure Exceptions Sets Using a New User Experience",
+        "Redwood: Create Link to External Systems Using a New User Experience"
+      ],
+      "key_changes": [
+        "AI Agent: Planning Measure Expression Assistant",
+        "AI Agent: Planning Order Release Assistant",
+        "Redwood: Manage Attribute-Based Transfer Recommendations Using a New User Experience",
+        "Honor the Validity Dates of Process Manufacturing Outputs Specified on a Formula",
+        "Plan Considering Operational Yields and Calculated Batch Quantities in Process Manufacturing",
+        "Plan Process Work Orders for Material that is Both an Ingredient and an Output",
+        "Redwood: Analyze Supplies and Demands Using Additional Capabilities",
+        "Redwood: Compare Orders with More Flexibility",
+        "Redwood: Configure Exceptions Sets Using a New User Experience",
+        "Redwood: Create Link to External Systems Using a New User Experience",
+        "Redwood: Create a Duplicate of an Existing Visualization",
+        "Redwood: Manage Bills of Distribution Using a New User Experience",
+        "Redwood: Manage Deep Links to Planning Pages and Visualizations",
+        "Redwood: Manage Dimension Catalogs Using a New User Experience",
+        "Redwood: Manage Item Descriptive Attributes Using a New User Experience",
+        "Redwood: Manage Item Relationships Using a New User Experience",
+        "Redwood: Manage Measures Using Additional Capabilities",
+        "Redwood: Manage Pegging Analysis Using a New User Experience",
+        "Redwood: Manage Simulation Sets Using a New User Experience",
+        "Redwood: Manage Sourcing Assignments Using a New User Experience",
+        "Redwood: Manage Sourcing Rules Using a New User Experience",
+        "Redwood: Manage Suppliers Using a New User Experience",
+        "Redwood: Manage Supply Network Model Using a New User Experience",
+        "Redwood: Use Additional Capabilities to Manage Demand Fulfillment",
+        "View Measure Values in the Principal UOM for an Item"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 3
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Backlog Management",
+    "Production Scheduling",
+    "Supply Chain Orchestration",
+    "Supply Planning"
+  ],
+  "recommended_actions": [
+    "Review Backlog Management changes and run regression tests.",
+    "Review Production Scheduling changes and run regression tests.",
+    "Review Supply Chain Orchestration changes and run regression tests.",
+    "Review Supply Planning changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Supply Planning 26A delivers 39 new features and enhancements across 4 functional areas. AI-driven features: 4. Features requiring opt-in or setup: 14.",
+  "ai_capabilities": [
+    "Use Direct Integrations Between Supply Chain Orchestration and Inventory",
+    "Use Direct Integrations Between Supply Chain Orchestration and Manufacturing",
+    "AI Agent: Planning Measure Expression Assistant",
+    "AI Agent: Planning Order Release Assistant"
+  ]
+}

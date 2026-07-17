@@ -1,0 +1,1424 @@
+{
+  "[25C] Configuration and Extensibility — AI-Generated Product Recommendations": {
+    "tc_name": "[25C] Configuration and Extensibility — AI-Generated Product Recommendations",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI-Generated Product Recommendations are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for AI-Generated Product Recommendations",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the AI-Generated Product Recommendations process/flow",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The AI-Generated Product Recommendations process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Configuration and Extensibility > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the AI-Generated Product Recommendations output and downstream data",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The AI-Generated Product Recommendations has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI-Generated Product Recommendations' workflow in Configuration and Extensibility as per specification."
+  },
+  "[25C] Configuration and Extensibility — BOM Synchronization Options": {
+    "tc_name": "[25C] Configuration and Extensibility — BOM Synchronization Options",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for BOM Synchronization Options are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the BOM Synchronization Options test",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the BOM Synchronization Options action",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The BOM Synchronization Options process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the BOM Synchronization Options result in the system",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "System reflects the BOM Synchronization Options changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'BOM Synchronization Options' workflow in Configuration and Extensibility as per specification."
+  },
+  "[25C] Configuration and Extensibility — Configuration Auto-Generation Enhancements": {
+    "tc_name": "[25C] Configuration and Extensibility — Configuration Auto-Generation Enhancements",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Configuration Auto-Generation Enhancements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Configuration Auto-Generation Enhancements",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Configuration Auto-Generation Enhancements process/flow",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration Auto-Generation Enhancements process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Configuration and Extensibility > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Configuration Auto-Generation Enhancements output and downstream data",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration Auto-Generation Enhancements has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configuration Auto-Generation Enhancements' workflow in Configuration and Extensibility as per specification."
+  },
+  "[25C] Configuration and Extensibility — Intelligence Portal": {
+    "tc_name": "[25C] Configuration and Extensibility — Intelligence Portal",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Intelligence Portal are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Intelligence Portal settings as per 26B specifications",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Intelligence Portal configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Intelligence Portal details are saved correctly",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All entered data is displayed accurately; Intelligence Portal is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Intelligence Portal' workflow in Configuration and Extensibility as per specification."
+  },
+  "[25C] Configuration and Extensibility — New Page to Resolve Unsupported EL Expressions Used in Navigation Entries": {
+    "tc_name": "[25C] Configuration and Extensibility — New Page to Resolve Unsupported EL Expressions Used in Navigation Entries",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for New Page to Resolve Unsupported EL Expressions Used in Navigation Entries are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the New Page to Resolve Unsupported EL Expressions Used in Navigation Entries settings as per 26B specifications",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The New Page to Resolve Unsupported EL Expressions Used in Navigation Entries configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all New Page to Resolve Unsupported EL Expressions Used in Navigation Entries details are saved correctly",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All entered data is displayed accurately; New Page to Resolve Unsupported EL Expressions Used in Navigation Entries is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'New Page to Resolve Unsupported EL Expressions Used in Navigation Entries' workflow in Configuration and Extensibility as per specification."
+  },
+  "[25C] Configuration and Extensibility — Oracle Visual Builder Studio": {
+    "tc_name": "[25C] Configuration and Extensibility — Oracle Visual Builder Studio",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Oracle Visual Builder Studio are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Oracle Visual Builder Studio settings as per 26B specifications",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Oracle Visual Builder Studio configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Oracle Visual Builder Studio details are saved correctly",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All entered data is displayed accurately; Oracle Visual Builder Studio is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Oracle Visual Builder Studio' workflow in Configuration and Extensibility as per specification."
+  },
+  "[25D] Configuration and Extensibility — Changes in the Structure work area": {
+    "tc_name": "[25D] Configuration and Extensibility — Changes in the Structure work area",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Changes in the Structure work area are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Changes in the Structure work area field with the new value: Test Record 26B",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Changes in the Structure work area is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Changes in the Structure work area' workflow in Configuration and Extensibility as per specification."
+  },
+  "[25D] Configuration and Extensibility — Oracle Visual Builder Studio": {
+    "tc_name": "[25D] Configuration and Extensibility — Oracle Visual Builder Studio",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Oracle Visual Builder Studio are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Oracle Visual Builder Studio settings as per 26B specifications",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Oracle Visual Builder Studio configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Oracle Visual Builder Studio details are saved correctly",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All entered data is displayed accurately; Oracle Visual Builder Studio is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Oracle Visual Builder Studio' workflow in Configuration and Extensibility as per specification."
+  },
+  "[25D] Configuration and Extensibility — Redwood appearance editor and themes": {
+    "tc_name": "[25D] Configuration and Extensibility — Redwood appearance editor and themes",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood appearance editor and themes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Redwood appearance editor and themes field with the new value: Test Record 26B",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Redwood appearance editor and themes is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood appearance editor and themes' workflow in Configuration and Extensibility as per specification."
+  },
+  "[26A] Configuration and Extensibility — Product Workbench - Related Configurations Enhancements": {
+    "tc_name": "[26A] Configuration and Extensibility — Product Workbench - Related Configurations Enhancements",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Product Workbench - Related Configurations Enhancements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Product Workbench - Related Configurations Enhancements settings as per 26B specifications",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Product Workbench - Related Configurations Enhancements configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Product Workbench - Related Configurations Enhancements details are saved correctly",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All entered data is displayed accurately; Product Workbench - Related Configurations Enhancements is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Product Workbench - Related Configurations Enhancements' workflow in Configuration and Extensibility as per specification."
+  },
+  "[26A] Configuration and Extensibility — Redwood Configuration Administration": {
+    "tc_name": "[26A] Configuration and Extensibility — Redwood Configuration Administration",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Configuration Administration are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood Configuration Administration settings as per 26B specifications",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Redwood Configuration Administration configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood Configuration Administration details are saved correctly",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All entered data is displayed accurately; Redwood Configuration Administration is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Configuration Administration' workflow in Configuration and Extensibility as per specification."
+  },
+  "[26A] Configuration and Extensibility — Redwood Configuration Rules": {
+    "tc_name": "[26A] Configuration and Extensibility — Redwood Configuration Rules",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Configuration Rules are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood Configuration Rules settings as per 26B specifications",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Redwood Configuration Rules configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood Configuration Rules details are saved correctly",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All entered data is displayed accurately; Redwood Configuration Rules is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Configuration Rules' workflow in Configuration and Extensibility as per specification."
+  },
+  "[26A] Configuration and Extensibility — Redwood appearance editor and themes: classic themes": {
+    "tc_name": "[26A] Configuration and Extensibility — Redwood appearance editor and themes: classic themes",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood appearance editor and themes: classic themes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Redwood appearance editor and themes: classic themes field with the new value: Test Record 26B",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Redwood appearance editor and themes: classic themes is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood appearance editor and themes: classic themes' workflow in Configuration and Extensibility as per specification."
+  },
+  "[26B] Configuration and Extensibility — Custom domain to access Oracle Fusion Cloud Applications": {
+    "tc_name": "[26B] Configuration and Extensibility — Custom domain to access Oracle Fusion Cloud Applications",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Custom domain to access Oracle Fusion Cloud Applications are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Custom domain to access Oracle Fusion Cloud Applications settings as per 26B specifications",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Custom domain to access Oracle Fusion Cloud Applications configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Custom domain to access Oracle Fusion Cloud Applications details are saved correctly",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All entered data is displayed accurately; Custom domain to access Oracle Fusion Cloud Applications is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Custom domain to access Oracle Fusion Cloud Applications' workflow in Configuration and Extensibility as per specification."
+  },
+  "[26B] Configuration and Extensibility — Top-Selling Configurations Recommendations": {
+    "tc_name": "[26B] Configuration and Extensibility — Top-Selling Configurations Recommendations",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Top-Selling Configurations Recommendations are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Top-Selling Configurations Recommendations settings as per 26B specifications",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Top-Selling Configurations Recommendations configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Top-Selling Configurations Recommendations details are saved correctly",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All entered data is displayed accurately; Top-Selling Configurations Recommendations is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Top-Selling Configurations Recommendations' workflow in Configuration and Extensibility as per specification."
+  },
+  "[26C] Configuration and Extensibility — Guided Configuration AI-Assist Agent for CPQ Running in Fusion": {
+    "tc_name": "[26C] Configuration and Extensibility — Guided Configuration AI-Assist Agent for CPQ Running in Fusion",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Guided Configuration AI-Assist Agent for CPQ Running in Fusion are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Guided Configuration AI-Assist Agent for CPQ Running in Fusion",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Guided Configuration AI-Assist Agent for CPQ Running in Fusion process/flow",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Guided Configuration AI-Assist Agent for CPQ Running in Fusion process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Configuration and Extensibility > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Guided Configuration AI-Assist Agent for CPQ Running in Fusion output and downstream data",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Guided Configuration AI-Assist Agent for CPQ Running in Fusion has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Guided Configuration AI-Assist Agent for CPQ Running in Fusion' workflow in Configuration and Extensibility as per specification."
+  },
+  "[26C] Configuration and Extensibility — Message Only Rules": {
+    "tc_name": "[26C] Configuration and Extensibility — Message Only Rules",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Message Only Rules are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Message Only Rules settings as per 26B specifications",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Message Only Rules configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Message Only Rules details are saved correctly",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All entered data is displayed accurately; Message Only Rules is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Message Only Rules' workflow in Configuration and Extensibility as per specification."
+  },
+  "[26C] Configuration and Extensibility — Quick action links on the home page": {
+    "tc_name": "[26C] Configuration and Extensibility — Quick action links on the home page",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Quick action links on the home page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Quick action links on the home page settings as per 26B specifications",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Quick action links on the home page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Quick action links on the home page details are saved correctly",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All entered data is displayed accurately; Quick action links on the home page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Quick action links on the home page' workflow in Configuration and Extensibility as per specification."
+  },
+  "[26C] Configuration and Extensibility — Redwood Configuration UI for Sales Users": {
+    "tc_name": "[26C] Configuration and Extensibility — Redwood Configuration UI for Sales Users",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Configuration UI for Sales Users are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood Configuration UI for Sales Users settings as per 26B specifications",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Redwood Configuration UI for Sales Users configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood Configuration UI for Sales Users details are saved correctly",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All entered data is displayed accurately; Redwood Configuration UI for Sales Users is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Configuration UI for Sales Users' workflow in Configuration and Extensibility as per specification."
+  },
+  "[26C] Configuration and Extensibility — Redwood Migration Tool for Modernizing Configurator UI": {
+    "tc_name": "[26C] Configuration and Extensibility — Redwood Migration Tool for Modernizing Configurator UI",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Migration Tool for Modernizing Configurator UI are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood Migration Tool for Modernizing Configurator UI settings as per 26B specifications",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Redwood Migration Tool for Modernizing Configurator UI configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood Migration Tool for Modernizing Configurator UI details are saved correctly",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "All entered data is displayed accurately; Redwood Migration Tool for Modernizing Configurator UI is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Migration Tool for Modernizing Configurator UI' workflow in Configuration and Extensibility as per specification."
+  },
+  "[26C] Configuration and Extensibility — Redwood appearance editor: Accurate brand color rendering in application pages": {
+    "tc_name": "[26C] Configuration and Extensibility — Redwood appearance editor: Accurate brand color rendering in application pages",
+    "module": "Configuration and Extensibility",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood appearance editor: Accurate brand color rendering in application pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Configuration and Extensibility",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Configuration and Extensibility page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Redwood appearance editor: Accurate brand color rendering in application pages field with the new value: Test Record 26B",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Configuration and Extensibility",
+        "expected_result": "The Redwood appearance editor: Accurate brand color rendering in application pages is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood appearance editor: Accurate brand color rendering in application pages' workflow in Configuration and Extensibility as per specification."
+  }
+}

@@ -33,8 +33,10 @@ def parse_document(file_path: str, doc_type_hint: str = "AUTO") -> ParsedDocumen
         parsed = _parse_docx(file_path)
     elif ext in (".xlsx", ".xls"):
         parsed = _parse_excel(file_path)
+    elif ext == ".csv":
+        parsed = _parse_csv(file_path)
     else:
-        raise ValueError(f"Unsupported file format: {ext}. Use PDF, DOCX, or XLSX.")
+        raise ValueError(f"Unsupported file format: {ext}. Use PDF, DOCX, XLSX, or CSV.")
 
     parsed.filename = filename
     parsed.char_count = len(parsed.raw_text)
@@ -203,6 +205,35 @@ def _parse_excel(file_path: str) -> ParsedDocument:
     )
 
 
+# ─── CSV Parser ───────────────────────────────────────────────────────────────
+
+def _parse_csv(file_path: str) -> ParsedDocument:
+    import csv as _csv
+
+    rows_text = []
+    row_count = 0
+    # Same "|"-joined row-grid convention _parse_excel uses, so downstream
+    # extraction sees a consistent tabular format regardless of source type.
+    with open(file_path, "r", encoding="utf-8-sig", newline="") as f:
+        reader = _csv.reader(f)
+        for row in reader:
+            cells = [str(c).strip() for c in row]
+            if any(cells):
+                rows_text.append(" | ".join(cells))
+                row_count += 1
+
+    filename = Path(file_path).stem
+    text = f"\n=== Sheet: {filename} ===\n" + "\n".join(rows_text)
+
+    return ParsedDocument(
+        raw_text=text,
+        sections=[{"title": filename, "content": "\n".join(rows_text)}],
+        source_format="csv",
+        page_count=1,
+        tables_found=1 if row_count > 0 else 0,
+    )
+
+
 # ─── Helpers ──────────────────────────────────────────────────────────────────
 
 def _is_heading(text: str) -> bool:
@@ -254,12 +285,16 @@ def _detect_doc_type(parsed: ParsedDocument) -> str:
     return best if scores[best] > 0 else "FDD"
 
 
-def truncate_for_llm(text: str, max_chars: int = 50000) -> str:
-    """Truncate document text to fit within LLM context limits."""
+def truncate_for_llm(text: str, max_chars: int = 32000) -> str:
+    """Truncate document text to fit within LLM context limits.
+    Was 50000 (12500 tokens) → 32000 (8000 tokens): saves ~4500 tokens per call.
+    Keeps first 24k (intro + requirements) + last 8k (conclusions/appendices).
+    """
     if len(text) <= max_chars:
         return text
-    # Keep first 40k + last 10k to preserve intro and conclusions
-    return text[:40000] + "\n\n[...document truncated for analysis...]\n\n" + text[-10000:]
+    head = int(max_chars * 0.75)   # 24000 chars — covers most FDD content
+    tail = max_chars - head        # 8000  chars — catches late appendix items
+    return text[:head] + "\n\n[...document truncated...]\n\n" + text[-tail:]
 
 
 def split_by_sections(text: str, section_patterns: list[str]) -> list[dict]:

@@ -1,0 +1,37 @@
+{
+  "kb_id": "0aef3204-9029-42b1-a678-66428f28eda9",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:17.744694+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:17.744694+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapfm",
+    "guide_title": "Implementing Project Financial Management and Grants Management",
+    "chapter_title": "Overview of Implementing Project Financial Management and Grants Management ",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/overview-of-implementing-project-financial-management-and-grants.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "csv file packages",
+    "functional areas",
+    "implementation projects",
+    "oapfm",
+    "oracle_docs",
+    "project management",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Implementing Project Financial Management and Grants Management. Chapter: Overview of Implementing Project Financial Management and Grants Management . Sections: Functional Areas, Implementation Projects, CSV File Packages, Rapid Implementation. The first implementation step is to configure the Project Financial Management and Grants Management offering in the Setup and Maintenance work area by selecting the relevant offering, functional areas, and features that you want to make available to implement. To implement Project Financial Management and Grants Management, you must have the Application Implementation Consultant role (ORA_ASM_APPLICATION_IMPLEMENTATION_CONSULTANT_JOB). Use the Project Financial Management and Grants Management\noffering to configure how you manage projects, including how to plan,\nbudget, forecast, manage awards, collect costs, bill customers, and\nreport performance. You can implement Project Financial Management and\nGrants Management in the following ways: Using Functional Areas Using Implementation Projects Using CSV File Packages Using Rapid Implementation Functional Areas Functional areas gives you the flexibility\nto set up different functional areas of the offering at different\ntimes. You can begin with setup of the functional areas you require\nimmediately and then set up other functional areas as you adopt additional\noffering functionality over time. This setup process is ideal for\nan enterprise looking for a simpler implementation approach. Let's take a look at the project-related functional\nareas available in this offering. Functional Area Description Project Organizations Configure how you manage project units, project classifications,\norganization hierarchies, and business unit options. Project Foundation Configure how you manage project organizations, create\nprojects, plan project tasks, and review project details. This common\nfoundation is shared across the Project Financial Management applications. Burdening Configure options used to calculate, group, and apply\nindirect costs to project expenditure items to report and account\nfor the total cost of a project. Grants Management Foundation Configure how you create and maintain awards, award\nfunding, and award projects. Project Control Configure how you monitor project execution, progress,\nbudgeting, and forecasting. Project Billing Configure how you invoice customers and recognize\nrevenue for project contracts, including contract management, intercompany\nbilling, and the calculation of estimated taxes on invoices. Project Costing Configure how you collect, monitor and influence\nthe costs associated with the delivery of the project and management\nof capital assets. Project Costing - Project Costing Base Configure how you collect, monitor, and influence\nthe costs associated with the delivery of the project. Project Costing - Capital Projects Configure how you record asset costs, calculate capitalized\ninterest, and create events to group costs and assets. Project Billing - Project Contracts Configure the funding and billing relationships between\nthe external parties who require the project and the parties who deliver\nthe project. Project Billing - Project Billing Base Configure how you invoice customers and",
+  "chapter_title": "Overview of Implementing Project Financial Management and Grants Management ",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/overview-of-implementing-project-financial-management-and-grants.html",
+  "guide_title": "Implementing Project Financial Management and Grants Management",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

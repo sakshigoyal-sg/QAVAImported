@@ -1,0 +1,151 @@
+{
+  "kb_id": "f97d4da6",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:46:33.144166+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Supply Chain Collaboration",
+    "area": "scm",
+    "feature_count": 14,
+    "module_count": 5
+  },
+  "summary": "Supply Chain Collaboration 25C What's New: 14 features across 5 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Supply Chain Collaboration",
+    "SCM",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Collaboration Messaging Framework",
+    "Streamline Configuration and Processing of B2B Messaging",
+    "Supply Chain Collaboration",
+    "Supply Chain Orchestration"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Collaboration Messaging Framework",
+      "module": "Collaboration Messaging Framework",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Collaboration Messaging Framework.",
+      "affected_features": [
+        "AI Agent: B2B Message Processor",
+        "Selected Collaboration Messaging Framework Bug Fixes in This Update"
+      ],
+      "key_changes": [
+        "AI Agent: B2B Message Processor",
+        "Selected Collaboration Messaging Framework Bug Fixes in This Update"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Streamline Configuration and Processing of B2B Messaging",
+      "module": "Streamline Configuration and Processing of B2B Messaging",
+      "severity": "Low",
+      "severity_justification": "5 features, 0 require opt-in.",
+      "impact_description": "5 new features in Streamline Configuration and Processing of B2B Messaging.",
+      "affected_features": [
+        "Redwood: Comply with French E-Reporting Requirements",
+        "Redwood: Define Default Connection and Message Routing Options for B2B Messages",
+        "Redwood: Eliminate Account and Site Specific Setup for E-Invoicing",
+        "Redwood: Eliminate Supplier Setup for Purchasing and Receiving",
+        "Redwood: Simplify Configuration and Processing for B2B Messaging"
+      ],
+      "key_changes": [
+        "Redwood: Comply with French E-Reporting Requirements",
+        "Redwood: Define Default Connection and Message Routing Options for B2B Messages",
+        "Redwood: Eliminate Account and Site Specific Setup for E-Invoicing",
+        "Redwood: Eliminate Supplier Setup for Purchasing and Receiving",
+        "Redwood: Simplify Configuration and Processing for B2B Messaging"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Supply Chain Collaboration",
+      "module": "Supply Chain Collaboration",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Supply Chain Collaboration.",
+      "affected_features": [
+        "AI Agent: Supply Chain Planning Process Advisor"
+      ],
+      "key_changes": [
+        "AI Agent: Supply Chain Planning Process Advisor"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "5 features, 0 require opt-in.",
+      "impact_description": "5 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Notify Users About Supply Disruptions",
+        "Redwood: Include Item Details from Product Information Management When You Search",
+        "Use Direct Integrations Between Supply Chain Orchestration and Procurement",
+        "Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning",
+        "Redwood: Use Supply Chain Orchestration's Redesigned Landing Page"
+      ],
+      "key_changes": [
+        "Notify Users About Supply Disruptions",
+        "Redwood: Include Item Details from Product Information Management When You Search",
+        "Use Direct Integrations Between Supply Chain Orchestration and Procurement",
+        "Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning",
+        "Redwood: Use Supply Chain Orchestration's Redesigned Landing Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Collaboration Messaging Framework",
+    "Streamline Configuration and Processing of B2B Messaging",
+    "Supply Chain Collaboration",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Collaboration Messaging Framework changes and run regression tests.",
+    "Review Streamline Configuration and Processing of B2B Messaging changes and run regression tests.",
+    "Review Supply Chain Collaboration changes and run regression tests.",
+    "Review Supply Chain Orchestration changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Supply Chain Collaboration 25C delivers 14 new features and enhancements across 5 functional areas. AI-driven features: 6. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": [
+    "AI Agent: B2B Message Processor",
+    "AI Agent: Supply Chain Planning Process Advisor",
+    "Redwood: Include Item Details from Product Information Management When You Search",
+    "Use Direct Integrations Between Supply Chain Orchestration and Procurement",
+    "Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning",
+    "Redwood: Use Supply Chain Orchestration's Redesigned Landing Page"
+  ]
+}

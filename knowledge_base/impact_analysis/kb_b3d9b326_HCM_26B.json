@@ -1,0 +1,386 @@
+{
+  "kb_id": "b3d9b326-0816-471e-926a-7f8ef4db2739",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-08T12:51:42.149038+00:00",
+  "oracle_version": "26B",
+  "confidence": 0.75,
+  "verified_by_human": false,
+  "expires_at": "2027-01-04T12:51:42.149038+00:00",
+  "usage_count": 0,
+  "source": "release_ingester",
+  "meta": {
+    "module": "HCM",
+    "oracle_release": "26B",
+    "source": "oracle_cloud_readiness",
+    "auto_ingested": true,
+    "ai_agents_found": 31
+  },
+  "keywords": [
+    "26b",
+    "hcm",
+    "what's new",
+    "release notes",
+    "oracle cloud readiness",
+    "new feature"
+  ],
+  "summary": {
+    "module": "HCM",
+    "oracle_release": "26B",
+    "ai_agents_found": 31,
+    "content_chars": 12000,
+    "source": "oracle_cloud_readiness"
+  },
+  "release_notes_text": "Oracle Fusion Cloud Payroll 26B What's New. . What's New Update 26B G52114-10 Title and Copyright Information Oracle Fusion Cloud Payroll 26B What's New G52114-10 Copyright \u00a9 2026, Oracle and/or its affiliates.\n\nRevision History. . Revision History This document will continue to evolve as existing sections change and new information is added. All updates appear in the following table: Date Module Feature Notes 25 JUNE 2026 Global Payroll Automatic Final Close of Offer Assignments Updated document. Revised feature description . 25 JUNE 2026 Payroll for Mexico Global Uptake: Uptake of Retroactive Overpayment and Recovery for Supplemental and Timecard Earnings Elements Updated document. Revised feature des\n\nOverview. . Overview Have an idea? We're here and we're listening. If you have a suggestion on how to make our cloud services even better then go ahead and tell us. There are several ways to submit your ideas, for example, through the Ideas Lab on Oracle Customer Connect. Wherever you see this icon before the feature name it means we delivered one of your ideas. Give us feedback We welcome your comments and suggestions to improve the content. Please send us your feedback at oracle_fusion_applica\n\nFeature Summary. . Feature Summary Impact to Existing Processes Definitions Large scale: These features have a higher potential impact on users due to their complex designs. Focus your acceptance testing on these features. Small scale: These features have minimal impact on users and typically involve minor changes to fields, validations, or programs. Report: These features have minimal impact on users and include new or modified, Oracle-delivered, ready-to-run reports. None: These features are n\n\nGenerate Run Balance Enhancements. . The Generate Run Balances and Automate Generate Run Balances features refresh all stored values for run balance dimensions to ensure that accurate data is consistently available for payroll calculations and reporting. These features have now been improved with the following enhancements: You can now submit the Generate Run Balances flow for all dimensions of a single balance. The Dimension Name parameter is now optional when you chose a Single Balance in the \n\nControl Access To Payroll Flow Corrective Actions Using Security. . Administrators can now grant an aggregate privilege to designated users to perform corrective actions across payroll flow tasks they did not initiate, reducing the need to configure group ownership on each individual task and enabling faster corrective operations across payroll processes. This gives administrators a simpler alternative to configuring group ownership on each task when they need groups of users to manage flows, th\n\nPayroll Encumbrance and Liquidation. . The Payroll Encumbrance feature enables organizations to proactively reserve funds for estimated payroll expenses before payroll is processed. By recording anticipated payroll obligations in advance, organizations gain improved budget control, stronger financial visibility, and better alignment between workforce planning and financial management. Estimate and Reserve Payroll Costs Use the Calculate Payroll Encumbrances flow to estimate payroll expenses for \n\nView Costing Results for Transfer to Subledger Accounting and Reverse Transfer to Subledger Accounting Using Redwood. . You can now directly view the results of both the Transfer to Subledger Accounting and Reverse Transfer to Subledger Accounting processes using the Redwood results page. When you run the Transfer to Subledger Accounting process, all of these underlying payroll costing processes are included: Adjust Cost for a Person Calculate Payroll Costing of Balance Adjustments Costing of Pa\n\nMaximum Zero Cap for Payroll Deductions. . You can now enter a value of 0 in the Maximum Amount field for voluntary and pretax deductions to serve as an absolute cap, preventing any deduction collection and automatically recording any excess as arrears, if enabled. This enhancement applies to new elements created after this update. Existing elements will maintain their current behavior, disregarding a 0 value in the Maximum Amount field. You can use the Run Element Upgrade process to enable this\n\nAutomatic Final Close of Offer Assignments . . When an offer assignment is end-dated, the application automatically sets the Final Close Date and Last Standard Process Date to the offer assignment's termination date. This update applies to both the assignment and the assigned payroll. Note: In Oracle Recruiting, you can configure rules that determine when offer assignments are end-dated after a candidate is converted to a pending worker. Verify these settings to ensure that offer assignments are\n\nRedwood Earnings and Deductions Page. . The Redwood Earnings and Deductions page provides administrators with a single location to manage all employee earnings and deductions. Use this page to quickly review all earnings and deductions for an employee for a specific date range, however, the date range can be a single date. The summary view displays essential details for each earning and deduction, making it easy to identify individual records. For example, an overtime record may show hours worke\n\nRedwood QuickPay and QuickPay Cycle Flows. . The Redwood QuickPay and QuickPay Cycle flows provide the flexibility to quickly submit and manage payroll calculations and processes for a single employee when required. You can review and edit employee entries on the Redwood Earnings and Deductions page and submit a QuickPay flow from the same page. The Redwood QuickPay design supports two flow patterns as given in this table. Redwood QuickPay Flows Flow Name What it does QuickPay Submits a QuickPay\n\nRedwood Flow Checklist - Rollback All Action. . The Rollback All action in the Redwood checklist page is now enabled only when the signed-in user can rollback at least one of the eligible tasks in the flow. If a flow contains tasks owned by multiple owners some tasks might not be rolled back by the user performing the Rollback All action. A message is now displayed advising that not all tasks might be rolled back as there are multiple owners of the tasks within the flow. Use the Rollback All act\n\nRetroactive Overpayment Recovery for Timecard Elements. . This enhancement extends the retro recoveries or overpayment support beyond earnings elements to include specific timecard elements, such as hours * rate * factor . This lets the overpayments created by timecard changes after payroll processing to be identified and recovered through the existing retro recoveries framework. When you create eligible timecard elements, you\u2019ll see a new configuration question under Special Rules in the elemen\n\nManaging Data Display on Redwood Calculation Cards . . Some calculation cards support large volumes of data, such as the Involuntary Deduction card for Canada. To improve usability, new features are delivered to reduce the amount of information displayed by default on these types of cards. With this release, when reviewing a high-volume Redwood calculation card, only values explicitly entered by the user are shown by default. This behavior is controlled by the Entered Values switch on the page. \n\nOracle Fusion Cloud Absence Management 26B What's New. . What's New Update 26B G52122-02 Title and Copyright Information Oracle Fusion Cloud Absence Management 26B What's New G52122-02 Copyright \u00a9 2026, Oracle and/or its affiliates.\n\nRevision History. . Revision History This document will continue to evolve as existing sections change and new information is added. All updates appear in the following table: Date Module Feature Notes 05 MAY 2026 Absence Management Enhanced Time-off Assistant - AI Agent Delivered new feature in May maintenance pack. 06 MAR 2026 Created initial document. The table includes a chronological listing of document changes.\n\nOverview. . Overview Have an idea? We're here and we're listening. If you have a suggestion on how to make our cloud services even better then go ahead and tell us. There are several ways to submit your ideas, for example, through the Ideas Lab on Oracle Customer Connect. Wherever you see this icon before the feature name it means we delivered one of your ideas. Give us feedback We welcome your comments and suggestions to improve the content. Please send us your feedback at oracle_fusion_applica\n\nFeature Summary. . Feature Summary Impact to Existing Processes Definitions Large scale: These features have a higher potential impact on users due to their complex designs. Focus your acceptance testing on these features. Small scale: These features have minimal impact on users and typically involve minor changes to fields, validations, or programs. Report: These features have minimal impact on users and include new or modified, Oracle-delivered, ready-to-run reports. None: These features are n\n\nAbsence Management. . Absence Management Oracle Absence Management is a configurable and flexible global solution that enables organizations to manage absences of their workforce. The framework provides ability to define both complex and diverse absence plans. It integrates with the Oracle Cloud Global Payroll and Time and Labor products and provides dedicated work areas for the roles of Administrator and Employees. Simplified user interface is provided for employees\u2019 absence data entry.\n\nDefault Workday Definitions from Work Patterns. . Absence Management and Time and Labor use workday definitions to derive the payment date for shifts that cross the day divide (usually midnight). You can now associate workday definitions with the worker\u2019s work pattern instead of their primary assignment to better align their tasks with their user roles. When retrieving a worker\u2019s workday definition, the system first looks for it on the primary assignment. If it isn\u2019t found on the primary assignm\n\nNew Unpaid Break Display Field. . The Redwood pages for absence entry and calendar now display unpaid break information when a worker\u2019s absence is entered. Let\u2019s assume a worker\u2019s 12 hour shift starts from 7AM to 7PM, and it includes a 30 minute unpaid break. When the worker enters an absence for this entire shift, the system automatically deducts the unpaid break from the absence duration. So, the absence duration is calculated to be 11.5 hours. With the display of the unpaid break duration, it\n\nEvent Processing for Front-loaded Accrual Plans. . Front-loaded accrual plans post an accrual only in the first accrual period of the plan year. But now, you can associate HCM Events with a front-loaded accrual plan to automatically recalculate accruals whenever there\u2019s an HR assignment change. When the HCM Event is processed, the system automatically performs these steps: Calculate a pro-rated accrual from the plan year start date to one day before the HCM Event effective date using the worker'\n\nDisplay of Partial Day Absences on Worker's Calendar. . The Redwood Calendar now displays the absence duration in the event title for partial day absences. For elapsed schedules and absences with days UOM, the duration is shown in parentheses after the absence type name. Absence duration displayed after absence type name For time-based schedules, in the monthly view, the absence start time is displayed along with the absence type name. For time-based schedules, in the weekly and daily views, the\n\nNew Return Variable for the Entitlement Formula. . The Global Absence Band Entitlement fast formula can be used to define the bands of entitlement duration and percentage of payment that are applicable to a qualification plan entitlement. The fast formula can now return a band name to uniquely identify the entitlements. Absence administrators can view entitlements on the Plans tab of the Absences and Entitlements page. The Entitlement Formula can now return a band name for each entitlement band.\n\nAdditional Columns in the Absence Redwood Experience. . The Absences and Entitlements page and t",
+  "ai_agents_discovered": [
+    {
+      "agent_name": "Payroll Administrator Troubleshooting Ai Agent",
+      "module": "HCM",
+      "description": "June maintenance pack. 25 MAY 2026 Payroll for the United Kingdom Real Time Information - Encryption for Security Compliance Updated document. Revised feature description . 25 MAY 2026 Global Payroll Payroll Administrator Troubleshooting AI Agent Enhancements Updated document. Revised feature descri",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/payr-26b/26B-payroll-wn-t71802.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Payroll Administrator Troubleshooting Ai Agent",
+      "module": "HCM",
+      "description": "ing Security None Setup Required Global Payroll Generate Run Balance Enhancements None Setup Required Global Payroll Maximum Zero Cap for Payroll Deductions Small scale Potential Setup Global Payroll Payroll Administrator Troubleshooting AI Agent Enhancements None Setup Required Global Payroll Payro",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/payr-26b/26B-payroll-wn-t71804.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "HCM",
+      "description": "e to evolve as existing sections change and new information is added. All updates appear in the following table: Date Module Feature Notes 05 MAY 2026 Absence Management Enhanced Time-off Assistant - AI Agent Delivered new feature in May maintenance pack. 06 MAR 2026 Created initial document. The ta",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/amg-26b/26B-absence-mgmt-wn-t73564.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Absence Management Enhanced Time-Off Assistant",
+      "module": "HCM",
+      "description": "Revision History This document will continue to evolve as existing sections change and new information is added. All updates appear in the following table: Date Module Feature Notes 05 MAY 2026 Absence Management Enhanced Time-off Assistant - AI Agent Delivered new feature in May maintenance pack. 0",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/amg-26b/26B-absence-mgmt-wn-t73564.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "HCM",
+      "description": "umns in the Absence Redwood Experience None Setup Required Absence Management Certain plan actions controlled using business rules None Setup Required Absence Management Enhanced Time-off Assistant - AI Agent None Setup Required Absence Management Enhancements for Absence Planning Redwood Page None ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/amg-26b/26B-absence-mgmt-wn-t73566.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Absence Management Enhanced Time-Off Assistant",
+      "module": "HCM",
+      "description": "ction to Enable Absence Management Additional Columns in the Absence Redwood Experience None Setup Required Absence Management Certain plan actions controlled using business rules None Setup Required Absence Management Enhanced Time-off Assistant - AI Agent None Setup Required Absence Management Enh",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/amg-26b/26B-absence-mgmt-wn-t73566.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Labor Time Assistant",
+      "module": "HCM",
+      "description": "ature Notes 22 APR 2026 Time and Labor Purge Workforce Management Staging Data Process Revised feature information. 22 APR 2026 Time and Labor Time Analyst Delivered new feature. 22 APR 2026 Time and Labor Time Assistant Delivered new feature. 22 APR 2026 Time and Labor Web Clock enhancements for Ou",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/tila-26b/26B-time-labor-wn-t73543.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Labor Time Assistant",
+      "module": "HCM",
+      "description": "ble. Module Feature Impact to Existing Processes Action to Enable Time and Labor Redwood Time Activity Center Introduction None Setup Required Time and Labor Time Analyst None Setup Required Time and Labor Time Assistant Small scale Potential Setup Time and Labor Web Clock enhancements for Out and I",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/tila-26b/26B-time-labor-wn-t73545.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "HCM",
+      "description": "e current time card with prior time cards to provide a summary of the entries, identifying any perceived deviations for the user to review and correct before submission or approval. Built on Oracle\u2019s AI Agent framework and powered by large language models (LLMs), the advisor understands natural lang",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/tila-26b/26B-time-labor-wn-f45841.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "HCM",
+      "description": "e Enable Security Console External Application Integration ( ORA_ASE_SAS_INTEGRATION_ENABLED) profile option to Yes and enable permission groups for the appropriate roles. See Access Requirements for AI Agent Studio . Deploy the AI agent team using the delivered template Create a guided journey with",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/tila-26b/26B-time-labor-wn-f45850.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Time Assistant",
+      "module": "HCM",
+      "description": "The Time Assistant is an AI-Powered agent that can be used by time managers to upload a time card from a file. Time Assistant Can Upload a time sheet document from a .csv file. Submit the uploaded time card. Preview the uploaded time card or navigate to the time card via a link. Runnable Agents Time",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/tila-26b/26B-time-labor-wn-f45850.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Runnable Agents Time Assistant",
+      "module": "HCM",
+      "description": "pload a time card from a file. Time Assistant Can Upload a time sheet document from a .csv file. Submit the uploaded time card. Preview the uploaded time card or navigate to the time card via a link. Runnable Agents Time Assistant Templates Time Assistant Template Enables quick and user friendly way",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/tila-26b/26B-time-labor-wn-f45850.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Templates Time Assistant",
+      "module": "HCM",
+      "description": "Time Assistant Can Upload a time sheet document from a .csv file. Submit the uploaded time card. Preview the uploaded time card or navigate to the time card via a link. Runnable Agents Time Assistant Templates Time Assistant Template Enables quick and user friendly way of uploading worker time cards",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/tila-26b/26B-time-labor-wn-f45850.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Recruiting Booster Inbox Response Agent",
+      "module": "HCM",
+      "description": ". All updates appear in the following table: Date Module Feature Notes 25 JUNE 2026 Recruiting Booster Event Reminder Notifications for Registered Candidates Revised feature information. 25 JUNE 2026 Recruiting Booster Inbox Response Agent to Answer Candidate Emails Revised feature information. 25 J",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/26B-recruiting-wn-t72234.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Text Assistant",
+      "module": "HCM",
+      "description": "eature in April maintenance pack. 20 MAR 2026 Recruiting Booster Inbox Response Agent to Answer Candidate Emails Revised feature information. 20 MAR 2026 Recruiting Booster Career Coach Enhancements: Text Assistant Support Revised feature information. 06 MAR 2026 Created initial document. The table ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/26B-recruiting-wn-t72234.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Sourcing Campaigns Using Ai Agent",
+      "module": "HCM",
+      "description": "e None Setup Required Redwood Experience Redwood Experience: Create Prescreening Questions While Creating or Editing Job Requisitions None Setup Required Redwood Experience Redwood Experience: Create Sourcing Campaigns Using AI Agent None Setup Required Redwood Experience Redwood Experience: Find Ca",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/26B-recruiting-wn-t72236.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Candidate Pool Using Ai Agent",
+      "module": "HCM",
+      "description": "one Setup Required Redwood Experience Redwood Experience: Create Sourcing Campaigns Using AI Agent None Setup Required Redwood Experience Redwood Experience: Find Candidates and Create and Populate a Candidate Pool Using AI Agent None Setup Required Redwood Experience Redwood Experience: Interview S",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/26B-recruiting-wn-t72236.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Candidate Messaging Inbox Response Agent",
+      "module": "HCM",
+      "description": "ate Messaging Career Coach Enhancements: Text Assistant Support None Setup Required Two-Way Candidate Messaging Enhancements to WhatsApp Configuration and Template Library None Setup Required Two-Way Candidate Messaging Inbox Response Agent to Answer Candidate Emails None Setup Required Two-Way Cand",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/26B-recruiting-wn-t72236.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Text Assistant",
+      "module": "HCM",
+      "description": "Experience: Zoom Authorization Page None Setup Required Redwood Experience View in Browser Link Removed from Campaign Emails None Setup Required Two-Way Candidate Messaging Career Coach Enhancements: Text Assistant Support None Setup Required Two-Way Candidate Messaging Enhancements to WhatsApp Conf",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/26B-recruiting-wn-t72236.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Recruiting Inbox Response Agent",
+      "module": "HCM",
+      "description": "The Recruiting Inbox Response Agent is an AI-powered email assistant that responds to candidate questions by leveraging your organization\u2019s policy and process documents. This email assistant agent is built using Oracle AI Agent Studio. Using this framework, you can upload relevant documents that con",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/26B-recruiting-wn-f43143.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Oracle Ai Agent",
+      "module": "HCM",
+      "description": "ng Inbox Response Agent is an AI-powered email assistant that responds to candidate questions by leveraging your organization\u2019s policy and process documents. This email assistant agent is built using Oracle AI Agent Studio. Using this framework, you can upload relevant documents that contain possibl",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/26B-recruiting-wn-f43143.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "HCM",
+      "description": "r. You can also configure targeted agents for specific sites or override the seeded agent for SMS by creating your own custom agent. Agent Team Code Configuration Configure for SMS If you enabled the AI Agent for the career sites in 26A, no additional configuration is required. The same ORA_CAREER_C",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/26B-recruiting-wn-f43143.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Enable Ai Agent",
+      "module": "HCM",
+      "description": "converted to a workflow agent. The integration user and other configurations set up during 26A will continue to work. If you're enabling the AI Agent for a career site for the first time in 26B, see Enable AI Agent for Career Sites on My Oracle Support (KB873870). If you're enabling the AI Agent for",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/26B-recruiting-wn-f43143.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Email Assistant",
+      "module": "HCM",
+      "description": "ny information on gender ratio, ethnicity, and so on, such as \u201cDo you prefer a male employee for this role?\u201d Discrimination on the basis of gender, race and other factors. Sample Response Sent by the Email Assistant When a candidate\u2019s email is received, it\u2019s displayed in the vanity mailbox. It won\u2019t",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/26B-recruiting-wn-f43143.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Text Assistant",
+      "module": "HCM",
+      "description": "he same functionality. This filter appears only when both the email and text assistant aren\u2019t enabled. For details about the text assistant, see the 26B What\u2019s New feature, Career Coach Enhancements: Text Assistant Support . When either the email assistant or text assistant are enabled, you'll see t",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/26B-recruiting-wn-f43143.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "HCM",
+      "description": "ew scheduling and interview preparation capabilities, providing conversational support for scheduling interviews and assisting with interview preparation. All candidate-facing agents are available in AI Agent Studio, however some capabilities require the enablement of Recruiting Booster. Interview S",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/26B-recruiting-wn-f43142.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Interview Management Agent",
+      "module": "HCM",
+      "description": "on the interviewer\u2019s availability. Candidates can select a slot and confirm the interview or request additional slots. Cancelation and rescheduling of interviews are also supported through the agent. Interview Management Agent Interview Preparation: Candidates can use Career Coach to prepare for a s",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/26B-recruiting-wn-f43142.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Configure Ai Agent",
+      "module": "HCM",
+      "description": "mating key processes, it reduces administrative burden while ensuring candidates are well-prepared and engaged throughout the hiring process. Steps to enable and configure For details, see Enable and Configure AI Agent for Career Sites on My Oracle Support. (KB873870 ). Tips and considerations When ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/26B-recruiting-wn-f43142.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Inbox Response Agent",
+      "module": "HCM",
+      "description": "y conversations and All conversations , with the existing functionality. The Sent By filter won\u2019t show these corresponding filters. For details on the email assistant, see the 26B What\u2019s New feature, Inbox Response Agent to Answer Candidate Emails . Business Benefit: This feature provides an enhance",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/26B-recruiting-wn-f43503.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Enable Ai Agent",
+      "module": "HCM",
+      "description": "you enable this agent for an SMS provider. If you want to customize the agent, you need to create a copy of the template. For more details on enabling or customizing the agent, refer to the document, Enable AI Agent for Career Sites (MOS KB873870). Step 2: Configure the text assistant Using the Recr",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/26B-recruiting-wn-f43503.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Text Assistant",
+      "module": "HCM",
+      "description": "an SMS channel, which enables candidates to interact with the agent using SMS and have a similar experience as that of the career site. The SMS capability in the Career Coach agent is referred to as Text Assistant. Using this capability, candidates can: Get job recommendations based on their profile",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/26B-recruiting-wn-f43503.htm",
+      "discovered_from": "release_ingester"
+    }
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "HCM",
+      "overall_impact": "Review Required",
+      "severity": "Medium",
+      "summary": "Oracle 26B What's New for HCM \u2014 see release_notes_text for details",
+      "oracle_release": "26B"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "kb_id": "eae72c6c",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:46:41.547627+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Product Lifecycle Management",
+    "area": "scm",
+    "feature_count": 17,
+    "module_count": 2
+  },
+  "summary": "Product Lifecycle Management 26C What's New: 17 features across 2 modules. 13 require opt-in/setup.",
+  "keywords": [
+    "Product Lifecycle Management",
+    "SCM",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Product Management",
+    "Quality Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Product Management",
+      "module": "Product Management",
+      "severity": "Low",
+      "severity_justification": "16 features, 12 require opt-in.",
+      "impact_description": "16 new features in Product Management.",
+      "affected_features": [
+        "Redwood: Alert Users of Incomplete Definition Tasks in New Item Requests",
+        "Redwood: Configure Decimal Precision for Quantity and Yield",
+        "Redwood: Govern Trading Partner Items Using Item Rules",
+        "Redwood: Optimized Extensible Flexfield User Experience",
+        "Redwood: Record History for Catalogs and Categories",
+        "Redwood: Secure Structures Using Access Control Lists",
+        "Redwood: Secure Trading Partner Items Using Access Control List",
+        "Redwood: Submit Components to Delete Group",
+        "Redwood: Use Extensible Flexfields for Advanced Trading Partner Items",
+        "Redwood: Use Improved Exclusion Operator in Conditions and Deselect Basic Attributes in Manage Permissions"
+      ],
+      "key_changes": [
+        "Redwood: Alert Users of Incomplete Definition Tasks in New Item Requests",
+        "Redwood: Configure Decimal Precision for Quantity and Yield",
+        "Redwood: Govern Trading Partner Items Using Item Rules",
+        "Redwood: Optimized Extensible Flexfield User Experience",
+        "Redwood: Record History for Catalogs and Categories",
+        "Redwood: Secure Structures Using Access Control Lists",
+        "Redwood: Secure Trading Partner Items Using Access Control List",
+        "Redwood: Submit Components to Delete Group",
+        "Redwood: Use Extensible Flexfields for Advanced Trading Partner Items",
+        "Redwood: Use Improved Exclusion Operator in Conditions and Deselect Basic Attributes in Manage Permissions",
+        "Redwood: Use Improved Workflow History and Approval",
+        "Redwood: View Extensible Flexfield Attributes Inline on Affected Objects",
+        "Optimized Security for Reference Organization Items",
+        "Redwood: Create Work Definition Automatically",
+        "Redwood: Use Item Relationships to Specify Coverage and Subscriptions",
+        "Selected Product Management Bug Fixes In This Update"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 12
+    },
+    {
+      "module_name": "Quality Management",
+      "module": "Quality Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Quality Management.",
+      "affected_features": [
+        "Redwood: Build an Expression to Calculate an Inspection Result"
+      ],
+      "key_changes": [
+        "Redwood: Build an Expression to Calculate an Inspection Result"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Product Management",
+    "Quality Management"
+  ],
+  "recommended_actions": [
+    "Review Product Management changes and run regression tests.",
+    "Review Quality Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Product Lifecycle Management 26C delivers 17 new features and enhancements across 2 functional areas. Features requiring opt-in or setup: 13.",
+  "ai_capabilities": []
+}

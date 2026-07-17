@@ -1,0 +1,274 @@
+{
+  "[26C] Process Manufacturing — AI Agent: Batch Conformance Guide": {
+    "tc_name": "[26C] Process Manufacturing — AI Agent: Batch Conformance Guide",
+    "module": "Process Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Batch Conformance Guide are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Process Manufacturing",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "The Process Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for AI Agent: Batch Conformance Guide",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the AI Agent: Batch Conformance Guide process/flow",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "The AI Agent: Batch Conformance Guide process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Process Manufacturing > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the AI Agent: Batch Conformance Guide output and downstream data",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "The AI Agent: Batch Conformance Guide has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Batch Conformance Guide' workflow in Process Manufacturing as per specification."
+  },
+  "[26C] Process Manufacturing — AI Agentic App: Batch Process Manufacturing Workspace": {
+    "tc_name": "[26C] Process Manufacturing — AI Agentic App: Batch Process Manufacturing Workspace",
+    "module": "Process Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agentic App: Batch Process Manufacturing Workspace are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Process Manufacturing",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "The Process Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for AI Agentic App: Batch Process Manufacturing Workspace",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the AI Agentic App: Batch Process Manufacturing Workspace process/flow",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "The AI Agentic App: Batch Process Manufacturing Workspace process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Process Manufacturing > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the AI Agentic App: Batch Process Manufacturing Workspace output and downstream data",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "The AI Agentic App: Batch Process Manufacturing Workspace has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agentic App: Batch Process Manufacturing Workspace' workflow in Process Manufacturing as per specification."
+  },
+  "[26C] Process Manufacturing — Allow Over-Issue When Picking Materials for Batches": {
+    "tc_name": "[26C] Process Manufacturing — Allow Over-Issue When Picking Materials for Batches",
+    "module": "Process Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Allow Over-Issue When Picking Materials for Batches are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Process Manufacturing",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "The Process Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Allow Over-Issue When Picking Materials for Batches",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Allow Over-Issue When Picking Materials for Batches process/flow",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "The Allow Over-Issue When Picking Materials for Batches process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Process Manufacturing > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Allow Over-Issue When Picking Materials for Batches output and downstream data",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "The Allow Over-Issue When Picking Materials for Batches has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Allow Over-Issue When Picking Materials for Batches' workflow in Process Manufacturing as per specification."
+  },
+  "[26C] Process Manufacturing — Create Automatic Detailed Reservations for Manufacturing Batches": {
+    "tc_name": "[26C] Process Manufacturing — Create Automatic Detailed Reservations for Manufacturing Batches",
+    "module": "Process Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create Automatic Detailed Reservations for Manufacturing Batches are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Process Manufacturing",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "The Process Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create Automatic Detailed Reservations for Manufacturing Batches settings as per 26B specifications",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "The Create Automatic Detailed Reservations for Manufacturing Batches configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create Automatic Detailed Reservations for Manufacturing Batches details are saved correctly",
+        "navigation": "Navigator > Process Manufacturing",
+        "expected_result": "All entered data is displayed accurately; Create Automatic Detailed Reservations for Manufacturing Batches is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create Automatic Detailed Reservations for Manufacturing Batches' workflow in Process Manufacturing as per specification."
+  }
+}

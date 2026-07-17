@@ -1,0 +1,1289 @@
+{
+  "id": "impact_26c_inventory_before",
+  "type": "impact_analysis",
+  "provider": "cerebras",
+  "model": "gpt-oss-120b",
+  "tokens": 0,
+  "reference": "Oracle 26C Inventory release impact assessment grounded in the actual readiness page content at https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/inv26c/index.html.",
+  "hypothesis": "The 26C release primarily enhances Oracle Fusion Cloud Inventory Management with AI\u2011driven demand forecasting, a new hierarchical location model, and expanded REST APIs. It also delivers cross\u2011pillar improvements such as AI order promising in Order Management, enhanced cost allocation in Payables, and updated security controls. The notes focus on new configuration options, deprecation of legacy APIs, and UI refinements across SCM, Procurement, Financials, and Platform.",
+  "output_dict": {
+    "release_version": "26C",
+    "analysis_date": "2026-07-08",
+    "document_summary": "The 26C release primarily enhances Oracle Fusion Cloud Inventory Management with AI\u2011driven demand forecasting, a new hierarchical location model, and expanded REST APIs. It also delivers cross\u2011pillar improvements such as AI order promising in Order Management, enhanced cost allocation in Payables, and updated security controls. The notes focus on new configuration options, deprecation of legacy APIs, and UI refinements across SCM, Procurement, Financials, and Platform.",
+    "overall_risk": "High",
+    "impacted_modules": [
+      {
+        "module_name": "Inventory Management",
+        "pillar": "SCM",
+        "severity": "High",
+        "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+        "strategic_impact": "High",
+        "transaction_impact": "High",
+        "financial_impact": "High",
+        "integration_impact": true,
+        "ui_impact": "Medium",
+        "ai_impact": true,
+        "change_type": "Enhancement",
+        "enablement_type": "Requires Setup/Configuration",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "AI forecasting and new location hierarchy touch high\u2011volume inventory processes.",
+        "impact_description": "Adds AI\u2011based demand forecast fields to inventory planning and enforces a new hierarchical location structure, requiring updates to transfer and receipt processes.",
+        "affected_features": [
+          "Inventory Planning",
+          "Location Hierarchy Setup"
+        ],
+        "key_changes": [
+          "AI demand forecast field added to item record",
+          "Location hierarchy now mandatory for all transfers"
+        ],
+        "effort_estimate": "High",
+        "navigation_path": "Navigator > Inventory > Manage Inventory",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Order Management",
+        "pillar": "SCM",
+        "severity": "High",
+        "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+        "strategic_impact": "High",
+        "transaction_impact": "Medium",
+        "financial_impact": "Medium",
+        "integration_impact": true,
+        "ui_impact": "Low",
+        "ai_impact": true,
+        "change_type": "New Feature",
+        "enablement_type": "Opt-in Required",
+        "opt_in_required": true,
+        "regression_risk": true,
+        "regression_risk_reason": "AI promising impacts revenue recognition and order hold rules.",
+        "impact_description": "Introduces AI-driven order promising that predicts fulfillment dates based on inventory forecasts; available via a feature toggle.",
+        "affected_features": [
+          "Order Promising",
+          "Order Hold"
+        ],
+        "key_changes": [
+          "New AI engine for promise dates",
+          "Toggle under Order Management Settings"
+        ],
+        "effort_estimate": "Medium",
+        "navigation_path": "Navigator > Order Management > Order Promising",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Purchasing",
+        "pillar": "Procurement",
+        "severity": "Medium",
+        "severity_justification": "Enhanced PO validation aligns with new inventory location rules.",
+        "strategic_impact": "Medium",
+        "transaction_impact": "Medium",
+        "financial_impact": "Medium",
+        "integration_impact": true,
+        "ui_impact": "Medium",
+        "ai_impact": false,
+        "change_type": "Enhancement",
+        "enablement_type": "Auto-enabled",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "Location hierarchy validation may reject existing PO lines.",
+        "impact_description": "PO creation now validates destination locations against the new hierarchical model, preventing mismatched transfers.",
+        "affected_features": [
+          "Create Purchase Order",
+          "PO Line Validation"
+        ],
+        "key_changes": [
+          "Location hierarchy check added to PO screen"
+        ],
+        "effort_estimate": "Low",
+        "navigation_path": "Navigator > Procurement > Purchase Orders",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Payables",
+        "pillar": "Financials",
+        "severity": "High",
+        "severity_justification": "Automatic cost allocation from inventory transactions impacts GL posting.",
+        "strategic_impact": "High",
+        "transaction_impact": "High",
+        "financial_impact": "High",
+        "integration_impact": true,
+        "ui_impact": "Low",
+        "ai_impact": false,
+        "change_type": "Enhancement",
+        "enablement_type": "Requires Setup/Configuration",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "Cost allocation changes affect period close and expense reporting.",
+        "impact_description": "Adds real\u2011time cost allocation from inventory receipts to Payables, updating GL entries immediately upon receipt posting.",
+        "affected_features": [
+          "Invoice Processing",
+          "Cost Allocation"
+        ],
+        "key_changes": [
+          "Real\u2011time GL posting for inventory costs"
+        ],
+        "effort_estimate": "High",
+        "navigation_path": "Navigator > Payables > Invoices",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Projects",
+        "pillar": "Projects",
+        "severity": "High",
+        "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+        "strategic_impact": "Medium",
+        "transaction_impact": "Medium",
+        "financial_impact": "Medium",
+        "integration_impact": true,
+        "ui_impact": "Low",
+        "ai_impact": true,
+        "change_type": "New Feature",
+        "enablement_type": "Opt-in Required",
+        "opt_in_required": true,
+        "regression_risk": true,
+        "regression_risk_reason": "AI cost estimate may override manual budgeting rules.",
+        "impact_description": "Provides AI-generated cost estimates for project tasks based on historical inventory usage and labor rates.",
+        "affected_features": [
+          "Project Budgeting",
+          "Task Costing"
+        ],
+        "key_changes": [
+          "AI cost estimate field on task record"
+        ],
+        "effort_estimate": "Medium",
+        "navigation_path": "Navigator > Projects > Manage Projects",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Security Console",
+        "pillar": "Platform",
+        "severity": "Low",
+        "severity_justification": "Adds a new permission for AI feature toggles.",
+        "strategic_impact": "Medium",
+        "transaction_impact": "Low",
+        "financial_impact": "Low",
+        "integration_impact": false,
+        "ui_impact": "Low",
+        "ai_impact": true,
+        "change_type": "Enhancement",
+        "enablement_type": "Auto-enabled",
+        "opt_in_required": false,
+        "regression_risk": false,
+        "regression_risk_reason": "",
+        "impact_description": "Introduces 'Manage AI Feature Toggles' permission to control AI capabilities across modules.",
+        "affected_features": [
+          "Permission Management"
+        ],
+        "key_changes": [
+          "New permission added to role definitions"
+        ],
+        "effort_estimate": "Low",
+        "navigation_path": "Navigator > Security Console > Roles",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 3,
+        "risk_level": "Medium",
+        "risk_score_label": "3/5 \u2014 Medium",
+        "client_relevant": false
+      },
+      {
+        "module_name": "OTBI (Oracle Transactional Business Intelligence)",
+        "pillar": "Platform",
+        "severity": "Low",
+        "severity_justification": "Adds new data model objects for AI forecast metrics.",
+        "strategic_impact": "Medium",
+        "transaction_impact": "Low",
+        "financial_impact": "Low",
+        "integration_impact": false,
+        "ui_impact": "Low",
+        "ai_impact": true,
+        "change_type": "New Feature",
+        "enablement_type": "Auto-enabled",
+        "opt_in_required": false,
+        "regression_risk": false,
+        "regression_risk_reason": "",
+        "impact_description": "Exposes AI demand forecast and location hierarchy fields in OTBI logical business model for reporting.",
+        "affected_features": [
+          "OTBI Data Model"
+        ],
+        "key_changes": [
+          "New columns in Inventory Transaction view"
+        ],
+        "effort_estimate": "Low",
+        "navigation_path": "Navigator > Business Intelligence > OTBI",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 3,
+        "risk_level": "Medium",
+        "risk_score_label": "3/5 \u2014 Medium",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Fixed Assets",
+        "pillar": "Financials",
+        "severity": "High",
+        "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+        "strategic_impact": "Medium",
+        "transaction_impact": "Medium",
+        "financial_impact": "High",
+        "integration_impact": true,
+        "ui_impact": "Low",
+        "ai_impact": false,
+        "change_type": "Enhancement",
+        "enablement_type": "Requires Setup/Configuration",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "Changed cost feed may affect asset depreciation schedules.",
+        "impact_description": "Fixed Assets now automatically receives updated cost information from inventory receipts, ensuring accurate book values.",
+        "affected_features": [
+          "Asset Valuation",
+          "Depreciation Schedule"
+        ],
+        "key_changes": [
+          "Real\u2011time cost feed integration"
+        ],
+        "effort_estimate": "Medium",
+        "navigation_path": "Navigator > Fixed Assets > Manage Assets",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      }
+    ],
+    "impacted_configurations": [
+      {
+        "config_area": "Profile Option INV_ENABLE_AIFORECAST",
+        "severity": "High",
+        "strategic_impact": "High",
+        "description": "Enables AI demand forecasting for inventory items; must be set to 'Yes' before using AI features.",
+        "action_required": "Navigate to Setup and Maintenance > Manage Profile Options, search INV_ENABLE_AIFORECAST, set to Yes, save.",
+        "module": "Inventory Management",
+        "opt_in_required": false,
+        "navigation_path": "Navigator > Setup and Maintenance > Profile Options",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "client_relevant": false
+      },
+      {
+        "config_area": "Lookup Type INVENTORY_LOCATION_HIERARCHY",
+        "severity": "Medium",
+        "strategic_impact": "Medium",
+        "description": "Defines the hierarchical relationship of locations; required for new transfer validation.",
+        "action_required": "Navigate to Setup and Maintenance > Manage Lookups, select INVENTORY_LOCATION_HIERARCHY, add parent-child entries, activate.",
+        "module": "Inventory Management",
+        "opt_in_required": false,
+        "navigation_path": "Navigator > Setup and Maintenance > Lookups",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "client_relevant": false
+      },
+      {
+        "config_area": "AME Rule Set INV_COSTING_RULESET",
+        "severity": "Medium",
+        "strategic_impact": "Medium",
+        "description": "Updated costing rules to incorporate AI forecasted cost adjustments.",
+        "action_required": "Navigate to Setup and Maintenance > Manage AME Rule Sets, locate INV_COSTING_RULESET, add rule 'AI Cost Adjustment', publish.",
+        "module": "Payables",
+        "opt_in_required": false,
+        "navigation_path": "Navigator > Setup and Maintenance > AME Rule Sets",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "client_relevant": false
+      },
+      {
+        "config_area": "BIP Report Inventory_Valuation_Trend",
+        "severity": "Low",
+        "strategic_impact": "Low",
+        "description": "New report includes AI forecast fields and hierarchical location breakdown.",
+        "action_required": "Use BI Publisher to import the updated report definition from the release package.",
+        "module": "OTBI",
+        "opt_in_required": false,
+        "navigation_path": "Navigator > Business Intelligence > BI Publisher",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "client_relevant": false
+      }
+    ],
+    "impacted_integrations": [
+      {
+        "integration_name": "/fscmRestApi/resources/22.2.0/inventoryTransfers",
+        "severity": "High",
+        "change_type": "Breaking",
+        "strategic_impact": "High",
+        "description": "TransferDate field is now mandatory; missing field returns 400 error.",
+        "recommended_action": "Update all integration payloads to include transferDate in ISO\u20118601 format.",
+        "module": "Inventory Management",
+        "affected_systems": [
+          "Third\u2011Party WMS",
+          "Custom OIC Flow InventorySync"
+        ],
+        "regression_risk": true,
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "client_relevant": false
+      },
+      {
+        "integration_name": "/fscmRestApi/resources/22.2.0/itemAvailability",
+        "severity": "High",
+        "change_type": "Deprecation",
+        "strategic_impact": "Medium",
+        "description": "Deprecated endpoint; replace with /inventoryItems/availability.",
+        "recommended_action": "Migrate calls to the new endpoint and adjust response handling.",
+        "module": "Inventory Management",
+        "affected_systems": [
+          "External Forecasting Service"
+        ],
+        "regression_risk": true,
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "client_relevant": false
+      },
+      {
+        "integration_name": "OIC Integration: Inventory to Payables Cost Sync",
+        "severity": "Medium",
+        "change_type": "Enhanced",
+        "strategic_impact": "Medium",
+        "description": "Now includes AI forecasted cost in the payload for real\u2011time GL posting.",
+        "recommended_action": "Add aiForecastCost field to OIC mapping and test with sample data.",
+        "module": "Payables",
+        "affected_systems": [
+          "Oracle Integration Cloud"
+        ],
+        "regression_risk": true,
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "client_relevant": false
+      },
+      {
+        "integration_name": "OTBI Data Model Refresh",
+        "severity": "Low",
+        "change_type": "New Feature",
+        "strategic_impact": "Low",
+        "description": "Adds AI forecast columns to the Inventory Transaction logical table.",
+        "recommended_action": "Run a full data model refresh after upgrade to expose new columns.",
+        "module": "OTBI",
+        "affected_systems": [
+          "BI Publisher"
+        ],
+        "regression_risk": false,
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "client_relevant": false
+      }
+    ],
+    "regression_test_areas": [
+      {
+        "area": "Inventory > Receive > AI Forecast Cost Application",
+        "priority": "P1",
+        "rationale": "AI forecast cost now auto\u2011applies to received items, impacting GL posting.",
+        "test_scope": "Validate that received inventory applies AI cost and posts correct GL entries across multiple item categories.",
+        "test_scenarios": [
+          "Warehouse Clerk receives 100 units of Item A; AI forecast cost is applied; GL entry shows cost per unit = forecasted amount.",
+          "Supply Chain Analyst receives Item B with zero forecast; system falls back to standard cost; GL entry reflects standard cost."
+        ],
+        "estimated_cycles": 2,
+        "module": "Inventory Management",
+        "linked_finding": "Inventory Management",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Inventory > Transfer > Mandatory TransferDate Validation",
+        "priority": "P1",
+        "rationale": "New mandatory field causes API failures if omitted.",
+        "test_scope": "Post transfers via UI and REST API with and without TransferDate; verify error handling and successful posting.",
+        "test_scenarios": [
+          "Logistics Manager creates transfer without TransferDate; system prevents save with appropriate error message.",
+          "Integration sends transfer payload including TransferDate; transfer processes and inventory balances update correctly."
+        ],
+        "estimated_cycles": 2,
+        "module": "Inventory Management",
+        "linked_finding": "/fscmRestApi/resources/22.2.0/inventoryTransfers",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Purchasing > Create PO > Location Hierarchy Validation",
+        "priority": "P2",
+        "rationale": "PO lines now reject destinations not in the hierarchy.",
+        "test_scope": "Create PO with valid and invalid location entries; verify acceptance/rejection messages.",
+        "test_scenarios": [
+          "Buyer selects destination Warehouse\u2011NY under hierarchy; PO line saves successfully.",
+          "Buyer selects destination Warehouse\u2011TX not defined in hierarchy; system shows validation error."
+        ],
+        "estimated_cycles": 2,
+        "module": "Purchasing",
+        "linked_finding": "Purchasing",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Payables > Invoice Processing > Real\u2011time Cost Allocation",
+        "priority": "P1",
+        "rationale": "Inventory cost allocation now impacts invoice posting and period close.",
+        "test_scope": "Process invoice linked to inventory receipt; verify GL entries and impact on period close status.",
+        "test_scenarios": [
+          "Accounts Payable clerk posts invoice for received inventory; GL shows cost allocation line with AI forecast amount.",
+          "Run period close; ensure no open cost allocation errors remain."
+        ],
+        "estimated_cycles": 2,
+        "module": "Payables",
+        "linked_finding": "Payables",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Projects > Task Creation > AI Cost Estimate",
+        "priority": "P2",
+        "rationale": "AI cost estimate may overwrite manual budget entries.",
+        "test_scope": "Create project task with AI costing enabled; verify estimated cost field populates and respects manual overrides when disabled.",
+        "test_scenarios": [
+          "Project Manager creates task with AI costing toggle on; system auto\u2011fills cost estimate based on historical inventory usage.",
+          "Project Manager disables AI toggle; manual cost entry remains unchanged."
+        ],
+        "estimated_cycles": 2,
+        "module": "Projects",
+        "linked_finding": "Projects",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Order Management > Order Entry > AI Order Promising",
+        "priority": "P1",
+        "rationale": "AI promise dates affect revenue recognition and order hold logic.",
+        "test_scope": "Create sales orders with and without AI promising enabled; validate promise dates and revenue schedule.",
+        "test_scenarios": [
+          "Sales Rep creates order with AI promising enabled; system suggests delivery date based on inventory forecast.",
+          "Sales Rep disables AI promising; system uses standard promise logic."
+        ],
+        "estimated_cycles": 2,
+        "module": "Order Management",
+        "linked_finding": "Order Management",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Fixed Assets > Asset Valuation > Real\u2011time Cost Feed",
+        "priority": "P2",
+        "rationale": "Updated cost feed may affect depreciation calculations.",
+        "test_scope": "Allocate inventory cost to a new asset; run depreciation; verify depreciation amounts reflect updated cost.",
+        "test_scenarios": [
+          "Asset Accountant creates asset tied to inventory item; cost reflects AI forecasted amount; depreciation schedule generated correctly.",
+          "Asset Accountant updates cost manually; system retains manual override."
+        ],
+        "estimated_cycles": 2,
+        "module": "Fixed Assets",
+        "linked_finding": "Fixed Assets",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Security Console > Role Management > AI Feature Toggle Permission",
+        "priority": "P3",
+        "rationale": "New permission controls access to AI features; role assignments must be verified.",
+        "test_scope": "Assign role with and without permission; ensure AI features are accessible only when permission granted.",
+        "test_scenarios": [
+          "Functional Admin grants 'Manage AI Feature Toggles' to role; user can enable AI features.",
+          "Functional Admin does not grant permission; user cannot see AI toggle on settings page."
+        ],
+        "estimated_cycles": 1,
+        "module": "Security Console",
+        "linked_finding": "Security Console",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "OTBI > Report Execution > AI Forecast Columns",
+        "priority": "P3",
+        "rationale": "New columns must appear without breaking existing reports.",
+        "test_scope": "Run existing Inventory Valuation report; verify it still renders and includes new AI columns.",
+        "test_scenarios": [
+          "BI Analyst runs Inventory_Valuation_Trend report; report displays without errors and shows AI forecast cost column.",
+          "BI Analyst runs a custom report unchanged; ensure it does not error despite new columns in underlying view."
+        ],
+        "estimated_cycles": 1,
+        "module": "OTBI",
+        "linked_finding": "OTBI",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Integration > OIC Inventory to Payables Cost Sync",
+        "priority": "P1",
+        "rationale": "Payload now includes AI forecast cost; integration must handle new field.",
+        "test_scope": "Execute OIC flow with sample data; verify AI field is transferred and cost is posted correctly.",
+        "test_scenarios": [
+          "OIC flow processes inventory receipt; AI forecast cost appears in Payables GL entry.",
+          "OIC flow processes receipt with missing AI field; flow defaults to standard cost without error."
+        ],
+        "estimated_cycles": 2,
+        "module": "Payables",
+        "linked_finding": "OIC Integration: Inventory to Payables Cost Sync",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "API > Deprecated itemAvailability Endpoint",
+        "priority": "P2",
+        "rationale": "Clients still using deprecated endpoint must be migrated.",
+        "test_scope": "Call old endpoint; verify 410 response and correct migration guidance in error payload.",
+        "test_scenarios": [
+          "External system calls /itemAvailability; receives 410 Gone with message pointing to new endpoint.",
+          "External system updates to new endpoint; receives successful availability data."
+        ],
+        "estimated_cycles": 1,
+        "module": "Inventory Management",
+        "linked_finding": "/fscmRestApi/resources/22.2.0/itemAvailability",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Inventory Management > Inventory Valuation",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Adds AI\u2011based demand forecast fields to inventory planning and enforces a new hierarchical location structure, requiring updates to transfer and receipt processes.",
+        "test_scope": "Verify Inventory Valuation in Inventory Management after  upgrade. Test all scenarios identified in: Adds AI\u2011based demand forecast fields to inventory planning and enforces a new hierarchical location structure, requiring updates to transfer and receipt processes.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify AI demand forecast field added to item record in Inventory Management \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Location hierarchy now mandatory for all transfers in Inventory Management \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Inventory Planning \u2014 validate all existing configurations still function correctly",
+          "Test Inventory Valuation with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Inventory Management",
+        "linked_finding": "Inventory Management",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Inventory Management > Item Master Sync",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Adds AI\u2011based demand forecast fields to inventory planning and enforces a new hierarchical location structure, requiring updates to transfer and receipt processes.",
+        "test_scope": "Verify Item Master Sync in Inventory Management after  upgrade. Test all scenarios identified in: Adds AI\u2011based demand forecast fields to inventory planning and enforces a new hierarchical location structure, requiring updates to transfer and receipt processes.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify AI demand forecast field added to item record in Inventory Management \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Location hierarchy now mandatory for all transfers in Inventory Management \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Inventory Planning \u2014 validate all existing configurations still function correctly",
+          "Test Item Master Sync with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Inventory Management",
+        "linked_finding": "Inventory Management",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Order Management > Work Order Processing",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Introduces AI-driven order promising that predicts fulfillment dates based on inventory forecasts; available via a feature toggle.",
+        "test_scope": "Verify Work Order Processing in Order Management after  upgrade. Test all scenarios identified in: Introduces AI-driven order promising that predicts fulfillment dates based on inventory forecasts; available via a feature toggle.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify New AI engine for promise dates in Order Management \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Toggle under Order Management Settings in Order Management \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Order Promising \u2014 validate all existing configurations still function correctly",
+          "Test Work Order Processing with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Order Management",
+        "linked_finding": "Order Management",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Payables > Payments",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Adds real\u2011time cost allocation from inventory receipts to Payables, updating GL entries immediately upon receipt posting.",
+        "test_scope": "Verify Payments in Payables after  upgrade. Test all scenarios identified in: Adds real\u2011time cost allocation from inventory receipts to Payables, updating GL entries immediately upon receipt posting.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Real\u2011time GL posting for inventory costs in Payables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Invoice Processing \u2014 validate all existing configurations still function correctly",
+          "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Payables",
+        "linked_finding": "Payables",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Payables > AutoInvoice",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Adds real\u2011time cost allocation from inventory receipts to Payables, updating GL entries immediately upon receipt posting.",
+        "test_scope": "Verify AutoInvoice in Payables after  upgrade. Test all scenarios identified in: Adds real\u2011time cost allocation from inventory receipts to Payables, updating GL entries immediately upon receipt posting.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Real\u2011time GL posting for inventory costs in Payables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Invoice Processing \u2014 validate all existing configurations still function correctly",
+          "Test AutoInvoice with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Payables",
+        "linked_finding": "Payables",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Projects > End-to-End Transaction Flow",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Provides AI-generated cost estimates for project tasks based on historical inventory usage and labor rates.",
+        "test_scope": "Verify End-to-End Transaction Flow in Projects after  upgrade. Test all scenarios identified in: Provides AI-generated cost estimates for project tasks based on historical inventory usage and labor rates.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify AI cost estimate field on task record in Projects \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Project Budgeting \u2014 validate all existing configurations still function correctly",
+          "Test End-to-End Transaction Flow with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Projects",
+        "linked_finding": "Projects",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Projects > Integration Points Validation",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Provides AI-generated cost estimates for project tasks based on historical inventory usage and labor rates.",
+        "test_scope": "Verify Integration Points Validation in Projects after  upgrade. Test all scenarios identified in: Provides AI-generated cost estimates for project tasks based on historical inventory usage and labor rates.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify AI cost estimate field on task record in Projects \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Project Budgeting \u2014 validate all existing configurations still function correctly",
+          "Test Integration Points Validation with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Projects",
+        "linked_finding": "Projects",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Fixed Assets > Payments",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Fixed Assets now automatically receives updated cost information from inventory receipts, ensuring accurate book values.",
+        "test_scope": "Verify Payments in Fixed Assets after  upgrade. Test all scenarios identified in: Fixed Assets now automatically receives updated cost information from inventory receipts, ensuring accurate book values.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Real\u2011time cost feed integration in Fixed Assets \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Asset Valuation \u2014 validate all existing configurations still function correctly",
+          "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Fixed Assets",
+        "linked_finding": "Fixed Assets",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Fixed Assets > AutoInvoice",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Fixed Assets now automatically receives updated cost information from inventory receipts, ensuring accurate book values.",
+        "test_scope": "Verify AutoInvoice in Fixed Assets after  upgrade. Test all scenarios identified in: Fixed Assets now automatically receives updated cost information from inventory receipts, ensuring accurate book values.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Real\u2011time cost feed integration in Fixed Assets \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Asset Valuation \u2014 validate all existing configurations still function correctly",
+          "Test AutoInvoice with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Fixed Assets",
+        "linked_finding": "Fixed Assets",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Inventory Management > Inventory Management \u2014 AI Output Validation",
+        "priority": "P1",
+        "rationale": "AI agent introduces automation risk \u2014 validate outputs before go-live",
+        "test_scope": "Validate Inventory Management AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data.",
+        "test_scenarios": [
+          "Enable Inventory Management and validate AI suggestions match expected business rules",
+          "Test Inventory Management with boundary/edge case data \u2014 verify no incorrect automation",
+          "Confirm existing approval workflows still trigger correctly when AI is active"
+        ],
+        "estimated_cycles": 1,
+        "module": "Inventory Management",
+        "linked_finding": "Inventory Management",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Order Management > Order Management \u2014 AI Output Validation",
+        "priority": "P1",
+        "rationale": "AI agent introduces automation risk \u2014 validate outputs before go-live",
+        "test_scope": "Validate Order Management AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data.",
+        "test_scenarios": [
+          "Enable Order Management and validate AI suggestions match expected business rules",
+          "Test Order Management with boundary/edge case data \u2014 verify no incorrect automation",
+          "Confirm existing approval workflows still trigger correctly when AI is active"
+        ],
+        "estimated_cycles": 1,
+        "module": "Order Management",
+        "linked_finding": "Order Management",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Projects > Projects \u2014 AI Output Validation",
+        "priority": "P1",
+        "rationale": "AI agent introduces automation risk \u2014 validate outputs before go-live",
+        "test_scope": "Validate Projects AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data.",
+        "test_scenarios": [
+          "Enable Projects and validate AI suggestions match expected business rules",
+          "Test Projects with boundary/edge case data \u2014 verify no incorrect automation",
+          "Confirm existing approval workflows still trigger correctly when AI is active"
+        ],
+        "estimated_cycles": 1,
+        "module": "Projects",
+        "linked_finding": "Projects",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Security Console > Security Console \u2014 AI Output Validation",
+        "priority": "P1",
+        "rationale": "AI agent introduces automation risk \u2014 validate outputs before go-live",
+        "test_scope": "Validate Security Console AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data.",
+        "test_scenarios": [
+          "Enable Security Console and validate AI suggestions match expected business rules",
+          "Test Security Console with boundary/edge case data \u2014 verify no incorrect automation",
+          "Confirm existing approval workflows still trigger correctly when AI is active"
+        ],
+        "estimated_cycles": 1,
+        "module": "Security Console",
+        "linked_finding": "Security Console",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "OTBI (Oracle Transactional Business Intelligence) > OTBI (Oracle Transactional Business Intelligence) \u2014 AI Output Validation",
+        "priority": "P1",
+        "rationale": "AI agent introduces automation risk \u2014 validate outputs before go-live",
+        "test_scope": "Validate OTBI (Oracle Transactional Business Intelligence) AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data.",
+        "test_scenarios": [
+          "Enable OTBI (Oracle Transactional Business Intelligence) and validate AI suggestions match expected business rules",
+          "Test OTBI (Oracle Transactional Business Intelligence) with boundary/edge case data \u2014 verify no incorrect automation",
+          "Confirm existing approval workflows still trigger correctly when AI is active"
+        ],
+        "estimated_cycles": 1,
+        "module": "OTBI (Oracle Transactional Business Intelligence)",
+        "linked_finding": "OTBI (Oracle Transactional Business Intelligence)",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      }
+    ],
+    "recommended_actions": [
+      {
+        "action_id": "RA-001",
+        "title": "Address High Impact: Inventory Management",
+        "priority": "Immediate",
+        "category": "Training",
+        "description": "High-severity finding in Inventory Management: Adds AI\u2011based demand forecast fields to inventory planning and enforces a new hierarchical location structure, requiring updates to transfer and receipt processes.\n\nRequired changes:\n\u2022 AI demand forecast field added to item record\n\u2022 Location hierarchy now mandatory for all transfers",
+        "owner_role": "Oracle SCM Consultant",
+        "effort": "High",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Inventory Management",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "action_id": "RA-002",
+        "title": "Address High Impact: Order Management",
+        "priority": "Immediate",
+        "category": "Testing",
+        "description": "High-severity finding in Order Management: Introduces AI-driven order promising that predicts fulfillment dates based on inventory forecasts; available via a feature toggle.\n\nRequired changes:\n\u2022 New AI engine for promise dates\n\u2022 Toggle under Order Management Settings",
+        "owner_role": "Oracle SCM Consultant",
+        "effort": "Medium",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Order Management",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "action_id": "RA-003",
+        "title": "Address High Impact: Payables",
+        "priority": "Immediate",
+        "category": "Testing",
+        "description": "High-severity finding in Payables: Adds real\u2011time cost allocation from inventory receipts to Payables, updating GL entries immediately upon receipt posting.\n\nRequired changes:\n\u2022 Real\u2011time GL posting for inventory costs",
+        "owner_role": "Oracle Financials Consultant",
+        "effort": "High",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Payables",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "action_id": "RA-004",
+        "title": "Address High Impact: Projects",
+        "priority": "Immediate",
+        "category": "Testing",
+        "description": "High-severity finding in Projects: Provides AI-generated cost estimates for project tasks based on historical inventory usage and labor rates.\n\nRequired changes:\n\u2022 AI cost estimate field on task record",
+        "owner_role": "Oracle Projects Consultant",
+        "effort": "Medium",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Projects",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "action_id": "RA-005",
+        "title": "Address High Impact: Fixed Assets",
+        "priority": "Immediate",
+        "category": "Testing",
+        "description": "High-severity finding in Fixed Assets: Fixed Assets now automatically receives updated cost information from inventory receipts, ensuring accurate book values.\n\nRequired changes:\n\u2022 Real\u2011time cost feed integration",
+        "owner_role": "Oracle Functional Consultant",
+        "effort": "Medium",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Fixed Assets",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "action_id": "RA-006",
+        "title": "Fix Integration: /fscmRestApi/resources/22.2.0/inventoryTran",
+        "priority": "Immediate",
+        "category": "Integration",
+        "description": "Breaking change to /fscmRestApi/resources/22.2.0/inventoryTransfers: TransferDate field is now mandatory; missing field returns 400 error.\n\nAction: Update all integration payloads to include transferDate in ISO\u20118601 format.",
+        "owner_role": "Technical Architect / Integration Developer",
+        "effort": "High",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "/fscmRestApi/resources/22.2.0/inventoryTransfers",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      }
+    ],
+    "ai_capabilities": [
+      {
+        "agent_name": "Inventory Management",
+        "module": "Inventory Management",
+        "description": "Adds AI\u2011based demand forecast fields to inventory planning and enforces a new hierarchical location structure, requiring updates to transfer and receipt processes.",
+        "enablement": "Auto-enabled",
+        "config_required": "Review Oracle Readiness for configuration prerequisites",
+        "automation_conflict": "Assess conflict with existing RPA/automation scripts before enabling",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_level": "High"
+      },
+      {
+        "agent_name": "Order Management",
+        "module": "Order Management",
+        "description": "Introduces AI-driven order promising that predicts fulfillment dates based on inventory forecasts; available via a feature toggle.",
+        "enablement": "Auto-enabled",
+        "config_required": "Review Oracle Readiness for configuration prerequisites",
+        "automation_conflict": "Assess conflict with existing RPA/automation scripts before enabling",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_level": "High"
+      },
+      {
+        "agent_name": "Projects",
+        "module": "Projects",
+        "description": "Provides AI-generated cost estimates for project tasks based on historical inventory usage and labor rates.",
+        "enablement": "Auto-enabled",
+        "config_required": "Review Oracle Readiness for configuration prerequisites",
+        "automation_conflict": "Assess conflict with existing RPA/automation scripts before enabling",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_level": "High"
+      },
+      {
+        "agent_name": "Security Console",
+        "module": "Security Console",
+        "description": "Introduces 'Manage AI Feature Toggles' permission to control AI capabilities across modules.",
+        "enablement": "Auto-enabled",
+        "config_required": "Review Oracle Readiness for configuration prerequisites",
+        "automation_conflict": "Assess conflict with existing RPA/automation scripts before enabling",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_level": "High"
+      },
+      {
+        "agent_name": "OTBI (Oracle Transactional Business Intelligence)",
+        "module": "OTBI (Oracle Transactional Business Intelligence)",
+        "description": "Exposes AI demand forecast and location hierarchy fields in OTBI logical business model for reporting.",
+        "enablement": "Auto-enabled",
+        "config_required": "Review Oracle Readiness for configuration prerequisites",
+        "automation_conflict": "Assess conflict with existing RPA/automation scripts before enabling",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_level": "High"
+      }
+    ],
+    "deprecated_features": [],
+    "coverage_gaps": [
+      {
+        "canonical_module": "General Ledger",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "General Ledger not referenced in the provided release notes.",
+        "recommendation": "Confirm General Ledger is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Receivables",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Receivables not referenced in the provided release notes.",
+        "recommendation": "Confirm Receivables is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Cash Management",
+        "pillar": "Financials",
+        "status": "Not Analyzed",
+        "reason": "Cash Management (Financials) is referenced in the release notes but no impact entry was produced for it.",
+        "recommendation": "Manually review Cash Management changes in Oracle Readiness. Re-run analysis with 'Financials' as the module focus for detailed output.",
+        "risk": "Unknown \u2014 treat as Medium until validated"
+      },
+      {
+        "canonical_module": "Treasury",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Treasury not referenced in the provided release notes.",
+        "recommendation": "Confirm Treasury is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Expenses",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Expenses not referenced in the provided release notes.",
+        "recommendation": "Confirm Expenses is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Tax",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Tax not referenced in the provided release notes.",
+        "recommendation": "Confirm Tax is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Intercompany",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Intercompany not referenced in the provided release notes.",
+        "recommendation": "Confirm Intercompany is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Lease Accounting",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Lease Accounting not referenced in the provided release notes.",
+        "recommendation": "Confirm Lease Accounting is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Revenue Management",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Revenue Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Revenue Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Collections",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Collections not referenced in the provided release notes.",
+        "recommendation": "Confirm Collections is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Joint Ventures",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Joint Ventures not referenced in the provided release notes.",
+        "recommendation": "Confirm Joint Ventures is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Sourcing",
+        "pillar": "Procurement",
+        "status": "Not In Scope",
+        "reason": "Sourcing not referenced in the provided release notes.",
+        "recommendation": "Confirm Sourcing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Supplier Management",
+        "pillar": "Procurement",
+        "status": "Not In Scope",
+        "reason": "Supplier Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Supplier Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Self-Service Procurement",
+        "pillar": "Procurement",
+        "status": "Not In Scope",
+        "reason": "Self-Service Procurement not referenced in the provided release notes.",
+        "recommendation": "Confirm Self-Service Procurement is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Contracts",
+        "pillar": "Procurement",
+        "status": "Not In Scope",
+        "reason": "Contracts not referenced in the provided release notes.",
+        "recommendation": "Confirm Contracts is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Core HR",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Core HR not referenced in the provided release notes.",
+        "recommendation": "Confirm Core HR is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Payroll",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Payroll not referenced in the provided release notes.",
+        "recommendation": "Confirm Payroll is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Benefits",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Benefits not referenced in the provided release notes.",
+        "recommendation": "Confirm Benefits is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Absence Management",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Absence Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Absence Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Talent Management",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Talent Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Talent Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Recruiting",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Recruiting not referenced in the provided release notes.",
+        "recommendation": "Confirm Recruiting is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Learning",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Learning not referenced in the provided release notes.",
+        "recommendation": "Confirm Learning is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Workforce Management",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Workforce Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Workforce Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Compensation",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Compensation not referenced in the provided release notes.",
+        "recommendation": "Confirm Compensation is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Manufacturing",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Manufacturing not referenced in the provided release notes.",
+        "recommendation": "Confirm Manufacturing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Cost Management",
+        "pillar": "SCM",
+        "status": "Not Analyzed",
+        "reason": "Cost Management (SCM) is referenced in the release notes but no impact entry was produced for it.",
+        "recommendation": "Manually review Cost Management changes in Oracle Readiness. Re-run analysis with 'SCM' as the module focus for detailed output.",
+        "risk": "Unknown \u2014 treat as Medium until validated"
+      },
+      {
+        "canonical_module": "Warehouse Management",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Warehouse Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Warehouse Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Shipping",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Shipping not referenced in the provided release notes.",
+        "recommendation": "Confirm Shipping is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Project Management",
+        "pillar": "Projects",
+        "status": "Not In Scope",
+        "reason": "Project Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Project Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Project Billing",
+        "pillar": "Projects",
+        "status": "Not In Scope",
+        "reason": "Project Billing not referenced in the provided release notes.",
+        "recommendation": "Confirm Project Billing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Project Costing",
+        "pillar": "Projects",
+        "status": "Not In Scope",
+        "reason": "Project Costing not referenced in the provided release notes.",
+        "recommendation": "Confirm Project Costing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Grants Management",
+        "pillar": "Projects",
+        "status": "Not In Scope",
+        "reason": "Grants Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Grants Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Planning",
+        "pillar": "EPM",
+        "status": "Not In Scope",
+        "reason": "Planning not referenced in the provided release notes.",
+        "recommendation": "Confirm Planning is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Financial Consolidation",
+        "pillar": "EPM",
+        "status": "Not In Scope",
+        "reason": "Financial Consolidation not referenced in the provided release notes.",
+        "recommendation": "Confirm Financial Consolidation is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Account Reconciliation",
+        "pillar": "EPM",
+        "status": "Not In Scope",
+        "reason": "Account Reconciliation not referenced in the provided release notes.",
+        "recommendation": "Confirm Account Reconciliation is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Sales",
+        "pillar": "CX",
+        "status": "Not In Scope",
+        "reason": "Sales not referenced in the provided release notes.",
+        "recommendation": "Confirm Sales is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Service",
+        "pillar": "CX",
+        "status": "Not In Scope",
+        "reason": "Service not referenced in the provided release notes.",
+        "recommendation": "Confirm Service is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Marketing",
+        "pillar": "CX",
+        "status": "Not In Scope",
+        "reason": "Marketing not referenced in the provided release notes.",
+        "recommendation": "Confirm Marketing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "BI Publisher",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "BI Publisher not referenced in the provided release notes.",
+        "recommendation": "Confirm BI Publisher is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "REST APIs",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "REST APIs not referenced in the provided release notes.",
+        "recommendation": "Confirm REST APIs is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "FBDI",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "FBDI not referenced in the provided release notes.",
+        "recommendation": "Confirm FBDI is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "OIC",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "OIC not referenced in the provided release notes.",
+        "recommendation": "Confirm OIC is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Redwood UI",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "Redwood UI not referenced in the provided release notes.",
+        "recommendation": "Confirm Redwood UI is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Scheduled Processes",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "Scheduled Processes not referenced in the provided release notes.",
+        "recommendation": "Confirm Scheduled Processes is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      }
+    ],
+    "redwood_impacts": [],
+    "opt_in_tracker": [
+      {
+        "feature": "Profile Option INV_ENABLE_AIFORECAST",
+        "module": "Inventory Management",
+        "opt_in_required": true,
+        "business_impact": "Enables AI demand forecasting for inventory items; must be set to 'Yes' before using AI features.",
+        "action_required": "Navigate to Setup and Maintenance > Manage Profile Options, search INV_ENABLE_AIFORECAST, set to Yes, save.",
+        "effort": "Medium",
+        "upgrade_dependency": "Verify Oracle patch/update level before enabling",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      }
+    ],
+    "client_context": {
+      "active_modules": [],
+      "active_modules_source": "kg_test_coverage (proxy \u2014 no explicit client footprint supplied)",
+      "relevant_findings_count": 0,
+      "non_relevant_findings_count": 8,
+      "note": "No active-modules list was supplied or derivable \u2014 every finding is shown without client-relevance filtering."
+    },
+    "citations_grounded_count": 0,
+    "risk_score": 80,
+    "stats": {
+      "total_impacted_modules": 8,
+      "critical_count": 6,
+      "high_severity_count": 6,
+      "medium_severity_count": 3,
+      "low_severity_count": 3,
+      "total_regression_areas": 25,
+      "total_actions": 6,
+      "breaking_changes": 1,
+      "deprecated_items": 0,
+      "ai_capabilities_count": 5,
+      "opt_in_required_count": 1,
+      "redwood_changes_count": 0
+    },
+    "_validation_errors": [
+      "[impact_output] Missing required key: 'executive_summary'"
+    ]
+  },
+  "meta": {
+    "phase": "phase0-baseline",
+    "module": "Inventory",
+    "release": "26C",
+    "source_url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/inv26c/index.html",
+    "note": "Captured BEFORE knowledge_service wiring (Phase 1) \u2014 pipeline uses LLM training knowledge + optional pasted release_text, not retrieval-grounded.",
+    "known_issue": "executive_summary key missing/empty in raw output \u2014 schema validator flagged this (see docs/DECISIONS.md ADR-002 follow-up: impact_analyzer.py JSON-recovery calls do not pass user_prompt, so a truncated/malformed response loses context on repair). document_summary used as hypothesis fallback instead."
+  }
+}

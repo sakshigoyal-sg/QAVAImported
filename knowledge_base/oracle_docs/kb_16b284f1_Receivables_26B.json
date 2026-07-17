@@ -1,0 +1,35 @@
+{
+  "kb_id": "16b284f1-1b26-41bc-9303-45c3e430080a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:15.561424+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:15.561424+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fairp",
+    "guide_title": "Implementing Receivables Credit to Cash",
+    "chapter_title": "Receivables Activity Types",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/receivables-activity-types.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fairp",
+    "financials",
+    "oracle_docs",
+    "receivables",
+    "using receivables activity types"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Implementing Receivables Credit to Cash. Chapter: Receivables Activity Types. Sections: Using Receivables Activity Types. Receivables activity types provide default\naccounting information for all activities in Receivables other than\ntransactions and receipts. Using Receivables Activity Types Adjustments You use activities of this type when creating adjustments.\nYou must create at least one activity of this type. There are also three related activities that are reserved\nfor internal use only: Chargeback Adjustment Adjustment Reversal Chargeback Reversal You must define general ledger accounts for the Chargeback\nAdjustment activity before creating chargebacks. When you reverse a receipt, if an adjustment or chargeback\nexists, Receivables automatically generates off-setting adjustments\nusing the Adjustment Reversal and Chargeback Reversal activities. Bank Error You use activities of this type when entering miscellaneous\nreceipts. You can use this type of activity to help reconcile bank\nstatements using Cash Management. Bills Receivable Funds Recovery You use activities of this type when you need to\nunapply a receipt from a bill receivable. Because you can't reverse\nthe receipt in Cash Management, you use this activity to create a\nnegative miscellaneous receipt and apply it to Bills Receivable Funds\nRecovery. Claim Investigation You use activities of this type when you create a\nclaim investigation application against a receipt for a transaction\nor non-transaction underpayment or overpayment. You must define a\ngeneral ledger account for claim investigation receipts that use the\nClaim Investigation activity. Credit Card Chargeback You use activities of this type when recording credit\ncard chargebacks. You must define a general ledger clearing account\nfor the Credit Card Chargeback activity that Receivables provides\nbefore recording credit card chargebacks. Receivables credits the clearing account when you\napply a credit card chargeback, and then debits the account after\ngenerating the negative miscellaneous receipt. If you later determine\nthe chargeback is invalid, then Receivables debits the clearing account\nwhen you unapply the credit card chargeback, and then credits the\naccount after reversing the negative miscellaneous receipt. Only one\nCredit Card Chargeback activity within a business unit can be active\nat a time. Credit Card Refund You use activities of this type when processing refunds\nto customer credit card accounts. This activity includes information\nabout the general ledger clearing account to use to clear credit card\nrefunds. You must create at least one activity of this type to process\ncredit card refunds. Earned Discount You use activities of this type to adjust a transaction\nif payment is received within the discount period, as determined by\nthe payment terms on the transaction. Late Charges You use activities of this type to define a late charge\npolicy. You must define a Late Charges activity if you record late\ncharges as adjustments against overdue transactions. If you assess\npenalties in addition to late charges, then define a separate Late\nCharges acti",
+  "chapter_title": "Receivables Activity Types",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/receivables-activity-types.html",
+  "guide_title": "Implementing Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

@@ -1,0 +1,1025 @@
+{
+  "kb_id": "da40587a-d1fa-4130-bcce-2acfcca292ec",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T08:57:16.067229+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T08:57:16.067264+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "hire to retire",
+    "l3_gap_closure",
+    "lifecycle",
+    "manage",
+    "organizational",
+    "plan",
+    "talent",
+    "worker"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Talent Lifecycle > Plan Organizational Development Needs > Define Organizational Goals"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Talent Lifecycle > Plan Organizational Development Needs > Define Organization Talent Requirements"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Talent Lifecycle > Plan Organizational Development Needs > Manage Model Profile"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Talent Lifecycle > Plan Organizational Development Needs > Analyze Competency Gaps"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Talent Lifecycle > Plan Organizational Development Needs > Plan Successions"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Pools"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Talent Lifecycle > Manage Worker Performance > Manage Worker Goals"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Talent Lifecycle > Manage Worker Performance > Evaluate Worker Performance"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Talent Lifecycle > Manage Worker Performance > Manage Performance Improvement Plan"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Define Organizational Goal - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the 'HR Manager' role with access to Talent Management Planning",
+        "Organization structure is already defined in the system",
+        "No existing organizational goal with the same name"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid user credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: hrm_user, password: CorrectPassword123",
+          "expected_result": "User is logged in and lands on the Fusion home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Define Organizational Goals page",
+          "navigation_path": "Navigator > Talent Management > Planning > Organizational Development",
+          "ui_element": "Organizational Development tile",
+          "test_data": "",
+          "expected_result": "Organizational Development landing page is displayed with the 'Define Organizational Goals' button"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Define Organizational Goals' button",
+          "navigation_path": "Navigator > Talent Management > Planning > Organizational Development",
+          "ui_element": "Define Organizational Goals button",
+          "test_data": "",
+          "expected_result": "The 'Create Organizational Goal' dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter a unique goal name",
+          "navigation_path": "Navigator > Talent Management > Planning > Organizational Development > Create Organizational Goal",
+          "ui_element": "Goal Name field",
+          "test_data": "Improve Workforce Skill Set",
+          "expected_result": "Goal Name is accepted"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter a description for the goal",
+          "navigation_path": "Navigator > Talent Management > Planning > Organizational Development > Create Organizational Goal",
+          "ui_element": "Description field",
+          "test_data": "Increase the percentage of employees with advanced certifications to 30% by end of FY2025",
+          "expected_result": "Description is entered"
+        },
+        {
+          "step_no": 6,
+          "action": "Select a strategic alignment value",
+          "navigation_path": "Navigator > Talent Management > Planning > Organizational Development > Create Organizational Goal",
+          "ui_element": "Strategic Alignment dropdown",
+          "test_data": "Business Strategy",
+          "expected_result": "Strategic Alignment is set to 'Business Strategy'"
+        },
+        {
+          "step_no": 7,
+          "action": "Specify the target date for the goal",
+          "navigation_path": "Navigator > Talent Management > Planning > Organizational Development > Create Organizational Goal",
+          "ui_element": "Target Date picker",
+          "test_data": "31-Dec-2025",
+          "expected_result": "Target Date is populated"
+        },
+        {
+          "step_no": 8,
+          "action": "Assign an owner to the goal",
+          "navigation_path": "Navigator > Talent Management > Planning > Organizational Development > Create Organizational Goal",
+          "ui_element": "Owner lookup field",
+          "test_data": "John Doe (HR Manager)",
+          "expected_result": "Owner is selected"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Save and Close' to persist the goal",
+          "navigation_path": "Navigator > Talent Management > Planning > Organizational Development > Create Organizational Goal",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Goal is saved with status 'Draft' and appears in the Organizational Goals list"
+        }
+      ],
+      "expected_final_outcome": "A new organizational goal 'Improve Workforce Skill Set' is successfully created, saved in Draft status, and listed on the Organizational Goals page with all entered details correctly displayed",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Talent Lifecycle > Plan Organizational Development Needs > Define Organizational Goals",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Define Organizational Goals"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Define Organizational Talent Requirement - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the role \"Talent Management Analyst\" assigned",
+        "Organization has at least one active organization unit defined",
+        "Talent Categories (e.g., Skills, Competency) are already configured in the system",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: talent.analyst@mycompany.com; Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Define Organization Talent Requirements screen",
+          "navigation_path": "Navigator > Talent Management > Talent Development > Organizational Development > Define Organization Talent Requirements",
+          "ui_element": "Define Organization Talent Requirements tile",
+          "test_data": "",
+          "expected_result": "The \"Define Organization Talent Requirements\" landing page is displayed with a toolbar containing a \"Create\" button"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the \"Create\" button to start a new talent requirement",
+          "navigation_path": "Define Organization Talent Requirements > Toolbar",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "A new blank \"Define Organization Talent Requirement\" form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the target organization unit",
+          "navigation_path": "Define Organization Talent Requirement Form",
+          "ui_element": "\"Organization\" lookup field",
+          "test_data": "Select: \"Finance > Accounts Payable\"",
+          "expected_result": "The chosen organization unit is populated in the field"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter a descriptive title for the talent requirement",
+          "navigation_path": "Define Organization Talent Requirement Form",
+          "ui_element": "\"Talent Requirement Title\" text field",
+          "test_data": "\"Advanced Data Analytics Skill Set\"",
+          "expected_result": "Title is entered and displayed correctly"
+        },
+        {
+          "step_no": 6,
+          "action": "Choose the talent category",
+          "navigation_path": "Define Organization Talent Requirement Form",
+          "ui_element": "\"Talent Category\" dropdown",
+          "test_data": "Select: \"Skill\"",
+          "expected_result": "The category \"Skill\" is selected"
+        },
+        {
+          "step_no": 7,
+          "action": "Specify the number of resources needed",
+          "navigation_path": "Define Organization Talent Requirement Form",
+          "ui_element": "\"Quantity Required\" numeric field",
+          "test_data": "3",
+          "expected_result": "Quantity value 3 is accepted"
+        },
+        {
+          "step_no": 8,
+          "action": "Set the priority for the requirement",
+          "navigation_path": "Define Organization Talent Requirement Form",
+          "ui_element": "\"Priority\" dropdown",
+          "test_data": "Select: \"High\"",
+          "expected_result": "Priority is set to High"
+        },
+        {
+          "step_no": 9,
+          "action": "Attach a supporting document (e.g., skill matrix)",
+          "navigation_path": "Define Organization Talent Requirement Form > Attachments section",
+          "ui_element": "\"Add Attachment\" button",
+          "test_data": "Upload file: skill_matrix_finance.pdf (2 MB)",
+          "expected_result": "File is uploaded and appears in the attachment list"
+        },
+        {
+          "step_no": 10,
+          "action": "Click the \"Submit\" button to save the requirement",
+          "navigation_path": "Define Organization Talent Requirement Form > Toolbar",
+          "ui_element": "\"Submit\" button",
+          "test_data": "",
+          "expected_result": "A confirmation toast appears stating \"Talent Requirement submitted successfully\" and the user is returned to the landing page"
+        },
+        {
+          "step_no": 11,
+          "action": "Verify the newly created requirement appears in the list with correct details",
+          "navigation_path": "Navigator > Talent Management > Talent Development > Organizational Development > Define Organization Talent Requirements",
+          "ui_element": "Requirements grid",
+          "test_data": "",
+          "expected_result": "A new row is displayed with Title \"Advanced Data Analytics Skill Set\", Organization \"Finance > Accounts Payable\", Quantity \"3\", Priority \"High\", Status \"Submitted\""
+        }
+      ],
+      "expected_final_outcome": "The organization talent requirement is successfully created, stored, and visible in the requirements list with status \"Submitted\", ready for downstream approval and fulfillment processes.",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Talent Lifecycle > Plan Organizational Development Needs > Define Organization Talent Requirements",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Define Organization Talent Requirements"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Model Profile for Organizational Development",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Administrator or Talent Management Administrator role",
+        "User is logged out of Oracle Fusion Cloud",
+        "No existing Model Profile with name 'Leadership Development Model'"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hr_admin_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Model Profile page",
+          "navigation_path": "Navigator > Talent Management > Talent Lifecycle > Plan Organizational Development Needs > Manage Model Profile",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Model Profile landing page is displayed with list of existing profiles"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new model profile",
+          "navigation_path": "Navigator > Talent Management > Talent Lifecycle > Plan Organizational Development Needs > Manage Model Profile",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create Model Profile form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required details for the new model profile",
+          "navigation_path": "Navigator > Talent Management > Talent Lifecycle > Plan Organizational Development Needs > Manage Model Profile > Create Model Profile",
+          "ui_element": "Model Name field, Description field, Competency Group lookup, Role lookup, Effective Start Date, Effective End Date",
+          "test_data": "Model Name: Leadership Development Model; Description: Model for developing leadership competencies; Competency Group: Leadership Competencies; Role: Manager; Effective Start Date: 01\u2011Jan\u20112025; Effective End Date: 31\u2011Dec\u20112025",
+          "expected_result": "All entered values are accepted and displayed in the respective fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the newly created model profile",
+          "navigation_path": "Navigator > Talent Management > Talent Lifecycle > Plan Organizational Development Needs > Manage Model Profile > Create Model Profile",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "A success toast message 'Model Profile created successfully' appears and the form closes, returning to the Manage Model Profile list"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created model profile to verify its presence",
+          "navigation_path": "Navigator > Talent Management > Talent Lifecycle > Plan Organizational Development Needs > Manage Model Profile",
+          "ui_element": "Search bar, Results grid",
+          "test_data": "Search term: Leadership Development Model",
+          "expected_result": "The model profile 'Leadership Development Model' appears in the results grid with correct details"
+        }
+      ],
+      "expected_final_outcome": "The Leadership Development Model profile is successfully created and visible in the Manage Model Profile list with all entered attributes correctly stored",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Talent Lifecycle > Plan Organizational Development Needs > Manage Model Profile",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Model Profile"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Analyze Competency Gaps for a Selected Business Unit",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "HR Analyst user with role 'Talent Management Analyst' is created and assigned to the test environment",
+        "Competency library is populated with at least 5 competencies (e.g., Leadership, Communication, Technical Skills, Customer Focus, Innovation)",
+        "Job positions and associated competency requirements are defined for the target business unit (e.g., Sales \u2013 Regional Manager)",
+        "Employee records with completed competency assessments exist for the target business unit",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid HR Analyst credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hr.analyst@test.com, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Talent Management work area",
+          "navigation_path": "Home > Navigator > Talent Management",
+          "ui_element": "Navigator panel > Talent Management tile",
+          "test_data": "",
+          "expected_result": "Talent Management landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to the 'Plan Organizational Development Needs' task",
+          "navigation_path": "Talent Management > Talent Lifecycle > Plan Organizational Development Needs",
+          "ui_element": "Task list > 'Plan Organizational Development Needs' link",
+          "test_data": "",
+          "expected_result": "The 'Plan Organizational Development Needs' page opens with the actions toolbar"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the 'Analyze Competency Gaps' button",
+          "navigation_path": "Plan Organizational Development Needs > Analyze Competency Gaps",
+          "ui_element": "Button: Analyze Competency Gaps",
+          "test_data": "",
+          "expected_result": "The 'Analyze Competency Gaps' UI loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the target Business Unit and Job Role for analysis",
+          "navigation_path": "Analyze Competency Gaps > Filter Section",
+          "ui_element": "Dropdown: Business Unit, Dropdown: Job Role",
+          "test_data": "Business Unit: North America Sales, Job Role: Regional Manager",
+          "expected_result": "Filters are applied and the competency gap grid updates"
+        },
+        {
+          "step_no": 6,
+          "action": "Review the competency gap results grid",
+          "navigation_path": "Analyze Competency Gaps > Results Grid",
+          "ui_element": "Grid columns: Competency, Required Level, Current Avg. Level, Gap",
+          "test_data": "",
+          "expected_result": "Grid shows each competency with a calculated gap (e.g., Leadership required 4, current avg 3, gap = 1)"
+        },
+        {
+          "step_no": 7,
+          "action": "Sort the grid by 'Gap' descending to identify highest priority gaps",
+          "navigation_path": "Analyze Competency Gaps > Results Grid",
+          "ui_element": "Column header: Gap (click to sort)",
+          "test_data": "",
+          "expected_result": "Rows are reordered showing competencies with the largest gaps at the top"
+        },
+        {
+          "step_no": 8,
+          "action": "Export the competency gap report to Excel",
+          "navigation_path": "Analyze Competency Gaps > Actions Toolbar",
+          "ui_element": "Button: Export",
+          "test_data": "",
+          "expected_result": "An Excel file is downloaded containing the filtered competency gap data"
+        },
+        {
+          "step_no": 9,
+          "action": "Log out of the application",
+          "navigation_path": "Home > User Icon > Sign Out",
+          "ui_element": "User icon, Sign Out link",
+          "test_data": "",
+          "expected_result": "User is returned to the login page"
+        }
+      ],
+      "expected_final_outcome": "The HR Analyst can successfully analyze competency gaps for the selected business unit and job role, view accurate gap calculations, and export the results, confirming end\u2011to\u2011end functionality of the 'Analyze Competency Gaps' process.",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Talent Lifecycle > Plan Organizational Development Needs > Analyze Competency Gaps",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Analyze Competency Gaps"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Submit Talent Review for Organizational Development",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned HR Specialist role with access to Talent Management",
+        "Talent Review template 'Organizational Development Review' is configured and active",
+        "At least three employee records have completed performance evaluations for the current review period"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid HR Specialist credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hr_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Talent Review work area",
+          "navigation_path": "Navigator > Talent Management > Talent Lifecycle > Manage Talent Review",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Talent Review page is displayed with list of existing talent reviews"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new talent review",
+          "navigation_path": "Manage Talent Review > Create Talent Review",
+          "ui_element": "Create button (icon with plus sign)",
+          "test_data": "",
+          "expected_result": "The 'Create Talent Review' dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter talent review details and save",
+          "navigation_path": "Create Talent Review Dialog",
+          "ui_element": "Talent Review Name field, Review Type dropdown, Review Period start/end fields, Save button",
+          "test_data": "Talent Review Name: Q3_2026_OrgDev_Review; Review Type: Organizational Development; Review Period: 2026-07-01 to 2026-09-30",
+          "expected_result": "New talent review record is created and appears in the talent review list with status 'Draft'"
+        },
+        {
+          "step_no": 5,
+          "action": "Open the newly created talent review in 'Edit' mode",
+          "navigation_path": "Manage Talent Review > Action > Edit",
+          "ui_element": "Edit action link next to the draft review",
+          "test_data": "",
+          "expected_result": "Talent Review detail page is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Add participants to the talent review",
+          "navigation_path": "Talent Review Detail > Participants tab > Add Employees",
+          "ui_element": "Add Employees button, Search field, Select checkbox, Add Selected button",
+          "test_data": "Search for employee IDs: 1001, 1002, 1003",
+          "expected_result": "Selected employees are listed under Participants with status 'Pending'"
+        },
+        {
+          "step_no": 7,
+          "action": "Define talent review criteria",
+          "navigation_path": "Talent Review Detail > Criteria tab > Add Criteria",
+          "ui_element": "Add Criteria button, Criteria Name field, Weight field, Save button",
+          "test_data": "Criteria 1: Leadership (Weight 40%); Criteria 2: Technical Expertise (Weight 30%); Criteria 3: Collaboration (Weight 30%)",
+          "expected_result": "All criteria are saved and displayed in the Criteria grid"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter ratings for each participant against each criterion",
+          "navigation_path": "Talent Review Detail > Ratings tab",
+          "ui_element": "Rating dropdowns for each participant/criterion combination, Save button",
+          "test_data": "Employee 1001: Leadership=4, Technical Expertise=5, Collaboration=4; Employee 1002: Leadership=3, Technical Expertise=4, Collaboration=5; Employee 1003: Leadership=5, Technical Expertise=3, Collaboration=4",
+          "expected_result": "Ratings are saved and the overall score for each participant is calculated"
+        },
+        {
+          "step_no": 9,
+          "action": "Submit the talent review for approval",
+          "navigation_path": "Talent Review Detail > Action > Submit for Approval",
+          "ui_element": "Submit for Approval button, Confirmation dialog, OK button",
+          "test_data": "",
+          "expected_result": "Talent review status changes to 'Submitted', and a workflow task is created for the designated approver"
+        }
+      ],
+      "expected_final_outcome": "Talent review is successfully created, participants are added, criteria and ratings are entered, and the review is submitted, moving the status to 'Submitted' and triggering the approval workflow",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Submit Succession Plan in Talent Lifecycle",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has role 'HR Manager' with access to Talent Management",
+        "At least one active position and two active employees exist in the system",
+        "Oracle Fusion Cloud environment is up and reachable"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "User Name field, Password field, Sign In button",
+          "test_data": "username: hr_manager_user, password: *****",
+          "expected_result": "User is authenticated and landed on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Succession Planning work area",
+          "navigation_path": "Navigator > Talent Management > Talent Lifecycle > Plan Organizational Development Needs > Plan Successions",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "Plan Successions page is displayed with list of existing succession plans"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new succession plan",
+          "navigation_path": "Plan Successions > Header Toolbar",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create Succession Plan dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter basic information for the new succession plan",
+          "navigation_path": "Create Succession Plan dialog",
+          "ui_element": "Succession Plan Name field, Effective Date field, Description field",
+          "test_data": "Succession Plan Name: '2026 Leadership Development', Effective Date: '01\u2011Jan\u20112026', Description: 'Succession plan for key leadership roles'",
+          "expected_result": "All mandatory fields accept the input without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Add a position to the succession plan",
+          "navigation_path": "Create Succession Plan dialog > Positions tab",
+          "ui_element": "Add Position button, Position Lookup dialog",
+          "test_data": "Position: 'Senior Marketing Manager' (Position ID: 8456)",
+          "expected_result": "Selected position appears in the Positions section of the plan"
+        },
+        {
+          "step_no": 6,
+          "action": "Add a successor for the selected position",
+          "navigation_path": "Create Succession Plan dialog > Positions tab > Senior Marketing Manager row > Actions > Add Successor",
+          "ui_element": "Add Successor button, Employee Lookup dialog",
+          "test_data": "Employee: 'John Doe' (Employee ID: 10234)",
+          "expected_result": "John Doe is listed under Successors for the Senior Marketing Manager role"
+        },
+        {
+          "step_no": 7,
+          "action": "Assign rating and potential to the added successor",
+          "navigation_path": "Create Succession Plan dialog > Positions tab > Senior Marketing Manager row > Successors sub\u2011grid",
+          "ui_element": "Rating drop\u2011down, Potential drop\u2011down",
+          "test_data": "Rating: 'High', Potential: 'Ready Now'",
+          "expected_result": "Rating and potential values are saved for the successor"
+        },
+        {
+          "step_no": 8,
+          "action": "Save the succession plan as a draft",
+          "navigation_path": "Create Succession Plan dialog > Header Toolbar",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Plan is saved, dialog closes, and the new plan appears in the list with status 'Draft'"
+        },
+        {
+          "step_no": 9,
+          "action": "Submit the draft succession plan for approval",
+          "navigation_path": "Plan Successions > List view > Row for '2026 Leadership Development' > Actions > Submit",
+          "ui_element": "Submit button, Confirmation dialog",
+          "test_data": "",
+          "expected_result": "Plan status changes to 'Submitted' and a submission confirmation message is displayed"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify the submitted succession plan appears correctly in the list",
+          "navigation_path": "Plan Successions > List view",
+          "ui_element": "List columns: Succession Plan Name, Status, Effective Date",
+          "test_data": "",
+          "expected_result": "Row shows '2026 Leadership Development' with Status 'Submitted' and correct Effective Date"
+        }
+      ],
+      "expected_final_outcome": "A new succession plan named '2026 Leadership Development' is created, saved as draft, submitted for approval, and appears in the Plan Successions list with status 'Submitted'.",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Talent Lifecycle > Plan Organizational Development Needs > Plan Successions",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Plan Successions"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Publish a Talent Pool for Leadership Development",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Manager role with Talent Management permission",
+        "At least two active employee records exist in the system",
+        "Oracle Fusion Cloud environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "Username: hr.manager@company.com, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Talent Pools",
+          "navigation_path": "Navigator > Talent Management > Talent Pools > Manage Talent Pools",
+          "ui_element": "Manage Talent Pools link",
+          "test_data": "",
+          "expected_result": "The Manage Talent Pools landing page is displayed with list of existing pools"
+        },
+        {
+          "step_no": 3,
+          "action": "Initiate creation of a new talent pool",
+          "navigation_path": "Navigator > Talent Management > Talent Pools > Manage Talent Pools",
+          "ui_element": "Create button (green plus icon)",
+          "test_data": "",
+          "expected_result": "A blank \u2018Create Talent Pool\u2019 form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter mandatory pool information",
+          "navigation_path": "Navigator > Talent Management > Talent Pools > Manage Talent Pools > Create Talent Pool",
+          "ui_element": "Pool Name field, Description field, Pool Type dropdown, Effective Start Date picker, Effective End Date picker",
+          "test_data": "Pool Name: Leadership Development Pool, Description: Pool for potential future leaders, Pool Type: Development, Start Date: 2024-01-01, End Date: 2024-12-31",
+          "expected_result": "All entered values are accepted and displayed in the corresponding fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Define eligibility criteria",
+          "navigation_path": "Navigator > Talent Management > Talent Pools > Manage Talent Pools > Create Talent Pool > Eligibility Criteria",
+          "ui_element": "Job Family lookup, Grade lookup, Location lookup, Skill lookup",
+          "test_data": "Job Family: Engineering, Grade: G5, Location: New York, Skill: Agile Project Management",
+          "expected_result": "Eligibility criteria are added to the pool and visible in the criteria grid"
+        },
+        {
+          "step_no": 6,
+          "action": "Add candidates to the pool",
+          "navigation_path": "Navigator > Talent Management > Talent Pools > Manage Talent Pools > Create Talent Pool > Candidates",
+          "ui_element": "Add Candidates button, Employee Search dialog",
+          "test_data": "Employee IDs: 1001, 1002",
+          "expected_result": "Selected employees appear in the pool\u2019s candidate list with status \u2018Added\u2019"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the talent pool as a draft",
+          "navigation_path": "Navigator > Talent Management > Talent Pools > Manage Talent Pools > Create Talent Pool",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "The new pool is saved and appears in the Manage Talent Pools list with status \u2018Draft\u2019"
+        },
+        {
+          "step_no": 8,
+          "action": "Publish the talent pool",
+          "navigation_path": "Navigator > Talent Management > Talent Pools > Manage Talent Pools",
+          "ui_element": "Publish button on the pool row",
+          "test_data": "",
+          "expected_result": "Pool status changes to \u2018Active\u2019, and the pool becomes visible to eligible managers for talent decisions"
+        }
+      ],
+      "expected_final_outcome": "Talent pool \u2018Leadership Development Pool\u2019 is successfully created, saved, and published; eligible employees are listed in the pool and the pool status is Active, ready for use in organizational development planning",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Pools",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Pools"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Worker Goal - Positive",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned the Performance Manager role",
+        "Target worker (John Doe) is an active employee in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: perf_mgr_user; Password: ********",
+          "expected_result": "User successfully logs in and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open Manage Worker Goals page",
+          "navigation_path": "Navigator > Talent Management > Performance Management > Manage Worker Goals",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Worker Goals landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the target worker",
+          "navigation_path": "Manage Worker Goals > Search",
+          "ui_element": "Search box, Search button",
+          "test_data": "Worker Name: John Doe",
+          "expected_result": "Worker John Doe appears in the search results list"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the worker record and click 'Create Goal'",
+          "navigation_path": "Manage Worker Goals > Results list",
+          "ui_element": "Worker row checkbox, Create Goal button",
+          "test_data": "",
+          "expected_result": "Create Goal dialog/form is opened for the selected worker"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter goal details and save",
+          "navigation_path": "Create Goal dialog",
+          "ui_element": "Goal Title field, Goal Description field, Target Date picker, Save button",
+          "test_data": "Goal Title: Increase Q3 Sales; Goal Description: Achieve $500K sales in Q3; Target Date: 2024-09-30",
+          "expected_result": "Goal is saved and appears in the worker's goal list with status 'Draft'"
+        },
+        {
+          "step_no": 6,
+          "action": "Submit the goal for approval",
+          "navigation_path": "Manage Worker Goals > Goal detail page",
+          "ui_element": "Submit for Approval button, Confirmation dialog",
+          "test_data": "",
+          "expected_result": "Goal status changes to 'Submitted', and a confirmation message 'Goal submitted successfully' is displayed"
+        }
+      ],
+      "expected_final_outcome": "The new worker goal is created, saved, and submitted for approval, appearing in the worker's goal list with the correct details and status",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Talent Lifecycle > Manage Worker Performance > Manage Worker Goals",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Manage Worker Goals"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Evaluate Worker Performance - Manager Submit Rating",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is logged in as a Manager with the 'Performance Reviewer' role",
+        "Target worker (John Doe, Employee ID 12345) has a pending performance evaluation period opened in the system",
+        "Performance evaluation template is active and assigned to the worker's job role",
+        "All required competency items are defined in the template"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid manager credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: manager_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Evaluate Worker Performance page",
+          "navigation_path": "Navigator > Talent Management > Manage Worker Performance > Evaluate Worker Performance",
+          "ui_element": "Evaluate Worker Performance link",
+          "test_data": "",
+          "expected_result": "Evaluate Worker Performance landing page displays a list of workers with pending evaluations"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the target worker",
+          "navigation_path": "Navigator > Talent Management > Manage Worker Performance > Evaluate Worker Performance",
+          "ui_element": "Search bar",
+          "test_data": "John Doe or 12345",
+          "expected_result": "Worker John Doe appears in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the pending evaluation record for the worker",
+          "navigation_path": "Navigator > Talent Management > Manage Worker Performance > Evaluate Worker Performance",
+          "ui_element": "Worker name hyperlink",
+          "test_data": "",
+          "expected_result": "Performance Evaluation form loads in Draft mode for John Doe"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter ratings for each competency",
+          "navigation_path": "Navigator > Talent Management > Manage Worker Performance > Evaluate Worker Performance > Evaluation Form",
+          "ui_element": "Rating dropdown for each competency",
+          "test_data": "All competencies set to 'Exceeded Expectations'",
+          "expected_result": "Selected rating is reflected in each competency row"
+        },
+        {
+          "step_no": 6,
+          "action": "Add narrative comments",
+          "navigation_path": "Navigator > Talent Management > Manage Worker Performance > Evaluate Worker Performance > Evaluation Form",
+          "ui_element": "Comments text area",
+          "test_data": "Demonstrated strong leadership on Q2 project, consistently exceeded targets.",
+          "expected_result": "Comments are entered and visible in the text area"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the draft evaluation",
+          "navigation_path": "Navigator > Talent Management > Manage Worker Performance > Evaluate Worker Performance > Evaluation Form",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "A toast message 'Draft saved successfully' appears and status shows 'In Progress'"
+        },
+        {
+          "step_no": 8,
+          "action": "Submit the evaluation for review",
+          "navigation_path": "Navigator > Talent Management > Manage Worker Performance > Evaluate Worker Performance > Evaluation Form",
+          "ui_element": "Submit for Review button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears; after confirming, a toast message 'Evaluation submitted for review' appears and status changes to 'Submitted'"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the evaluation status and employee notification",
+          "navigation_path": "Navigator > Talent Management > Manage Worker Performance > Evaluate Worker Performance",
+          "ui_element": "Status column for John Doe",
+          "test_data": "",
+          "expected_result": "Status shows 'Submitted'; employee John Doe receives a notification about the submitted evaluation"
+        },
+        {
+          "step_no": 10,
+          "action": "Sign out of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User profile icon, Sign Out option",
+          "test_data": "",
+          "expected_result": "User is logged out and returned to the login page"
+        }
+      ],
+      "expected_final_outcome": "Manager successfully completes and submits the worker performance evaluation, the evaluation status updates to 'Submitted', and the employee receives a notification confirming the submission.",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Talent Lifecycle > Manage Worker Performance > Evaluate Worker Performance",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Evaluate Worker Performance"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Submit Performance Improvement Plan for Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "HR admin user with Talent Management role is enabled",
+        "Employee record for John Doe (Employee ID: 12345) exists in the system",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields and Sign In button",
+          "test_data": "Username: hr.admin@example.com; Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Performance Improvement Plans",
+          "navigation_path": "Navigator > Talent Management > Performance Management > Manage Performance Improvement Plans",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Manage Performance Improvement Plans' page is displayed with list of existing PIPs"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new PIP",
+          "navigation_path": "Navigator > Talent Management > Performance Management > Manage Performance Improvement Plans",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "The 'Create Performance Improvement Plan' dialog is opened"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the employee for whom the PIP is being created",
+          "navigation_path": "Create Performance Improvement Plan dialog",
+          "ui_element": "Employee lookup field",
+          "test_data": "John Doe (Employee ID: 12345)",
+          "expected_result": "Employee name and ID are populated in the field"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter the start and end dates for the PIP",
+          "navigation_path": "Create Performance Improvement Plan dialog",
+          "ui_element": "Start Date field, End Date field",
+          "test_data": "Start Date: 2024-08-01; End Date: 2024-10-31",
+          "expected_result": "Dates are accepted and displayed in the correct format"
+        },
+        {
+          "step_no": 6,
+          "action": "Add performance improvement objectives",
+          "navigation_path": "Create Performance Improvement Plan dialog > Objectives section",
+          "ui_element": "Add Objective button and Objective text area",
+          "test_data": "Objective 1: Improve quarterly sales by 15%; Objective 2: Increase client satisfaction score to 90%",
+          "expected_result": "Objectives are listed under the Objectives section"
+        },
+        {
+          "step_no": 7,
+          "action": "Define success criteria for each objective",
+          "navigation_path": "Create Performance Improvement Plan dialog > Success Criteria section",
+          "ui_element": "Success Criteria text fields",
+          "test_data": "Criteria for Objective 1: Achieve $150,000 sales in Q3; Criteria for Objective 2: Obtain average survey rating of 4.5/5",
+          "expected_result": "Success criteria are saved and displayed correctly"
+        },
+        {
+          "step_no": 8,
+          "action": "Attach supporting documentation (optional)",
+          "navigation_path": "Create Performance Improvement Plan dialog > Attachments tab",
+          "ui_element": "Add Attachment button",
+          "test_data": "File: PIP_Guidelines.pdf",
+          "expected_result": "File is uploaded and listed in the attachment area"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Save and Close' to store the draft PIP",
+          "navigation_path": "Create Performance Improvement Plan dialog",
+          "ui_element": "\"Save and Close\" button",
+          "test_data": "",
+          "expected_result": "The PIP appears in the list with status 'Draft' and all entered data is retained"
+        },
+        {
+          "step_no": 10,
+          "action": "Select the newly created PIP and click 'Submit for Approval'",
+          "navigation_path": "Navigator > Talent Management > Performance Management > Manage Performance Improvement Plans",
+          "ui_element": "PIP row checkbox and \"Submit for Approval\" button",
+          "test_data": "",
+          "expected_result": "A confirmation message is displayed and the PIP status changes to 'Submitted'"
+        },
+        {
+          "step_no": 11,
+          "action": "Verify that an approval workflow instance is generated",
+          "navigation_path": "Navigator > Process > Approval Management > Approval Requests",
+          "ui_element": "Approval Requests list",
+          "test_data": "",
+          "expected_result": "A new approval request for the PIP is listed with correct approver(s) and status 'Pending'"
+        }
+      ],
+      "expected_final_outcome": "Performance Improvement Plan for John Doe is successfully created, saved as Draft, submitted for approval, and an approval workflow is initiated with the PIP status set to 'Submitted'",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Talent Lifecycle > Manage Worker Performance > Manage Performance Improvement Plan",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Manage Performance Improvement Plan"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

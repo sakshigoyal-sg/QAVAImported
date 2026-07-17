@@ -1,0 +1,968 @@
+{
+  "kb_id": "73b2ac15-6501-4143-ac71-0fc8cb08914e",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T08:44:44.441654+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T08:44:44.441694+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Source to Pay",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Source to Pay \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Source to Pay \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "contracts",
+    "l3_gap_closure",
+    "manage",
+    "purchasing",
+    "requisitions",
+    "source to pay",
+    "sourcing",
+    "supplier"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Source to Pay \u2014 Coverage Gap Closure",
+    "module": "Source to Pay",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Sourcing > Manage Supplier Contracts > Negotiate Supplier Contract"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Sourcing > Manage Supplier Contracts > Approve Supplier Contract"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Sourcing > Manage Supplier Contracts > Monitor Supplier Contract"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Sourcing > Manage Supplier Contracts > Manage Supplier Contract Releases"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Sourcing > Manage Supplier Contracts > Amend Supplier Contract"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Sourcing > Manage Supplier Contracts > Renew Supplier Contract"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Sourcing > Manage Supplier Contracts > Close Supplier Contract"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Purchasing > Manage Requisitions > Approve Requisition"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Purchasing > Manage Requisitions > Process Requisition Lines"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Purchasing > Manage Requisitions > Manage Requisition Lifecycle"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Negotiate New Supplier Contract - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the role 'Supplier Contract Manager' and login credentials",
+        "A Supplier Contract exists in Draft status with known Contract ID (e.g., SC-10001)",
+        "Supplier associated with the contract is active in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid user credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: sc_manager_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Manage Supplier Contracts work area",
+          "navigation_path": "Navigator > Sourcing > Contracts > Manage Supplier Contracts",
+          "ui_element": "Navigator menu item 'Manage Supplier Contracts'",
+          "test_data": "",
+          "expected_result": "Manage Supplier Contracts page is displayed with search toolbar"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the draft contract using Contract ID",
+          "navigation_path": "Navigator > Sourcing > Contracts > Manage Supplier Contracts",
+          "ui_element": "Search box, Filter dropdown",
+          "test_data": "Contract ID = SC-10001; Status = Draft",
+          "expected_result": "The contract record SC-10001 appears in the results list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the contract record",
+          "navigation_path": "Navigator > Sourcing > Contracts > Manage Supplier Contracts > Results Grid",
+          "ui_element": "Contract link (SC-10001) in results grid",
+          "test_data": "",
+          "expected_result": "Contract details page opens in view mode"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Negotiate' button to initiate a negotiation",
+          "navigation_path": "Navigator > Sourcing > Contracts > Manage Supplier Contracts > Contract Details",
+          "ui_element": "Button labeled 'Negotiate'",
+          "test_data": "",
+          "expected_result": "Negotiate Contract page opens with a blank negotiation form"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter negotiation details and submit",
+          "navigation_path": "Navigator > Sourcing > Contracts > Manage Supplier Contracts > Negotiate Contract",
+          "ui_element": "Fields: Effective Date, Term (months), Negotiated Price, Comments; Button: 'Submit for Approval'",
+          "test_data": "Effective Date = 2026-08-01; Term = 24; Negotiated Price = 125000; Comments = 'Quarterly price adjustment based on market index'",
+          "expected_result": "Negotiation record is saved and the contract status changes to 'Pending Approval'"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the negotiation request appears in the contract's activity log",
+          "navigation_path": "Navigator > Sourcing > Contracts > Manage Supplier Contracts > Contract Details > Activity Log",
+          "ui_element": "Activity Log entries",
+          "test_data": "",
+          "expected_result": "An entry with action 'Negotiation submitted' and status 'Pending Approval' is listed"
+        },
+        {
+          "step_no": 8,
+          "action": "Confirm that an email notification is sent to the contract approver",
+          "navigation_path": "Email system (outside Fusion UI)",
+          "ui_element": "Email notification",
+          "test_data": "",
+          "expected_result": "Approver receives an email titled 'Negotiation Request for Contract SC-10001' with the entered details"
+        }
+      ],
+      "expected_final_outcome": "A new negotiation request is successfully created for the draft supplier contract, the contract status updates to Pending Approval, and the designated approver is notified via email.",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Sourcing > Manage Supplier Contracts > Negotiate Supplier Contract",
+      "taxonomy_l3": [
+        "Source to Pay > Sourcing > Manage Supplier Contracts > Negotiate Supplier Contract"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Approve Supplier Contract - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Supplier contract created in Draft status and submitted for approval",
+        "User has Supplier Contract Approver role assigned",
+        "Test data: Contract Number = SC12345"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username=approver_user, Password=ValidPass123",
+          "expected_result": "User logs in and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Supplier Contracts work area",
+          "navigation_path": "Navigator > Procurement > Sourcing > Supplier Contracts > Manage Supplier Contracts",
+          "ui_element": "Manage Supplier Contracts link",
+          "test_data": "",
+          "expected_result": "Manage Supplier Contracts page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the pending contract using its contract number",
+          "navigation_path": "Navigator > Procurement > Sourcing > Supplier Contracts > Manage Supplier Contracts",
+          "ui_element": "Contract Number search field, Search button",
+          "test_data": "SC12345",
+          "expected_result": "Contract SC12345 appears in the search results list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the contract details record",
+          "navigation_path": "Navigator > Procurement > Sourcing > Supplier Contracts > Manage Supplier Contracts",
+          "ui_element": "Contract ID link (SC12345)",
+          "test_data": "",
+          "expected_result": "Contract Details page for SC12345 is opened"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the contract status is 'Pending Approval'",
+          "navigation_path": "Contract Details",
+          "ui_element": "Status field",
+          "test_data": "Pending Approval",
+          "expected_result": "Status field displays 'Pending Approval'"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the Approve button",
+          "navigation_path": "Contract Details",
+          "ui_element": "Approve button",
+          "test_data": "",
+          "expected_result": "Approve Contract dialog box appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter approval comments and confirm approval",
+          "navigation_path": "Approve Contract dialog",
+          "ui_element": "Comments text area, OK button",
+          "test_data": "Approved as per terms",
+          "expected_result": "Dialog closes and the system processes the approval request"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the contract status has changed to 'Approved'",
+          "navigation_path": "Contract Details",
+          "ui_element": "Status field",
+          "test_data": "Approved",
+          "expected_result": "Status field displays 'Approved'"
+        }
+      ],
+      "expected_final_outcome": "The supplier contract SC12345 is successfully approved and its status changes from Pending Approval to Approved",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Sourcing > Manage Supplier Contracts > Approve Supplier Contract",
+      "taxonomy_l3": [
+        "Source to Pay > Sourcing > Manage Supplier Contracts > Approve Supplier Contract"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Monitor Supplier Contract - Verify Contract Details Visibility",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Supplier Contracts Manager role assigned",
+        "At least one active supplier contract (e.g., CONTRACT-00123) exists in the system",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: sourcing_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Monitor Supplier Contracts page",
+          "navigation_path": "Navigator > Sourcing > Manage Supplier Contracts > Monitor Supplier Contracts",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Monitor Supplier Contracts screen is displayed with search and filter options"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific contract using its contract number",
+          "navigation_path": "Monitor Supplier Contracts > Search Bar",
+          "ui_element": "Contract Number search field",
+          "test_data": "CONTRACT-00123",
+          "expected_result": "The contract with number CONTRACT-00123 appears in the result list"
+        },
+        {
+          "step_no": 4,
+          "action": "Click on the contract number link to open contract details",
+          "navigation_path": "Monitor Supplier Contracts > Search Results",
+          "ui_element": "Contract Number hyperlink",
+          "test_data": "",
+          "expected_result": "Contract Details page opens displaying Overview, Terms, and Performance tabs"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify contract status and key monitoring information on the Overview tab",
+          "navigation_path": "Contract Details > Overview Tab",
+          "ui_element": "Status field, Start Date, End Date, Performance Score",
+          "test_data": "",
+          "expected_result": "Status shows 'Active', dates are correct, and performance metrics reflect current values"
+        },
+        {
+          "step_no": 6,
+          "action": "Sign out of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User icon dropdown, Sign Out option",
+          "test_data": "",
+          "expected_result": "User is logged out and returned to the Oracle Fusion Cloud login page"
+        }
+      ],
+      "expected_final_outcome": "The user successfully monitors the supplier contract, viewing accurate contract details and status without errors",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Sourcing > Manage Supplier Contracts > Monitor Supplier Contract",
+      "taxonomy_l3": [
+        "Source to Pay > Sourcing > Manage Supplier Contracts > Monitor Supplier Contract"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Activate Supplier Contract Release",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has 'Contract Manager' role assigned",
+        "Supplier contract 'SC-1001' exists and is in 'Approved' status",
+        "Oracle Fusion Cloud environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: contract_manager, Password: ********",
+          "expected_result": "Home page loads and Navigator panel is visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Manage Supplier Contracts page",
+          "navigation_path": "Navigator > Sourcing > Contracts > Manage Supplier Contracts",
+          "ui_element": "Manage Supplier Contracts link",
+          "test_data": "",
+          "expected_result": "Manage Supplier Contracts page is displayed with search criteria section"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the supplier contract 'SC-1001'",
+          "navigation_path": "Manage Supplier Contracts > Search",
+          "ui_element": "Contract Number search field, Search button",
+          "test_data": "SC-1001",
+          "expected_result": "Contract 'SC-1001' appears in the result grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the contract details for 'SC-1001'",
+          "navigation_path": "Manage Supplier Contracts > Result Grid",
+          "ui_element": "Contract Number link",
+          "test_data": "",
+          "expected_result": "Contract Details page opens showing tabs including 'Releases'"
+        },
+        {
+          "step_no": 5,
+          "action": "Navigate to the 'Releases' tab",
+          "navigation_path": "Contract Details > Releases tab",
+          "ui_element": "Releases tab",
+          "test_data": "",
+          "expected_result": "Releases tab displays list of existing releases (if any) and a 'Create' button"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Create' button to start a new contract release",
+          "navigation_path": "Releases tab > Create button",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "New Contract Release entry page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter required release information and save",
+          "navigation_path": "Create Contract Release page",
+          "ui_element": "Release Number field, Description field, Effective Date picker, Expiration Date picker, Save button",
+          "test_data": "Release Number: REL-001, Description: FY2025 Supplies, Effective Date: 2025-01-01, Expiration Date: 2025-12-31",
+          "expected_result": "Release is saved and appears in the Releases list with status 'Draft'"
+        },
+        {
+          "step_no": 8,
+          "action": "Select the newly created release 'REL-001' and click 'Activate'",
+          "navigation_path": "Releases tab > Release grid > Actions > Activate",
+          "ui_element": "Activate button in action menu",
+          "test_data": "",
+          "expected_result": "System prompts for confirmation; after confirming, release status changes to 'Active'"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify that the release 'REL-001' is listed with status 'Active'",
+          "navigation_path": "Releases tab > Release grid",
+          "ui_element": "Status column",
+          "test_data": "",
+          "expected_result": "Release 'REL-001' shows status 'Active' and effective dates as entered"
+        }
+      ],
+      "expected_final_outcome": "A new supplier contract release 'REL-001' is created and activated, appearing in the Releases list with status 'Active' and correct effective/expiration dates",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Sourcing > Manage Supplier Contracts > Manage Supplier Contract Releases",
+      "taxonomy_l3": [
+        "Source to Pay > Sourcing > Manage Supplier Contracts > Manage Supplier Contract Releases"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Amend Active Supplier Contract - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the role 'Supplier Contracts Manager' and appropriate security privileges",
+        "An active supplier contract with Contract Number 'SC-100045' exists in the system",
+        "Test data for amendment: New Effective Date = 2024-10-01, New End Date = 2025-09-30, Revised Contract Amount = 150,000 USD, Amendment Reason = 'Price Adjustment'"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: sourcing_user, Password: ******",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Supplier Contracts page",
+          "navigation_path": "Navigator > Procurement > Sourcing > Supplier Contracts > Manage Supplier Contracts",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Supplier Contracts landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the contract to amend",
+          "navigation_path": "Navigator > Procurement > Sourcing > Supplier Contracts > Manage Supplier Contracts",
+          "ui_element": "Search bar, Contract Number filter",
+          "test_data": "Contract Number = SC-100045",
+          "expected_result": "Contract record 'SC-100045' appears in the result grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the contract details",
+          "navigation_path": "Manage Supplier Contracts > Results Grid",
+          "ui_element": "Contract Number link (SC-100045)",
+          "test_data": "",
+          "expected_result": "Contract Detail page for SC-100045 is opened"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Amend' button",
+          "navigation_path": "Contract Detail > Action Bar",
+          "ui_element": "Amend button",
+          "test_data": "",
+          "expected_result": "Amend Contract page is displayed with fields pre\u2011populated"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter amendment information",
+          "navigation_path": "Amend Contract Page",
+          "ui_element": "Effective Date field, End Date field, Contract Amount field, Amendment Reason text area",
+          "test_data": "Effective Date = 2024-10-01, End Date = 2025-09-30, Contract Amount = 150000, Amendment Reason = 'Price Adjustment'",
+          "expected_result": "All entered values are accepted and displayed correctly"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the amendment",
+          "navigation_path": "Amend Contract Page > Action Bar",
+          "ui_element": "Save and Submit button",
+          "test_data": "",
+          "expected_result": "A confirmation toast 'Contract amendment submitted successfully' appears and the system returns to the Contract Detail page"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the contract status and updated values",
+          "navigation_path": "Contract Detail > Overview Tab",
+          "ui_element": "Status field, Effective Date, End Date, Contract Amount, Amendment History section",
+          "test_data": "",
+          "expected_result": "Status shows 'Amended', dates and amount reflect the new values, and an amendment record with the provided reason is listed"
+        },
+        {
+          "step_no": 9,
+          "action": "Sign out of the application",
+          "navigation_path": "User Menu > Sign Out",
+          "ui_element": "User icon, Sign Out option",
+          "test_data": "",
+          "expected_result": "User is logged out and returns to the Oracle Fusion Cloud login page"
+        }
+      ],
+      "expected_final_outcome": "The supplier contract SC-100045 is successfully amended with the new effective dates, revised amount, and amendment reason; the contract status updates to 'Amended' and all changes persist in the system.",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Sourcing > Manage Supplier Contracts > Amend Supplier Contract",
+      "taxonomy_l3": [
+        "Source to Pay > Sourcing > Manage Supplier Contracts > Amend Supplier Contract"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Renew Active Supplier Contract",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Procurement Manager role with access to Sourcing",
+        "Supplier contract CT-2023-001 exists and is eligible for renewal",
+        "System date is before contract end date"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: proc_manager_user, Password: ********",
+          "expected_result": "User is authenticated and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Supplier Contracts",
+          "navigation_path": "Navigator > Procurement > Sourcing > Manage Supplier Contracts",
+          "ui_element": "Manage Supplier Contracts link",
+          "test_data": "",
+          "expected_result": "Manage Supplier Contracts page appears with search criteria"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the contract to be renewed",
+          "navigation_path": "Manage Supplier Contracts page",
+          "ui_element": "Contract Number search field",
+          "test_data": "CT-2023-001",
+          "expected_result": "Contract CT-2023-001 is listed in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the contract details",
+          "navigation_path": "Search Results > Contract Number link",
+          "ui_element": "Contract Number hyperlink",
+          "test_data": "",
+          "expected_result": "Contract Details page for CT-2023-001 is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Initiate contract renewal",
+          "navigation_path": "Contract Details > Actions > Renew",
+          "ui_element": "Renew button",
+          "test_data": "",
+          "expected_result": "Renewal dialog/modal opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter renewal information",
+          "navigation_path": "Renewal dialog",
+          "ui_element": "New End Date field, Revised Contract Amount field",
+          "test_data": "New End Date: 12/31/2025, Revised Contract Amount: 150000",
+          "expected_result": "Fields accept the entered data without validation errors"
+        },
+        {
+          "step_no": 7,
+          "action": "Attach supporting documentation (optional)",
+          "navigation_path": "Renewal dialog > Attachments",
+          "ui_element": "Add Attachment button",
+          "test_data": "RenewalApproval.pdf",
+          "expected_result": "File is uploaded and listed as an attachment"
+        },
+        {
+          "step_no": 8,
+          "action": "Submit the renewal request",
+          "navigation_path": "Renewal dialog > Submit",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Success message 'Contract renewal submitted' is displayed and dialog closes"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the contract status reflects the renewal",
+          "navigation_path": "Contract Details page",
+          "ui_element": "Status field",
+          "test_data": "",
+          "expected_result": "Status shows 'Active - Renewed' with new end date 12/31/2025"
+        },
+        {
+          "step_no": 10,
+          "action": "Log out of the application",
+          "navigation_path": "User menu > Sign Out",
+          "ui_element": "Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and the login page is displayed"
+        }
+      ],
+      "expected_final_outcome": "Supplier contract CT-2023-001 is successfully renewed, status updated to Active - Renewed with the new end date, and all entered renewal data is persisted",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Sourcing > Manage Supplier Contracts > Renew Supplier Contract",
+      "taxonomy_l3": [
+        "Source to Pay > Sourcing > Manage Supplier Contracts > Renew Supplier Contract"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Close Active Supplier Contract",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Procurement Specialist role",
+        "Supplier contract CT-001234 exists in Active status",
+        "Close date set to current business date"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid user credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: procurement_user, Password: ******",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open Manage Supplier Contracts page",
+          "navigation_path": "Navigator > Procurement > Sourcing > Contracts > Manage Supplier Contracts",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Supplier Contracts page is displayed with Search criteria panel"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the active contract using its contract number",
+          "navigation_path": "Manage Supplier Contracts > Search",
+          "ui_element": "Contract Number search field, Search button",
+          "test_data": "Contract Number: CT-001234",
+          "expected_result": "Contract CT-001234 appears in the result grid with Status = Active"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the contract record",
+          "navigation_path": "Manage Supplier Contracts > Results Grid",
+          "ui_element": "Contract Number link (CT-001234)",
+          "test_data": "",
+          "expected_result": "Contract details page opens displaying contract header and tabs"
+        },
+        {
+          "step_no": 5,
+          "action": "Click Actions dropdown and select Close",
+          "navigation_path": "Contract Details > Actions menu",
+          "ui_element": "Actions button, Close menu item",
+          "test_data": "",
+          "expected_result": "Close Contract dialog appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter required close information and submit",
+          "navigation_path": "Close Contract Dialog",
+          "ui_element": "Close Date field, Close Reason dropdown, Submit button",
+          "test_data": "Close Date: 2026-07-15, Close Reason: Contract fulfilled",
+          "expected_result": "A confirmation message 'Contract closed successfully' is displayed"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the contract status has changed to Closed",
+          "navigation_path": "Contract Details > Header",
+          "ui_element": "Status field",
+          "test_data": "",
+          "expected_result": "Status shows 'Closed' and Close Date reflects the entered date"
+        },
+        {
+          "step_no": 8,
+          "action": "Return to Manage Supplier Contracts and confirm the contract appears with Closed status",
+          "navigation_path": "Navigator > Procurement > Sourcing > Contracts > Manage Supplier Contracts",
+          "ui_element": "Search field, Results grid",
+          "test_data": "Contract Number: CT-001234",
+          "expected_result": "Contract CT-001234 is listed with Status = Closed"
+        }
+      ],
+      "expected_final_outcome": "Supplier contract CT-001234 is successfully closed and reflected as Closed in the system",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Sourcing > Manage Supplier Contracts > Close Supplier Contract",
+      "taxonomy_l3": [
+        "Source to Pay > Sourcing > Manage Supplier Contracts > Close Supplier Contract"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Approve Pending Requisition",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Requisition REQ-00123 exists with status 'Pending Approval'",
+        "Test user 'approver_user' has the 'Requisition Approver' role",
+        "User 'approver_user' password is known"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter username and password, then click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "Username: approver_user, Password: <valid_password>",
+          "expected_result": "User is authenticated and the Fusion Applications home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Requisitions work area",
+          "navigation_path": "Navigator > Procurement > Requisitions",
+          "ui_element": "Requisitions link in the Navigator",
+          "test_data": "",
+          "expected_result": "Requisitions landing page is displayed with Search panel"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter the requisition number and execute the search",
+          "navigation_path": "Navigator > Procurement > Requisitions > Search",
+          "ui_element": "Requisition Number field / Search button",
+          "test_data": "REQ-00123",
+          "expected_result": "The requisition appears in the results list with status 'Pending Approval'"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the requisition link to open the requisition details",
+          "navigation_path": "Navigator > Procurement > Requisitions > Results",
+          "ui_element": "Requisition link (REQ-00123)",
+          "test_data": "",
+          "expected_result": "Requisition Details page opens showing header information and status 'Pending Approval'"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Approve' button",
+          "navigation_path": "Navigator > Procurement > Requisitions > Details",
+          "ui_element": "Approve button in the Action Bar",
+          "test_data": "",
+          "expected_result": "An approval confirmation dialog appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Confirm approval by clicking 'OK' in the dialog",
+          "navigation_path": "Navigator > Procurement > Requisitions > Approve Confirmation Dialog",
+          "ui_element": "OK button",
+          "test_data": "",
+          "expected_result": "Requisition status changes to 'Approved' and a success toast message 'Requisition approved successfully' is displayed"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify that the status field now shows 'Approved' and 'Approved By' displays the current user",
+          "navigation_path": "Navigator > Procurement > Requisitions > Details",
+          "ui_element": "Status field / Approved By field",
+          "test_data": "",
+          "expected_result": "Status = Approved, Approved By = approver_user"
+        }
+      ],
+      "expected_final_outcome": "The requisition REQ-00123 is successfully approved, its status changes to 'Approved', and the approver information is recorded.",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Purchasing > Manage Requisitions > Approve Requisition",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Requisitions > Approve Requisition"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Process a single requisition line successfully",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Procurement Supervisor role and access to Requisition Workbench",
+        "Valid Oracle Fusion Cloud credentials are available",
+        "Requisition REQ12345 exists with at least one line item in Open status",
+        "All required catalog items and suppliers are active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: procurement_user, password: ********",
+          "expected_result": "Dashboard loads and user lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Requisition Workbench",
+          "navigation_path": "Navigator > Procurement > Requisitions > Requisition Workbench",
+          "ui_element": "Navigation menu items",
+          "test_data": "",
+          "expected_result": "Requisition Workbench page is displayed with search toolbar"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the target requisition",
+          "navigation_path": "Navigator > Procurement > Requisitions > Requisition Workbench",
+          "ui_element": "Search field, Search button",
+          "test_data": "Requisition Number = REQ12345",
+          "expected_result": "Requisition REQ12345 appears in the results grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the requisition to view its lines",
+          "navigation_path": "Navigator > Procurement > Requisitions > Requisition Workbench",
+          "ui_element": "Requisition Number hyperlink",
+          "test_data": "",
+          "expected_result": "Requisition Detail page opens showing the Lines tab"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the first line item to edit",
+          "navigation_path": "Navigator > Procurement > Requisitions > Requisition Details > Lines",
+          "ui_element": "Line Number hyperlink",
+          "test_data": "",
+          "expected_result": "Line Edit page is displayed with editable fields"
+        },
+        {
+          "step_no": 6,
+          "action": "Change the Quantity from 10 to 20",
+          "navigation_path": "Navigator > Procurement > Requisitions > Line Edit",
+          "ui_element": "Quantity field",
+          "test_data": "Quantity = 20",
+          "expected_result": "Quantity field reflects value 20"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the Process button to submit the line for approval",
+          "navigation_path": "Navigator > Procurement > Requisitions > Line Edit",
+          "ui_element": "Process button",
+          "test_data": "",
+          "expected_result": "A confirmation message is shown and the line status changes to 'Approved'"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the line status is Approved",
+          "navigation_path": "Navigator > Procurement > Requisitions > Requisition Details > Lines",
+          "ui_element": "Status column in the lines grid",
+          "test_data": "",
+          "expected_result": "Status column displays 'Approved' for the edited line"
+        }
+      ],
+      "expected_final_outcome": "The selected requisition line is processed successfully and its status changes to Approved",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Purchasing > Manage Requisitions > Process Requisition Lines",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Requisitions > Process Requisition Lines"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Complete Requisition Lifecycle - Draft to Closed",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Purchasing Agent role",
+        "Item Master contains Item #1001 with active inventory",
+        "Supplier #S001 is set up and active",
+        "Approver user (Purchasing Manager) is defined in workflow"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid user credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: purchaser1, password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Requisitions page",
+          "navigation_path": "Navigator > Purchasing > Requisitions > Manage Requisitions",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Requisitions work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to start a new requisition",
+          "navigation_path": "Navigator > Purchasing > Requisitions > Manage Requisitions > Create Requisition",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "New Requisition page opens in Draft mode"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter requisition header information",
+          "navigation_path": "Create Requisition > Requisition Header",
+          "ui_element": "Requisition Name field, Requestor field, Business Unit dropdown",
+          "test_data": "Requisition Name: TestRequisition_001, Requestor: purchaser1, Business Unit: US East",
+          "expected_result": "Header fields accept the entered data"
+        },
+        {
+          "step_no": 5,
+          "action": "Add a line item to the requisition",
+          "navigation_path": "Create Requisition > Line Items tab",
+          "ui_element": "Add Line button, Item field, Quantity field, Unit Price field",
+          "test_data": "Item: 1001, Quantity: 5, Unit Price: 20.00",
+          "expected_result": "Line item is displayed in the grid with correct details"
+        },
+        {
+          "step_no": 6,
+          "action": "Save the requisition as Draft",
+          "navigation_path": "Create Requisition > Toolbar",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Requisition is saved and status shows \u201cDraft\u201d"
+        },
+        {
+          "step_no": 7,
+          "action": "Submit the requisition for approval",
+          "navigation_path": "Create Requisition > Toolbar",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Requisition status changes to \u201cSubmitted\u201d and workflow is launched"
+        },
+        {
+          "step_no": 8,
+          "action": "Log in as Approver and approve the requisition",
+          "navigation_path": "Navigator > Purchasing > Requisitions > Manage Requisitions",
+          "ui_element": "Search field (Requisition Number), Approve button in Action column",
+          "test_data": "Requisition Number: <generated in step 6>",
+          "expected_result": "Requisition status updates to \u201cApproved\u201d"
+        },
+        {
+          "step_no": 9,
+          "action": "Close the approved requisition",
+          "navigation_path": "Navigator > Purchasing > Requisitions > Manage Requisitions > Requisition Details",
+          "ui_element": "More Actions menu > Close button",
+          "test_data": "",
+          "expected_result": "Requisition status changes to \u201cClosed\u201d and no further changes are allowed"
+        }
+      ],
+      "expected_final_outcome": "Requisition successfully progresses through Draft \u2192 Submitted \u2192 Approved \u2192 Closed lifecycle without errors, and the final status displayed is \u201cClosed\u201d",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Purchasing > Manage Requisitions > Manage Requisition Lifecycle",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Requisitions > Manage Requisition Lifecycle"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

@@ -1,0 +1,1659 @@
+{
+  "kb_id": "3abf1b41",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-16T17:50:04.566234",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.75,
+  "verified_by_human": true,
+  "expires_at": "2026-10-14T17:50:04.566234",
+  "usage_count": 0,
+  "meta": {
+    "module": "Target to Lead",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "groq",
+    "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+    "source_filename": "Target to Lead — Bulk Coverage Gap Closure",
+    "process_name": "Target to Lead — Coverage Gap Closure"
+  },
+  "keywords": [
+    "target to lead",
+    "gap closure",
+    "taxonomy coverage"
+  ],
+  "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Target to Lead.",
+  "requirements": {
+    "process_name": "Target to Lead — Coverage Gap Closure",
+    "module": "Target to Lead",
+    "release": "AUTO",
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Marketing > Manage Trade Promotions > Establish Promotions"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Marketing > Manage Trade Promotions > Define Trade Promotion Campaigns"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Marketing > Manage Trade Promotions > Execute Trade Promotion Campaigns"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Marketing > Manage Trade Promotions > Record Promotion Liability Entries"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Marketing > Define Loyalty Strategy > Define Loyalty Program Structure"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Marketing > Define Loyalty Strategy > Define Loyalty Member Acquisition Strategy"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Marketing > Define Loyalty Strategy > Define Loyalty Product Portfolio"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Marketing > Define Loyalty Strategy > Define Advocacy & Referral Strategy"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Marketing > Analyze Marketing > Generate Marketing Intelligence"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Marketing > Analyze Marketing > Analyze Marketing Performance"
+      },
+      {
+        "id": "GAP-11",
+        "description": "Marketing > Analyze Marketing > Evaluate Promotions and Pricing Effectiveness"
+      },
+      {
+        "id": "GAP-12",
+        "description": "Marketing > Analyze Marketing > Evaluate Loyalty Program Effectiveness"
+      },
+      {
+        "id": "GAP-13",
+        "description": "Marketing > Manage Loyalty Programs > Enroll Loyalty Partners"
+      },
+      {
+        "id": "GAP-14",
+        "description": "Marketing > Manage Loyalty Programs > Manage Loyalty Partnerships"
+      },
+      {
+        "id": "GAP-15",
+        "description": "Marketing > Manage Loyalty Programs > Define Loyalty Promotions"
+      },
+      {
+        "id": "GAP-16",
+        "description": "Marketing > Manage Loyalty Programs > Manage Loyalty Product Portfolio"
+      },
+      {
+        "id": "GAP-17",
+        "description": "Marketing > Manage Loyalty Programs > Manage Loyalty Memberships"
+      },
+      {
+        "id": "GAP-18",
+        "description": "Marketing > Manage Loyalty Programs > Execute Loyalty Promotions"
+      },
+      {
+        "id": "GAP-19",
+        "description": "Marketing > Manage Loyalty Programs > Execute Advocacy & Referral Strategy"
+      },
+      {
+        "id": "GAP-20",
+        "description": "Marketing > Plan Pricing > Establish Pricing Segments and Strategies"
+      },
+      {
+        "id": "GAP-21",
+        "description": "Marketing > Plan Pricing > Establish Pricing Rules"
+      },
+      {
+        "id": "GAP-22",
+        "description": "Marketing > Manage Pricing > Create Pricing Rules"
+      },
+      {
+        "id": "GAP-23",
+        "description": "Marketing > Manage Pricing > Run Pricing Rules"
+      },
+      {
+        "id": "GAP-24",
+        "description": "Marketing > Manage Pricing > Enforce Pricing Rules"
+      },
+      {
+        "id": "GAP-25",
+        "description": "Marketing > Analyze Pricing > Analyze Pricing Performance"
+      }
+    ],
+    "business_processes": []
+  },
+  "test_cases": [
+    {
+      "tc_name": "Establish New Promotion",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Required permissions for trade promotions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Establish Promotions page",
+          "navigation_path": "Navigator > Marketing > Manage Trade Promotions > Establish Promotions",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Establish Promotions page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new promotion",
+          "navigation_path": null,
+          "ui_element": "New Promotion Button",
+          "test_data": {
+            "Promotion Name": "Test Promotion"
+          },
+          "expected_result": "New promotion creation form displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter promotion details",
+          "navigation_path": null,
+          "ui_element": "Promotion Details Form",
+          "test_data": {
+            "Promotion Type": "Discount"
+          },
+          "expected_result": "Promotion details saved"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit promotion for approval",
+          "navigation_path": null,
+          "ui_element": "Submit Button",
+          "test_data": null,
+          "expected_result": "Promotion submitted for approval"
+        }
+      ],
+      "expected_final_outcome": "New promotion established successfully",
+      "tc_id": "GAP-3abf-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Manage Trade Promotions > Establish Promotions",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Manage Trade Promotions > Establish Promotions"
+      ]
+    },
+    {
+      "tc_name": "Define New Trade Promotion Campaign",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Required permissions for trade promotions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Define Trade Promotion Campaigns page",
+          "navigation_path": "Navigator > Marketing > Manage Trade Promotions > Define Trade Promotion Campaigns",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Define Trade Promotion Campaigns page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new trade promotion campaign",
+          "navigation_path": null,
+          "ui_element": "New Campaign Button",
+          "test_data": {
+            "Campaign Name": "Test Campaign"
+          },
+          "expected_result": "New campaign creation form displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter campaign details",
+          "navigation_path": null,
+          "ui_element": "Campaign Details Form",
+          "test_data": {
+            "Campaign Type": "Email"
+          },
+          "expected_result": "Campaign details saved"
+        },
+        {
+          "step_no": 5,
+          "action": "Save campaign",
+          "navigation_path": null,
+          "ui_element": "Save Button",
+          "test_data": null,
+          "expected_result": "Campaign saved successfully"
+        }
+      ],
+      "expected_final_outcome": "New trade promotion campaign defined successfully",
+      "tc_id": "GAP-3abf-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Manage Trade Promotions > Define Trade Promotion Campaigns",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Manage Trade Promotions > Define Trade Promotion Campaigns"
+      ]
+    },
+    {
+      "tc_name": "Execute Trade Promotion Campaign",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Required permissions for trade promotions",
+        "Existing trade promotion campaign"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Execute Trade Promotion Campaigns page",
+          "navigation_path": "Navigator > Marketing > Manage Trade Promotions > Execute Trade Promotion Campaigns",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Execute Trade Promotion Campaigns page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select campaign to execute",
+          "navigation_path": null,
+          "ui_element": "Campaign List",
+          "test_data": {
+            "Campaign Name": "Test Campaign"
+          },
+          "expected_result": "Campaign details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Execute campaign",
+          "navigation_path": null,
+          "ui_element": "Execute Button",
+          "test_data": null,
+          "expected_result": "Campaign execution initiated"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify campaign execution status",
+          "navigation_path": null,
+          "ui_element": "Campaign Status",
+          "test_data": null,
+          "expected_result": "Campaign execution status updated"
+        }
+      ],
+      "expected_final_outcome": "Trade promotion campaign executed successfully",
+      "tc_id": "GAP-3abf-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Manage Trade Promotions > Execute Trade Promotion Campaigns",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Manage Trade Promotions > Execute Trade Promotion Campaigns"
+      ]
+    },
+    {
+      "tc_name": "Record Promotion Liability Entry",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Required permissions for trade promotions",
+        "Existing trade promotion"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Record Promotion Liability Entries page",
+          "navigation_path": "Navigator > Marketing > Manage Trade Promotions > Record Promotion Liability Entries",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Record Promotion Liability Entries page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select trade promotion to record liability",
+          "navigation_path": null,
+          "ui_element": "Trade Promotion List",
+          "test_data": {
+            "Promotion Name": "Test Promotion"
+          },
+          "expected_result": "Trade promotion details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter liability details",
+          "navigation_path": null,
+          "ui_element": "Liability Details Form",
+          "test_data": {
+            "Liability Amount": "1000"
+          },
+          "expected_result": "Liability details saved"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit liability entry",
+          "navigation_path": null,
+          "ui_element": "Submit Button",
+          "test_data": null,
+          "expected_result": "Liability entry submitted"
+        }
+      ],
+      "expected_final_outcome": "Promotion liability entry recorded successfully",
+      "tc_id": "GAP-3abf-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Manage Trade Promotions > Record Promotion Liability Entries",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Manage Trade Promotions > Record Promotion Liability Entries"
+      ]
+    },
+    {
+      "tc_name": "Define Loyalty Program Structure",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Required permissions for loyalty programs"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Define Loyalty Program Structure page",
+          "navigation_path": "Navigator > Marketing > Define Loyalty Strategy > Define Loyalty Program Structure",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Define Loyalty Program Structure page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new loyalty program",
+          "navigation_path": null,
+          "ui_element": "New Loyalty Program Button",
+          "test_data": {
+            "Program Name": "Test Program"
+          },
+          "expected_result": "New loyalty program creation form displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter program details",
+          "navigation_path": null,
+          "ui_element": "Program Details Form",
+          "test_data": {
+            "Program Type": "Points"
+          },
+          "expected_result": "Program details saved"
+        },
+        {
+          "step_no": 5,
+          "action": "Save loyalty program",
+          "navigation_path": null,
+          "ui_element": "Save Button",
+          "test_data": null,
+          "expected_result": "Loyalty program saved successfully"
+        }
+      ],
+      "expected_final_outcome": "Loyalty program structure defined successfully",
+      "tc_id": "GAP-3abf-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Define Loyalty Strategy > Define Loyalty Program Structure",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Define Loyalty Strategy > Define Loyalty Program Structure"
+      ]
+    },
+    {
+      "tc_name": "Define Loyalty Member Acquisition Strategy",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as a Marketing user",
+        "Loyalty program is set up"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Define Loyalty Member Acquisition Strategy page",
+          "navigation_path": "Navigator > Marketing > Define Loyalty Strategy > Define Loyalty Member Acquisition Strategy",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter acquisition strategy details",
+          "navigation_path": "",
+          "ui_element": "Acquisition Strategy field",
+          "test_data": "Sample acquisition strategy",
+          "expected_result": "Fields populated successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Save the acquisition strategy",
+          "navigation_path": "",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Acquisition strategy saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the saved acquisition strategy",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Saved acquisition strategy is displayed"
+        }
+      ],
+      "expected_final_outcome": "Loyalty member acquisition strategy is defined and saved",
+      "tc_id": "GAP-3abf-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Define Loyalty Strategy > Define Loyalty Member Acquisition Strategy",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Define Loyalty Strategy > Define Loyalty Member Acquisition Strategy"
+      ]
+    },
+    {
+      "tc_name": "Define Loyalty Product Portfolio",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as a Marketing user",
+        "Loyalty program is set up"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Define Loyalty Product Portfolio page",
+          "navigation_path": "Navigator > Marketing > Define Loyalty Strategy > Define Loyalty Product Portfolio",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Add products to portfolio",
+          "navigation_path": "",
+          "ui_element": "Add Product button",
+          "test_data": "Sample product",
+          "expected_result": "Product added successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Save the product portfolio",
+          "navigation_path": "",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Product portfolio saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the saved product portfolio",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Saved product portfolio is displayed"
+        }
+      ],
+      "expected_final_outcome": "Loyalty product portfolio is defined and saved",
+      "tc_id": "GAP-3abf-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Define Loyalty Strategy > Define Loyalty Product Portfolio",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Define Loyalty Strategy > Define Loyalty Product Portfolio"
+      ]
+    },
+    {
+      "tc_name": "Define Advocacy & Referral Strategy",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as a Marketing user",
+        "Loyalty program is set up"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Define Advocacy & Referral Strategy page",
+          "navigation_path": "Navigator > Marketing > Define Loyalty Strategy > Define Advocacy & Referral Strategy",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter advocacy and referral strategy details",
+          "navigation_path": "",
+          "ui_element": "Advocacy Strategy field",
+          "test_data": "Sample advocacy strategy",
+          "expected_result": "Fields populated successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Save the advocacy and referral strategy",
+          "navigation_path": "",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Advocacy and referral strategy saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the saved advocacy and referral strategy",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Saved advocacy and referral strategy is displayed"
+        }
+      ],
+      "expected_final_outcome": "Advocacy and referral strategy is defined and saved",
+      "tc_id": "GAP-3abf-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Define Loyalty Strategy > Define Advocacy & Referral Strategy",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Define Loyalty Strategy > Define Advocacy & Referral Strategy"
+      ]
+    },
+    {
+      "tc_name": "Generate Marketing Intelligence",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as a Marketing user",
+        "Marketing data is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Generate Marketing Intelligence page",
+          "navigation_path": "Navigator > Marketing > Analyze Marketing > Generate Marketing Intelligence",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select data source and generate intelligence",
+          "navigation_path": "",
+          "ui_element": "Data Source field",
+          "test_data": "Sample data source",
+          "expected_result": "Intelligence generated successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "View generated intelligence",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Generated intelligence is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the generated intelligence",
+          "navigation_path": "",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Intelligence saved successfully"
+        }
+      ],
+      "expected_final_outcome": "Marketing intelligence is generated and saved",
+      "tc_id": "GAP-3abf-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Analyze Marketing > Generate Marketing Intelligence",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Analyze Marketing > Generate Marketing Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Analyze Marketing Performance",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as a Marketing user",
+        "Marketing data is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Analyze Marketing Performance page",
+          "navigation_path": "Navigator > Marketing > Analyze Marketing > Analyze Marketing Performance",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select data source and analyze performance",
+          "navigation_path": "",
+          "ui_element": "Data Source field",
+          "test_data": "Sample data source",
+          "expected_result": "Performance analyzed successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "View performance analysis",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Performance analysis is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the performance analysis",
+          "navigation_path": "",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Performance analysis saved successfully"
+        }
+      ],
+      "expected_final_outcome": "Marketing performance is analyzed and saved",
+      "tc_id": "GAP-3abf-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Analyze Marketing > Analyze Marketing Performance",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Analyze Marketing > Analyze Marketing Performance"
+      ]
+    },
+    {
+      "tc_name": "Evaluate Promotions and Pricing Effectiveness",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Access to marketing analytics"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Evaluate Promotions and Pricing Effectiveness page",
+          "navigation_path": "Navigator > Marketing > Analyze Marketing > Evaluate Promotions and Pricing Effectiveness",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loads successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select a promotion to evaluate",
+          "navigation_path": "",
+          "ui_element": "Promotion dropdown",
+          "test_data": "Sample promotion",
+          "expected_result": "Promotion details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "View pricing effectiveness report",
+          "navigation_path": "",
+          "ui_element": "Report button",
+          "test_data": "",
+          "expected_result": "Report is generated and displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Export report to Excel",
+          "navigation_path": "",
+          "ui_element": "Export button",
+          "test_data": "",
+          "expected_result": "Report is exported successfully"
+        }
+      ],
+      "expected_final_outcome": "Promotion and pricing effectiveness is evaluated successfully",
+      "tc_id": "GAP-3abf-011",
+      "scenario_id": "GAP-11",
+      "requirement_id": "GAP-11",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Analyze Marketing > Evaluate Promotions and Pricing Effectiveness",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Analyze Marketing > Evaluate Promotions and Pricing Effectiveness"
+      ]
+    },
+    {
+      "tc_name": "Evaluate Loyalty Program Effectiveness",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Access to marketing analytics"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Evaluate Loyalty Program Effectiveness page",
+          "navigation_path": "Navigator > Marketing > Analyze Marketing > Evaluate Loyalty Program Effectiveness",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loads successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select a loyalty program to evaluate",
+          "navigation_path": "",
+          "ui_element": "Loyalty program dropdown",
+          "test_data": "Sample loyalty program",
+          "expected_result": "Loyalty program details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "View effectiveness report",
+          "navigation_path": "",
+          "ui_element": "Report button",
+          "test_data": "",
+          "expected_result": "Report is generated and displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Drill down to member details",
+          "navigation_path": "",
+          "ui_element": "Member details link",
+          "test_data": "",
+          "expected_result": "Member details are displayed"
+        }
+      ],
+      "expected_final_outcome": "Loyalty program effectiveness is evaluated successfully",
+      "tc_id": "GAP-3abf-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Analyze Marketing > Evaluate Loyalty Program Effectiveness",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Analyze Marketing > Evaluate Loyalty Program Effectiveness"
+      ]
+    },
+    {
+      "tc_name": "Enroll Loyalty Partners",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Access to loyalty program management"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Enroll Loyalty Partners page",
+          "navigation_path": "Navigator > Marketing > Manage Loyalty Programs > Enroll Loyalty Partners",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loads successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for a partner to enroll",
+          "navigation_path": "",
+          "ui_element": "Partner search field",
+          "test_data": "Sample partner",
+          "expected_result": "Partner is found"
+        },
+        {
+          "step_no": 4,
+          "action": "Enroll partner in loyalty program",
+          "navigation_path": "",
+          "ui_element": "Enroll button",
+          "test_data": "",
+          "expected_result": "Partner is enrolled successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify partner enrollment status",
+          "navigation_path": "",
+          "ui_element": "Enrollment status field",
+          "test_data": "",
+          "expected_result": "Enrollment status is updated"
+        }
+      ],
+      "expected_final_outcome": "Loyalty partner is enrolled successfully",
+      "tc_id": "GAP-3abf-013",
+      "scenario_id": "GAP-13",
+      "requirement_id": "GAP-13",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Manage Loyalty Programs > Enroll Loyalty Partners",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Manage Loyalty Programs > Enroll Loyalty Partners"
+      ]
+    },
+    {
+      "tc_name": "Manage Loyalty Partnerships",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Access to loyalty program management"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Loyalty Partnerships page",
+          "navigation_path": "Navigator > Marketing > Manage Loyalty Programs > Manage Loyalty Partnerships",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loads successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for a loyalty partnership",
+          "navigation_path": "",
+          "ui_element": "Partnership search field",
+          "test_data": "Sample partnership",
+          "expected_result": "Partnership is found"
+        },
+        {
+          "step_no": 4,
+          "action": "Update partnership details",
+          "navigation_path": "",
+          "ui_element": "Partnership details field",
+          "test_data": "Updated details",
+          "expected_result": "Partnership details are updated"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify partnership updates",
+          "navigation_path": "",
+          "ui_element": "Partnership details field",
+          "test_data": "",
+          "expected_result": "Partnership updates are reflected"
+        }
+      ],
+      "expected_final_outcome": "Loyalty partnership is managed successfully",
+      "tc_id": "GAP-3abf-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Manage Loyalty Programs > Manage Loyalty Partnerships",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Manage Loyalty Programs > Manage Loyalty Partnerships"
+      ]
+    },
+    {
+      "tc_name": "Define Loyalty Promotions",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Access to loyalty program management"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Define Loyalty Promotions page",
+          "navigation_path": "Navigator > Marketing > Manage Loyalty Programs > Define Loyalty Promotions",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loads successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new loyalty promotion",
+          "navigation_path": "",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Promotion creation form is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter promotion details",
+          "navigation_path": "",
+          "ui_element": "Promotion details field",
+          "test_data": "Sample promotion details",
+          "expected_result": "Promotion details are saved"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify promotion creation",
+          "navigation_path": "",
+          "ui_element": "Promotion list",
+          "test_data": "",
+          "expected_result": "Promotion is created and listed"
+        }
+      ],
+      "expected_final_outcome": "Loyalty promotion is defined successfully",
+      "tc_id": "GAP-3abf-015",
+      "scenario_id": "GAP-15",
+      "requirement_id": "GAP-15",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Manage Loyalty Programs > Define Loyalty Promotions",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Manage Loyalty Programs > Define Loyalty Promotions"
+      ]
+    },
+    {
+      "tc_name": "Create Loyalty Product",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with necessary permissions",
+        "Loyalty Program exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Loyalty Product Portfolio",
+          "navigation_path": "Navigator > Marketing > Manage Loyalty Programs > Manage Loyalty Product Portfolio",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Loyalty Product Portfolio page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new Loyalty Product",
+          "navigation_path": "",
+          "ui_element": "Create Button",
+          "test_data": "Product Name, Description, Points",
+          "expected_result": "New Loyalty Product created"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify Product details",
+          "navigation_path": "",
+          "ui_element": "Product Name, Description, Points",
+          "test_data": "",
+          "expected_result": "Product details match entered data"
+        },
+        {
+          "step_no": 5,
+          "action": "Save and Confirm",
+          "navigation_path": "",
+          "ui_element": "Save Button",
+          "test_data": "",
+          "expected_result": "Product saved successfully"
+        }
+      ],
+      "expected_final_outcome": "New Loyalty Product created successfully",
+      "tc_id": "GAP-3abf-016",
+      "scenario_id": "GAP-16",
+      "requirement_id": "GAP-16",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Manage Loyalty Programs > Manage Loyalty Product Portfolio",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Manage Loyalty Programs > Manage Loyalty Product Portfolio"
+      ]
+    },
+    {
+      "tc_name": "Enroll Customer in Loyalty Program",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with necessary permissions",
+        "Loyalty Program exists",
+        "Customer account exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Loyalty Memberships",
+          "navigation_path": "Navigator > Marketing > Manage Loyalty Programs > Manage Loyalty Memberships",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Loyalty Memberships page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for Customer",
+          "navigation_path": "",
+          "ui_element": "Search Bar",
+          "test_data": "Customer Name",
+          "expected_result": "Customer account displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enroll Customer in Loyalty Program",
+          "navigation_path": "",
+          "ui_element": "Enroll Button",
+          "test_data": "Loyalty Program",
+          "expected_result": "Customer enrolled successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify Enrollment details",
+          "navigation_path": "",
+          "ui_element": "Enrollment Date, Loyalty Program",
+          "test_data": "",
+          "expected_result": "Enrollment details match entered data"
+        }
+      ],
+      "expected_final_outcome": "Customer enrolled in Loyalty Program successfully",
+      "tc_id": "GAP-3abf-017",
+      "scenario_id": "GAP-17",
+      "requirement_id": "GAP-17",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Manage Loyalty Programs > Manage Loyalty Memberships",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Manage Loyalty Programs > Manage Loyalty Memberships"
+      ]
+    },
+    {
+      "tc_name": "Create Loyalty Promotion",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with necessary permissions",
+        "Loyalty Program exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Loyalty Promotions",
+          "navigation_path": "Navigator > Marketing > Manage Loyalty Programs > Execute Loyalty Promotions",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Loyalty Promotions page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new Loyalty Promotion",
+          "navigation_path": "",
+          "ui_element": "Create Button",
+          "test_data": "Promotion Name, Description, Discount",
+          "expected_result": "New Loyalty Promotion created"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify Promotion details",
+          "navigation_path": "",
+          "ui_element": "Promotion Name, Description, Discount",
+          "test_data": "",
+          "expected_result": "Promotion details match entered data"
+        },
+        {
+          "step_no": 5,
+          "action": "Save and Confirm",
+          "navigation_path": "",
+          "ui_element": "Save Button",
+          "test_data": "",
+          "expected_result": "Promotion saved successfully"
+        }
+      ],
+      "expected_final_outcome": "New Loyalty Promotion created successfully",
+      "tc_id": "GAP-3abf-018",
+      "scenario_id": "GAP-18",
+      "requirement_id": "GAP-18",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Manage Loyalty Programs > Execute Loyalty Promotions",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Manage Loyalty Programs > Execute Loyalty Promotions"
+      ]
+    },
+    {
+      "tc_name": "Create Referral Program",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with necessary permissions",
+        "Loyalty Program exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Advocacy & Referral Strategy",
+          "navigation_path": "Navigator > Marketing > Manage Loyalty Programs > Execute Advocacy & Referral Strategy",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Advocacy & Referral Strategy page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new Referral Program",
+          "navigation_path": "",
+          "ui_element": "Create Button",
+          "test_data": "Program Name, Description, Rewards",
+          "expected_result": "New Referral Program created"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify Program details",
+          "navigation_path": "",
+          "ui_element": "Program Name, Description, Rewards",
+          "test_data": "",
+          "expected_result": "Program details match entered data"
+        },
+        {
+          "step_no": 5,
+          "action": "Save and Confirm",
+          "navigation_path": "",
+          "ui_element": "Save Button",
+          "test_data": "",
+          "expected_result": "Program saved successfully"
+        }
+      ],
+      "expected_final_outcome": "New Referral Program created successfully",
+      "tc_id": "GAP-3abf-019",
+      "scenario_id": "GAP-19",
+      "requirement_id": "GAP-19",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Manage Loyalty Programs > Execute Advocacy & Referral Strategy",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Manage Loyalty Programs > Execute Advocacy & Referral Strategy"
+      ]
+    },
+    {
+      "tc_name": "Create Pricing Segment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Pricing Segments",
+          "navigation_path": "Navigator > Marketing > Plan Pricing > Establish Pricing Segments and Strategies",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Pricing Segments page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new Pricing Segment",
+          "navigation_path": "",
+          "ui_element": "Create Button",
+          "test_data": "Segment Name, Description",
+          "expected_result": "New Pricing Segment created"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify Segment details",
+          "navigation_path": "",
+          "ui_element": "Segment Name, Description",
+          "test_data": "",
+          "expected_result": "Segment details match entered data"
+        },
+        {
+          "step_no": 5,
+          "action": "Save and Confirm",
+          "navigation_path": "",
+          "ui_element": "Save Button",
+          "test_data": "",
+          "expected_result": "Segment saved successfully"
+        }
+      ],
+      "expected_final_outcome": "New Pricing Segment created successfully",
+      "tc_id": "GAP-3abf-020",
+      "scenario_id": "GAP-20",
+      "requirement_id": "GAP-20",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Plan Pricing > Establish Pricing Segments and Strategies",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Plan Pricing > Establish Pricing Segments and Strategies"
+      ]
+    },
+    {
+      "tc_name": "Establish Pricing Rules Happy Path",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as a Marketing user",
+        "Pricing Rules feature enabled"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Establish Pricing Rules",
+          "navigation_path": "Navigator > Marketing > Plan Pricing > Establish Pricing Rules",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Establish Pricing Rules page loaded"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new Pricing Rule",
+          "navigation_path": null,
+          "ui_element": "Create Button",
+          "test_data": "sample pricing rule data",
+          "expected_result": "New pricing rule created"
+        },
+        {
+          "step_no": 4,
+          "action": "Save Pricing Rule",
+          "navigation_path": null,
+          "ui_element": "Save Button",
+          "test_data": null,
+          "expected_result": "Pricing rule saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify Pricing Rule",
+          "navigation_path": null,
+          "ui_element": "Pricing Rule Table",
+          "test_data": null,
+          "expected_result": "Pricing rule displayed in table"
+        }
+      ],
+      "expected_final_outcome": "Pricing rule established successfully",
+      "tc_id": "GAP-3abf-021",
+      "scenario_id": "GAP-21",
+      "requirement_id": "GAP-21",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Plan Pricing > Establish Pricing Rules",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Plan Pricing > Establish Pricing Rules"
+      ]
+    },
+    {
+      "tc_name": "Create Pricing Rules Happy Path",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as a Marketing user",
+        "Pricing Rules feature enabled"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Create Pricing Rules",
+          "navigation_path": "Navigator > Marketing > Manage Pricing > Create Pricing Rules",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Create Pricing Rules page loaded"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new Pricing Rule",
+          "navigation_path": null,
+          "ui_element": "Create Button",
+          "test_data": "sample pricing rule data",
+          "expected_result": "New pricing rule created"
+        },
+        {
+          "step_no": 4,
+          "action": "Save Pricing Rule",
+          "navigation_path": null,
+          "ui_element": "Save Button",
+          "test_data": null,
+          "expected_result": "Pricing rule saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify Pricing Rule",
+          "navigation_path": null,
+          "ui_element": "Pricing Rule Table",
+          "test_data": null,
+          "expected_result": "Pricing rule displayed in table"
+        }
+      ],
+      "expected_final_outcome": "Pricing rule created successfully",
+      "tc_id": "GAP-3abf-022",
+      "scenario_id": "GAP-22",
+      "requirement_id": "GAP-22",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Manage Pricing > Create Pricing Rules",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Manage Pricing > Create Pricing Rules"
+      ]
+    },
+    {
+      "tc_name": "Run Pricing Rules Happy Path",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as a Marketing user",
+        "Pricing Rules feature enabled",
+        "Pricing Rules created"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Run Pricing Rules",
+          "navigation_path": "Navigator > Marketing > Manage Pricing > Run Pricing Rules",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Run Pricing Rules page loaded"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Pricing Rules to Run",
+          "navigation_path": null,
+          "ui_element": "Pricing Rule Checkbox",
+          "test_data": "sample pricing rule data",
+          "expected_result": "Pricing rules selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Run Pricing Rules",
+          "navigation_path": null,
+          "ui_element": "Run Button",
+          "test_data": null,
+          "expected_result": "Pricing rules run successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify Results",
+          "navigation_path": null,
+          "ui_element": "Results Table",
+          "test_data": null,
+          "expected_result": "Results displayed in table"
+        }
+      ],
+      "expected_final_outcome": "Pricing rules run successfully",
+      "tc_id": "GAP-3abf-023",
+      "scenario_id": "GAP-23",
+      "requirement_id": "GAP-23",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Manage Pricing > Run Pricing Rules",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Manage Pricing > Run Pricing Rules"
+      ]
+    },
+    {
+      "tc_name": "Enforce Pricing Rules Happy Path",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as a Marketing user",
+        "Pricing Rules feature enabled",
+        "Pricing Rules created"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Enforce Pricing Rules",
+          "navigation_path": "Navigator > Marketing > Manage Pricing > Enforce Pricing Rules",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Enforce Pricing Rules page loaded"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Pricing Rules to Enforce",
+          "navigation_path": null,
+          "ui_element": "Pricing Rule Checkbox",
+          "test_data": "sample pricing rule data",
+          "expected_result": "Pricing rules selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Enforce Pricing Rules",
+          "navigation_path": null,
+          "ui_element": "Enforce Button",
+          "test_data": null,
+          "expected_result": "Pricing rules enforced successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify Results",
+          "navigation_path": null,
+          "ui_element": "Results Table",
+          "test_data": null,
+          "expected_result": "Results displayed in table"
+        }
+      ],
+      "expected_final_outcome": "Pricing rules enforced successfully",
+      "tc_id": "GAP-3abf-024",
+      "scenario_id": "GAP-24",
+      "requirement_id": "GAP-24",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Manage Pricing > Enforce Pricing Rules",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Manage Pricing > Enforce Pricing Rules"
+      ]
+    },
+    {
+      "tc_name": "Analyze Pricing Performance Happy Path",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as a Marketing user",
+        "Pricing Rules feature enabled",
+        "Pricing Rules created"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Analyze Pricing Performance",
+          "navigation_path": "Navigator > Marketing > Analyze Pricing > Analyze Pricing Performance",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Analyze Pricing Performance page loaded"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Date Range",
+          "navigation_path": null,
+          "ui_element": "Date Range Field",
+          "test_data": "sample date range data",
+          "expected_result": "Date range selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Run Analysis",
+          "navigation_path": null,
+          "ui_element": "Run Button",
+          "test_data": null,
+          "expected_result": "Analysis run successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify Results",
+          "navigation_path": null,
+          "ui_element": "Results Table",
+          "test_data": null,
+          "expected_result": "Results displayed in table"
+        }
+      ],
+      "expected_final_outcome": "Pricing performance analysis successful",
+      "tc_id": "GAP-3abf-025",
+      "scenario_id": "GAP-25",
+      "requirement_id": "GAP-25",
+      "source": "l3_gap_closure",
+      "l2_process": "Marketing > Analyze Pricing > Analyze Pricing Performance",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Analyze Pricing > Analyze Pricing Performance"
+      ]
+    }
+  ]
+}

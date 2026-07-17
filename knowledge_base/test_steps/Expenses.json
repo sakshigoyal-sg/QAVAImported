@@ -1,0 +1,635 @@
+{
+  "[25C] Expenses — Expense Policy Inquiry Using Expenses Policy Agent for Touchless Expenses with J.P. Morgan Corporate Cards": {
+    "tc_name": "[25C] Expenses — Expense Policy Inquiry Using Expenses Policy Agent for Touchless Expenses with J.P. Morgan Corporate Cards",
+    "module": "Expenses",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Employee / Expense Approver' role with appropriate privileges",
+      "Master data is available: Purpose, Start Date",
+      "Required setups for Expense Policy Inquiry Using Expenses Policy Agent for Touchless Expenses with J.P. Morgan Corporate Cards are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Employee / Expense Approver",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Expenses",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The Expenses page opens with the list of expense reports"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new expense report",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "Create Expense Report dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Purpose: Business Travel, Start Date: 01/10/2026, End Date: 01/12/2026, Total Amount: 1250.00",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Expense Policy Inquiry Using Expenses Policy Agent for Touchless Expenses with J.P. Morgan Corporate Cards settings as per 26B specifications",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The Expense Policy Inquiry Using Expenses Policy Agent for Touchless Expenses with J.P. Morgan Corporate Cards configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "Success confirmation message appears: 'Expense Report created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created expense report in the list",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The expense report appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the expense report and verify all Expense Policy Inquiry Using Expenses Policy Agent for Touchless Expenses with J.P. Morgan Corporate Cards details are saved correctly",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "All entered data is displayed accurately; Expense Policy Inquiry Using Expenses Policy Agent for Touchless Expenses with J.P. Morgan Corporate Cards is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Purpose": "Business Travel",
+      "Start Date": "01/10/2026",
+      "End Date": "01/12/2026",
+      "Total Amount": "1250.00",
+      "Cost Center": "100",
+      "Project": "Enterprise Upgrade 26B"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Expense Policy Inquiry Using Expenses Policy Agent for Touchless Expenses with J.P. Morgan Corporate Cards' workflow in Expenses as per specification."
+  },
+  "[25D] Expenses — Project Cost Distribution for Expenses Using Award Funding Patterns": {
+    "tc_name": "[25D] Expenses — Project Cost Distribution for Expenses Using Award Funding Patterns",
+    "module": "Expenses",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Employee / Expense Approver' role with appropriate privileges",
+      "Master data is available: Purpose, Start Date",
+      "Required setups for Project Cost Distribution for Expenses Using Award Funding Patterns are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Employee / Expense Approver",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Expenses",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The Expenses page opens with the list of expense reports"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new expense report",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "Create Expense Report dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Purpose: Business Travel, Start Date: 01/10/2026, End Date: 01/12/2026, Total Amount: 1250.00",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Project Cost Distribution for Expenses Using Award Funding Patterns settings as per 26B specifications",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The Project Cost Distribution for Expenses Using Award Funding Patterns configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "Success confirmation message appears: 'Expense Report created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created expense report in the list",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The expense report appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the expense report and verify all Project Cost Distribution for Expenses Using Award Funding Patterns details are saved correctly",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "All entered data is displayed accurately; Project Cost Distribution for Expenses Using Award Funding Patterns is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Purpose": "Business Travel",
+      "Start Date": "01/10/2026",
+      "End Date": "01/12/2026",
+      "Total Amount": "1250.00",
+      "Cost Center": "100",
+      "Project": "Enterprise Upgrade 26B"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Project Cost Distribution for Expenses Using Award Funding Patterns' workflow in Expenses as per specification."
+  },
+  "[25D] Expenses — Touchless Mobile Expenses": {
+    "tc_name": "[25D] Expenses — Touchless Mobile Expenses",
+    "module": "Expenses",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Employee / Expense Approver' role with appropriate privileges",
+      "Master data is available: Purpose, Start Date",
+      "Required setups for Touchless Mobile Expenses are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Employee / Expense Approver",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Expenses",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The Expenses page opens with the list of expense reports"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new expense report",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "Create Expense Report dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Purpose: Business Travel, Start Date: 01/10/2026, End Date: 01/12/2026, Total Amount: 1250.00",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Touchless Mobile Expenses settings as per 26B specifications",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The Touchless Mobile Expenses configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "Success confirmation message appears: 'Expense Report created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created expense report in the list",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The expense report appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the expense report and verify all Touchless Mobile Expenses details are saved correctly",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "All entered data is displayed accurately; Touchless Mobile Expenses is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Purpose": "Business Travel",
+      "Start Date": "01/10/2026",
+      "End Date": "01/12/2026",
+      "Total Amount": "1250.00",
+      "Cost Center": "100",
+      "Project": "Enterprise Upgrade 26B"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Touchless Mobile Expenses' workflow in Expenses as per specification."
+  },
+  "[26A] Expenses — Expenses Agent: Employee Expense Completion and Compliance Enhancements": {
+    "tc_name": "[26A] Expenses — Expenses Agent: Employee Expense Completion and Compliance Enhancements",
+    "module": "Expenses",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Employee / Expense Approver' role with appropriate privileges",
+      "Master data is available: Purpose, Start Date",
+      "Required setups for Expenses Agent: Employee Expense Completion and Compliance Enhancements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Employee / Expense Approver",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Expenses",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The Expenses page opens with the list of expense reports"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Expenses Agent: Employee Expense Completion and Compliance Enhancements",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Expenses Agent: Employee Expense Completion and Compliance Enhancements process/flow",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The Expenses Agent: Employee Expense Completion and Compliance Enhancements process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Purpose: Business Travel, Start Date: 01/10/2026, End Date: 01/12/2026",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Me > Expenses > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Expenses Agent: Employee Expense Completion and Compliance Enhancements output and downstream data",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The Expenses Agent: Employee Expense Completion and Compliance Enhancements has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Purpose": "Business Travel",
+      "Start Date": "01/10/2026",
+      "End Date": "01/12/2026",
+      "Total Amount": "1250.00",
+      "Cost Center": "100",
+      "Project": "Enterprise Upgrade 26B"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Expenses Agent: Employee Expense Completion and Compliance Enhancements' workflow in Expenses as per specification."
+  },
+  "[26B] Expenses — Expense Policy Inquiry Enhancements Using Expenses Agent": {
+    "tc_name": "[26B] Expenses — Expense Policy Inquiry Enhancements Using Expenses Agent",
+    "module": "Expenses",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Employee / Expense Approver' role with appropriate privileges",
+      "Master data is available: Purpose, Start Date",
+      "Required setups for Expense Policy Inquiry Enhancements Using Expenses Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Employee / Expense Approver",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Expenses",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The Expenses page opens with the list of expense reports"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new expense report",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "Create Expense Report dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Purpose: Business Travel, Start Date: 01/10/2026, End Date: 01/12/2026, Total Amount: 1250.00",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Expense Policy Inquiry Enhancements Using Expenses Agent settings as per 26B specifications",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The Expense Policy Inquiry Enhancements Using Expenses Agent configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "Success confirmation message appears: 'Expense Report created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created expense report in the list",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The expense report appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the expense report and verify all Expense Policy Inquiry Enhancements Using Expenses Agent details are saved correctly",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "All entered data is displayed accurately; Expense Policy Inquiry Enhancements Using Expenses Agent is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Purpose": "Business Travel",
+      "Start Date": "01/10/2026",
+      "End Date": "01/12/2026",
+      "Total Amount": "1250.00",
+      "Cost Center": "100",
+      "Project": "Enterprise Upgrade 26B"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Expense Policy Inquiry Enhancements Using Expenses Agent' workflow in Expenses as per specification."
+  },
+  "[26B] Expenses — Expenses Agent Enhancements for Receipt Capture and Matching": {
+    "tc_name": "[26B] Expenses — Expenses Agent Enhancements for Receipt Capture and Matching",
+    "module": "Expenses",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Employee / Expense Approver' role with appropriate privileges",
+      "Master data is available: Purpose, Start Date",
+      "Required setups for Expenses Agent Enhancements for Receipt Capture and Matching are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Employee / Expense Approver",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Expenses",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The Expenses page opens with the list of expense reports"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the source document (PO/Order) to Receive",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "Source document is found with eligible lines"
+      },
+      {
+        "step_no": 4,
+        "action": "Select the lines and click 'Receive'",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "Receive page opens showing the eligible lines"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required details: Purpose: Business Travel, Start Date: 01/10/2026, End Date: 01/12/2026",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "All details are entered without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Review the Expenses Agent Enhancements for Receipt Capture and Matching settings and click 'Confirm' or 'Submit'",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "Success message: 'Receive completed successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify inventory/fulfillment balances are updated",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "Quantities and statuses are updated correctly; Expenses Agent Enhancements for Receipt Capture and Matching is reflected"
+      }
+    ],
+    "test_data": {
+      "Purpose": "Business Travel",
+      "Start Date": "01/10/2026",
+      "End Date": "01/12/2026",
+      "Total Amount": "1250.00",
+      "Cost Center": "100",
+      "Project": "Enterprise Upgrade 26B"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Expenses Agent Enhancements for Receipt Capture and Matching' workflow in Expenses as per specification."
+  },
+  "[26B] Expenses — Expenses Agent for Email-Based Expense Completion": {
+    "tc_name": "[26B] Expenses — Expenses Agent for Email-Based Expense Completion",
+    "module": "Expenses",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Employee / Expense Approver' role with appropriate privileges",
+      "Master data is available: Purpose, Start Date",
+      "Required setups for Expenses Agent for Email-Based Expense Completion are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Employee / Expense Approver",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Expenses",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The Expenses page opens with the list of expense reports"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Expenses Agent for Email-Based Expense Completion",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Expenses Agent for Email-Based Expense Completion process/flow",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The Expenses Agent for Email-Based Expense Completion process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Purpose: Business Travel, Start Date: 01/10/2026, End Date: 01/12/2026",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Me > Expenses > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Expenses Agent for Email-Based Expense Completion output and downstream data",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The Expenses Agent for Email-Based Expense Completion has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Purpose": "Business Travel",
+      "Start Date": "01/10/2026",
+      "End Date": "01/12/2026",
+      "Total Amount": "1250.00",
+      "Cost Center": "100",
+      "Project": "Enterprise Upgrade 26B"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Expenses Agent for Email-Based Expense Completion' workflow in Expenses as per specification."
+  },
+  "[26C] Expenses — Expenses Agent for Cash Advance Application": {
+    "tc_name": "[26C] Expenses — Expenses Agent for Cash Advance Application",
+    "module": "Expenses",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Employee / Expense Approver' role with appropriate privileges",
+      "Master data is available: Purpose, Start Date",
+      "Required setups for Expenses Agent for Cash Advance Application are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Employee / Expense Approver",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Expenses",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The Expenses page opens with the list of expense reports"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new expense report",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "Create Expense Report dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Purpose: Business Travel, Start Date: 01/10/2026, End Date: 01/12/2026, Total Amount: 1250.00",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Expenses Agent for Cash Advance Application settings as per 26B specifications",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The Expenses Agent for Cash Advance Application configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "Success confirmation message appears: 'Expense Report created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created expense report in the list",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The expense report appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the expense report and verify all Expenses Agent for Cash Advance Application details are saved correctly",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "All entered data is displayed accurately; Expenses Agent for Cash Advance Application is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Purpose": "Business Travel",
+      "Start Date": "01/10/2026",
+      "End Date": "01/12/2026",
+      "Total Amount": "1250.00",
+      "Cost Center": "100",
+      "Project": "Enterprise Upgrade 26B"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Expenses Agent for Cash Advance Application' workflow in Expenses as per specification."
+  },
+  "[26C] Expenses — Expenses Agent for Cost Allocations and Additional Information": {
+    "tc_name": "[26C] Expenses — Expenses Agent for Cost Allocations and Additional Information",
+    "module": "Expenses",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Employee / Expense Approver' role with appropriate privileges",
+      "Master data is available: Purpose, Start Date",
+      "Required setups for Expenses Agent for Cost Allocations and Additional Information are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Employee / Expense Approver",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Expenses",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The Expenses page opens with the list of expense reports"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new expense report",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "Create Expense Report dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Purpose: Business Travel, Start Date: 01/10/2026, End Date: 01/12/2026, Total Amount: 1250.00",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Expenses Agent for Cost Allocations and Additional Information settings as per 26B specifications",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The Expenses Agent for Cost Allocations and Additional Information configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "Success confirmation message appears: 'Expense Report created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created expense report in the list",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "The expense report appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the expense report and verify all Expenses Agent for Cost Allocations and Additional Information details are saved correctly",
+        "navigation": "Navigator > Me > Expenses",
+        "expected_result": "All entered data is displayed accurately; Expenses Agent for Cost Allocations and Additional Information is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Purpose": "Business Travel",
+      "Start Date": "01/10/2026",
+      "End Date": "01/12/2026",
+      "Total Amount": "1250.00",
+      "Cost Center": "100",
+      "Project": "Enterprise Upgrade 26B"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Expenses Agent for Cost Allocations and Additional Information' workflow in Expenses as per specification."
+  }
+}

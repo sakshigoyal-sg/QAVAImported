@@ -1,0 +1,268 @@
+{
+  "[25C] Intercompany Processing — Automated Intercompany Cross Charge of Payables Invoices": {
+    "tc_name": "[25C] Intercompany Processing — Automated Intercompany Cross Charge of Payables Invoices",
+    "module": "Intercompany Processing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Automated Intercompany Cross Charge of Payables Invoices are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Intercompany Processing",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "The Intercompany Processing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Automated Intercompany Cross Charge of Payables Invoices",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Automated Intercompany Cross Charge of Payables Invoices process/flow",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "The Automated Intercompany Cross Charge of Payables Invoices process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Intercompany Processing > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Automated Intercompany Cross Charge of Payables Invoices output and downstream data",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "The Automated Intercompany Cross Charge of Payables Invoices has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Automated Intercompany Cross Charge of Payables Invoices' workflow in Intercompany Processing as per specification."
+  },
+  "[26A] Intercompany Processing — User-Defined Rate Type to Generate Accounted Amounts for Agreement Based Intercompany Transactions": {
+    "tc_name": "[26A] Intercompany Processing — User-Defined Rate Type to Generate Accounted Amounts for Agreement Based Intercompany Transactions",
+    "module": "Intercompany Processing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for User-Defined Rate Type to Generate Accounted Amounts for Agreement Based Intercompany Transactions are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Intercompany Processing",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "The Intercompany Processing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for User-Defined Rate Type to Generate Accounted Amounts for Agreement Based Intercompany Transactions",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the User-Defined Rate Type to Generate Accounted Amounts for Agreement Based Intercompany Transactions process/flow",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "The User-Defined Rate Type to Generate Accounted Amounts for Agreement Based Intercompany Transactions process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Intercompany Processing > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the User-Defined Rate Type to Generate Accounted Amounts for Agreement Based Intercompany Transactions output and downstream data",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "The User-Defined Rate Type to Generate Accounted Amounts for Agreement Based Intercompany Transactions has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'User-Defined Rate Type to Generate Accounted Amounts for Agreement Based Intercompany Transactions' workflow in Intercompany Processing as per specification."
+  },
+  "[26C] Intercompany Processing — AutoApproved Multitier Intercompany Transaction": {
+    "tc_name": "[26C] Intercompany Processing — AutoApproved Multitier Intercompany Transaction",
+    "module": "Intercompany Processing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AutoApproved Multitier Intercompany Transaction are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Intercompany Processing",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "The Intercompany Processing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the record pending approval using relevant filters",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "The record is listed with status 'Pending Approval'"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and review the AutoApproved Multitier Intercompany Transaction details",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "The record details are displayed; AutoApproved Multitier Intercompany Transaction information is complete and accurate"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Approve' button",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "Approval confirmation dialog opens"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter approval comments (optional) and click 'Submit'",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "Success message: 'Record approved successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status is updated",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "Status changes to 'Approved' or 'Active'; AutoApproved Multitier Intercompany Transaction is now in effect"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AutoApproved Multitier Intercompany Transaction' workflow in Intercompany Processing as per specification."
+  },
+  "[26C] Intercompany Processing — Intercompany Batch Reversals with Standard Credit Memos": {
+    "tc_name": "[26C] Intercompany Processing — Intercompany Batch Reversals with Standard Credit Memos",
+    "module": "Intercompany Processing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Intercompany Batch Reversals with Standard Credit Memos are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Intercompany Processing",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "The Intercompany Processing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Intercompany Batch Reversals with Standard Credit Memos field with the new value: Test Record 26B",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Intercompany Processing",
+        "expected_result": "The Intercompany Batch Reversals with Standard Credit Memos is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Intercompany Batch Reversals with Standard Credit Memos' workflow in Intercompany Processing as per specification."
+  }
+}

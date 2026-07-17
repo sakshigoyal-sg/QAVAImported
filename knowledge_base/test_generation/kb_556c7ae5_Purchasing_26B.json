@@ -1,0 +1,174 @@
+{
+  "kb_id": "556c7ae5-5ce1-45ea-a014-5fc8dd9aad28",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-02T17:50:40.193957+00:00",
+  "source": "manual",
+  "oracle_version": "26B",
+  "confidence": 0.92,
+  "verified_by_human": true,
+  "expires_at": "2027-07-02T17:50:40.193443+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Purchasing",
+    "oracle_release": "26B",
+    "doc_type": "SIT",
+    "provider": "manual",
+    "model": "oracle-expert",
+    "source_filename": "",
+    "process_name": "Procure-to-Pay"
+  },
+  "keywords": [
+    "purchasing",
+    "procurement",
+    "purchase order",
+    "requisition",
+    "p2p",
+    "po",
+    "buyer"
+  ],
+  "summary": {
+    "test_cases_count": 3,
+    "elapsed_seconds": 0,
+    "provider": "manual"
+  },
+  "test_cases": [
+    {
+      "tc_id": "PURCH-001",
+      "tc_name": "Create and Submit Purchase Requisition",
+      "test_type": "Positive",
+      "priority": "Critical",
+      "test_data": "BU: Vision Operations, Item: AS18947, Qty: 10, Price: 150, Requester: John Smith",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Log in as Procurement Requester",
+          "navigation_path": "Navigator > Procurement > Self Service Procurement",
+          "expected_result": "Self Service Procurement work area opens"
+        },
+        {
+          "step": 2,
+          "action": "Click 'Shop' then 'Create Requisition'",
+          "navigation_path": "Shopping > Create Requisition",
+          "expected_result": "Create Requisition page opens"
+        },
+        {
+          "step": 3,
+          "action": "Enter item AS18947, Qty 10, UOM Each, Unit Price 150, BU Vision Operations",
+          "navigation_path": "Requisition Lines",
+          "expected_result": "Line added \u2014 Amount 1500.00 displayed"
+        },
+        {
+          "step": 4,
+          "action": "Enter charge account and project details if applicable",
+          "navigation_path": "Charge Account field",
+          "expected_result": "Charge account validated against CoA"
+        },
+        {
+          "step": 5,
+          "action": "Click 'Submit'. Confirm approval routing in workflow",
+          "navigation_path": "Submit > Confirm",
+          "expected_result": "Requisition submitted \u2014 status: Pending Approval"
+        },
+        {
+          "step": 6,
+          "action": "Log in as Approver. Navigate to Worklist and approve requisition",
+          "navigation_path": "Navigator > Procurement > Purchasing > Requisitions",
+          "expected_result": "Requisition status changes to Approved"
+        }
+      ],
+      "expected_result": "Requisition status changes to Approved",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Requisitions > Create Requisition",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order"
+      ]
+    },
+    {
+      "tc_id": "PURCH-002",
+      "tc_name": "Create Purchase Order from Approved Requisition",
+      "test_type": "Positive",
+      "priority": "Critical",
+      "test_data": "Approved Requisition: REQ-12345, Supplier: ABC Corp, Payment Terms: Net 30",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Log in as Buyer. Navigate to Purchasing",
+          "navigation_path": "Navigator > Procurement > Purchasing",
+          "expected_result": "Purchasing work area opens"
+        },
+        {
+          "step": 2,
+          "action": "Open 'Requisitions' tab \u2014 locate approved requisition REQ-12345",
+          "navigation_path": "Requisitions > Search",
+          "expected_result": "Requisition REQ-12345 displayed with status Approved"
+        },
+        {
+          "step": 3,
+          "action": "Select requisition lines and click 'Autocreate Document' or 'Create Order'",
+          "navigation_path": "Actions > Autocreate Document",
+          "expected_result": "Create Order page opens with requisition lines populated"
+        },
+        {
+          "step": 4,
+          "action": "Select Supplier: ABC Corp, Site: US-MAIN, Payment Terms: Net 30",
+          "navigation_path": "Supplier fields",
+          "expected_result": "Supplier details applied to PO header"
+        },
+        {
+          "step": 5,
+          "action": "Review PO lines \u2014 verify item, qty, price, and delivery date",
+          "navigation_path": "PO Lines section",
+          "expected_result": "All lines correct \u2014 total amount matches requisition"
+        },
+        {
+          "step": 6,
+          "action": "Click 'Submit'. PO routed for approval",
+          "navigation_path": "Submit",
+          "expected_result": "PO status: Pending Approval. Approval notification sent to buyer's manager"
+        },
+        {
+          "step": 7,
+          "action": "Approver approves PO. Verify PO status changes to Open",
+          "navigation_path": "Worklist",
+          "expected_result": "PO status: Open. PO number assigned (e.g. PO-26B-0042)"
+        }
+      ],
+      "expected_result": "PO status: Open. PO number assigned (e.g. PO-26B-0042)",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Source to Pay > Purchasing > Manage Requisitions > Create Requisition"
+      ]
+    },
+    {
+      "tc_id": "PURCH-003",
+      "tc_name": "Submit Purchase Order with Blocked Supplier",
+      "test_type": "Negative",
+      "priority": "High",
+      "test_data": "Supplier: BLOCKED-SUPP (status: Inactive), Item: AS18947, Qty: 5",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Log in as Buyer. Navigate to Create Purchase Order",
+          "navigation_path": "Navigator > Procurement > Purchasing > Purchase Orders",
+          "expected_result": "Create Purchase Order page opens"
+        },
+        {
+          "step": 2,
+          "action": "Enter Supplier: BLOCKED-SUPP",
+          "navigation_path": "Supplier field",
+          "expected_result": "Error message: Supplier is inactive or blocked \u2014 cannot create PO"
+        },
+        {
+          "step": 3,
+          "action": "Attempt to save the PO",
+          "navigation_path": "Save",
+          "expected_result": "Save fails \u2014 validation error displayed. PO not created"
+        }
+      ],
+      "expected_result": "Save fails \u2014 validation error displayed. PO not created",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
+      ]
+    }
+  ]
+}

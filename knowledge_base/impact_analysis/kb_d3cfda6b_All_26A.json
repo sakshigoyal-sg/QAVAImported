@@ -169,5 +169,10 @@
       ]
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud release 26A introduces significant changes across all modules, with a high overall risk rating. The top three highest-risk areas are Human Capital Management, Procurement, and Financials. Immediate actions include reviewing Redwood enablement, updating approval management engine rules, and verifying regression test areas. The estimated total testing effort is high, and a go/no-go recommendation is pending completion of these actions."
+  "executive_summary": "The Oracle Fusion Cloud release 26A introduces significant changes across all modules, with a high overall risk rating. The top three highest-risk areas are Human Capital Management, Procurement, and Financials. Immediate actions include reviewing Redwood enablement, updating approval management engine rules, and verifying regression test areas. The estimated total testing effort is high, and a go/no-go recommendation is pending completion of these actions.",
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-12T09:01:42.125313+00:00",
+  "usage_count": 0
 }

@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_e3f6e06b_Project_Asset_Management_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.634212",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.634212",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "Project Asset Management",
+    "pillar": "Projects",
+    "oracle_release": "26B",
+    "process_name": "Project Asset Management Core Workflows",
+    "source_filename": "kb_e3f6e06b_Project_Asset_Management_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "Project Asset Management",
+    "pillar": "Projects"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Project Asset with Valid Data — Project Asset Management",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Project Asset Management access role",
+        "Required configuration for Project Asset is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Project Asset Management",
+          "navigation_path": "Navigator > Project Management > Project Assets",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Project Asset Management landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create Project Asset or equivalent action",
+          "navigation_path": "Navigator > Project Management > Project Assets > Create Project Asset",
+          "ui_element": "Create Project Asset button / Add icon",
+          "test_data": "",
+          "expected_result": "Create Project Asset form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including Asset Category and save",
+          "navigation_path": "Navigator > Project Management > Project Assets > Create Project Asset",
+          "ui_element": "Asset Category field, required fields, Save button",
+          "test_data": "Project: FACILITY_BUILD_2026, Asset Name: Manufacturing Plant Equipment, Asset Category: Machinery and Equipment, Capitalization Date: 2026-12-31, Amount: 2500000 USD",
+          "expected_result": "Project Asset is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm Project Asset and verify success status",
+          "navigation_path": "Navigator > Project Management > Project Assets",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "Project Asset status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "Project Asset is successfully created and submitted in Project Asset Management. Status reflects successful processing and record is visible in the Project Asset Management list view."
+    },
+    {
+      "tc_name": "Submit Project Asset Without Required Asset Category — Project Asset Management",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has Project Asset Management access role",
+        "Project Asset Management is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Project Asset Management",
+          "navigation_path": "Navigator > Project Management > Project Assets",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Project Asset Management landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Project Asset form",
+          "navigation_path": "Navigator > Project Management > Project Assets > Create Project Asset",
+          "ui_element": "Create Project Asset button",
+          "test_data": "",
+          "expected_result": "Create Project Asset form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave Asset Category field blank and attempt to save",
+          "navigation_path": "Navigator > Project Management > Project Assets > Create Project Asset",
+          "ui_element": "Asset Category field (left empty), Save button",
+          "test_data": "Asset Category: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > Project Management > Project Assets > Create Project Asset",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'Asset Category is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of Project Asset without the required Asset Category. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Capitalize Project Asset Before Project Completion Date — Project Asset Management",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has Project Asset Management access role",
+        "Project Asset Management is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Project Asset Management",
+          "navigation_path": "Navigator > Project Management > Project Assets",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Project Asset Management landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Project Asset form",
+          "navigation_path": "Navigator > Project Management > Project Assets > Create Project Asset",
+          "ui_element": "Create Project Asset button",
+          "test_data": "",
+          "expected_result": "Create Project Asset form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > Project Management > Project Assets > Create Project Asset",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "Project: IN_PROGRESS_PROJECT_001, Asset Name: Early Capitalization Test, Capitalization Date: 2026-08-01, Project End: 2026-12-31",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > Project Management > Project Assets > Create Project Asset",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Project Asset gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}

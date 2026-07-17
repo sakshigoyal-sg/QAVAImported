@@ -1,0 +1,335 @@
+{
+  "[25D] Planning and Budgeting — Carry Forward Purchase Orders Report Performance Improvements": {
+    "tc_name": "[25D] Planning and Budgeting — Carry Forward Purchase Orders Report Performance Improvements",
+    "module": "Planning and Budgeting",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Budget Manager' role with appropriate privileges",
+      "Master data is available: Budget Year, Scenario",
+      "Required setups for Carry Forward Purchase Orders Report Performance Improvements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Budget Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Budget Preparation",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "The Budget Preparation page opens with the list of budgets"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the budgets related to Carry Forward Purchase Orders Report Performance Improvements",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Carry Forward Purchase Orders Report Performance Improvements data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Budget Year": "2026",
+      "Scenario": "Base Budget",
+      "Currency": "USD",
+      "Business Unit": "Vision Operations"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Carry Forward Purchase Orders Report Performance Improvements' workflow in Planning and Budgeting as per specification."
+  },
+  "[26A] Planning and Budgeting — Relocation of the Permanently Close Control Budget Action": {
+    "tc_name": "[26A] Planning and Budgeting — Relocation of the Permanently Close Control Budget Action",
+    "module": "Planning and Budgeting",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Budget Manager' role with appropriate privileges",
+      "Master data is available: Budget Year, Scenario",
+      "Required setups for Relocation of the Permanently Close Control Budget Action are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Budget Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Budget Preparation",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "The Budget Preparation page opens with the list of budgets"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new budget",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "Create Budget dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Budget Year: 2026, Scenario: Base Budget, Currency: USD, Business Unit: Vision Operations",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Relocation of the Permanently Close Control Budget Action settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "The Relocation of the Permanently Close Control Budget Action configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "Success confirmation message appears: 'Budget created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created budget in the list",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "The budget appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the budget and verify all Relocation of the Permanently Close Control Budget Action details are saved correctly",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "All entered data is displayed accurately; Relocation of the Permanently Close Control Budget Action is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Budget Year": "2026",
+      "Scenario": "Base Budget",
+      "Currency": "USD",
+      "Business Unit": "Vision Operations"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Relocation of the Permanently Close Control Budget Action' workflow in Planning and Budgeting as per specification."
+  },
+  "[26B] Planning and Budgeting — Deep Links for Budget Entries and Budgetary Control Balances": {
+    "tc_name": "[26B] Planning and Budgeting — Deep Links for Budget Entries and Budgetary Control Balances",
+    "module": "Planning and Budgeting",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Budget Manager' role with appropriate privileges",
+      "Master data is available: Budget Year, Scenario",
+      "Required setups for Deep Links for Budget Entries and Budgetary Control Balances are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Budget Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Budget Preparation",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "The Budget Preparation page opens with the list of budgets"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new budget",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "Create Budget dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Budget Year: 2026, Scenario: Base Budget, Currency: USD, Business Unit: Vision Operations",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Deep Links for Budget Entries and Budgetary Control Balances settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "The Deep Links for Budget Entries and Budgetary Control Balances configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "Success confirmation message appears: 'Budget created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created budget in the list",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "The budget appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the budget and verify all Deep Links for Budget Entries and Budgetary Control Balances details are saved correctly",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "All entered data is displayed accurately; Deep Links for Budget Entries and Budgetary Control Balances is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Budget Year": "2026",
+      "Scenario": "Base Budget",
+      "Currency": "USD",
+      "Business Unit": "Vision Operations"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Deep Links for Budget Entries and Budgetary Control Balances' workflow in Planning and Budgeting as per specification."
+  },
+  "[26B] Planning and Budgeting — Payroll Encumbrance and Liquidation": {
+    "tc_name": "[26B] Planning and Budgeting — Payroll Encumbrance and Liquidation",
+    "module": "Planning and Budgeting",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Budget Manager' role with appropriate privileges",
+      "Master data is available: Budget Year, Scenario",
+      "Required setups for Payroll Encumbrance and Liquidation are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Budget Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Budget Preparation",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "The Budget Preparation page opens with the list of budgets"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new budget",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "Create Budget dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Budget Year: 2026, Scenario: Base Budget, Currency: USD, Business Unit: Vision Operations",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Payroll Encumbrance and Liquidation settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "The Payroll Encumbrance and Liquidation configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "Success confirmation message appears: 'Budget created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created budget in the list",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "The budget appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the budget and verify all Payroll Encumbrance and Liquidation details are saved correctly",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "All entered data is displayed accurately; Payroll Encumbrance and Liquidation is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Budget Year": "2026",
+      "Scenario": "Base Budget",
+      "Currency": "USD",
+      "Business Unit": "Vision Operations"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Payroll Encumbrance and Liquidation' workflow in Planning and Budgeting as per specification."
+  },
+  "[26C] Planning and Budgeting — Budget Entry Creation from Revenue for Control Budget": {
+    "tc_name": "[26C] Planning and Budgeting — Budget Entry Creation from Revenue for Control Budget",
+    "module": "Planning and Budgeting",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Budget Manager' role with appropriate privileges",
+      "Master data is available: Budget Year, Scenario",
+      "Required setups for Budget Entry Creation from Revenue for Control Budget are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Budget Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Budget Preparation",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "The Budget Preparation page opens with the list of budgets"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new budget",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "Create Budget dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Budget Year: 2026, Scenario: Base Budget, Currency: USD, Business Unit: Vision Operations",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Budget Entry Creation from Revenue for Control Budget settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "The Budget Entry Creation from Revenue for Control Budget configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "Success confirmation message appears: 'Budget created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created budget in the list",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "The budget appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the budget and verify all Budget Entry Creation from Revenue for Control Budget details are saved correctly",
+        "navigation": "Navigator > Financials > Planning and Budgeting > Budget Preparation",
+        "expected_result": "All entered data is displayed accurately; Budget Entry Creation from Revenue for Control Budget is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Budget Year": "2026",
+      "Scenario": "Base Budget",
+      "Currency": "USD",
+      "Business Unit": "Vision Operations"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Budget Entry Creation from Revenue for Control Budget' workflow in Planning and Budgeting as per specification."
+  }
+}

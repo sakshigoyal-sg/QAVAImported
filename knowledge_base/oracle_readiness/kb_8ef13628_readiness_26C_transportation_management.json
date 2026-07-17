@@ -1,0 +1,418 @@
+{
+  "kb_id": "8ef13628",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:46:44.500637+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Transportation Management",
+    "area": "logistics",
+    "feature_count": 43,
+    "module_count": 20
+  },
+  "summary": "Transportation Management 26C What's New: 43 features across 20 modules. 35 require opt-in/setup.",
+  "keywords": [
+    "Transportation Management",
+    "SCM",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "3D With Ground Schedules, Ground Consols and Ocean FCL Consols",
+    "AI Agents",
+    "AI Infrastructure",
+    "BIP Authentication Changes",
+    "Data Export API"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "3D With Ground Schedules, Ground Consols and Ocean FCL Consols",
+      "module": "3D With Ground Schedules, Ground Consols and Ocean FCL Consols",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in 3D With Ground Schedules, Ground Consols and Ocean FCL Consols.",
+      "affected_features": [
+        "3D Packing For Ground Schedule and Ground and Ocean FCL Consols",
+        "Use 3D Load Config for Ground Schedule and Consol"
+      ],
+      "key_changes": [
+        "3D Packing For Ground Schedule and Ground and Ocean FCL Consols",
+        "Use 3D Load Config for Ground Schedule and Consol"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "AI Agents",
+      "module": "AI Agents",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in AI Agents.",
+      "affected_features": [
+        "AI Agent: Dock Scheduling Assistant",
+        "AI Agent: Shipment Change Assistant"
+      ],
+      "key_changes": [
+        "AI Agent: Dock Scheduling Assistant",
+        "AI Agent: Shipment Change Assistant"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "AI Infrastructure",
+      "module": "AI Infrastructure",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in AI Infrastructure.",
+      "affected_features": [
+        "Slash Command for Prompt Selection",
+        "AI Agent Studio - Seeded Business Objects"
+      ],
+      "key_changes": [
+        "Slash Command for Prompt Selection",
+        "AI Agent Studio - Seeded Business Objects"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "BIP Authentication Changes",
+      "module": "BIP Authentication Changes",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in BIP Authentication Changes.",
+      "affected_features": [
+        "Deprecate Basic Auth for BIP SOAP Web Service",
+        "OAuth Authentication for BI Publisher SOAP Report Services"
+      ],
+      "key_changes": [
+        "Deprecate Basic Auth for BIP SOAP Web Service",
+        "OAuth Authentication for BI Publisher SOAP Report Services"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Data Export API",
+      "module": "Data Export API",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Data Export API.",
+      "affected_features": [
+        "Export API - Delete Supported For Tender Collab Tables"
+      ],
+      "key_changes": [
+        "Export API - Delete Supported For Tender Collab Tables"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Document Management",
+      "module": "Document Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Document Management.",
+      "affected_features": [
+        "REST API Custom Action to Add/Link a Document to Multiple Objects",
+        "Planner Added Documents In Tendering Workflow"
+      ],
+      "key_changes": [
+        "REST API Custom Action to Add/Link a Document to Multiple Objects",
+        "Planner Added Documents In Tendering Workflow"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Enhanced Workbench Improvements",
+      "module": "Enhanced Workbench Improvements",
+      "severity": "Low",
+      "severity_justification": "4 features, 2 require opt-in.",
+      "impact_description": "4 new features in Enhanced Workbench Improvements.",
+      "affected_features": [
+        "Single Transaction Option for Workbench Inline Editing and Mass Updates",
+        "Order Releases for Shipment Stop - Public Saved Query",
+        "Inline Edit Always Shows External ID (XID)",
+        "Redwood Theme For Enhanced Workbench"
+      ],
+      "key_changes": [
+        "Single Transaction Option for Workbench Inline Editing and Mass Updates",
+        "Order Releases for Shipment Stop - Public Saved Query",
+        "Inline Edit Always Shows External ID (XID)",
+        "Redwood Theme For Enhanced Workbench"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "External Service Engine",
+      "module": "External Service Engine",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in External Service Engine.",
+      "affected_features": [
+        "External Service Engine (ESE) Database Cache"
+      ],
+      "key_changes": [
+        "External Service Engine (ESE) Database Cache"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Ground and Ocean FCL Consols",
+      "module": "Ground and Ocean FCL Consols",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Ground and Ocean FCL Consols.",
+      "affected_features": [
+        "Packing Fixed Option for Ocean FCL and Ground Consol Shipment Equipment"
+      ],
+      "key_changes": [
+        "Packing Fixed Option for Ocean FCL and Ground Consol Shipment Equipment"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Logistics Network Modeling",
+      "module": "Logistics Network Modeling",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Logistics Network Modeling.",
+      "affected_features": [
+        "Child Table Support For Scenario Data Rules",
+        "Configurable Mapping Option for Early Pickup Date and Late Delivery Date",
+        "Copy Parameter Override"
+      ],
+      "key_changes": [
+        "Child Table Support For Scenario Data Rules",
+        "Configurable Mapping Option for Early Pickup Date and Late Delivery Date",
+        "Copy Parameter Override"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Mobile",
+      "module": "Mobile",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Mobile.",
+      "affected_features": [
+        "Mobile Invoice Enhancements"
+      ],
+      "key_changes": [
+        "Mobile Invoice Enhancements"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Multi-stop Improvements",
+      "module": "Multi-stop Improvements",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Multi-stop Improvements.",
+      "affected_features": [
+        "Multi-Stop Petal Breakup to Retain Times, Equipment, and Service Provider",
+        "Multi-stop Sequencing Stowaway",
+        "Petal Breakup with Capacity Limits"
+      ],
+      "key_changes": [
+        "Multi-Stop Petal Breakup to Retain Times, Equipment, and Service Provider",
+        "Multi-stop Sequencing Stowaway",
+        "Petal Breakup with Capacity Limits"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Open Tender and Online Booking/Tendering",
+      "module": "Open Tender and Online Booking/Tendering",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Open Tender and Online Booking/Tendering.",
+      "affected_features": [
+        "Automation Agent Actions - Shipment Group Tender",
+        "Automation Agent Actions - Shipment Tender",
+        "Open Tender - Service Provider Bid Increase Check"
+      ],
+      "key_changes": [
+        "Automation Agent Actions - Shipment Group Tender",
+        "Automation Agent Actions - Shipment Tender",
+        "Open Tender - Service Provider Bid Increase Check"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Operational Improvements",
+      "module": "Operational Improvements",
+      "severity": "Low",
+      "severity_justification": "4 features, 4 require opt-in.",
+      "impact_description": "4 new features in Operational Improvements.",
+      "affected_features": [
+        "Fetch All Shipment Tracking Events",
+        "SMD Sync With Order On SSU Count Increase",
+        "Suppress Error When No REST RIQ Results Found",
+        "Use Improved Split Order Movement Action"
+      ],
+      "key_changes": [
+        "Fetch All Shipment Tracking Events",
+        "SMD Sync With Order On SSU Count Increase",
+        "Suppress Error When No REST RIQ Results Found",
+        "Use Improved Split Order Movement Action"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "REST Enabled Actions",
+      "module": "REST Enabled Actions",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in REST Enabled Actions.",
+      "affected_features": [
+        "REST Enable Actions for Open Tender - Spot Bid Tender and Broadcast Tender",
+        "REST Enabled Action - Change Service Provider"
+      ],
+      "key_changes": [
+        "REST Enable Actions for Open Tender - Spot Bid Tender and Broadcast Tender",
+        "REST Enabled Action - Change Service Provider"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "REST Services",
+      "module": "REST Services",
+      "severity": "Low",
+      "severity_justification": "4 features, 4 require opt-in.",
+      "impact_description": "4 new features in REST Services.",
+      "affected_features": [
+        "Apply Custom Max Limit on REST Child Resources",
+        "Enable Req Att Validation For REST API",
+        "Honor Update Flag For REST RefNum Updates",
+        "Required Attribute Validation for REST Resource Creation and Updates"
+      ],
+      "key_changes": [
+        "Apply Custom Max Limit on REST Child Resources",
+        "Enable Req Att Validation For REST API",
+        "Honor Update Flag For REST RefNum Updates",
+        "Required Attribute Validation for REST Resource Creation and Updates"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Redwood UI",
+      "module": "Redwood UI",
+      "severity": "High",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Redwood UI.",
+      "affected_features": [
+        "Try the New Redwood Experience"
+      ],
+      "key_changes": [
+        "Try the New Redwood Experience"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Transportation Operational Intelligence",
+      "module": "Transportation Operational Intelligence",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Transportation Operational Intelligence.",
+      "affected_features": [
+        "Transportation Operational Intelligence (TOI) Event Lat/Long"
+      ],
+      "key_changes": [
+        "Transportation Operational Intelligence (TOI) Event Lat/Long"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Usability Enhancements",
+      "module": "Usability Enhancements",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Usability Enhancements.",
+      "affected_features": [
+        "Preferred Routing - Order Routing Rule",
+        "Multi-Day Calendar Overrides",
+        "Rate Shopping - Rate Service Visibility - Change Service Provider"
+      ],
+      "key_changes": [
+        "Preferred Routing - Order Routing Rule",
+        "Multi-Day Calendar Overrides",
+        "Rate Shopping - Rate Service Visibility - Change Service Provider"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "XML Integrations",
+      "module": "XML Integrations",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in XML Integrations.",
+      "affected_features": [
+        "Enable Friendly XML Schema Validation Messages"
+      ],
+      "key_changes": [
+        "Enable Friendly XML Schema Validation Messages"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "3D With Ground Schedules, Ground Consols and Ocean FCL Consols",
+    "AI Agents",
+    "AI Infrastructure",
+    "BIP Authentication Changes",
+    "Data Export API",
+    "Document Management",
+    "Enhanced Workbench Improvements",
+    "External Service Engine",
+    "Ground and Ocean FCL Consols",
+    "Logistics Network Modeling",
+    "Mobile",
+    "Multi-stop Improvements",
+    "Open Tender and Online Booking/Tendering",
+    "Operational Improvements",
+    "REST Enabled Actions",
+    "REST Services",
+    "Redwood UI",
+    "Transportation Operational Intelligence",
+    "Usability Enhancements",
+    "XML Integrations"
+  ],
+  "recommended_actions": [
+    "Review 3D With Ground Schedules, Ground Consols and Ocean FCL Consols changes and run regression tests.",
+    "Review AI Agents changes and run regression tests.",
+    "Review AI Infrastructure changes and run regression tests.",
+    "Review BIP Authentication Changes changes and run regression tests.",
+    "Review Data Export API changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Transportation Management 26C delivers 43 new features and enhancements across 20 functional areas. AI-driven features: 5. Features requiring opt-in or setup: 35.",
+  "ai_capabilities": [
+    "AI Agent: Dock Scheduling Assistant",
+    "AI Agent: Shipment Change Assistant",
+    "AI Agent Studio - Seeded Business Objects",
+    "Multi-Stop Petal Breakup to Retain Times, Equipment, and Service Provider",
+    "Enable Friendly XML Schema Validation Messages"
+  ]
+}

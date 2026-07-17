@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_7958988e_Fusion_AI_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.655009",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.655009",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "Fusion AI",
+    "pillar": "Platform",
+    "oracle_release": "26B",
+    "process_name": "Fusion AI Core Workflows",
+    "source_filename": "kb_7958988e_Fusion_AI_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "Fusion AI",
+    "pillar": "Platform"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit AI Skill Configuration with Valid Data — Fusion AI",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Fusion AI access role",
+        "Required configuration for AI Skill Configuration is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Fusion AI",
+          "navigation_path": "Navigator > Tools > AI Services",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Fusion AI landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create AI Skill Configuration or equivalent action",
+          "navigation_path": "Navigator > Tools > AI Services > Create AI Skill Configuration",
+          "ui_element": "Create AI Skill Configuration button / Add icon",
+          "test_data": "",
+          "expected_result": "Create AI Skill Configuration form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including AI Skill Name and save",
+          "navigation_path": "Navigator > Tools > AI Services > Create AI Skill Configuration",
+          "ui_element": "AI Skill Name field, required fields, Save button",
+          "test_data": "AI Skill: Smart Expense Categorization, Model: Oracle Built-in NLP, Training Data: 10000 expense transactions, Confidence Threshold: 0.80, Status: Active",
+          "expected_result": "AI Skill Configuration is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm AI Skill Configuration and verify success status",
+          "navigation_path": "Navigator > Tools > AI Services",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "AI Skill Configuration status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "AI Skill Configuration is successfully created and submitted in Fusion AI. Status reflects successful processing and record is visible in the Fusion AI list view."
+    },
+    {
+      "tc_name": "Submit AI Skill Configuration Without Required AI Skill Name — Fusion AI",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has Fusion AI access role",
+        "Fusion AI is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Fusion AI",
+          "navigation_path": "Navigator > Tools > AI Services",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Fusion AI landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create AI Skill Configuration form",
+          "navigation_path": "Navigator > Tools > AI Services > Create AI Skill Configuration",
+          "ui_element": "Create AI Skill Configuration button",
+          "test_data": "",
+          "expected_result": "Create AI Skill Configuration form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave AI Skill Name field blank and attempt to save",
+          "navigation_path": "Navigator > Tools > AI Services > Create AI Skill Configuration",
+          "ui_element": "AI Skill Name field (left empty), Save button",
+          "test_data": "AI Skill Name: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > Tools > AI Services > Create AI Skill Configuration",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'AI Skill Name is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of AI Skill Configuration without the required AI Skill Name. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Deploy AI Skill with Training Data Below Minimum Required Sample Size — Fusion AI",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has Fusion AI access role",
+        "Fusion AI is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Fusion AI",
+          "navigation_path": "Navigator > Tools > AI Services",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Fusion AI landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create AI Skill Configuration form",
+          "navigation_path": "Navigator > Tools > AI Services > Create AI Skill Configuration",
+          "ui_element": "Create AI Skill Configuration button",
+          "test_data": "",
+          "expected_result": "Create AI Skill Configuration form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > Tools > AI Services > Create AI Skill Configuration",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "AI Skill: MINIMAL_TRAINING_SKILL, Training Samples: 50 (below 100 minimum), Expected: Warning about insufficient training data, accuracy may be low",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > Tools > AI Services > Create AI Skill Configuration",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for AI Skill Configuration gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}

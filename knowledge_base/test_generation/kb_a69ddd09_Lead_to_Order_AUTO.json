@@ -1,0 +1,259 @@
+{
+  "kb_id": "a69ddd09-37e2-4ad8-bd9b-4df3f27a79b2",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:26:21.282396+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:26:21.282433+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Lead to Order",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Lead to Order \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "l3_gap_closure",
+    "lead to order",
+    "leads",
+    "pursue",
+    "sales"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure",
+    "module": "Lead to Order",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Sales > Pursue Leads and Opportunities > Assess Opportunity"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Sales > Pursue Leads and Opportunities > Manage Sales Revenue"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Sales > Pursue Leads and Opportunities > Manage Sales Competitive Information"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Sales > Pursue Leads and Opportunities > Leverage Sales References"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Sales > Pursue Leads and Opportunities > Connect Marketing & Sales Funnel"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Sales > Pursue Leads and Opportunities > Realize Nurture Programs"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Sales > Pursue Leads and Opportunities > Realize Retargeting Programs"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Sales > Pursue Leads and Opportunities > Track Live Lead Behavior"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Sales > Pursue Leads and Opportunities > Handover Marketing Qualified Leads to Sales"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Sales > Pursue Leads and Opportunities > Analyze Sales Qualified Leads"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Assess Qualified Opportunity",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Sales Representative role",
+        "Opportunity record with ID 'OPP001' exists in status 'Qualified'",
+        "Assessment criteria configured in system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Username: sales_user, Password: ********",
+          "expected_result": "User successfully logged in and lands on Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Assess Opportunity screen",
+          "navigation_path": "Navigator > Sales > Pursue Leads and Opportunities > Opportunities > Assess Opportunity",
+          "ui_element": "Navigator menu items",
+          "test_data": "N/A",
+          "expected_result": "Assess Opportunity landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search and select the opportunity",
+          "navigation_path": "Assess Opportunity > Search",
+          "ui_element": "Search bar, Opportunity ID field",
+          "test_data": "Opportunity ID: OPP001",
+          "expected_result": "Opportunity OPP001 appears in results and is selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Assess' button",
+          "navigation_path": "Assess Opportunity > Details",
+          "ui_element": "Assess button",
+          "test_data": "N/A",
+          "expected_result": "Assessment form opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter assessment details",
+          "navigation_path": "Assess Opportunity > Assessment Form",
+          "ui_element": "Assessment Score field, Comments field, Expected Close Date picker",
+          "test_data": "Score: 80, Comments: 'High potential', Expected Close Date: 2024-12-31",
+          "expected_result": "Fields accept input and display entered values"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Save and Submit' button",
+          "navigation_path": "Assess Opportunity > Assessment Form",
+          "ui_element": "Save and Submit button",
+          "test_data": "N/A",
+          "expected_result": "Assessment is saved, status changes to 'Assessed', and confirmation message 'Assessment submitted successfully' appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify opportunity status and assessment details",
+          "navigation_path": "Navigator > Sales > Pursue Leads and Opportunities > Opportunities > Manage Opportunities",
+          "ui_element": "Opportunity list row for OPP001",
+          "test_data": "N/A",
+          "expected_result": "Opportunity OPP001 shows status 'Assessed' and assessment score 80 displayed"
+        }
+      ],
+      "expected_final_outcome": "Opportunity OPP001 is successfully assessed, status updates to 'Assessed', and assessment data is recorded correctly.",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Sales > Pursue Leads and Opportunities > Assess Opportunity",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Assess Opportunity"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Negotiate Draft Customer Contract - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sales role with access to Contracts Management",
+        "A customer contract (e.g., CUST-00123) exists in Draft status",
+        "Oracle Fusion Cloud environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: sales_user, password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Customer Contracts",
+          "navigation_path": "Navigator > Sales > Contracts Management > Manage Customer Contracts",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Customer Contracts landing page is displayed with Search criteria panel and contract result list"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the draft contract using its contract number",
+          "navigation_path": "Navigator > Sales > Contracts Management > Manage Customer Contracts",
+          "ui_element": "Search field \u2013 Contract Number, Search button",
+          "test_data": "Contract Number = CUST-00123",
+          "expected_result": "The contract CUST-00123 appears in the result grid with Status = Draft"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the contract record",
+          "navigation_path": "Navigator > Sales > Contracts Management > Manage Customer Contracts",
+          "ui_element": "Contract link (CUST-00123) in result grid",
+          "test_data": "",
+          "expected_result": "Contract Detail page opens showing contract header, line items, and actions ribbon"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Negotiate' button on the actions ribbon",
+          "navigation_path": "Navigator > Sales > Contracts Management > Manage Customer Contracts > Contract Detail",
+          "ui_element": "Negotiate button",
+          "test_data": "",
+          "expected_result": "Negotiation dialog opens with editable fields for contract terms"
+        },
+        {
+          "step_no": 6,
+          "action": "Update contract line item price and discount",
+          "navigation_path": "Negotiation Dialog > Line Items Tab",
+          "ui_element": "Price field, Discount field for line item 1",
+          "test_data": "Price = 1200, Discount = 5%",
+          "expected_result": "Price and Discount fields accept the new values and display them"
+        },
+        {
+          "step_no": 7,
+          "action": "Add negotiation notes",
+          "navigation_path": "Negotiation Dialog > Notes Section",
+          "ui_element": "Notes text area",
+          "test_data": "Notes = 'Updated pricing per latest customer request'",
+          "expected_result": "Notes are entered and visible in the text area"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Save and Close' to submit the negotiation changes",
+          "navigation_path": "Negotiation Dialog",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Dialog closes and the contract status changes to 'Negotiation' on the Contract Detail page"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify that the updated terms are reflected in the contract",
+          "navigation_path": "Navigator > Sales > Contracts Management > Manage Customer Contracts",
+          "ui_element": "Contract result grid, Contract Detail page",
+          "test_data": "",
+          "expected_result": "Contract CUST-00123 shows Status = Negotiation, line item price = 1200, discount = 5%, and notes contain the entered text"
+        }
+      ],
+      "expected_final_outcome": "The draft customer contract CUST-00123 is successfully moved to Negotiation status with the updated price, discount, and negotiation notes persisted.",
+      "tc_id": "GAP-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "l2_process": "Sales > Manage Customer Contracts > Negotiate Customer Contract",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Customer Contracts > Negotiate Customer Contract"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

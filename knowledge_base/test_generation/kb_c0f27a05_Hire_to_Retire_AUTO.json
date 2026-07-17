@@ -1,0 +1,764 @@
+{
+  "kb_id": "c0f27a05-ee85-44f3-b794-587bd96c2ee9",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T02:18:54.333224+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T02:18:54.333279+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "employee",
+    "hire to retire",
+    "l3_gap_closure",
+    "labor",
+    "lifecycle",
+    "manage",
+    "workforce"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Employee Lifecycle > Manage Workforce Lifecycle > Change Location"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Employee Lifecycle > Manage Workforce Lifecycle > Change Working Hours"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Employee Lifecycle > Manage Workforce Lifecycle > Manage Person Identifiers for External Applications"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Employee Lifecycle > Manage Workforce Lifecycle > Manage Journeys"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Employee Lifecycle > Manage Workforce Records > Manage Records Retention Program"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Employee Lifecycle > Manage Workforce Records > Manage Documents of Record"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Employee Lifecycle > Manage Workforce Records > Manage Seniority Dates"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Employee Lifecycle > Manage Workforce Records > Use the Worker Directory"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Employee Lifecycle > Manage Labor Relations > Manage Labor Unions & Collective Agreements"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Change Employee Location",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee record exists",
+        "User has necessary permissions to update employee location"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to Oracle Fusion Cloud"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Workforce Structures",
+          "navigation_path": "Navigator > Workforce Management > Workforce Structures",
+          "ui_element": "Workforce Structures link",
+          "test_data": "None",
+          "expected_result": "Workforce Structures page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for employee",
+          "navigation_path": "Navigator > Workforce Management > Workforce Structures",
+          "ui_element": "Search box",
+          "test_data": "Employee name or ID",
+          "expected_result": "Employee record found"
+        },
+        {
+          "step_no": 4,
+          "action": "Initiate Change Location process",
+          "navigation_path": "Navigator > Workforce Management > Workforce Structures > Employee record > Actions > Change Location",
+          "ui_element": "Change Location button",
+          "test_data": "None",
+          "expected_result": "Change Location page displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Update employee location",
+          "navigation_path": "Navigator > Workforce Management > Workforce Structures > Employee record > Actions > Change Location",
+          "ui_element": "Location field",
+          "test_data": "New location details",
+          "expected_result": "Location updated successfully"
+        },
+        {
+          "step_no": 6,
+          "action": "Submit change",
+          "navigation_path": "Navigator > Workforce Management > Workforce Structures > Employee record > Actions > Change Location",
+          "ui_element": "Submit button",
+          "test_data": "None",
+          "expected_result": "Change Location process initiated"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify location update",
+          "navigation_path": "Navigator > Workforce Management > Workforce Structures > Employee record > Employment Information",
+          "ui_element": "Location field",
+          "test_data": "None",
+          "expected_result": "Employee location updated successfully"
+        }
+      ],
+      "expected_final_outcome": "Employee location updated successfully and reflected in the system",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Employee Lifecycle > Manage Workforce Lifecycle > Change Location",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Change Location"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Change Employee Working Hours",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee record exists with a valid job assignment",
+        "User has necessary permissions to update employee working hours"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to Oracle Fusion Cloud"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Workforce Structures",
+          "navigation_path": "Navigator > Workforce Structures > Workforce Structures",
+          "ui_element": "Search box",
+          "test_data": "Search for the employee's name or employee number",
+          "expected_result": "Employee record is displayed in the search results"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the employee record",
+          "navigation_path": "Workforce Structures > Employee Name",
+          "ui_element": "Employee details page",
+          "test_data": "Verify the employee's current working hours",
+          "expected_result": "Employee's current working hours are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Initiate change working hours process",
+          "navigation_path": "Workforce Structures > Employee Name > Actions > Change Working Hours",
+          "ui_element": "Change Working Hours dialog box",
+          "test_data": "Enter new working hours details (e.g. new schedule, hours per week)",
+          "expected_result": "Change Working Hours dialog box is displayed with required fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit the change working hours request",
+          "navigation_path": "Workforce Structures > Employee Name > Actions > Change Working Hours",
+          "ui_element": "Submit button",
+          "test_data": "Verify the new working hours details",
+          "expected_result": "Change working hours request is submitted successfully"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the updated working hours",
+          "navigation_path": "Workforce Structures > Employee Name",
+          "ui_element": "Employee details page",
+          "test_data": "Verify the updated working hours",
+          "expected_result": "Employee's working hours are updated successfully"
+        }
+      ],
+      "expected_final_outcome": "Employee's working hours are updated successfully and reflected in their employee record",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Employee Lifecycle > Manage Workforce Lifecycle > Change Working Hours",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Change Working Hours"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Manage Person Identifiers for External Applications",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the necessary role to manage person identifiers",
+        "An employee is already created in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the Oracle Fusion Cloud homepage"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Person Identifiers for External Applications task",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Lifecycle > Manage Person Identifiers for External Applications",
+          "ui_element": "Manage Person Identifiers for External Applications task link",
+          "test_data": "None",
+          "expected_result": "Manage Person Identifiers for External Applications task page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for an existing employee",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Lifecycle > Manage Person Identifiers for External Applications",
+          "ui_element": "Search form",
+          "test_data": "Employee name or person ID",
+          "expected_result": "Search results are displayed with the employee's information"
+        },
+        {
+          "step_no": 4,
+          "action": "Create a new person identifier for the employee",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Lifecycle > Manage Person Identifiers for External Applications",
+          "ui_element": "Create button",
+          "test_data": "Identifier type and value",
+          "expected_result": "New person identifier is created successfully and displayed in the search results"
+        },
+        {
+          "step_no": 5,
+          "action": "Update an existing person identifier for the employee",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Lifecycle > Manage Person Identifiers for External Applications",
+          "ui_element": "Edit button",
+          "test_data": "Updated identifier value",
+          "expected_result": "Person identifier is updated successfully and displayed in the search results"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the person identifier changes",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Lifecycle > Manage Person Identifiers for External Applications",
+          "ui_element": "Search results table",
+          "test_data": "None",
+          "expected_result": "Changes to the person identifier are reflected correctly in the search results"
+        }
+      ],
+      "expected_final_outcome": "The person identifiers for the employee are managed successfully, including creation, update, and verification of the changes",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Employee Lifecycle > Manage Workforce Lifecycle > Manage Person Identifiers for External Applications",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Person Identifiers for External Applications"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Add New Manager to Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee record already exists in the system",
+        "User has necessary permissions to manage workforce lifecycle"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to Oracle Fusion Cloud"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Workforce Lifecycle",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Lifecycle > Manage Workforce Lifecycle",
+          "ui_element": "Manage Workforce Lifecycle link",
+          "test_data": "None",
+          "expected_result": "Manage Workforce Lifecycle page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for Employee",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Lifecycle > Manage Workforce Lifecycle",
+          "ui_element": "Search field",
+          "test_data": "Existing employee name or ID",
+          "expected_result": "Employee record is found and displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Initiate Add or Change Manager Process",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Lifecycle > Manage Workforce Lifecycle > Employee Details",
+          "ui_element": "Actions menu",
+          "test_data": "Select 'Add or Change Manager' from the Actions menu",
+          "expected_result": "Add or Change Manager page is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Add New Manager",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Lifecycle > Manage Workforce Lifecycle > Employee Details > Add or Change Manager",
+          "ui_element": "Add New Manager button",
+          "test_data": "Select new manager from the search results",
+          "expected_result": "New manager is added to the employee's record"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify New Manager",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Lifecycle > Manage Workforce Lifecycle > Employee Details",
+          "ui_element": "Employee's manager field",
+          "test_data": "None",
+          "expected_result": "New manager is displayed as the employee's manager"
+        }
+      ],
+      "expected_final_outcome": "New manager is successfully added to the employee's record and is displayed in the employee's details",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Manage Employee Journey",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee record exists in the system",
+        "User has necessary roles and permissions to manage employee journeys"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to the Oracle Fusion Cloud application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the Oracle Fusion Cloud application"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Workforce Lifecycle page",
+          "navigation_path": "Navigator > Workforce Development > Manage Journeys",
+          "ui_element": "Manage Journeys link",
+          "test_data": "None",
+          "expected_result": "Manage Journeys page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new employee journey",
+          "navigation_path": "Navigator > Workforce Development > Manage Journeys",
+          "ui_element": "Create Journey button",
+          "test_data": "Employee name, journey type, and other relevant details",
+          "expected_result": "New employee journey is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Add a new milestone to the journey",
+          "navigation_path": "Navigator > Workforce Development > Manage Journeys > Journey Details",
+          "ui_element": "Add Milestone button",
+          "test_data": "Milestone type, date, and other relevant details",
+          "expected_result": "New milestone is added to the journey successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Update the journey status",
+          "navigation_path": "Navigator > Workforce Development > Manage Journeys > Journey Details",
+          "ui_element": "Update Status button",
+          "test_data": "New status and other relevant details",
+          "expected_result": "Journey status is updated successfully"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the updated journey details",
+          "navigation_path": "Navigator > Workforce Development > Manage Journeys > Journey Details",
+          "ui_element": "Journey details page",
+          "test_data": "None",
+          "expected_result": "Updated journey details are displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Employee journey is created, updated, and managed successfully, with all relevant details and milestones accurately reflected in the system",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Employee Lifecycle > Manage Workforce Lifecycle > Manage Journeys",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Journeys"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Manage Records Retention Program",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary roles and permissions to manage workforce records",
+        "Existing employee records are available in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the Oracle Fusion Cloud dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Workforce Records",
+          "navigation_path": "Navigator > Workforce Management > Manage Workforce Records",
+          "ui_element": "Manage Workforce Records page",
+          "test_data": "None",
+          "expected_result": "Manage Workforce Records page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for an existing employee record",
+          "navigation_path": "Navigator > Workforce Management > Manage Workforce Records",
+          "ui_element": "Search field",
+          "test_data": "Existing employee name or ID",
+          "expected_result": "Search results display the existing employee record"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the employee record and click on Manage Records Retention Program",
+          "navigation_path": "Navigator > Workforce Management > Manage Workforce Records > Manage Employee",
+          "ui_element": "Manage Records Retention Program button",
+          "test_data": "None",
+          "expected_result": "Manage Records Retention Program page is displayed for the selected employee"
+        },
+        {
+          "step_no": 5,
+          "action": "Update the records retention program details",
+          "navigation_path": "Navigator > Workforce Management > Manage Workforce Records > Manage Employee > Manage Records Retention Program",
+          "ui_element": "Records Retention Program fields",
+          "test_data": "Updated records retention program details",
+          "expected_result": "Records retention program details are updated successfully"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the updated records retention program details",
+          "navigation_path": "Navigator > Workforce Management > Manage Workforce Records > Manage Employee > Manage Records Retention Program",
+          "ui_element": "Records Retention Program fields",
+          "test_data": "None",
+          "expected_result": "Updated records retention program details are displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "The records retention program details for the employee are updated successfully, and the changes are reflected in the system.",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Employee Lifecycle > Manage Workforce Records > Manage Records Retention Program",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Manage Records Retention Program"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Manage Documents of Record",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary roles to access and manage workforce records",
+        "Employee records are already created in the system",
+        "Documents of record are available for upload"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the Oracle Fusion Cloud homepage"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Workforce Records",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Workforce Records",
+          "ui_element": "Manage Workforce Records search page",
+          "test_data": "Employee name or ID",
+          "expected_result": "Manage Workforce Records search page is displayed with employee records"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for an employee",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Workforce Records",
+          "ui_element": "Search field",
+          "test_data": "Employee name or ID",
+          "expected_result": "Employee record is retrieved and displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Access Documents of Record",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Workforce Records > [Employee Name] > Documents of Record",
+          "ui_element": "Documents of Record tab",
+          "test_data": "None",
+          "expected_result": "Documents of Record page is displayed with options to upload or view documents"
+        },
+        {
+          "step_no": 5,
+          "action": "Upload a document of record",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Workforce Records > [Employee Name] > Documents of Record",
+          "ui_element": "Upload Document button",
+          "test_data": "Valid document file",
+          "expected_result": "Document is successfully uploaded and displayed on the Documents of Record page"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify document details",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Workforce Records > [Employee Name] > Documents of Record",
+          "ui_element": "Document details section",
+          "test_data": "None",
+          "expected_result": "Document details such as document type, date uploaded, and file name are correctly displayed"
+        }
+      ],
+      "expected_final_outcome": "A document of record is successfully uploaded and managed for an employee, and the document details are accurately displayed",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Employee Lifecycle > Manage Workforce Records > Manage Documents of Record",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Manage Documents of Record"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Update Employee Seniority Date",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee record exists with a hire date",
+        "User has necessary permissions to update seniority dates"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the Oracle Fusion Cloud homepage"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Workforce Records",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Structures > Manage Workforce Records",
+          "ui_element": "Manage Workforce Records search page",
+          "test_data": "Employee name or person ID",
+          "expected_result": "Search results displaying the employee record"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the employee record",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Structures > Manage Workforce Records",
+          "ui_element": "Search button",
+          "test_data": "Employee name or person ID",
+          "expected_result": "Employee record found and displayed in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Update the seniority date",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Structures > Manage Workforce Records > [Employee Name] > Employment Information",
+          "ui_element": "Seniority Date field",
+          "test_data": "New seniority date (e.g. a date in the past or future)",
+          "expected_result": "Seniority date updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the changes",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Structures > Manage Workforce Records > [Employee Name] > Employment Information",
+          "ui_element": "Save button",
+          "test_data": "None",
+          "expected_result": "Changes saved successfully and a confirmation message displayed"
+        }
+      ],
+      "expected_final_outcome": "The employee's seniority date is updated successfully in the system",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Employee Lifecycle > Manage Workforce Records > Manage Seniority Dates",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Manage Seniority Dates"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Verify Worker Directory Search and View",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary roles and permissions to access Worker Directory",
+        "Sample worker data exists in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to the Oracle Fusion Cloud application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the Oracle Fusion Cloud homepage"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Worker Directory page",
+          "navigation_path": "Navigator > Workforce Management > Worker Directory",
+          "ui_element": "Worker Directory search page",
+          "test_data": "None",
+          "expected_result": "Worker Directory search page is displayed with search criteria fields"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for a worker using the search criteria",
+          "navigation_path": "Navigator > Workforce Management > Worker Directory",
+          "ui_element": "Search button",
+          "test_data": "Valid search criteria (e.g. worker name, employee number)",
+          "expected_result": "Search results are displayed with a list of workers matching the search criteria"
+        },
+        {
+          "step_no": 4,
+          "action": "Select a worker from the search results and view their details",
+          "navigation_path": "Navigator > Workforce Management > Worker Directory",
+          "ui_element": "Worker details page",
+          "test_data": "Select a worker from the search results",
+          "expected_result": "Worker details page is displayed with correct information (e.g. worker name, job title, employment status)"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the worker's employment history and job information",
+          "navigation_path": "Navigator > Workforce Management > Worker Directory > Worker Details > Employment",
+          "ui_element": "Employment history section",
+          "test_data": "None",
+          "expected_result": "Employment history and job information are displayed correctly for the selected worker"
+        }
+      ],
+      "expected_final_outcome": "The Worker Directory search and view functionality works as expected, allowing users to search for workers and view their details, employment history, and job information",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Employee Lifecycle > Manage Workforce Records > Use the Worker Directory",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Use the Worker Directory"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Manage Labor Union",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Setup labor relations and collective agreements configuration",
+        "Ensure necessary security roles are assigned"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the Oracle Fusion Cloud homepage"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Labor Unions and Collective Agreements",
+          "navigation_path": "Navigator > Human Capital Management > Labor Relations > Manage Labor Unions and Collective Agreements",
+          "ui_element": "Labor Unions and Collective Agreements work area",
+          "test_data": "None",
+          "expected_result": "Labor Unions and Collective Agreements work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new labor union",
+          "navigation_path": "Navigator > Human Capital Management > Labor Relations > Manage Labor Unions and Collective Agreements > Create Labor Union",
+          "ui_element": "Create Labor Union dialog box",
+          "test_data": "Union Name: Test Union, Union Type: Company-wide",
+          "expected_result": "Labor union is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Create a new collective agreement",
+          "navigation_path": "Navigator > Human Capital Management > Labor Relations > Manage Labor Unions and Collective Agreements > Create Collective Agreement",
+          "ui_element": "Create Collective Agreement dialog box",
+          "test_data": "Agreement Name: Test Agreement, Start Date: Current date, End Date: Future date",
+          "expected_result": "Collective agreement is created successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Assign the labor union to an employee",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Employees > Employee Information > Employment",
+          "ui_element": "Employment details section",
+          "test_data": "Select the employee and assign the labor union",
+          "expected_result": "Labor union is assigned to the employee successfully"
+        }
+      ],
+      "expected_final_outcome": "A labor union and collective agreement are created and assigned to an employee successfully",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Employee Lifecycle > Manage Labor Relations > Manage Labor Unions & Collective Agreements",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Labor Unions & Collective Agreements"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

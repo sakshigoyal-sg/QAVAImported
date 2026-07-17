@@ -1,0 +1,33 @@
+{
+  "kb_id": "7610d81c-aa72-4f56-8b62-2bb998940e67",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:03.779006+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:03.779006+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oapro",
+    "guide_title": "Implementing Procurement",
+    "chapter_title": "What's the difference between precision, extended precision, and minimum accountable unit for a currency?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/what-s-the-difference-between-precision-extended-precision-and.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapro",
+    "oracle_docs",
+    "procurement"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Implementing Procurement. Chapter: What's the difference between precision, extended precision, and minimum accountable unit for a currency?. Sections: . Precision refers to the number of digits placed\nafter the decimal point used in regular currency transactions. For\nexample, USD would have 2 as the precision value for transactional\namounts, such as $1.00. Extended precision is the number of digits placed\nafter the decimal point and must be greater than or equal to the precision\nvalue. For calculations requiring greater precision, you can enter\nan extended precision value such as 3 or 4. That would result in the\ncurrency appearing as $1.279 or $1.2793. Minimum accountable unit is the smallest denomination\nfor the currency. For example, for USD that would be .01 for a cent. You can set these values for a currency using the Manage Currencies task in the Application\nExtensions functional area in the Setup and Maintenance work area. Note: When setting up currencies, make sure you use the correct precision. Some currencies, for example, the Chilean peso, don\u2019t support precision at all.",
+  "chapter_title": "What's the difference between precision, extended precision, and minimum accountable unit for a currency?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/what-s-the-difference-between-precision-extended-precision-and.html",
+  "guide_title": "Implementing Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

@@ -1,0 +1,998 @@
+{
+  "[25C] Supply Chain Collaboration — AI Agent: Supply Chain Planning Process Advisor": {
+    "tc_name": "[25C] Supply Chain Collaboration — AI Agent: Supply Chain Planning Process Advisor",
+    "module": "Supply Chain Collaboration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Supply Chain Planning Process Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Collaboration",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Supply Chain Collaboration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for AI Agent: Supply Chain Planning Process Advisor",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the AI Agent: Supply Chain Planning Process Advisor process/flow",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The AI Agent: Supply Chain Planning Process Advisor process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Supply Chain Collaboration > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the AI Agent: Supply Chain Planning Process Advisor output and downstream data",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The AI Agent: Supply Chain Planning Process Advisor has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Supply Chain Planning Process Advisor' workflow in Supply Chain Collaboration as per specification."
+  },
+  "[25C] Supply Chain Collaboration — Feature": {
+    "tc_name": "[25C] Supply Chain Collaboration — Feature",
+    "module": "Supply Chain Collaboration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Collaboration",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Supply Chain Collaboration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Feature details are saved correctly",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Supply Chain Collaboration as per specification."
+  },
+  "[25C] Supply Chain Collaboration — Redwood: Comply with French E-Reporting Requirements": {
+    "tc_name": "[25C] Supply Chain Collaboration — Redwood: Comply with French E-Reporting Requirements",
+    "module": "Supply Chain Collaboration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Comply with French E-Reporting Requirements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Collaboration",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Supply Chain Collaboration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to Redwood: Comply with French E-Reporting Requirements",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Redwood: Comply with French E-Reporting Requirements data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Comply with French E-Reporting Requirements' workflow in Supply Chain Collaboration as per specification."
+  },
+  "[25C] Supply Chain Collaboration — Redwood: Define Default Connection and Message Routing Options for B2B Messages": {
+    "tc_name": "[25C] Supply Chain Collaboration — Redwood: Define Default Connection and Message Routing Options for B2B Messages",
+    "module": "Supply Chain Collaboration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Define Default Connection and Message Routing Options for B2B Messages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Collaboration",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Supply Chain Collaboration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Define Default Connection and Message Routing Options for B2B Messages settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Redwood: Define Default Connection and Message Routing Options for B2B Messages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Define Default Connection and Message Routing Options for B2B Messages details are saved correctly",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All entered data is displayed accurately; Redwood: Define Default Connection and Message Routing Options for B2B Messages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Define Default Connection and Message Routing Options for B2B Messages' workflow in Supply Chain Collaboration as per specification."
+  },
+  "[25C] Supply Chain Collaboration — Redwood: Eliminate Account and Site Specific Setup for E-Invoicing": {
+    "tc_name": "[25C] Supply Chain Collaboration — Redwood: Eliminate Account and Site Specific Setup for E-Invoicing",
+    "module": "Supply Chain Collaboration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Eliminate Account and Site Specific Setup for E-Invoicing are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Collaboration",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Supply Chain Collaboration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Eliminate Account and Site Specific Setup for E-Invoicing settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Redwood: Eliminate Account and Site Specific Setup for E-Invoicing configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Eliminate Account and Site Specific Setup for E-Invoicing details are saved correctly",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All entered data is displayed accurately; Redwood: Eliminate Account and Site Specific Setup for E-Invoicing is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Eliminate Account and Site Specific Setup for E-Invoicing' workflow in Supply Chain Collaboration as per specification."
+  },
+  "[25C] Supply Chain Collaboration — Redwood: Eliminate Supplier Setup for Purchasing and Receiving": {
+    "tc_name": "[25C] Supply Chain Collaboration — Redwood: Eliminate Supplier Setup for Purchasing and Receiving",
+    "module": "Supply Chain Collaboration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Eliminate Supplier Setup for Purchasing and Receiving are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Collaboration",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Supply Chain Collaboration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Eliminate Supplier Setup for Purchasing and Receiving settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Redwood: Eliminate Supplier Setup for Purchasing and Receiving configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Eliminate Supplier Setup for Purchasing and Receiving details are saved correctly",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All entered data is displayed accurately; Redwood: Eliminate Supplier Setup for Purchasing and Receiving is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Eliminate Supplier Setup for Purchasing and Receiving' workflow in Supply Chain Collaboration as per specification."
+  },
+  "[25D] Supply Chain Collaboration — Enhanced Collaboration Group Management": {
+    "tc_name": "[25D] Supply Chain Collaboration — Enhanced Collaboration Group Management",
+    "module": "Supply Chain Collaboration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced Collaboration Group Management are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Collaboration",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Supply Chain Collaboration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhanced Collaboration Group Management settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Enhanced Collaboration Group Management configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhanced Collaboration Group Management details are saved correctly",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All entered data is displayed accurately; Enhanced Collaboration Group Management is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Collaboration Group Management' workflow in Supply Chain Collaboration as per specification."
+  },
+  "[25D] Supply Chain Collaboration — Enhanced Group Messaging Experience": {
+    "tc_name": "[25D] Supply Chain Collaboration — Enhanced Group Messaging Experience",
+    "module": "Supply Chain Collaboration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced Group Messaging Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Collaboration",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Supply Chain Collaboration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhanced Group Messaging Experience settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Enhanced Group Messaging Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhanced Group Messaging Experience details are saved correctly",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All entered data is displayed accurately; Enhanced Group Messaging Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Group Messaging Experience' workflow in Supply Chain Collaboration as per specification."
+  },
+  "[25D] Supply Chain Collaboration — Feature": {
+    "tc_name": "[25D] Supply Chain Collaboration — Feature",
+    "module": "Supply Chain Collaboration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Collaboration",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Supply Chain Collaboration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Feature details are saved correctly",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Supply Chain Collaboration as per specification."
+  },
+  "[25D] Supply Chain Collaboration — Initiate Chat with Visible Resources": {
+    "tc_name": "[25D] Supply Chain Collaboration — Initiate Chat with Visible Resources",
+    "module": "Supply Chain Collaboration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Initiate Chat with Visible Resources are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Collaboration",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Supply Chain Collaboration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Initiate Chat with Visible Resources settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Initiate Chat with Visible Resources configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Initiate Chat with Visible Resources details are saved correctly",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All entered data is displayed accurately; Initiate Chat with Visible Resources is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Initiate Chat with Visible Resources' workflow in Supply Chain Collaboration as per specification."
+  },
+  "[25D] Supply Chain Collaboration — Redwood: Publish Data for Demand Collaboration Using a New User Experience": {
+    "tc_name": "[25D] Supply Chain Collaboration — Redwood: Publish Data for Demand Collaboration Using a New User Experience",
+    "module": "Supply Chain Collaboration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Publish Data for Demand Collaboration Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Collaboration",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Supply Chain Collaboration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Publish Data for Demand Collaboration Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Redwood: Publish Data for Demand Collaboration Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Publish Data for Demand Collaboration Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All entered data is displayed accurately; Redwood: Publish Data for Demand Collaboration Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Publish Data for Demand Collaboration Using a New User Experience' workflow in Supply Chain Collaboration as per specification."
+  },
+  "[26B] Supply Chain Collaboration — Message Management in Collaboration": {
+    "tc_name": "[26B] Supply Chain Collaboration — Message Management in Collaboration",
+    "module": "Supply Chain Collaboration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Message Management in Collaboration are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Collaboration",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Supply Chain Collaboration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Message Management in Collaboration settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Message Management in Collaboration configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Message Management in Collaboration details are saved correctly",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All entered data is displayed accurately; Message Management in Collaboration is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Message Management in Collaboration' workflow in Supply Chain Collaboration as per specification."
+  },
+  "[26B] Supply Chain Collaboration — Redwood: Use Oracle Object Storage for Data Extract Scheduled Output": {
+    "tc_name": "[26B] Supply Chain Collaboration — Redwood: Use Oracle Object Storage for Data Extract Scheduled Output",
+    "module": "Supply Chain Collaboration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Use Oracle Object Storage for Data Extract Scheduled Output are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Collaboration",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Supply Chain Collaboration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to Redwood: Use Oracle Object Storage for Data Extract Scheduled Output",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Redwood: Use Oracle Object Storage for Data Extract Scheduled Output data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use Oracle Object Storage for Data Extract Scheduled Output' workflow in Supply Chain Collaboration as per specification."
+  },
+  "[26C] Supply Chain Collaboration — Field Assist AI Agent Support in Oracle Fusion Field Service": {
+    "tc_name": "[26C] Supply Chain Collaboration — Field Assist AI Agent Support in Oracle Fusion Field Service",
+    "module": "Supply Chain Collaboration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Field Assist AI Agent Support in Oracle Fusion Field Service are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Collaboration",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Supply Chain Collaboration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Field Assist AI Agent Support in Oracle Fusion Field Service settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Field Assist AI Agent Support in Oracle Fusion Field Service configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Field Assist AI Agent Support in Oracle Fusion Field Service details are saved correctly",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All entered data is displayed accurately; Field Assist AI Agent Support in Oracle Fusion Field Service is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Field Assist AI Agent Support in Oracle Fusion Field Service' workflow in Supply Chain Collaboration as per specification."
+  },
+  "[26C] Supply Chain Collaboration — Initiating Microsoft Teams Meetings in Collaboration": {
+    "tc_name": "[26C] Supply Chain Collaboration — Initiating Microsoft Teams Meetings in Collaboration",
+    "module": "Supply Chain Collaboration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Initiating Microsoft Teams Meetings in Collaboration are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Collaboration",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Supply Chain Collaboration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Initiating Microsoft Teams Meetings in Collaboration settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The Initiating Microsoft Teams Meetings in Collaboration configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Initiating Microsoft Teams Meetings in Collaboration details are saved correctly",
+        "navigation": "Navigator > Supply Chain Collaboration",
+        "expected_result": "All entered data is displayed accurately; Initiating Microsoft Teams Meetings in Collaboration is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Initiating Microsoft Teams Meetings in Collaboration' workflow in Supply Chain Collaboration as per specification."
+  }
+}

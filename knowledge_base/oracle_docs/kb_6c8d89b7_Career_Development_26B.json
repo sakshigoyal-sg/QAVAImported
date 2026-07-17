@@ -1,0 +1,35 @@
+{
+  "kb_id": "6c8d89b7-c9c6-4dbf-a8f1-89c5d01eb033",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:47:55.794527+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:47:55.794527+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Career Development",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faucd",
+    "guide_title": "Using Career Development",
+    "chapter_title": "Development Goals in the Development Plan",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/development-goals-in-the-development-plan.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "career development",
+    "chapter",
+    "development intents",
+    "faucd",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Career Development: Using Career Development. Chapter: Development Goals in the Development Plan. Sections: Development Intents. You can view both active and inactive development goals in your development plan on your Career Development page. In the Development Plan section, select one of these options to filter the development goals shown. Active Goals : To see only active development goals in your development plan. Inactive Goals : To see only inactive development goals in your development plan. Development Intents Development intents are tags you add to a development goal to define the purpose of the goal for an employee. You can enable the development intents feature through feature choices on the Configure Offerings page in the Setup and Maintenance work area. The role name is displayed as the development intent. The employee can add personal development intents to a goal. These personal intents can be viewed only by the employee.",
+  "chapter_title": "Development Goals in the Development Plan",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/development-goals-in-the-development-plan.html",
+  "guide_title": "Using Career Development",
+  "product": "Career Development",
+  "pillar": "HCM"
+}

@@ -1,0 +1,35 @@
+{
+  "kb_id": "25488a2d-8590-4f3f-8b53-93ab04cd44eb",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:26.021381+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:26.021381+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Absence Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiam",
+    "guide_title": "Implementing Absence Management",
+    "chapter_title": "Formulas for Accrual Plans",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/formulas-for-accrual-plans.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "absence management",
+    "chapter",
+    "faiam",
+    "formulas for accrual plans",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Absence Management: Implementing Absence Management. Chapter: Formulas for Accrual Plans. Sections: Formulas for Accrual Plans. Use the Absence Plan page to apply delivered\naccrual plan rules in the plan. However, if you want to define other\nspecial rules to suit your requirement, you can write your own formulas. Formulas for Accrual Plans The following table lists the aspects of an accrual plan for which you can write a formula and identifies the formula type\nfor each. Rule Description Formula Type to Use Enrollment Start Date when eligible workers are enrolled in the plan.\nIf a worker is already enrolled in an existing accrual plan, you can't\nuse this formula to change the enrollment start date. Global Absence Plan Enrollment Start Enrollment End Date when workers are disenrolled from the plan.\nThis formula works only if there is an eligibility profile associated\nwith the plan. Global Absence Plan Enrollment End Conversion Formula Method to override the default absence plan entry\nduration. Example: You might have a requirement to consider\nonly whole working days in a vacation absence to update the accrual\nbalance. In such cases, you define logic in a formula to convert the\nabsence duration to a value that excludes partial days. Global Absence Plan Duration Anniversary Event Method to determine the employment anniversary date\non which you want the accrual plan to restart. Global Absence Plan Period Anniversary Event Date Accrual Event Method to capture information about events during\na calendar year that affect the accrual band of a worker. Example: An organization has a vacation plan in which\nenrolled workers accrue a certain number of days every year based\non their grade. When the grade of a worker changes in the middle of\nthe calendar year, the organization might want to prorate their total\naccrual balance. You can configure this proration rule using the global\nabsence accrual event formula to capture the dates when such changes\noccur. This formula can't be attached to the plan definition\nat any point. When you create this formula, the formula name needs\nto be the same as the absence plan name. This automatically links\nthe formula to the plan. Global Absence Accrual Event Accrual Vesting A period during which workers accrue time, but can't\nuse it. Global Absence Vesting Accrual Proration Method to calculate the time workers accrue if they\nenroll in the middle of an accrual period. Global Absence Proration Ceiling The maximum time that a worker can accrue. Global Absence Ceiling Ceiling Proration Method to return a multiplying factor to prorate\nthe defined ceiling limit. Global Absence Ceiling Proration Carryover The maximum unused time that a worker can transfer\nto the next accrual term. Global Absence Carryover Carryover Proration Method to return a multiplying factor to prorate\nthe defined carryover amount. Global Absence Carryover Proration Accrual Definition Method to determine the paid time, eligible workers\naccrue over the course of an accrual term. Global Absence Accrual Accrual Formula Range of eligibility criteria that identify how much\npaid time eligible wor",
+  "chapter_title": "Formulas for Accrual Plans",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/formulas-for-accrual-plans.html",
+  "guide_title": "Implementing Absence Management",
+  "product": "Absence Management",
+  "pillar": "HCM"
+}

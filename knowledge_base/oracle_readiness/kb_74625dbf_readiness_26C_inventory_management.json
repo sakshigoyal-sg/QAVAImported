@@ -1,0 +1,286 @@
+{
+  "kb_id": "74625dbf",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:41:57.741865+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Inventory Management",
+    "area": "scm",
+    "feature_count": 41,
+    "module_count": 11
+  },
+  "summary": "Inventory Management 26C What's New: 41 features across 11 modules. 21 require opt-in/setup.",
+  "keywords": [
+    "Inventory Management",
+    "SCM",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Advanced Inventory Management",
+    "Collaboration Messaging",
+    "Cost Management",
+    "Fiscal Document Capture",
+    "Inventory Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Advanced Inventory Management",
+      "module": "Advanced Inventory Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Advanced Inventory Management.",
+      "affected_features": [
+        "AI Agent: Inbound Goods Advisor",
+        "Redwood: Calculate and Adjust LPN Weight and Volume When Packing or Repacking"
+      ],
+      "key_changes": [
+        "AI Agent: Inbound Goods Advisor",
+        "Redwood: Calculate and Adjust LPN Weight and Volume When Packing or Repacking"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Collaboration Messaging",
+      "module": "Collaboration Messaging",
+      "severity": "Low",
+      "severity_justification": "6 features, 6 require opt-in.",
+      "impact_description": "6 new features in Collaboration Messaging.",
+      "affected_features": [
+        "Purge Expired Outbound and Inbound Message Files from the Oracle Content Repository",
+        "Redwood: Manage B2B Certificates",
+        "Redwood: Migrate B2B Location Codes to Customer B2B properties",
+        "Report Sales Order Import Errors",
+        "Streamline the Import and Export of Messaging Setup Data",
+        "Use Message Converter Service for Outbound Flows"
+      ],
+      "key_changes": [
+        "Purge Expired Outbound and Inbound Message Files from the Oracle Content Repository",
+        "Redwood: Manage B2B Certificates",
+        "Redwood: Migrate B2B Location Codes to Customer B2B properties",
+        "Report Sales Order Import Errors",
+        "Streamline the Import and Export of Messaging Setup Data",
+        "Use Message Converter Service for Outbound Flows"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Cost Management",
+      "module": "Cost Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Cost Management.",
+      "affected_features": [
+        "AI Agent: Gross Margin Analyst for Configured Items",
+        "Track Rework Costs Across Standard and Nonstandard Discrete Work Orders"
+      ],
+      "key_changes": [
+        "AI Agent: Gross Margin Analyst for Configured Items",
+        "Track Rework Costs Across Standard and Nonstandard Discrete Work Orders"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Fiscal Document Capture",
+      "module": "Fiscal Document Capture",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Fiscal Document Capture.",
+      "affected_features": [
+        "Capture Fiscal Documents for Intercompany Drop Shipments"
+      ],
+      "key_changes": [
+        "Capture Fiscal Documents for Intercompany Drop Shipments"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Inventory Management",
+      "module": "Inventory Management",
+      "severity": "Low",
+      "severity_justification": "14 features, 5 require opt-in.",
+      "impact_description": "14 new features in Inventory Management.",
+      "affected_features": [
+        "AI Agent: Inventory Label and Document Printing Assistant",
+        "AI Agentic App: Warehouse Operations Workspace - Use Improved Stockout and Outbound Recommendations",
+        "Redwood: Automatically Calculate and Review PAR-Level Values Before Updating Current Values",
+        "Redwood: Scan a Barcode with Item Number, GTIN, MPN, or SPN Without a Barcode Format to Find Items",
+        "Redwood: Use Additional Business Rules - Make Additional Fields Hidden, Read-Only, or Required",
+        "Redwood: Use HCM Rules for Movement Request Approval Rules",
+        "Redwood: Use Time Zone in Cycle Count Sequences",
+        "Publish Inventory On-Hand Balances to an External Execution System Using a File-Based Integration for Reconciliation",
+        "Redwood: Export All Search Results Records on the Item Quantities Page",
+        "Redwood: Manage Policy Profile Assignments Using a Redwood Page"
+      ],
+      "key_changes": [
+        "AI Agent: Inventory Label and Document Printing Assistant",
+        "AI Agentic App: Warehouse Operations Workspace - Use Improved Stockout and Outbound Recommendations",
+        "Redwood: Automatically Calculate and Review PAR-Level Values Before Updating Current Values",
+        "Redwood: Scan a Barcode with Item Number, GTIN, MPN, or SPN Without a Barcode Format to Find Items",
+        "Redwood: Use Additional Business Rules - Make Additional Fields Hidden, Read-Only, or Required",
+        "Redwood: Use HCM Rules for Movement Request Approval Rules",
+        "Redwood: Use Time Zone in Cycle Count Sequences",
+        "Publish Inventory On-Hand Balances to an External Execution System Using a File-Based Integration for Reconciliation",
+        "Redwood: Export All Search Results Records on the Item Quantities Page",
+        "Redwood: Manage Policy Profile Assignments Using a Redwood Page",
+        "Redwood: Manage Policy Profiles Using a Redwood Page",
+        "Redwood: Manage the Default Classification Group Using a Redwood Page",
+        "Redwood: View and Capture Additional Lot Attributes",
+        "Selected Inventory Management Bug Fixes in This Update"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Receipt Accounting",
+      "module": "Receipt Accounting",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Receipt Accounting.",
+      "affected_features": [
+        "Enable Receipt Accounting Periods"
+      ],
+      "key_changes": [
+        "Enable Receipt Accounting Periods"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Receiving",
+      "module": "Receiving",
+      "severity": "Low",
+      "severity_justification": "6 features, 2 require opt-in.",
+      "impact_description": "6 new features in Receiving.",
+      "affected_features": [
+        "AI Agent: Goods Return Assistant",
+        "Redwood: Cancel a Receipt Delivery",
+        "Redwood: Correct Serial Number on a Drop Ship ASN",
+        "Redwood: Use a REST Resource for Receipt Deliveries",
+        "Redwood: Add Lines to an Existing Receipt Using a Mobile Device",
+        "Selected Receiving Bug Fixes in This Update"
+      ],
+      "key_changes": [
+        "AI Agent: Goods Return Assistant",
+        "Redwood: Cancel a Receipt Delivery",
+        "Redwood: Correct Serial Number on a Drop Ship ASN",
+        "Redwood: Use a REST Resource for Receipt Deliveries",
+        "Redwood: Add Lines to an Existing Receipt Using a Mobile Device",
+        "Selected Receiving Bug Fixes in This Update"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "SCM Common Components",
+      "module": "SCM Common Components",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in SCM Common Components.",
+      "affected_features": [
+        "AI Agent - AI Workflow: Inventory Organization Update Assistant"
+      ],
+      "key_changes": [
+        "AI Agent - AI Workflow: Inventory Organization Update Assistant"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Shipping",
+      "module": "Shipping",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Shipping.",
+      "affected_features": [
+        "Redwood: Use Transit Time to Calculate Planned Delivery Date",
+        "Selected Shipping Bug Fixes in This Update"
+      ],
+      "key_changes": [
+        "Redwood: Use Transit Time to Calculate Planned Delivery Date",
+        "Selected Shipping Bug Fixes in This Update"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Supply Chain Financial Orchestration",
+      "module": "Supply Chain Financial Orchestration",
+      "severity": "Low",
+      "severity_justification": "4 features, 2 require opt-in.",
+      "impact_description": "4 new features in Supply Chain Financial Orchestration.",
+      "affected_features": [
+        "AI Agent: Transfer Price Advisor - Calculate Transfer Price for Configured Items",
+        "Configure Customer-Specific Intercompany Pricing Using Price Lists",
+        "Enable Hold Control While Processing Intercompany Events in the Shipment Flow",
+        "Use the Enhanced OTBI Subject Area to Report on Back-to-Back Transfer Orders"
+      ],
+      "key_changes": [
+        "AI Agent: Transfer Price Advisor - Calculate Transfer Price for Configured Items",
+        "Configure Customer-Specific Intercompany Pricing Using Price Lists",
+        "Enable Hold Control While Processing Intercompany Events in the Shipment Flow",
+        "Use the Enhanced OTBI Subject Area to Report on Back-to-Back Transfer Orders"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Create Transfer Orders with Header Level Descriptive Flexfields",
+        "Create Work Orders with Find Numbers for Substituted Components"
+      ],
+      "key_changes": [
+        "Create Transfer Orders with Header Level Descriptive Flexfields",
+        "Create Work Orders with Find Numbers for Substituted Components"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Advanced Inventory Management",
+    "Collaboration Messaging",
+    "Cost Management",
+    "Fiscal Document Capture",
+    "Inventory Management",
+    "Receipt Accounting",
+    "Receiving",
+    "SCM Common Components",
+    "Shipping",
+    "Supply Chain Financial Orchestration",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Advanced Inventory Management changes and run regression tests.",
+    "Review Collaboration Messaging changes and run regression tests.",
+    "Review Cost Management changes and run regression tests.",
+    "Review Fiscal Document Capture changes and run regression tests.",
+    "Review Inventory Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Inventory Management 26C delivers 41 new features and enhancements across 11 functional areas. AI-driven features: 7. Features requiring opt-in or setup: 21.",
+  "ai_capabilities": [
+    "AI Agent: Inbound Goods Advisor",
+    "AI Agent: Gross Margin Analyst for Configured Items",
+    "AI Agent: Inventory Label and Document Printing Assistant",
+    "AI Agentic App: Warehouse Operations Workspace - Use Improved Stockout and Outbound Recommendations",
+    "AI Agent: Goods Return Assistant",
+    "AI Agent - AI Workflow: Inventory Organization Update Assistant",
+    "AI Agent: Transfer Price Advisor - Calculate Transfer Price for Configured Items"
+  ]
+}

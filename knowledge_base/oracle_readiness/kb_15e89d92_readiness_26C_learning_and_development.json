@@ -1,0 +1,192 @@
+{
+  "kb_id": "15e89d92",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:42:01.725235+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Learning and Development",
+    "area": "hcm",
+    "feature_count": 24,
+    "module_count": 7
+  },
+  "summary": "Learning and Development 26C What's New: 24 features across 7 modules. 14 require opt-in/setup.",
+  "keywords": [
+    "Learning and Development",
+    "HCM",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Career Development",
+    "Grow for Me",
+    "Learners",
+    "Learning Experience and Management",
+    "Learning administrators"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Career Development",
+      "module": "Career Development",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Career Development.",
+      "affected_features": [
+        "View Role Match Summary",
+        "Add Development Goals for Employees\u00e2\u0080\u0099 Favorite Career Roles"
+      ],
+      "key_changes": [
+        "View Role Match Summary",
+        "Add Development Goals for Employees\u00e2\u0080\u0099 Favorite Career Roles"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Grow for Me",
+      "module": "Grow for Me",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Grow for Me.",
+      "affected_features": [
+        "Personalized Learning Guidance Using Grow Coach",
+        "View Real-Time Skill Gap Recommendations for Favorite Careers"
+      ],
+      "key_changes": [
+        "Personalized Learning Guidance Using Grow Coach",
+        "View Real-Time Skill Gap Recommendations for Favorite Careers"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Learners",
+      "module": "Learners",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Learners.",
+      "affected_features": [
+        "My Learning and learning catalog calendars for learners",
+        "My Learning training hours"
+      ],
+      "key_changes": [
+        "My Learning and learning catalog calendars for learners",
+        "My Learning training hours"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Learning Experience and Management",
+      "module": "Learning Experience and Management",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Learning Experience and Management.",
+      "affected_features": [
+        "Course Enrollment Primary Action",
+        "Harvard Publishing Spark Collection",
+        "Learning Assignment Assistant with Mass Actions support"
+      ],
+      "key_changes": [
+        "Course Enrollment Primary Action",
+        "Harvard Publishing Spark Collection",
+        "Learning Assignment Assistant with Mass Actions support"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Learning administrators",
+      "module": "Learning administrators",
+      "severity": "High",
+      "severity_justification": "13 features, 7 require opt-in.",
+      "impact_description": "13 new features in Learning administrators.",
+      "affected_features": [
+        "Assignment status change enhancements",
+        "Instructor activity center enhancements",
+        "Introducing agentic courses",
+        "Learning catalog calendar for specialists",
+        "Multiple instructors support for Microsoft Teams events",
+        "Redwood Media Player Updates",
+        "Redwood category and topic management",
+        "Redwood specialization management",
+        "Summary and Description Generator Updates",
+        "Enhancements for events used in courses"
+      ],
+      "key_changes": [
+        "Assignment status change enhancements",
+        "Instructor activity center enhancements",
+        "Introducing agentic courses",
+        "Learning catalog calendar for specialists",
+        "Multiple instructors support for Microsoft Teams events",
+        "Redwood Media Player Updates",
+        "Redwood category and topic management",
+        "Redwood specialization management",
+        "Summary and Description Generator Updates",
+        "Enhancements for events used in courses",
+        "Online Meeting Improvements",
+        "Self-paced learning content knowledge indexing",
+        "Usage details for events, courses, and learning paths"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 7
+    },
+    {
+      "module_name": "Managers",
+      "module": "Managers",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Managers.",
+      "affected_features": [
+        "Learning Catalog Calendar for Managers"
+      ],
+      "key_changes": [
+        "Learning Catalog Calendar for Managers"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Opportunity Marketplace",
+      "module": "Opportunity Marketplace",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Opportunity Marketplace.",
+      "affected_features": [
+        "Control Visibility of Favorite Career Roles"
+      ],
+      "key_changes": [
+        "Control Visibility of Favorite Career Roles"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Career Development",
+    "Grow for Me",
+    "Learners",
+    "Learning Experience and Management",
+    "Learning administrators",
+    "Managers",
+    "Opportunity Marketplace"
+  ],
+  "recommended_actions": [
+    "Review Career Development changes and run regression tests.",
+    "Review Grow for Me changes and run regression tests.",
+    "Review Learners changes and run regression tests.",
+    "Review Learning Experience and Management changes and run regression tests.",
+    "Review Learning administrators changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Learning and Development 26C delivers 24 new features and enhancements across 7 functional areas. AI-driven features: 2. Features requiring opt-in or setup: 14.",
+  "ai_capabilities": [
+    "My Learning training hours",
+    "Usage details for events, courses, and learning paths"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "kb_id": "e1ad5a52-d196-4a9a-a8f6-c540a56c750d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:37:01.114556+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:37:01.114556+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faugl",
+    "guide_title": "Using General Ledger",
+    "chapter_title": "Enter Foreign Currency Journals",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/enter-foreign-currency-journals.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "entering a foreign currency journal",
+    "faugl",
+    "financials",
+    "general ledger",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 General Ledger: Using General Ledger. Chapter: Enter Foreign Currency Journals. Sections: Entering a Foreign Currency Journal. This example demonstrates how to create a journal entry in a foreign currency. Your company, InFusion America, has purchased a new truck from a company located in the United Kingdom. The price is in British pounds (GBP) and your ledger currency is United States dollars (USD). When the cost was booked in purchasing, the freight costs weren't included. You must enter a manual journal entry for the missing freight costs. Follow these steps to enter a manual journal entry\nusing a foreign currency. A currency is classified as foreign if it\nisn't your ledger currency or a reporting currency you're using with\nthe journal or subledger level reporting currency functionality. Entering a Foreign Currency Journal Navigate to the Manage Journals page and select the Create Journal task. Complete the fields, as shown in this table. Field Value Batch Name UK Sales Adjustment Batch Description Freight costs on purchase of a truck Journal Name UK Sales Adjustment Journal Description Freight costs on purchase of a truck Category Adjustment Currency GBP Conversion Rate Type User Conversion Rate 1.59 Debit Account Your purchase account Debit Amount 500 Credit Account Your payables account Credit Amount -500 Click Post . The application saves, completes, and posts\nthe entry. Note: In this example, the conversion rate type of User\nwas selected, which requires you to enter the conversion rate. Other\nconversion rate types are Spot, Corporate, or user-defined. These\nother conversion rate types can automatically enter the conversion\nrate based on the data in the daily rates tables and the conversion\ndate. Select a conversion date within the accounting period that you\ndefined for the journal entry. The conversion date field lets you\nselect other dates to use a different daily rate. The default conversion\ndate is equal to the journal accounting date.",
+  "chapter_title": "Enter Foreign Currency Journals",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/enter-foreign-currency-journals.html",
+  "guide_title": "Using General Ledger",
+  "product": "General Ledger",
+  "pillar": "Financials"
+}

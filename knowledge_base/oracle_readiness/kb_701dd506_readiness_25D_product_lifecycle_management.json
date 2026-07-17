@@ -1,0 +1,107 @@
+{
+  "kb_id": "701dd506",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:46:40.309026+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Product Lifecycle Management",
+    "area": "scm",
+    "feature_count": 20,
+    "module_count": 2
+  },
+  "summary": "Product Lifecycle Management 25D What's New: 20 features across 2 modules. 11 require opt-in/setup.",
+  "keywords": [
+    "Product Lifecycle Management",
+    "SCM",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Product Lifecycle Management",
+    "Quality Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Product Lifecycle Management",
+      "module": "Product Lifecycle Management",
+      "severity": "Low",
+      "severity_justification": "17 features, 9 require opt-in.",
+      "impact_description": "17 new features in Product Lifecycle Management.",
+      "affected_features": [
+        "AI Agent: Component Replacement Assistant",
+        "AI Agent: Product 360 Advisor",
+        "AI Agent: Product Comparison Advisor",
+        "Redwood: Create and Edit Formulas",
+        "Redwood: Secure Workflows Using Access Control Lists",
+        "Redwood: Use Enhanced Access Control Lists for Items",
+        "Redwood: Use Enhanced Workflow Capabilities",
+        "Redwood: Use Predefined Extensible Flexfield Attributes to Maintain Item Product Lines",
+        "Redwood: Use the Enhanced Manufacturer User Interface",
+        "Redwood: Duplicate Items"
+      ],
+      "key_changes": [
+        "AI Agent: Component Replacement Assistant",
+        "AI Agent: Product 360 Advisor",
+        "AI Agent: Product Comparison Advisor",
+        "Redwood: Create and Edit Formulas",
+        "Redwood: Secure Workflows Using Access Control Lists",
+        "Redwood: Use Enhanced Access Control Lists for Items",
+        "Redwood: Use Enhanced Workflow Capabilities",
+        "Redwood: Use Predefined Extensible Flexfield Attributes to Maintain Item Product Lines",
+        "Redwood: Use the Enhanced Manufacturer User Interface",
+        "Redwood: Duplicate Items",
+        "Redwood: Identify Objects More Easily in Product Management Work Area",
+        "Redwood: Manage Item Supplier Associations",
+        "Redwood: Populate Structure Attributes Rapidly and View Full Structure Hierarchy",
+        "Redwood: Undo Structure and AML Redlines",
+        "Redwood: Use the Improved Product Management Search",
+        "Selected Product Management Bug Fixes In This Update",
+        "Utilize Additional Healthcare Attributes and New Synchronization Capabilities"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 9
+    },
+    {
+      "module_name": "Quality Management",
+      "module": "Quality Management",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Quality Management.",
+      "affected_features": [
+        "Redwood: Inspect Received Goods Using Industrial Handheld Devices",
+        "Redwood: Use Electronic Records and Electronic Signatures When Reporting Quality Inspection Results",
+        "Redwood: Use Global Search on the Quality Management Landing Page"
+      ],
+      "key_changes": [
+        "Redwood: Inspect Received Goods Using Industrial Handheld Devices",
+        "Redwood: Use Electronic Records and Electronic Signatures When Reporting Quality Inspection Results",
+        "Redwood: Use Global Search on the Quality Management Landing Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Product Lifecycle Management",
+    "Quality Management"
+  ],
+  "recommended_actions": [
+    "Review Product Lifecycle Management changes and run regression tests.",
+    "Review Quality Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Product Lifecycle Management 25D delivers 20 new features and enhancements across 2 functional areas. AI-driven features: 5. Features requiring opt-in or setup: 11.",
+  "ai_capabilities": [
+    "AI Agent: Component Replacement Assistant",
+    "AI Agent: Product 360 Advisor",
+    "AI Agent: Product Comparison Advisor",
+    "Redwood: Use Predefined Extensible Flexfield Attributes to Maintain Item Product Lines",
+    "Redwood: Undo Structure and AML Redlines"
+  ]
+}

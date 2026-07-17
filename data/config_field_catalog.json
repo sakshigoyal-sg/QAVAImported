@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "description": "Mandatory config fields per Oracle module, used by agent/config_workbook_reviewer.py::validate_completeness() to score a config workbook's completeness. Previously hardcoded as MANDATORY_FIELDS directly in that file.",
+    "source": "NOT sourced from a single verified Oracle document (unlike data/fdd_role_report_catalog.json's Inventory Management entry). These field lists were empirically tuned against real client config workbooks processed by this project — several entries were split or corrected after a real workbook was incorrectly penalized for missing fields it had no reason to contain (see per-module 'note' fields below, transcribed from the original inline code comments). This is a weaker provenance standard than a single verified Oracle FSM/Setup document, but a stronger one than an LLM guess.",
+    "extension_policy": "Do not add a module entry from general/training knowledge alone. New entries must be validated against at least one real config workbook (client upload) before being added, and the workbook's provenance noted in that module's 'note' field. An unverified guess here reproduces the exact false-positive-missing-field bug this catalog was built to fix.",
+    "related": ["data/entity_registry.json", "agent/config_workbook_reviewer.py"]
+  },
+  "modules": {
+    "Procurement": {
+      "fields": ["Business Unit", "Supplier", "Approval Hierarchy", "Matching Policy", "Procurement BU", "Requisitioning BU"],
+      "note": "P2P was one bucket covering both Procurement and Payables config — an AP-only workbook (invoice matching, payment terms) got penalized for missing 'Procurement BU'/'Requisitioning BU', fields it has no reason to contain. Split so each is only judged against its own scope."
+    },
+    "Payables": {
+      "fields": ["Business Unit", "Supplier", "Payment Terms", "Invoice Match Option", "Payment Method"],
+      "note": "Split from the combined P2P bucket — see Procurement note."
+    },
+    "Order Management": {
+      "fields": ["Business Unit", "Customer", "Order Type", "Shipping Rules"],
+      "note": "O2C mixed Order Management config with Receivables/Pricing config — verified empirically: an Order-Management-only workbook was dinged for missing Revenue Category, and vice versa."
+    },
+    "Receivables": {
+      "fields": ["Business Unit", "Customer", "Payment Method", "Price List", "Revenue Category"],
+      "note": "Split from the combined O2C bucket — see Order Management note."
+    },
+    "Core HR": {
+      "fields": ["Business Unit", "Legal Entity", "Grade", "Department", "Location", "Job", "Position"],
+      "note": "HCM mixed Core HR workforce structures with Payroll — a Payroll-only workbook was dinged for missing 5 Core-HR-foundation fields it has no reason to redeclare (set up once, upstream, before payroll config)."
+    },
+    "Payroll": {
+      "fields": ["Business Unit", "Legal Entity", "Payroll"],
+      "note": "Split from the combined HCM bucket — see Core HR note."
+    },
+    "Inventory Management": {
+      "fields": ["Organization", "Subinventory", "UOM", "Costing Method", "Locator", "Picking Rules"],
+      "note": "SCM mixed Inventory Management with Manufacturing — a Manufacturing-only workbook scored 81 with 6 fields missing, all Inventory-specific."
+    },
+    "Manufacturing": {
+      "fields": ["Organization", "Item Category", "Costing Method"],
+      "note": "Split from the combined SCM bucket — see Inventory Management note."
+    },
+    "Cost Accounting": {
+      "fields": [],
+      "note": "Deliberately empty — real workbooks for this area are often authored as structured data tables (cost org mappings) rather than parameter/value rows. Guessing plausible-sounding field names without verifying them against a real workbook shape reproduces the same false-positive bug this catalog exists to fix. Leave empty (no mandatory check fires) until confirmed against a real example."
+    },
+    "Absence Management": {
+      "fields": [],
+      "note": "Same reasoning as Cost Accounting — real workbooks are often absence-plan matrices, not parameter/value rows."
+    },
+    "Finance": {
+      "fields": ["Ledger", "Legal Entity", "Chart of Accounts", "Calendar", "Currency", "Accounting Period", "Journal Source"]
+    },
+    "OIC": {
+      "fields": ["Connection URL", "Authentication", "Endpoint", "Timeout", "Retry Policy", "Error Notification", "Tracking Fields"]
+    },
+    "Security": {
+      "fields": ["Role Name", "Privilege", "Data Security Policy", "Business Unit Access", "Segregation of Duties"]
+    }
+  }
+}

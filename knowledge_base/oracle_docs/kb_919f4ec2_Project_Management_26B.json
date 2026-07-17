@@ -1,0 +1,34 @@
+{
+  "kb_id": "919f4ec2-03ef-4f29-8e80-1f56d40996f8",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:31.750958+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:31.750958+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapfm",
+    "guide_title": "Implementing Project Financial Management and Grants Management",
+    "chapter_title": "How can I associate a business unit with a project unit?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/how-can-i-associate-a-business-unit-with-a-project-unit.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapfm",
+    "oracle_docs",
+    "project management",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Implementing Project Financial Management and Grants Management. Chapter: How can I associate a business unit with a project unit?. Sections: . You can associate a business unit with a project\nunit during the Related Business Units step of the Manage Project\nUnits setup task if the business unit is already configured using\nthe Configure Project Accounting Business Function setup task. If the business unit is not configured, then\nyou can associate a project unit with the business unit on the Project\nUnits tab of the Configure Project Accounting Business Function page.",
+  "chapter_title": "How can I associate a business unit with a project unit?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/how-can-i-associate-a-business-unit-with-a-project-unit.html",
+  "guide_title": "Implementing Project Financial Management and Grants Management",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

@@ -1,0 +1,37 @@
+{
+  "kb_id": "bf5f1074-0de9-48dc-a20b-c88e0d9cc26c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:13.422230+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:13.422230+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "fapfm",
+    "guide_title": "Getting Started with Your Project Management Implementation",
+    "chapter_title": "Create and Manage a Business Unit",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/creating-and-managing-a-business-unit-procedure.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "assign business function to a business unit",
+    "chapter",
+    "creating a business unit",
+    "fapfm",
+    "managing business unit data access for users",
+    "oracle_docs",
+    "project management",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Getting Started with Your Project Management Implementation. Chapter: Create and Manage a Business Unit. Sections: Creating a Business Unit, Assign Business Function to a Business Unit, Managing Business Unit Data Access for Users, Managing Business Unit Set Assignments. A business unit is a unit of an enterprise\nthat performs one or many business functions that can be rolled up\nin a management hierarchy. A business unit can process transactions\non behalf of many legal entities. Verify that the implementation team set up the following\nin Oracle Human Capital Management: Organizations Organization hierarchies Organization classifications Creating a Business Unit Follow these steps to create a business unit: Click Navigator > Setup\nand Maintenance , and search for the Manage Business Unit task. Click the Manage Business Unit link. On the Manage Business Units page,\nclick the Create icon. In the Name field, enter the name\nfor the business unit. In the Default Set field, select\na reference data set code. Note: Click Create on the list to create a new reference data set. Click Save and Close . Assign Business Function to a Business Unit Follow these steps to assign business functions to\na business unit: Click Navigator > Setup\nand Maintenance , and search for the Assign Business Unit Business Function task. Click the Assign Business Unit Business Function link. Enable the Billing and Revenue\nManagement, Customer Contract Management, Expense Management, Payables\nInvoicing, and Project Accounting business unit functions. In the Select and Add: Business\nUnit page, search and select your business unit and click Save . The Assign Business Functions page\nopens. In the Financial Reporting section,\nenter primary ledger and default legal entity details. Enable the Billing and Revenue\nManagement, Customer Contract Management, Expense Management, Payables\nInvoicing, and Project Accounting business unit functions. Click Save and Close . The enabled business functions are now\nassigned to your business unit. Managing Business Unit Data Access for Users Follow these steps to manage business unit data access\nfor users. Click Navigator > Setup\nand Maintenance , and search for the Manage Business Unit Data Access for Users task. Click the Manage Business Unit Data Access for Users link. Select the Users without Data Access\noption. In the Search Results section,\nclick the Create icon. Select\nuser name , role, security context and security context value. Click Save and Close . To search for Users with data access,\nselect Users with Data Access option. Select User name and role in the\nsearch region. Click Search . Note: To create a saved search click Save... In the Create Saved Search Window, type a name\nfor your search. You can also enable Set\nas Default to set the saved search as default and Run automatically to run the search automatically\nlater. You can get these values from Saved\nSearch list later. Click Save and Close . Click Done . Managing Business Unit Set Assignments Follow these steps to manage business unit set assignments: Click Navigator > Setup\nand Maintenance , and search for the Manage Business Unit Set Assignment task. Click the Manage Business Unit Set Assignment link. On the Manage Set Assignments page,\nchange the assi",
+  "chapter_title": "Create and Manage a Business Unit",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/creating-and-managing-a-business-unit-procedure.html",
+  "guide_title": "Getting Started with Your Project Management Implementation",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

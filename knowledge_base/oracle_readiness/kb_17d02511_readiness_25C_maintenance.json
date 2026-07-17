@@ -1,0 +1,137 @@
+{
+  "kb_id": "17d02511",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:46:37.051875+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Maintenance",
+    "area": "scm",
+    "feature_count": 22,
+    "module_count": 3
+  },
+  "summary": "Maintenance 25C What's New: 22 features across 3 modules. 12 require opt-in/setup.",
+  "keywords": [
+    "Maintenance",
+    "SCM",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Maintenance",
+    "Service Logistics"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Maintenance",
+      "module": "Maintenance",
+      "severity": "High",
+      "severity_justification": "11 features, 5 require opt-in.",
+      "impact_description": "11 new features in Maintenance.",
+      "affected_features": [
+        "AI Agent: Maintenance Advisor",
+        "Capital Project Automatic Asset Generation for Expense and Inventory Destination Costs",
+        "Monitor Equipment Condition Using Tracked Sensor Values",
+        "Redwood: Enable My Maintenance Work by Organization",
+        "Redwood: Use Direct Work Order Procurement in Maintenance Supervision",
+        "Redwood: Capture and Report Additional Details for Operation Resources and Material Transactions in My Maintenance Work",
+        "Redwood: Default Supply Subinventory and Locator Based on Item During Material Transactions in My Maintenance Work",
+        "Redwood: Manage Asset Failure Information in Maintenance Supervision",
+        "Redwood: Manage Work Orders Created with Outside Processing Supplier Operations",
+        "Redwood: Manage Work Orders That Have A Project And Task"
+      ],
+      "key_changes": [
+        "AI Agent: Maintenance Advisor",
+        "Capital Project Automatic Asset Generation for Expense and Inventory Destination Costs",
+        "Monitor Equipment Condition Using Tracked Sensor Values",
+        "Redwood: Enable My Maintenance Work by Organization",
+        "Redwood: Use Direct Work Order Procurement in Maintenance Supervision",
+        "Redwood: Capture and Report Additional Details for Operation Resources and Material Transactions in My Maintenance Work",
+        "Redwood: Default Supply Subinventory and Locator Based on Item During Material Transactions in My Maintenance Work",
+        "Redwood: Manage Asset Failure Information in Maintenance Supervision",
+        "Redwood: Manage Work Orders Created with Outside Processing Supplier Operations",
+        "Redwood: Manage Work Orders That Have A Project And Task",
+        "Redwood: Review Service History in Maintenance Supervision"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Service Logistics",
+      "module": "Service Logistics",
+      "severity": "Low",
+      "severity_justification": "10 features, 7 require opt-in.",
+      "impact_description": "10 new features in Service Logistics.",
+      "affected_features": [
+        "Account for Service Costs",
+        "Depot repair RMA List and Detail View in DCS Portal",
+        "Redwood: Create Charges Based on Estimate",
+        "Redwood: Receive Transfer Orders and Purchase Orders in Field Service Cloud that are Created in Service Logistics",
+        "Redwood: Search for Item by Description in Service Logistics UIs",
+        "Redwood: Service Logistics Landing Page Enhancements",
+        "Transition from SOAP to REST for Order Management Integration",
+        "Redwood: Default Bill-to Information from Service Request and Work Order for Service Charges",
+        "Redwood: Support Purchase of Third-Party Services and Material",
+        "Redwood: Use Generative AI for Service Estimates"
+      ],
+      "key_changes": [
+        "Account for Service Costs",
+        "Depot repair RMA List and Detail View in DCS Portal",
+        "Redwood: Create Charges Based on Estimate",
+        "Redwood: Receive Transfer Orders and Purchase Orders in Field Service Cloud that are Created in Service Logistics",
+        "Redwood: Search for Item by Description in Service Logistics UIs",
+        "Redwood: Service Logistics Landing Page Enhancements",
+        "Transition from SOAP to REST for Order Management Integration",
+        "Redwood: Default Bill-to Information from Service Request and Work Order for Service Charges",
+        "Redwood: Support Purchase of Third-Party Services and Material",
+        "Redwood: Use Generative AI for Service Estimates"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 7
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Maintenance",
+    "Service Logistics"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Maintenance changes and run regression tests.",
+    "Review Service Logistics changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Maintenance 25C delivers 22 new features and enhancements across 3 functional areas. AI-driven features: 9. Features requiring opt-in or setup: 12.",
+  "ai_capabilities": [
+    "AI Agent: Maintenance Advisor",
+    "Redwood: Enable My Maintenance Work by Organization",
+    "Redwood: Use Direct Work Order Procurement in Maintenance Supervision",
+    "Redwood: Capture and Report Additional Details for Operation Resources and Material Transactions in My Maintenance Work",
+    "Redwood: Default Supply Subinventory and Locator Based on Item During Material Transactions in My Maintenance Work",
+    "Redwood: Manage Asset Failure Information in Maintenance Supervision",
+    "Redwood: Review Service History in Maintenance Supervision",
+    "Depot repair RMA List and Detail View in DCS Portal",
+    "Redwood: Use Generative AI for Service Estimates"
+  ]
+}

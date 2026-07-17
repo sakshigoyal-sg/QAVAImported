@@ -1,0 +1,34 @@
+{
+  "kb_id": "09620731-d4fb-4c8a-8a4f-d145590d96b5",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:48:34.065226+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:48:34.065226+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Skills",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faudy",
+    "guide_title": "Using Dynamic Skills",
+    "chapter_title": "Understanding Team Skills Center",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faudy/understanding-team-skills-center.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faudy",
+    "hcm",
+    "oracle_docs",
+    "skills"
+  ],
+  "content": "Oracle HCM \u2014 Skills: Using Dynamic Skills. Chapter: Understanding Team Skills Center. Sections: . As a manager and a leader of your organization, you can assess your team\u2019s skill strength and skill gaps through the Team Skills Center dashboard. The Team Skills Center for managers: Presents statistics to managers to assess their organization\u2019s skill strength on an ongoing basis, across roles, skills, and teams. Enables managers to assign specific skills to develop using the Oracle HCM Skills Advisor, to develop the skill set of their team. Is accessible on the manager\u2019s device of choice, including desktop and mobile. The progress across role, core, and other skills are displayed in the following views: Team skills summary You can view an executive summary of your team\u2019s skill development progress based on their role requirements and your organizational objectives. The statistics available to you're: Employee view showing skill strength across your team members Skill view showing skill spread across your team members Skill detail, when you view a specific skill, showing the strength of your team members with that specific skill You can also switch over to view the dashboards of any manager reporting into you through a primary assignment. To access your Team Skills Center use the Quick Action available in My Team .",
+  "chapter_title": "Understanding Team Skills Center",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faudy/understanding-team-skills-center.html",
+  "guide_title": "Using Dynamic Skills",
+  "product": "Skills",
+  "pillar": "HCM"
+}

@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_fb5869e2_Sales_Force_Automation_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.649114",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.649114",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "Sales Force Automation",
+    "pillar": "CX",
+    "oracle_release": "26B",
+    "process_name": "Sales Force Automation Core Workflows",
+    "source_filename": "kb_fb5869e2_Sales_Force_Automation_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "Sales Force Automation",
+    "pillar": "CX"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Opportunity with Valid Data — Sales Force Automation",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sales Force Automation access role",
+        "Required configuration for Opportunity is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Sales Force Automation",
+          "navigation_path": "Navigator > Sales > Opportunities",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Sales Force Automation landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create Opportunity or equivalent action",
+          "navigation_path": "Navigator > Sales > Opportunities > Create Opportunity",
+          "ui_element": "Create Opportunity button / Add icon",
+          "test_data": "",
+          "expected_result": "Create Opportunity form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including Account and save",
+          "navigation_path": "Navigator > Sales > Opportunities > Create Opportunity",
+          "ui_element": "Account field, required fields, Save button",
+          "test_data": "Opportunity Name: TechCorp ERP Expansion Q3 2026, Account: TechCorp International, Stage: Proposal, Amount: 750000 USD, Close Date: 2026-09-30, Win Probability: 65%",
+          "expected_result": "Opportunity is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm Opportunity and verify success status",
+          "navigation_path": "Navigator > Sales > Opportunities",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "Opportunity status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "Opportunity is successfully created and submitted in Sales Force Automation. Status reflects successful processing and record is visible in the Sales Force Automation list view."
+    },
+    {
+      "tc_name": "Submit Opportunity Without Required Account — Sales Force Automation",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sales Force Automation access role",
+        "Sales Force Automation is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Sales Force Automation",
+          "navigation_path": "Navigator > Sales > Opportunities",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Sales Force Automation landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Opportunity form",
+          "navigation_path": "Navigator > Sales > Opportunities > Create Opportunity",
+          "ui_element": "Create Opportunity button",
+          "test_data": "",
+          "expected_result": "Create Opportunity form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave Account field blank and attempt to save",
+          "navigation_path": "Navigator > Sales > Opportunities > Create Opportunity",
+          "ui_element": "Account field (left empty), Save button",
+          "test_data": "Account: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > Sales > Opportunities > Create Opportunity",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'Account is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of Opportunity without the required Account. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Progress Opportunity to Closed Won with Close Date in the Past — Sales Force Automation",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has Sales Force Automation access role",
+        "Sales Force Automation is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Sales Force Automation",
+          "navigation_path": "Navigator > Sales > Opportunities",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Sales Force Automation landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Opportunity form",
+          "navigation_path": "Navigator > Sales > Opportunities > Create Opportunity",
+          "ui_element": "Create Opportunity button",
+          "test_data": "",
+          "expected_result": "Create Opportunity form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > Sales > Opportunities > Create Opportunity",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "Opportunity: STALE_DEAL_001, Stage: Closed Won, Close Date: 2026-03-31 (past), Amount: 200000, Expected: Past date warning or restriction",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > Sales > Opportunities > Create Opportunity",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Opportunity gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}

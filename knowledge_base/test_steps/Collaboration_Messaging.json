@@ -1,0 +1,1203 @@
+{
+  "[25C] Collaboration Messaging — AI Agent: B2B Message Processor": {
+    "tc_name": "[25C] Collaboration Messaging — AI Agent: B2B Message Processor",
+    "module": "Collaboration Messaging",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: B2B Message Processor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Collaboration Messaging",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Collaboration Messaging page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for AI Agent: B2B Message Processor",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the AI Agent: B2B Message Processor process/flow",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The AI Agent: B2B Message Processor process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Collaboration Messaging > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the AI Agent: B2B Message Processor output and downstream data",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The AI Agent: B2B Message Processor has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: B2B Message Processor' workflow in Collaboration Messaging as per specification."
+  },
+  "[25C] Collaboration Messaging — Selected Collaboration Messaging Framework Bug Fixes in This Update": {
+    "tc_name": "[25C] Collaboration Messaging — Selected Collaboration Messaging Framework Bug Fixes in This Update",
+    "module": "Collaboration Messaging",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Selected Collaboration Messaging Framework Bug Fixes in This Update are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Collaboration Messaging",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Collaboration Messaging page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Selected Collaboration Messaging Framework Bug Fixes in This Update field with the new value: Test Record 26B",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Selected Collaboration Messaging Framework Bug Fixes in This Update is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Selected Collaboration Messaging Framework Bug Fixes in This Update' workflow in Collaboration Messaging as per specification."
+  },
+  "[25D] Collaboration Messaging — AI Agent: B2B Message Converter": {
+    "tc_name": "[25D] Collaboration Messaging — AI Agent: B2B Message Converter",
+    "module": "Collaboration Messaging",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: B2B Message Converter are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Collaboration Messaging",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Collaboration Messaging page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: B2B Message Converter settings as per 26B specifications",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The AI Agent: B2B Message Converter configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: B2B Message Converter details are saved correctly",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All entered data is displayed accurately; AI Agent: B2B Message Converter is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: B2B Message Converter' workflow in Collaboration Messaging as per specification."
+  },
+  "[25D] Collaboration Messaging — Include User-Defined Shipment Attributes in Outbound Shipment Notification Messages Using a REST Resource": {
+    "tc_name": "[25D] Collaboration Messaging — Include User-Defined Shipment Attributes in Outbound Shipment Notification Messages Using a REST Resource",
+    "module": "Collaboration Messaging",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Include User-Defined Shipment Attributes in Outbound Shipment Notification Messages Using a REST Resource are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Collaboration Messaging",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Collaboration Messaging page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the source document (PO/Order) to Ship",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Source document is found with eligible lines"
+      },
+      {
+        "step_no": 4,
+        "action": "Select the lines and click 'Ship'",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Ship page opens showing the eligible lines"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required details: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All details are entered without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Review the Include User-Defined Shipment Attributes in Outbound Shipment Notification Messages Using a REST Resource settings and click 'Confirm' or 'Submit'",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Success message: 'Ship completed successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify inventory/fulfillment balances are updated",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Quantities and statuses are updated correctly; Include User-Defined Shipment Attributes in Outbound Shipment Notification Messages Using a REST Resource is reflected"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Include User-Defined Shipment Attributes in Outbound Shipment Notification Messages Using a REST Resource' workflow in Collaboration Messaging as per specification."
+  },
+  "[25D] Collaboration Messaging — Redwood: Manage B2B Message History Using a Redwood Page": {
+    "tc_name": "[25D] Collaboration Messaging — Redwood: Manage B2B Message History Using a Redwood Page",
+    "module": "Collaboration Messaging",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Manage B2B Message History Using a Redwood Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Collaboration Messaging",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Collaboration Messaging page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage B2B Message History Using a Redwood Page settings as per 26B specifications",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Redwood: Manage B2B Message History Using a Redwood Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Manage B2B Message History Using a Redwood Page details are saved correctly",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage B2B Message History Using a Redwood Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage B2B Message History Using a Redwood Page' workflow in Collaboration Messaging as per specification."
+  },
+  "[25D] Collaboration Messaging — Redwood: Set Up Brazil Tax Authority Messaging Using a Redwood Page": {
+    "tc_name": "[25D] Collaboration Messaging — Redwood: Set Up Brazil Tax Authority Messaging Using a Redwood Page",
+    "module": "Collaboration Messaging",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Set Up Brazil Tax Authority Messaging Using a Redwood Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Collaboration Messaging",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Collaboration Messaging page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Set Up Brazil Tax Authority Messaging Using a Redwood Page settings as per 26B specifications",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Redwood: Set Up Brazil Tax Authority Messaging Using a Redwood Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Set Up Brazil Tax Authority Messaging Using a Redwood Page details are saved correctly",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All entered data is displayed accurately; Redwood: Set Up Brazil Tax Authority Messaging Using a Redwood Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Set Up Brazil Tax Authority Messaging Using a Redwood Page' workflow in Collaboration Messaging as per specification."
+  },
+  "[26A] Collaboration Messaging — AI Agent: B2B Message Processor - Analyze Additional Document Types": {
+    "tc_name": "[26A] Collaboration Messaging — AI Agent: B2B Message Processor - Analyze Additional Document Types",
+    "module": "Collaboration Messaging",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: B2B Message Processor - Analyze Additional Document Types are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Collaboration Messaging",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Collaboration Messaging page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for AI Agent: B2B Message Processor - Analyze Additional Document Types",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the AI Agent: B2B Message Processor - Analyze Additional Document Types process/flow",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The AI Agent: B2B Message Processor - Analyze Additional Document Types process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Collaboration Messaging > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the AI Agent: B2B Message Processor - Analyze Additional Document Types output and downstream data",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The AI Agent: B2B Message Processor - Analyze Additional Document Types has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: B2B Message Processor - Analyze Additional Document Types' workflow in Collaboration Messaging as per specification."
+  },
+  "[26A] Collaboration Messaging — Manage B2B Cross-References": {
+    "tc_name": "[26A] Collaboration Messaging — Manage B2B Cross-References",
+    "module": "Collaboration Messaging",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Manage B2B Cross-References are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Collaboration Messaging",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Collaboration Messaging page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Manage B2B Cross-References settings as per 26B specifications",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Manage B2B Cross-References configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Manage B2B Cross-References details are saved correctly",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All entered data is displayed accurately; Manage B2B Cross-References is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Manage B2B Cross-References' workflow in Collaboration Messaging as per specification."
+  },
+  "[26A] Collaboration Messaging — Redwood: Eliminate Customer Setup for Order to Cash Messaging": {
+    "tc_name": "[26A] Collaboration Messaging — Redwood: Eliminate Customer Setup for Order to Cash Messaging",
+    "module": "Collaboration Messaging",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Eliminate Customer Setup for Order to Cash Messaging are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Collaboration Messaging",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Collaboration Messaging page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Eliminate Customer Setup for Order to Cash Messaging settings as per 26B specifications",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Redwood: Eliminate Customer Setup for Order to Cash Messaging configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Eliminate Customer Setup for Order to Cash Messaging details are saved correctly",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All entered data is displayed accurately; Redwood: Eliminate Customer Setup for Order to Cash Messaging is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Eliminate Customer Setup for Order to Cash Messaging' workflow in Collaboration Messaging as per specification."
+  },
+  "[26A] Collaboration Messaging — Redwood: Use a Redesigned Collaboration Messaging Landing Page": {
+    "tc_name": "[26A] Collaboration Messaging — Redwood: Use a Redesigned Collaboration Messaging Landing Page",
+    "module": "Collaboration Messaging",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Use a Redesigned Collaboration Messaging Landing Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Collaboration Messaging",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Collaboration Messaging page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Use a Redesigned Collaboration Messaging Landing Page settings as per 26B specifications",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Redwood: Use a Redesigned Collaboration Messaging Landing Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Use a Redesigned Collaboration Messaging Landing Page details are saved correctly",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All entered data is displayed accurately; Redwood: Use a Redesigned Collaboration Messaging Landing Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use a Redesigned Collaboration Messaging Landing Page' workflow in Collaboration Messaging as per specification."
+  },
+  "[26B] Collaboration Messaging — AI Agent: B2B Message Converter - Enrich Workflow Features Along with Upload and Download Capabilities": {
+    "tc_name": "[26B] Collaboration Messaging — AI Agent: B2B Message Converter - Enrich Workflow Features Along with Upload and Download Capabilities",
+    "module": "Collaboration Messaging",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: B2B Message Converter - Enrich Workflow Features Along with Upload and Download Capabilities are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Collaboration Messaging",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Collaboration Messaging page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to AI Agent: B2B Message Converter - Enrich Workflow Features Along with Upload and Download Capabilities",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify AI Agent: B2B Message Converter - Enrich Workflow Features Along with Upload and Download Capabilities data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: B2B Message Converter - Enrich Workflow Features Along with Upload and Download Capabilities' workflow in Collaboration Messaging as per specification."
+  },
+  "[26B] Collaboration Messaging — Redwood: Configure Collaboration Messaging": {
+    "tc_name": "[26B] Collaboration Messaging — Redwood: Configure Collaboration Messaging",
+    "module": "Collaboration Messaging",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Configure Collaboration Messaging are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Collaboration Messaging",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Collaboration Messaging page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Configure Collaboration Messaging settings as per 26B specifications",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Redwood: Configure Collaboration Messaging configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Configure Collaboration Messaging details are saved correctly",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All entered data is displayed accurately; Redwood: Configure Collaboration Messaging is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Configure Collaboration Messaging' workflow in Collaboration Messaging as per specification."
+  },
+  "[26B] Collaboration Messaging — Redwood: Define Processing Rules for B2B Messages": {
+    "tc_name": "[26B] Collaboration Messaging — Redwood: Define Processing Rules for B2B Messages",
+    "module": "Collaboration Messaging",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Define Processing Rules for B2B Messages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Collaboration Messaging",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Collaboration Messaging page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Redwood: Define Processing Rules for B2B Messages",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Redwood: Define Processing Rules for B2B Messages process/flow",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Redwood: Define Processing Rules for B2B Messages process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Collaboration Messaging > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Redwood: Define Processing Rules for B2B Messages output and downstream data",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Redwood: Define Processing Rules for B2B Messages has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Define Processing Rules for B2B Messages' workflow in Collaboration Messaging as per specification."
+  },
+  "[26B] Collaboration Messaging — Redwood: Override Inbound Message Definitions": {
+    "tc_name": "[26B] Collaboration Messaging — Redwood: Override Inbound Message Definitions",
+    "module": "Collaboration Messaging",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Override Inbound Message Definitions are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Collaboration Messaging",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Collaboration Messaging page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Override Inbound Message Definitions settings as per 26B specifications",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Redwood: Override Inbound Message Definitions configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Override Inbound Message Definitions details are saved correctly",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All entered data is displayed accurately; Redwood: Override Inbound Message Definitions is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Override Inbound Message Definitions' workflow in Collaboration Messaging as per specification."
+  },
+  "[26C] Collaboration Messaging — Purge Expired Outbound and Inbound Message Files from the Oracle Content Repository": {
+    "tc_name": "[26C] Collaboration Messaging — Purge Expired Outbound and Inbound Message Files from the Oracle Content Repository",
+    "module": "Collaboration Messaging",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Purge Expired Outbound and Inbound Message Files from the Oracle Content Repository are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Collaboration Messaging",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Collaboration Messaging page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Purge Expired Outbound and Inbound Message Files from the Oracle Content Repository settings as per 26B specifications",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Purge Expired Outbound and Inbound Message Files from the Oracle Content Repository configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Purge Expired Outbound and Inbound Message Files from the Oracle Content Repository details are saved correctly",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All entered data is displayed accurately; Purge Expired Outbound and Inbound Message Files from the Oracle Content Repository is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Purge Expired Outbound and Inbound Message Files from the Oracle Content Repository' workflow in Collaboration Messaging as per specification."
+  },
+  "[26C] Collaboration Messaging — Redwood: Manage B2B Certificates": {
+    "tc_name": "[26C] Collaboration Messaging — Redwood: Manage B2B Certificates",
+    "module": "Collaboration Messaging",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Manage B2B Certificates are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Collaboration Messaging",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Collaboration Messaging page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage B2B Certificates settings as per 26B specifications",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Redwood: Manage B2B Certificates configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Manage B2B Certificates details are saved correctly",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage B2B Certificates is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage B2B Certificates' workflow in Collaboration Messaging as per specification."
+  },
+  "[26C] Collaboration Messaging — Redwood: Migrate B2B Location Codes to Customer B2B properties": {
+    "tc_name": "[26C] Collaboration Messaging — Redwood: Migrate B2B Location Codes to Customer B2B properties",
+    "module": "Collaboration Messaging",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Migrate B2B Location Codes to Customer B2B properties are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Collaboration Messaging",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Collaboration Messaging page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Migrate B2B Location Codes to Customer B2B properties settings as per 26B specifications",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The Redwood: Migrate B2B Location Codes to Customer B2B properties configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Migrate B2B Location Codes to Customer B2B properties details are saved correctly",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "All entered data is displayed accurately; Redwood: Migrate B2B Location Codes to Customer B2B properties is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Migrate B2B Location Codes to Customer B2B properties' workflow in Collaboration Messaging as per specification."
+  },
+  "[26C] Collaboration Messaging — Report Sales Order Import Errors": {
+    "tc_name": "[26C] Collaboration Messaging — Report Sales Order Import Errors",
+    "module": "Collaboration Messaging",
+    "release": "26B",
+    "scenario_type": "negative",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Test data prepared with intentionally invalid values for record export",
+      "Understand Oracle Fusion 26B validation rules for the feature under test"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Login successful; Oracle Fusion home page loads"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Navigator > Collaboration Messaging",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "The page opens showing record list"
+      },
+      {
+        "step_no": 3,
+        "action": "Attempt to export a record related to Report Sales Order Import Errors with invalid or missing data",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "System accepts the navigation to the create/edit form"
+      },
+      {
+        "step_no": 4,
+        "action": "Intentionally leave a mandatory field blank OR enter an invalid value (e.g., text in a numeric field, past date, duplicate record)",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Field remains blank or shows the invalid value"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Save' or 'Submit'",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "System displays a validation error message — the {obj} is NOT saved"
+      },
+      {
+        "step_no": 6,
+        "action": "Note the exact error message displayed",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "Error message is clear, specific to the Report Sales Order Import Errors violation, and provides guidance to correct"
+      },
+      {
+        "step_no": 7,
+        "action": "Correct the data with valid values and resubmit",
+        "navigation": "Navigator > Collaboration Messaging",
+        "expected_result": "With valid data, the record is saved successfully — confirming the validation is working correctly"
+      }
+    ],
+    "test_data": {
+      "Name": "INVALID_VALUE_FOR_TEST",
+      "Status": "Active",
+      "Effective Date": "01/01/2026",
+      "Test Note": "Use INVALID values to trigger validation error for Report Sales Order Import Errors"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Report Sales Order Import Errors' validation error in Collaboration Messaging as per specification."
+  }
+}

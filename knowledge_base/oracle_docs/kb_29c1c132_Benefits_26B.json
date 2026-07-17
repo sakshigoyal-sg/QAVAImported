@@ -1,0 +1,37 @@
+{
+  "kb_id": "29c1c132-6e6f-4203-9f16-e1552c967697",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:31.956140+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:31.956140+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Benefits",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "facmb",
+    "guide_title": "Using Benefits",
+    "chapter_title": "Overview of Using Benefits",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/overview-of-using-benefits.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "benefits",
+    "chapter",
+    "facmb",
+    "hcm",
+    "maintain benefits enrollments",
+    "manage benefit plans, programs, and events",
+    "oracle_docs",
+    "reports"
+  ],
+  "content": "Oracle HCM \u2014 Benefits: Using Benefits. Chapter: Overview of Using Benefits. Sections: Manage Benefit Plans, Programs, and Events, Maintain Benefits Enrollments, Reports, Elect Benefits. This overview outlines the activities throughout\nthe benefits cycle, from maintaining benefits enrollment information\nfor your employees to running processes and reports. The Manage Benefits business process contains the\nfollowing activities: Manage Benefit Plans, Programs,\nand Events Maintain Benefits Enrollments Elect Benefits The following table provides the main work areas\nto use for these activities: Activity Work Areas Manage Benefit Plans, Programs, and Events Plan Configuration Maintain Benefits Enrollments Enrollment Evaluation and Reporting Reports and Analytics Elect Benefits Me, Benefits Manage Benefit Plans, Programs, and Events Update configurations of benefits objects,\nincluding: Eligibility Life events Plans and programs Rates and coverages Flex credits You can also configure display of information in\nthe self service enrollment guided process, and export and import\nplan configurations. Maintain Benefits Enrollments Coordinate and manage day-to-day benefits\nenrollment activities for participants in a central location. Run\nprocesses to manage enrollments for multiple employees. Administer\ncertification requirements and designation requirements that enrollments\ngenerate. Reports View reports based on enrollments and other\ntransactions, including: Person enrollment summary Person enrollment kit Person enrollment results Pending action items Life event reports The Creating and Editing Analytics and Reports guide\nexplains how you can edit or create reports for your own purposes. Elect Benefits Participants can: Change benefit elections View pending action items Update contacts Update beneficiary organizations View and print a summary report",
+  "chapter_title": "Overview of Using Benefits",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/overview-of-using-benefits.html",
+  "guide_title": "Using Benefits",
+  "product": "Benefits",
+  "pillar": "HCM"
+}

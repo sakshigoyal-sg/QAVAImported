@@ -1,0 +1,36 @@
+{
+  "kb_id": "d37dd91f-8215-4625-b0b1-4baae0ed392c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:01.850615+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:01.850615+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Help Desk",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "farhd",
+    "guide_title": "Implementing Help Desk",
+    "chapter_title": "How do I enable Elastic Search for the Help Desk object?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/enable-elastic-search.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "enable elastic search",
+    "enable group by (optional)",
+    "farhd",
+    "help desk",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Help Desk: Implementing Help Desk. Chapter: How do I enable Elastic Search for the Help Desk object?. Sections: Enable Elastic Search, Enable Group By (Optional). Elastic search is used for the Next Gen Help Desk request list and is enabled in the Sales Offering. Enable Elastic Search Navigate to Setup and Maintenance. Click the Tasks icon. Click Search . Enter the task name Configure Adaptive Search. Click Search . Click the Configure Adaptive Search task link. On the Configure Adaptive Search page, select the Setup tab. In the Service section, click the checkbox to enable either the HR Help Desk Request object, or the Internal Service Request object. From the Actions menu, select Publish . Click both HR Help Desk Request and Case. Click Proceed with Publish . Click Publish . Click OK on the warning message. Select the Monitor tab. Click Start Process to start the Elastic Search indexing. Note: This job will continue to run in the background. It's initially very common for there to be errors. Start the process again until you see a Wait status. As long as the job is running, you won't see REST API errors from this search in Help Desk. Verify that you see the job in WAIT status. Enable Group By (Optional) While you're in the Configure Adaptive Search task you might want to consider enabling Group By so your agents can view requests by groupings on the List page. For example group by New requests. To enable Group By do the following: If you're not already in the Configure Adaptive Search task from the previous procedure: Navigate to Setup and Maintenance. Click the Tasks icon. Click Search . Enter the task name Configure Adaptive Search. Click Search . Click the Configure Adaptive Search task link. On the Configure Adaptive Search page, select the Configure UI tab. Enter either HR Help Desk Request or Internal Service Request in the Find Objects field. Click the Search icon. In the Enable for Group By column, select the fields you want to enable for grouping. Click Save and Close . Navigate to the Configure Adaptive Search task. Click the Parameters tab. If the Enable Group By parameter Current Value is N, then click Edit and change it to Y. If you've made a change, click Save then navigate back to the Configure Adaptive Search task. Click the Setup tab. From the Actions menu, select Full Publish . Click Publish on the message. Select the Monitor tab. Click Start Process to start the Elastic Search indexing. Note: This job will continue to run in the background. It's initially very common for there to be errors. Start the process again until you see a Wait status. As long as the job is running, you won't see REST API errors from this search in Help Desk. Verify that you see the job in WAIT status.",
+  "chapter_title": "How do I enable Elastic Search for the Help Desk object?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/enable-elastic-search.html",
+  "guide_title": "Implementing Help Desk",
+  "product": "Help Desk",
+  "pillar": "CX"
+}

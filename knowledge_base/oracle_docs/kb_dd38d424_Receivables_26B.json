@@ -1,0 +1,35 @@
+{
+  "kb_id": "dd38d424-6b48-4e99-a25f-85e5766628d2",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:17.046765+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:17.046765+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fairp",
+    "guide_title": "Implementing Receivables Credit to Cash",
+    "chapter_title": "GL Account Source",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/gl-account-source.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fairp",
+    "financials",
+    "gl account source options",
+    "oracle_docs",
+    "receivables"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Implementing Receivables Credit to Cash. Chapter: GL Account Source. Sections: GL Account Source Options. When you define a Receivables activity, you\nuse the GL Account Source to indicate\nhow Receivables derives the accounts for the expense or revenue generated\nby the activity. GL Account Source Options Activity GL Account Allocate the expense or revenue to the general ledger\naccount that you specify for the Receivables activity. If the activity\ntype is Bank Error, Late Charges, Prepayments, or Receipt Write-off,\nyou can only select this option. Distribution Set Allocate the expense or revenue to the distribution\nset that you specify. This value is only used with Miscellaneous Cash\nactivities. Revenue on Invoice Allocate the expense or revenue net of any tax to\nthe revenue accounts specified on the invoice. If Tax Rate Code Source is set to None, allocate\nthe gross amount to these accounts. You can only choose this option\nif the activity type is Adjustment, Earned Discount, or Unearned Discount. If the revenue on the invoice is unearned, then AutoAccounting\nderives the anticipated revenue accounting distribution accounts and\namounts. Receivables then uses this information to allocate the adjustment\nor discount amount to these derived revenue accounts. Tax Rate Code on Invoice Allocate the net portion using the expense/revenue\naccounts specified by the tax rate code on the invoice. If Tax Rate Code Source is set to None, allocate\nthe gross amount to these accounts. You can only choose this option\nif the activity type is Adjustment, Earned Discount, or Unearned Discount. Note: In the event of an adjustment to an invoice with zero\namount revenue distributions, don\u2019t set the adjustment activity GL Account Source to Revenue on Invoice or\nTax Rate Code on Invoice.",
+  "chapter_title": "GL Account Source",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/gl-account-source.html",
+  "guide_title": "Implementing Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

@@ -1,0 +1,188 @@
+{
+  "kb_id": "3317a690-3833-46b7-b681-220cdbbabde7",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-08T16:10:18.883141+00:00",
+  "oracle_version": "26C",
+  "confidence": 0.75,
+  "verified_by_human": false,
+  "expires_at": "2027-01-04T16:10:18.883141+00:00",
+  "usage_count": 0,
+  "source": "release_ingester",
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26C",
+    "source": "oracle_cloud_readiness",
+    "auto_ingested": true,
+    "ai_agents_found": 13
+  },
+  "keywords": [
+    "26c",
+    "procurement",
+    "what's new",
+    "release notes",
+    "oracle cloud readiness",
+    "new feature"
+  ],
+  "summary": {
+    "module": "Procurement",
+    "oracle_release": "26C",
+    "ai_agents_found": 13,
+    "content_chars": 11301,
+    "source": "oracle_cloud_readiness"
+  },
+  "release_notes_text": "Oracle Fusion Cloud Procurement 26C What's New. . What's New Update 26C G57011-02 Title and Copyright Information Oracle Fusion Cloud Procurement 26C What's New G57011-02 Copyright \u00a9 2026, Oracle and/or its affiliates.\n\nRevision History. . Revision History This document will continue to evolve as existing sections change and new information is added. All updates appear in the following table: Date Module Feature Notes 26 JUN 2026 Common Procurement Initiate Procurement Activities with Intake Requests Added feature. 26 JUN 2026 Supplier Qualification Management AI Agentic App: Supplier Qualification Workspace Added feature. 26 JUN 2026 Suppier Model Redwood: Validate Taxpayer ID in Supplier Registration with TINCheck by Sovos Revised Steps to Enable and Configure. 05 JUN 2026 Created initial document. The table includes a chronological listing of document changes.\n\nOverview. . Overview Have an idea? We're here and we're listening. If you have a suggestion on how to make our cloud services even better then go ahead and tell us. There are several ways to submit your ideas, for example, through the Ideas Lab on Oracle Customer Connect. Wherever you see this icon before the feature name it means we delivered one of your ideas. Give us feedback We welcome your comments and suggestions to improve the content. Please send us your feedback at oracle_fusion_applications_help_ww_grp@oracle.com . Disclaimer The information contained in this document may include statements about Oracle's product development plans. Many factors can materially affect Oracle's product development plans and the nature and timing of future product releases. Accordingly, this Informat\n\nOptional Uptake of New Features (Opt In). . Optional Uptake of New Features (Opt In) Oracle Cloud Applications delivers new updates every quarter. This means every three months you'll receive new functionality to help you efficiently and effectively manage your business. Some features are delivered Enabled meaning they are immediately available to end users. Other features are delivered Disabled meaning you have to take action to make available. Features delivered Disabled can be activated for end users by stepping through the following instructions using the following privileges: Review Applications Offering (ASM_REVIEW_APPLICATIONS_OFFERINGS_PRIV) Configure Oracle Fusion Applications Offering (ASM_CONFIGURE_OFFERING_PRIV) Here\u2019s how you opt in to new features: Click Navigator > My Enterp\n\nFeature Summary. . Feature Summary Impact to Existing Processes Definitions Large scale: These features have a higher potential impact on users due to their complex designs. Focus your acceptance testing on these features. Small scale: These features have minimal impact on users and typically involve minor changes to fields, validations, or programs. Report: These features have minimal impact on users and include new or modified, Oracle-delivered, ready-to-run reports. None: These features are not delivered enabled. These features will need steps to use. You can choose if and when to enable them. Potential Setup: Features showing Potential Setup in Actions to Enable indicate that there is prerequisite or optional configuration to consider. This may change the feature's impact to your busin\n\nCreate Work Orders with Find Numbers for Substituted Components. . Supply Chain Orchestration now supports receiving find numbers for substituted components from Oracle Supply Chain Planning and passing them to Oracle Manufacturing during work order creation. This enhancement preserves component-specific details when the same item appears multiple times in an item structure with different sequence numbers and is assigned to the same operation. As a result, work orders can retain find numbers for substituted components, improving visibility when material requirements are consolidated. Realize the following benefits: Receive find numbers for substituted components from Oracle Supply Chain Planning. Pass find numbers through Supply Chain Orchestration to Oracle Manufacturing during work order\n\nCreate Transfer Orders with Header Level Descriptive Flexfields. . Use the Oracle Supply Chain Orchestration Supply Requests REST API and the Supply Order Import FBDI template to create transfer orders with header level descriptive flexfields. Oracle Supply Chain Orchestration now supports transfer order header-level descriptive flexfields in the Supply Requests REST API and the Supply Order Import FBDI template. When you create a transfer order through either integration path, Supply Chain Orchestration passes the header-level descriptive flexfield values to Oracle Inventory Management, which creates the transfer order with those values. Realize these benefits: Include transfer order header-level descriptive flexfield values in Supply Requests REST API payloads. Include transfer order hea\n\nRedwood: Migrate B2B Location Codes to Customer B2B properties. . You can use a Redwood page to define and maintain location codes used to identify ship-to and bill-to locations when processing order-to-cash messages. Here are the messages that support this feature: Purchase Order - Inbound Purchase Order Change - Inbound Purchase Order Cancellation \u2013 Inbound Purchase Order Acknowledgment - Outbound Purchase Order Change Acknowledgment - Outbound You now have: Reduced maintenance when addresses change : When a physical address is updated, you maintain it only once in the customer site master data. Partners can continue using the same code without updating their message payloads. Lower payload complexity : Exchanging codes instead of full addresses can reduce verbosity and limit transmissio\n\nRedwood: Manage B2B Certificates. . You can now use a Redwood page to define, manage, and maintain the digital certificates used to enable encryption and decryption for collaboration messages exchanged with your trading partners using the AS2 protocol via Oracle B2B. This helps protect sensitive data in transit and meet organizational security and compliance requirements. Steps to enable and configure You can access this functionality by enabling the feature Simplify Configuration and Processing for B2B Messaging or the profile option ORA_CMK_MESSAGING_CERTIFICATES_REDWOOD_ENABLED. In the Setup and Maintenance work area, search for and select the Manage Administrator Profile Values task . On the Manage Administrator Profile Values page, search for and select the ORA_CMK_MESSAGING_CERTIFICA\n\nPurge Expired Outbound and Inbound Message Files from the Oracle Content Repository. . Oracle Collaboration Messaging stores integration artifacts in specific repository accounts. Over time, these files can accumulate, driving storage growth and slowing down queries, which can impact overall processing performance. You can use the Run Data Lifecycle Process for Collaboration Messaging job to remove outdated message files from the Oracle Content Repository to maintain repository hygiene and prevent operational slowdowns. You now have: Sustained performance and reliability: Prevent repository accounts from growing unbounded, reducing query slowdowns that can degrade Collaboration Messaging operations like export or import, monitoring, and troubleshooting. Improved system hygiene and risk red\n\nReport Sales Order Import Errors. . You can now view Oracle Order Management failure or error notifications for inbound PO messages submitted via Collaboration Messaging (Purchase Order, Purchase Order Change, and Purchase Order Cancellation). These notifications are generated after the Import Sales Orders scheduled process runs, so the Messaging History page reflects the final processing outcome when a failure occurs. This feature provides accurate end-to-end status visibility. Previously, a transaction would be marked as a success when the inbound message was staged, even if the business processing failed at a later stage. Now, the log is updated with the actual final outcome and error details, ensuring the page reflects the true downstream processing result. Steps to enable and configur\n\nUse Message Converter Service for Outbound Flows. . You can now enable outbound flows such as ASN Outbound and PO Outbound to use the Message Converter Service when a message definition is configured in mapping file mode. The service retrieves the source payload using the appropriate REST API resource, converts it to XML using configurable JSON mapping files and associated JavaScript function files, and then routes the transformed XML through your existing delivery flows. This enhancement streamlines outbound processing for mapping file-based transformations by eliminating intermediate XSL and SOAP or composite dependencies and instead using the Message Converter Service to retrieve source payloads directly via REST APIs. Steps to enable and configure You can access this functionality by e\n\nStreamline the Import and Export of Messaging Setup Data. . You can now export and import Oracle Collaboration Messaging setup data to migrate your configuration across pods and environments like development, test, and production. Setup data includes messaging providers, connections, and partner configurations for both suppliers and customers. You now have: Faster environment provisioning: Quickly replicate a known good configuration from one pod to another without rebuilding setups manually. Reduced manual effort and fewer errors: Eliminate repetitive data entry and lower the risk of misconfiguration. Steps to enable and configure After you enable the Simplify Configuration and Processing for B2B Messaging feature, perform the following high-level tasks: Create an implementation project. \n\nIntegrate and Extend Procurement Using REST Resources. . In this release, Oracle Fusion Cloud Procurement and Oracle Fusion Cloud Self Service Procurement deliver new and modified REST resources to enable and simplify integration with external systems. The new REST resource introduced in this update is: Draft Purchase Agreements Supplier Negotiations Calendar Supplier Negotiation Templates Seller Negotiations Seller Negotiation Bids Sourcing Programs Supplier Assessments Supplier Qualification Models The following REST resources were previously available, and have been updated: Purchase Agreement Lines The following new child resources have been added: Flexfields for Lines, Flexfields for Item Attributes and Flexfields for Price Breaks. Supplier Negotiations Use the custom action Add Proje\n\nInitiate Procurement Activities with Intake Requests. . Initiate procurement activities for noncatalog goods and services using Intake Requests. You can either use an AI assistant to help with creating the request or manually create the request and submit it for review and approval. At any time after you submit a request, you can see the set of review tasks applicable to it along with their statuses such as complete, in progress, and draft. After the reviews are completed, an outcome document is automatically created, and a link to the document is added to the request. Intake requests - end-to-end process Intake Request Process User personas There are five user personas in the intake request process: Requester \u2014 The user making the request. This can be any employee in the organization requ",
+  "ai_agents_discovered": [
+    {
+      "agent_name": "None Sourcing Ai Agent",
+      "module": "Procurement",
+      "description": "s None Opt In plus Setup Purchasing Selected Purchasing Bug Fixes in This Update Small scale None Purchasing View Additional Information About Preparers, Requesters, Buyers, and Approvers Small scale None Sourcing AI Agent: Negotiation Surrogate Response Assistant Larger scale Potential Setup Sourci",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/26C-procurement-wn-t72932.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Potential Setup Sourcing Ai Agent",
+      "module": "Procurement",
+      "description": "te Small scale None Purchasing View Additional Information About Preparers, Requesters, Buyers, and Approvers Small scale None Sourcing AI Agent: Negotiation Surrogate Response Assistant Larger scale Potential Setup Sourcing AI Agent: Research Suppliers Using Products and Services Categories None Se",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/26C-procurement-wn-t72932.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Negotiation Surrogate Response Assistant",
+      "module": "Procurement",
+      "description": "Purchasing Selected Purchasing Bug Fixes in This Update Small scale None Purchasing View Additional Information About Preparers, Requesters, Buyers, and Approvers Small scale None Sourcing AI Agent: Negotiation Surrogate Response Assistant Larger scale Potential Setup Sourcing AI Agent: Research Sup",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/26C-procurement-wn-t72932.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Intake Request Creation Agent",
+      "module": "Procurement",
+      "description": "refer to the Optional Uptake of New Features section of this document. Offering: Procurement Set profile options In Manage Purchasing Profile Options, search and configure these two profile options: Intake Request Creation Agent (ORA_PO_INTAKE_REQUEST_CREATION_AGENT): Choose Intake Request Creation ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/26C-procurement-wn-f46551.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Outcome Creation Ai Agent",
+      "module": "Procurement",
+      "description": "nal information for a template. New Intake Request Template with the Controls Section for Field Behavior New Intake Request Template with the Defaults Section Configure these key template properties: Outcome Creation AI Agent Code \u2014 This is a required field. You can't process intake requests created",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/26C-procurement-wn-f46551.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Oracle Ai Agent",
+      "module": "Procurement",
+      "description": "signed a configured job role that contains this new duty role can perform intake request setup and administration tasks: Intake Request Administration (ORA_PO_INTAKE_REQUEST_ADMIN_DUTY) To access the Oracle AI Agent Studio for Fusion Applications and manage PRC AI agents, users must be assigned a co",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/26C-procurement-wn-f46551.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Prc Intelligent Agent",
+      "module": "Procurement",
+      "description": "INTAKE_REQUEST_ADMIN_DUTY) To access the Oracle AI Agent Studio for Fusion Applications and manage PRC AI agents, users must be assigned a configured job role that contains these existing duty roles: PRC Intelligent Agent Management Duty (ORA_PO_PRC_AI_AGENT_MANAGEMENT_DUTY) In addition to assigning",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/26C-procurement-wn-f46551.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Data Resource Resource Ai Agent",
+      "module": "Procurement",
+      "description": "lligent Agent Management Duty (ORA_PO_PRC_AI_AGENT_MANAGEMENT_DUTY) In addition to assigning the duty role, users must also add data security policies to their configured job role with these details: Data Resource Resource AI Agent Workflow Data Set Select by instance set Condition Name Access the A",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/26C-procurement-wn-f46551.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Prc Actions View Ai Agent",
+      "module": "Procurement",
+      "description": "e Resource AI Agent Workflow Data Set Select by instance set Condition Name Access the AI agent workflow for table FAI_WORKFLOWS_B for AI agent workflows associated to the relevant family Parameter 1 PRC Actions View AI Agent Workflow Users\u2019 configured job roles must also contain privileges that all",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/26C-procurement-wn-f46551.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "Procurement",
+      "description": "family Parameter 1 PRC Actions View AI Agent Workflow Users\u2019 configured job roles must also contain privileges that allow access to the pages where AI agents are enabled. See Access Requirements for AI Agent Studio (for administrators) and How can I give users access to AI agents (for end-users) for",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/26C-procurement-wn-f46551.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Intake Request Creation Assistant",
+      "module": "Procurement",
+      "description": "re an active procurement agent. Deliver-to Location - Optionally, set a default location. AI-assisted intake request creation Use the Create action to launch a chat drawer where you interact with the Intake Request Creation Assistant and provide the request details. The agent prompts you for additio",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/26C-procurement-wn-f46551.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Choose Intake Request Creation Assistant",
+      "module": "Procurement",
+      "description": ". Offering: Procurement Set profile options In Manage Purchasing Profile Options, search and configure these two profile options: Intake Request Creation Agent (ORA_PO_INTAKE_REQUEST_CREATION_AGENT): Choose Intake Request Creation Assistant . This is required to enable the AI assisted creation exper",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/26C-procurement-wn-f46551.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Intake Request Outcome Assistant",
+      "module": "Procurement",
+      "description": "e completed, the status is updated to Pending Approval. Requests remain In Review if all associated tasks are not completed. Approved: If an outcome is specified on the request, the job initiates the Intake Request Outcome Assistant and updates the outcome status to In Progress. On success, the outc",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/26C-procurement-wn-f46551.htm",
+      "discovered_from": "release_ingester"
+    }
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Procurement",
+      "overall_impact": "Review Required",
+      "severity": "Medium",
+      "summary": "Oracle 26C What's New for Procurement \u2014 see release_notes_text for details",
+      "oracle_release": "26C"
+    }
+  ]
+}

@@ -1,0 +1,652 @@
+{
+  "[25C] Common Procurement — Integrate and Extend Procurement Using REST Resources": {
+    "tc_name": "[25C] Common Procurement — Integrate and Extend Procurement Using REST Resources",
+    "module": "Common Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Integrate and Extend Procurement Using REST Resources are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Common Procurement",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The Common Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Integrate and Extend Procurement Using REST Resources test",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Integrate and Extend Procurement Using REST Resources action",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The Integrate and Extend Procurement Using REST Resources process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Integrate and Extend Procurement Using REST Resources result in the system",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "System reflects the Integrate and Extend Procurement Using REST Resources changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Integrate and Extend Procurement Using REST Resources' workflow in Common Procurement as per specification."
+  },
+  "[25D] Common Procurement — Integrate and Extend Procurement Using REST Resources": {
+    "tc_name": "[25D] Common Procurement — Integrate and Extend Procurement Using REST Resources",
+    "module": "Common Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Integrate and Extend Procurement Using REST Resources are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Common Procurement",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The Common Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Integrate and Extend Procurement Using REST Resources test",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Integrate and Extend Procurement Using REST Resources action",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The Integrate and Extend Procurement Using REST Resources process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Integrate and Extend Procurement Using REST Resources result in the system",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "System reflects the Integrate and Extend Procurement Using REST Resources changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Integrate and Extend Procurement Using REST Resources' workflow in Common Procurement as per specification."
+  },
+  "[25D] Common Procurement — Redwood: Use Redwood-Style Procurement Notifications": {
+    "tc_name": "[25D] Common Procurement — Redwood: Use Redwood-Style Procurement Notifications",
+    "module": "Common Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Use Redwood-Style Procurement Notifications are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Common Procurement",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The Common Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Use Redwood-Style Procurement Notifications settings as per 26B specifications",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The Redwood: Use Redwood-Style Procurement Notifications configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Use Redwood-Style Procurement Notifications details are saved correctly",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "All entered data is displayed accurately; Redwood: Use Redwood-Style Procurement Notifications is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use Redwood-Style Procurement Notifications' workflow in Common Procurement as per specification."
+  },
+  "[26A] Common Procurement — Integrate and Extend Procurement Using REST Resources": {
+    "tc_name": "[26A] Common Procurement — Integrate and Extend Procurement Using REST Resources",
+    "module": "Common Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Integrate and Extend Procurement Using REST Resources are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Common Procurement",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The Common Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Integrate and Extend Procurement Using REST Resources test",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Integrate and Extend Procurement Using REST Resources action",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The Integrate and Extend Procurement Using REST Resources process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Integrate and Extend Procurement Using REST Resources result in the system",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "System reflects the Integrate and Extend Procurement Using REST Resources changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Integrate and Extend Procurement Using REST Resources' workflow in Common Procurement as per specification."
+  },
+  "[26A] Common Procurement — Redwood: Set up Supplier Registration and Profile Change Request": {
+    "tc_name": "[26A] Common Procurement — Redwood: Set up Supplier Registration and Profile Change Request",
+    "module": "Common Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Set up Supplier Registration and Profile Change Request are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Common Procurement",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The Common Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Redwood: Set up Supplier Registration and Profile Change Request field with the new value: Test Record 26B",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The Redwood: Set up Supplier Registration and Profile Change Request is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Set up Supplier Registration and Profile Change Request' workflow in Common Procurement as per specification."
+  },
+  "[26A] Common Procurement — Redwood: Use Redwood-Style Procurement Notifications": {
+    "tc_name": "[26A] Common Procurement — Redwood: Use Redwood-Style Procurement Notifications",
+    "module": "Common Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Use Redwood-Style Procurement Notifications are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Common Procurement",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The Common Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Use Redwood-Style Procurement Notifications settings as per 26B specifications",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The Redwood: Use Redwood-Style Procurement Notifications configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Use Redwood-Style Procurement Notifications details are saved correctly",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "All entered data is displayed accurately; Redwood: Use Redwood-Style Procurement Notifications is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use Redwood-Style Procurement Notifications' workflow in Common Procurement as per specification."
+  },
+  "[26B] Common Procurement — Integrate and Extend Procurement Using REST Resources": {
+    "tc_name": "[26B] Common Procurement — Integrate and Extend Procurement Using REST Resources",
+    "module": "Common Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Integrate and Extend Procurement Using REST Resources are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Common Procurement",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The Common Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Integrate and Extend Procurement Using REST Resources test",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Integrate and Extend Procurement Using REST Resources action",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The Integrate and Extend Procurement Using REST Resources process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Integrate and Extend Procurement Using REST Resources result in the system",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "System reflects the Integrate and Extend Procurement Using REST Resources changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Integrate and Extend Procurement Using REST Resources' workflow in Common Procurement as per specification."
+  },
+  "[26B] Common Procurement — Redwood: Set Up Purchasing": {
+    "tc_name": "[26B] Common Procurement — Redwood: Set Up Purchasing",
+    "module": "Common Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Set Up Purchasing are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Common Procurement",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The Common Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Set Up Purchasing settings as per 26B specifications",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The Redwood: Set Up Purchasing configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Set Up Purchasing details are saved correctly",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "All entered data is displayed accurately; Redwood: Set Up Purchasing is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Set Up Purchasing' workflow in Common Procurement as per specification."
+  },
+  "[26C] Common Procurement — Initiate Procurement Activities with Intake Requests": {
+    "tc_name": "[26C] Common Procurement — Initiate Procurement Activities with Intake Requests",
+    "module": "Common Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Initiate Procurement Activities with Intake Requests are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Common Procurement",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The Common Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Initiate Procurement Activities with Intake Requests settings as per 26B specifications",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The Initiate Procurement Activities with Intake Requests configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Initiate Procurement Activities with Intake Requests details are saved correctly",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "All entered data is displayed accurately; Initiate Procurement Activities with Intake Requests is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Initiate Procurement Activities with Intake Requests' workflow in Common Procurement as per specification."
+  },
+  "[26C] Common Procurement — Integrate and Extend Procurement Using REST Resources": {
+    "tc_name": "[26C] Common Procurement — Integrate and Extend Procurement Using REST Resources",
+    "module": "Common Procurement",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Integrate and Extend Procurement Using REST Resources are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Common Procurement",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The Common Procurement page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Integrate and Extend Procurement Using REST Resources test",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Integrate and Extend Procurement Using REST Resources action",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "The Integrate and Extend Procurement Using REST Resources process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Integrate and Extend Procurement Using REST Resources result in the system",
+        "navigation": "Navigator > Common Procurement",
+        "expected_result": "System reflects the Integrate and Extend Procurement Using REST Resources changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Integrate and Extend Procurement Using REST Resources' workflow in Common Procurement as per specification."
+  }
+}

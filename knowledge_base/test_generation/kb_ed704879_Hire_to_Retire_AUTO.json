@@ -1,0 +1,945 @@
+{
+  "kb_id": "ed704879-cf54-4b05-ae16-2fd497d8369d",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:01:30.967566+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:01:30.967610+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "define",
+    "employee",
+    "hire to retire",
+    "l3_gap_closure",
+    "lifecycle",
+    "manage",
+    "rewards"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Rewards Lifecycle > Define and Manage Compensation > Grade Step Progression"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Rewards Lifecycle > Define and Manage Compensation > Grade Rate Synchronization"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Rewards Lifecycle > Define and Manage Compensation > View Compensation History"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Rewards Lifecycle > Define and Manage Compensation > Compensation Change Statements"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Rewards Lifecycle > Manage Employee Benefits Enrollment > Elect Benefits"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Rewards Lifecycle > Manage Employee Benefits Enrollment > Maintain Benefits Enrollments"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Benefits Communications"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Employee Age Band Changes"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage People to Cover"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Dependent Age Out"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Define Grade Step Progression - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Compensation Administrator' role assigned",
+        "User is logged out of the application",
+        "A grade (e.g., Grade G01) already exists in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: comp_admin, Password: ******",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Grade Step Progression page",
+          "navigation_path": "Navigator > Compensation > Grade and Step Management > Grade Step Progression",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Grade Step Progression landing page is displayed with a list of existing grades"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the target grade",
+          "navigation_path": "Navigator > Compensation > Grade and Step Management > Grade Step Progression",
+          "ui_element": "Search field, Search button",
+          "test_data": "Grade Code: G01",
+          "expected_result": "Grade G01 appears in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the 'Define Step Progression' link for the selected grade",
+          "navigation_path": "Navigator > Compensation > Grade and Step Management > Grade Step Progression > Results",
+          "ui_element": "Define Step Progression link/icon",
+          "test_data": "",
+          "expected_result": "Step Progression definition page opens for Grade G01"
+        },
+        {
+          "step_no": 5,
+          "action": "Add a new step progression rule",
+          "navigation_path": "Define Step Progression page",
+          "ui_element": "Add Row button, Effective Date field, From Step field, To Step field, Reason field",
+          "test_data": "Effective Date: 01-JAN-2025, From Step: 05, To Step: 06, Reason: Annual Increment",
+          "expected_result": "New row is added with the entered values and displayed in the grid"
+        },
+        {
+          "step_no": 6,
+          "action": "Mark the rule as Active",
+          "navigation_path": "Define Step Progression page",
+          "ui_element": "Active checkbox for the newly added row",
+          "test_data": "",
+          "expected_result": "Checkbox is selected, indicating the rule will be applied"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the step progression definition",
+          "navigation_path": "Define Step Progression page",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "A success message 'Grade Step Progression saved successfully' appears and the user returns to the Grade Step Progression list"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the newly created step progression rule appears in the list",
+          "navigation_path": "Navigator > Compensation > Grade and Step Management > Grade Step Progression > Results",
+          "ui_element": "Results grid",
+          "test_data": "",
+          "expected_result": "The row with Effective Date 01-JAN-2025, From Step 05, To Step 06, Reason 'Annual Increment', and Active status is displayed"
+        }
+      ],
+      "expected_final_outcome": "Grade G01 now has a valid, active step progression rule that will move employees from step 5 to step 6 effective 01-JAN-2025",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Rewards Lifecycle > Define and Manage Compensation > Grade Step Progression",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Grade Step Progression"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Grade Rate Synchronization - Positive Path",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with HR Manager role",
+        "Compensation and Grade structures are already defined in the system",
+        "Grade Rate Synchronization batch job is enabled"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "username: HR_Manager, password: ********",
+          "expected_result": "Home page is displayed with Navigator available"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Grade Rates work area",
+          "navigation_path": "Navigator > Compensation > Compensation > Grade Rates",
+          "ui_element": "Grade Rates navigation link",
+          "test_data": "",
+          "expected_result": "Grade Rates page is displayed with list of existing grade rates"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new grade rate record",
+          "navigation_path": "Navigator > Compensation > Compensation > Grade Rates",
+          "ui_element": "New button",
+          "test_data": "",
+          "expected_result": "Grade Rate entry form is opened"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter grade rate details and save",
+          "navigation_path": "Navigator > Compensation > Compensation > Grade Rates",
+          "ui_element": "Grade lookup, Effective Date field, Rate Amount field, Save button",
+          "test_data": "Grade: G5, Effective Date: 01-May-2024, Rate: 50000",
+          "expected_result": "New grade rate is saved and appears in the Grade Rates list"
+        },
+        {
+          "step_no": 5,
+          "action": "Navigate to the Grade Rate Synchronization work area",
+          "navigation_path": "Navigator > Compensation > Compensation > Grade Rate Synchronization",
+          "ui_element": "Grade Rate Synchronization navigation link",
+          "test_data": "",
+          "expected_result": "Grade Rate Synchronization page is displayed with Synchronize button"
+        },
+        {
+          "step_no": 6,
+          "action": "Run the synchronization process",
+          "navigation_path": "Navigator > Compensation > Compensation > Grade Rate Synchronization",
+          "ui_element": "Synchronize button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears; after confirming, a success message 'Grade Rate synchronization completed successfully.' is shown"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify that the new grade rate is available in Payroll",
+          "navigation_path": "Navigator > Payroll > Payroll > Compensation Elements",
+          "ui_element": "Search field, Results grid",
+          "test_data": "Search for Grade: G5 and Effective Date: 01-May-2024",
+          "expected_result": "The newly created grade rate (G5, $50,000) is listed in the Compensation Elements grid"
+        }
+      ],
+      "expected_final_outcome": "Grade rate G5 with $50,000 effective 01-May-2024 is successfully created, synchronized, and visible in the Payroll compensation elements without errors",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Rewards Lifecycle > Define and Manage Compensation > Grade Rate Synchronization",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Grade Rate Synchronization"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "View Compensation History for Existing Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned the 'Compensation Manager' role in Oracle Fusion Cloud",
+        "Employee (Employee ID: 100123) has at least one approved compensation record in the system",
+        "User is logged out of the application"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: compensation.manager@company.com, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Compensation History page",
+          "navigation_path": "Navigator > Compensation > Compensation Management > View Compensation History",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'View Compensation History' page is displayed with search criteria fields"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter search criteria for the employee",
+          "navigation_path": "View Compensation History page",
+          "ui_element": "Employee field, Date From field, Date To field, Search button",
+          "test_data": "Employee: 100123, Date From: 01-01-2022, Date To: 12-31-2024",
+          "expected_result": "Search results table populates with compensation records for employee 100123 within the selected date range"
+        },
+        {
+          "step_no": 4,
+          "action": "Click on the latest compensation record to view its details",
+          "navigation_path": "Search Results table",
+          "ui_element": "Record link (e.g., 'Compensation Plan \u2013 2023')",
+          "test_data": "",
+          "expected_result": "Compensation Details page opens showing the selected record"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the 'History' tab to view change history",
+          "navigation_path": "Compensation Details page > Tabs",
+          "ui_element": "History tab",
+          "test_data": "",
+          "expected_result": "A history grid displays all versions of the compensation record with timestamps, user who made changes, and change descriptions"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify that the most recent change reflects the correct salary increase",
+          "navigation_path": "History grid",
+          "ui_element": "Row showing latest change",
+          "test_data": "",
+          "expected_result": "The latest row shows a salary increase from $80,000 to $85,000 effective 01-01-2023, modified by 'HR Specialist'"
+        },
+        {
+          "step_no": 7,
+          "action": "Close the compensation details and return to the home page",
+          "navigation_path": "Compensation Details page > Close button",
+          "ui_element": "Close (X) icon",
+          "test_data": "",
+          "expected_result": "User is returned to the 'View Compensation History' page and can perform additional searches or log out"
+        }
+      ],
+      "expected_final_outcome": "User successfully views the compensation history for employee 100123, confirming that the system records and displays all compensation changes accurately",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Rewards Lifecycle > Define and Manage Compensation > View Compensation History",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > View Compensation History"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Verify Compensation Change Statement for New Hire",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Manager role with access to Compensation Management",
+        "Employee record for 'John Doe' (Employee ID: 12345) exists and is active",
+        "Compensation packages (Salary, Bonus) are defined in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "username: HRManagerUser, password: ******",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Compensation Change Statements page",
+          "navigation_path": "Navigator > Compensation > Compensation Management > Compensation Change Statements",
+          "ui_element": "Compensation Change Statements link",
+          "test_data": "",
+          "expected_result": "Compensation Change Statements work area is displayed with the 'Create' button"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new statement",
+          "navigation_path": "Navigator > Compensation > Compensation Management > Compensation Change Statements",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "The 'Create Compensation Change Statement' page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the required header information",
+          "navigation_path": "Create Compensation Change Statement",
+          "ui_element": "Employee field, Effective Date field, Change Reason dropdown",
+          "test_data": "Employee: John Doe (ID: 12345), Effective Date: 2024-08-01, Change Reason: New Hire",
+          "expected_result": "Header fields accept the data and display no validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Add compensation elements",
+          "navigation_path": "Create Compensation Change Statement > Compensation Elements Tab",
+          "ui_element": "Add Row button, Compensation Element dropdown, Amount field",
+          "test_data": "Row 1 \u2013 Compensation Element: Base Salary, Amount: 85000; Row 2 \u2013 Compensation Element: Annual Bonus, Amount: 10000",
+          "expected_result": "Two rows are added with the specified elements and amounts"
+        },
+        {
+          "step_no": 6,
+          "action": "Save the compensation change statement",
+          "navigation_path": "Create Compensation Change Statement",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "The statement is saved and a Confirmation message 'Compensation Change Statement created successfully' appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Submit the statement for approval",
+          "navigation_path": "Compensation Change Statements work area (list view)",
+          "ui_element": "Select the newly created statement > Submit button",
+          "test_data": "",
+          "expected_result": "Statement status changes to 'Submitted' and appears in the 'Submitted' tab"
+        },
+        {
+          "step_no": 8,
+          "action": "Approve the statement (simulating approver action)",
+          "navigation_path": "Navigator > Compensation > Compensation Management > Compensation Change Statements > Submitted",
+          "ui_element": "Select the statement > Approve button",
+          "test_data": "",
+          "expected_result": "Statement status changes to 'Approved' and a Confirmation message 'Compensation Change Statement approved' appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the compensation changes are reflected on the employee record",
+          "navigation_path": "Navigator > Human Resources > Workforce Structures > Person Management",
+          "ui_element": "Search employee field, Compensation tab",
+          "test_data": "Employee ID: 12345",
+          "expected_result": "Employee John Doe shows Base Salary = 85,000 and Annual Bonus = 10,000 effective from 2024-08-01"
+        }
+      ],
+      "expected_final_outcome": "Compensation Change Statement is created, approved, and the employee's compensation details are updated correctly in the system",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Rewards Lifecycle > Define and Manage Compensation > Compensation Change Statements",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Compensation Change Statements"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Elect Benefits for Active Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee (EMP12345) is active in the system",
+        "Benefits enrollment window is open",
+        "Employee has no existing benefits enrollment for the current period"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as HR Specialist",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hr_user, Password: ********",
+          "expected_result": "User successfully logged in and lands on Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Benefits Enrollment work area",
+          "navigation_path": "Navigator > My Workforce > Benefits > Enrollments",
+          "ui_element": "Enrollments link in the Benefits submenu",
+          "test_data": "",
+          "expected_result": "Enrollments page is displayed with search criteria"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the employee",
+          "navigation_path": "Enrollments page",
+          "ui_element": "Search box, Search button",
+          "test_data": "Employee ID: EMP12345",
+          "expected_result": "Employee record appears in the results list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the enrollment form for the employee",
+          "navigation_path": "Enrollments results > Actions column",
+          "ui_element": "Enroll button",
+          "test_data": "",
+          "expected_result": "Benefits Enrollment page opens for EMP12345"
+        },
+        {
+          "step_no": 5,
+          "action": "Select a medical plan",
+          "navigation_path": "Benefits Enrollment page > Medical Plan section",
+          "ui_element": "Radio button for 'Medical Plan A - $200/month'",
+          "test_data": "Select Medical Plan A",
+          "expected_result": "Medical Plan A is selected"
+        },
+        {
+          "step_no": 6,
+          "action": "Select a dental plan",
+          "navigation_path": "Benefits Enrollment page > Dental Plan section",
+          "ui_element": "Checkbox for 'Dental Plan B - $45/month'",
+          "test_data": "Check Dental Plan B",
+          "expected_result": "Dental Plan B is selected"
+        },
+        {
+          "step_no": 7,
+          "action": "Select a vision plan",
+          "navigation_path": "Benefits Enrollment page > Vision Plan section",
+          "ui_element": "Radio button for 'Vision Plan C - $15/month'",
+          "test_data": "Select Vision Plan C",
+          "expected_result": "Vision Plan C is selected"
+        },
+        {
+          "step_no": 8,
+          "action": "Review the summary and submit the enrollment",
+          "navigation_path": "Benefits Enrollment page > Summary section",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Confirmation dialog appears and, after confirming, a success message 'Benefits enrollment submitted successfully' is displayed"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify enrollment status",
+          "navigation_path": "Navigator > My Workforce > Benefits > Enrollments",
+          "ui_element": "Status column for EMP12345",
+          "test_data": "",
+          "expected_result": "Status shows 'Enrolled' for Medical, Dental, and Vision benefits"
+        }
+      ],
+      "expected_final_outcome": "Employee EMP12345 is successfully enrolled in the selected medical, dental, and vision plans; the system records reflect an 'Enrolled' status for each benefit without errors",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Rewards Lifecycle > Manage Employee Benefits Enrollment > Elect Benefits",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Elect Benefits"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Maintain Employee Benefits Enrollment - Edit and Save",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "HR admin user with role 'Benefits Administrator' is provisioned",
+        "Employee record with ID 001234 exists and is actively employed",
+        "Employee has existing benefit enrollments for Medical and Dental plans"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: benefits.admin@example.com, Password: ********",
+          "expected_result": "Dashboard loads and Navigator is visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Benefits application",
+          "navigation_path": "Navigator > Benefits > Manage Employee Benefits > Maintain Benefits Enrollments",
+          "ui_element": "Navigator search box, Benefits tile",
+          "test_data": "",
+          "expected_result": "Maintain Benefits Enrollments page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the employee using the Employee ID",
+          "navigation_path": "Maintain Benefits Enrollments > Search",
+          "ui_element": "Search field, Search button",
+          "test_data": "Employee ID: 001234",
+          "expected_result": "Employee record appears in the results grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the employee row and click the 'View Enrollments' link",
+          "navigation_path": "Maintain Benefits Enrollments > Results Grid",
+          "ui_element": "Results grid row, View Enrollments link",
+          "test_data": "",
+          "expected_result": "Benefits Enrollment page for employee 001234 opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Edit' button to modify existing enrollments",
+          "navigation_path": "Employee Benefits Enrollment > Actions",
+          "ui_element": "Edit button",
+          "test_data": "",
+          "expected_result": "Enrollment fields become editable"
+        },
+        {
+          "step_no": 6,
+          "action": "Change the Medical plan from 'Standard PPO' to 'Premium PPO' and update the Dental coverage level from 'Employee Only' to 'Employee + Spouse'",
+          "navigation_path": "Employee Benefits Enrollment > Enrollment Form",
+          "ui_element": "Medical Plan dropdown, Dental Coverage dropdown",
+          "test_data": "Medical Plan: Premium PPO, Dental Coverage: Employee + Spouse",
+          "expected_result": "Selected values are reflected in the respective dropdowns"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Save' button to submit the changes",
+          "navigation_path": "Employee Benefits Enrollment > Actions",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "A confirmation toast appears stating 'Benefits enrollment updated successfully'"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify that the updated enrollments are displayed correctly in the read\u2011only view",
+          "navigation_path": "Employee Benefits Enrollment > Summary",
+          "ui_element": "Medical Plan field, Dental Coverage field",
+          "test_data": "",
+          "expected_result": "Medical Plan shows 'Premium PPO' and Dental Coverage shows 'Employee + Spouse'"
+        }
+      ],
+      "expected_final_outcome": "Employee 001234's benefits enrollment is successfully modified and saved, with the new plan selections reflected in the system",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Rewards Lifecycle > Manage Employee Benefits Enrollment > Maintain Benefits Enrollments",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Maintain Benefits Enrollments"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Verify employee receives benefits enrollment communication",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "HR admin user with role 'Benefits Administrator' is available",
+        "Employee record exists with Employee ID 100123 and assigned to a benefits plan",
+        "Benefit plan 'Health Plus 2024' is active and enrollment period is open",
+        "Communication template 'Benefits Enrollment Notification' is configured and active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "Username: benefits.admin@example.com, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Benefits Communications",
+          "navigation_path": "Navigator > Benefits > Manage Benefits > Manage Benefits Communications",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "Manage Benefits Communications page is displayed with search criteria section"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the employee",
+          "navigation_path": "Navigator > Benefits > Manage Benefits > Manage Benefits Communications",
+          "ui_element": "Search field for Employee ID",
+          "test_data": "Employee ID: 100123",
+          "expected_result": "Employee record appears in the results grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the employee row and click 'Send Communication'",
+          "navigation_path": "Navigator > Benefits > Manage Benefits > Manage Benefits Communications",
+          "ui_element": "Results grid row / 'Send Communication' button",
+          "test_data": "",
+          "expected_result": "Communication dialog opens pre\u2011populated with employee and plan details"
+        },
+        {
+          "step_no": 5,
+          "action": "Choose communication template and confirm send",
+          "navigation_path": "Navigator > Benefits > Manage Benefits > Manage Benefits Communications > Send Communication Dialog",
+          "ui_element": "Template dropdown / Send button",
+          "test_data": "Template: Benefits Enrollment Notification",
+          "expected_result": "System queues the email/SMS notification and displays a confirmation message 'Communication sent successfully'"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify communication status in the audit trail",
+          "navigation_path": "Navigator > Benefits > Manage Benefits > Manage Benefits Communications > Audit History",
+          "ui_element": "Audit History tab / Status column",
+          "test_data": "",
+          "expected_result": "Audit entry shows status 'Sent' with timestamp and selected template"
+        }
+      ],
+      "expected_final_outcome": "The employee receives the benefits enrollment communication and the system records a successful send status in the audit trail",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Benefits Communications",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Benefits Communications"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Update Employee Age Band and Verify Benefit Eligibility",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee with active benefits enrollment exists (Employee ID: 12345)",
+        "User logged in with Benefits Administrator role",
+        "Age band definitions for '18-25' and '26-35' are configured in the system",
+        "Test environment is Oracle Fusion Cloud H2R instance"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: benefits.admin@example.com, Password: Password123!",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Employee Age Band Changes",
+          "navigation_path": "Navigator > Benefits > Benefits Management > Manage Employee Age Band Changes",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Employee Age Band Changes landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the employee by Employee ID",
+          "navigation_path": "Manage Employee Age Band Changes > Search",
+          "ui_element": "Employee ID search field, Search button",
+          "test_data": "Employee ID: 12345",
+          "expected_result": "Employee record appears in the result grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the employee's age band record",
+          "navigation_path": "Results Grid > Employee ID 12345 > Update",
+          "ui_element": "Update link/button",
+          "test_data": "",
+          "expected_result": "Age Band Change page for Employee ID 12345 opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Change the Age Band to '26-35' and set Effective Date to today",
+          "navigation_path": "Age Band Change page",
+          "ui_element": "Age Band dropdown, Effective Date calendar",
+          "test_data": "Age Band: 26-35, Effective Date: 2026-07-15",
+          "expected_result": "Selected age band and effective date are populated in the fields"
+        },
+        {
+          "step_no": 6,
+          "action": "Click Save",
+          "navigation_path": "Age Band Change page",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "The system saves the age band change and displays a confirmation message \u2018Age band updated successfully\u2019"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify that the employee's Age Band is now '26-35' and that eligible benefits reflect the new age band",
+          "navigation_path": "Navigator > Benefits > Benefits Management > Manage Employee Benefits Enrollment > Search",
+          "ui_element": "Age Band field on employee profile, Benefits Eligibility section",
+          "test_data": "Employee ID: 12345",
+          "expected_result": "Age Band shows '26-35'; benefit options applicable to 26-35 age band are listed, and any previous age\u2011restricted benefits are no longer displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "Submit the age band change for approval",
+          "navigation_path": "Age Band Change page",
+          "ui_element": "Submit for Approval button",
+          "test_data": "",
+          "expected_result": "Workflow is initiated, status changes to \u2018Pending Approval\u2019, and an approval notification is sent"
+        }
+      ],
+      "expected_final_outcome": "Employee age band is updated to '26-35', the change is saved and submitted for approval, and the employee's benefits eligibility is recalculated to reflect the new age band",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Employee Age Band Changes",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Employee Age Band Changes"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Enroll Employee in New Benefit Plan via Manage People to Cover",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned the HR Benefits Administrator role",
+        "Employee John Doe (Employee ID: 12345) is active and eligible for benefits",
+        "Benefit Plan 'Health Plus 2025' is active and open for enrollment",
+        "Test data: Coverage Start Date = 2025-01-01, Coverage End Date = 2025-12-31"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with HR admin credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hr.admin@example.com; Password: ******",
+          "expected_result": "User is authenticated and lands on Home page with Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Benefits work area",
+          "navigation_path": "Navigator > Benefits",
+          "ui_element": "Navigator menu item 'Benefits'",
+          "test_data": "",
+          "expected_result": "Benefits dashboard opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Manage People to Cover",
+          "navigation_path": "Navigator > Benefits > Benefits Administration > Manage People to Cover",
+          "ui_element": "Menu link 'Manage People to Cover'",
+          "test_data": "",
+          "expected_result": "The 'Manage People to Cover' page is displayed with a search toolbar"
+        },
+        {
+          "step_no": 4,
+          "action": "Search for employee John Doe using Employee ID",
+          "navigation_path": "Manage People to Cover page",
+          "ui_element": "Search field, Search button",
+          "test_data": "Employee ID: 12345",
+          "expected_result": "Employee John Doe appears in the search results list"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the employee row and click 'Add Coverage' button",
+          "navigation_path": "Manage People to Cover page > Search results",
+          "ui_element": "Checkbox next to employee row, 'Add Coverage' button",
+          "test_data": "",
+          "expected_result": "Add Coverage dialog opens"
+        },
+        {
+          "step_no": 6,
+          "action": "In the Add Coverage dialog, choose benefit plan 'Health Plus 2025' and enter coverage dates",
+          "navigation_path": "Add Coverage dialog",
+          "ui_element": "Benefit Plan dropdown, Coverage Start Date field, Coverage End Date field, Save button",
+          "test_data": "Benefit Plan: Health Plus 2025; Start Date: 2025-01-01; End Date: 2025-12-31",
+          "expected_result": "The selected plan and dates are populated and the Save button becomes enabled"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Save' to submit the coverage enrollment",
+          "navigation_path": "Add Coverage dialog",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Dialog closes and a confirmation message 'Coverage added successfully' appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Refresh the employee's benefit enrollment view to verify the new coverage",
+          "navigation_path": "Navigator > Benefits > My Team > View Employee Benefits",
+          "ui_element": "Refresh button",
+          "test_data": "",
+          "expected_result": "Employee John Doe's benefit summary lists 'Health Plus 2025' with the correct coverage dates"
+        }
+      ],
+      "expected_final_outcome": "Employee John Doe is successfully enrolled in the Health Plus 2025 benefit plan with the specified coverage dates, and the enrollment is reflected in the employee's benefit summary.",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage People to Cover",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage People to Cover"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Age Out Dependent - Verify Removal from Benefits Enrollment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee with an active dependent enrolled in benefits exists (e.g., Employee ID 12345, Dependent John Doe, DOB 01/01/1998)",
+        "User has the HR Benefits Manager role assigned",
+        "Dependent is eligible for age out (current age >= 26)",
+        "Oracle Fusion Cloud environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "User Name field, Password field, Sign In button",
+          "test_data": "Username: hr_manager, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Dependent Age Out page",
+          "navigation_path": "Navigator > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Dependent Age Out",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Dependent Age Out landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the employee who has the dependent",
+          "navigation_path": "Manage Dependent Age Out > Search Employee",
+          "ui_element": "Employee ID search box, Search button",
+          "test_data": "Employee ID: 12345",
+          "expected_result": "Employee record appears in the search results grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the employee's Benefits Enrollment details",
+          "navigation_path": "Search Results Grid > Employee Name link",
+          "ui_element": "Employee Name hyperlink",
+          "test_data": "",
+          "expected_result": "Employee Benefits Overview page is opened"
+        },
+        {
+          "step_no": 5,
+          "action": "Access the Dependents tab",
+          "navigation_path": "Employee Benefits Overview > Tabs > Dependents",
+          "ui_element": "Dependents tab",
+          "test_data": "",
+          "expected_result": "List of active dependents for the employee is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the dependent to be aged out",
+          "navigation_path": "Dependents List > Row for 'John Doe'",
+          "ui_element": "Checkbox next to dependent name",
+          "test_data": "",
+          "expected_result": "Dependent row is selected"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Age Out' action button",
+          "navigation_path": "Dependents List > Actions > Age Out",
+          "ui_element": "Age Out button",
+          "test_data": "",
+          "expected_result": "Age Out Dependent dialog appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter the age\u2011out effective date and confirm",
+          "navigation_path": "Age Out Dependent Dialog",
+          "ui_element": "Effective Date field, Confirm button",
+          "test_data": "Effective Date: 07/15/2026",
+          "expected_result": "System processes the age\u2011out request and displays a success toast message"
+        },
+        {
+          "step_no": 9,
+          "action": "Refresh the Dependents list",
+          "navigation_path": "Dependents Tab > Refresh button",
+          "ui_element": "Refresh icon",
+          "test_data": "",
+          "expected_result": "The dependent 'John Doe' no longer appears in the active dependents list"
+        }
+      ],
+      "expected_final_outcome": "The selected dependent is successfully aged out, removed from the employee's active benefits enrollment, and a confirmation message is displayed confirming the operation",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Dependent Age Out",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Dependent Age Out"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

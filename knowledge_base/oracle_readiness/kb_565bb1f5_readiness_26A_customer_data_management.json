@@ -1,0 +1,147 @@
+{
+  "kb_id": "565bb1f5",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:46:49.436805+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Customer Data Management",
+    "area": "sales",
+    "feature_count": 13,
+    "module_count": 5
+  },
+  "summary": "Customer Data Management 26A What's New: 13 features across 5 modules. 5 require opt-in/setup.",
+  "keywords": [
+    "Customer Data Management",
+    "CX",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Accounts and Contacts",
+    "CRM Common Components",
+    "CX Framework",
+    "Data Quality",
+    "Search"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Accounts and Contacts",
+      "module": "Accounts and Contacts",
+      "severity": "High",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Accounts and Contacts.",
+      "affected_features": [
+        "Business Plan Summary using GenAI",
+        "AI Account Advisor for Oracle Sales Cloud"
+      ],
+      "key_changes": [
+        "Business Plan Summary using GenAI",
+        "AI Account Advisor for Oracle Sales Cloud"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "CRM Common Components",
+      "module": "CRM Common Components",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in CRM Common Components.",
+      "affected_features": [
+        "Sales machine learning enhancements",
+        "Usability improvements for LinkedIn Integration"
+      ],
+      "key_changes": [
+        "Sales machine learning enhancements",
+        "Usability improvements for LinkedIn Integration"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "CX Framework",
+      "module": "CX Framework",
+      "severity": "Low",
+      "severity_justification": "4 features, 0 require opt-in.",
+      "impact_description": "4 new features in CX Framework.",
+      "affected_features": [
+        "An Administrator can create a Global action to show the Agent Team in a drawer.",
+        "An administrator can configure the title field on the Edit page",
+        "An event is raised for REST-based actions to support post-processing",
+        "Support Global Actions for Mobile"
+      ],
+      "key_changes": [
+        "An Administrator can create a Global action to show the Agent Team in a drawer.",
+        "An administrator can configure the title field on the Edit page",
+        "An event is raised for REST-based actions to support post-processing",
+        "Support Global Actions for Mobile"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Data Quality",
+      "module": "Data Quality",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Data Quality.",
+      "affected_features": [
+        "View Descriptive Flexfield Values in CX",
+        "Present Matching Suppliers and Partners in Dup Check when Creating Accounts"
+      ],
+      "key_changes": [
+        "View Descriptive Flexfield Values in CX",
+        "Present Matching Suppliers and Partners in Dup Check when Creating Accounts"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Search",
+      "module": "Search",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Search.",
+      "affected_features": [
+        "Perform search and filtering on Descriptive Flexfields using Adaptive Search",
+        "Pick fields for partial term matching in Adaptive Search",
+        "Update Any Public or Role based Saved Search As an Administrator"
+      ],
+      "key_changes": [
+        "Perform search and filtering on Descriptive Flexfields using Adaptive Search",
+        "Pick fields for partial term matching in Adaptive Search",
+        "Update Any Public or Role based Saved Search As an Administrator"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Accounts and Contacts",
+    "CRM Common Components",
+    "CX Framework",
+    "Data Quality",
+    "Search"
+  ],
+  "recommended_actions": [
+    "Review Accounts and Contacts changes and run regression tests.",
+    "Review CRM Common Components changes and run regression tests.",
+    "Review CX Framework changes and run regression tests.",
+    "Review Data Quality changes and run regression tests.",
+    "Review Search changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Customer Data Management 26A delivers 13 new features and enhancements across 5 functional areas. AI-driven features: 4. Features requiring opt-in or setup: 5.",
+  "ai_capabilities": [
+    "Business Plan Summary using GenAI",
+    "AI Account Advisor for Oracle Sales Cloud",
+    "Sales machine learning enhancements",
+    "An event is raised for REST-based actions to support post-processing"
+  ]
+}

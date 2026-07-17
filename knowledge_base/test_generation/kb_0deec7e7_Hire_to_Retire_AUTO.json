@@ -1,0 +1,1741 @@
+{
+  "kb_id": "0deec7e7",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-16T17:38:48.480352",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.75,
+  "verified_by_human": true,
+  "expires_at": "2026-10-14T17:38:48.480352",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "source_filename": "Hire to Retire — Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire — Coverage Gap Closure"
+  },
+  "keywords": [
+    "hire to retire",
+    "gap closure",
+    "taxonomy coverage"
+  ],
+  "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Hire to Retire.",
+  "requirements": {
+    "process_name": "Hire to Retire — Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "release": "AUTO",
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Talent Lifecycle > Manage Worker Performance > Performance Check Ins"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Talent Lifecycle > Manage Worker Development > Plan Career Paths & Training Requirements"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Talent Lifecycle > Manage Worker Development > Manage Individual Development Plan"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Talent Lifecycle > Manage Learning Programs > Manage Catalog Resources"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Talent Lifecycle > Manage Learning Programs > Manage Learning Catalog"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Talent Lifecycle > Manage Learning Assignments > Review Learner Participation"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Talent Lifecycle > Manage Learning Assignments > Manage My Team's Learning Assignments"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Talent Lifecycle > Manage Learning Assignments > Manage My Learning Assignments"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Talent Lifecycle > Manage Collaborative Learning > Create and Manage Video"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Talent Lifecycle > Manage Collaborative Learning > Create and Manage Learning Journey"
+      },
+      {
+        "id": "GAP-11",
+        "description": "Talent Lifecycle > Analyze Workforce Development > Generate Workforce Development Intelligence"
+      },
+      {
+        "id": "GAP-12",
+        "description": "Talent Lifecycle > Analyze Workforce Development > Analyze Workforce Development Performance"
+      },
+      {
+        "id": "GAP-13",
+        "description": "Rewards Lifecycle - Payroll > Manage Employee Payroll Data > Manage Payroll Transactions"
+      },
+      {
+        "id": "GAP-14",
+        "description": "Rewards Lifecycle - Payroll > Manage Employee Payroll Data > Process Wage Attachments"
+      },
+      {
+        "id": "GAP-15",
+        "description": "Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Processing > Produce & Distribute On-Cycle Payroll"
+      },
+      {
+        "id": "GAP-16",
+        "description": "Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Processing > Calculate Cost Distributions"
+      },
+      {
+        "id": "GAP-17",
+        "description": "Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Payroll Payments"
+      },
+      {
+        "id": "GAP-18",
+        "description": "Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Third Party Payments"
+      },
+      {
+        "id": "GAP-19",
+        "description": "Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Payroll Accounting Information"
+      },
+      {
+        "id": "GAP-20",
+        "description": "Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Manage Outbound Interfaces"
+      },
+      {
+        "id": "GAP-21",
+        "description": "Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Produce and Distribute Off-Cycle Payments"
+      },
+      {
+        "id": "GAP-22",
+        "description": "Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Payment Reissue Request"
+      },
+      {
+        "id": "GAP-23",
+        "description": "Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Process Payroll Replacements and Reversals"
+      },
+      {
+        "id": "GAP-24",
+        "description": "Rewards Lifecycle - Payroll > Manage Payroll Statutory Reporting > Manage Regulatory and Tax Reporting"
+      },
+      {
+        "id": "GAP-25",
+        "description": "Rewards Lifecycle - Payroll > Manage Payroll Statutory Reporting > Manage Year End Reporting"
+      },
+      {
+        "id": "GAP-26",
+        "description": "Rewards Lifecycle - Payroll > Manage Payroll Statutory Reporting > Manage Year End Corrections"
+      }
+    ],
+    "business_processes": []
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Performance Check In",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Worker exists",
+        "Supervisor exists",
+        "Performance document template exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Performance Check Ins page",
+          "navigation_path": "Navigator > Talent Management > Manage Worker Performance > Performance Check Ins",
+          "ui_element": "Performance Check Ins link",
+          "test_data": "none",
+          "expected_result": "Performance Check Ins page displays"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new Performance Check In",
+          "navigation_path": "Navigator > Talent Management > Manage Worker Performance > Performance Check Ins",
+          "ui_element": "Create button",
+          "test_data": "performance check in details",
+          "expected_result": "New Performance Check In created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Add performance check in details",
+          "navigation_path": "Navigator > Talent Management > Manage Worker Performance > Performance Check Ins",
+          "ui_element": "Performance Check In fields",
+          "test_data": "performance check in details",
+          "expected_result": "Performance check in details saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit Performance Check In for approval",
+          "navigation_path": "Navigator > Talent Management > Manage Worker Performance > Performance Check Ins",
+          "ui_element": "Submit button",
+          "test_data": "none",
+          "expected_result": "Performance Check In submitted successfully"
+        }
+      ],
+      "expected_final_outcome": "Performance Check In created and submitted successfully",
+      "tc_id": "GAP-0dee-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "source": "l3_gap_closure",
+      "l2_process": "Talent Lifecycle > Manage Worker Performance > Performance Check Ins",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Performance Check Ins"
+      ]
+    },
+    {
+      "tc_name": "Plan Career Path",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Worker exists",
+        "Job roles exist"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Career Development page",
+          "navigation_path": "Navigator > Talent Management > Manage Worker Development > Plan Career Paths & Training Requirements",
+          "ui_element": "Career Development link",
+          "test_data": "none",
+          "expected_result": "Career Development page displays"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for worker",
+          "navigation_path": "Navigator > Talent Management > Manage Worker Development > Plan Career Paths & Training Requirements",
+          "ui_element": "Search fields",
+          "test_data": "worker name",
+          "expected_result": "Worker details display"
+        },
+        {
+          "step_no": 4,
+          "action": "Plan career path",
+          "navigation_path": "Navigator > Talent Management > Manage Worker Development > Plan Career Paths & Training Requirements",
+          "ui_element": "Career Path fields",
+          "test_data": "career path details",
+          "expected_result": "Career path saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Add training requirements",
+          "navigation_path": "Navigator > Talent Management > Manage Worker Development > Plan Career Paths & Training Requirements",
+          "ui_element": "Training Requirements fields",
+          "test_data": "training requirements",
+          "expected_result": "Training requirements saved successfully"
+        }
+      ],
+      "expected_final_outcome": "Career path planned and training requirements added successfully",
+      "tc_id": "GAP-0dee-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "source": "l3_gap_closure",
+      "l2_process": "Talent Lifecycle > Manage Worker Development > Plan Career Paths & Training Requirements",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Worker Development > Plan Career Paths & Training Requirements"
+      ]
+    },
+    {
+      "tc_name": "Create Individual Development Plan",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Worker exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Individual Development Plan page",
+          "navigation_path": "Navigator > Talent Management > Manage Worker Development > Manage Individual Development Plan",
+          "ui_element": "Individual Development Plan link",
+          "test_data": "none",
+          "expected_result": "Individual Development Plan page displays"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new Individual Development Plan",
+          "navigation_path": "Navigator > Talent Management > Manage Worker Development > Manage Individual Development Plan",
+          "ui_element": "Create button",
+          "test_data": "development plan details",
+          "expected_result": "New Individual Development Plan created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Add development goals",
+          "navigation_path": "Navigator > Talent Management > Manage Worker Development > Manage Individual Development Plan",
+          "ui_element": "Development Goals fields",
+          "test_data": "development goals",
+          "expected_result": "Development goals saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit Individual Development Plan for approval",
+          "navigation_path": "Navigator > Talent Management > Manage Worker Development > Manage Individual Development Plan",
+          "ui_element": "Submit button",
+          "test_data": "none",
+          "expected_result": "Individual Development Plan submitted successfully"
+        }
+      ],
+      "expected_final_outcome": "Individual Development Plan created and submitted successfully",
+      "tc_id": "GAP-0dee-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "source": "l3_gap_closure",
+      "l2_process": "Talent Lifecycle > Manage Worker Development > Manage Individual Development Plan",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Individual Development Plan"
+      ]
+    },
+    {
+      "tc_name": "Create Catalog Resource",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Learning program exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Catalog Resources page",
+          "navigation_path": "Navigator > Talent Management > Manage Learning Programs > Manage Catalog Resources",
+          "ui_element": "Catalog Resources link",
+          "test_data": "none",
+          "expected_result": "Catalog Resources page displays"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new Catalog Resource",
+          "navigation_path": "Navigator > Talent Management > Manage Learning Programs > Manage Catalog Resources",
+          "ui_element": "Create button",
+          "test_data": "catalog resource details",
+          "expected_result": "New Catalog Resource created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Add resource details",
+          "navigation_path": "Navigator > Talent Management > Manage Learning Programs > Manage Catalog Resources",
+          "ui_element": "Resource Details fields",
+          "test_data": "resource details",
+          "expected_result": "Resource details saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Assign catalog resource to learning program",
+          "navigation_path": "Navigator > Talent Management > Manage Learning Programs > Manage Catalog Resources",
+          "ui_element": "Assign button",
+          "test_data": "learning program",
+          "expected_result": "Catalog resource assigned to learning program successfully"
+        }
+      ],
+      "expected_final_outcome": "Catalog Resource created and assigned to learning program successfully",
+      "tc_id": "GAP-0dee-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "source": "l3_gap_closure",
+      "l2_process": "Talent Lifecycle > Manage Learning Programs > Manage Catalog Resources",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Learning Programs > Manage Catalog Resources"
+      ]
+    },
+    {
+      "tc_name": "Create Learning Catalog",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Learning program exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Learning Catalog page",
+          "navigation_path": "Navigator > Talent Management > Manage Learning Programs > Manage Learning Catalog",
+          "ui_element": "Learning Catalog link",
+          "test_data": "none",
+          "expected_result": "Learning Catalog page displays"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new Learning Catalog",
+          "navigation_path": "Navigator > Talent Management > Manage Learning Programs > Manage Learning Catalog",
+          "ui_element": "Create button",
+          "test_data": "learning catalog details",
+          "expected_result": "New Learning Catalog created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Add learning catalog items",
+          "navigation_path": "Navigator > Talent Management > Manage Learning Programs > Manage Learning Catalog",
+          "ui_element": "Learning Catalog Items fields",
+          "test_data": "learning catalog items",
+          "expected_result": "Learning catalog items saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Publish Learning Catalog",
+          "navigation_path": "Navigator > Talent Management > Manage Learning Programs > Manage Learning Catalog",
+          "ui_element": "Publish button",
+          "test_data": "none",
+          "expected_result": "Learning Catalog published successfully"
+        }
+      ],
+      "expected_final_outcome": "Learning Catalog created and published successfully",
+      "tc_id": "GAP-0dee-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "source": "l3_gap_closure",
+      "l2_process": "Talent Lifecycle > Manage Learning Programs > Manage Learning Catalog",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Learning Programs > Manage Learning Catalog"
+      ]
+    },
+    {
+      "tc_name": "Review Learner Participation Test",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Learner participation data is available",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Learning Assignments",
+          "navigation_path": "Navigator > Talent Lifecycle > Manage Learning Assignments",
+          "ui_element": "Manage Learning Assignments link",
+          "test_data": "None",
+          "expected_result": "Manage Learning Assignments page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Review Learner Participation",
+          "navigation_path": "Manage Learning Assignments > Review Learner Participation",
+          "ui_element": "Review Learner Participation link",
+          "test_data": "None",
+          "expected_result": "Review Learner Participation page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Filter by learner and assignment",
+          "navigation_path": "Review Learner Participation",
+          "ui_element": "Filter fields",
+          "test_data": "sample learner and assignment",
+          "expected_result": "Learner participation data is filtered correctly"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify learner participation details",
+          "navigation_path": "Review Learner Participation",
+          "ui_element": "Learner participation table",
+          "test_data": "None",
+          "expected_result": "Learner participation details are accurately displayed"
+        }
+      ],
+      "expected_final_outcome": "Learner participation data is successfully reviewed",
+      "tc_id": "GAP-0dee-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "source": "l3_gap_closure",
+      "l2_process": "Talent Lifecycle > Manage Learning Assignments > Review Learner Participation",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Learning Assignments > Review Learner Participation"
+      ]
+    },
+    {
+      "tc_name": "Manage My Team's Learning Assignments Test",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has team members with learning assignments",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Learning Assignments",
+          "navigation_path": "Navigator > Talent Lifecycle > Manage Learning Assignments",
+          "ui_element": "Manage Learning Assignments link",
+          "test_data": "None",
+          "expected_result": "Manage Learning Assignments page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Manage My Team's Learning Assignments",
+          "navigation_path": "Manage Learning Assignments > Manage My Team's Learning Assignments",
+          "ui_element": "Manage My Team's Learning Assignments link",
+          "test_data": "None",
+          "expected_result": "Manage My Team's Learning Assignments page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Filter by team member and assignment",
+          "navigation_path": "Manage My Team's Learning Assignments",
+          "ui_element": "Filter fields",
+          "test_data": "sample team member and assignment",
+          "expected_result": "Team member learning assignments are filtered correctly"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify team member learning assignment details",
+          "navigation_path": "Manage My Team's Learning Assignments",
+          "ui_element": "Team member learning assignments table",
+          "test_data": "None",
+          "expected_result": "Team member learning assignment details are accurately displayed"
+        }
+      ],
+      "expected_final_outcome": "My team's learning assignments are successfully managed",
+      "tc_id": "GAP-0dee-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "source": "l3_gap_closure",
+      "l2_process": "Talent Lifecycle > Manage Learning Assignments > Manage My Team's Learning Assignments",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Learning Assignments > Manage My Team's Learning Assignments"
+      ]
+    },
+    {
+      "tc_name": "Manage My Learning Assignments Test",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has learning assignments",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Learning Assignments",
+          "navigation_path": "Navigator > Talent Lifecycle > Manage Learning Assignments",
+          "ui_element": "Manage Learning Assignments link",
+          "test_data": "None",
+          "expected_result": "Manage Learning Assignments page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Manage My Learning Assignments",
+          "navigation_path": "Manage Learning Assignments > Manage My Learning Assignments",
+          "ui_element": "Manage My Learning Assignments link",
+          "test_data": "None",
+          "expected_result": "Manage My Learning Assignments page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Filter by assignment and status",
+          "navigation_path": "Manage My Learning Assignments",
+          "ui_element": "Filter fields",
+          "test_data": "sample assignment and status",
+          "expected_result": "Learning assignments are filtered correctly"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify learning assignment details",
+          "navigation_path": "Manage My Learning Assignments",
+          "ui_element": "Learning assignments table",
+          "test_data": "None",
+          "expected_result": "Learning assignment details are accurately displayed"
+        }
+      ],
+      "expected_final_outcome": "My learning assignments are successfully managed",
+      "tc_id": "GAP-0dee-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "source": "l3_gap_closure",
+      "l2_process": "Talent Lifecycle > Manage Learning Assignments > Manage My Learning Assignments",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Learning Assignments > Manage My Learning Assignments"
+      ]
+    },
+    {
+      "tc_name": "Create and Manage Video Test",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions",
+        "Video content is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Collaborative Learning",
+          "navigation_path": "Navigator > Talent Lifecycle > Manage Collaborative Learning",
+          "ui_element": "Manage Collaborative Learning link",
+          "test_data": "None",
+          "expected_result": "Manage Collaborative Learning page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Create and Manage Video",
+          "navigation_path": "Manage Collaborative Learning > Create and Manage Video",
+          "ui_element": "Create and Manage Video link",
+          "test_data": "None",
+          "expected_result": "Create and Manage Video page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Upload video content",
+          "navigation_path": "Create and Manage Video",
+          "ui_element": "Upload button",
+          "test_data": "sample video file",
+          "expected_result": "Video content is successfully uploaded"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify video details",
+          "navigation_path": "Create and Manage Video",
+          "ui_element": "Video details section",
+          "test_data": "None",
+          "expected_result": "Video details are accurately displayed"
+        }
+      ],
+      "expected_final_outcome": "Video content is successfully created and managed",
+      "tc_id": "GAP-0dee-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "source": "l3_gap_closure",
+      "l2_process": "Talent Lifecycle > Manage Collaborative Learning > Create and Manage Video",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Collaborative Learning > Create and Manage Video"
+      ]
+    },
+    {
+      "tc_name": "Create and Manage Learning Journey Test",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions",
+        "Learning journey content is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Collaborative Learning",
+          "navigation_path": "Navigator > Talent Lifecycle > Manage Collaborative Learning",
+          "ui_element": "Manage Collaborative Learning link",
+          "test_data": "None",
+          "expected_result": "Manage Collaborative Learning page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Create and Manage Learning Journey",
+          "navigation_path": "Manage Collaborative Learning > Create and Manage Learning Journey",
+          "ui_element": "Create and Manage Learning Journey link",
+          "test_data": "None",
+          "expected_result": "Create and Manage Learning Journey page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Create new learning journey",
+          "navigation_path": "Create and Manage Learning Journey",
+          "ui_element": "Create button",
+          "test_data": "sample learning journey details",
+          "expected_result": "Learning journey is successfully created"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify learning journey details",
+          "navigation_path": "Create and Manage Learning Journey",
+          "ui_element": "Learning journey details section",
+          "test_data": "None",
+          "expected_result": "Learning journey details are accurately displayed"
+        }
+      ],
+      "expected_final_outcome": "Learning journey is successfully created and managed",
+      "tc_id": "GAP-0dee-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "source": "l3_gap_closure",
+      "l2_process": "Talent Lifecycle > Manage Collaborative Learning > Create and Manage Learning Journey",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Collaborative Learning > Create and Manage Learning Journey"
+      ]
+    },
+    {
+      "tc_name": "Generate Workforce Development Intelligence Report",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Workforce development data is available",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Workforce Development page",
+          "navigation_path": "Navigator > Talent Management > Workforce Development",
+          "ui_element": "Workforce Development link",
+          "test_data": "None",
+          "expected_result": "Workforce Development page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Generate Workforce Development Intelligence report",
+          "navigation_path": "Navigator > Talent Management > Workforce Development > Intelligence",
+          "ui_element": "Generate Report button",
+          "test_data": "Select a valid workforce development program",
+          "expected_result": "Report is generated successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify report contents",
+          "navigation_path": "Navigator > Talent Management > Workforce Development > Intelligence",
+          "ui_element": "Report table",
+          "test_data": "Verify report columns and data",
+          "expected_result": "Report contains expected data and columns"
+        },
+        {
+          "step_no": 5,
+          "action": "Download and save the report",
+          "navigation_path": "Navigator > Talent Management > Workforce Development > Intelligence",
+          "ui_element": "Download button",
+          "test_data": "Select a valid file format",
+          "expected_result": "Report is downloaded and saved successfully"
+        }
+      ],
+      "expected_final_outcome": "Workforce Development Intelligence report is generated and downloaded successfully",
+      "tc_id": "GAP-0dee-011",
+      "scenario_id": "GAP-11",
+      "requirement_id": "GAP-11",
+      "source": "l3_gap_closure",
+      "l2_process": "Talent Lifecycle > Analyze Workforce Development > Generate Workforce Development Intelligence",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Analyze Workforce Development > Generate Workforce Development Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Analyze Workforce Development Performance Metrics",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Workforce development data is available",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Workforce Development page",
+          "navigation_path": "Navigator > Talent Management > Workforce Development",
+          "ui_element": "Workforce Development link",
+          "test_data": "None",
+          "expected_result": "Workforce Development page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select a workforce development program",
+          "navigation_path": "Navigator > Talent Management > Workforce Development > Performance",
+          "ui_element": "Program selection dropdown",
+          "test_data": "Select a valid program",
+          "expected_result": "Program details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "View performance metrics",
+          "navigation_path": "Navigator > Talent Management > Workforce Development > Performance",
+          "ui_element": "Metrics table",
+          "test_data": "Verify metrics columns and data",
+          "expected_result": "Metrics are displayed correctly"
+        },
+        {
+          "step_no": 5,
+          "action": "Drill down into detailed metrics",
+          "navigation_path": "Navigator > Talent Management > Workforce Development > Performance",
+          "ui_element": "Drill-down link",
+          "test_data": "Select a metric to drill down into",
+          "expected_result": "Detailed metrics are displayed"
+        }
+      ],
+      "expected_final_outcome": "Workforce Development performance metrics are analyzed and displayed correctly",
+      "tc_id": "GAP-0dee-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "source": "l3_gap_closure",
+      "l2_process": "Talent Lifecycle > Analyze Workforce Development > Analyze Workforce Development Performance",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Analyze Workforce Development > Analyze Workforce Development Performance"
+      ]
+    },
+    {
+      "tc_name": "Create and Approve Payroll Transaction",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Payroll setup is complete",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Payroll Transactions page",
+          "navigation_path": "Navigator > Payroll > Transactions",
+          "ui_element": "Transactions link",
+          "test_data": "None",
+          "expected_result": "Payroll Transactions page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new payroll transaction",
+          "navigation_path": "Navigator > Payroll > Transactions",
+          "ui_element": "Create Transaction button",
+          "test_data": "Enter valid transaction details",
+          "expected_result": "Transaction is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Submit transaction for approval",
+          "navigation_path": "Navigator > Payroll > Transactions",
+          "ui_element": "Submit for Approval button",
+          "test_data": "None",
+          "expected_result": "Transaction is submitted for approval"
+        },
+        {
+          "step_no": 5,
+          "action": "Approve the payroll transaction",
+          "navigation_path": "Navigator > Payroll > Transactions",
+          "ui_element": "Approve button",
+          "test_data": "None",
+          "expected_result": "Transaction is approved successfully"
+        }
+      ],
+      "expected_final_outcome": "Payroll transaction is created, submitted, and approved successfully",
+      "tc_id": "GAP-0dee-013",
+      "scenario_id": "GAP-13",
+      "requirement_id": "GAP-13",
+      "source": "l3_gap_closure",
+      "l2_process": "Rewards Lifecycle - Payroll > Manage Employee Payroll Data > Manage Payroll Transactions",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage Employee Payroll Data > Manage Payroll Transactions"
+      ]
+    },
+    {
+      "tc_name": "Process Wage Attachment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Wage attachment setup is complete",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Wage Attachments page",
+          "navigation_path": "Navigator > Payroll > Wage Attachments",
+          "ui_element": "Wage Attachments link",
+          "test_data": "None",
+          "expected_result": "Wage Attachments page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new wage attachment",
+          "navigation_path": "Navigator > Payroll > Wage Attachments",
+          "ui_element": "Create Attachment button",
+          "test_data": "Enter valid attachment details",
+          "expected_result": "Attachment is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Process the wage attachment",
+          "navigation_path": "Navigator > Payroll > Wage Attachments",
+          "ui_element": "Process Attachment button",
+          "test_data": "None",
+          "expected_result": "Attachment is processed successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify attachment status",
+          "navigation_path": "Navigator > Payroll > Wage Attachments",
+          "ui_element": "Attachment status field",
+          "test_data": "Verify attachment status",
+          "expected_result": "Attachment status is updated correctly"
+        }
+      ],
+      "expected_final_outcome": "Wage attachment is created, processed, and status is updated correctly",
+      "tc_id": "GAP-0dee-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "source": "l3_gap_closure",
+      "l2_process": "Rewards Lifecycle - Payroll > Manage Employee Payroll Data > Process Wage Attachments",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage Employee Payroll Data > Process Wage Attachments"
+      ]
+    },
+    {
+      "tc_name": "Produce and Distribute On-Cycle Payroll",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Payroll setup is complete",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to On-Cycle Payroll page",
+          "navigation_path": "Navigator > Payroll > On-Cycle Payroll",
+          "ui_element": "On-Cycle Payroll link",
+          "test_data": "None",
+          "expected_result": "On-Cycle Payroll page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Produce on-cycle payroll",
+          "navigation_path": "Navigator > Payroll > On-Cycle Payroll",
+          "ui_element": "Produce Payroll button",
+          "test_data": "None",
+          "expected_result": "Payroll is produced successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Distribute on-cycle payroll",
+          "navigation_path": "Navigator > Payroll > On-Cycle Payroll",
+          "ui_element": "Distribute Payroll button",
+          "test_data": "None",
+          "expected_result": "Payroll is distributed successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify payroll distribution status",
+          "navigation_path": "Navigator > Payroll > On-Cycle Payroll",
+          "ui_element": "Payroll distribution status field",
+          "test_data": "Verify payroll distribution status",
+          "expected_result": "Payroll distribution status is updated correctly"
+        }
+      ],
+      "expected_final_outcome": "On-cycle payroll is produced and distributed successfully",
+      "tc_id": "GAP-0dee-015",
+      "scenario_id": "GAP-15",
+      "requirement_id": "GAP-15",
+      "source": "l3_gap_closure",
+      "l2_process": "Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Processing > Produce & Distribute On-Cycle Payroll",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Processing > Produce & Distribute On-Cycle Payroll"
+      ]
+    },
+    {
+      "tc_name": "Validate Cost Distribution Calculation",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Payroll batch is created and ready for cost distribution calculation"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Payroll batch",
+          "navigation_path": "Navigator > Payroll > Payroll Batch",
+          "ui_element": "Batch Name field",
+          "test_data": "existing batch name",
+          "expected_result": "Payroll batch details page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Run cost distribution calculation",
+          "navigation_path": "Navigator > Payroll > Manage On-Cycle Payroll Processing",
+          "ui_element": "Calculate Cost Distributions button",
+          "test_data": "select the batch",
+          "expected_result": "Cost distribution calculation process initiates"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify cost distribution results",
+          "navigation_path": "Navigator > Payroll > Payroll Batch",
+          "ui_element": "Cost Distribution Results table",
+          "test_data": "batch name",
+          "expected_result": "Cost distribution results are displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Validate cost distribution amounts",
+          "navigation_path": "Navigator > Payroll > Payroll Batch",
+          "ui_element": "Cost Distribution Details table",
+          "test_data": "batch name",
+          "expected_result": "Cost distribution amounts are accurately calculated"
+        }
+      ],
+      "expected_final_outcome": "Cost distribution calculation is successful and accurate",
+      "tc_id": "GAP-0dee-016",
+      "scenario_id": "GAP-16",
+      "requirement_id": "GAP-16",
+      "source": "l3_gap_closure",
+      "l2_process": "Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Processing > Calculate Cost Distributions",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Processing > Calculate Cost Distributions"
+      ]
+    },
+    {
+      "tc_name": "Validate Payroll Payment Distribution",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Payroll batch is created and ready for payment distribution"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Payroll batch",
+          "navigation_path": "Navigator > Payroll > Payroll Batch",
+          "ui_element": "Batch Name field",
+          "test_data": "existing batch name",
+          "expected_result": "Payroll batch details page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Run payroll payment distribution",
+          "navigation_path": "Navigator > Payroll > Manage On-Cycle Post Payroll Processing",
+          "ui_element": "Distribute Payroll Payments button",
+          "test_data": "select the batch",
+          "expected_result": "Payroll payment distribution process initiates"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify payment distribution results",
+          "navigation_path": "Navigator > Payroll > Payroll Batch",
+          "ui_element": "Payment Distribution Results table",
+          "test_data": "batch name",
+          "expected_result": "Payment distribution results are displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Validate payment distribution amounts",
+          "navigation_path": "Navigator > Payroll > Payroll Batch",
+          "ui_element": "Payment Distribution Details table",
+          "test_data": "batch name",
+          "expected_result": "Payment distribution amounts are accurately calculated"
+        }
+      ],
+      "expected_final_outcome": "Payroll payment distribution is successful and accurate",
+      "tc_id": "GAP-0dee-017",
+      "scenario_id": "GAP-17",
+      "requirement_id": "GAP-17",
+      "source": "l3_gap_closure",
+      "l2_process": "Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Payroll Payments",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Payroll Payments"
+      ]
+    },
+    {
+      "tc_name": "Validate Third Party Payment Distribution",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Payroll batch is created and ready for third party payment distribution"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Payroll batch",
+          "navigation_path": "Navigator > Payroll > Payroll Batch",
+          "ui_element": "Batch Name field",
+          "test_data": "existing batch name",
+          "expected_result": "Payroll batch details page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Run third party payment distribution",
+          "navigation_path": "Navigator > Payroll > Manage On-Cycle Post Payroll Processing",
+          "ui_element": "Distribute Third Party Payments button",
+          "test_data": "select the batch",
+          "expected_result": "Third party payment distribution process initiates"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify third party payment distribution results",
+          "navigation_path": "Navigator > Payroll > Payroll Batch",
+          "ui_element": "Third Party Payment Distribution Results table",
+          "test_data": "batch name",
+          "expected_result": "Third party payment distribution results are displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Validate third party payment distribution amounts",
+          "navigation_path": "Navigator > Payroll > Payroll Batch",
+          "ui_element": "Third Party Payment Distribution Details table",
+          "test_data": "batch name",
+          "expected_result": "Third party payment distribution amounts are accurately calculated"
+        }
+      ],
+      "expected_final_outcome": "Third party payment distribution is successful and accurate",
+      "tc_id": "GAP-0dee-018",
+      "scenario_id": "GAP-18",
+      "requirement_id": "GAP-18",
+      "source": "l3_gap_closure",
+      "l2_process": "Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Third Party Payments",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Third Party Payments"
+      ]
+    },
+    {
+      "tc_name": "Validate Payroll Accounting Information Distribution",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Payroll batch is created and ready for accounting information distribution"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Payroll batch",
+          "navigation_path": "Navigator > Payroll > Payroll Batch",
+          "ui_element": "Batch Name field",
+          "test_data": "existing batch name",
+          "expected_result": "Payroll batch details page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Run payroll accounting information distribution",
+          "navigation_path": "Navigator > Payroll > Manage On-Cycle Post Payroll Processing",
+          "ui_element": "Distribute Payroll Accounting Information button",
+          "test_data": "select the batch",
+          "expected_result": "Payroll accounting information distribution process initiates"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify accounting information distribution results",
+          "navigation_path": "Navigator > Payroll > Payroll Batch",
+          "ui_element": "Accounting Information Distribution Results table",
+          "test_data": "batch name",
+          "expected_result": "Accounting information distribution results are displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Validate accounting information distribution details",
+          "navigation_path": "Navigator > Payroll > Payroll Batch",
+          "ui_element": "Accounting Information Distribution Details table",
+          "test_data": "batch name",
+          "expected_result": "Accounting information distribution details are accurately calculated"
+        }
+      ],
+      "expected_final_outcome": "Payroll accounting information distribution is successful and accurate",
+      "tc_id": "GAP-0dee-019",
+      "scenario_id": "GAP-19",
+      "requirement_id": "GAP-19",
+      "source": "l3_gap_closure",
+      "l2_process": "Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Payroll Accounting Information",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Payroll Accounting Information"
+      ]
+    },
+    {
+      "tc_name": "Validate Outbound Interface Management",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Payroll batch is created and ready for outbound interface management"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Payroll batch",
+          "navigation_path": "Navigator > Payroll > Payroll Batch",
+          "ui_element": "Batch Name field",
+          "test_data": "existing batch name",
+          "expected_result": "Payroll batch details page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Run outbound interface management",
+          "navigation_path": "Navigator > Payroll > Manage On-Cycle Post Payroll Processing",
+          "ui_element": "Manage Outbound Interfaces button",
+          "test_data": "select the batch",
+          "expected_result": "Outbound interface management process initiates"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify outbound interface results",
+          "navigation_path": "Navigator > Payroll > Payroll Batch",
+          "ui_element": "Outbound Interface Results table",
+          "test_data": "batch name",
+          "expected_result": "Outbound interface results are displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Validate outbound interface details",
+          "navigation_path": "Navigator > Payroll > Payroll Batch",
+          "ui_element": "Outbound Interface Details table",
+          "test_data": "batch name",
+          "expected_result": "Outbound interface details are accurately calculated"
+        }
+      ],
+      "expected_final_outcome": "Outbound interface management is successful and accurate",
+      "tc_id": "GAP-0dee-020",
+      "scenario_id": "GAP-20",
+      "requirement_id": "GAP-20",
+      "source": "l3_gap_closure",
+      "l2_process": "Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Manage Outbound Interfaces",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Manage Outbound Interfaces"
+      ]
+    },
+    {
+      "tc_name": "Off-Cycle Payment Production",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Payroll is set up",
+        "Off-cycle payroll batch is created"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Off-Cycle Payroll",
+          "navigation_path": "Navigator > Payroll > Manage Off-Cycle Payroll",
+          "ui_element": "Off-Cycle Payroll link",
+          "test_data": "None",
+          "expected_result": "Off-Cycle Payroll page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for off-cycle payroll batch",
+          "navigation_path": "Navigator > Payroll > Manage Off-Cycle Payroll",
+          "ui_element": "Search field",
+          "test_data": "off-cycle payroll batch name",
+          "expected_result": "Off-cycle payroll batch found"
+        },
+        {
+          "step_no": 4,
+          "action": "Produce and distribute off-cycle payments",
+          "navigation_path": "Navigator > Payroll > Manage Off-Cycle Payroll",
+          "ui_element": "Produce and Distribute button",
+          "test_data": "None",
+          "expected_result": "Off-cycle payments produced and distributed successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify payment status",
+          "navigation_path": "Navigator > Payroll > Manage Off-Cycle Payroll",
+          "ui_element": "Payment Status field",
+          "test_data": "None",
+          "expected_result": "Payment status updated to 'Produced' and 'Distributed'"
+        },
+        {
+          "step_no": 6,
+          "action": "Log out",
+          "navigation_path": "Navigator > Payroll > Manage Off-Cycle Payroll",
+          "ui_element": "Logout link",
+          "test_data": "None",
+          "expected_result": "Logout successful"
+        }
+      ],
+      "expected_final_outcome": "Off-cycle payments are produced and distributed successfully",
+      "tc_id": "GAP-0dee-021",
+      "scenario_id": "GAP-21",
+      "requirement_id": "GAP-21",
+      "source": "l3_gap_closure",
+      "l2_process": "Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Produce and Distribute Off-Cycle Payments",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Produce and Distribute Off-Cycle Payments"
+      ]
+    },
+    {
+      "tc_name": "Payment Reissue Request",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Payroll is set up",
+        "Off-cycle payroll batch is created"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Off-Cycle Payroll",
+          "navigation_path": "Navigator > Payroll > Manage Off-Cycle Payroll",
+          "ui_element": "Off-Cycle Payroll link",
+          "test_data": "None",
+          "expected_result": "Off-Cycle Payroll page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for off-cycle payroll batch",
+          "navigation_path": "Navigator > Payroll > Manage Off-Cycle Payroll",
+          "ui_element": "Search field",
+          "test_data": "off-cycle payroll batch name",
+          "expected_result": "Off-cycle payroll batch found"
+        },
+        {
+          "step_no": 4,
+          "action": "Submit payment reissue request",
+          "navigation_path": "Navigator > Payroll > Manage Off-Cycle Payroll",
+          "ui_element": "Reissue Payment button",
+          "test_data": "None",
+          "expected_result": "Payment reissue request submitted successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify payment reissue status",
+          "navigation_path": "Navigator > Payroll > Manage Off-Cycle Payroll",
+          "ui_element": "Payment Reissue Status field",
+          "test_data": "None",
+          "expected_result": "Payment reissue status updated to 'Requested'"
+        },
+        {
+          "step_no": 6,
+          "action": "Log out",
+          "navigation_path": "Navigator > Payroll > Manage Off-Cycle Payroll",
+          "ui_element": "Logout link",
+          "test_data": "None",
+          "expected_result": "Logout successful"
+        }
+      ],
+      "expected_final_outcome": "Payment reissue request is submitted successfully",
+      "tc_id": "GAP-0dee-022",
+      "scenario_id": "GAP-22",
+      "requirement_id": "GAP-22",
+      "source": "l3_gap_closure",
+      "l2_process": "Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Payment Reissue Request",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Payment Reissue Request"
+      ]
+    },
+    {
+      "tc_name": "Payroll Replacement and Reversal",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Payroll is set up",
+        "Off-cycle payroll batch is created"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Off-Cycle Payroll",
+          "navigation_path": "Navigator > Payroll > Manage Off-Cycle Payroll",
+          "ui_element": "Off-Cycle Payroll link",
+          "test_data": "None",
+          "expected_result": "Off-Cycle Payroll page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for off-cycle payroll batch",
+          "navigation_path": "Navigator > Payroll > Manage Off-Cycle Payroll",
+          "ui_element": "Search field",
+          "test_data": "off-cycle payroll batch name",
+          "expected_result": "Off-cycle payroll batch found"
+        },
+        {
+          "step_no": 4,
+          "action": "Process payroll replacements and reversals",
+          "navigation_path": "Navigator > Payroll > Manage Off-Cycle Payroll",
+          "ui_element": "Process Replacements and Reversals button",
+          "test_data": "None",
+          "expected_result": "Payroll replacements and reversals processed successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify payroll replacement and reversal status",
+          "navigation_path": "Navigator > Payroll > Manage Off-Cycle Payroll",
+          "ui_element": "Payroll Replacement and Reversal Status field",
+          "test_data": "None",
+          "expected_result": "Payroll replacement and reversal status updated to 'Processed'"
+        },
+        {
+          "step_no": 6,
+          "action": "Log out",
+          "navigation_path": "Navigator > Payroll > Manage Off-Cycle Payroll",
+          "ui_element": "Logout link",
+          "test_data": "None",
+          "expected_result": "Logout successful"
+        }
+      ],
+      "expected_final_outcome": "Payroll replacements and reversals are processed successfully",
+      "tc_id": "GAP-0dee-023",
+      "scenario_id": "GAP-23",
+      "requirement_id": "GAP-23",
+      "source": "l3_gap_closure",
+      "l2_process": "Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Process Payroll Replacements and Reversals",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Process Payroll Replacements and Reversals"
+      ]
+    },
+    {
+      "tc_name": "Regulatory and Tax Reporting",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Payroll is set up",
+        "Regulatory and tax reporting setup is complete"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Payroll Statutory Reporting",
+          "navigation_path": "Navigator > Payroll > Manage Payroll Statutory Reporting",
+          "ui_element": "Payroll Statutory Reporting link",
+          "test_data": "None",
+          "expected_result": "Payroll Statutory Reporting page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Manage regulatory and tax reporting",
+          "navigation_path": "Navigator > Payroll > Manage Payroll Statutory Reporting",
+          "ui_element": "Regulatory and Tax Reporting link",
+          "test_data": "None",
+          "expected_result": "Regulatory and tax reporting options displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Submit regulatory and tax reports",
+          "navigation_path": "Navigator > Payroll > Manage Payroll Statutory Reporting",
+          "ui_element": "Submit Reports button",
+          "test_data": "None",
+          "expected_result": "Regulatory and tax reports submitted successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify regulatory and tax reporting status",
+          "navigation_path": "Navigator > Payroll > Manage Payroll Statutory Reporting",
+          "ui_element": "Regulatory and Tax Reporting Status field",
+          "test_data": "None",
+          "expected_result": "Regulatory and tax reporting status updated to 'Submitted'"
+        },
+        {
+          "step_no": 6,
+          "action": "Log out",
+          "navigation_path": "Navigator > Payroll > Manage Payroll Statutory Reporting",
+          "ui_element": "Logout link",
+          "test_data": "None",
+          "expected_result": "Logout successful"
+        }
+      ],
+      "expected_final_outcome": "Regulatory and tax reports are submitted successfully",
+      "tc_id": "GAP-0dee-024",
+      "scenario_id": "GAP-24",
+      "requirement_id": "GAP-24",
+      "source": "l3_gap_closure",
+      "l2_process": "Rewards Lifecycle - Payroll > Manage Payroll Statutory Reporting > Manage Regulatory and Tax Reporting",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage Payroll Statutory Reporting > Manage Regulatory and Tax Reporting"
+      ]
+    },
+    {
+      "tc_name": "Year End Reporting",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Payroll is set up",
+        "Year end reporting setup is complete"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Payroll Statutory Reporting",
+          "navigation_path": "Navigator > Payroll > Manage Payroll Statutory Reporting",
+          "ui_element": "Payroll Statutory Reporting link",
+          "test_data": "None",
+          "expected_result": "Payroll Statutory Reporting page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Manage year end reporting",
+          "navigation_path": "Navigator > Payroll > Manage Payroll Statutory Reporting",
+          "ui_element": "Year End Reporting link",
+          "test_data": "None",
+          "expected_result": "Year end reporting options displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Submit year end reports",
+          "navigation_path": "Navigator > Payroll > Manage Payroll Statutory Reporting",
+          "ui_element": "Submit Reports button",
+          "test_data": "None",
+          "expected_result": "Year end reports submitted successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify year end reporting status",
+          "navigation_path": "Navigator > Payroll > Manage Payroll Statutory Reporting",
+          "ui_element": "Year End Reporting Status field",
+          "test_data": "None",
+          "expected_result": "Year end reporting status updated to 'Submitted'"
+        },
+        {
+          "step_no": 6,
+          "action": "Log out",
+          "navigation_path": "Navigator > Payroll > Manage Payroll Statutory Reporting",
+          "ui_element": "Logout link",
+          "test_data": "None",
+          "expected_result": "Logout successful"
+        }
+      ],
+      "expected_final_outcome": "Year end reports are submitted successfully",
+      "tc_id": "GAP-0dee-025",
+      "scenario_id": "GAP-25",
+      "requirement_id": "GAP-25",
+      "source": "l3_gap_closure",
+      "l2_process": "Rewards Lifecycle - Payroll > Manage Payroll Statutory Reporting > Manage Year End Reporting",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage Payroll Statutory Reporting > Manage Year End Reporting"
+      ]
+    },
+    {
+      "tc_name": "Year End Corrections Submission",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Payroll statutory reporting setup is complete",
+        "Year end corrections data is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Payroll Statutory Reporting",
+          "navigation_path": "Navigator > Payroll > Statutory Reporting",
+          "ui_element": "Manage Payroll Statutory Reporting link",
+          "test_data": "None",
+          "expected_result": "Payroll Statutory Reporting page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Access Year End Corrections",
+          "navigation_path": "Navigator > Payroll > Statutory Reporting > Manage Year End Corrections",
+          "ui_element": "Manage Year End Corrections link",
+          "test_data": "None",
+          "expected_result": "Year End Corrections page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Submit Year End Corrections",
+          "navigation_path": "Navigator > Payroll > Statutory Reporting > Manage Year End Corrections",
+          "ui_element": "Submit button",
+          "test_data": "Valid year end corrections data",
+          "expected_result": "Year end corrections submission is successful"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify Submission Status",
+          "navigation_path": "Navigator > Payroll > Statutory Reporting > Manage Year End Corrections",
+          "ui_element": "Submission Status field",
+          "test_data": "None",
+          "expected_result": "Submission status is updated to 'Submitted'"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify Audit Trail",
+          "navigation_path": "Navigator > Payroll > Statutory Reporting > Manage Year End Corrections",
+          "ui_element": "Audit Trail link",
+          "test_data": "None",
+          "expected_result": "Audit trail is updated with submission details"
+        }
+      ],
+      "expected_final_outcome": "Year end corrections are successfully submitted and audit trail is updated",
+      "tc_id": "GAP-0dee-026",
+      "scenario_id": "GAP-26",
+      "requirement_id": "GAP-26",
+      "source": "l3_gap_closure",
+      "l2_process": "Rewards Lifecycle - Payroll > Manage Payroll Statutory Reporting > Manage Year End Corrections",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage Payroll Statutory Reporting > Manage Year End Corrections"
+      ]
+    }
+  ]
+}

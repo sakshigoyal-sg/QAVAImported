@@ -1,0 +1,254 @@
+{
+  "kb_id": "89bbdb86-e339-49f9-87ab-b035af4551e5",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:18:56.969513+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:18:56.969555+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cloud Service Management",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Cloud Service Management \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Cloud Service Management \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "administer",
+    "auto",
+    "cloud",
+    "cloud service management",
+    "establish",
+    "governance",
+    "l3_gap_closure",
+    "manage",
+    "service"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Cloud Service Management \u2014 Coverage Gap Closure",
+    "module": "Cloud Service Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Communicate to Governance Board"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Implement Finance Policies, Procedures & Regulations"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Manage Cloud Service > Administer Cloud Services > Manage System Performance"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Manage Cloud Service > Administer Cloud Services > Manage Availability"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Communicate Cloud Service Portfolio to Governance Board",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Cloud Service Governance Manager' role assigned",
+        "A Cloud Service Portfolio record exists with Status = 'Ready for Governance'",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: governance_manager, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Cloud Service Management work area",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Management",
+          "ui_element": "Navigator menu item 'Cloud Service Management'",
+          "test_data": "",
+          "expected_result": "Cloud Service Management landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Manage Cloud Service Portfolio page",
+          "navigation_path": "Navigator > Cloud Service Management > Service Governance > Manage Cloud Service Portfolio",
+          "ui_element": "Link 'Manage Cloud Service Portfolio'",
+          "test_data": "",
+          "expected_result": "List of existing Cloud Service Portfolio records is shown"
+        },
+        {
+          "step_no": 4,
+          "action": "Search for and select the specific portfolio to be communicated",
+          "navigation_path": "Manage Cloud Service Portfolio",
+          "ui_element": "Search field, Portfolio result row, Action dropdown",
+          "test_data": "Portfolio ID: CSP12345",
+          "expected_result": "The portfolio record CSP12345 is highlighted and its Action menu is available"
+        },
+        {
+          "step_no": 5,
+          "action": "Choose 'Communicate to Governance Board' from the Action dropdown",
+          "navigation_path": "Manage Cloud Service Portfolio",
+          "ui_element": "Action dropdown > 'Communicate to Governance Board' option",
+          "test_data": "",
+          "expected_result": "The 'Communicate to Governance Board' dialog opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter required communication details and submit",
+          "navigation_path": "Communicate to Governance Board Dialog",
+          "ui_element": "Comments textarea, Attachments upload, Submit button",
+          "test_data": "Comments: 'Requesting board approval for portfolio CSP12345'; Attachment: 'BusinessCase.pdf'",
+          "expected_result": "Submission is accepted and a confirmation toast 'Communication submitted' appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify that the communication appears in the Governance Board pending list",
+          "navigation_path": "Navigator > Cloud Service Management > Governance Board > Pending Communications",
+          "ui_element": "Pending Communications grid",
+          "test_data": "",
+          "expected_result": "Portfolio CSP12345 is listed with status 'Pending Board Review'"
+        }
+      ],
+      "expected_final_outcome": "The selected Cloud Service Portfolio is successfully communicated to the Governance Board and appears in the board's pending communications list for review and approval",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Communicate to Governance Board",
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Communicate to Governance Board"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Respond to Audit Finding in Secure Cloud Applications and Data",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned the role 'Cloud Service Administrator' with access to Audit Management",
+        "An open audit record exists with Audit ID 'AUD-2023-00123' in 'Pending Response' status",
+        "RemediationPlan.pdf is available in the test data repository"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields and Sign In button",
+          "test_data": "Username: auditor_admin, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Audits work area",
+          "navigation_path": "Navigator > Cloud Service Management > Secure Cloud Applications and Data > Audits",
+          "ui_element": "Audits tile",
+          "test_data": "",
+          "expected_result": "Audits list page is displayed showing all audit records"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific audit using its ID",
+          "navigation_path": "Audits List > Search Bar",
+          "ui_element": "Search field and Search button",
+          "test_data": "Audit ID: AUD-2023-00123",
+          "expected_result": "The audit record 'AUD-2023-00123' appears in the results with status 'Pending Response'"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the audit details",
+          "navigation_path": "Audits List > Results Row",
+          "ui_element": "Audit ID link",
+          "test_data": "",
+          "expected_result": "Audit Details page loads showing audit findings, required actions, and a 'Add Response' button"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Add Response' button",
+          "navigation_path": "Audit Details > Action Bar",
+          "ui_element": "Add Response button",
+          "test_data": "",
+          "expected_result": "Response entry form dialog appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Complete the response form",
+          "navigation_path": "Add Response Dialog",
+          "ui_element": "Response Type dropdown, Description text area, Attachments section",
+          "test_data": "Response Type: Remediation Plan; Description: Implemented encryption at rest for all databases.; Attachment: RemediationPlan.pdf",
+          "expected_result": "All fields accept the provided data and the attachment is listed under 'Attachments'"
+        },
+        {
+          "step_no": 7,
+          "action": "Submit the response",
+          "navigation_path": "Add Response Dialog > Action Bar",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "A confirmation message 'Response submitted successfully' appears and the dialog closes"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify audit status and response record",
+          "navigation_path": "Audit Details > Summary Section",
+          "ui_element": "Status label and Response History tab",
+          "test_data": "",
+          "expected_result": "Audit status changes to 'Response Submitted' and the newly added response (Remediation Plan) is listed with the correct description and attachment"
+        }
+      ],
+      "expected_final_outcome": "The audit record 'AUD-2023-00123' is successfully updated with a submitted remediation response, status changes to 'Response Submitted', and all response details are accurately recorded in the system",
+      "tc_id": "GAP-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "l2_process": "Manage Cloud Service > Secure Cloud Applications and Data > Respond to Audit",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Respond to Audit"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

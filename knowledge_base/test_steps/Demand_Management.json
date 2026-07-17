@@ -1,0 +1,1736 @@
+{
+  "[25C] Demand Management — AI Agent: Supply Chain Planning Process Advisor": {
+    "tc_name": "[25C] Demand Management — AI Agent: Supply Chain Planning Process Advisor",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Supply Chain Planning Process Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for AI Agent: Supply Chain Planning Process Advisor",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the AI Agent: Supply Chain Planning Process Advisor process/flow",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The AI Agent: Supply Chain Planning Process Advisor process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Demand Management > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the AI Agent: Supply Chain Planning Process Advisor output and downstream data",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The AI Agent: Supply Chain Planning Process Advisor has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Supply Chain Planning Process Advisor' workflow in Demand Management as per specification."
+  },
+  "[25C] Demand Management — Feature": {
+    "tc_name": "[25C] Demand Management — Feature",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Feature details are saved correctly",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Demand Management as per specification."
+  },
+  "[25C] Demand Management — Improve the Performance of Plans Containing a Large Number of Measures": {
+    "tc_name": "[25C] Demand Management — Improve the Performance of Plans Containing a Large Number of Measures",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Improve the Performance of Plans Containing a Large Number of Measures are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Improve the Performance of Plans Containing a Large Number of Measures settings as per 26B specifications",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Improve the Performance of Plans Containing a Large Number of Measures configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Improve the Performance of Plans Containing a Large Number of Measures details are saved correctly",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All entered data is displayed accurately; Improve the Performance of Plans Containing a Large Number of Measures is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Improve the Performance of Plans Containing a Large Number of Measures' workflow in Demand Management as per specification."
+  },
+  "[25C] Demand Management — Incrementally Update Historical Data Collected at Aggregate Levels for New Plan Members": {
+    "tc_name": "[25C] Demand Management — Incrementally Update Historical Data Collected at Aggregate Levels for New Plan Members",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Incrementally Update Historical Data Collected at Aggregate Levels for New Plan Members are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Incrementally Update Historical Data Collected at Aggregate Levels for New Plan Members settings as per 26B specifications",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Incrementally Update Historical Data Collected at Aggregate Levels for New Plan Members configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Incrementally Update Historical Data Collected at Aggregate Levels for New Plan Members details are saved correctly",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All entered data is displayed accurately; Incrementally Update Historical Data Collected at Aggregate Levels for New Plan Members is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Incrementally Update Historical Data Collected at Aggregate Levels for New Plan Members' workflow in Demand Management as per specification."
+  },
+  "[25C] Demand Management — Redwood: Create Demand and Supply Plans and Edit Demand and Supply Plan Options using a New User Experience": {
+    "tc_name": "[25C] Demand Management — Redwood: Create Demand and Supply Plans and Edit Demand and Supply Plan Options using a New User Experience",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Create Demand and Supply Plans and Edit Demand and Supply Plan Options using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create Demand and Supply Plans and Edit Demand and Supply Plan Options using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Redwood: Create Demand and Supply Plans and Edit Demand and Supply Plan Options using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Create Demand and Supply Plans and Edit Demand and Supply Plan Options using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create Demand and Supply Plans and Edit Demand and Supply Plan Options using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create Demand and Supply Plans and Edit Demand and Supply Plan Options using a New User Experience' workflow in Demand Management as per specification."
+  },
+  "[25D] Demand Management — AI Agent: Planning Advisor for Notes": {
+    "tc_name": "[25D] Demand Management — AI Agent: Planning Advisor for Notes",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Planning Advisor for Notes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Planning Advisor for Notes settings as per 26B specifications",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The AI Agent: Planning Advisor for Notes configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Planning Advisor for Notes details are saved correctly",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Planning Advisor for Notes is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Planning Advisor for Notes' workflow in Demand Management as per specification."
+  },
+  "[25D] Demand Management — Feature": {
+    "tc_name": "[25D] Demand Management — Feature",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Feature details are saved correctly",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Demand Management as per specification."
+  },
+  "[25D] Demand Management — Process Global Forecast for Items with Different UOM's Across Organizations": {
+    "tc_name": "[25D] Demand Management — Process Global Forecast for Items with Different UOM's Across Organizations",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Process Global Forecast for Items with Different UOM's Across Organizations are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Process Global Forecast for Items with Different UOM's Across Organizations",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Process Global Forecast for Items with Different UOM's Across Organizations process/flow",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Process Global Forecast for Items with Different UOM's Across Organizations process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Demand Management > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Process Global Forecast for Items with Different UOM's Across Organizations output and downstream data",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Process Global Forecast for Items with Different UOM's Across Organizations has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Process Global Forecast for Items with Different UOM's Across Organizations' workflow in Demand Management as per specification."
+  },
+  "[25D] Demand Management — Redwood: Manage Forecasting Profiles Using a New User Experience": {
+    "tc_name": "[25D] Demand Management — Redwood: Manage Forecasting Profiles Using a New User Experience",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Manage Forecasting Profiles Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Forecasting Profiles Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Redwood: Manage Forecasting Profiles Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Manage Forecasting Profiles Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Forecasting Profiles Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Forecasting Profiles Using a New User Experience' workflow in Demand Management as per specification."
+  },
+  "[25D] Demand Management — Redwood: Manage Measures Using a New User Experience": {
+    "tc_name": "[25D] Demand Management — Redwood: Manage Measures Using a New User Experience",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Manage Measures Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Measures Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Redwood: Manage Measures Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Manage Measures Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Measures Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Measures Using a New User Experience' workflow in Demand Management as per specification."
+  },
+  "[26A] Demand Management — AI Agent: Planning Measure Expression Assistant": {
+    "tc_name": "[26A] Demand Management — AI Agent: Planning Measure Expression Assistant",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Planning Measure Expression Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Planning Measure Expression Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The AI Agent: Planning Measure Expression Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Planning Measure Expression Assistant details are saved correctly",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Planning Measure Expression Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Planning Measure Expression Assistant' workflow in Demand Management as per specification."
+  },
+  "[26A] Demand Management — Increase the Number of Forecasted Combinations in a Plan": {
+    "tc_name": "[26A] Demand Management — Increase the Number of Forecasted Combinations in a Plan",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Increase the Number of Forecasted Combinations in a Plan are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Increase the Number of Forecasted Combinations in a Plan settings as per 26B specifications",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Increase the Number of Forecasted Combinations in a Plan configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Increase the Number of Forecasted Combinations in a Plan details are saved correctly",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All entered data is displayed accurately; Increase the Number of Forecasted Combinations in a Plan is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Increase the Number of Forecasted Combinations in a Plan' workflow in Demand Management as per specification."
+  },
+  "[26A] Demand Management — Optimize the Performance of Hyperparameter Tuning": {
+    "tc_name": "[26A] Demand Management — Optimize the Performance of Hyperparameter Tuning",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Optimize the Performance of Hyperparameter Tuning are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Optimize the Performance of Hyperparameter Tuning settings as per 26B specifications",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Optimize the Performance of Hyperparameter Tuning configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Optimize the Performance of Hyperparameter Tuning details are saved correctly",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All entered data is displayed accurately; Optimize the Performance of Hyperparameter Tuning is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Optimize the Performance of Hyperparameter Tuning' workflow in Demand Management as per specification."
+  },
+  "[26A] Demand Management — Redwood: Configure Exceptions Sets Using a New User Experience": {
+    "tc_name": "[26A] Demand Management — Redwood: Configure Exceptions Sets Using a New User Experience",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "negative",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Test data prepared with intentionally invalid values for record create",
+      "Understand Oracle Fusion 26B validation rules for the feature under test"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Login successful; Oracle Fusion home page loads"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Navigator > Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The page opens showing record list"
+      },
+      {
+        "step_no": 3,
+        "action": "Attempt to create a record related to Redwood: Configure Exceptions Sets Using a New User Experience with invalid or missing data",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "System accepts the navigation to the create/edit form"
+      },
+      {
+        "step_no": 4,
+        "action": "Intentionally leave a mandatory field blank OR enter an invalid value (e.g., text in a numeric field, past date, duplicate record)",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Field remains blank or shows the invalid value"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Save' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "System displays a validation error message — the {obj} is NOT saved"
+      },
+      {
+        "step_no": 6,
+        "action": "Note the exact error message displayed",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Error message is clear, specific to the Redwood: Configure Exceptions Sets Using a New User Experience violation, and provides guidance to correct"
+      },
+      {
+        "step_no": 7,
+        "action": "Correct the data with valid values and resubmit",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "With valid data, the record is saved successfully — confirming the validation is working correctly"
+      }
+    ],
+    "test_data": {
+      "Name": "INVALID_VALUE_FOR_TEST",
+      "Status": "Active",
+      "Effective Date": "01/01/2026",
+      "Test Note": "Use INVALID values to trigger validation error for Redwood: Configure Exceptions Sets Using a New User Experience"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Configure Exceptions Sets Using a New User Experience' validation error in Demand Management as per specification."
+  },
+  "[26A] Demand Management — Redwood: Manage Dimension Catalogs Using a New User Experience": {
+    "tc_name": "[26A] Demand Management — Redwood: Manage Dimension Catalogs Using a New User Experience",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Manage Dimension Catalogs Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Dimension Catalogs Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Redwood: Manage Dimension Catalogs Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Manage Dimension Catalogs Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Dimension Catalogs Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Dimension Catalogs Using a New User Experience' workflow in Demand Management as per specification."
+  },
+  "[26A] Demand Management — Redwood: Manage Measures Using Additional Capabilities": {
+    "tc_name": "[26A] Demand Management — Redwood: Manage Measures Using Additional Capabilities",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Manage Measures Using Additional Capabilities are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Measures Using Additional Capabilities settings as per 26B specifications",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Redwood: Manage Measures Using Additional Capabilities configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Manage Measures Using Additional Capabilities details are saved correctly",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Measures Using Additional Capabilities is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Measures Using Additional Capabilities' workflow in Demand Management as per specification."
+  },
+  "[26A] Demand Management — Redwood: Manage Product Launches Using Additional Capabilities": {
+    "tc_name": "[26A] Demand Management — Redwood: Manage Product Launches Using Additional Capabilities",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Manage Product Launches Using Additional Capabilities are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Product Launches Using Additional Capabilities settings as per 26B specifications",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Redwood: Manage Product Launches Using Additional Capabilities configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Manage Product Launches Using Additional Capabilities details are saved correctly",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Product Launches Using Additional Capabilities is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Product Launches Using Additional Capabilities' workflow in Demand Management as per specification."
+  },
+  "[26B] Demand Management — Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems": {
+    "tc_name": "[26B] Demand Management — Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems settings as per 26B specifications",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems details are saved correctly",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All entered data is displayed accurately; Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems' workflow in Demand Management as per specification."
+  },
+  "[26B] Demand Management — Redwood: Configure Exceptions Using a New User Experience": {
+    "tc_name": "[26B] Demand Management — Redwood: Configure Exceptions Using a New User Experience",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "negative",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Test data prepared with intentionally invalid values for record create",
+      "Understand Oracle Fusion 26B validation rules for the feature under test"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Login successful; Oracle Fusion home page loads"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Navigator > Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The page opens showing record list"
+      },
+      {
+        "step_no": 3,
+        "action": "Attempt to create a record related to Redwood: Configure Exceptions Using a New User Experience with invalid or missing data",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "System accepts the navigation to the create/edit form"
+      },
+      {
+        "step_no": 4,
+        "action": "Intentionally leave a mandatory field blank OR enter an invalid value (e.g., text in a numeric field, past date, duplicate record)",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Field remains blank or shows the invalid value"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Save' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "System displays a validation error message — the {obj} is NOT saved"
+      },
+      {
+        "step_no": 6,
+        "action": "Note the exact error message displayed",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Error message is clear, specific to the Redwood: Configure Exceptions Using a New User Experience violation, and provides guidance to correct"
+      },
+      {
+        "step_no": 7,
+        "action": "Correct the data with valid values and resubmit",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "With valid data, the record is saved successfully — confirming the validation is working correctly"
+      }
+    ],
+    "test_data": {
+      "Name": "INVALID_VALUE_FOR_TEST",
+      "Status": "Active",
+      "Effective Date": "01/01/2026",
+      "Test Note": "Use INVALID values to trigger validation error for Redwood: Configure Exceptions Using a New User Experience"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Configure Exceptions Using a New User Experience' validation error in Demand Management as per specification."
+  },
+  "[26B] Demand Management — Redwood: Manage Measure Groups Using a New User Experience": {
+    "tc_name": "[26B] Demand Management — Redwood: Manage Measure Groups Using a New User Experience",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Manage Measure Groups Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Measure Groups Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Redwood: Manage Measure Groups Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Manage Measure Groups Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Measure Groups Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Measure Groups Using a New User Experience' workflow in Demand Management as per specification."
+  },
+  "[26B] Demand Management — Redwood: Review Demand Classes Using a New User Experience": {
+    "tc_name": "[26B] Demand Management — Redwood: Review Demand Classes Using a New User Experience",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Review Demand Classes Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Review Demand Classes Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Redwood: Review Demand Classes Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Review Demand Classes Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Review Demand Classes Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Review Demand Classes Using a New User Experience' workflow in Demand Management as per specification."
+  },
+  "[26B] Demand Management — Redwood: Use Oracle Object Storage for Data Extract Scheduled Output": {
+    "tc_name": "[26B] Demand Management — Redwood: Use Oracle Object Storage for Data Extract Scheduled Output",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Use Oracle Object Storage for Data Extract Scheduled Output are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to Redwood: Use Oracle Object Storage for Data Extract Scheduled Output",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Redwood: Use Oracle Object Storage for Data Extract Scheduled Output data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use Oracle Object Storage for Data Extract Scheduled Output' workflow in Demand Management as per specification."
+  },
+  "[26C] Demand Management — Redwood: Calculate Planning Percentages for Product Families": {
+    "tc_name": "[26C] Demand Management — Redwood: Calculate Planning Percentages for Product Families",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Calculate Planning Percentages for Product Families are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Redwood: Calculate Planning Percentages for Product Families",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Redwood: Calculate Planning Percentages for Product Families process/flow",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Redwood: Calculate Planning Percentages for Product Families process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Demand Management > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Redwood: Calculate Planning Percentages for Product Families output and downstream data",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Redwood: Calculate Planning Percentages for Product Families has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Calculate Planning Percentages for Product Families' workflow in Demand Management as per specification."
+  },
+  "[26C] Demand Management — Redwood: Compare a Plan to its Archived Versions Using a New User Experience": {
+    "tc_name": "[26C] Demand Management — Redwood: Compare a Plan to its Archived Versions Using a New User Experience",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Compare a Plan to its Archived Versions Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Compare a Plan to its Archived Versions Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Redwood: Compare a Plan to its Archived Versions Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Compare a Plan to its Archived Versions Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Compare a Plan to its Archived Versions Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Compare a Plan to its Archived Versions Using a New User Experience' workflow in Demand Management as per specification."
+  },
+  "[26C] Demand Management — Redwood: Create Link to AI Agents Using a New User Experience": {
+    "tc_name": "[26C] Demand Management — Redwood: Create Link to AI Agents Using a New User Experience",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Create Link to AI Agents Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create Link to AI Agents Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Redwood: Create Link to AI Agents Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Create Link to AI Agents Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create Link to AI Agents Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create Link to AI Agents Using a New User Experience' workflow in Demand Management as per specification."
+  },
+  "[26C] Demand Management — Redwood: Enable Wildcard Search": {
+    "tc_name": "[26C] Demand Management — Redwood: Enable Wildcard Search",
+    "module": "Demand Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Enable Wildcard Search are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Demand Management",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The Demand Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: Enable Wildcard Search",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: Enable Wildcard Search information is complete and accurate",
+        "navigation": "Navigator > Demand Management",
+        "expected_result": "All Redwood: Enable Wildcard Search data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Enable Wildcard Search' workflow in Demand Management as per specification."
+  }
+}

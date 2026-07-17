@@ -193,5 +193,10 @@
       ]
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud release 26A introduces significant changes across various modules, requiring careful review and update of profile options, setup tasks, and migration approaches. The overall risk rating is High, with top 3 highest-risk areas being Redwood enablement, approval configuration, and native integration pattern changes. Immediate actions are recommended to review and update profile options, approval rules, and integration changes. Estimated total testing effort is Medium to High, and a go-live recommendation is contingent on successful completion of regression testing and configuration updates."
+  "executive_summary": "The Oracle Fusion Cloud release 26A introduces significant changes across various modules, requiring careful review and update of profile options, setup tasks, and migration approaches. The overall risk rating is High, with top 3 highest-risk areas being Redwood enablement, approval configuration, and native integration pattern changes. Immediate actions are recommended to review and update profile options, approval rules, and integration changes. Estimated total testing effort is Medium to High, and a go-live recommendation is contingent on successful completion of regression testing and configuration updates.",
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-12T09:02:58.486464+00:00",
+  "usage_count": 0
 }

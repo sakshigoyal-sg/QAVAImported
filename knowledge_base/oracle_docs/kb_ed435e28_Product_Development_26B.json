@@ -1,0 +1,37 @@
+{
+  "kb_id": "ed435e28-2946-406f-ba10-346b12202422",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:42:35.266035+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:42:35.266035+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Development",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faupd",
+    "guide_title": "Using Product Development",
+    "chapter_title": "Overview of Innovation to Commercialization",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/overview-of-innovation-to-commercialization.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faupd",
+    "innovation management",
+    "integrations",
+    "oracle_docs",
+    "product development",
+    "product development to commercialization",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Product Development: Using Product Development. Chapter: Overview of Innovation to Commercialization. Sections: Innovation Management, Product Development to Commercialization, Integrations. Product Development's functionality can be broadened by Innovation Management and Product Hub applications. The enterprise can streamline its end-to-end business processes: Innovation\nand Proposals : Innovation Management applications; Design\nand early Development : Product Development; Manufacturing\nto Commercialization : Product Hub. Innovation Management Innovation Management is a suite of Supply Chain Management applications that promotes the abilities of the enterprise to build suitable products. Innovation Management includes three compatible applications: Ideas Workspace: supports and simplifies the innovation process to create,\naggregate, and review ideas about\npotential products. Concepts Workspace: supports defining a product in its conceptual phase,\nbuilding requirements specifications , concepts , and proposals . Product Development to Commercialization The enterprise brings matured concepts, proposals,\nand requirements specification forward to become products. A product\nis designed and developed in Product Development, then handed over\nto Product Hub to be manufactured and commercialized: Product Development supports item and document creation and enrichment, and building items and documents into structures. A structure is a list of assemblies - of items and manufacturer parts - or a list of documents, both including the design and prototype of the product. Using change orders to formally modify items, documents,\nand structures, the product evolves and moves through initial development\nstages to readiness for manufacturing. Product Development helps users manage Master Organization\nitems and documents, while Product Hub helps users manage Site items. Product\nHub takes the product through stages of manufacturing\nto commercial release, including multiple versions, packaging, and\nother downstream processes. Product Hub allows the detailing-out of\ncommercial and operational attributes, and facilitates the management\nof part catalogs. Integrations Product Development integrates with Innovation\nManagement to help streamline product innovation, design, and development\nprocesses, and with Oracle Project Portfolio Management to manage\ndevelopment projects. You can also create integrations with your Computer-Aided\nDesign (CAD) applications to enable items, bills of material and change\norders to be managed in Product Development, while continuing to manage\nCAD designs and data in an on-premise CAD product data management\napplication. To support CAD integration, web services for Changes,\nItems and Structures are available. You can use these services to\ndevelop integrations between Product Development and Agile Engineering\nCollaboration, other on-premise CAD product data management applications,\nor cloud-based CAD applications.",
+  "chapter_title": "Overview of Innovation to Commercialization",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/overview-of-innovation-to-commercialization.html",
+  "guide_title": "Using Product Development",
+  "product": "Product Development",
+  "pillar": "SCM"
+}

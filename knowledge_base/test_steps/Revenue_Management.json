@@ -1,0 +1,1530 @@
+{
+  "[25C] Revenue Management — Bill Transaction Adjustment Prevention During Contract Amendment": {
+    "tc_name": "[25C] Revenue Management — Bill Transaction Adjustment Prevention During Contract Amendment",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Bill Transaction Adjustment Prevention During Contract Amendment are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Contracts",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The Customer Contracts page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing customer contract using filters",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The customer contract is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the customer contract name to open it",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Customer Contract details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Customer Contract is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Bill Transaction Adjustment Prevention During Contract Amendment field with the new value: CON-26B-001",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Success message: 'Customer Contract updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the customer contract to verify the changes",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The Bill Transaction Adjustment Prevention During Contract Amendment is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Bill Transaction Adjustment Prevention During Contract Amendment' workflow in Revenue Management as per specification."
+  },
+  "[25C] Revenue Management — Generate Reports on Contract Requests and Key Terms Using OTBI": {
+    "tc_name": "[25C] Revenue Management — Generate Reports on Contract Requests and Key Terms Using OTBI",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Generate Reports on Contract Requests and Key Terms Using OTBI are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Contracts",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The Customer Contracts page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Generate Reports on Contract Requests and Key Terms Using OTBI",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Generate Reports on Contract Requests and Key Terms Using OTBI process/flow",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The Generate Reports on Contract Requests and Key Terms Using OTBI process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Contract Number: CON-26B-001, Customer: Advanced Network Devices, Start Date: 01/01/2026",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Generate Reports on Contract Requests and Key Terms Using OTBI output and downstream data",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The Generate Reports on Contract Requests and Key Terms Using OTBI has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Generate Reports on Contract Requests and Key Terms Using OTBI' workflow in Revenue Management as per specification."
+  },
+  "[25C] Revenue Management — Option To Not Copy Documents During Contract Amendment": {
+    "tc_name": "[25C] Revenue Management — Option To Not Copy Documents During Contract Amendment",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Option To Not Copy Documents During Contract Amendment are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Contracts",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The Customer Contracts page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing customer contract using filters",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The customer contract is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the customer contract name to open it",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Customer Contract details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Customer Contract is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Option To Not Copy Documents During Contract Amendment field with the new value: CON-26B-001",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Success message: 'Customer Contract updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the customer contract to verify the changes",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The Option To Not Copy Documents During Contract Amendment is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Option To Not Copy Documents During Contract Amendment' workflow in Revenue Management as per specification."
+  },
+  "[25C] Revenue Management — Service Excellence Continuing Investments for Billing and Revenue Management": {
+    "tc_name": "[25C] Revenue Management — Service Excellence Continuing Investments for Billing and Revenue Management",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Service Excellence Continuing Investments for Billing and Revenue Management are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Revenue Management",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Revenue Management page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer contract",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Create Customer Contract dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Contract Number: CON-26B-001, Customer: Advanced Network Devices, Start Date: 01/01/2026, End Date: 12/31/2026",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Service Excellence Continuing Investments for Billing and Revenue Management settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Service Excellence Continuing Investments for Billing and Revenue Management configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Success confirmation message appears: 'Customer Contract created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer contract in the list",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The customer contract appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer contract and verify all Service Excellence Continuing Investments for Billing and Revenue Management details are saved correctly",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All entered data is displayed accurately; Service Excellence Continuing Investments for Billing and Revenue Management is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Service Excellence Continuing Investments for Billing and Revenue Management' workflow in Revenue Management as per specification."
+  },
+  "[25D] Revenue Management — Configurable Bill Transaction Initial Status Derivation Rules": {
+    "tc_name": "[25D] Revenue Management — Configurable Bill Transaction Initial Status Derivation Rules",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Configurable Bill Transaction Initial Status Derivation Rules are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Revenue Management",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Revenue Management page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer contract",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Create Customer Contract dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Contract Number: CON-26B-001, Customer: Advanced Network Devices, Start Date: 01/01/2026, End Date: 12/31/2026",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Configurable Bill Transaction Initial Status Derivation Rules settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Configurable Bill Transaction Initial Status Derivation Rules configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Success confirmation message appears: 'Customer Contract created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer contract in the list",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The customer contract appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer contract and verify all Configurable Bill Transaction Initial Status Derivation Rules details are saved correctly",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All entered data is displayed accurately; Configurable Bill Transaction Initial Status Derivation Rules is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configurable Bill Transaction Initial Status Derivation Rules' workflow in Revenue Management as per specification."
+  },
+  "[25D] Revenue Management — Default Payment Terms for Project Contract Bill Plan": {
+    "tc_name": "[25D] Revenue Management — Default Payment Terms for Project Contract Bill Plan",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Default Payment Terms for Project Contract Bill Plan are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Contracts",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The Customer Contracts page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer contract",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Create Customer Contract dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Contract Number: CON-26B-001, Customer: Advanced Network Devices, Start Date: 01/01/2026, End Date: 12/31/2026",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Default Payment Terms for Project Contract Bill Plan settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The Default Payment Terms for Project Contract Bill Plan configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Success confirmation message appears: 'Customer Contract created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer contract in the list",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The customer contract appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer contract and verify all Default Payment Terms for Project Contract Bill Plan details are saved correctly",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "All entered data is displayed accurately; Default Payment Terms for Project Contract Bill Plan is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Default Payment Terms for Project Contract Bill Plan' workflow in Revenue Management as per specification."
+  },
+  "[25D] Revenue Management — Enhance Contract Request User Experience": {
+    "tc_name": "[25D] Revenue Management — Enhance Contract Request User Experience",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Enhance Contract Request User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Contracts",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The Customer Contracts page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer contract",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Create Customer Contract dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Contract Number: CON-26B-001, Customer: Advanced Network Devices, Start Date: 01/01/2026, End Date: 12/31/2026",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhance Contract Request User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The Enhance Contract Request User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Success confirmation message appears: 'Customer Contract created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer contract in the list",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The customer contract appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer contract and verify all Enhance Contract Request User Experience details are saved correctly",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "All entered data is displayed accurately; Enhance Contract Request User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhance Contract Request User Experience' workflow in Revenue Management as per specification."
+  },
+  "[25D] Revenue Management — Generate Contract Summary Using AI Agent": {
+    "tc_name": "[25D] Revenue Management — Generate Contract Summary Using AI Agent",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Generate Contract Summary Using AI Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Contracts",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The Customer Contracts page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Generate Contract Summary Using AI Agent",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Generate Contract Summary Using AI Agent process/flow",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The Generate Contract Summary Using AI Agent process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Contract Number: CON-26B-001, Customer: Advanced Network Devices, Start Date: 01/01/2026",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Generate Contract Summary Using AI Agent output and downstream data",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The Generate Contract Summary Using AI Agent has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Generate Contract Summary Using AI Agent' workflow in Revenue Management as per specification."
+  },
+  "[25D] Revenue Management — Manage Special Pricing Agreements for Ship from Stock": {
+    "tc_name": "[25D] Revenue Management — Manage Special Pricing Agreements for Ship from Stock",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Manage Special Pricing Agreements for Ship from Stock are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Revenue Management",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Revenue Management page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the source document (PO/Order) to Ship",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Source document is found with eligible lines"
+      },
+      {
+        "step_no": 4,
+        "action": "Select the lines and click 'Ship'",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Ship page opens showing the eligible lines"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required details: Contract Number: CON-26B-001, Customer: Advanced Network Devices, Start Date: 01/01/2026",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All details are entered without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Review the Manage Special Pricing Agreements for Ship from Stock settings and click 'Confirm' or 'Submit'",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Success message: 'Ship completed successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify inventory/fulfillment balances are updated",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Quantities and statuses are updated correctly; Manage Special Pricing Agreements for Ship from Stock is reflected"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Manage Special Pricing Agreements for Ship from Stock' workflow in Revenue Management as per specification."
+  },
+  "[26A] Revenue Management — Bill Groups to Combine Bill Transactions into Invoices": {
+    "tc_name": "[26A] Revenue Management — Bill Groups to Combine Bill Transactions into Invoices",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Bill Groups to Combine Bill Transactions into Invoices are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Revenue Management",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Revenue Management page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer contract",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Create Customer Contract dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Contract Number: CON-26B-001, Customer: Advanced Network Devices, Start Date: 01/01/2026, End Date: 12/31/2026",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Bill Groups to Combine Bill Transactions into Invoices settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Bill Groups to Combine Bill Transactions into Invoices configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Success confirmation message appears: 'Customer Contract created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer contract in the list",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The customer contract appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer contract and verify all Bill Groups to Combine Bill Transactions into Invoices details are saved correctly",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All entered data is displayed accurately; Bill Groups to Combine Bill Transactions into Invoices is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Bill Groups to Combine Bill Transactions into Invoices' workflow in Revenue Management as per specification."
+  },
+  "[26A] Revenue Management — Control Access to Contracts Using Access Groups": {
+    "tc_name": "[26A] Revenue Management — Control Access to Contracts Using Access Groups",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Control Access to Contracts Using Access Groups are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Contracts",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The Customer Contracts page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer contract",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Create Customer Contract dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Contract Number: CON-26B-001, Customer: Advanced Network Devices, Start Date: 01/01/2026, End Date: 12/31/2026",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Control Access to Contracts Using Access Groups settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The Control Access to Contracts Using Access Groups configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Success confirmation message appears: 'Customer Contract created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer contract in the list",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The customer contract appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer contract and verify all Control Access to Contracts Using Access Groups details are saved correctly",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "All entered data is displayed accurately; Control Access to Contracts Using Access Groups is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Control Access to Contracts Using Access Groups' workflow in Revenue Management as per specification."
+  },
+  "[26A] Revenue Management — Service Excellence Continuing Investments for Billing and Revenue Management": {
+    "tc_name": "[26A] Revenue Management — Service Excellence Continuing Investments for Billing and Revenue Management",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Service Excellence Continuing Investments for Billing and Revenue Management are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Revenue Management",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Revenue Management page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer contract",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Create Customer Contract dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Contract Number: CON-26B-001, Customer: Advanced Network Devices, Start Date: 01/01/2026, End Date: 12/31/2026",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Service Excellence Continuing Investments for Billing and Revenue Management settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Service Excellence Continuing Investments for Billing and Revenue Management configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Success confirmation message appears: 'Customer Contract created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer contract in the list",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The customer contract appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer contract and verify all Service Excellence Continuing Investments for Billing and Revenue Management details are saved correctly",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All entered data is displayed accurately; Service Excellence Continuing Investments for Billing and Revenue Management is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Service Excellence Continuing Investments for Billing and Revenue Management' workflow in Revenue Management as per specification."
+  },
+  "[26A] Revenue Management — Service Start Date as Initial Performance Event": {
+    "tc_name": "[26A] Revenue Management — Service Start Date as Initial Performance Event",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Service Start Date as Initial Performance Event are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Revenue Management",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Revenue Management page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer contract",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Create Customer Contract dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Contract Number: CON-26B-001, Customer: Advanced Network Devices, Start Date: 01/01/2026, End Date: 12/31/2026",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Service Start Date as Initial Performance Event settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Service Start Date as Initial Performance Event configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Success confirmation message appears: 'Customer Contract created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer contract in the list",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The customer contract appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer contract and verify all Service Start Date as Initial Performance Event details are saved correctly",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All entered data is displayed accurately; Service Start Date as Initial Performance Event is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Service Start Date as Initial Performance Event' workflow in Revenue Management as per specification."
+  },
+  "[26B] Revenue Management — Action History for Bill Transactions": {
+    "tc_name": "[26B] Revenue Management — Action History for Bill Transactions",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Action History for Bill Transactions are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Revenue Management",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Revenue Management page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer contract",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Create Customer Contract dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Contract Number: CON-26B-001, Customer: Advanced Network Devices, Start Date: 01/01/2026, End Date: 12/31/2026",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Action History for Bill Transactions settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Action History for Bill Transactions configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Success confirmation message appears: 'Customer Contract created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer contract in the list",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The customer contract appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer contract and verify all Action History for Bill Transactions details are saved correctly",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All entered data is displayed accurately; Action History for Bill Transactions is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Action History for Bill Transactions' workflow in Revenue Management as per specification."
+  },
+  "[26B] Revenue Management — Invoice Grouping Rules": {
+    "tc_name": "[26B] Revenue Management — Invoice Grouping Rules",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Invoice Grouping Rules are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Revenue Management",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Revenue Management page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer contract",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Create Customer Contract dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Contract Number: CON-26B-001, Customer: Advanced Network Devices, Start Date: 01/01/2026, End Date: 12/31/2026",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Invoice Grouping Rules settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Invoice Grouping Rules configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Success confirmation message appears: 'Customer Contract created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer contract in the list",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The customer contract appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer contract and verify all Invoice Grouping Rules details are saved correctly",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All entered data is displayed accurately; Invoice Grouping Rules is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Invoice Grouping Rules' workflow in Revenue Management as per specification."
+  },
+  "[26B] Revenue Management — Service Excellence Continuing Investments for Billing and Revenue Management": {
+    "tc_name": "[26B] Revenue Management — Service Excellence Continuing Investments for Billing and Revenue Management",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Service Excellence Continuing Investments for Billing and Revenue Management are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Revenue Management",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Revenue Management page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer contract",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Create Customer Contract dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Contract Number: CON-26B-001, Customer: Advanced Network Devices, Start Date: 01/01/2026, End Date: 12/31/2026",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Service Excellence Continuing Investments for Billing and Revenue Management settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Service Excellence Continuing Investments for Billing and Revenue Management configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Success confirmation message appears: 'Customer Contract created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer contract in the list",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The customer contract appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer contract and verify all Service Excellence Continuing Investments for Billing and Revenue Management details are saved correctly",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All entered data is displayed accurately; Service Excellence Continuing Investments for Billing and Revenue Management is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Service Excellence Continuing Investments for Billing and Revenue Management' workflow in Revenue Management as per specification."
+  },
+  "[26B] Revenue Management — Standalone Selling Price Repository Population Using a REST API": {
+    "tc_name": "[26B] Revenue Management — Standalone Selling Price Repository Population Using a REST API",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Standalone Selling Price Repository Population Using a REST API are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Revenue Management",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Revenue Management page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer contract",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Create Customer Contract dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Contract Number: CON-26B-001, Customer: Advanced Network Devices, Start Date: 01/01/2026, End Date: 12/31/2026",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Standalone Selling Price Repository Population Using a REST API settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Standalone Selling Price Repository Population Using a REST API configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Success confirmation message appears: 'Customer Contract created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer contract in the list",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The customer contract appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer contract and verify all Standalone Selling Price Repository Population Using a REST API details are saved correctly",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All entered data is displayed accurately; Standalone Selling Price Repository Population Using a REST API is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Standalone Selling Price Repository Population Using a REST API' workflow in Revenue Management as per specification."
+  },
+  "[26C] Revenue Management — Additional Satisfaction Event Hold Release Using a REST API": {
+    "tc_name": "[26C] Revenue Management — Additional Satisfaction Event Hold Release Using a REST API",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Additional Satisfaction Event Hold Release Using a REST API are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Revenue Management",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Revenue Management page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer contract",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Create Customer Contract dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Contract Number: CON-26B-001, Customer: Advanced Network Devices, Start Date: 01/01/2026, End Date: 12/31/2026",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Additional Satisfaction Event Hold Release Using a REST API settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Additional Satisfaction Event Hold Release Using a REST API configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Success confirmation message appears: 'Customer Contract created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer contract in the list",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The customer contract appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer contract and verify all Additional Satisfaction Event Hold Release Using a REST API details are saved correctly",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All entered data is displayed accurately; Additional Satisfaction Event Hold Release Using a REST API is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Additional Satisfaction Event Hold Release Using a REST API' workflow in Revenue Management as per specification."
+  },
+  "[26C] Revenue Management — Automatic Creation of Rebills when Canceling Invoices": {
+    "tc_name": "[26C] Revenue Management — Automatic Creation of Rebills when Canceling Invoices",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Automatic Creation of Rebills when Canceling Invoices are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Revenue Management",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Revenue Management page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer contract",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Create Customer Contract dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Contract Number: CON-26B-001, Customer: Advanced Network Devices, Start Date: 01/01/2026, End Date: 12/31/2026",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Automatic Creation of Rebills when Canceling Invoices settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Automatic Creation of Rebills when Canceling Invoices configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Success confirmation message appears: 'Customer Contract created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer contract in the list",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The customer contract appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer contract and verify all Automatic Creation of Rebills when Canceling Invoices details are saved correctly",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All entered data is displayed accurately; Automatic Creation of Rebills when Canceling Invoices is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Automatic Creation of Rebills when Canceling Invoices' workflow in Revenue Management as per specification."
+  },
+  "[26C] Revenue Management — Consumption Allowance Revenue Recognition": {
+    "tc_name": "[26C] Revenue Management — Consumption Allowance Revenue Recognition",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Consumption Allowance Revenue Recognition are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Revenue Management",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Revenue Management page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer contract",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Create Customer Contract dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Contract Number: CON-26B-001, Customer: Advanced Network Devices, Start Date: 01/01/2026, End Date: 12/31/2026",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Consumption Allowance Revenue Recognition settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The Consumption Allowance Revenue Recognition configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "Success confirmation message appears: 'Customer Contract created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer contract in the list",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "The customer contract appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer contract and verify all Consumption Allowance Revenue Recognition details are saved correctly",
+        "navigation": "Navigator > Financials > Revenue Management",
+        "expected_result": "All entered data is displayed accurately; Consumption Allowance Revenue Recognition is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Consumption Allowance Revenue Recognition' workflow in Revenue Management as per specification."
+  },
+  "[26C] Revenue Management — Optional Ship-To Account and Site Through Configurable Contract Line Validations": {
+    "tc_name": "[26C] Revenue Management — Optional Ship-To Account and Site Through Configurable Contract Line Validations",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Optional Ship-To Account and Site Through Configurable Contract Line Validations are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Contracts",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The Customer Contracts page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant customer contract for the Optional Ship-To Account and Site Through Configurable Contract Line Validations test",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Customer Contract is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Optional Ship-To Account and Site Through Configurable Contract Line Validations action",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The Optional Ship-To Account and Site Through Configurable Contract Line Validations process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Contract Number: CON-26B-001, Customer: Advanced Network Devices, Start Date: 01/01/2026",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Optional Ship-To Account and Site Through Configurable Contract Line Validations result in the system",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "System reflects the Optional Ship-To Account and Site Through Configurable Contract Line Validations changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Optional Ship-To Account and Site Through Configurable Contract Line Validations' workflow in Revenue Management as per specification."
+  },
+  "[26C] Revenue Management — Revenue Contract Realignment": {
+    "tc_name": "[26C] Revenue Management — Revenue Contract Realignment",
+    "module": "Revenue Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Revenue Accountant' role with appropriate privileges",
+      "Master data is available: Contract Number, Customer",
+      "Required setups for Revenue Contract Realignment are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Revenue Accountant",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Contracts",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The Customer Contracts page opens with the list of customer contracts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer contract",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Create Customer Contract dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Contract Number: CON-26B-001, Customer: Advanced Network Devices, Start Date: 01/01/2026, End Date: 12/31/2026",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Revenue Contract Realignment settings as per 26B specifications",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The Revenue Contract Realignment configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "Success confirmation message appears: 'Customer Contract created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer contract in the list",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "The customer contract appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer contract and verify all Revenue Contract Realignment details are saved correctly",
+        "navigation": "Navigator > Financials > Revenue Management > Customer Contracts",
+        "expected_result": "All entered data is displayed accurately; Revenue Contract Realignment is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Contract Number": "CON-26B-001",
+      "Customer": "Advanced Network Devices",
+      "Start Date": "01/01/2026",
+      "End Date": "12/31/2026",
+      "Total Contract Value": "120000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Revenue Contract Realignment' workflow in Revenue Management as per specification."
+  }
+}

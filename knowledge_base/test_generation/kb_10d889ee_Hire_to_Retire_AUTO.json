@@ -1,0 +1,183 @@
+{
+  "kb_id": "10d889ee-45dd-421d-ae64-6668ef768e92",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:24:51.651408+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:24:51.651436+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "hire to retire",
+    "l3_gap_closure",
+    "learning",
+    "lifecycle",
+    "manage",
+    "talent",
+    "worker"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Talent Lifecycle > Manage Worker Performance > Performance Check Ins"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Talent Lifecycle > Manage Worker Development > Manage Talent Profiles"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Talent Lifecycle > Manage Worker Development > Plan Career Paths & Training Requirements"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Talent Lifecycle > Manage Worker Development > Manage Individual Development Plan"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Talent Lifecycle > Manage Learning Programs > Manage Catalog Resources"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Talent Lifecycle > Manage Learning Programs > Manage External Providers"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Talent Lifecycle > Manage Learning Programs > Manage Learning Catalog"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Talent Lifecycle > Manage Learning Programs > Manage Catalog Options"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Talent Lifecycle > Manage Learning Assignments > Define Target Audience"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Talent Lifecycle > Manage Learning Assignments > Review Learner Participation"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Verify External Learning Provider",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the 'Learning Administrator' role",
+        "External provider details (name, address, contact) prepared",
+        "Oracle Fusion Cloud environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid Learning Administrator credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: learning.admin@company.com, Password: ********",
+          "expected_result": "Dashboard home page loads and the Navigator is visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Manage Learning Programs page",
+          "navigation_path": "Navigator > Learning > Learning Administration > Manage Learning Programs",
+          "ui_element": "Manage Learning Programs tile",
+          "test_data": "",
+          "expected_result": "Manage Learning Programs UI is displayed with tabs for Programs, Courses, and External Providers"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the 'External Providers' tab",
+          "navigation_path": "Navigator > Learning > Learning Administration > Manage Learning Programs > External Providers",
+          "ui_element": "External Providers tab",
+          "test_data": "",
+          "expected_result": "List of existing external providers (if any) is shown"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the 'Create' button to add a new external provider",
+          "navigation_path": "Navigator > Learning > Learning Administration > Manage Learning Programs > External Providers",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "Create External Provider dialog appears"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter provider details and save",
+          "navigation_path": "Create External Provider dialog",
+          "ui_element": "Provider Name field, Provider Type dropdown, Address field, Contact Email field, Phone Number field, Save button",
+          "test_data": "Provider Name: GlobalTech Training Ltd., Provider Type: External, Address: 1234 Innovation Way, City: San Jose, State: CA, ZIP: 95131, Contact Email: info@globaltech.com, Phone: +1-408-555-0199",
+          "expected_result": "Provider is saved and appears in the External Providers list with status 'Active'"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created provider using the search bar",
+          "navigation_path": "Navigator > Learning > Learning Administration > Manage Learning Programs > External Providers",
+          "ui_element": "Search box, Search button",
+          "test_data": "Provider Name: GlobalTech Training Ltd.",
+          "expected_result": "The provider appears as the only result in the list"
+        },
+        {
+          "step_no": 7,
+          "action": "Open the provider record by clicking its name",
+          "navigation_path": "External Providers list",
+          "ui_element": "Provider name hyperlink",
+          "test_data": "",
+          "expected_result": "Provider detail page is displayed showing the entered information"
+        },
+        {
+          "step_no": 8,
+          "action": "Click the 'Edit' button and modify the contact email",
+          "navigation_path": "Provider detail page",
+          "ui_element": "Edit button, Contact Email field, Save button",
+          "test_data": "New Contact Email: support@globaltech.com",
+          "expected_result": "Changes are saved and the updated email is shown on the provider detail page"
+        },
+        {
+          "step_no": 9,
+          "action": "Deactivate the provider",
+          "navigation_path": "Provider detail page",
+          "ui_element": "Deactivate button, Confirmation dialog 'Yes' button",
+          "test_data": "",
+          "expected_result": "Provider status changes to 'Inactive' and is indicated as such in the list view"
+        }
+      ],
+      "expected_final_outcome": "External provider is successfully created, verified, edited, and deactivated, demonstrating full functional coverage of the Manage External Providers process",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Talent Lifecycle > Manage Learning Programs > Manage External Providers",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Learning Programs > Manage External Providers"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

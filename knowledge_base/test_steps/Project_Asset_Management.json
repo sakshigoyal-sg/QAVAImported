@@ -1,0 +1,138 @@
+{
+  "[25C] Project Asset Management — Capital Project Automatic Asset Generation for Expense and Inventory Destination Costs": {
+    "tc_name": "[25C] Project Asset Management — Capital Project Automatic Asset Generation for Expense and Inventory Destination Costs",
+    "module": "Project Asset Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Capital Project Automatic Asset Generation for Expense and Inventory Destination Costs are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Project Asset Management",
+        "navigation": "Navigator > Project Asset Management",
+        "expected_result": "The Project Asset Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Capital Project Automatic Asset Generation for Expense and Inventory Destination Costs",
+        "navigation": "Navigator > Project Asset Management",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Capital Project Automatic Asset Generation for Expense and Inventory Destination Costs process/flow",
+        "navigation": "Navigator > Project Asset Management",
+        "expected_result": "The Capital Project Automatic Asset Generation for Expense and Inventory Destination Costs process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Project Asset Management",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Project Asset Management",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Project Asset Management > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Capital Project Automatic Asset Generation for Expense and Inventory Destination Costs output and downstream data",
+        "navigation": "Navigator > Project Asset Management",
+        "expected_result": "The Capital Project Automatic Asset Generation for Expense and Inventory Destination Costs has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Capital Project Automatic Asset Generation for Expense and Inventory Destination Costs' workflow in Project Asset Management as per specification."
+  },
+  "[25D] Project Asset Management — Capital Project Automatic Asset Line Generation": {
+    "tc_name": "[25D] Project Asset Management — Capital Project Automatic Asset Line Generation",
+    "module": "Project Asset Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Capital Project Automatic Asset Line Generation are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Project Asset Management",
+        "navigation": "Navigator > Project Asset Management",
+        "expected_result": "The Project Asset Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Capital Project Automatic Asset Line Generation",
+        "navigation": "Navigator > Project Asset Management",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Capital Project Automatic Asset Line Generation process/flow",
+        "navigation": "Navigator > Project Asset Management",
+        "expected_result": "The Capital Project Automatic Asset Line Generation process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Project Asset Management",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Project Asset Management",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Project Asset Management > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Capital Project Automatic Asset Line Generation output and downstream data",
+        "navigation": "Navigator > Project Asset Management",
+        "expected_result": "The Capital Project Automatic Asset Line Generation has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Capital Project Automatic Asset Line Generation' workflow in Project Asset Management as per specification."
+  }
+}

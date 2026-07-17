@@ -1,0 +1,337 @@
+{
+  "kb_id": "b97c5334",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:42:48.084360+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Human Resources",
+    "area": "hcm",
+    "feature_count": 70,
+    "module_count": 11
+  },
+  "summary": "Human Resources 26B What's New: 70 features across 11 modules. 48 require opt-in/setup.",
+  "keywords": [
+    "Human Resources",
+    "HCM",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "Document Records",
+    "Employment",
+    "Global Human Resources",
+    "Global Payroll Interface",
+    "Human Capital Management for New Zealand"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Document Records",
+      "module": "Document Records",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Document Records.",
+      "affected_features": [
+        "Additional Parameters Supported for Guided Journeys in Redwood Positions Pages",
+        "Manage Document Records for Managers and HR Specialists with AI Assistance"
+      ],
+      "key_changes": [
+        "Additional Parameters Supported for Guided Journeys in Redwood Positions Pages",
+        "Manage Document Records for Managers and HR Specialists with AI Assistance"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Employment",
+      "module": "Employment",
+      "severity": "High",
+      "severity_justification": "18 features, 16 require opt-in.",
+      "impact_description": "18 new features in Employment.",
+      "affected_features": [
+        "Ability to Configure Search for Action and Action Reason LOVs in Redwood Employment Processes",
+        "Additional Employment Objects Support in Offer Worker HDL",
+        "Business Rules Support for Key FlexFields on Redwood Employment Processes",
+        "Enhanced AI-Generated Comments for Redwood Employment Processes",
+        "Enhanced Guided Journey Parameters for Redwood Employment Processes",
+        "Enhanced Promotion Advisor Agent Insights and Salary Support",
+        "Enhanced Redwood Experience for Collective Agreements Page",
+        "New Redwood Process to Change Worker Type",
+        "Redwood Experience for Actions Reasons Page",
+        "Redwood Experience for Assignment Flexfield Mapping Page"
+      ],
+      "key_changes": [
+        "Ability to Configure Search for Action and Action Reason LOVs in Redwood Employment Processes",
+        "Additional Employment Objects Support in Offer Worker HDL",
+        "Business Rules Support for Key FlexFields on Redwood Employment Processes",
+        "Enhanced AI-Generated Comments for Redwood Employment Processes",
+        "Enhanced Guided Journey Parameters for Redwood Employment Processes",
+        "Enhanced Promotion Advisor Agent Insights and Salary Support",
+        "Enhanced Redwood Experience for Collective Agreements Page",
+        "New Redwood Process to Change Worker Type",
+        "Redwood Experience for Actions Reasons Page",
+        "Redwood Experience for Assignment Flexfield Mapping Page",
+        "Redwood Experience for Assignment Statuses Page",
+        "Redwood Experience for Configure Actions Page",
+        "Redwood Experience for Configure Seniority Dates Page",
+        "Resign from Employment with AI Assistance",
+        "Self-Service Access to Redwood Employment Contract Page",
+        "Synchronize from Position Field Available in Assignment Step for Redwood Employment Processes",
+        "View \"Include for Automatic Conversion\" Field for Pending Workers on Redwood Employment Info and View Employment Details Pages",
+        "Work Pattern Enhancements"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 16
+    },
+    {
+      "module_name": "Global Human Resources",
+      "module": "Global Human Resources",
+      "severity": "Low",
+      "severity_justification": "10 features, 5 require opt-in.",
+      "impact_description": "10 new features in Global Human Resources.",
+      "affected_features": [
+        "Add Personal Tasks in an Open-Ended Collections Journey",
+        "Change in Default Value of Profile Option for Redwood Document Type Security Profiles",
+        "Change in Default Value of Profile Option for Redwood Extended Lookup Codes",
+        "Configurable Countries and Phone Countries LOVs in Redwood Pages",
+        "Display Empty Fields in Weekly Working Hours Section on Redwood Employment Information and Employment Details Pages",
+        "Display Optional Regions in Compact Guided Process Redwood Template Pages",
+        "Use Your Preferred Date Formats for Effective Dates on Redwood Workforce Structures Pages",
+        "Attachments Region Repositioned on Document Records Page",
+        "Redwood Enabled by Default for Global Human Resources Pages in Update 26C",
+        "Skip Button Hidden on the Last Section of Redwood Employment Processes"
+      ],
+      "key_changes": [
+        "Add Personal Tasks in an Open-Ended Collections Journey",
+        "Change in Default Value of Profile Option for Redwood Document Type Security Profiles",
+        "Change in Default Value of Profile Option for Redwood Extended Lookup Codes",
+        "Configurable Countries and Phone Countries LOVs in Redwood Pages",
+        "Display Empty Fields in Weekly Working Hours Section on Redwood Employment Information and Employment Details Pages",
+        "Display Optional Regions in Compact Guided Process Redwood Template Pages",
+        "Use Your Preferred Date Formats for Effective Dates on Redwood Workforce Structures Pages",
+        "Attachments Region Repositioned on Document Records Page",
+        "Redwood Enabled by Default for Global Human Resources Pages in Update 26C",
+        "Skip Button Hidden on the Last Section of Redwood Employment Processes"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Global Payroll Interface",
+      "module": "Global Payroll Interface",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Global Payroll Interface.",
+      "affected_features": [
+        "Regenerate\u00a0Custom Interfaces Generated after 26A Upgrade"
+      ],
+      "key_changes": [
+        "Regenerate\u00a0Custom Interfaces Generated after 26A Upgrade"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Human Capital Management for New Zealand",
+      "module": "Human Capital Management for New Zealand",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Human Capital Management for New Zealand.",
+      "affected_features": [
+        "IRD Number Validation"
+      ],
+      "key_changes": [
+        "IRD Number Validation"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Journeys",
+      "module": "Journeys",
+      "severity": "Low",
+      "severity_justification": "15 features, 14 require opt-in.",
+      "impact_description": "15 new features in Journeys.",
+      "affected_features": [
+        "Configure Document Type Tag for Journey Task Attachments",
+        "Diagrammer-Based Journey Templates and Task Management",
+        "Dynamic Notes Generation for Journey Tasks Using BI Reports and AI Agent",
+        "Making System Saved Search Available in Team Journeys",
+        "Open External URL Directly for Guided Journey Tasks",
+        "Open Journey Report Task in a New Tab",
+        "Prepare for Discontinuation of Support for OPA Integration in Journeys from Update 26D",
+        "Questionnaire Task Type Hidden in Guided Journey Configuration",
+        "Start and End Dates for Guided Journey Tasks",
+        "Supporting Application-Wide Read-Only Mode on Journey Pages"
+      ],
+      "key_changes": [
+        "Configure Document Type Tag for Journey Task Attachments",
+        "Diagrammer-Based Journey Templates and Task Management",
+        "Dynamic Notes Generation for Journey Tasks Using BI Reports and AI Agent",
+        "Making System Saved Search Available in Team Journeys",
+        "Open External URL Directly for Guided Journey Tasks",
+        "Open Journey Report Task in a New Tab",
+        "Prepare for Discontinuation of Support for OPA Integration in Journeys from Update 26D",
+        "Questionnaire Task Type Hidden in Guided Journey Configuration",
+        "Start and End Dates for Guided Journey Tasks",
+        "Supporting Application-Wide Read-Only Mode on Journey Pages",
+        "Time Zone Configuration in Journey Templates",
+        "Trigger Workflow Agent When Journey Task is Saved with AI Assistance",
+        "Trigger Workflow Agent on Journey Task Completion with AI Assistance",
+        "View Details of Preceding Completed Journey Task in My Tasks Tab",
+        "Improved Deep Links to Navigate Directly to Journey Pages"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 14
+    },
+    {
+      "module_name": "Nudges",
+      "module": "Nudges",
+      "severity": "Low",
+      "severity_justification": "3 features, 0 require opt-in.",
+      "impact_description": "3 new features in Nudges.",
+      "affected_features": [
+        "Automated Nudges for Journey Assignment",
+        "Nudge to Review and Assign Journeys",
+        "Support for Eligibility Profiles in Nudge Configuration"
+      ],
+      "key_changes": [
+        "Automated Nudges for Journey Assignment",
+        "Nudge to Review and Assign Journeys",
+        "Support for Eligibility Profiles in Nudge Configuration"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Person",
+      "module": "Person",
+      "severity": "Low",
+      "severity_justification": "5 features, 3 require opt-in.",
+      "impact_description": "5 new features in Person.",
+      "affected_features": [
+        "Enhanced Representative Agent",
+        "Expanded Document Records Integration for Redwood Personal Details and Identification Info Pages",
+        "Personal Details rules for Add flows",
+        "Personal Information Assistant AI Agent Can Now Edit Demographic, Biographical, Phone, and Email Information",
+        "Spotlight Link Replaced in Redwood Share Data Access Notification"
+      ],
+      "key_changes": [
+        "Enhanced Representative Agent",
+        "Expanded Document Records Integration for Redwood Personal Details and Identification Info Pages",
+        "Personal Details rules for Add flows",
+        "Personal Information Assistant AI Agent Can Now Edit Demographic, Biographical, Phone, and Email Information",
+        "Spotlight Link Replaced in Redwood Share Data Access Notification"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Transactional Business Intelligence for Human Resources",
+      "module": "Transactional Business Intelligence for Human Resources",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Transactional Business Intelligence for Human Resources.",
+      "affected_features": [
+        "Enhancement to Checklist Subject Areas"
+      ],
+      "key_changes": [
+        "Enhancement to Checklist Subject Areas"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Workforce Directory Management",
+      "module": "Workforce Directory Management",
+      "severity": "High",
+      "severity_justification": "11 features, 6 require opt-in.",
+      "impact_description": "11 new features in Workforce Directory Management.",
+      "affected_features": [
+        "Ability to Enable Guided Journeys for Individual Sections in Activity Centers",
+        "Approval Enforcement for Connections Photo Changes",
+        "Extendable Timeline in My Activity Center and Person Activity Center",
+        "Guided Journeys Configuration in Connections",
+        "HCM Professional Concierge",
+        "Hide Org Hierarchy and Position Hierarchy Buttons in Team Activity Center",
+        "Manager Concierge Workspace",
+        "Read Only Fields Show Only Hidden Option in Business Rules for My Activity Center, Person Activity Center, and Team Activity Center",
+        "Streamlined Business Rules in Activity Centers",
+        "Update Checkin Page is Displayed From Talent View in Team Activity Center"
+      ],
+      "key_changes": [
+        "Ability to Enable Guided Journeys for Individual Sections in Activity Centers",
+        "Approval Enforcement for Connections Photo Changes",
+        "Extendable Timeline in My Activity Center and Person Activity Center",
+        "Guided Journeys Configuration in Connections",
+        "HCM Professional Concierge",
+        "Hide Org Hierarchy and Position Hierarchy Buttons in Team Activity Center",
+        "Manager Concierge Workspace",
+        "Read Only Fields Show Only Hidden Option in Business Rules for My Activity Center, Person Activity Center, and Team Activity Center",
+        "Streamlined Business Rules in Activity Centers",
+        "Update Checkin Page is Displayed From Talent View in Team Activity Center",
+        "Team Activity Center Displays Only Active Assignments"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Workforce Structures",
+      "module": "Workforce Structures",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Workforce Structures.",
+      "affected_features": [
+        "Manage Jobs with AI Assistance",
+        "Save Your Searches on Redwood Workforce Structures Search Pages",
+        "Search Configurability of Action Reasons LOV in Redwood Workforce Structures Pages"
+      ],
+      "key_changes": [
+        "Manage Jobs with AI Assistance",
+        "Save Your Searches on Redwood Workforce Structures Search Pages",
+        "Search Configurability of Action Reasons LOV in Redwood Workforce Structures Pages"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Document Records",
+    "Employment",
+    "Global Human Resources",
+    "Global Payroll Interface",
+    "Human Capital Management for New Zealand",
+    "Journeys",
+    "Nudges",
+    "Person",
+    "Transactional Business Intelligence for Human Resources",
+    "Workforce Directory Management",
+    "Workforce Structures"
+  ],
+  "recommended_actions": [
+    "Review Document Records changes and run regression tests.",
+    "Review Employment changes and run regression tests.",
+    "Review Global Human Resources changes and run regression tests.",
+    "Review Global Payroll Interface changes and run regression tests.",
+    "Review Human Capital Management for New Zealand changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Human Resources 26B delivers 70 new features and enhancements across 11 functional areas. AI-driven features: 16. Features requiring opt-in or setup: 48.",
+  "ai_capabilities": [
+    "Manage Document Records for Managers and HR Specialists with AI Assistance",
+    "Enhanced AI-Generated Comments for Redwood Employment Processes",
+    "Resign from Employment with AI Assistance",
+    "Synchronize from Position Field Available in Assignment Step for Redwood Employment Processes",
+    "View \"Include for Automatic Conversion\" Field for Pending Workers on Redwood Employment Info and View Employment Details Pages",
+    "Display Empty Fields in Weekly Working Hours Section on Redwood Employment Information and Employment Details Pages",
+    "Dynamic Notes Generation for Journey Tasks Using BI Reports and AI Agent",
+    "Making System Saved Search Available in Team Journeys",
+    "Questionnaire Task Type Hidden in Guided Journey Configuration",
+    "Trigger Workflow Agent When Journey Task is Saved with AI Assistance"
+  ]
+}

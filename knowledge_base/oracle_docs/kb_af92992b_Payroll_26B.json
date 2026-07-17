@@ -1,0 +1,37 @@
+{
+  "kb_id": "af92992b-819a-4724-a24b-fa1192ec4490",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:42:00.334215+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:42:00.334215+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faagp",
+    "guide_title": "Administering Global Payroll",
+    "chapter_title": "Overview of Administering Payroll Relationships",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faagp/overview-of-administering-payroll-relationships.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faagp",
+    "hcm",
+    "manage payroll relationships",
+    "oracle_docs",
+    "payroll",
+    "payroll association",
+    "process a payroll relationship in payroll"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Administering Global Payroll. Chapter: Overview of Administering Payroll Relationships. Sections: Payroll Association, Process a Payroll Relationship in Payroll, Manage Payroll Relationships. Oracle HCM Cloud automatically creates a\npayroll relationship when you hire an employee or create other types\nof person records, such as candidates and pending workers. A payroll\nrelationship is an association between a person and a payroll statutory\nunit (PSU). A payroll relationship is the highest level of the payroll employment model. If a person has multiple employment records that belong to the same PSU, assignments are grouped within a payroll relationship for statutory reporting purposes. Payroll relationships enable you to enter payroll related information for a person in Oracle HCM Cloud, such as compensation, time cards, payment methods, and salary offers to candidates. Use the Payroll Relationships task to view details, such as the payroll relationship number and the associated PSU. You can also perform actions for the assignments associated to the payroll relationship, such as adding a payroll or setting the time card required status. Use the redesigned Payroll Relationships page to manage employee payroll information captured in the different sections of the page: Basic Information Assignment Payroll Association Payroll Assignment Details Payroll Association The Payroll Association region displays the payroll currently associated with the assignment and any prior payrolls up to the final close date. Use the Transfer button to transfer the payroll of an employee due to changes in the employee's terms and conditions such as a promotion, demotion, new position, new job, and so on. The employee is assigned a new primary payroll association effective the transfer date, and the current payroll association gets terminated as of a day prior to the transfer date. The element duration dates on the assignment record control when element entries for an employee start or end. For example, a sales employee is terminated, and the Last Standard Process Date is automatically set to the last date of the employee\u2019s payroll, say 25 Aug 2022. However, a commission payment is due to be paid after the termination date, so you want to keep the employee's payroll record open until 31Dec 2022. To ensure that the employee is paid the commission, you can set the Final Close date on the assignment record to 31 Dec 2022. When you delete a payroll, the payroll association including the element and CIR entries associated with the payroll association is purged. However, you can\u2019t remove a payroll that\u2019s invalid as of the start date. Process a Payroll Relationship in Payroll For employees with multiple assignments, payroll relationships support social insurance calculations that you perform on earnings from all assignments grouped within the relationship. The results of payroll processes are accordingly held against the payroll relationship of a person. Use the Process Result Summary task to view a payroll process. Select a process such as calculate payroll, and drill-down to view a list of the payroll relationships included in the process. Manage Payroll Relationshi",
+  "chapter_title": "Overview of Administering Payroll Relationships",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faagp/overview-of-administering-payroll-relationships.html",
+  "guide_title": "Administering Global Payroll",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

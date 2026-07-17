@@ -1,0 +1,254 @@
+{
+  "kb_id": "ebb45d61-d12a-4e10-880f-72b6630964b1",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:37:06.841376+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:37:06.841406+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "collaborative",
+    "hire to retire",
+    "l3_gap_closure",
+    "learning",
+    "lifecycle",
+    "manage",
+    "talent",
+    "worker"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Talent Lifecycle > Manage Worker Performance > Performance Check Ins"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Talent Lifecycle > Manage Worker Development > Manage Talent Profiles"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Talent Lifecycle > Manage Worker Development > Plan Career Paths & Training Requirements"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Talent Lifecycle > Manage Worker Development > Manage Individual Development Plan"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Talent Lifecycle > Manage Learning Programs > Manage Catalog Resources"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Talent Lifecycle > Manage Learning Programs > Manage Learning Catalog"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Talent Lifecycle > Manage Learning Assignments > Review Learner Participation"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Talent Lifecycle > Manage Learning Assignments > Manage My Team's Learning Assignments"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Talent Lifecycle > Manage Learning Assignments > Manage My Learning Assignments"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Talent Lifecycle > Manage Collaborative Learning > Create and Manage Video"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Update Talent Profile for Existing Worker",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Manager role with access to Talent Management",
+        "Worker record with Employee ID 12345 exists in the system",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hr_manager_user, Password: CorrectPassword123",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Manage Talent Profiles page",
+          "navigation_path": "Navigator > Talent Management > Talent Management > Manage Talent Profiles",
+          "ui_element": "Manage Talent Profiles link",
+          "test_data": "",
+          "expected_result": "Manage Talent Profiles landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the worker using Employee ID",
+          "navigation_path": "Manage Talent Profiles > Search",
+          "ui_element": "Search field, Search button",
+          "test_data": "Employee ID: 12345",
+          "expected_result": "Worker with Employee ID 12345 appears in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the worker's talent profile",
+          "navigation_path": "Manage Talent Profiles > Search Results",
+          "ui_element": "Worker name hyperlink",
+          "test_data": "",
+          "expected_result": "Talent Profile detail page for employee 12345 is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify that mandatory sections are pre\u2011populated",
+          "navigation_path": "Talent Profile Detail",
+          "ui_element": "Personal Information section, Employment Information section",
+          "test_data": "",
+          "expected_result": "All mandatory fields (e.g., Name, Job, Department) contain correct existing data"
+        },
+        {
+          "step_no": 6,
+          "action": "Add a new skill to the Skills section",
+          "navigation_path": "Talent Profile Detail > Skills",
+          "ui_element": "Add Skill button, Skill lookup dialog, Proficiency dropdown, Save button",
+          "test_data": "Skill: Java Programming, Proficiency: Advanced",
+          "expected_result": "Skill 'Java Programming' with proficiency 'Advanced' appears in the Skills list"
+        },
+        {
+          "step_no": 7,
+          "action": "Update the Development Goal field",
+          "navigation_path": "Talent Profile Detail > Development",
+          "ui_element": "Development Goal text area, Save button",
+          "test_data": "Goal: Complete Oracle Fusion Cloud certification by Q4 2026",
+          "expected_result": "Development Goal field reflects the new text"
+        },
+        {
+          "step_no": 8,
+          "action": "Save the talent profile",
+          "navigation_path": "Talent Profile Detail",
+          "ui_element": "Save button (top right)",
+          "test_data": "",
+          "expected_result": "A success toast message 'Talent profile updated successfully' appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Refresh the page and verify persisted changes",
+          "navigation_path": "Talent Profile Detail",
+          "ui_element": "Refresh browser, Skills list, Development Goal field",
+          "test_data": "",
+          "expected_result": "The newly added Java skill and updated development goal are still present"
+        }
+      ],
+      "expected_final_outcome": "Talent profile for worker 12345 is successfully created/updated with the new skill and development goal, and the changes persist after refresh",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Talent Lifecycle > Manage Worker Development > Manage Talent Profiles",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Talent Profiles"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Community in Collaborative Learning",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Learning Administrator role assigned",
+        "User is logged out of Oracle Fusion Cloud",
+        "No existing community with the same name exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: learning.admin@example.com, Password: CorrectPassword123",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Communities work area",
+          "navigation_path": "Navigator > Talent Management > Learning Management > Manage Collaborative Learning > Communities",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Communities page is displayed with a list of existing communities and a 'Create' button"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to open the new community form",
+          "navigation_path": "Navigator > Talent Management > Learning Management > Manage Collaborative Learning > Communities",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "New Community dialog/form appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter community details and save",
+          "navigation_path": "Navigator > Talent Management > Learning Management > Manage Collaborative Learning > Communities > New Community Form",
+          "ui_element": "Community Name field, Description field, Community Type dropdown, Access Level dropdown, Save button",
+          "test_data": "Community Name: \"Global Innovation Hub\", Description: \"A space for sharing innovative ideas across the enterprise\", Community Type: \"Public\", Access Level: \"All Employees\"",
+          "expected_result": "The form validates the entries and the Save button becomes enabled"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Save' to create the community",
+          "navigation_path": "Navigator > Talent Management > Learning Management > Manage Collaborative Learning > Communities > New Community Form",
+          "ui_element": "\"Save\" button",
+          "test_data": "",
+          "expected_result": "A confirmation toast appears stating \"Community created successfully\" and the user is returned to the Communities list"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the newly created community appears in the list with correct details",
+          "navigation_path": "Navigator > Talent Management > Learning Management > Manage Collaborative Learning > Communities",
+          "ui_element": "Communities list/grid",
+          "test_data": "",
+          "expected_result": "A row with Community Name = \"Global Innovation Hub\", Type = \"Public\", Access Level = \"All Employees\", Status = \"Active\" is visible"
+        }
+      ],
+      "expected_final_outcome": "The new community is successfully created, visible in the Communities list with correct attributes, and is ready for members to join and collaborate",
+      "tc_id": "GAP-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "l2_process": "Talent Lifecycle > Manage Collaborative Learning > Create and Manage Community",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Collaborative Learning > Create and Manage Community"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

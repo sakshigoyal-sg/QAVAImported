@@ -1,0 +1,175 @@
+{
+  "kb_id": "340c3e1e",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:46:51.204451+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Configure Price Quote",
+    "area": "sales",
+    "feature_count": 20,
+    "module_count": 6
+  },
+  "summary": "Configure Price Quote 25D What's New: 20 features across 6 modules. 10 require opt-in/setup.",
+  "keywords": [
+    "Configure Price Quote",
+    "CX",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Administration",
+    "Asset-Based Ordering",
+    "Commerce",
+    "Integration",
+    "Pricing"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Administration",
+      "module": "Administration",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Administration.",
+      "affected_features": [
+        "Redwood Administration Preview"
+      ],
+      "key_changes": [
+        "Redwood Administration Preview"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Asset-Based Ordering",
+      "module": "Asset-Based Ordering",
+      "severity": "Low",
+      "severity_justification": "7 features, 5 require opt-in.",
+      "impact_description": "7 new features in Asset-Based Ordering.",
+      "affected_features": [
+        "Access to Standard Asset-Based Ordering",
+        "Standard ABO: Add Extension ABO BML Functions",
+        "Standard ABO: Custom Asset Attribute Mapping",
+        "Standard ABO: Customer Asset Action Type",
+        "Standard ABO: Pending Fulfillment Status and Partial Fulfillment of an Asset",
+        "Standard ABO: Asset Data Integrity Enhancements",
+        "Standard ABO: Detailed Tracking of Asset Key Based on Order Flow"
+      ],
+      "key_changes": [
+        "Access to Standard Asset-Based Ordering",
+        "Standard ABO: Add Extension ABO BML Functions",
+        "Standard ABO: Custom Asset Attribute Mapping",
+        "Standard ABO: Customer Asset Action Type",
+        "Standard ABO: Pending Fulfillment Status and Partial Fulfillment of an Asset",
+        "Standard ABO: Asset Data Integrity Enhancements",
+        "Standard ABO: Detailed Tracking of Asset Key Based on Order Flow"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Commerce",
+      "module": "Commerce",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Commerce.",
+      "affected_features": [
+        "Redwood Quote AI-Powered Rewrite Assistant"
+      ],
+      "key_changes": [
+        "Redwood Quote AI-Powered Rewrite Assistant"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Integration",
+      "module": "Integration",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Integration.",
+      "affected_features": [
+        "Concurrent Synchronization of Both Fusion Products and Salesforce Products",
+        "Pre-priced Orders for Asset-Based Transactions from Oracle Commerce Cloud",
+        "Self-Service Cart to CPQ Transaction Synchronization for Oracle Commerce Cloud Orders"
+      ],
+      "key_changes": [
+        "Concurrent Synchronization of Both Fusion Products and Salesforce Products",
+        "Pre-priced Orders for Asset-Based Transactions from Oracle Commerce Cloud",
+        "Self-Service Cart to CPQ Transaction Synchronization for Oracle Commerce Cloud Orders"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Pricing",
+      "module": "Pricing",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Pricing.",
+      "affected_features": [
+        "Export Only Relevant Fields for a Price Model",
+        "Granular Access Control for Price Models"
+      ],
+      "key_changes": [
+        "Export Only Relevant Fields for a Price Model",
+        "Granular Access Control for Price Models"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Web Services",
+      "module": "Web Services",
+      "severity": "Low",
+      "severity_justification": "6 features, 0 require opt-in.",
+      "impact_description": "6 new features in Web Services.",
+      "affected_features": [
+        "Assets REST APIs to Support Standard Asset-Based Ordering",
+        "BML Util Library REST APIs",
+        "Groups REST APIs",
+        "Price Setup REST APIs",
+        "Product Setups REST APIs",
+        "User Management REST APIs"
+      ],
+      "key_changes": [
+        "Assets REST APIs to Support Standard Asset-Based Ordering",
+        "BML Util Library REST APIs",
+        "Groups REST APIs",
+        "Price Setup REST APIs",
+        "Product Setups REST APIs",
+        "User Management REST APIs"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Administration",
+    "Asset-Based Ordering",
+    "Commerce",
+    "Integration",
+    "Pricing",
+    "Web Services"
+  ],
+  "recommended_actions": [
+    "Review Administration changes and run regression tests.",
+    "Review Asset-Based Ordering changes and run regression tests.",
+    "Review Commerce changes and run regression tests.",
+    "Review Integration changes and run regression tests.",
+    "Review Pricing changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Configure Price Quote 25D delivers 20 new features and enhancements across 6 functional areas. AI-driven features: 4. Features requiring opt-in or setup: 10.",
+  "ai_capabilities": [
+    "Standard ABO: Add Extension ABO BML Functions",
+    "Standard ABO: Detailed Tracking of Asset Key Based on Order Flow",
+    "Redwood Quote AI-Powered Rewrite Assistant",
+    "BML Util Library REST APIs"
+  ]
+}

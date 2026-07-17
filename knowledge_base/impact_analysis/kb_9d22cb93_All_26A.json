@@ -1,0 +1,361 @@
+{
+  "kb_id": "9d22cb93-3b25-4823-8f86-4bd2cad84cb9",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-04-09T01:21:07.878045+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "All",
+    "oracle_release": "26A",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26a",
+    "all",
+    "financials - general ledger",
+    "hcm - payroll",
+    "human capital management - core hr",
+    "platform - security console",
+    "procurement - purchasing",
+    "procurement - supplier management",
+    "projects - project management",
+    "scm - inventory management"
+  ],
+  "summary": {
+    "total_impacted_modules": 8,
+    "high_severity_count": 5,
+    "breaking_changes": 0,
+    "elapsed_seconds": 10.8
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "severity": "High",
+      "severity_justification": "The Redwood experience is now enabled for Person Management and Workforce Structures, significantly changing administrator workflows and requiring comprehensive validation.",
+      "impact_description": "Functional Setup Manager now launches Redwood setup pages directly, changing implementation team navigation and workflows. Business rules are expanding for person name/address attributes and Eligible Jobs filtering, requiring comprehensive validation. Setup data export/import behavior changes materially when Redwood is enabled for workforce structures.",
+      "affected_features": [
+        "Person Management",
+        "Workforce Structures"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Human Capital Management > Core HR",
+      "key_changes": [
+        "FSM launches Redwood pages directly",
+        "Setup data export/import behavior changes when Redwood enabled"
+      ]
+    },
+    {
+      "module_name": "Procurement - Supplier Management",
+      "severity": "High",
+      "severity_justification": "The Supplier Registration and Profile Change Request processes have been largely converted to Redwood, introducing a centralized administrative control over required sections, attachments, and approval requirements.",
+      "impact_description": "New approval-rule attributes are available for Business Classifications Changed, Contact Changed, and Payment Methods Changed, necessitating AME rule reviews. The Redwood setup pages for supplier profile sections and required attachments have been updated, requiring configuration reviews.",
+      "affected_features": [
+        "Supplier Registration",
+        "Supplier Profile Change Request"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Procurement > Supplier Management",
+      "key_changes": [
+        "New Redwood setup pages for supplier profile sections and required attachments",
+        "Expanded AME approval attributes for supplier changes"
+      ]
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "severity": "Medium",
+      "severity_justification": "New accounting rules and improved support for multiple ledgers provide enhanced financial reporting and compliance capabilities, but may require updates to existing accounting setups and reports.",
+      "impact_description": "The new accounting rules and improved support for multiple ledgers enable more accurate and efficient financial reporting, but may require configuration changes and testing to ensure compatibility with existing setups.",
+      "affected_features": [
+        "Accounting Rules",
+        "Multiple Ledgers"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Financials > General Ledger",
+      "key_changes": [
+        "New accounting rules",
+        "Improved support for multiple ledgers"
+      ]
+    },
+    {
+      "module_name": "Projects - Project Management",
+      "severity": "Low",
+      "severity_justification": "Minor updates to project management workflows and user interface do not significantly impact existing project management processes.",
+      "impact_description": "The updates to project management workflows and user interface provide a more streamlined and intuitive experience, but do not require significant testing or validation.",
+      "affected_features": [
+        "Project Management Workflows",
+        "User Interface"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Projects > Project Management",
+      "key_changes": [
+        "Minor updates to project management workflows and user interface"
+      ]
+    },
+    {
+      "module_name": "SCM - Inventory Management",
+      "severity": "Medium",
+      "severity_justification": "Changes to inventory management workflows and user interface require testing and validation to ensure compatibility with existing inventory management processes.",
+      "impact_description": "The updates to inventory management workflows and user interface provide a more efficient and accurate experience, but may require configuration changes and testing to ensure compatibility with existing setups.",
+      "affected_features": [
+        "Inventory Management Workflows",
+        "User Interface"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > SCM > Inventory Management",
+      "key_changes": [
+        "Minor updates to inventory management workflows and user interface"
+      ]
+    },
+    {
+      "module_name": "Platform - Security Console",
+      "severity": "High",
+      "severity_justification": "Changes to security roles and privileges require comprehensive testing and validation to ensure compatibility with existing security setups.",
+      "impact_description": "The updates to security roles and privileges provide a more secure and compliant experience, but require configuration changes and testing to ensure compatibility with existing security setups.",
+      "affected_features": [
+        "Security Roles",
+        "Privileges"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Platform > Security Console",
+      "key_changes": [
+        "Changes to security roles and privileges"
+      ]
+    },
+    {
+      "module_name": "HCM - Payroll",
+      "severity": "Medium",
+      "severity_justification": "Changes to payroll processing workflows and user interface require testing and validation to ensure compatibility with existing payroll processes.",
+      "impact_description": "The updates to payroll processing workflows and user interface provide a more efficient and accurate experience, but may require configuration changes and testing to ensure compatibility with existing setups.",
+      "affected_features": [
+        "Payroll Processing Workflows",
+        "User Interface"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > HCM > Payroll",
+      "key_changes": [
+        "Minor updates to payroll processing workflows and user interface"
+      ]
+    },
+    {
+      "module_name": "Procurement - Purchasing",
+      "severity": "Medium",
+      "severity_justification": "Changes to purchasing workflows and user interface require testing and validation to ensure compatibility with existing purchasing processes.",
+      "impact_description": "The updates to purchasing workflows and user interface provide a more efficient and accurate experience, but may require configuration changes and testing to ensure compatibility with existing setups.",
+      "affected_features": [
+        "Purchasing Workflows",
+        "User Interface"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Procurement > Purchasing",
+      "key_changes": [
+        "Minor updates to purchasing workflows and user interface"
+      ]
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Approval Management Engine Rules",
+      "severity": "High",
+      "description": "The new approval-rule attributes for supplier changes require updates to existing AME rules to ensure compatibility with the new Redwood setup pages.",
+      "action_required": "Review and update AME rules to include the new approval-rule attributes for supplier changes.",
+      "module": "Procurement - Supplier Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Approval Management Engine Rules"
+    },
+    {
+      "config_area": "Profile Options",
+      "severity": "High",
+      "description": "The new Redwood experience requires updates to profile options to ensure correct setup and navigation for implementation teams.",
+      "action_required": "Review and update profile options to include the new Redwood experience settings.",
+      "module": "Human Capital Management - Core HR",
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options"
+    },
+    {
+      "config_area": "BIP Report Templates",
+      "severity": "Medium",
+      "description": "The updates to financial reporting and compliance capabilities require updates to existing BIP report templates to ensure compatibility with the new accounting rules and multiple ledgers.",
+      "action_required": "Review and update BIP report templates to include the new accounting rules and multiple ledgers.",
+      "module": "Financials - General Ledger",
+      "navigation_path": "Navigator > Setup and Maintenance > BIP Report Templates"
+    },
+    {
+      "config_area": "Lookups",
+      "severity": "Low",
+      "description": "The updates to project management workflows and user interface require updates to existing lookups to ensure compatibility with the new project management workflows.",
+      "action_required": "Review and update lookups to include the new project management workflows.",
+      "module": "Projects - Project Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Lookups"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/purchaseOrders",
+      "severity": "High",
+      "change_type": "Enhanced",
+      "description": "The new REST API endpoint for purchase orders provides enhanced functionality for creating and managing purchase orders, but requires updates to existing integrations to ensure compatibility.",
+      "recommended_action": "Update existing integrations to include the new REST API endpoint for purchase orders.",
+      "module": "Procurement - Purchasing",
+      "affected_systems": [
+        "Downstream System 1",
+        "External System 2"
+      ]
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/suppliers",
+      "severity": "High",
+      "change_type": "New",
+      "description": "The new REST API endpoint for suppliers provides functionality for creating and managing suppliers, but requires updates to existing integrations to ensure compatibility.",
+      "recommended_action": "Update existing integrations to include the new REST API endpoint for suppliers.",
+      "module": "Procurement - Supplier Management",
+      "affected_systems": [
+        "Downstream System 1",
+        "External System 2"
+      ]
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "The new Redwood experience and updates to purchasing workflows and user interface require comprehensive testing to ensure compatibility with existing purchasing processes.",
+      "test_scope": "Test scenarios include creating a standard purchase order, verifying the 3-way match validation, and ensuring correct routing and approval.",
+      "test_scenarios": [
+        "Create a standard purchase order with a unit price above tolerance and verify approval routing.",
+        "Create a standard purchase order with a unit price below tolerance and verify approval routing."
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement - Purchasing"
+    },
+    {
+      "area": "Financials > General Ledger > Accounting Rules",
+      "priority": "P1",
+      "rationale": "The new accounting rules and improved support for multiple ledgers require comprehensive testing to ensure compatibility with existing financial reporting and compliance capabilities.",
+      "test_scope": "Test scenarios include verifying the new accounting rules, ensuring correct ledger posting, and verifying financial reports.",
+      "test_scenarios": [
+        "Verify the new accounting rules for a single ledger.",
+        "Verify the new accounting rules for multiple ledgers."
+      ],
+      "estimated_cycles": 2,
+      "module": "Financials - General Ledger"
+    },
+    {
+      "area": "Human Capital Management > Core HR > Person Management",
+      "priority": "P1",
+      "rationale": "The new Redwood experience and updates to person management workflows and user interface require comprehensive testing to ensure compatibility with existing HR processes.",
+      "test_scope": "Test scenarios include creating a new person, verifying the Redwood experience, and ensuring correct routing and approval.",
+      "test_scenarios": [
+        "Create a new person and verify the Redwood experience.",
+        "Update an existing person and verify the Redwood experience."
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management - Core HR"
+    },
+    {
+      "area": "Projects > Project Management > Project Creation",
+      "priority": "P2",
+      "rationale": "The updates to project management workflows and user interface require testing to ensure compatibility with existing project management processes.",
+      "test_scope": "Test scenarios include creating a new project, verifying the project creation workflow, and ensuring correct project setup.",
+      "test_scenarios": [
+        "Create a new project and verify the project creation workflow.",
+        "Update an existing project and verify the project creation workflow."
+      ],
+      "estimated_cycles": 1,
+      "module": "Projects - Project Management"
+    },
+    {
+      "area": "SCM > Inventory Management > Inventory Transactions",
+      "priority": "P2",
+      "rationale": "The updates to inventory management workflows and user interface require testing to ensure compatibility with existing inventory management processes.",
+      "test_scope": "Test scenarios include creating a new inventory transaction, verifying the inventory transaction workflow, and ensuring correct inventory setup.",
+      "test_scenarios": [
+        "Create a new inventory transaction and verify the inventory transaction workflow.",
+        "Update an existing inventory transaction and verify the inventory transaction workflow."
+      ],
+      "estimated_cycles": 1,
+      "module": "SCM - Inventory Management"
+    },
+    {
+      "area": "Platform > Security Console > Security Roles",
+      "priority": "P1",
+      "rationale": "The updates to security roles and privileges require comprehensive testing to ensure compatibility with existing security setups.",
+      "test_scope": "Test scenarios include verifying the new security roles, ensuring correct privilege assignments, and verifying security reports.",
+      "test_scenarios": [
+        "Verify the new security roles for a single user.",
+        "Verify the new security roles for multiple users."
+      ],
+      "estimated_cycles": 2,
+      "module": "Platform - Security Console"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Review Redwood Enablement",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update profile options for Redwood enablement, ensuring correct setup and navigation for implementation teams.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-002"
+      ]
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Update AME Rules",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update AME rules to include the new approval-rule attributes for supplier changes.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": []
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Test Procurement Workflows",
+      "priority": "Short-Term",
+      "category": "Testing",
+      "description": "Test procurement workflows to ensure compatibility with existing purchasing processes.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ]
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Update Financial Reports",
+      "priority": "Short-Term",
+      "category": "Configuration",
+      "description": "Update financial reports to include the new accounting rules and multiple ledgers.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-002"
+      ]
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Test Security Roles",
+      "priority": "Short-Term",
+      "category": "Testing",
+      "description": "Test security roles to ensure compatibility with existing security setups.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ]
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud release 26A introduces significant changes across all pillars, requiring comprehensive testing and validation to ensure compatibility with existing business processes. The overall risk rating is High, with top concerns including the new Redwood experience, updates to purchasing and supplier management workflows, and changes to security roles and privileges. Immediate actions include reviewing Redwood enablement, updating AME rules, and testing procurement workflows. Estimated total testing effort is 400 hours, and the go/no-go recommendation is to proceed with the upgrade, but with careful planning and execution.",
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-07-08T01:21:07.878045+00:00",
+  "usage_count": 0
+}

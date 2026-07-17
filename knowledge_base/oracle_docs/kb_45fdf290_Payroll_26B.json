@@ -1,0 +1,37 @@
+{
+  "kb_id": "45fdf290-2964-41e8-8e3b-a4d6d266d1e4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:43.085749+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:43.085749+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faagp",
+    "guide_title": "Administering Global Payroll",
+    "chapter_title": "Overview",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faagp/overview-of-administering-global-payroll.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faagp",
+    "hcm",
+    "maintain personal payroll information",
+    "manage payroll transactions",
+    "oracle_docs",
+    "payroll",
+    "verify your readiness"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Administering Global Payroll. Chapter: Overview. Sections: Maintain Personal Payroll Information, Manage Payroll Transactions, Verify Your Readiness, Calculate, Validate, and Balance Payroll, Calculate and Validate Payment Distributions. This guide helps you manage payroll cycle tasks, from maintaining personal payroll information for your employees to running payroll processes and reports. You may find these related guides helpful: Implementing Global Payroll Interface Using Global Payroll Interface Administering Payroll Flows Implementing Payroll Costing Implementing Global Payroll This graphic shows you the payroll cycle process\nflow. This diagram identifies each payroll cycle task. Maintain Personal Payroll Information Use global payroll to maintain employee payroll\ninformation, such as payment methods, element entries, information\nrequired for statutory deductions, and data on personal calculation\ncards. You can also enter final processing dates for terminations\nand update person-level costing details during individual or mass\ntransfer of employees to a different payroll. Manage Payroll Transactions Payroll flows are used for many of your payroll\ntasks. If you load data, calculate payroll and payments, run reports,\nor calculate and distribute cost results, you submit payroll flows.\nMonitor and manage each task and overall payroll flow in Payroll. Verify Your Readiness A good payroll run depends on many accurate\nand completed tasks. It's important for you to confirm you're ready\nto continue to the next task. Use this list of reminders to verify\nyour readiness: Confirm conversion rates when you're\nusing multiple currencies. Review notifications and take any\nactions requiring your attention. Confirm completion of all payroll\npreprocessing. Run the Payroll Data Validation\nReport to identify noncompliant or missing statutory information for\npeople in a payroll statutory unit. Check retroactive notifications\nand handle retroactive changes. Calculate, Validate, and Balance Payroll Run the Calculate Payroll process and validate\nresults. Make corrections, retry results and, if needed, remove employees\nfrom the main payroll flow to handle them separately using QuickPay\nat a later time. It's ok, you can merge their records into the main\npayroll flow before calculating payments. Be sure you use the payroll\ncalculation reports to view balances and payroll run results before\ncontinuing. Calculating, validating and balancing as you go are key\nto a successful payroll. Use the payroll calculation reports to view balances\nand run results before proceeding to the next activity. Calculate and Validate Payment Distributions In a typical payroll cycle flow, the Calculate\nPrepayments process runs automatically when you mark the Verify Reports\ntask as complete within the Calculate and Validate Payroll activity. Review the distribution of payments across employee\npersonal payment methods in the Calculate Prepayments process results.\nIf you find issues, fix the data and retry the action or roll back\nthe record to remove them from the run. Once you fix the data in the\nremoved record, run the prepayments process. The payroll register\nvalidates payment distribution amounts by payment category, type,\nand",
+  "chapter_title": "Overview",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faagp/overview-of-administering-global-payroll.html",
+  "guide_title": "Administering Global Payroll",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

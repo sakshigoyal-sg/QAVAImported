@@ -1,0 +1,37 @@
+{
+  "kb_id": "d4e8b926-4e36-4066-8583-2a9a964e100d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:20.586540+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:20.586540+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapfm",
+    "guide_title": "Implementing Project Financial Management and Grants Management",
+    "chapter_title": "Set Up Organizations",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/set-up-organizations.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "before you begin",
+    "chapter",
+    "create the organization hierarchy",
+    "oapfm",
+    "oracle_docs",
+    "project management",
+    "projects",
+    "select the organization hierarchy type"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Implementing Project Financial Management and Grants Management. Chapter: Set Up Organizations. Sections: Before You Begin, Select the Organization Hierarchy Type, Create the Organization Hierarchy, Classify Organizations, Select Organization Hierarchies for the Business\nUnit. In this example, you will understand how you\ncan set up organizations to use in the application. To set up organizations for projects, you must complete\nthe following tasks: Select the organization hierarchy\ntype Create organization hierarchy Classify organizations Select organization hierarchies for\nthe business unit Create project unit and configure\nimplementation options for the project unit. Associate project units with business\nunits Run the process to maintain project\norganizations Before You Begin Verify that you have completed\nthe following prerequisite steps. Create organization hierarchy type in HCM application. Create organizations using HCM applications. For\nthis example, create Vision Operations as a Business Unit, Operations\nEast and Operations West as Departments. Enable the Project Accounting business Unit function\nfor all project business units. Select the Organization Hierarchy Type Select the organization hierarchy type, which enables you to assign organization hierarchies, such as the project and task-owning organization hierarchy and project expenditure organization hierarchy, to business units. Also, many organization classifications are available but all may not be relevant to a project. Only organizations with the classifications that you select in this task are available in various work areas of the application. In the Setup and Maintenance work area, go to\nthe Manage Organization Hierarchies and Classifications task in the\nProject Organizations functional area. On the Manage Organization Hierarchies and Classifications page, in the Organization Hierarchy Types region, select the HCM Organization Hierarchy Tree Structure option.If you use an organization hierarchy, you must use the same organization hierarchy type in both Project Financial Management applications and Oracle Fusion Global Human Resources applications. On the Manage Organization Hierarchies and Classifications\npage, in the Organization Classification region, use the Available\ncolumn to select the organizations that are relevant to projects,\nas shown in this table. Field Value Available Asset Organization Business Unit Partner Organization Project Expenditure Organization Project Manufacturing Organization Project Task Owning Organization Project Unit Classification Create the Organization Hierarchy Trees are hierarchical data\nmodels that you can use to organize data, apply business rules, control\ndata access. You can use the hierarchy to manage data at various levels\nof the organization. In the Setup and Maintenance work area, go to the\nManage Organization Trees task in the Workforce Structures functional\narea. On the Manage Organization Trees page, click Create Tree . On the Specify Definition Page, enter the following\nvalues and Click Next . Field Value Name Corporate Tree Structure Code Corporate Tree Structure On the Specify Labels page, click Next . On the Specify Access Rules page, click Submit . The application creates a tree with\nname Corporate Tree",
+  "chapter_title": "Set Up Organizations",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/set-up-organizations.html",
+  "guide_title": "Implementing Project Financial Management and Grants Management",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

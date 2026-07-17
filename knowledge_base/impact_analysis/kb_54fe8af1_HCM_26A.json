@@ -368,5 +368,10 @@
       ]
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant enhancements across various modules, including Human Capital Management, Financials, Procurement, Supply Chain Management, and Projects. The overall risk of this release is high due to the significant changes in the Functional Setup Manager, business rules, and API updates. The top three high-risk areas are the approval management engine rules, BIP report templates, and integrations. Immediate actions are required to review and update these areas to ensure compliance with business policies and API requirements. The estimated total testing effort is high, and it is recommended to allocate sufficient resources to ensure thorough testing and validation. The go/no-go recommendation is to proceed with the upgrade after completing the recommended actions and testing."
+  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant enhancements across various modules, including Human Capital Management, Financials, Procurement, Supply Chain Management, and Projects. The overall risk of this release is high due to the significant changes in the Functional Setup Manager, business rules, and API updates. The top three high-risk areas are the approval management engine rules, BIP report templates, and integrations. Immediate actions are required to review and update these areas to ensure compliance with business policies and API requirements. The estimated total testing effort is high, and it is recommended to allocate sufficient resources to ensure thorough testing and validation. The go/no-go recommendation is to proceed with the upgrade after completing the recommended actions and testing.",
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-23T19:52:04.679963+00:00",
+  "usage_count": 0
 }

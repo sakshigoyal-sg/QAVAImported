@@ -1,0 +1,1697 @@
+{
+  "kb_id": "40eb7815",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-16T17:41:05.009368",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.75,
+  "verified_by_human": true,
+  "expires_at": "2026-10-14T17:41:05.009368",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order to Cash",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "source_filename": "Order to Cash — Bulk Coverage Gap Closure",
+    "process_name": "Order to Cash — Coverage Gap Closure"
+  },
+  "keywords": [
+    "order to cash",
+    "gap closure",
+    "taxonomy coverage"
+  ],
+  "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Order to Cash.",
+  "requirements": {
+    "process_name": "Order to Cash — Coverage Gap Closure",
+    "module": "Order to Cash",
+    "release": "AUTO",
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Materials Management and Logistics > Manage Outbound Materials Management > Process and Confirm Shipments"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Materials Management and Logistics > Manage Outbound Materials Management > Plan and Manage Shipments and Loads"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Materials Management and Logistics > Manage Outbound Materials Management > Communicate Shipping Messages and Updates with Trading Partners"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Materials Management and Logistics > Manage Outbound Materials Management > Manage International Trade Orders and Shipments"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Materials Management and Logistics > Manage Outbound Materials Management > Monitor Fulfillment Status"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Materials Management and Logistics > Manage Value-Added Services > Pick Production Components/Ingredients"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Materials Management and Logistics > Manage Value-Added Services > Capture Genealogy Data"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Materials Management and Logistics > Analyze Materials Management and Logistics > Analyze Materials Management and Logistics Performance"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Transportation Management > Manage Transportation Network > Set Up Workflow"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Transportation Management > Manage Transportation Sourcing > Prepare for Bid"
+      },
+      {
+        "id": "GAP-11",
+        "description": "Transportation Management > Manage Transportation Sourcing > Create Bid"
+      },
+      {
+        "id": "GAP-12",
+        "description": "Transportation Management > Manage Transportation Sourcing > Analyze Bid"
+      },
+      {
+        "id": "GAP-13",
+        "description": "Transportation Management > Manage Transportation Sourcing > Award Bid"
+      },
+      {
+        "id": "GAP-14",
+        "description": "Transportation Management > Manage Transportation Sourcing > Generate Rates"
+      },
+      {
+        "id": "GAP-15",
+        "description": "Transportation Management > Manage Transportation Orders > Capture Transportation Orders"
+      },
+      {
+        "id": "GAP-16",
+        "description": "Transportation Management > Manage Transportation Orders > Process Transportation Orders"
+      },
+      {
+        "id": "GAP-17",
+        "description": "Transportation Management > Manage Transportation Orders > Change Transportation Orders"
+      },
+      {
+        "id": "GAP-18",
+        "description": "Transportation Management > Manage Shipment Planning and Optimization > Plan and Optimize Shipments"
+      },
+      {
+        "id": "GAP-19",
+        "description": "Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering"
+      },
+      {
+        "id": "GAP-20",
+        "description": "Transportation Management > Manage Booking / Tendering > Manage Shipment Appointments"
+      },
+      {
+        "id": "GAP-21",
+        "description": "Order to Cash > Transportation Management > Manage Booking / Tendering > Export Shipments Information to Eernal Systems"
+      },
+      {
+        "id": "GAP-22",
+        "description": "Order to Cash > Transportation Management > Track Shipments and Manage Events > Manage Tracking and Events"
+      },
+      {
+        "id": "GAP-23",
+        "description": "Order to Cash > Transportation Management > Manage Fleet > Manage Fleet Trucks, Capacity and Availability"
+      },
+      {
+        "id": "GAP-24",
+        "description": "Order to Cash > Transportation Management > Manage Freight Payment and Audit > Manage Freight Invoices"
+      },
+      {
+        "id": "GAP-25",
+        "description": "Order to Cash > Transportation Management > Manage Freight Payment and Audit > Manage Freight Payments"
+      },
+      {
+        "id": "GAP-26",
+        "description": "Order to Cash > Transportation Management > Analyze Transportation Management"
+      }
+    ],
+    "business_processes": []
+  },
+  "test_cases": [
+    {
+      "tc_name": "Confirm Shipment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Shipment is created and ready for confirmation",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Shipments page",
+          "navigation_path": "Navigator > Supply Chain Management > Shipping > Shipments",
+          "ui_element": "Shipments table",
+          "test_data": "shipment number",
+          "expected_result": "Shipments page is displayed with shipment details"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for shipment",
+          "navigation_path": "Navigator > Supply Chain Management > Shipping > Shipments",
+          "ui_element": "Search field",
+          "test_data": "shipment number",
+          "expected_result": "Shipment details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Confirm shipment",
+          "navigation_path": "Navigator > Supply Chain Management > Shipping > Shipments",
+          "ui_element": "Confirm Shipment button",
+          "test_data": "none",
+          "expected_result": "Shipment confirmation page is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify confirmation",
+          "navigation_path": "Navigator > Supply Chain Management > Shipping > Shipments",
+          "ui_element": "Shipment status",
+          "test_data": "none",
+          "expected_result": "Shipment status is updated to Confirmed"
+        }
+      ],
+      "expected_final_outcome": "Shipment is confirmed successfully",
+      "tc_id": "GAP-40eb-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "source": "l3_gap_closure",
+      "l2_process": "Materials Management and Logistics > Manage Outbound Materials Management > Process and Confirm Shipments",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Process and Confirm Shipments"
+      ]
+    },
+    {
+      "tc_name": "Create Shipment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Order is created and ready for shipping",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Orders page",
+          "navigation_path": "Navigator > Order Management > Orders",
+          "ui_element": "Orders table",
+          "test_data": "order number",
+          "expected_result": "Orders page is displayed with order details"
+        },
+        {
+          "step_no": 3,
+          "action": "Create shipment",
+          "navigation_path": "Navigator > Supply Chain Management > Shipping > Shipments",
+          "ui_element": "Create Shipment button",
+          "test_data": "shipment details",
+          "expected_result": "Shipment creation page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter shipment details",
+          "navigation_path": "Navigator > Supply Chain Management > Shipping > Shipments",
+          "ui_element": "Shipment details fields",
+          "test_data": "shipment details",
+          "expected_result": "Shipment details are saved"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify shipment creation",
+          "navigation_path": "Navigator > Supply Chain Management > Shipping > Shipments",
+          "ui_element": "Shipment number",
+          "test_data": "none",
+          "expected_result": "Shipment is created successfully"
+        }
+      ],
+      "expected_final_outcome": "Shipment is created successfully",
+      "tc_id": "GAP-40eb-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "source": "l3_gap_closure",
+      "l2_process": "Materials Management and Logistics > Manage Outbound Materials Management > Plan and Manage Shipments and Loads",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Plan and Manage Shipments and Loads"
+      ]
+    },
+    {
+      "tc_name": "Send Shipping Notification",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Shipment is created and ready for notification",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Shipments page",
+          "navigation_path": "Navigator > Supply Chain Management > Shipping > Shipments",
+          "ui_element": "Shipments table",
+          "test_data": "shipment number",
+          "expected_result": "Shipments page is displayed with shipment details"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for shipment",
+          "navigation_path": "Navigator > Supply Chain Management > Shipping > Shipments",
+          "ui_element": "Search field",
+          "test_data": "shipment number",
+          "expected_result": "Shipment details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Send shipping notification",
+          "navigation_path": "Navigator > Supply Chain Management > Shipping > Shipments",
+          "ui_element": "Send Notification button",
+          "test_data": "notification details",
+          "expected_result": "Notification is sent successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify notification",
+          "navigation_path": "Navigator > Supply Chain Management > Shipping > Shipments",
+          "ui_element": "Notification status",
+          "test_data": "none",
+          "expected_result": "Notification is sent and received by trading partner"
+        }
+      ],
+      "expected_final_outcome": "Shipping notification is sent successfully to trading partner",
+      "tc_id": "GAP-40eb-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "source": "l3_gap_closure",
+      "l2_process": "Materials Management and Logistics > Manage Outbound Materials Management > Communicate Shipping Messages and Updates with Trading Partners",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Communicate Shipping Messages and Updates with Trading Partners"
+      ]
+    },
+    {
+      "tc_name": "Create International Shipment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "International order is created and ready for shipping",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to International Orders page",
+          "navigation_path": "Navigator > Order Management > International Orders",
+          "ui_element": "International Orders table",
+          "test_data": "order number",
+          "expected_result": "International Orders page is displayed with order details"
+        },
+        {
+          "step_no": 3,
+          "action": "Create international shipment",
+          "navigation_path": "Navigator > Supply Chain Management > Shipping > Shipments",
+          "ui_element": "Create International Shipment button",
+          "test_data": "shipment details",
+          "expected_result": "International shipment creation page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter international shipment details",
+          "navigation_path": "Navigator > Supply Chain Management > Shipping > Shipments",
+          "ui_element": "Shipment details fields",
+          "test_data": "shipment details",
+          "expected_result": "Shipment details are saved"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify international shipment creation",
+          "navigation_path": "Navigator > Supply Chain Management > Shipping > Shipments",
+          "ui_element": "Shipment number",
+          "test_data": "none",
+          "expected_result": "International shipment is created successfully"
+        }
+      ],
+      "expected_final_outcome": "International shipment is created successfully",
+      "tc_id": "GAP-40eb-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "source": "l3_gap_closure",
+      "l2_process": "Materials Management and Logistics > Manage Outbound Materials Management > Manage International Trade Orders and Shipments",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Manage International Trade Orders and Shipments"
+      ]
+    },
+    {
+      "tc_name": "Monitor Shipment Status",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Shipment is created and in transit",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Shipments page",
+          "navigation_path": "Navigator > Supply Chain Management > Shipping > Shipments",
+          "ui_element": "Shipments table",
+          "test_data": "shipment number",
+          "expected_result": "Shipments page is displayed with shipment details"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for shipment",
+          "navigation_path": "Navigator > Supply Chain Management > Shipping > Shipments",
+          "ui_element": "Search field",
+          "test_data": "shipment number",
+          "expected_result": "Shipment details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Monitor shipment status",
+          "navigation_path": "Navigator > Supply Chain Management > Shipping > Shipments",
+          "ui_element": "Shipment status",
+          "test_data": "none",
+          "expected_result": "Shipment status is updated and displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify shipment status",
+          "navigation_path": "Navigator > Supply Chain Management > Shipping > Shipments",
+          "ui_element": "Shipment status",
+          "test_data": "none",
+          "expected_result": "Shipment status is updated and accurate"
+        }
+      ],
+      "expected_final_outcome": "Shipment status is monitored and updated successfully",
+      "tc_id": "GAP-40eb-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "source": "l3_gap_closure",
+      "l2_process": "Materials Management and Logistics > Manage Outbound Materials Management > Monitor Fulfillment Status",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Monitor Fulfillment Status"
+      ]
+    },
+    {
+      "tc_name": "Pick Production Components",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Existing production order",
+        "Available inventory for components"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Production Orders",
+          "navigation_path": "Navigator > Supply Chain Management > Production Scheduling > Manage Production Orders",
+          "ui_element": "Production Orders table",
+          "test_data": "existing production order number",
+          "expected_result": "Production order details displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Open Production Order",
+          "navigation_path": "Navigator > Supply Chain Management > Production Scheduling > Manage Production Orders",
+          "ui_element": "Open button",
+          "test_data": "production order number",
+          "expected_result": "Production order details opened"
+        },
+        {
+          "step_no": 4,
+          "action": "Pick Components",
+          "navigation_path": "Navigator > Supply Chain Management > Production Scheduling > Manage Production Orders > Production Order Details > Pick Components",
+          "ui_element": "Pick button",
+          "test_data": "component item number",
+          "expected_result": "Component picked successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify Component Picked",
+          "navigation_path": "Navigator > Supply Chain Management > Production Scheduling > Manage Production Orders > Production Order Details > Components",
+          "ui_element": "Components table",
+          "test_data": "picked component item number",
+          "expected_result": "Component marked as picked"
+        }
+      ],
+      "expected_final_outcome": "Production components picked successfully",
+      "tc_id": "GAP-40eb-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "source": "l3_gap_closure",
+      "l2_process": "Materials Management and Logistics > Manage Value-Added Services > Pick Production Components/Ingredients",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Pick Production Components/Ingredients"
+      ]
+    },
+    {
+      "tc_name": "Capture Genealogy Data",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Existing production order",
+        "Serialized components"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Production Orders",
+          "navigation_path": "Navigator > Supply Chain Management > Production Scheduling > Manage Production Orders",
+          "ui_element": "Production Orders table",
+          "test_data": "existing production order number",
+          "expected_result": "Production order details displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Open Production Order",
+          "navigation_path": "Navigator > Supply Chain Management > Production Scheduling > Manage Production Orders",
+          "ui_element": "Open button",
+          "test_data": "production order number",
+          "expected_result": "Production order details opened"
+        },
+        {
+          "step_no": 4,
+          "action": "Capture Genealogy Data",
+          "navigation_path": "Navigator > Supply Chain Management > Production Scheduling > Manage Production Orders > Production Order Details > Capture Genealogy",
+          "ui_element": "Capture button",
+          "test_data": "serialized component number",
+          "expected_result": "Genealogy data captured successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify Genealogy Data",
+          "navigation_path": "Navigator > Supply Chain Management > Production Scheduling > Manage Production Orders > Production Order Details > Genealogy",
+          "ui_element": "Genealogy table",
+          "test_data": "captured genealogy data",
+          "expected_result": "Genealogy data displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Genealogy data captured successfully",
+      "tc_id": "GAP-40eb-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "source": "l3_gap_closure",
+      "l2_process": "Materials Management and Logistics > Manage Value-Added Services > Capture Genealogy Data",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Capture Genealogy Data"
+      ]
+    },
+    {
+      "tc_name": "Analyze MML Performance",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Existing materials management data"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to MML Performance Analysis",
+          "navigation_path": "Navigator > Supply Chain Management > Materials Management and Logistics > Analyze Materials Management and Logistics Performance",
+          "ui_element": "Performance Analysis table",
+          "test_data": "performance analysis criteria",
+          "expected_result": "Performance analysis data displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Performance Analysis Criteria",
+          "navigation_path": "Navigator > Supply Chain Management > Materials Management and Logistics > Analyze Materials Management and Logistics Performance",
+          "ui_element": "Criteria selection dropdown",
+          "test_data": "performance analysis criteria",
+          "expected_result": "Selected criteria applied to analysis"
+        },
+        {
+          "step_no": 4,
+          "action": "Run Performance Analysis",
+          "navigation_path": "Navigator > Supply Chain Management > Materials Management and Logistics > Analyze Materials Management and Logistics Performance",
+          "ui_element": "Run button",
+          "test_data": "None",
+          "expected_result": "Performance analysis results displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify Performance Analysis Results",
+          "navigation_path": "Navigator > Supply Chain Management > Materials Management and Logistics > Analyze Materials Management and Logistics Performance",
+          "ui_element": "Performance Analysis results table",
+          "test_data": "performance analysis results",
+          "expected_result": "Performance analysis results displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Materials management and logistics performance analyzed successfully",
+      "tc_id": "GAP-40eb-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "source": "l3_gap_closure",
+      "l2_process": "Materials Management and Logistics > Analyze Materials Management and Logistics > Analyze Materials Management and Logistics Performance",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Analyze Materials Management and Logistics > Analyze Materials Management and Logistics Performance"
+      ]
+    },
+    {
+      "tc_name": "Set Up Transportation Workflow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Existing transportation network"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Transportation Network",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Network",
+          "ui_element": "Transportation Network table",
+          "test_data": "transportation network name",
+          "expected_result": "Transportation network details displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Open Transportation Network",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Network",
+          "ui_element": "Open button",
+          "test_data": "transportation network name",
+          "expected_result": "Transportation network details opened"
+        },
+        {
+          "step_no": 4,
+          "action": "Set Up Workflow",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Network > Transportation Network Details > Set Up Workflow",
+          "ui_element": "Setup Workflow button",
+          "test_data": "workflow setup criteria",
+          "expected_result": "Workflow setup successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify Workflow Setup",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Network > Transportation Network Details > Workflow",
+          "ui_element": "Workflow table",
+          "test_data": "workflow setup criteria",
+          "expected_result": "Workflow setup displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Transportation workflow set up successfully",
+      "tc_id": "GAP-40eb-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "source": "l3_gap_closure",
+      "l2_process": "Transportation Management > Manage Transportation Network > Set Up Workflow",
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Transportation Network > Set Up Workflow"
+      ]
+    },
+    {
+      "tc_name": "Prepare for Transportation Bid",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Existing transportation sourcing event"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Transportation Sourcing",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Sourcing",
+          "ui_element": "Transportation Sourcing table",
+          "test_data": "transportation sourcing event name",
+          "expected_result": "Transportation sourcing event details displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Open Transportation Sourcing Event",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Sourcing",
+          "ui_element": "Open button",
+          "test_data": "transportation sourcing event name",
+          "expected_result": "Transportation sourcing event details opened"
+        },
+        {
+          "step_no": 4,
+          "action": "Prepare for Bid",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Sourcing > Transportation Sourcing Event Details > Prepare for Bid",
+          "ui_element": "Prepare for Bid button",
+          "test_data": "bid preparation criteria",
+          "expected_result": "Bid preparation successful"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify Bid Preparation",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Sourcing > Transportation Sourcing Event Details > Bid",
+          "ui_element": "Bid table",
+          "test_data": "bid preparation criteria",
+          "expected_result": "Bid preparation displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Transportation sourcing event prepared for bid successfully",
+      "tc_id": "GAP-40eb-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "source": "l3_gap_closure",
+      "l2_process": "Transportation Management > Manage Transportation Sourcing > Prepare for Bid",
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Transportation Sourcing > Prepare for Bid"
+      ]
+    },
+    {
+      "tc_name": "Create Transportation Bid",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logistics and Transportation Management is configured",
+        "Trading partners are set up"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Transportation Management work area",
+          "navigation_path": "Navigator > Logistics > Transportation Management",
+          "ui_element": "Transportation Management link",
+          "test_data": "",
+          "expected_result": "Transportation Management work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new bid",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Sourcing",
+          "ui_element": "Create Bid button",
+          "test_data": "valid bid details",
+          "expected_result": "Bid creation page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter bid details",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Sourcing",
+          "ui_element": "Bid details fields",
+          "test_data": "valid bid details",
+          "expected_result": "Bid details are saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit the bid",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Sourcing",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Bid is submitted successfully"
+        }
+      ],
+      "expected_final_outcome": "A new transportation bid is created and submitted successfully",
+      "tc_id": "GAP-40eb-011",
+      "scenario_id": "GAP-11",
+      "requirement_id": "GAP-11",
+      "source": "l3_gap_closure",
+      "l2_process": "Transportation Management > Manage Transportation Sourcing > Create Bid",
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Transportation Sourcing > Create Bid"
+      ]
+    },
+    {
+      "tc_name": "Analyze Transportation Bid",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "A bid is created and submitted",
+        "Trading partners are set up"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Transportation Management work area",
+          "navigation_path": "Navigator > Logistics > Transportation Management",
+          "ui_element": "Transportation Management link",
+          "test_data": "",
+          "expected_result": "Transportation Management work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the submitted bid",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Sourcing",
+          "ui_element": "Search fields",
+          "test_data": "bid details",
+          "expected_result": "Bid is found in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Analyze the bid",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Sourcing",
+          "ui_element": "Analyze button",
+          "test_data": "",
+          "expected_result": "Bid analysis page is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "View bid analysis results",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Sourcing",
+          "ui_element": "Bid analysis results",
+          "test_data": "",
+          "expected_result": "Bid analysis results are displayed successfully"
+        }
+      ],
+      "expected_final_outcome": "The transportation bid is analyzed and results are displayed successfully",
+      "tc_id": "GAP-40eb-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "source": "l3_gap_closure",
+      "l2_process": "Transportation Management > Manage Transportation Sourcing > Analyze Bid",
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Transportation Sourcing > Analyze Bid"
+      ]
+    },
+    {
+      "tc_name": "Award Transportation Bid",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "A bid is created, submitted, and analyzed",
+        "Trading partners are set up"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Transportation Management work area",
+          "navigation_path": "Navigator > Logistics > Transportation Management",
+          "ui_element": "Transportation Management link",
+          "test_data": "",
+          "expected_result": "Transportation Management work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the analyzed bid",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Sourcing",
+          "ui_element": "Search fields",
+          "test_data": "bid details",
+          "expected_result": "Bid is found in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Award the bid",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Sourcing",
+          "ui_element": "Award button",
+          "test_data": "",
+          "expected_result": "Bid award page is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Confirm bid award",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Sourcing",
+          "ui_element": "Confirm button",
+          "test_data": "",
+          "expected_result": "Bid is awarded successfully"
+        }
+      ],
+      "expected_final_outcome": "The transportation bid is awarded successfully",
+      "tc_id": "GAP-40eb-013",
+      "scenario_id": "GAP-13",
+      "requirement_id": "GAP-13",
+      "source": "l3_gap_closure",
+      "l2_process": "Transportation Management > Manage Transportation Sourcing > Award Bid",
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Transportation Sourcing > Award Bid"
+      ]
+    },
+    {
+      "tc_name": "Generate Transportation Rates",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "A bid is awarded",
+        "Rate templates are set up"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Transportation Management work area",
+          "navigation_path": "Navigator > Logistics > Transportation Management",
+          "ui_element": "Transportation Management link",
+          "test_data": "",
+          "expected_result": "Transportation Management work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the awarded bid",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Sourcing",
+          "ui_element": "Search fields",
+          "test_data": "bid details",
+          "expected_result": "Bid is found in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Generate rates",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Sourcing",
+          "ui_element": "Generate Rates button",
+          "test_data": "",
+          "expected_result": "Rate generation page is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Validate generated rates",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Sourcing",
+          "ui_element": "Generated rates",
+          "test_data": "",
+          "expected_result": "Rates are generated successfully"
+        }
+      ],
+      "expected_final_outcome": "Transportation rates are generated successfully",
+      "tc_id": "GAP-40eb-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "source": "l3_gap_closure",
+      "l2_process": "Transportation Management > Manage Transportation Sourcing > Generate Rates",
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Transportation Sourcing > Generate Rates"
+      ]
+    },
+    {
+      "tc_name": "Capture Transportation Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Transportation order is created",
+        " Carrier is set up"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Transportation Management work area",
+          "navigation_path": "Navigator > Logistics > Transportation Management",
+          "ui_element": "Transportation Management link",
+          "test_data": "",
+          "expected_result": "Transportation Management work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the transportation order",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Orders",
+          "ui_element": "Search fields",
+          "test_data": "order details",
+          "expected_result": "Order is found in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Capture the transportation order",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Orders",
+          "ui_element": "Capture button",
+          "test_data": "",
+          "expected_result": "Order capture page is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Confirm order capture",
+          "navigation_path": "Navigator > Logistics > Transportation Management > Manage Transportation Orders",
+          "ui_element": "Confirm button",
+          "test_data": "",
+          "expected_result": "Order is captured successfully"
+        }
+      ],
+      "expected_final_outcome": "The transportation order is captured successfully",
+      "tc_id": "GAP-40eb-015",
+      "scenario_id": "GAP-15",
+      "requirement_id": "GAP-15",
+      "source": "l3_gap_closure",
+      "l2_process": "Transportation Management > Manage Transportation Orders > Capture Transportation Orders",
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Transportation Orders > Capture Transportation Orders"
+      ]
+    },
+    {
+      "tc_name": "Process Transportation Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Transportation order is created",
+        "Order is in 'Pending' status"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Transportation Orders page",
+          "navigation_path": "Navigator > Transportation Management > Manage Transportation Orders",
+          "ui_element": "Transportation Orders link",
+          "test_data": "None",
+          "expected_result": "Transportation Orders page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for transportation order",
+          "navigation_path": "Navigator > Transportation Management > Manage Transportation Orders",
+          "ui_element": "Search field",
+          "test_data": "order number",
+          "expected_result": "Order is found and displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Process transportation order",
+          "navigation_path": "Navigator > Transportation Management > Manage Transportation Orders",
+          "ui_element": "Process button",
+          "test_data": "None",
+          "expected_result": "Order status changes to 'In Progress'"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify order status",
+          "navigation_path": "Navigator > Transportation Management > Manage Transportation Orders",
+          "ui_element": "Order status field",
+          "test_data": "None",
+          "expected_result": "Order status is updated to 'In Progress'"
+        }
+      ],
+      "expected_final_outcome": "Transportation order is successfully processed",
+      "tc_id": "GAP-40eb-016",
+      "scenario_id": "GAP-16",
+      "requirement_id": "GAP-16",
+      "source": "l3_gap_closure",
+      "l2_process": "Transportation Management > Manage Transportation Orders > Process Transportation Orders",
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Transportation Orders > Process Transportation Orders"
+      ]
+    },
+    {
+      "tc_name": "Change Transportation Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Transportation order is created",
+        "Order is in 'Pending' status"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Transportation Orders page",
+          "navigation_path": "Navigator > Transportation Management > Manage Transportation Orders",
+          "ui_element": "Transportation Orders link",
+          "test_data": "None",
+          "expected_result": "Transportation Orders page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for transportation order",
+          "navigation_path": "Navigator > Transportation Management > Manage Transportation Orders",
+          "ui_element": "Search field",
+          "test_data": "order number",
+          "expected_result": "Order is found and displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Change order details",
+          "navigation_path": "Navigator > Transportation Management > Manage Transportation Orders",
+          "ui_element": "Edit button",
+          "test_data": "updated order details",
+          "expected_result": "Order details are updated"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify order changes",
+          "navigation_path": "Navigator > Transportation Management > Manage Transportation Orders",
+          "ui_element": "Order details field",
+          "test_data": "None",
+          "expected_result": "Order changes are reflected"
+        }
+      ],
+      "expected_final_outcome": "Transportation order is successfully changed",
+      "tc_id": "GAP-40eb-017",
+      "scenario_id": "GAP-17",
+      "requirement_id": "GAP-17",
+      "source": "l3_gap_closure",
+      "l2_process": "Transportation Management > Manage Transportation Orders > Change Transportation Orders",
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Transportation Orders > Change Transportation Orders"
+      ]
+    },
+    {
+      "tc_name": "Plan and Optimize Shipments",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Shipment is created",
+        "Shipment is in 'Pending' status"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Shipment Planning page",
+          "navigation_path": "Navigator > Transportation Management > Manage Shipment Planning and Optimization",
+          "ui_element": "Shipment Planning link",
+          "test_data": "None",
+          "expected_result": "Shipment Planning page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for shipment",
+          "navigation_path": "Navigator > Transportation Management > Manage Shipment Planning and Optimization",
+          "ui_element": "Search field",
+          "test_data": "shipment number",
+          "expected_result": "Shipment is found and displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Run shipment planning",
+          "navigation_path": "Navigator > Transportation Management > Manage Shipment Planning and Optimization",
+          "ui_element": "Run Planning button",
+          "test_data": "None",
+          "expected_result": "Shipment planning is executed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify shipment plan",
+          "navigation_path": "Navigator > Transportation Management > Manage Shipment Planning and Optimization",
+          "ui_element": "Shipment Plan field",
+          "test_data": "None",
+          "expected_result": "Shipment plan is generated"
+        }
+      ],
+      "expected_final_outcome": "Shipment is successfully planned and optimized",
+      "tc_id": "GAP-40eb-018",
+      "scenario_id": "GAP-18",
+      "requirement_id": "GAP-18",
+      "source": "l3_gap_closure",
+      "l2_process": "Transportation Management > Manage Shipment Planning and Optimization > Plan and Optimize Shipments",
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Shipment Planning and Optimization > Plan and Optimize Shipments"
+      ]
+    },
+    {
+      "tc_name": "Manage Shipment Booking",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Shipment is created",
+        "Shipment is in 'Pending' status"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Shipment Booking page",
+          "navigation_path": "Navigator > Transportation Management > Manage Booking / Tendering",
+          "ui_element": "Shipment Booking link",
+          "test_data": "None",
+          "expected_result": "Shipment Booking page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for shipment",
+          "navigation_path": "Navigator > Transportation Management > Manage Booking / Tendering",
+          "ui_element": "Search field",
+          "test_data": "shipment number",
+          "expected_result": "Shipment is found and displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Book shipment",
+          "navigation_path": "Navigator > Transportation Management > Manage Booking / Tendering",
+          "ui_element": "Book Shipment button",
+          "test_data": "None",
+          "expected_result": "Shipment is booked"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify shipment booking",
+          "navigation_path": "Navigator > Transportation Management > Manage Booking / Tendering",
+          "ui_element": "Shipment Booking Status field",
+          "test_data": "None",
+          "expected_result": "Shipment booking is confirmed"
+        }
+      ],
+      "expected_final_outcome": "Shipment is successfully booked",
+      "tc_id": "GAP-40eb-019",
+      "scenario_id": "GAP-19",
+      "requirement_id": "GAP-19",
+      "source": "l3_gap_closure",
+      "l2_process": "Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering"
+      ]
+    },
+    {
+      "tc_name": "Manage Shipment Appointment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Shipment is booked",
+        "Shipment is in 'Booked' status"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Shipment Appointments page",
+          "navigation_path": "Navigator > Transportation Management > Manage Booking / Tendering",
+          "ui_element": "Shipment Appointments link",
+          "test_data": "None",
+          "expected_result": "Shipment Appointments page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for shipment",
+          "navigation_path": "Navigator > Transportation Management > Manage Booking / Tendering",
+          "ui_element": "Search field",
+          "test_data": "shipment number",
+          "expected_result": "Shipment is found and displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Schedule appointment",
+          "navigation_path": "Navigator > Transportation Management > Manage Booking / Tendering",
+          "ui_element": "Schedule Appointment button",
+          "test_data": "appointment details",
+          "expected_result": "Appointment is scheduled"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify appointment details",
+          "navigation_path": "Navigator > Transportation Management > Manage Booking / Tendering",
+          "ui_element": "Appointment Details field",
+          "test_data": "None",
+          "expected_result": "Appointment details are confirmed"
+        }
+      ],
+      "expected_final_outcome": "Shipment appointment is successfully managed",
+      "tc_id": "GAP-40eb-020",
+      "scenario_id": "GAP-20",
+      "requirement_id": "GAP-20",
+      "source": "l3_gap_closure",
+      "l2_process": "Transportation Management > Manage Booking / Tendering > Manage Shipment Appointments",
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Appointments"
+      ]
+    },
+    {
+      "tc_name": "Export Shipments to External System",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Shipments are created and ready for export",
+        "External system is configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Booking / Tendering",
+          "navigation_path": "Navigator > Transportation Management > Manage Booking / Tendering",
+          "ui_element": "Manage Booking / Tendering link",
+          "test_data": "None",
+          "expected_result": "Manage Booking / Tendering page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select shipment for export",
+          "navigation_path": "Navigator > Transportation Management > Manage Booking / Tendering",
+          "ui_element": "Shipment selection checkbox",
+          "test_data": "select a shipment",
+          "expected_result": "Shipment selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Export shipment to external system",
+          "navigation_path": "Navigator > Transportation Management > Manage Booking / Tendering",
+          "ui_element": "Export to External System button",
+          "test_data": "None",
+          "expected_result": "Shipment exported successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify export result",
+          "navigation_path": "Navigator > Transportation Management > Manage Booking / Tendering",
+          "ui_element": "Export Result message",
+          "test_data": "None",
+          "expected_result": "Export result message displayed"
+        }
+      ],
+      "expected_final_outcome": "Shipment information is successfully exported to the external system",
+      "tc_id": "GAP-40eb-021",
+      "scenario_id": "GAP-21",
+      "requirement_id": "GAP-21",
+      "source": "l3_gap_closure",
+      "l2_process": "Order to Cash > Transportation Management > Manage Booking / Tendering > Export Shipments Information to Eernal Systems",
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Booking / Tendering > Export Shipments Information to Eernal Systems"
+      ]
+    },
+    {
+      "tc_name": "Track Shipment and Manage Events",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Shipment is created and in transit",
+        "Tracking and events are configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Track Shipments and Manage Events",
+          "navigation_path": "Navigator > Transportation Management > Track Shipments and Manage Events",
+          "ui_element": "Track Shipments and Manage Events link",
+          "test_data": "None",
+          "expected_result": "Track Shipments and Manage Events page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for shipment",
+          "navigation_path": "Navigator > Transportation Management > Track Shipments and Manage Events",
+          "ui_element": "Shipment search field",
+          "test_data": "shipment number",
+          "expected_result": "Shipment details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "View shipment tracking information",
+          "navigation_path": "Navigator > Transportation Management > Track Shipments and Manage Events",
+          "ui_element": "Tracking Information tab",
+          "test_data": "None",
+          "expected_result": "Shipment tracking information displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Update shipment event",
+          "navigation_path": "Navigator > Transportation Management > Track Shipments and Manage Events",
+          "ui_element": "Update Event button",
+          "test_data": "new event status",
+          "expected_result": "Shipment event updated successfully"
+        }
+      ],
+      "expected_final_outcome": "Shipment tracking information and events are successfully managed",
+      "tc_id": "GAP-40eb-022",
+      "scenario_id": "GAP-22",
+      "requirement_id": "GAP-22",
+      "source": "l3_gap_closure",
+      "l2_process": "Order to Cash > Transportation Management > Track Shipments and Manage Events > Manage Tracking and Events",
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Track Shipments and Manage Events > Manage Tracking and Events"
+      ]
+    },
+    {
+      "tc_name": "Manage Fleet Trucks and Capacity",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Fleet is created and configured",
+        "Trucks are assigned to fleet"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Fleet",
+          "navigation_path": "Navigator > Transportation Management > Manage Fleet",
+          "ui_element": "Manage Fleet link",
+          "test_data": "None",
+          "expected_result": "Manage Fleet page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "View fleet trucks and capacity",
+          "navigation_path": "Navigator > Transportation Management > Manage Fleet",
+          "ui_element": "Fleet Trucks and Capacity tab",
+          "test_data": "None",
+          "expected_result": "Fleet trucks and capacity information displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Update truck availability",
+          "navigation_path": "Navigator > Transportation Management > Manage Fleet",
+          "ui_element": "Update Availability button",
+          "test_data": "new availability status",
+          "expected_result": "Truck availability updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify fleet capacity",
+          "navigation_path": "Navigator > Transportation Management > Manage Fleet",
+          "ui_element": "Fleet Capacity field",
+          "test_data": "None",
+          "expected_result": "Fleet capacity updated successfully"
+        }
+      ],
+      "expected_final_outcome": "Fleet trucks, capacity, and availability are successfully managed",
+      "tc_id": "GAP-40eb-023",
+      "scenario_id": "GAP-23",
+      "requirement_id": "GAP-23",
+      "source": "l3_gap_closure",
+      "l2_process": "Order to Cash > Transportation Management > Manage Fleet > Manage Fleet Trucks, Capacity and Availability",
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Fleet > Manage Fleet Trucks, Capacity and Availability"
+      ]
+    },
+    {
+      "tc_name": "Manage Freight Invoices",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Freight invoices are created and pending payment",
+        "Payment terms are configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Freight Payment and Audit",
+          "navigation_path": "Navigator > Transportation Management > Manage Freight Payment and Audit",
+          "ui_element": "Manage Freight Payment and Audit link",
+          "test_data": "None",
+          "expected_result": "Manage Freight Payment and Audit page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for freight invoices",
+          "navigation_path": "Navigator > Transportation Management > Manage Freight Payment and Audit",
+          "ui_element": "Invoice search field",
+          "test_data": "invoice number",
+          "expected_result": "Freight invoice details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify invoice payment status",
+          "navigation_path": "Navigator > Transportation Management > Manage Freight Payment and Audit",
+          "ui_element": "Payment Status field",
+          "test_data": "None",
+          "expected_result": "Invoice payment status displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Approve invoice for payment",
+          "navigation_path": "Navigator > Transportation Management > Manage Freight Payment and Audit",
+          "ui_element": "Approve for Payment button",
+          "test_data": "None",
+          "expected_result": "Invoice approved for payment successfully"
+        }
+      ],
+      "expected_final_outcome": "Freight invoices are successfully managed and approved for payment",
+      "tc_id": "GAP-40eb-024",
+      "scenario_id": "GAP-24",
+      "requirement_id": "GAP-24",
+      "source": "l3_gap_closure",
+      "l2_process": "Order to Cash > Transportation Management > Manage Freight Payment and Audit > Manage Freight Invoices",
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Freight Payment and Audit > Manage Freight Invoices"
+      ]
+    },
+    {
+      "tc_name": "Manage Freight Payments",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Freight invoices are approved for payment",
+        "Payment methods are configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Freight Payment and Audit",
+          "navigation_path": "Navigator > Transportation Management > Manage Freight Payment and Audit",
+          "ui_element": "Manage Freight Payment and Audit link",
+          "test_data": "None",
+          "expected_result": "Manage Freight Payment and Audit page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for freight payments",
+          "navigation_path": "Navigator > Transportation Management > Manage Freight Payment and Audit",
+          "ui_element": "Payment search field",
+          "test_data": "payment number",
+          "expected_result": "Freight payment details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify payment status",
+          "navigation_path": "Navigator > Transportation Management > Manage Freight Payment and Audit",
+          "ui_element": "Payment Status field",
+          "test_data": "None",
+          "expected_result": "Payment status displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Process payment",
+          "navigation_path": "Navigator > Transportation Management > Manage Freight Payment and Audit",
+          "ui_element": "Process Payment button",
+          "test_data": "None",
+          "expected_result": "Payment processed successfully"
+        }
+      ],
+      "expected_final_outcome": "Freight payments are successfully managed and processed",
+      "tc_id": "GAP-40eb-025",
+      "scenario_id": "GAP-25",
+      "requirement_id": "GAP-25",
+      "source": "l3_gap_closure",
+      "l2_process": "Order to Cash > Transportation Management > Manage Freight Payment and Audit > Manage Freight Payments",
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Freight Payment and Audit > Manage Freight Payments"
+      ]
+    },
+    {
+      "tc_name": "Analyze Transportation Management",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Transportation Management setup is complete",
+        "Data is available for analysis"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Transportation Management dashboard",
+          "navigation_path": "Navigator > Transportation Management > Dashboard",
+          "ui_element": "Transportation Management Dashboard link",
+          "test_data": "None",
+          "expected_result": "Transportation Management dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click on Analyze Transportation Management",
+          "navigation_path": "Navigator > Transportation Management > Analyze Transportation Management",
+          "ui_element": "Analyze Transportation Management link",
+          "test_data": "None",
+          "expected_result": "Analyze Transportation Management page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Select analysis criteria",
+          "navigation_path": "Navigator > Transportation Management > Analyze Transportation Management",
+          "ui_element": "Analysis Criteria dropdown",
+          "test_data": "Select a valid criteria",
+          "expected_result": "Analysis results are displayed based on selected criteria"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify analysis results",
+          "navigation_path": "Navigator > Transportation Management > Analyze Transportation Management",
+          "ui_element": "Analysis Results table",
+          "test_data": "None",
+          "expected_result": "Analysis results are accurate and match expected data"
+        }
+      ],
+      "expected_final_outcome": "Transportation Management analysis is successful and results are accurate",
+      "tc_id": "GAP-40eb-026",
+      "scenario_id": "GAP-26",
+      "requirement_id": "GAP-26",
+      "source": "l3_gap_closure",
+      "l2_process": "Order to Cash > Transportation Management > Analyze Transportation Management",
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Analyze Transportation Management"
+      ]
+    }
+  ]
+}

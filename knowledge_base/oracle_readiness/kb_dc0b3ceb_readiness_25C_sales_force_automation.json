@@ -1,0 +1,238 @@
+{
+  "kb_id": "dc0b3ceb",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:46:46.901357+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Sales Force Automation",
+    "area": "sales",
+    "feature_count": 41,
+    "module_count": 8
+  },
+  "summary": "Sales Force Automation 25C What's New: 41 features across 8 modules. 13 require opt-in/setup.",
+  "keywords": [
+    "Sales Force Automation",
+    "CX",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "CRM Common Components",
+    "CX Foundation",
+    "CX Framework",
+    "Enterprise Contracts",
+    "Redwood User Experience"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "CRM Common Components",
+      "module": "CRM Common Components",
+      "severity": "Low",
+      "severity_justification": "5 features, 1 require opt-in.",
+      "impact_description": "5 new features in CRM Common Components.",
+      "affected_features": [
+        "CX Sales LinkedIn Sales Navigator Integration",
+        "Include Rollup Attributes in Schedule Routines",
+        "Language Support for Message Templates and Footers",
+        "Select Routine Schedule Day and Time",
+        "Use Generative AI to Generate Goals and Strategies in Business Plans"
+      ],
+      "key_changes": [
+        "CX Sales LinkedIn Sales Navigator Integration",
+        "Include Rollup Attributes in Schedule Routines",
+        "Language Support for Message Templates and Footers",
+        "Select Routine Schedule Day and Time",
+        "Use Generative AI to Generate Goals and Strategies in Business Plans"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "CX Foundation",
+      "module": "CX Foundation",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in CX Foundation.",
+      "affected_features": [
+        "Choose Default Saved Search for CX Picker and View Saved Searches When Using Custom Query in CX Picker",
+        "View Audit History of Object Records in Redwood",
+        "Control Create Actions on Redwood List Pages via Smart Actions"
+      ],
+      "key_changes": [
+        "Choose Default Saved Search for CX Picker and View Saved Searches When Using Custom Query in CX Picker",
+        "View Audit History of Object Records in Redwood",
+        "Control Create Actions on Redwood List Pages via Smart Actions"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "CX Framework",
+      "module": "CX Framework",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in CX Framework.",
+      "affected_features": [
+        "Writing Assistant for Long Text fields"
+      ],
+      "key_changes": [
+        "Writing Assistant for Long Text fields"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Enterprise Contracts",
+      "module": "Enterprise Contracts",
+      "severity": "Low",
+      "severity_justification": "5 features, 2 require opt-in.",
+      "impact_description": "5 new features in Enterprise Contracts.",
+      "affected_features": [
+        "Generate Reports on Contract Requests and Key Terms Using OTBI",
+        "Option To Not Copy Documents During Contract Amendment",
+        "Redwood: View Procurement Contracts as a Supplier",
+        "Mass Update Contract Internal Contact",
+        "Use Contract Request and Key Terms Extraction Objects in Business Intelligence Cloud Connector"
+      ],
+      "key_changes": [
+        "Generate Reports on Contract Requests and Key Terms Using OTBI",
+        "Option To Not Copy Documents During Contract Amendment",
+        "Redwood: View Procurement Contracts as a Supplier",
+        "Mass Update Contract Internal Contact",
+        "Use Contract Request and Key Terms Extraction Objects in Business Intelligence Cloud Connector"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Redwood User Experience",
+      "module": "Redwood User Experience",
+      "severity": "High",
+      "severity_justification": "20 features, 6 require opt-in.",
+      "impact_description": "20 new features in Redwood User Experience.",
+      "affected_features": [
+        "Convert a Lead to an Existing Opportunity",
+        "Descriptive Analytics on the Sales Dashboard",
+        "Extend Opportunity Information in Sales Forecasting",
+        "Identify Opportunity Trends in Sales Forecasting",
+        "Sales Analyzer Agent to generate visualizations on the sales dashboard",
+        "Send Mass emails from Oracle Sales",
+        "Summarize Forecast for Sales Managers",
+        "Adaptive Search based Aggregated Tabular views",
+        "Advanced Filters in Express Reports",
+        "Campaign View with Extensibility Support using Fragments"
+      ],
+      "key_changes": [
+        "Convert a Lead to an Existing Opportunity",
+        "Descriptive Analytics on the Sales Dashboard",
+        "Extend Opportunity Information in Sales Forecasting",
+        "Identify Opportunity Trends in Sales Forecasting",
+        "Sales Analyzer Agent to generate visualizations on the sales dashboard",
+        "Send Mass emails from Oracle Sales",
+        "Summarize Forecast for Sales Managers",
+        "Adaptive Search based Aggregated Tabular views",
+        "Advanced Filters in Express Reports",
+        "Campaign View with Extensibility Support using Fragments",
+        "Copy a lead to create a new one",
+        "Create List Views based on Adaptive Search in Visualization Configuration Tool",
+        "Create and Manage Additional Name Records for Sales Accounts in Redwood",
+        "Enable Prompted Filters for Adaptive Search based Visualizations",
+        "Realtime Options to Change Visualizations",
+        "Redwood Enhanced Drill-Down & OTBI Analysis Navigation",
+        "Schedule Microsoft Teams Web Conference from Sales",
+        "Single Chronology view for Activities",
+        "Sorting, Data Label, and Grand Total for All Visualization Types",
+        "Use GenAI Writing tools for logging Interactions & emails"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Sales Analytics",
+      "module": "Sales Analytics",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Sales Analytics.",
+      "affected_features": [
+        "Opportunity Rollups Reporting in OTBI"
+      ],
+      "key_changes": [
+        "Opportunity Rollups Reporting in OTBI"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Sales for Outlook",
+      "module": "Sales for Outlook",
+      "severity": "Low",
+      "severity_justification": "3 features, 0 require opt-in.",
+      "impact_description": "3 new features in Sales for Outlook.",
+      "affected_features": [
+        "Enrich Sales Contacts based on Email Signatures",
+        "Generate Sales Follow-up Activities from Email Conversations using Generative AI",
+        "Enhanced UX Supporting Generative AI Functions"
+      ],
+      "key_changes": [
+        "Enrich Sales Contacts based on Email Signatures",
+        "Generate Sales Follow-up Activities from Email Conversations using Generative AI",
+        "Enhanced UX Supporting Generative AI Functions"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Search",
+      "module": "Search",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Search.",
+      "affected_features": [
+        "Find Results Using Partial Terms or Separators in Phone Number and PUID Fields in Adaptive Search",
+        "Sync Rollup Field Values in Adaptive Search with New Update Rollups Scheduled Job",
+        "Deprecating Adaptive Search Aggregates"
+      ],
+      "key_changes": [
+        "Find Results Using Partial Terms or Separators in Phone Number and PUID Fields in Adaptive Search",
+        "Sync Rollup Field Values in Adaptive Search with New Update Rollups Scheduled Job",
+        "Deprecating Adaptive Search Aggregates"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "CRM Common Components",
+    "CX Foundation",
+    "CX Framework",
+    "Enterprise Contracts",
+    "Redwood User Experience",
+    "Sales Analytics",
+    "Sales for Outlook",
+    "Search"
+  ],
+  "recommended_actions": [
+    "Review CRM Common Components changes and run regression tests.",
+    "Review CX Foundation changes and run regression tests.",
+    "Review CX Framework changes and run regression tests.",
+    "Review Enterprise Contracts changes and run regression tests.",
+    "Review Redwood User Experience changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Sales Force Automation 25C delivers 41 new features and enhancements across 8 functional areas. AI-driven features: 7. Features requiring opt-in or setup: 13.",
+  "ai_capabilities": [
+    "Use Generative AI to Generate Goals and Strategies in Business Plans",
+    "Send Mass emails from Oracle Sales",
+    "Campaign View with Extensibility Support using Fragments",
+    "Use GenAI Writing tools for logging Interactions & emails",
+    "Enrich Sales Contacts based on Email Signatures",
+    "Generate Sales Follow-up Activities from Email Conversations using Generative AI",
+    "Enhanced UX Supporting Generative AI Functions"
+  ]
+}

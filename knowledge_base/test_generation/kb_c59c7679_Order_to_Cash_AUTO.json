@@ -1,0 +1,948 @@
+{
+  "kb_id": "c59c7679-85e0-493b-a1e8-4042a030827a",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T02:55:28.026747+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T02:55:28.026794+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order to Cash",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Order to Cash \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "bill",
+    "bills",
+    "customer",
+    "customers",
+    "fulfillment",
+    "global",
+    "l3_gap_closure",
+    "manage",
+    "order",
+    "order to cash",
+    "payments",
+    "process",
+    "receivables"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure",
+    "module": "Order to Cash",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Order Fulfillment > Manage Global Trade > Manage Global VAT"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Order Fulfillment > Manage Global Trade > Manage Global Trade Financing"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Receivables > Bill Customers > Receive Billing and Adjustment Information"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Receivables > Bill Customers > Process Billing Adjustments"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Receivables > Bill Customers > Create and Process Bill"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Receivables > Bill Customers > Record Accounting for Billing Transactions"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Receivables > Bill Customers > Present Bill"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Receivables > Manage Customer Bills > Receive and Pay Bills"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Receivables > Manage Customer Bills > Dispute Bills"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Receivables > Process Customer Payments > Receive Payment Information"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Global VAT Record - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Order Fulfillment Manager role with access to Manage Global Trade",
+        "Legal Entity and associated Country are already defined in the system",
+        "No existing Global VAT record with VAT ID 'VAT001' for the selected country"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: otm_user; Password: ******",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator available"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Global VAT page",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Global Trade > Manage Global VAT",
+          "ui_element": "Navigator search and menu items",
+          "test_data": "",
+          "expected_result": "The Manage Global VAT page is displayed with a list of existing VAT records"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new VAT record",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Global Trade > Manage Global VAT",
+          "ui_element": "\"Create\" button (icon with + sign)",
+          "test_data": "",
+          "expected_result": "A new entry form (Create Global VAT) appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter VAT details",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Global Trade > Manage Global VAT > Create Global VAT",
+          "ui_element": "VAT ID field, Country field, VAT Rate field, Effective Start Date field, Description field",
+          "test_data": "VAT ID: VAT001; Country: United Kingdom; VAT Rate: 20%; Effective Start Date: 2024-01-01; Description: Standard UK VAT",
+          "expected_result": "All fields accept the provided values without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new VAT record",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Global Trade > Manage Global VAT > Create Global VAT",
+          "ui_element": "\"Save and Close\" button",
+          "test_data": "",
+          "expected_result": "System displays a confirmation toast \"Global VAT record created successfully\" and returns to the VAT list page"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created VAT record to verify its presence",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Global Trade > Manage Global VAT",
+          "ui_element": "Search box and result grid",
+          "test_data": "Search Term: VAT001",
+          "expected_result": "The record with VAT ID 'VAT001', Country 'United Kingdom', Rate '20%' appears in the results with correct details"
+        },
+        {
+          "step_no": 7,
+          "action": "Log out of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User profile icon, Sign Out option",
+          "test_data": "",
+          "expected_result": "User is logged out and the login page is displayed"
+        }
+      ],
+      "expected_final_outcome": "A new Global VAT record is successfully created, saved, and visible in the Manage Global VAT list with all entered details accurately stored",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Order Fulfillment > Manage Global Trade > Manage Global VAT",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global VAT"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Submit Global Trade Financing Request for Released Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned to Role: Order Management Specialist with access to Manage Global Trade Financing",
+        "Sales Order with number ORD12345 exists and is in Released status",
+        "Trade financing configuration (banks, trade finance types) is set up in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username / Password fields and Sign In button",
+          "test_data": "Username: otm_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator available"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Global Trade Financing work area",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Global Trade Financing landing page is displayed with the list of existing financing requests"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the \"Create\" button",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
+          "ui_element": "Create button (green plus icon)",
+          "test_data": "",
+          "expected_result": "The Create Global Trade Financing page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the Order Number",
+          "navigation_path": "Create Global Trade Financing page",
+          "ui_element": "Order Number field",
+          "test_data": "ORD12345",
+          "expected_result": "Order number is validated and the related order line information is populated"
+        },
+        {
+          "step_no": 5,
+          "action": "Select Trade Finance Type",
+          "navigation_path": "Create Global Trade Financing page",
+          "ui_element": "Trade Finance Type drop\u2011down",
+          "test_data": "Letter of Credit",
+          "expected_result": "Letter of Credit is selected"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter Bank Name",
+          "navigation_path": "Create Global Trade Financing page",
+          "ui_element": "Bank Name field",
+          "test_data": "ABC Bank",
+          "expected_result": "Bank name is entered"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter Requested Amount",
+          "navigation_path": "Create Global Trade Financing page",
+          "ui_element": "Requested Amount field",
+          "test_data": "10000 USD",
+          "expected_result": "Amount is entered and currency auto\u2011populated as USD"
+        },
+        {
+          "step_no": 8,
+          "action": "Attach supporting document",
+          "navigation_path": "Create Global Trade Financing page",
+          "ui_element": "Attachments section > Add button",
+          "test_data": "File: LC_Request.pdf (PDF, 120KB)",
+          "expected_result": "Document is uploaded and listed in the Attachments section"
+        },
+        {
+          "step_no": 9,
+          "action": "Click \"Save and Submit\"",
+          "navigation_path": "Create Global Trade Financing page",
+          "ui_element": "Save and Submit button (blue)",
+          "test_data": "",
+          "expected_result": "The financing request is saved, submitted for approval, and the user returns to the Manage Global Trade Financing work area"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify the new financing request appears with status \"Submitted\"",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
+          "ui_element": "Financing Request list grid",
+          "test_data": "Filter: Order Number = ORD12345",
+          "expected_result": "A row is displayed for Order ORD12345 with Trade Finance Type = Letter of Credit, Status = Submitted"
+        }
+      ],
+      "expected_final_outcome": "A Global Trade Financing request for Order ORD12345 is successfully created and submitted, appearing in the Manage Global Trade Financing list with status 'Submitted'",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Receive Billing Adjustment for Billed Invoice",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Receivables Manager role assigned",
+        "User is logged out of Oracle Fusion Cloud",
+        "Invoice INV12345 exists with status 'Billed' and no prior adjustments"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: rc_manager, Password: *****",
+          "expected_result": "User successfully logs in and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Receive Billing and Adjustment Information page",
+          "navigation_path": "Navigator > Receivables > Billing Operations > Receive Billing and Adjustment Information",
+          "ui_element": "Receive Billing and Adjustment Information link",
+          "test_data": "",
+          "expected_result": "Receive Billing and Adjustment Information page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the billed invoice",
+          "navigation_path": "Navigator > Receivables > Billing Operations > Receive Billing and Adjustment Information",
+          "ui_element": "Invoice Number search field, Search button",
+          "test_data": "Invoice Number: INV12345",
+          "expected_result": "Invoice INV12345 appears in the result list with status 'Billed'"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the invoice and choose to receive an adjustment",
+          "navigation_path": "Navigator > Receivables > Billing Operations > Receive Billing and Adjustment Information",
+          "ui_element": "Checkbox next to invoice, Actions button, Receive Adjustment option",
+          "test_data": "",
+          "expected_result": "Adjustment entry form opens for the selected invoice"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter adjustment details",
+          "navigation_path": "Navigator > Receivables > Billing Operations > Receive Billing and Adjustment Information",
+          "ui_element": "Adjustment Type dropdown, Adjustment Amount field, Reason field",
+          "test_data": "Adjustment Type: Credit, Adjustment Amount: 100.00, Reason: Pricing error",
+          "expected_result": "Adjustment details are accepted and displayed in the form"
+        },
+        {
+          "step_no": 6,
+          "action": "Submit the adjustment",
+          "navigation_path": "Navigator > Receivables > Billing Operations > Receive Billing and Adjustment Information",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Adjustment is processed; invoice status changes to 'Adjusted' and a confirmation message \u2018Adjustment successfully recorded\u2019 appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Run Receivables Transaction Report to verify the adjustment",
+          "navigation_path": "Navigator > Receivables > Reports and Analytics > Receivables Transaction Report",
+          "ui_element": "Report filter fields, Run Report button",
+          "test_data": "Invoice Number: INV12345, Transaction Type: Adjustment",
+          "expected_result": "Report shows one adjustment transaction of amount 100.00 for invoice INV12345"
+        }
+      ],
+      "expected_final_outcome": "The billing adjustment is successfully received, the invoice status updates to Adjusted, and the adjustment appears correctly in the receivables transaction report",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Receivables > Bill Customers > Receive Billing and Adjustment Information",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Bill Customers > Receive Billing and Adjustment Information"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Process Billing Adjustment for Posted Invoice",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Receivables Manager role assigned",
+        "Customer record exists with active account",
+        "Invoice posted for the customer (Invoice Number: INV12345) with status = 'Posted'",
+        "Adjustment amount is authorized and less than or equal to the invoice total"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: receivables_user, Password: ********",
+          "expected_result": "User is authenticated and landing on the Home page with Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Process Billing Adjustments page",
+          "navigation_path": "Navigator > Receivables > Bill Customers > Process Billing Adjustments",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Process Billing Adjustments landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the posted invoice to which the adjustment will be applied",
+          "navigation_path": "Process Billing Adjustments > Search",
+          "ui_element": "Invoice Number search field, Search button",
+          "test_data": "Invoice Number: INV12345",
+          "expected_result": "Invoice record appears in the result grid with status 'Posted'"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the invoice and open the Billing Adjustment dialog",
+          "navigation_path": "Result Grid > Row Selection > Actions > Create Billing Adjustment",
+          "ui_element": "Checkbox for invoice row, Actions dropdown, Create Billing Adjustment link",
+          "test_data": "",
+          "expected_result": "Billing Adjustment dialog opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter billing adjustment details",
+          "navigation_path": "Create Billing Adjustment Dialog",
+          "ui_element": "Adjustment Type dropdown, Adjustment Amount field, Reason text box, Effective Date picker",
+          "test_data": "Adjustment Type: Credit Memo, Adjustment Amount: 150.00, Reason: Pricing error, Effective Date: today's date",
+          "expected_result": "All entered values are accepted and displayed correctly"
+        },
+        {
+          "step_no": 6,
+          "action": "Save and submit the billing adjustment",
+          "navigation_path": "Create Billing Adjustment Dialog > Buttons",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Adjustment is saved, dialog closes, and the invoice line shows an adjustment indicator"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the billing adjustment appears in the invoice history",
+          "navigation_path": "Navigator > Receivables > Manage Transactions > Transactions Search",
+          "ui_element": "Transaction Number search field, Search button, Transaction Details page",
+          "test_data": "Transaction Number: automatically generated adjustment ID",
+          "expected_result": "Transaction details display the new credit memo with correct amount and reason linked to Invoice INV12345"
+        }
+      ],
+      "expected_final_outcome": "Billing adjustment is successfully created, posted, and reflected on the original invoice, reducing the invoice balance by the adjustment amount",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Receivables > Bill Customers > Process Billing Adjustments",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Bill Customers > Process Billing Adjustments"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Process Customer Bill - Standard Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Receivables role and appropriate security privileges",
+        "Customer CUST001 exists with an open invoice INV001",
+        "Fusion environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test_user; Password: Test@123",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select Receivables",
+          "navigation_path": "Navigator > Receivables",
+          "ui_element": "Navigator menu",
+          "test_data": "N/A",
+          "expected_result": "Receivables landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Bills link",
+          "navigation_path": "Navigator > Receivables > Bills",
+          "ui_element": "Bills link in the Receivables work area",
+          "test_data": "N/A",
+          "expected_result": "Bills work area opens showing the list of existing bills"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the Create button to start a new bill",
+          "navigation_path": "Navigator > Receivables > Bills > Create Bill",
+          "ui_element": "Create (Add) button",
+          "test_data": "N/A",
+          "expected_result": "Create Bill page is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter required bill header information",
+          "navigation_path": "Navigator > Receivables > Bills > Create Bill",
+          "ui_element": "Customer field, Bill Date field, Bill Number field",
+          "test_data": "Customer: CUST001; Bill Date: <today's date>; Bill Number: AUTO (system generated)",
+          "expected_result": "Header fields accept the input and display the entered values"
+        },
+        {
+          "step_no": 6,
+          "action": "Add a bill line for the open invoice",
+          "navigation_path": "Navigator > Receivables > Bills > Create Bill > Bill Lines",
+          "ui_element": "Add Line button, Invoice dropdown, Amount field",
+          "test_data": "Invoice: INV001; Amount: 1000.00",
+          "expected_result": "A line is added linking to invoice INV001 with amount 1,000.00"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the bill and then submit it for processing",
+          "navigation_path": "Navigator > Receivables > Bills > Create Bill",
+          "ui_element": "Save button, Submit button",
+          "test_data": "N/A",
+          "expected_result": "Bill is saved with status 'Saved' and after submission status changes to 'Submitted'"
+        },
+        {
+          "step_no": 8,
+          "action": "From the Bills work area, select the submitted bill and click Process",
+          "navigation_path": "Navigator > Receivables > Bills",
+          "ui_element": "Checkbox to select bill, Process button",
+          "test_data": "N/A",
+          "expected_result": "Bill processing runs and the bill status updates to 'Processed'"
+        },
+        {
+          "step_no": 9,
+          "action": "Search for the bill number and verify its final status and posted amount",
+          "navigation_path": "Navigator > Receivables > Bills > Search",
+          "ui_element": "Search field, Status column, Amount column",
+          "test_data": "Bill Number: <auto\u2011generated number>",
+          "expected_result": "Bill appears in the results with Status = 'Processed' and Amount = 1,000.00"
+        }
+      ],
+      "expected_final_outcome": "Customer bill is successfully created, submitted, processed, and appears in the system with status 'Processed' and the correct amount posted",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Receivables > Bill Customers > Create and Process Bill",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Bill Customers > Create and Process Bill"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Record Accounting for Billing Transaction - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Receivables Manager responsibility assigned",
+        "Customer invoice (e.g., INV-100012) is in 'Billed' status and ready for accounting",
+        "Accounting period is open and not locked"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Valid user credentials (username/password)",
+          "expected_result": "User is authenticated and lands on the Home page with Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Bill Customers work area",
+          "navigation_path": "Navigator > Receivables > Billing > Bill Customers",
+          "ui_element": "Bill Customers tile",
+          "test_data": "",
+          "expected_result": "Bill Customers page is displayed with search criteria panel"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific billed invoice",
+          "navigation_path": "Navigator > Receivables > Billing > Bill Customers",
+          "ui_element": "Invoice Number field, Search button",
+          "test_data": "Invoice Number = INV-100012",
+          "expected_result": "Invoice INV-100012 appears in the result grid with status 'Billed'"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the invoice and open the Record Accounting dialog",
+          "navigation_path": "Navigator > Receivables > Billing > Bill Customers",
+          "ui_element": "Result grid checkbox, Actions > Record Accounting",
+          "test_data": "",
+          "expected_result": "Record Accounting dialog opens showing default Accounting Date"
+        },
+        {
+          "step_no": 5,
+          "action": "Confirm accounting date and submit",
+          "navigation_path": "Navigator > Receivables > Billing > Bill Customers > Record Accounting Dialog",
+          "ui_element": "Accounting Date field, OK button",
+          "test_data": "Leave default Accounting Date (current fiscal date)",
+          "expected_result": "System processes the accounting and displays a success toast message 'Accounting recorded successfully'"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify accounting status and view accounting entries",
+          "navigation_path": "Navigator > Receivables > Billing > Bill Customers",
+          "ui_element": "Result grid, Status column, View Accounting button",
+          "test_data": "",
+          "expected_result": "Invoice status changes to 'Accounted' and clicking 'View Accounting' shows generated accounting lines with correct debit/credit amounts"
+        },
+        {
+          "step_no": 7,
+          "action": "Sign out of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User icon dropdown, Sign Out option",
+          "test_data": "",
+          "expected_result": "User is logged out and redirected to the login page"
+        }
+      ],
+      "expected_final_outcome": "The billed invoice INV-100012 is successfully recorded in accounting, its status updates to 'Accounted', and corresponding accounting entries are created and viewable",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Receivables > Bill Customers > Record Accounting for Billing Transactions",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Bill Customers > Record Accounting for Billing Transactions"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Present Bill for Customer Invoice",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Customer invoice has been created and posted",
+        "Bill generated for the invoice (Bill Number: BILL1001)",
+        "User assigned the Receivables Manager role and has access to Receivables work areas"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test.user, Password: ********",
+          "expected_result": "User is authenticated and landing page (Home) is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Bills work area",
+          "navigation_path": "Navigator > Receivables > Billing > Bills",
+          "ui_element": "Bills work area link",
+          "test_data": "",
+          "expected_result": "Bills list page is displayed with Search and Filter options"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific bill to be presented",
+          "navigation_path": "Bills work area > Search",
+          "ui_element": "Bill Number field, Search button",
+          "test_data": "Bill Number: BILL1001",
+          "expected_result": "Bill BILL1001 appears in the search results with status 'Approved'"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the bill record",
+          "navigation_path": "Bills list > Bill Number column",
+          "ui_element": "BILL1001 hyperlink",
+          "test_data": "",
+          "expected_result": "Bill Details page opens showing bill header information and actions toolbar"
+        },
+        {
+          "step_no": 5,
+          "action": "Initiate bill presentation",
+          "navigation_path": "Bill Details page > Actions toolbar",
+          "ui_element": "Present button",
+          "test_data": "",
+          "expected_result": "Present Bill dialog box appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Confirm presentation of the bill",
+          "navigation_path": "Present Bill dialog > Confirmation",
+          "ui_element": "OK button",
+          "test_data": "",
+          "expected_result": "System processes the presentation and displays a success toast message 'Bill presented successfully'"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify bill status after presentation",
+          "navigation_path": "Bill Details page",
+          "ui_element": "Status field",
+          "test_data": "",
+          "expected_result": "Bill status changes to 'Presented' and the presented amount equals the bill total"
+        }
+      ],
+      "expected_final_outcome": "The selected bill (BILL1001) is successfully presented, status updates to 'Presented', and the system records the presentation with no errors",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Receivables > Bill Customers > Present Bill",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Bill Customers > Present Bill"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Receive and Pay Customer Bill - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Receivables Manager role assigned",
+        "Customer bill BILL-10001 exists in Open status with amount $1000.00",
+        "Test user credentials (test_user / TestPwd123) are available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid user credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test_user, Password: TestPwd123",
+          "expected_result": "User is logged into the Fusion Cloud Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Bills page",
+          "navigation_path": "Navigator > Receivables > Bills > Manage Bills",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Manage Bills page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific customer bill",
+          "navigation_path": "Manage Bills > Search",
+          "ui_element": "Bill Number field, Search button",
+          "test_data": "Bill Number: BILL-10001",
+          "expected_result": "Bill BILL-10001 appears in the search results list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the bill details",
+          "navigation_path": "Manage Bills > Results > Bill",
+          "ui_element": "Bill Number link (BILL-10001)",
+          "test_data": "",
+          "expected_result": "Bill Details page for BILL-10001 is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Initiate the Receive operation",
+          "navigation_path": "Bill Details > Actions",
+          "ui_element": "Receive button",
+          "test_data": "",
+          "expected_result": "Receive Bill dialog box opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter payment information and submit",
+          "navigation_path": "Receive Bill Dialog",
+          "ui_element": "Amount field, Payment Date field, Payment Method dropdown, Submit button",
+          "test_data": "Amount: 1000.00, Payment Date: today, Payment Method: Cash",
+          "expected_result": "Payment is recorded, dialog closes, and a receipt is generated"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the bill status is updated",
+          "navigation_path": "Bill Details",
+          "ui_element": "Status field",
+          "test_data": "",
+          "expected_result": "Status shows 'Paid'"
+        },
+        {
+          "step_no": 8,
+          "action": "View the generated receipt to confirm details",
+          "navigation_path": "Bill Details > Actions > View Receipt",
+          "ui_element": "View Receipt link",
+          "test_data": "",
+          "expected_result": "Receipt page displays payment amount $1000.00, date, and method matching the entered data"
+        }
+      ],
+      "expected_final_outcome": "Customer bill BILL-10001 is successfully received and marked as Paid, with an accurate receipt created",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Receivables > Manage Customer Bills > Receive and Pay Bills",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Manage Customer Bills > Receive and Pay Bills"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Dispute a Posted Customer Bill",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Receivables Manager role",
+        "Customer Bill with status 'Posted' exists (e.g., Bill Number: 10000123)",
+        "Dispute Reason code 'PRICING' is active in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "username: receivable_mgr, password: ******",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Customer Bills",
+          "navigation_path": "Navigator > Receivables > Customer Bills > Manage Customer Bills",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Customer Bills page is displayed with list view"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the target bill",
+          "navigation_path": "Manage Customer Bills page",
+          "ui_element": "Search bar and filter fields",
+          "test_data": "Bill Number = 10000123",
+          "expected_result": "Bill 10000123 appears in the search results with status 'Posted'"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the bill record",
+          "navigation_path": "Manage Customer Bills page > Search results",
+          "ui_element": "Bill Number hyperlink",
+          "test_data": "",
+          "expected_result": "Bill Details page opens showing bill header and line details"
+        },
+        {
+          "step_no": 5,
+          "action": "Initiate Dispute operation",
+          "navigation_path": "Bill Details page",
+          "ui_element": "Actions menu > Dispute Bill button",
+          "test_data": "",
+          "expected_result": "Dispute Bill dialog box appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter dispute information and submit",
+          "navigation_path": "Dispute Bill dialog",
+          "ui_element": "Dispute Reason dropdown, Description textbox, Submit button",
+          "test_data": "Dispute Reason = PRICING, Description = 'Pricing discrepancy noted on invoice line 2'",
+          "expected_result": "Dialog closes and a processing message 'Bill disputed successfully' is displayed"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify bill status and dispute details",
+          "navigation_path": "Bill Details page",
+          "ui_element": "Status field, Dispute Reason field, Dispute History tab",
+          "test_data": "",
+          "expected_result": "Status changes to 'Disputed', Dispute Reason shows 'Pricing', and the description appears in the Dispute History"
+        }
+      ],
+      "expected_final_outcome": "The selected customer bill is successfully disputed, its status updates to 'Disputed', and all dispute information is recorded and visible in the bill details.",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Receivables > Manage Customer Bills > Dispute Bills",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Manage Customer Bills > Dispute Bills"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Receive Customer Payment \u2013 Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Receivables Manager role and is enabled for payment processing.",
+        "Customer record with name \"Acme Corp\" exists and has an open invoice #INV-1001 for $500.00.",
+        "System date is set to a valid business day."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "username: test.user, password: ********",
+          "expected_result": "User is authenticated and lands on the Home page."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Receive Payments page.",
+          "navigation_path": "Navigator > Receivables > Payments > Receive Payments",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The \"Receive Payments\" landing page is displayed with the list of existing payments."
+        },
+        {
+          "step_no": 3,
+          "action": "Click the \"Create\" button to start a new payment entry.",
+          "navigation_path": "Navigator > Receivables > Payments > Receive Payments",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "The \"Create Payment\" form opens."
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the customer details.",
+          "navigation_path": "Create Payment",
+          "ui_element": "Customer field (lookup)",
+          "test_data": "Search for \"Acme Corp\" and select the customer record.",
+          "expected_result": "Customer \"Acme Corp\" is populated in the Customer field."
+        },
+        {
+          "step_no": 5,
+          "action": "Set the payment date.",
+          "navigation_path": "Create Payment",
+          "ui_element": "Payment Date field",
+          "test_data": "Today's date (e.g., 2026-07-15)",
+          "expected_result": "Payment Date displays the entered date."
+        },
+        {
+          "step_no": 6,
+          "action": "Select the payment method.",
+          "navigation_path": "Create Payment",
+          "ui_element": "Payment Method dropdown",
+          "test_data": "Credit Card",
+          "expected_result": "Payment Method is set to \"Credit Card\"."
+        },
+        {
+          "step_no": 7,
+          "action": "Enter a reference number for the payment.",
+          "navigation_path": "Create Payment",
+          "ui_element": "Reference Number field",
+          "test_data": "PMT-00123",
+          "expected_result": "Reference Number field shows \"PMT-00123\"."
+        },
+        {
+          "step_no": 8,
+          "action": "Enter the total payment amount.",
+          "navigation_path": "Create Payment",
+          "ui_element": "Amount field",
+          "test_data": "500.00",
+          "expected_result": "Amount field displays \"500.00\"."
+        },
+        {
+          "step_no": 9,
+          "action": "Apply the payment to the open invoice.",
+          "navigation_path": "Create Payment > Apply To",
+          "ui_element": "Add button \u2192 Invoice lookup",
+          "test_data": "Search for invoice #INV-1001 and select it; verify amount $500.00 is applied.",
+          "expected_result": "Invoice #INV-1001 appears in the Apply To grid with amount $500.00 and status \"Open\"."
+        },
+        {
+          "step_no": 10,
+          "action": "Submit the payment.",
+          "navigation_path": "Create Payment",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Payment record is created with status \"Processed\" and the invoice #INV-1001 status changes to \"Paid\"."
+        }
+      ],
+      "expected_final_outcome": "The $500.00 payment from Acme Corp is successfully recorded, the payment status is \"Processed\", and invoice #INV-1001 is marked as \"Paid\" in the Receivables module.",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Receivables > Process Customer Payments > Receive Payment Information",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Receive Payment Information"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "83f597bc-f7c0-49ce-b983-b4385fb97977",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:35.759909+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:35.759909+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2C Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "famug",
+    "guide_title": "Using B2C Service",
+    "chapter_title": "Optional Configuration Items",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/famug/c-Optional-configuration-items-am1195326.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "b2c service",
+    "chapter",
+    "cx",
+    "famug",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 B2C Service: Using B2C Service. Chapter: Optional Configuration Items. Sections: . There are several optional configuration items you may\nwant to enable. Although B2C Service contains a default configuration list for the special administrator account, there are more items you can add to your configuration list depending on what functionality you want. However, the majority of the items won\u2019t be available for you to add until the associated product or component is enabled. Contact your Oracle account manager to enable products and components listed in this section. Note: Configuring your application so your staff can work in B2C Service is an important first step in the setup process. Another important element is managing staff sessions for site security and desktop usage metering and licensing compliance. See Overview of Session Management and Login Controls to learn about your options. The following table describes the items that display under Components\nafter their associated product or component is enabled. The alphabetical\nlist is organized in folders: Analytics, Audiences, Common, Content\nLibrary, Feedback, Opportunity Tracking, Outreach, and Service items.\nUnless specifically noted, all items appear in the default configuration\nlist if you enable the product or component before creating a navigation\nset. Otherwise, you must manually add the item to your configuration\nlist. Additional Configuration Items in the Components List Folder/Item Description Analytics The Analytics folder contains all Analytics explorers and the Report Management item. The Analytics explorers are available to you with your special administrator account from the Analytics button on the navigation pane. In addition, the Analytics navigation button is part of new navigation sets. You can add any Analytics explorers to this button for your own navigation set or any of the other navigation sets you create. Explorers Analytics explorers include Chart Styles, Color\nSchemes, Images, Reports, Styles, and Text Fields. Report Management Manage reports more easily and gain insight into where and how reports are being used in your application. Using the Report Management item, you can identify certain types of reports to help make system and report maintenance easier. This item doesn\u2019t have to be enabled, but you must manually add it to your navigation set. You can add it to the Analytics button, the Configuration button, or any other navigation button. Audiences The following configuration items appear in\nthe Audiences folder after you enable Outreach and Feedback. Contact Lists Explorer Add the Contact Lists explorer to a navigation list in order to access and create static lists of contacts for use in mailings and surveys. You must manually add this explorer to one of your navigation lists or the configuration list. External Suppression List Add a list of email addresses that you want to exclude\nfrom mailings. The External Suppression List displays in the Outreach\nfolder in the default configuration list if you enable Outreach before\ncreating your navigatio",
+  "chapter_title": "Optional Configuration Items",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/famug/c-Optional-configuration-items-am1195326.html",
+  "guide_title": "Using B2C Service",
+  "product": "B2C Service",
+  "pillar": "CX"
+}

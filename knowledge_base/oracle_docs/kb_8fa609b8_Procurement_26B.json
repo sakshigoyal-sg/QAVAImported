@@ -1,0 +1,33 @@
+{
+  "kb_id": "8fa609b8-faa4-4a93-a4eb-06d6d8edf625",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:26.690885+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:26.690885+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oaprc",
+    "guide_title": "Using Procurement",
+    "chapter_title": "Overview of Procurement Business Process Model",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/overview-of-procurement-business-process-model.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oaprc",
+    "oracle_docs",
+    "procurement"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Using Procurement. Chapter: Overview of Procurement Business Process Model. Sections: . The business process model (BPM) is one of the foundations in the design of Oracle Fusion Applications, one of the important elements of business process management used by business analysts. It enables organizations to either optimize their business processes or adapt them to new organizational needs. Oracle Fusion analyzes the processes at five levels: Industry: A specific industry\norganized around raising capital, executing a business model, and\nreporting the resultant income to shareholders or investors. For example,\nAutomotive, Communications, Education, Healthcare, and Utilities,\nto name a few of the approximately 30 identified industries Business Process Area: A specific\nbusiness process area designated for a collection of related business\nprocesses that take on the complete processing of the Industry. Business Process: A specific business\nprocess to more clearly identify a collection of activities designed\nto produce a specific business outcome and serves to bridge the hierarchy\nbetween Business Process Area and Activity. Activity: A specific activity that's\ndesignated for a collection of tasks or units of work that a company\nor organization performs Task: Specific tasks or units of\nwork involved in an activity The first four conceptual layers are implementation agnostic and the last level is implementation-specific. For example, all business organizations have an industry business area defined as Oracle Fusion Cloud Procurement, and within that a business process area for managing purchase orders. One process of that business process area is a BPM activity, Create Purchase Order. The specific actions in creating a purchase order are the BPM tasks. These tasks correspond to application tasks and roles in Procurement, while the Business Process Area through Activity levels provide a navigation structure for all areas of Oracle Fusion, including tasks, support, documentation, and online help. Oracle Fusion Applications reflect the business processes with which you're familiar, and our publication of knowledge about the application is designed to be navigated using a BPM approach. Oracle Fusion Applications comprises 22 business process areas, many impacting Procurement. Tools used to model these business process areas include the Oracle Business Process Analysis Suite, and the results are published in the Oracle Business Process Publisher using standard HTML. The BPM content was prepared from industry-wide competitive analysis, research, and vision. Customer research workshops intensely reviewed the models so customers can adapt the BPMs to suit their circumstances and business processes. Business Process Modeling carries through to almost every aspect of Procurement: Manages the deployment, upgrade,\nintegration, and configuration of the product Provides outlines for Oracle Fusion\ndocumentation Structures role-based access security\nso that tasks and activities are assigned appropriately Arranges messaging and online help Organizes field sup",
+  "chapter_title": "Overview of Procurement Business Process Model",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/overview-of-procurement-business-process-model.html",
+  "guide_title": "Using Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

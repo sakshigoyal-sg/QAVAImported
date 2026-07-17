@@ -1,0 +1,135 @@
+{
+  "kb_id": "c5611a02",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:42:59.483552+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Dynamic Skills",
+    "area": "hcm",
+    "feature_count": 8,
+    "module_count": 5
+  },
+  "summary": "Dynamic Skills 25D What's New: 8 features across 5 modules. 7 require opt-in/setup.",
+  "keywords": [
+    "Dynamic Skills",
+    "HCM",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "3rd Party Skills Libraries",
+    "Dynamic Skills",
+    "Dynamic Skills Controlled Availability",
+    "Item catalog management",
+    "Skill Detail"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "3rd Party Skills Libraries",
+      "module": "3rd Party Skills Libraries",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in 3rd Party Skills Libraries.",
+      "affected_features": [
+        "Import Skills from Lightcast Open Skills Library"
+      ],
+      "key_changes": [
+        "Import Skills from Lightcast Open Skills Library"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Dynamic Skills",
+      "module": "Dynamic Skills",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Dynamic Skills.",
+      "affected_features": [
+        "Alerts to Notify a Manager When an Employee Self Rates on a Skill",
+        "Associate Skills with Learning Items as Outcomes Using HCM Data Loader"
+      ],
+      "key_changes": [
+        "Alerts to Notify a Manager When an Employee Self Rates on a Skill",
+        "Associate Skills with Learning Items as Outcomes Using HCM Data Loader"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Dynamic Skills Controlled Availability",
+      "module": "Dynamic Skills Controlled Availability",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Dynamic Skills Controlled Availability.",
+      "affected_features": [
+        "Create and Manage Skill Rating Assessments",
+        "Use Skill Rating Advisor to Rate Your Skills"
+      ],
+      "key_changes": [
+        "Create and Manage Skill Rating Assessments",
+        "Use Skill Rating Advisor to Rate Your Skills"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Item catalog management",
+      "module": "Item catalog management",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Item catalog management.",
+      "affected_features": [
+        "Add Skill Descriptions Using the Skills Library Description Agent",
+        "Ability to Search Skills in Item Catalog Using Business Driver, Business Capability, and Domain"
+      ],
+      "key_changes": [
+        "Add Skill Descriptions Using the Skills Library Description Agent",
+        "Ability to Search Skills in Item Catalog Using Business Driver, Business Capability, and Domain"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Skill Detail",
+      "module": "Skill Detail",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Skill Detail.",
+      "affected_features": [
+        "Display Description, Business Driver, Business Capability, and Domain on the Rating Guidance and Skill Details Page"
+      ],
+      "key_changes": [
+        "Display Description, Business Driver, Business Capability, and Domain on the Rating Guidance and Skill Details Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "3rd Party Skills Libraries",
+    "Dynamic Skills",
+    "Dynamic Skills Controlled Availability",
+    "Item catalog management",
+    "Skill Detail"
+  ],
+  "recommended_actions": [
+    "Review 3rd Party Skills Libraries changes and run regression tests.",
+    "Review Dynamic Skills changes and run regression tests.",
+    "Review Dynamic Skills Controlled Availability changes and run regression tests.",
+    "Review Item catalog management changes and run regression tests.",
+    "Review Skill Detail changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Dynamic Skills 25D delivers 8 new features and enhancements across 5 functional areas. AI-driven features: 2. Features requiring opt-in or setup: 7.",
+  "ai_capabilities": [
+    "Ability to Search Skills in Item Catalog Using Business Driver, Business Capability, and Domain",
+    "Display Description, Business Driver, Business Capability, and Domain on the Rating Guidance and Skill Details Page"
+  ]
+}

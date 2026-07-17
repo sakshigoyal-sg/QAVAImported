@@ -1,0 +1,101 @@
+{
+  "kb_id": "11a8d599",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:46:33.530693+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Sales and Operations Planning",
+    "area": "scm",
+    "feature_count": 20,
+    "module_count": 2
+  },
+  "summary": "Sales and Operations Planning 26B What's New: 20 features across 2 modules. 1 require opt-in/setup.",
+  "keywords": [
+    "Sales and Operations Planning",
+    "SCM",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "Demand Management",
+    "SCM Common Components"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Demand Management",
+      "module": "Demand Management",
+      "severity": "High",
+      "severity_justification": "19 features, 1 require opt-in.",
+      "impact_description": "19 new features in Demand Management.",
+      "affected_features": [
+        "Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems",
+        "Redwood: Configure Exceptions Using a New User Experience",
+        "Redwood: Manage Measure Groups Using a New User Experience",
+        "Redwood: Review Demand Classes Using a New User Experience",
+        "Redwood: Assign Any Public Page Group as the Default Page Group",
+        "Redwood: Collect Planning Data Using a New User Experience",
+        "Redwood: Export Plan Data Using a New User Experience",
+        "Redwood: Import Data into Pivot Tables Without Macros",
+        "Redwood: Load Planning Data from Flat Files Using a New User Experience",
+        "Redwood: Manage Item Costs Using a New User Experience"
+      ],
+      "key_changes": [
+        "Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems",
+        "Redwood: Configure Exceptions Using a New User Experience",
+        "Redwood: Manage Measure Groups Using a New User Experience",
+        "Redwood: Review Demand Classes Using a New User Experience",
+        "Redwood: Assign Any Public Page Group as the Default Page Group",
+        "Redwood: Collect Planning Data Using a New User Experience",
+        "Redwood: Export Plan Data Using a New User Experience",
+        "Redwood: Import Data into Pivot Tables Without Macros",
+        "Redwood: Load Planning Data from Flat Files Using a New User Experience",
+        "Redwood: Manage Item Costs Using a New User Experience",
+        "Redwood: Manage Levels and Attributes Using a New User Experience",
+        "Redwood: Manage Measure Catalogs Using a New User Experience",
+        "Redwood: Manage Measures Using the Expression Builder and Measure Context",
+        "Redwood: Manage Planning Data Security Using a New User Experience",
+        "Redwood: Manage Planning Source Systems Using a New User Experience",
+        "Redwood: Manage Resource Availability Using a New User Experience",
+        "Redwood: Review Currencies Using a New User Experience",
+        "Redwood: Review Currency-Conversion Rates Using a New User Experience",
+        "Redwood: Review Units of Measure Using a New User Experience"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "SCM Common Components",
+      "module": "SCM Common Components",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in SCM Common Components.",
+      "affected_features": [
+        "Redwood: Use Oracle Object Storage for Data Extract Scheduled Output"
+      ],
+      "key_changes": [
+        "Redwood: Use Oracle Object Storage for Data Extract Scheduled Output"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Demand Management",
+    "SCM Common Components"
+  ],
+  "recommended_actions": [
+    "Review Demand Management changes and run regression tests.",
+    "Review SCM Common Components changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Sales and Operations Planning 26B delivers 20 new features and enhancements across 2 functional areas. AI-driven features: 1. Features requiring opt-in or setup: 1.",
+  "ai_capabilities": [
+    "Redwood: Manage Resource Availability Using a New User Experience"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "kb_id": "35f66a8e-37cc-4795-8129-73daa48c6dd2",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:22.333640+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:22.333640+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Expenses",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fawde",
+    "guide_title": "Using Expenses",
+    "chapter_title": "How Visibility is Determined for the Number of Expense Days Field",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fawde/how-visibility-is-determined-for-the-number-of-expense-days.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "expenses",
+    "factors that affect the number of expense days field",
+    "fawde",
+    "financials",
+    "how visibility\nfor the number of expense days field is determined",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Expenses: Using Expenses. Chapter: How Visibility is Determined for the Number of Expense Days Field. Sections: Factors That Affect the Number of Expense Days Field, How Visibility\nfor the Number of Expense Days Field is Determined. You can enter the number of days you stayed at a hotel or the number of days you rented a car on the Create Expense Item page. The Number of Days field is visible under certain conditions. These conditions differ depending on the expense category of an expense type. Factors That Affect the Number of Expense Days Field Visibility of the Number\nof Days field is dependent on the following factors: Expense category of an expense\ntype The Number\nof Days field is visible only if the expense category\nis Accommodations, Car Rental, or Miscellaneous. Itemization status of an expense\ntype Itemization can be set to Enabled,\nDisabled, or Required Miscellaneous expense policy assigned\nto a child expense type How Visibility\nfor the Number of Expense Days Field is Determined The following table summarizes when the Number of Days field is visible for a parent\nexpense item or an itemized expense item based on itemization status. Itemization Setting Number of Days Field is Visible for a Parent Expense\nItem Number of Days Field is Visible for an Itemized Expense\nItem Enabled You don't itemize. The parent expense item has an\nexpense policy with a daily limit. The child expense item with an\nexpense category of Miscellaneous has an expense policy based on the\nnumber of days of the parent expense item. The itemized expense type belongs to an expense category\nof Accommodations, Car Rental, or Miscellaneous. Disabled Expense category is Accommodations, Car Rental, or\nMiscellaneous Not Applicable. Required The parent expense item has an\nexpense policy with a daily limit. The child expense item with an\nexpense category of Miscellaneous has an expense policy based on the\nnumber of days of the parent expense item. The itemized expense type belongs to an expense category\nof Accommodations, Car Rental, or Miscellaneous. For a Miscellaneous expense policy only, you can\nselect the check box named Based on Number\nof Days in Parent Line During Itemization . Selecting the\ncheck box requires the child miscellaneous expense to incur the specified\nminimum number of expense days before it's eligible for reimbursement.\nFor example, suppose you selected the check box named Based on Number of Days in Parent Line During Itemization and specified the minimum number of expense days as five. Then you\ntake a business trip and stay in a hotel. In this scenario, Hotel\nis the parent expense. If you expense Laundry as a miscellaneous child\nexpense, the laundry expense must exceed five days before it's eligible\nfor reimbursement.",
+  "chapter_title": "How Visibility is Determined for the Number of Expense Days Field",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fawde/how-visibility-is-determined-for-the-number-of-expense-days.html",
+  "guide_title": "Using Expenses",
+  "product": "Expenses",
+  "pillar": "Financials"
+}

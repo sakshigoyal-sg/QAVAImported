@@ -130,7 +130,7 @@ async def export_to_jira(
                     "priority": {"name": _map_priority(tc.get("priority", ""))},
                     "labels": [
                         "oracle-fusion",
-                        "ai-generated",
+                        "oracle-ai-assistant",
                         tc.get("test_type", "").lower().replace(" ", "-"),
                     ],
                 }

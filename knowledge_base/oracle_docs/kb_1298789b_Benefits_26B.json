@@ -1,0 +1,36 @@
+{
+  "kb_id": "1298789b-4bf9-4e52-83ad-a8778a507a9b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:14.962465+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:14.962465+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Benefits",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faibf",
+    "guide_title": "Implementing Benefits",
+    "chapter_title": "Examples of Correcting Date-Effective Objects",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faibf/examples-of-correcting-date-effective-objects.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "benefits",
+    "chapter",
+    "correcting a current error",
+    "correcting a past error",
+    "faibf",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Benefits: Implementing Benefits. Chapter: Examples of Correcting Date-Effective Objects. Sections: Correcting a Current Error, Correcting a Past Error. You can correct most attributes of date-effective objects, regardless of whether they occur in current, past, or future physical records. If you correct the effective start date of\nan object's first physical record, then the revised date must be before\nthe current effective start date. For the second and subsequent records,\nthe revised date must be between the record's current effective start\nand end dates. Correcting a Current Error On 11 December, 2022 you create a location definition but enter the wrong phone. On 21 December, 2022, you search for the definition and select the Correct action. Before correction, the object history is as shown in this table. Physical Record Effective Start Date Effective End Date Location Phone 1 11 December, 2022 650.555.0175 After correction, the object history is as shown in\nthis table. Physical Record Effective Start Date Effective End Date Location Phone 1 11 December, 2022 650.555.0176 Because you corrected the object, no change history\nexists. Correcting a Past Error A worker's assignment history is as shown in this table. Physical Record Effective Start Date Effective End Date Job Working at Home 4 20 October, 2022 Line Manager No 3 18 August, 2022 19 October, 2022 Senior Administrator No 2 10 May, 2022 17 August, 2022 Senior Administrator Yes 1 25 July, 2021 9 May, 2022 Administrator Yes You learn that the worker's job was actually Project Leader from 10 May to 19 October, 2022. As this period spans physical records 2 and 3, you must correct both. To retrieve physical record 2, you set the effective as-of date in the person search to any date between 10 May and 17 August, 2022. You select the assignment from the search results and make the correction. You then retrieve physical record 3 and make the\nsame correction.",
+  "chapter_title": "Examples of Correcting Date-Effective Objects",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faibf/examples-of-correcting-date-effective-objects.html",
+  "guide_title": "Implementing Benefits",
+  "product": "Benefits",
+  "pillar": "HCM"
+}

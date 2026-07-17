@@ -1,0 +1,34 @@
+{
+  "kb_id": "c8912c04-eccb-4df7-b5ae-192b216762c8",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:35.815416+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:35.815416+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapfm",
+    "guide_title": "Implementing Project Financial Management and Grants Management",
+    "chapter_title": "What happens to project and task owning organizations and project expenditure organizations if human resource organizations are reorganized?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/what-happens-to-project-and-task-owning-organizations-and.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapfm",
+    "oracle_docs",
+    "project management",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Implementing Project Financial Management and Grants Management. Chapter: What happens to project and task owning organizations and project expenditure organizations if human resource organizations are reorganized?. Sections: . If you don't use organization hierarchies, the organizations of existing projects and transactions remain\navailable as long as they are active and are classified as project\nand task owning organizations or as project expenditure\norganizations. If you use new organization hierarchies or hierarchy\nversions, you must include all organizations referenced on existing\nprojects and transactions in the new organization hierarchies or hierarchy\nversions. You can use the Change Project and Task Organizations\nprocess to change the project and task owning organizations on existing\nprojects. Run the Maintain Project Organization process after\nyou: Classify organizations as project\nand task owning or project expenditure owning organizations. Add or classify new organizations. Change the organization hierarchy\ntype.",
+  "chapter_title": "What happens to project and task owning organizations and project expenditure organizations if human resource organizations are reorganized?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/what-happens-to-project-and-task-owning-organizations-and.html",
+  "guide_title": "Implementing Project Financial Management and Grants Management",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

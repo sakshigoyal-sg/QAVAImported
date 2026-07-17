@@ -1,0 +1,36 @@
+{
+  "kb_id": "2c48ab5b-88b2-4bb1-9d2e-c4dc6a4d5f87",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-06-30T05:45:20.596064+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:45:20.596064+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faupm",
+    "guide_title": "Using Performance Management",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "faupm",
+    "hcm",
+    "oracle_docs",
+    "performance management"
+  ],
+  "summary": {
+    "guide_title": "Using Performance Management",
+    "product": "Performance Management",
+    "pillar": "HCM",
+    "chapters_ingested": 15,
+    "topics_covered": "Performance Templates; Prerequisites for Creating Performance Documents; Administration Actions; Setup and Maintenance; Performance Pages; Create Standard Performance Documents for Specific Workers; Create Standard Performance Documents for a Group of Workers; Adding Goals as Discussion Topics",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/index.html"
+  }
+}

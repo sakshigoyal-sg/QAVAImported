@@ -1,0 +1,229 @@
+{
+  "kb_id": "87f93dcc",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:46:38.922547+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Order Management",
+    "area": "scm",
+    "feature_count": 39,
+    "module_count": 7
+  },
+  "summary": "Order Management 25D What's New: 39 features across 7 modules. 27 require opt-in/setup.",
+  "keywords": [
+    "Order Management",
+    "SCM",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Channel Revenue Management",
+    "Collaboration Messaging Framework",
+    "Configurator",
+    "Global Order Promising",
+    "Order Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Channel Revenue Management",
+      "module": "Channel Revenue Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Channel Revenue Management.",
+      "affected_features": [
+        "Manage Special Pricing Agreements for Ship from Stock"
+      ],
+      "key_changes": [
+        "Manage Special Pricing Agreements for Ship from Stock"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Collaboration Messaging Framework",
+      "module": "Collaboration Messaging Framework",
+      "severity": "Low",
+      "severity_justification": "5 features, 5 require opt-in.",
+      "impact_description": "5 new features in Collaboration Messaging Framework.",
+      "affected_features": [
+        "AI Agent: B2B Message Converter",
+        "Include User-Defined Shipment Attributes in Outbound Shipment Notification Messages Using a REST Resource",
+        "Redwood: Manage B2B Message History Using a Redwood Page",
+        "Redwood: Set Up Brazil Tax Authority Messaging Using a Redwood Page",
+        "Send B2B Messages to Your Partners Using OAuth 2.0 Authorization"
+      ],
+      "key_changes": [
+        "AI Agent: B2B Message Converter",
+        "Include User-Defined Shipment Attributes in Outbound Shipment Notification Messages Using a REST Resource",
+        "Redwood: Manage B2B Message History Using a Redwood Page",
+        "Redwood: Set Up Brazil Tax Authority Messaging Using a Redwood Page",
+        "Send B2B Messages to Your Partners Using OAuth 2.0 Authorization"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Configurator",
+      "module": "Configurator",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Configurator.",
+      "affected_features": [
+        "Redwood: Author Configurator Rules in Product Management",
+        "Redwood: Set Effective Dates for Configurator Rules",
+        "Redwood: Validate Configured Items on Sales Orders"
+      ],
+      "key_changes": [
+        "Redwood: Author Configurator Rules in Product Management",
+        "Redwood: Set Effective Dates for Configurator Rules",
+        "Redwood: Validate Configured Items on Sales Orders"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Global Order Promising",
+      "module": "Global Order Promising",
+      "severity": "Low",
+      "severity_justification": "4 features, 1 require opt-in.",
+      "impact_description": "4 new features in Global Order Promising.",
+      "affected_features": [
+        "Promise Sales Orders That Include Flow Manufacturing Items",
+        "Redwood: Add New Resources to a Simulation Set",
+        "Redwood: Manage Available-to-Promise Rules",
+        "Redwood: Manage Order Promising Options"
+      ],
+      "key_changes": [
+        "Promise Sales Orders That Include Flow Manufacturing Items",
+        "Redwood: Add New Resources to a Simulation Set",
+        "Redwood: Manage Available-to-Promise Rules",
+        "Redwood: Manage Order Promising Options"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Order Management",
+      "module": "Order Management",
+      "severity": "Low",
+      "severity_justification": "13 features, 9 require opt-in.",
+      "impact_description": "13 new features in Order Management.",
+      "affected_features": [
+        "AI Agent: Data Access Advisor for Sales Orders",
+        "AI Agent: Order Exception Assistant",
+        "AI Agent: Purchase Orders to Sales Orders Converter",
+        "AI Agent: Sales Order Assistant",
+        "Redwood: Import and Export Setups for Reservation Priority",
+        "Redwood: Manage Configured Items on Sales Orders",
+        "Redwood: View the Intermediate Status of a Shipment",
+        "Reschedule Shipment of an Order Line When Back-to-Back Supply Arrives Early",
+        "Specify When to Authorize Credit Card's Amount for Sales Orders",
+        "Redwood: Close Sales Orders Through Mass Actions"
+      ],
+      "key_changes": [
+        "AI Agent: Data Access Advisor for Sales Orders",
+        "AI Agent: Order Exception Assistant",
+        "AI Agent: Purchase Orders to Sales Orders Converter",
+        "AI Agent: Sales Order Assistant",
+        "Redwood: Import and Export Setups for Reservation Priority",
+        "Redwood: Manage Configured Items on Sales Orders",
+        "Redwood: View the Intermediate Status of a Shipment",
+        "Reschedule Shipment of an Order Line When Back-to-Back Supply Arrives Early",
+        "Specify When to Authorize Credit Card's Amount for Sales Orders",
+        "Redwood: Close Sales Orders Through Mass Actions",
+        "Selected Order Management Bug Fixes in This Update",
+        "Use New Methods in Your Order Management Extensions",
+        "Use REST API to Create Customer Details Before You Import"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 9
+    },
+    {
+      "module_name": "Pricing",
+      "module": "Pricing",
+      "severity": "Low",
+      "severity_justification": "7 features, 7 require opt-in.",
+      "impact_description": "7 new features in Pricing.",
+      "affected_features": [
+        "AI Agent: Promotion Recommendation Advisor",
+        "Include Explanation Messages on Referenced Returns",
+        "Redwood: Create Price Books to Price Sales Orders",
+        "Redwood: Manage Cost Lists",
+        "Redwood: Use More Entities on Price Lists for Approvals",
+        "Redwood: Use Multiple Charge Types, Item Types, and Mass Actions on Price Lists",
+        "Redwood: Use Pricing Administration's New Landing Page"
+      ],
+      "key_changes": [
+        "AI Agent: Promotion Recommendation Advisor",
+        "Include Explanation Messages on Referenced Returns",
+        "Redwood: Create Price Books to Price Sales Orders",
+        "Redwood: Manage Cost Lists",
+        "Redwood: Use More Entities on Price Lists for Approvals",
+        "Redwood: Use Multiple Charge Types, Item Types, and Mass Actions on Price Lists",
+        "Redwood: Use Pricing Administration's New Landing Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 7
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "6 features, 1 require opt-in.",
+      "impact_description": "6 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration",
+        "Add Lines to Existing Transfer Orders Using a REST Resource",
+        "Create Purchase Orders in Alternative UOMs",
+        "Create Work Orders Using the Supply Requests REST Resource",
+        "Notify Order Management When Back-to-Back Supply Arrives Early",
+        "Redwood: Add Lines to Existing Transfer Orders Using a Redwood Page"
+      ],
+      "key_changes": [
+        "Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration",
+        "Add Lines to Existing Transfer Orders Using a REST Resource",
+        "Create Purchase Orders in Alternative UOMs",
+        "Create Work Orders Using the Supply Requests REST Resource",
+        "Notify Order Management When Back-to-Back Supply Arrives Early",
+        "Redwood: Add Lines to Existing Transfer Orders Using a Redwood Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Channel Revenue Management",
+    "Collaboration Messaging Framework",
+    "Configurator",
+    "Global Order Promising",
+    "Order Management",
+    "Pricing",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Channel Revenue Management changes and run regression tests.",
+    "Review Collaboration Messaging Framework changes and run regression tests.",
+    "Review Configurator changes and run regression tests.",
+    "Review Global Order Promising changes and run regression tests.",
+    "Review Order Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Order Management 25D delivers 39 new features and enhancements across 7 functional areas. AI-driven features: 9. Features requiring opt-in or setup: 27.",
+  "ai_capabilities": [
+    "AI Agent: B2B Message Converter",
+    "Redwood: Manage Available-to-Promise Rules",
+    "AI Agent: Data Access Advisor for Sales Orders",
+    "AI Agent: Order Exception Assistant",
+    "AI Agent: Purchase Orders to Sales Orders Converter",
+    "AI Agent: Sales Order Assistant",
+    "Use REST API to Create Customer Details Before You Import",
+    "AI Agent: Promotion Recommendation Advisor",
+    "Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration"
+  ]
+}

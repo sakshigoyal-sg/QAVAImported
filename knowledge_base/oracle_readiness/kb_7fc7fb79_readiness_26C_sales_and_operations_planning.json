@@ -1,0 +1,106 @@
+{
+  "kb_id": "7fc7fb79",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:46:33.155051+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Sales and Operations Planning",
+    "area": "scm",
+    "feature_count": 17,
+    "module_count": 2
+  },
+  "summary": "Sales and Operations Planning 26C What's New: 17 features across 2 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Sales and Operations Planning",
+    "SCM",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Inventory Optimization Planning",
+    "Sales and Operations Planning"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Inventory Optimization Planning",
+      "module": "Inventory Optimization Planning",
+      "severity": "Low",
+      "severity_justification": "9 features, 0 require opt-in.",
+      "impact_description": "9 new features in Inventory Optimization Planning.",
+      "affected_features": [
+        "AI Agent: Inventory Optimization Advisor",
+        "Apply Time-Phased Safety Stock Smoothing and Rounding Across Echelons",
+        "Display Exceptions Related to Inventory Optimization Planning",
+        "Manage Inventory Optimization Plan Options",
+        "Manage Plan Analytics for Inventory Optimization Plans",
+        "Optimize Inventory Levels Across Multiple Echelons",
+        "Replan an Inventory Optimization Plan for User-Specific Edits",
+        "Use FBDI to Upload Lead Time Variability Measures",
+        "Visualize the Supply Chain Network for Inventory Optimization Plans"
+      ],
+      "key_changes": [
+        "AI Agent: Inventory Optimization Advisor",
+        "Apply Time-Phased Safety Stock Smoothing and Rounding Across Echelons",
+        "Display Exceptions Related to Inventory Optimization Planning",
+        "Manage Inventory Optimization Plan Options",
+        "Manage Plan Analytics for Inventory Optimization Plans",
+        "Optimize Inventory Levels Across Multiple Echelons",
+        "Replan an Inventory Optimization Plan for User-Specific Edits",
+        "Use FBDI to Upload Lead Time Variability Measures",
+        "Visualize the Supply Chain Network for Inventory Optimization Plans"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Sales and Operations Planning",
+      "module": "Sales and Operations Planning",
+      "severity": "Low",
+      "severity_justification": "8 features, 0 require opt-in.",
+      "impact_description": "8 new features in Sales and Operations Planning.",
+      "affected_features": [
+        "Redwood: Create Link to AI Agents Using a New User Experience",
+        "Redwood: Enable Wildcard Search",
+        "Generate Bills of Resources Incrementally for New Assembly Items",
+        "Redwood: Compare a Plan to its Archived Versions Using a New User Experience",
+        "Redwood: Manage Analysis Sets Using a New User Experience",
+        "Redwood: Manage Stacked Visualizations Using a New User Experience",
+        "Redwood: Set Up Waterfall and Trend Analyses and Plan Comparisons Using a New User Experience",
+        "Use Safety Stock from an Inventory Optimization Plan in a Sales and Operations Plan"
+      ],
+      "key_changes": [
+        "Redwood: Create Link to AI Agents Using a New User Experience",
+        "Redwood: Enable Wildcard Search",
+        "Generate Bills of Resources Incrementally for New Assembly Items",
+        "Redwood: Compare a Plan to its Archived Versions Using a New User Experience",
+        "Redwood: Manage Analysis Sets Using a New User Experience",
+        "Redwood: Manage Stacked Visualizations Using a New User Experience",
+        "Redwood: Set Up Waterfall and Trend Analyses and Plan Comparisons Using a New User Experience",
+        "Use Safety Stock from an Inventory Optimization Plan in a Sales and Operations Plan"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Inventory Optimization Planning",
+    "Sales and Operations Planning"
+  ],
+  "recommended_actions": [
+    "Review Inventory Optimization Planning changes and run regression tests.",
+    "Review Sales and Operations Planning changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Sales and Operations Planning 26C delivers 17 new features and enhancements across 2 functional areas. AI-driven features: 3. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": [
+    "AI Agent: Inventory Optimization Advisor",
+    "Visualize the Supply Chain Network for Inventory Optimization Plans",
+    "Redwood: Create Link to AI Agents Using a New User Experience"
+  ]
+}

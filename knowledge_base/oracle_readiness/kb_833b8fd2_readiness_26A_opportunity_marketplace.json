@@ -1,0 +1,69 @@
+{
+  "kb_id": "833b8fd2",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:43:02.046459+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Opportunity Marketplace",
+    "area": "hcm",
+    "feature_count": 7,
+    "module_count": 1
+  },
+  "summary": "Opportunity Marketplace 26A What's New: 7 features across 1 modules. 7 require opt-in/setup.",
+  "keywords": [
+    "Opportunity Marketplace",
+    "HCM",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Opportunity Marketplace"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Opportunity Marketplace",
+      "module": "Opportunity Marketplace",
+      "severity": "Low",
+      "severity_justification": "7 features, 7 require opt-in.",
+      "impact_description": "7 new features in Opportunity Marketplace.",
+      "affected_features": [
+        "Configure Career Role Filters Using Search Views",
+        "Control the Display of the Hiring Manager or Recruiter Details on the Job Details and View Offer Pages",
+        "Display Job Profiles, Position Profiles, or Both in Career Roles",
+        "Hierarchy Menu Updated in Visual Builder Studio",
+        "Recommend Careers Roles Manually",
+        "Resume Attachments Mandatory in Internal Apply Flow",
+        "View Skill Suggestions for Career Roles, Job Requisitions, Gigs, and Role Guides Using Generative AI"
+      ],
+      "key_changes": [
+        "Configure Career Role Filters Using Search Views",
+        "Control the Display of the Hiring Manager or Recruiter Details on the Job Details and View Offer Pages",
+        "Display Job Profiles, Position Profiles, or Both in Career Roles",
+        "Hierarchy Menu Updated in Visual Builder Studio",
+        "Recommend Careers Roles Manually",
+        "Resume Attachments Mandatory in Internal Apply Flow",
+        "View Skill Suggestions for Career Roles, Job Requisitions, Gigs, and Role Guides Using Generative AI"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 7
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Opportunity Marketplace"
+  ],
+  "recommended_actions": [
+    "Review Opportunity Marketplace changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Opportunity Marketplace 26A delivers 7 new features and enhancements across 1 functional areas. AI-driven features: 2. Features requiring opt-in or setup: 7.",
+  "ai_capabilities": [
+    "Control the Display of the Hiring Manager or Recruiter Details on the Job Details and View Offer Pages",
+    "View Skill Suggestions for Career Roles, Job Requisitions, Gigs, and Role Guides Using Generative AI"
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "kb_id": "f9ed1d2b-49c0-4ec2-8548-85395a761f7c",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-09T11:04:49.373826+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-07T11:04:49.373838+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "AUTO",
+    "oracle_release": "AUTO",
+    "doc_type": "TDD",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "source_filename": "f24f7919-40d1-4b42-82d0-47fa912a88bd_SE Inventory Management Foundation Design V3.2.pdf",
+    "process_name": ""
+  },
+  "keywords": [
+    "auto",
+    "tdd"
+  ],
+  "summary": {
+    "scenarios_count": 1,
+    "test_cases_count": 1,
+    "requirements_count": 0,
+    "elapsed_seconds": 578.6,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "",
+    "module": "AUTO",
+    "business_processes": [],
+    "functional_requirements": []
+  },
+  "test_cases": [
+    {
+      "s_no": 1,
+      "tc_id": "TC-001",
+      "scenario_id": "TS-000",
+      "requirement_id": "FR-000",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "General",
+      "summary": "Placeholder test case when no functional requirements are defined.",
+      "tc_name": "Verify system login and navigation works without defined functional requirement",
+      "test_type": "Positive",
+      "priority": "P3",
+      "preconditions": [
+        "Inventory Manager role",
+        "No prerequisite business data required",
+        "Default system configuration"
+      ],
+      "test_data": {
+        "Item": "PlaceholderItem"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://exampleinstance.oraclecloud.com \u2192 Enter username/password \u2192 Click Sign In \u2192 Home page loads",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu) \u2192 Navigator panel expands",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel displays module list"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Supply Chain Execution in Navigator \u2192 Click Inventory Management \u2192 Inventory Management Work Area loads",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management work area opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Create button \u2192 Create Inventory Item page opens",
+          "navigation_path": "Inventory Management Work Area",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Inventory Item form is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Item' field \u2192 Enter 'PlaceholderItem' \u2192 Field displays 'PlaceholderItem'",
+          "navigation_path": "Create Inventory Item form",
+          "ui_element": "Item field",
+          "test_data_value": "PlaceholderItem",
+          "expected_result": "Item field contains 'PlaceholderItem'"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Save and Close' \u2192 Confirmation message 'Inventory item PlaceholderItem created successfully.' \u2192 Record created",
+          "navigation_path": "Create Inventory Item form",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Message 'Inventory item PlaceholderItem created successfully.' displayed; item record created"
+        }
+      ],
+      "expected_final_outcome": "Inventory item 'PlaceholderItem' exists in the system",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "No pre\u2011existing data required; item will be created by the test",
+      "automation_feasibility": "High",
+      "automation_notes": "All steps are UI driven with deterministic selectors; suitable for script automation.",
+      "oracle_notes": "Standard navigation and create flow for Inventory Management in Oracle Fusion Cloud; works across releases.",
+      "l2_process": "",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-09",
+      "feature_tags": []
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 1,
+  "reviewed_at": "2026-07-15T03:01:00.191432+00:00"
+}

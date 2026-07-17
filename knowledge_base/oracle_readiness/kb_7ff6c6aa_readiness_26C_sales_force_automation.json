@@ -1,0 +1,150 @@
+{
+  "kb_id": "7ff6c6aa",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:46:48.161636+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Sales Force Automation",
+    "area": "sales",
+    "feature_count": 16,
+    "module_count": 5
+  },
+  "summary": "Sales Force Automation 26C What's New: 16 features across 5 modules. 9 require opt-in/setup.",
+  "keywords": [
+    "Sales Force Automation",
+    "CX",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "CX Foundation",
+    "CX Framework",
+    "Enterprise Contracts",
+    "Redwood User Experience",
+    "Sales Analytics"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "CX Foundation",
+      "module": "CX Foundation",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in CX Foundation.",
+      "affected_features": [
+        "Configure Redwood List Page Fields Using Custom Field Templates"
+      ],
+      "key_changes": [
+        "Configure Redwood List Page Fields Using Custom Field Templates"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "CX Framework",
+      "module": "CX Framework",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in CX Framework.",
+      "affected_features": [
+        "Administrator can change table column resize behavior",
+        "Enable dirty data warnings in Redwood Sales."
+      ],
+      "key_changes": [
+        "Administrator can change table column resize behavior",
+        "Enable dirty data warnings in Redwood Sales."
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Enterprise Contracts",
+      "module": "Enterprise Contracts",
+      "severity": "Low",
+      "severity_justification": "5 features, 5 require opt-in.",
+      "impact_description": "5 new features in Enterprise Contracts.",
+      "affected_features": [
+        "Author Contract Terms using Policy Playbook in the Word Add-In",
+        "Contract Collaboration using Microsoft SharePoint",
+        "Contract Compliance Workspace",
+        "Redwood: Manage Contract Fulfillment Lines",
+        "Redwood: Support Sales Repository Contracts"
+      ],
+      "key_changes": [
+        "Author Contract Terms using Policy Playbook in the Word Add-In",
+        "Contract Collaboration using Microsoft SharePoint",
+        "Contract Compliance Workspace",
+        "Redwood: Manage Contract Fulfillment Lines",
+        "Redwood: Support Sales Repository Contracts"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Redwood User Experience",
+      "module": "Redwood User Experience",
+      "severity": "Low",
+      "severity_justification": "4 features, 1 require opt-in.",
+      "impact_description": "4 new features in Redwood User Experience.",
+      "affected_features": [
+        "Migrating Generative AI features to AI Agents",
+        "View and Enter Territory Quotas in Sales Forecasting",
+        "Indicate Manager Adjustments in Forecast Overview",
+        "Show Forecast in Different Currencies"
+      ],
+      "key_changes": [
+        "Migrating Generative AI features to AI Agents",
+        "View and Enter Territory Quotas in Sales Forecasting",
+        "Indicate Manager Adjustments in Forecast Overview",
+        "Show Forecast in Different Currencies"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Sales Analytics",
+      "module": "Sales Analytics",
+      "severity": "Low",
+      "severity_justification": "4 features, 2 require opt-in.",
+      "impact_description": "4 new features in Sales Analytics.",
+      "affected_features": [
+        "Add Additional Columns to the\u00a0Customer Flattened Hierarchy in BICC",
+        "Add new Account Hierarchy Snapshot folder under Customer in OTBI",
+        "Reporting on Quote Line Net Amount",
+        "Reporting on Sales Method Disabled Flag"
+      ],
+      "key_changes": [
+        "Add Additional Columns to the\u00a0Customer Flattened Hierarchy in BICC",
+        "Add new Account Hierarchy Snapshot folder under Customer in OTBI",
+        "Reporting on Quote Line Net Amount",
+        "Reporting on Sales Method Disabled Flag"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "CX Foundation",
+    "CX Framework",
+    "Enterprise Contracts",
+    "Redwood User Experience",
+    "Sales Analytics"
+  ],
+  "recommended_actions": [
+    "Review CX Foundation changes and run regression tests.",
+    "Review CX Framework changes and run regression tests.",
+    "Review Enterprise Contracts changes and run regression tests.",
+    "Review Redwood User Experience changes and run regression tests.",
+    "Review Sales Analytics changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Sales Force Automation 26C delivers 16 new features and enhancements across 5 functional areas. AI-driven features: 1. Features requiring opt-in or setup: 9.",
+  "ai_capabilities": [
+    "Migrating Generative AI features to AI Agents"
+  ]
+}

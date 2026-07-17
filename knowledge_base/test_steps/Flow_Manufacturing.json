@@ -1,0 +1,274 @@
+{
+  "[26C] Flow Manufacturing — AI Agentic App: Kanban Administration Workspace": {
+    "tc_name": "[26C] Flow Manufacturing — AI Agentic App: Kanban Administration Workspace",
+    "module": "Flow Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agentic App: Kanban Administration Workspace are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Flow Manufacturing",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "The Flow Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agentic App: Kanban Administration Workspace settings as per 26B specifications",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "The AI Agentic App: Kanban Administration Workspace configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agentic App: Kanban Administration Workspace details are saved correctly",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "All entered data is displayed accurately; AI Agentic App: Kanban Administration Workspace is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agentic App: Kanban Administration Workspace' workflow in Flow Manufacturing as per specification."
+  },
+  "[26C] Flow Manufacturing — Consolidate Kanban Replenishment": {
+    "tc_name": "[26C] Flow Manufacturing — Consolidate Kanban Replenishment",
+    "module": "Flow Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Consolidate Kanban Replenishment are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Flow Manufacturing",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "The Flow Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Consolidate Kanban Replenishment settings as per 26B specifications",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "The Consolidate Kanban Replenishment configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Consolidate Kanban Replenishment details are saved correctly",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "All entered data is displayed accurately; Consolidate Kanban Replenishment is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Consolidate Kanban Replenishment' workflow in Flow Manufacturing as per specification."
+  },
+  "[26C] Flow Manufacturing — Manage and Execute Flow Schedules in Organizations Enabled for Inventory Tracking by COO or Integrated with WMS": {
+    "tc_name": "[26C] Flow Manufacturing — Manage and Execute Flow Schedules in Organizations Enabled for Inventory Tracking by COO or Integrated with WMS",
+    "module": "Flow Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Manage and Execute Flow Schedules in Organizations Enabled for Inventory Tracking by COO or Integrated with WMS are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Flow Manufacturing",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "The Flow Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Manage and Execute Flow Schedules in Organizations Enabled for Inventory Tracking by COO or Integrated with WMS",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Manage and Execute Flow Schedules in Organizations Enabled for Inventory Tracking by COO or Integrated with WMS process/flow",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "The Manage and Execute Flow Schedules in Organizations Enabled for Inventory Tracking by COO or Integrated with WMS process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Flow Manufacturing > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Manage and Execute Flow Schedules in Organizations Enabled for Inventory Tracking by COO or Integrated with WMS output and downstream data",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "The Manage and Execute Flow Schedules in Organizations Enabled for Inventory Tracking by COO or Integrated with WMS has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Manage and Execute Flow Schedules in Organizations Enabled for Inventory Tracking by COO or Integrated with WMS' workflow in Flow Manufacturing as per specification."
+  },
+  "[26C] Flow Manufacturing — Source Multiple Suppliers in a Kanban Pull Sequence": {
+    "tc_name": "[26C] Flow Manufacturing — Source Multiple Suppliers in a Kanban Pull Sequence",
+    "module": "Flow Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Source Multiple Suppliers in a Kanban Pull Sequence are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Flow Manufacturing",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "The Flow Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Source Multiple Suppliers in a Kanban Pull Sequence settings as per 26B specifications",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "The Source Multiple Suppliers in a Kanban Pull Sequence configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Source Multiple Suppliers in a Kanban Pull Sequence details are saved correctly",
+        "navigation": "Navigator > Flow Manufacturing",
+        "expected_result": "All entered data is displayed accurately; Source Multiple Suppliers in a Kanban Pull Sequence is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Source Multiple Suppliers in a Kanban Pull Sequence' workflow in Flow Manufacturing as per specification."
+  }
+}

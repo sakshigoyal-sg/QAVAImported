@@ -1,0 +1,37 @@
+{
+  "kb_id": "3013a15b-01cf-40dc-abe5-3a95b96b0fd4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:43:39.950689+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:43:39.950689+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Integration",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fahdl",
+    "guide_title": "HCM Data Loader",
+    "chapter_title": "Supported Key Types",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/supported-key-types.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fahdl",
+    "hcm",
+    "hcm integration",
+    "key-type features",
+    "oracle_docs",
+    "supported key types",
+    "what keys identify"
+  ],
+  "content": "Oracle HCM \u2014 HCM Integration: HCM Data Loader. Chapter: Supported Key Types. Sections: What Keys Identify, Supported Key Types, Key-Type Features, Foreign-Object References. When planning to integrate data from one\nsystem to another, you must select key types to identify records uniquely.\nThis topic introduces the key types that HCM Data Loader supports. What Keys Identify In HCM Data Loader, you use unique keys to identify: The record that you're creating\nor updating. The parent of the record that you're\ncreating or updating. The parent record may either\nbe in the same data file or exist already in Oracle HCM Cloud. Any objects referenced by the record\nthat you're creating or updating. Supported Key Types HCM Data Loader supports the following key types,\nwhich you can use for all types of object references. When more than\none key value exists for an object, key references are resolved in\nthis order: Oracle Fusion Globally Unique Identifier\n(GUID) Source key Oracle Fusion surrogate ID User key If you supply multiple key values, then no cross-validation\noccurs. For example, if you supply both a GUID and a source key, then\nthe GUID is used and the source key is ignored. If the source key\nidentifies a different record from the GUID, then no error is raised. Tip: Whenever possible, use source keys for both creating\nand updating business objects. Key-Type Features The following table summarizes the main features\nof the available key types. The Create and Update columns indicate\nwhether you can use the key type when creating and updating objects. Key Type Create Update Held on Object Type Generated Automatically GUID No Yes No Hexadecimal Yes Surrogate ID No Yes (see note) Yes Numeric Yes Source Key Yes Yes No Alphanumeric Conditionally (see note) User Key Yes Yes (see note) Yes Alphanumeric No Note: You can use surrogate IDs when updating objects,\nbut the IDs may not be readily available to Oracle HCM Cloud users.\nDefault source keys are generated only if you don't supply a source\nkey when creating an object. You can't use user keys alone when updating\nsome objects because their values are subject to change. Keys that aren't held on the object exist in the\nIntegration Key Map table. Foreign-Object References Oracle Fusion GUIDs and surrogate IDs are generated\nonly when the associated record is successfully created in Oracle\nHCM Cloud. Source keys aren't recognized in Oracle HCM Cloud until\nthe associated record exists in Oracle HCM Cloud. Therefore, before\nyou attempt to load data that references foreign objects, you must\nensure that those foreign objects exist in Oracle HCM Cloud. For a\nnew implementation, you're recommended to load each business object\nseparately and ensure that it loads successfully before importing\nthe next. If you supply all business objects in the same .zip file,\nthen HCM Data Loader loads them in order of dependency. In this case,\na reference to a foreign object fails only if the referenced object\nfailed to load.",
+  "chapter_title": "Supported Key Types",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/supported-key-types.html",
+  "guide_title": "HCM Data Loader",
+  "product": "HCM Integration",
+  "pillar": "HCM"
+}

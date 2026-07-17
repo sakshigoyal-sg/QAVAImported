@@ -1,0 +1,507 @@
+{
+  "kb_id": "079cbf1d-042c-43f4-b6c4-8055d808e850",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-06-30T17:52:07.943130+00:00",
+  "source": "auto_save",
+  "oracle_version": "26B",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-09-28T17:52:07.943134+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "provider": "anthropic",
+    "model": "claude-opus-4-6",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26b",
+    "accounts payable",
+    "bi publisher",
+    "fbdi",
+    "general ledger",
+    "inventory management",
+    "otbi",
+    "procurement",
+    "project management",
+    "security console"
+  ],
+  "summary": {
+    "total_impacted_modules": 9,
+    "high_severity_count": 13,
+    "breaking_changes": 0,
+    "elapsed_seconds": 48.1
+  },
+  "impacted_modules": [
+    {
+      "module_name": "General Ledger",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Deprecated/removed functionality \u2014 plan migration before retirement deadline",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Introduction of AI-powered Ledger Agent and changes to journal entry processing",
+      "impact_description": "The Ledger Agent AI feature will autonomously monitor general ledger balances, detect anomalies, and propose correcting journal entries. This may conflict with existing GL reconciliation scripts and BPM approval rules. The Redwood Journal Entry Experience will also change the navigation and user experience for journal entry processing.",
+      "affected_features": [
+        "Journal Entry",
+        "GL Reconciliation"
+      ],
+      "key_changes": [
+        "Introduction of Ledger Agent AI",
+        "Redwood Journal Entry Experience"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > General Ledger > Journal Entry",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Accounts Payable",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Deprecated/removed functionality \u2014 plan migration before retirement deadline",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to journal entry processing and integration with General Ledger",
+      "impact_description": "Changes to journal entry processing and integration with General Ledger may impact accounts payable processing and reconciliation.",
+      "affected_features": [
+        "Invoice Processing",
+        "Payment Processing"
+      ],
+      "key_changes": [
+        "Changes to journal entry processing"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Accounts Payable > Invoice Processing",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Procurement",
+      "pillar": "Procurement",
+      "severity": "High",
+      "severity_justification": "Deprecated/removed functionality \u2014 plan migration before retirement deadline",
+      "strategic_impact": "Low",
+      "transaction_impact": "Low",
+      "financial_impact": "Low",
+      "integration_impact": false,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "No Change",
+      "enablement_type": "No Change",
+      "opt_in_required": false,
+      "regression_risk": false,
+      "regression_risk_reason": "No significant changes to procurement processing",
+      "impact_description": "No significant changes to procurement processing.",
+      "affected_features": [],
+      "key_changes": [],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Procurement > Purchase Orders",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html",
+      "risk_score": 3,
+      "risk_level": "Medium",
+      "risk_score_label": "3/5 \u2014 Medium"
+    },
+    {
+      "module_name": "Inventory Management",
+      "pillar": "SCM",
+      "severity": "High",
+      "severity_justification": "Deprecated/removed functionality \u2014 plan migration before retirement deadline",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to integration with General Ledger",
+      "impact_description": "Changes to integration with General Ledger may impact inventory management and valuation.",
+      "affected_features": [
+        "Inventory Valuation",
+        "Costing"
+      ],
+      "key_changes": [
+        "Changes to integration with General Ledger"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Inventory Management > Inventory Valuation",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Project Management",
+      "pillar": "Projects",
+      "severity": "High",
+      "severity_justification": "Deprecated/removed functionality \u2014 plan migration before retirement deadline",
+      "strategic_impact": "Low",
+      "transaction_impact": "Low",
+      "financial_impact": "Low",
+      "integration_impact": false,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "No Change",
+      "enablement_type": "No Change",
+      "opt_in_required": false,
+      "regression_risk": false,
+      "regression_risk_reason": "No significant changes to project management processing",
+      "impact_description": "No significant changes to project management processing.",
+      "affected_features": [],
+      "key_changes": [],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Project Management > Project Planning",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html",
+      "risk_score": 3,
+      "risk_level": "Medium",
+      "risk_score_label": "3/5 \u2014 Medium"
+    },
+    {
+      "module_name": "Security Console",
+      "pillar": "Platform",
+      "severity": "High",
+      "severity_justification": "Deprecated/removed functionality \u2014 plan migration before retirement deadline",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to security and access controls",
+      "impact_description": "Changes to security and access controls may impact user access and authentication.",
+      "affected_features": [
+        "User Management",
+        "Role-Based Access Control"
+      ],
+      "key_changes": [
+        "Changes to security and access controls"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Security Console > User Management",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "OTBI",
+      "pillar": "Platform",
+      "severity": "High",
+      "severity_justification": "Deprecated/removed functionality \u2014 plan migration before retirement deadline",
+      "strategic_impact": "Low",
+      "transaction_impact": "Low",
+      "financial_impact": "Low",
+      "integration_impact": false,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "No Change",
+      "enablement_type": "No Change",
+      "opt_in_required": false,
+      "regression_risk": false,
+      "regression_risk_reason": "No significant changes to OTBI reporting",
+      "impact_description": "No significant changes to OTBI reporting.",
+      "affected_features": [],
+      "key_changes": [],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > OTBI > Reports",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html",
+      "risk_score": 3,
+      "risk_level": "Medium",
+      "risk_score_label": "3/5 \u2014 Medium"
+    },
+    {
+      "module_name": "BI Publisher",
+      "pillar": "Platform",
+      "severity": "High",
+      "severity_justification": "Deprecated/removed functionality \u2014 plan migration before retirement deadline",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to reporting and analytics",
+      "impact_description": "Changes to reporting and analytics may impact report design and data visualization.",
+      "affected_features": [
+        "Report Design",
+        "Data Visualization"
+      ],
+      "key_changes": [
+        "Changes to reporting and analytics"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > BI Publisher > Report Design",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "General Ledger: Journal Entry Options",
+      "severity": "High",
+      "strategic_impact": "Medium",
+      "description": "Changes to journal entry options may impact journal entry processing and reconciliation.",
+      "action_required": "Review and update journal entry options as necessary.",
+      "module": "General Ledger",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > General Ledger > Setup and Maintenance > Journal Entry Options",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html"
+    },
+    {
+      "config_area": "Accounts Payable: Payment Options",
+      "severity": "High",
+      "strategic_impact": "Low",
+      "description": "No significant changes to payment options.",
+      "action_required": "No action required.",
+      "module": "Accounts Payable",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Accounts Payable > Setup and Maintenance > Payment Options",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html"
+    },
+    {
+      "config_area": "Procurement: Purchase Order Options",
+      "severity": "High",
+      "strategic_impact": "Low",
+      "description": "No significant changes to purchase order options.",
+      "action_required": "No action required.",
+      "module": "Procurement",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Procurement > Setup and Maintenance > Purchase Order Options",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html"
+    },
+    {
+      "config_area": "Inventory Management: Inventory Valuation Options",
+      "severity": "High",
+      "strategic_impact": "Medium",
+      "description": "Changes to inventory valuation options may impact inventory valuation and costing.",
+      "action_required": "Review and update inventory valuation options as necessary.",
+      "module": "Inventory Management",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Inventory Management > Setup and Maintenance > Inventory Valuation Options",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "FBDI v1",
+      "severity": "High",
+      "change_type": "Deprecation",
+      "strategic_impact": "High",
+      "description": "The Classic GL Journal Import is deprecated and will be removed in a future release. Customers must migrate to FBDI v2.",
+      "recommended_action": "Migrate to FBDI v2.",
+      "module": "General Ledger",
+      "affected_systems": [
+        "FBDI v1"
+      ],
+      "regression_risk": true,
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html"
+    },
+    {
+      "integration_name": "REST API",
+      "severity": "High",
+      "change_type": "Enhancement",
+      "strategic_impact": "Medium",
+      "description": "Changes to REST API may impact integration with external systems.",
+      "recommended_action": "Review and update REST API integration as necessary.",
+      "module": "General Ledger",
+      "affected_systems": [
+        "External Systems"
+      ],
+      "regression_risk": true,
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html"
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "General Ledger: Journal Entry Processing",
+      "priority": "P1",
+      "rationale": "Introduction of AI-powered Ledger Agent and changes to journal entry processing",
+      "test_scope": "Test journal entry processing with AI-powered Ledger Agent and changes to journal entry options.",
+      "test_scenarios": [
+        "Create a journal entry with AI-powered Ledger Agent",
+        "Verify journal entry processing with changes to journal entry options"
+      ],
+      "estimated_cycles": 2,
+      "module": "General Ledger",
+      "linked_finding": "General Ledger",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html"
+    },
+    {
+      "area": "Accounts Payable: Payment Processing",
+      "priority": "P2",
+      "rationale": "Changes to payment options and integration with General Ledger",
+      "test_scope": "Test payment processing with changes to payment options and integration with General Ledger.",
+      "test_scenarios": [
+        "Create a payment with changes to payment options",
+        "Verify payment processing with integration with General Ledger"
+      ],
+      "estimated_cycles": 1,
+      "module": "Accounts Payable",
+      "linked_finding": "Accounts Payable",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html"
+    },
+    {
+      "area": "Inventory Management: Inventory Valuation",
+      "priority": "P2",
+      "rationale": "Changes to inventory valuation options and integration with General Ledger",
+      "test_scope": "Test inventory valuation with changes to inventory valuation options and integration with General Ledger.",
+      "test_scenarios": [
+        "Create an inventory valuation with changes to inventory valuation options",
+        "Verify inventory valuation with integration with General Ledger"
+      ],
+      "estimated_cycles": 1,
+      "module": "Inventory Management",
+      "linked_finding": "Inventory Management",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html"
+    },
+    {
+      "area": "General Ledger > Payments",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The Ledger Agent AI feature will autonomously monitor general ledger balances, detect anomalies, and propose correcting journal entries. This may conflict with existing GL reconciliation scripts and B",
+      "test_scope": "Verify Payments in General Ledger after  upgrade. Test all scenarios identified in: The Ledger Agent AI feature will autonomously monitor general ledger balances, detect anomalies, and propose correcting journal entries. This may conflict with existing GL reconciliation scripts and B. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Introduction of Ledger Agent AI in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Redwood Journal Entry Experience in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Journal Entry \u2014 validate all existing configurations still function correctly",
+        "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "General Ledger",
+      "linked_finding": "General Ledger",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html"
+    },
+    {
+      "area": "General Ledger > AutoInvoice",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The Ledger Agent AI feature will autonomously monitor general ledger balances, detect anomalies, and propose correcting journal entries. This may conflict with existing GL reconciliation scripts and B",
+      "test_scope": "Verify AutoInvoice in General Ledger after  upgrade. Test all scenarios identified in: The Ledger Agent AI feature will autonomously monitor general ledger balances, detect anomalies, and propose correcting journal entries. This may conflict with existing GL reconciliation scripts and B. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Introduction of Ledger Agent AI in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Redwood Journal Entry Experience in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Journal Entry \u2014 validate all existing configurations still function correctly",
+        "Test AutoInvoice with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "General Ledger",
+      "linked_finding": "General Ledger",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html"
+    },
+    {
+      "area": "Accounts Payable > End-to-End Transaction Flow",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: Changes to journal entry processing and integration with General Ledger may impact accounts payable processing and reconciliation.",
+      "test_scope": "Verify End-to-End Transaction Flow in Accounts Payable after  upgrade. Test all scenarios identified in: Changes to journal entry processing and integration with General Ledger may impact accounts payable processing and reconciliation.. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Changes to journal entry processing in Accounts Payable \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Invoice Processing \u2014 validate all existing configurations still function correctly",
+        "Test End-to-End Transaction Flow with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Accounts Payable",
+      "linked_finding": "Accounts Payable",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Review and Update Journal Entry Options",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update journal entry options as necessary to ensure compatibility with AI-powered Ledger Agent and changes to journal entry processing.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "General Ledger",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html"
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Migrate to FBDI v2",
+      "priority": "Short-Term",
+      "category": "Integration",
+      "description": "Migrate to FBDI v2 to ensure compatibility with deprecated Classic GL Journal Import.",
+      "owner_role": "Oracle Technical Architect",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "FBDI v1",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html"
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Address High Impact: General Ledger",
+      "priority": "Immediate",
+      "category": "Training",
+      "description": "High-severity finding in General Ledger: The Ledger Agent AI feature will autonomously monitor general ledger balances, detect anomalies, and propose correcting journal entries. This may conflict with existing GL reconciliation scripts and BPM approval rules. The Redwood Journal Entry Experience will also change the navigation and user experience for journal entry processing.\n\nRequired changes:\n\u2022 Introduction of Ledger Agent AI\n\u2022 Redwood Journal Entry Experience",
+      "owner_role": "Oracle Financials Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "General Ledger",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html"
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Address High Impact: Accounts Payable",
+      "priority": "Immediate",
+      "category": "Integration",
+      "description": "High-severity finding in Accounts Payable: Changes to journal entry processing and integration with General Ledger may impact accounts payable processing and reconciliation.\n\nRequired changes:\n\u2022 Changes to journal entry processing",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Accounts Payable",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html"
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Address High Impact: Procurement",
+      "priority": "Immediate",
+      "category": "Testing",
+      "description": "High-severity finding in Procurement: No significant changes to procurement processing.\n\nRequired changes:\n",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Procurement",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html"
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to the General Ledger pillar, including the new Ledger Agent AI feature, Redwood Journal Entry Experience, and deprecation of Classic GL Journal Import. The overall risk of this release is High due to the introduction of AI capabilities, breaking changes, and deprecated features. Critical actions include reviewing and updating journal entry options, migrating to FBDI v2, and testing journal entry processing with AI-powered Ledger Agent. The estimated testing effort is Medium to High, and the go/no-go recommendation is to proceed with caution and thorough testing."
+}

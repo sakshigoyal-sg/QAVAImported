@@ -1,0 +1,34 @@
+{
+  "kb_id": "3e3fa584-a1b4-49e4-9218-bd088a072478",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:44:11.986149+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:44:11.986149+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Collaboration",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faucc",
+    "guide_title": "Using Supply Chain Collaboration",
+    "chapter_title": "Contract Manufacturing Collaboration Flow",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/contract-manufacturing-collaboration-flow.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faucc",
+    "oracle_docs",
+    "scm",
+    "supply chain collaboration"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Collaboration: Using Supply Chain Collaboration. Chapter: Contract Manufacturing Collaboration Flow. Sections: . The contract manufacturing collaboration\nprocess flow includes the following steps: The Supply Chain Operations Manager\ncan view the contract manufacturing production reports submitted by\nsuppliers (contract manufacturers) in Oracle Fusion Supply Chain Collaboration,\nthe Supply Chain Collaboration work area or in Oracle Fusion Supply\nChain Orchestration, the Supply Lines Overview work area. The Supply Chain Operations Manager\ncan view the supply orders that are in jeopardy and navigate to the\nmanufacturing application to view the details of the supply order. The Supply Chain Operations Manager\ncan contact the supplier for more information about the supply order\nin jeopardy. The Supplier Inventory Manager can navigate to the Manage Production Reports page to upload production reports to update manufacturing progress in Oracle Fusion Cloud Manufacturing. The Supply Chain Operations Manager\ncan view the updated production report by using Supply Chain Collaboration\nor Supply Chain Orchestration.",
+  "chapter_title": "Contract Manufacturing Collaboration Flow",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/contract-manufacturing-collaboration-flow.html",
+  "guide_title": "Using Supply Chain Collaboration",
+  "product": "Supply Chain Collaboration",
+  "pillar": "SCM"
+}

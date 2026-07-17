@@ -1,0 +1,84 @@
+{
+  "kb_id": "345df9d1",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:46:34.735257+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Supply Chain Collaboration",
+    "area": "scm",
+    "feature_count": 8,
+    "module_count": 2
+  },
+  "summary": "Supply Chain Collaboration 26C What's New: 8 features across 2 modules. 6 require opt-in/setup.",
+  "keywords": [
+    "Supply Chain Collaboration",
+    "SCM",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Collaboration Messaging",
+    "Supply Chain Orchestration"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Collaboration Messaging",
+      "module": "Collaboration Messaging",
+      "severity": "Low",
+      "severity_justification": "6 features, 6 require opt-in.",
+      "impact_description": "6 new features in Collaboration Messaging.",
+      "affected_features": [
+        "Purge Expired Outbound and Inbound Message Files from the Oracle Content Repository",
+        "Redwood: Manage B2B Certificates",
+        "Redwood: Migrate B2B Location Codes to Customer B2B properties",
+        "Report Sales Order Import Errors",
+        "Streamline the Import and Export of Messaging Setup Data",
+        "Use Message Converter Service for Outbound Flows"
+      ],
+      "key_changes": [
+        "Purge Expired Outbound and Inbound Message Files from the Oracle Content Repository",
+        "Redwood: Manage B2B Certificates",
+        "Redwood: Migrate B2B Location Codes to Customer B2B properties",
+        "Report Sales Order Import Errors",
+        "Streamline the Import and Export of Messaging Setup Data",
+        "Use Message Converter Service for Outbound Flows"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Create Transfer Orders with Header Level Descriptive Flexfields",
+        "Create Work Orders with Find Numbers for Substituted Components"
+      ],
+      "key_changes": [
+        "Create Transfer Orders with Header Level Descriptive Flexfields",
+        "Create Work Orders with Find Numbers for Substituted Components"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Collaboration Messaging",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Collaboration Messaging changes and run regression tests.",
+    "Review Supply Chain Orchestration changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Supply Chain Collaboration 26C delivers 8 new features and enhancements across 2 functional areas. Features requiring opt-in or setup: 6.",
+  "ai_capabilities": []
+}

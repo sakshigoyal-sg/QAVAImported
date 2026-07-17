@@ -1,0 +1,260 @@
+{
+  "kb_id": "8ae143d8-2f72-4794-9e60-db5953bd12cd",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:30:20.549611+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:30:20.549643+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Plan to Produce",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Plan to Produce \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "chain",
+    "l3_gap_closure",
+    "manage",
+    "plan to produce",
+    "planning",
+    "supply"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure",
+    "module": "Plan to Produce",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Supply Chain Planning > Manage Demand Planning > Manage Demand Plans"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Supply Chain Planning > Manage Demand Planning > Analyze Demand Plan"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Supply Chain Planning > Manage Demand Planning > Simulate Demand Plan Changes"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Supply Chain Planning > Manage Supply Planning > Manage Supply Plans"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Supply Chain Planning > Manage Supply Planning > Simulate Supply Plan Changes"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Supply Chain Planning > Manage Supply Planning > Analyze Supply Plan"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Supply Chain Planning > Manage Supply Planning > Implement Planning Recommendations"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Simulate Integrated Demand and Supply Plan Changes"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Supply Chain Planning > Manage Planning Collaboration > Maintain Planning Collaboration Process"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Analyze Demand Plan - Verify Successful Analysis and Results",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the 'Demand Planner' role",
+        "Demand plan 'Annual Forecast 2026' exists and has data loaded",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter username and password, then click Sign In",
+          "navigation_path": "Oracle Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "demand_planner_user / Password123!",
+          "expected_result": "User is authenticated and the Fusion Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Click the Navigator (hamburger) icon",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data": "",
+          "expected_result": "Navigator pane expands showing the list of applications"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the 'Supply Chain Planning' application tile",
+          "navigation_path": "Navigator > Supply Chain Planning",
+          "ui_element": "Supply Chain Planning tile",
+          "test_data": "",
+          "expected_result": "Supply Chain Planning menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Choose 'Manage Demand Planning' \u2192 'Analyze Demand Plan'",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Demand Planning",
+          "ui_element": "Analyze Demand Plan link",
+          "test_data": "",
+          "expected_result": "Analyze Demand Plan page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Search for the demand plan and select it",
+          "navigation_path": "Analyze Demand Plan > Demand Plan List",
+          "ui_element": "Search box / Demand Plan grid row selector",
+          "test_data": "Annual Forecast 2026",
+          "expected_result": "Demand plan 'Annual Forecast 2026' appears and is highlighted"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Analyze' button",
+          "navigation_path": "Analyze Demand Plan > Action Bar",
+          "ui_element": "Analyze button",
+          "test_data": "",
+          "expected_result": "Analysis job starts and status updates to 'Completed'"
+        },
+        {
+          "step_no": 7,
+          "action": "Open the 'Analysis Results' tab",
+          "navigation_path": "Analyze Demand Plan > Results",
+          "ui_element": "Analysis Results tab",
+          "test_data": "",
+          "expected_result": "Results grid is displayed with forecast variance, total demand, and other key metrics"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify that the forecast variance for all items is within the acceptable range",
+          "navigation_path": "Analyze Demand Plan > Results Grid",
+          "ui_element": "Forecast Variance column",
+          "test_data": "\u00b15%",
+          "expected_result": "All displayed variance values are within \u00b15%"
+        }
+      ],
+      "expected_final_outcome": "Demand plan analysis completes successfully and the analysis results show forecast variance within the acceptable \u00b15% threshold",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Supply Chain Planning > Manage Demand Planning > Analyze Demand Plan",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Demand Planning > Analyze Demand Plan"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Send Collaboration Message to Trading Partner",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Supply Chain Planner role and is assigned to Supply Chain Planning security profile",
+        "At least one trading partner is defined in the system (e.g., \"Acme Logistics\")",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: planner_user, Password: ********",
+          "expected_result": "User is authenticated and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the planning collaboration screen",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Planning Collaboration > Communicate with Trading Partners",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Communicate with Trading Partners page loads with default view"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'New' button to create a new communication",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Planning Collaboration > Communicate with Trading Partners",
+          "ui_element": "New button (plus icon)",
+          "test_data": "",
+          "expected_result": "New Communication dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the trading partner from the lookup",
+          "navigation_path": "New Communication dialog",
+          "ui_element": "Trading Partner lookup field",
+          "test_data": "Acme Logistics",
+          "expected_result": "Trading Partner \"Acme Logistics\" is populated in the field"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter a subject and message body",
+          "navigation_path": "New Communication dialog",
+          "ui_element": "Subject field, Message body text area",
+          "test_data": "Subject: Forecast Update Q3, Message: Please find attached the latest forecast for Q3.",
+          "expected_result": "Subject and message are entered without validation errors"
+        },
+        {
+          "step_no": 6,
+          "action": "Attach a supporting document",
+          "navigation_path": "New Communication dialog",
+          "ui_element": "Attach file button",
+          "test_data": "File: Forecast_Q3.xlsx",
+          "expected_result": "File is uploaded and listed as attached"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Send' button",
+          "navigation_path": "New Communication dialog",
+          "ui_element": "Send button",
+          "test_data": "",
+          "expected_result": "Success toast message 'Communication sent successfully' appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the communication appears in the Sent tab",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Planning Collaboration > Communicate with Trading Partners > Sent",
+          "ui_element": "Sent communications list",
+          "test_data": "",
+          "expected_result": "A row with Subject \"Forecast Update Q3\" and Trading Partner \"Acme Logistics\" is listed"
+        }
+      ],
+      "expected_final_outcome": "A collaboration message is successfully sent to the selected trading partner and appears in the Sent communications list, confirming end\u2011to\u2011end functionality of the Communicate with Trading Partners process.",
+      "tc_id": "GAP-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "l2_process": "Supply Chain Planning > Manage Planning Collaboration > Communicate with Trading Partners",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Communicate with Trading Partners"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

@@ -1,0 +1,484 @@
+{
+  "kb_id": "7a9f77ba-1034-4d01-b5f9-b385b73b3afb",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T01:54:53.477263+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T01:54:53.477286+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "applicant",
+    "auto",
+    "candidate",
+    "create",
+    "hire to retire",
+    "l3_gap_closure",
+    "lifecycle",
+    "manage",
+    "plan",
+    "recruiting",
+    "source"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 3,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 3,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Applicant Lifecycle > Plan Recruiting > Define Recruiting Goals and Measurements"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Applicant Lifecycle > Create and Manage Job Requisitions > Create Job Requisitions"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Applicant Lifecycle > Create and Manage Job Requisitions > Manage Job Requisition Lifecycle"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Applicant Lifecycle > Source and Manage Candidates > Source Candidates"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Applicant Lifecycle > Source and Manage Candidates > Manage Candidates"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Applicant Lifecycle > Source and Manage Candidates > Manage Candidate Pools"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Applicant Lifecycle > Source and Manage Candidates > Manage Recruitment Campaigns"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Applicant Lifecycle > Manage Candidate Experience > Manage Career Sites"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Verify ability to define a new recruiting strategy",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has 'Recruiting Administrator' job role or equivalent privileges.",
+        "A 'Job Requisition' or 'Job Family' exists for which a strategy can be defined (optional, strategy can be generic initially)."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields",
+          "test_data": "Valid 'Recruiting Administrator' credentials",
+          "expected_result": "User is successfully logged in and lands on the Welcome page or Springboard."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Recruiting Strategies page.",
+          "navigation_path": "Navigator > My Client Groups > Recruiting > Recruiting Strategies",
+          "ui_element": "Recruiting Strategies link",
+          "test_data": "N/A",
+          "expected_result": "The 'Recruiting Strategies' page is displayed, showing existing strategies if any."
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to add a new strategy.",
+          "navigation_path": "N/A",
+          "ui_element": "Create button",
+          "test_data": "N/A",
+          "expected_result": "The 'Create Recruiting Strategy' page is displayed."
+        },
+        {
+          "step_no": 4,
+          "action": "Enter a unique name for the recruiting strategy.",
+          "navigation_path": "N/A",
+          "ui_element": "Strategy Name field",
+          "test_data": "QA Test Strategy - Senior Developer",
+          "expected_result": "The 'Strategy Name' field is populated with the entered value."
+        },
+        {
+          "step_no": 5,
+          "action": "Select a strategy type.",
+          "navigation_path": "N/A",
+          "ui_element": "Strategy Type dropdown",
+          "test_data": "Job Requisition",
+          "expected_result": "The 'Strategy Type' is set to 'Job Requisition'."
+        },
+        {
+          "step_no": 6,
+          "action": "Select the associated Job Requisition.",
+          "navigation_path": "N/A",
+          "ui_element": "Job Requisition search field (magnifying glass icon)",
+          "test_data": "Senior Developer (or an existing requisition)",
+          "expected_result": "The selected 'Job Requisition' is associated with the strategy."
+        },
+        {
+          "step_no": 7,
+          "action": "Enter a description for the recruiting strategy.",
+          "navigation_path": "N/A",
+          "ui_element": "Description field",
+          "test_data": "Strategy for hiring senior developers with specific skills.",
+          "expected_result": "The 'Description' field is populated."
+        },
+        {
+          "step_no": 8,
+          "action": "Add a Recruiting Activity to the strategy.",
+          "navigation_path": "N/A",
+          "ui_element": "Add Row icon in 'Recruiting Activities' section",
+          "test_data": "N/A",
+          "expected_result": "A new row for a recruiting activity appears."
+        },
+        {
+          "step_no": 9,
+          "action": "Select an activity type for the first activity.",
+          "navigation_path": "N/A",
+          "ui_element": "Activity Type dropdown in the new row",
+          "test_data": "Post to Job Boards",
+          "expected_result": "The activity type 'Post to Job Boards' is selected."
+        },
+        {
+          "step_no": 10,
+          "action": "Enter a description for the activity.",
+          "navigation_path": "N/A",
+          "ui_element": "Activity Description field in the new row",
+          "test_data": "Post to LinkedIn, Indeed, and company career site.",
+          "expected_result": "The activity description is entered."
+        },
+        {
+          "step_no": 11,
+          "action": "Add another Recruiting Activity (e.g., for employee referrals).",
+          "navigation_path": "N/A",
+          "ui_element": "Add Row icon in 'Recruiting Activities' section",
+          "test_data": "N/A",
+          "expected_result": "Another new row for a recruiting activity appears."
+        },
+        {
+          "step_no": 12,
+          "action": "Select an activity type for the second activity.",
+          "navigation_path": "N/A",
+          "ui_element": "Activity Type dropdown in the second new row",
+          "test_data": "Internal Referrals",
+          "expected_result": "The activity type 'Internal Referrals' is selected."
+        },
+        {
+          "step_no": 13,
+          "action": "Enter a description for the second activity.",
+          "navigation_path": "N/A",
+          "ui_element": "Activity Description field in the second new row",
+          "test_data": "Promote internal referral program for this role.",
+          "expected_result": "The second activity description is entered."
+        },
+        {
+          "step_no": 14,
+          "action": "Click the 'Save and Close' button.",
+          "navigation_path": "N/A",
+          "ui_element": "Save and Close button",
+          "test_data": "N/A",
+          "expected_result": "The 'Create Recruiting Strategy' page closes, and the user is navigated back to the 'Recruiting Strategies' page."
+        },
+        {
+          "step_no": 15,
+          "action": "Verify the newly created strategy appears in the list.",
+          "navigation_path": "N/A",
+          "ui_element": "Table of Recruiting Strategies",
+          "test_data": "Search for 'QA Test Strategy - Senior Developer'",
+          "expected_result": "The 'QA Test Strategy - Senior Developer' recruiting strategy is visible in the list of strategies, with correct details."
+        }
+      ],
+      "expected_final_outcome": "A new recruiting strategy is successfully defined, saved, and displayed in the 'Recruiting Strategies' list, associating specific activities with a job requisition.",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy",
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Verify Define Recruiting Goals and Measurements",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has 'Recruiting Administrator' job role.",
+        "Required profile options are configured for HCM Experience Design Studio and Recruiting.",
+        "Browser is set to the appropriate language and locale."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud application.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields",
+          "test_data": "Valid 'Recruiting Administrator' credentials",
+          "expected_result": "Successfully logged in and landed on the Home page."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Setup and Maintenance work area.",
+          "navigation_path": "Navigator > Tools > Setup and Maintenance",
+          "ui_element": "Setup and Maintenance link",
+          "test_data": "N/A",
+          "expected_result": "Setup and Maintenance page is displayed."
+        },
+        {
+          "step_no": 3,
+          "action": "Search for 'Manage Recruiting Goals and Measurements' task.",
+          "navigation_path": "Setup and Maintenance > Search Tasks",
+          "ui_element": "Search field (magnifying glass icon), Search Results table",
+          "test_data": "Manage Recruiting Goals and Measurements",
+          "expected_result": " 'Manage Recruiting Goals and Measurements' task is displayed in the search results."
+        },
+        {
+          "step_no": 4,
+          "action": "Click on the 'Manage Recruiting Goals and Measurements' task.",
+          "navigation_path": "Setup and Maintenance > Search Results",
+          "ui_element": "Manage Recruiting Goals and Measurements task link",
+          "test_data": "N/A",
+          "expected_result": "The 'Manage Recruiting Goals and Measurements' page is displayed, showing existing goals or an empty table."
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Create' icon (plus sign) to add a new goal.",
+          "navigation_path": "Manage Recruiting Goals and Measurements page",
+          "ui_element": "Create icon",
+          "test_data": "N/A",
+          "expected_result": "A new row is added to the table, allowing input for a new goal."
+        },
+        {
+          "step_no": 6,
+          "action": "Enter a Name for the new recruiting goal.",
+          "navigation_path": "Manage Recruiting Goals and Measurements page",
+          "ui_element": "Name field (newly added row)",
+          "test_data": "Time to Offer Goal",
+          "expected_result": "The 'Name' field is populated with the entered value."
+        },
+        {
+          "step_no": 7,
+          "action": "Enter a Description for the new recruiting goal.",
+          "navigation_path": "Manage Recruiting Goals and Measurements page",
+          "ui_element": "Description field (newly added row)",
+          "test_data": "Target for reducing the time taken from application to job offer.",
+          "expected_result": "The 'Description' field is populated with the entered value."
+        },
+        {
+          "step_no": 8,
+          "action": "Select a Goal Type.",
+          "navigation_path": "Manage Recruiting Goals and Measurements page",
+          "ui_element": "Goal Type dropdown (newly added row)",
+          "test_data": "Time to Offer",
+          "expected_result": "The 'Goal Type' field is set to 'Time to Offer'."
+        },
+        {
+          "step_no": 9,
+          "action": "Enter a Target Value.",
+          "navigation_path": "Manage Recruiting Goals and Measurements page",
+          "ui_element": "Target Value field (newly added row)",
+          "test_data": "30",
+          "expected_result": "The 'Target Value' field is populated with '30'."
+        },
+        {
+          "step_no": 10,
+          "action": "Select a Unit of Measure.",
+          "navigation_path": "Manage Recruiting Goals and Measurements page",
+          "ui_element": "Unit of Measure dropdown (newly added row)",
+          "test_data": "Days",
+          "expected_result": "The 'Unit of Measure' field is set to 'Days'."
+        },
+        {
+          "step_no": 11,
+          "action": "Select an Active status.",
+          "navigation_path": "Manage Recruiting Goals and Measurements page",
+          "ui_element": "Active checkbox (newly added row)",
+          "test_data": "Checked",
+          "expected_result": "The 'Active' checkbox is checked."
+        },
+        {
+          "step_no": 12,
+          "action": "Click the 'Save' button.",
+          "navigation_path": "Manage Recruiting Goals and Measurements page",
+          "ui_element": "Save button",
+          "test_data": "N/A",
+          "expected_result": "A confirmation message 'Your changes have been saved.' is displayed, and the new goal is saved and visible in the table."
+        },
+        {
+          "step_no": 13,
+          "action": "Search for the newly created goal to confirm its persistence.",
+          "navigation_path": "Manage Recruiting Goals and Measurements page",
+          "ui_element": "Search field, Results table",
+          "test_data": "Time to Offer Goal",
+          "expected_result": "The 'Time to Offer Goal' is displayed in the search results."
+        }
+      ],
+      "expected_final_outcome": "A new recruiting goal ('Time to Offer Goal') is successfully defined, saved, and viewable within the 'Manage Recruiting Goals and Measurements' configuration.",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Applicant Lifecycle > Plan Recruiting > Define Recruiting Goals and Measurements",
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Goals and Measurements"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Verify Creation of Standard Job Requisition",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has 'Recruiting Administrator' or 'Hiring Manager' role with necessary privileges to create job requisitions.",
+        "Required job requisition fields (e.g., Business Unit, Department, Location, Job Function) are configured in the system."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud application.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields",
+          "test_data": "ValidRecruitingAdminUser, Password123",
+          "expected_result": "User is successfully logged in and lands on the Home Page."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Job Requisitions page.",
+          "navigation_path": "Navigator > My Client Groups > Recruiting > Job Requisitions",
+          "ui_element": "Job Requisitions link",
+          "test_data": "N/A",
+          "expected_result": "The Job Requisitions page is displayed."
+        },
+        {
+          "step_no": 3,
+          "action": "Initiate creation of a new job requisition.",
+          "navigation_path": "N/A",
+          "ui_element": "Create Job Requisition button",
+          "test_data": "N/A",
+          "expected_result": "The 'Create Job Requisition' wizard or page opens."
+        },
+        {
+          "step_no": 4,
+          "action": "Select 'Create from scratch' option (if presented).",
+          "navigation_path": "N/A",
+          "ui_element": "Create from scratch radio button / option",
+          "test_data": "N/A",
+          "expected_result": "The system proceeds to the next step for entering job requisition details."
+        },
+        {
+          "step_no": 5,
+          "action": "Enter a unique Job Requisition Title.",
+          "navigation_path": "N/A",
+          "ui_element": "Requisition Title field",
+          "test_data": "Senior Software Engineer - Fusion Cloud QA Automation",
+          "expected_result": "The Requisition Title field accepts the input."
+        },
+        {
+          "step_no": 6,
+          "action": "Select the Primary Location.",
+          "navigation_path": "N/A",
+          "ui_element": "Primary Location dropdown/search",
+          "test_data": "Redwood Shores, CA, USA",
+          "expected_result": "The Primary Location is selected and displayed."
+        },
+        {
+          "step_no": 7,
+          "action": "Select the Business Unit.",
+          "navigation_path": "N/A",
+          "ui_element": "Business Unit dropdown/search",
+          "test_data": "Oracle America Inc.",
+          "expected_result": "The Business Unit is selected and displayed."
+        },
+        {
+          "step_no": 8,
+          "action": "Select the Department.",
+          "navigation_path": "N/A",
+          "ui_element": "Department dropdown/search",
+          "test_data": "Product Development - Fusion Apps",
+          "expected_result": "The Department is selected and displayed."
+        },
+        {
+          "step_no": 9,
+          "action": "Select the Job Family and Job Function.",
+          "navigation_path": "N/A",
+          "ui_element": "Job Family dropdown, Job Function dropdown",
+          "test_data": "Information Technology, Software Development",
+          "expected_result": "The Job Family and Job Function are selected."
+        },
+        {
+          "step_no": 10,
+          "action": "Specify the Number of Openings.",
+          "navigation_path": "N/A",
+          "ui_element": "Number of Openings field",
+          "test_data": "2",
+          "expected_result": "The Number of Openings is set to the specified value."
+        },
+        {
+          "step_no": 11,
+          "action": "Enter any additional required information (e.g., Hiring Manager, Recruiter).",
+          "navigation_path": "N/A",
+          "ui_element": "Hiring Manager field, Recruiter field",
+          "test_data": "John Doe (Hiring Manager), Jane Smith (Recruiter)",
+          "expected_result": "Relevant fields are populated with the selected values."
+        },
+        {
+          "step_no": 12,
+          "action": "Review the entered details and submit the job requisition.",
+          "navigation_path": "N/A",
+          "ui_element": "Review button, Submit button",
+          "test_data": "N/A",
+          "expected_result": "A confirmation message is displayed, indicating successful submission of the job requisition."
+        },
+        {
+          "step_no": 13,
+          "action": "Verify the status of the newly created job requisition.",
+          "navigation_path": "Navigator > My Client Groups > Recruiting > Job Requisitions",
+          "ui_element": "Job Requisitions table/list, Search field",
+          "test_data": "Senior Software Engineer - Fusion Cloud QA Automation",
+          "expected_result": "The created job requisition is visible in the list with a 'Draft' or 'Pending Approval' status, depending on the system configuration."
+        }
+      ],
+      "expected_final_outcome": "A new standard job requisition is successfully created and its details are viewable in the system with an appropriate initial status.",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Applicant Lifecycle > Create and Manage Job Requisitions > Create Job Requisitions",
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Create and Manage Job Requisitions > Create Job Requisitions"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

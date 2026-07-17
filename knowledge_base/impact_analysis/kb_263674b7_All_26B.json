@@ -1,0 +1,631 @@
+{
+  "kb_id": "263674b7-5f73-413c-bea7-8821ac12d8e3",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-06T06:58:47.929300+00:00",
+  "source": "auto_save",
+  "oracle_version": "26B",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-10-04T06:58:47.929305+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "All",
+    "oracle_release": "26B",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26b",
+    "all",
+    "breaking",
+    "deprecated",
+    "financials - payables",
+    "general ledger",
+    "human capital management - core hr",
+    "platform - rest apis",
+    "platform - security console",
+    "procurement - purchasing",
+    "projects - project costing",
+    "scm - order management"
+  ],
+  "summary": {
+    "total_impacted_modules": 8,
+    "high_severity_count": 10,
+    "breaking_changes": 1,
+    "elapsed_seconds": 62.8
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Financials - Payables",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": true,
+      "change_type": "New Feature|UI (Redwood)",
+      "enablement_type": "Opt-in Required|Requires Setup/Configuration",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to invoice creation and validation via AI may introduce discrepancies in data extraction, matching, and approval workflows, directly affecting payment accuracy and GL postings.",
+      "impact_description": "Generative AI is now available for enhanced invoice processing, leveraging AI to extract, validate, and create invoices from attachments. The Payables Work Area and Invoice entry pages are also updated to Redwood, changing user navigation and data entry experience.",
+      "affected_features": [
+        "Payables Invoices Work Area",
+        "Create Invoice (Redwood)",
+        "Invoice Imaging"
+      ],
+      "key_changes": [
+        "Generative AI for Invoice Processing (opt-in)",
+        "Redwood experience for Payables Work Area",
+        "Enhanced invoice attachment recognition"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Payables > Invoices",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/how-integrated-invoice-imaging-works-for-oracle-cloud.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "source_snippet": "Oracle's Imaging Solution offers cutting-edge intelligent recognition capabilities for extracting the invoice attributes from the scanned images. Unlike other solutions that use su",
+      "citation_confidence": 0.63
+    },
+    {
+      "module_name": "Procurement - Purchasing",
+      "pillar": "Procurement",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "New Feature|Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "AI recommendations might influence purchasing decisions, leading to unexpected supplier selections or item specifications. Enhanced change order processing requires rigorous testing to ensure financial commitments are correctly updated.",
+      "impact_description": "AI-driven recommendations are now available for requisition lines to suggest items or suppliers based on historical data. Purchase Order Change Order Management functionality has been enhanced with new validation rules and approval flows.",
+      "affected_features": [
+        "Create Requisition (Redwood)",
+        "Manage Purchase Orders",
+        "Change Orders"
+      ],
+      "key_changes": [
+        "AI Recommendations for Requisition Lines (opt-in)",
+        "Enhanced Change Order Management",
+        "Redwood updates to Requisition creation"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Procurement > Purchase Requisitions / Purchase Orders",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/approved-supplier-list.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "source_snippet": "Oracle Procurement \u2014 Procurement: Using Procurement. Chapter: Approved Supplier List. Sections: . Your procurement organization can use an approved supplier list to track suppliers",
+      "citation_confidence": 0.64
+    },
+    {
+      "module_name": "General Ledger",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Expanded Redwood experience for GL inquiry and reconciliation impacts critical financial reporting and period-end close activities, requiring user re-training and verification of data presentation.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Low",
+      "financial_impact": "High",
+      "integration_impact": false,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "UI (Redwood)",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to the UI for Journal Inquiry and Account Reconciliation could inadvertently hide or misrepresent critical financial data, affecting accuracy of financial statements and audit trails.",
+      "impact_description": "The General Ledger Journal Inquiry and Account Reconciliation pages are now broadly available in Redwood, providing an updated user experience for viewing and managing ledger data. This impacts how users drill down and analyze transactions.",
+      "affected_features": [
+        "Inquire on Journals",
+        "Account Reconciliation Dashboard"
+      ],
+      "key_changes": [
+        "Redwood UI for Journal Inquiry",
+        "Redwood UI for Account Reconciliation",
+        "Improved search and filter capabilities"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > General Ledger > Journals",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/overview-of-journal-entry-and-actions.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "source_snippet": "Oracle Financials \u2014 General Ledger: Using General Ledger. Chapter: Overview of Journal Entry and Actions. Sections: Creating Journal\nEntries, Approving Journal\nEntries, Posting Jou",
+      "citation_confidence": 0.61
+    },
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "pillar": "HCM",
+      "severity": "High",
+      "severity_justification": "Significant Redwood experience expansion for Person Management and Workforce Structures impacts daily HR operations and data maintenance, requiring comprehensive user training and UAT.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "UI (Redwood)",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Broad Redwood enablement for core HR modules changes data entry paths and visual presentation, potentially causing user errors or confusion during critical employee data updates.",
+      "impact_description": "Redwood experience has been significantly expanded for Person Management, Workforce Structures, and Employment pages. Functional Setup Manager now directs to Redwood setup pages for related configurations, streamlining the setup process but changing navigation.",
+      "affected_features": [
+        "Person Management",
+        "Workforce Structures",
+        "Employment Info (Redwood)"
+      ],
+      "key_changes": [
+        "Redwood UI for Person Management",
+        "Redwood UI for Workforce Structures",
+        "FSM direct Redwood page launch for HR setups"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > My Client Groups > Person Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/overview-of-global-human-resources.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "source_snippet": "Oracle HCM \u2014 Global Human Resources: Implementing Global Human Resources. Chapter: Overview of Global Human Resources. Sections: Workforce Deployment Offering. To start an implemen",
+      "citation_confidence": 0.58
+    },
+    {
+      "module_name": "Projects - Project Costing",
+      "pillar": "Projects",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "High",
+      "integration_impact": false,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Requires Setup/Configuration",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes in capitalization and cost adjustment rules can affect the accurate transfer of project costs to Fixed Assets and subsequent depreciation calculations.",
+      "impact_description": "Enhancements to Project Asset Capitalization now allow for more granular control over asset creation rules and improved cost adjustment flows. This provides more flexibility in managing project assets but requires careful configuration.",
+      "affected_features": [
+        "Project Assets",
+        "Generate Asset Lines"
+      ],
+      "key_changes": [
+        "Improved asset capitalization rules",
+        "Streamlined cost adjustment process for assets"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Projects > Project Financials > Project Assets",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/overview-of-project-financial-management-and-grants-management.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "source_snippet": "ation is shared across the Project Financial Management applications. Burdening Configure options used to calculate, group, and apply\nindirect costs to project expenditure items to",
+      "citation_confidence": 0.68
+    },
+    {
+      "module_name": "SCM - Order Management",
+      "pillar": "SCM",
+      "severity": "Medium",
+      "severity_justification": "New capabilities for order promising and global order orchestration impact order fulfillment timelines and customer satisfaction, requiring integration testing with inventory and shipping.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": true,
+      "change_type": "New Feature|Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to order promising algorithms or orchestration rules can lead to incorrect fulfillment dates, inventory allocations, or shipping instructions, impacting revenue recognition and customer delivery.",
+      "impact_description": "New features for advanced order promising and global order orchestration improve the accuracy of fulfillment dates and provide better visibility into multi-leg shipments. These capabilities require enablement and integration validation.",
+      "affected_features": [
+        "Manage Orders",
+        "Order Promising Rules"
+      ],
+      "key_changes": [
+        "Advanced Order Promising (opt-in)",
+        "Global Order Orchestration enhancements",
+        "Improved ATP calculations"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Order Management > Orders",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/overview-of-global-order-promising.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "source_snippet": "Oracle SCM \u2014 Order Promising: Using Order Promising. Chapter: Overview of Global Order Promising. Sections: Make Your Supply Chain Flexible and Resilient, Principles of Promising,",
+      "citation_confidence": 0.61
+    },
+    {
+      "module_name": "Platform - Security Console",
+      "pillar": "Platform",
+      "severity": "Medium",
+      "severity_justification": "New granular data security controls for custom objects require careful review to prevent unauthorized access or accidental data restrictions, impacting custom applications and integrations.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Low",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to security definitions can inadvertently revoke access for users or integrations, causing critical business process failures.",
+      "impact_description": "Enhanced data security features in the Security Console allow for more granular control over custom objects and attributes, enabling fine-grained access policies. This provides improved data protection but requires careful testing of existing custom roles.",
+      "affected_features": [
+        "Security Console",
+        "Custom Roles"
+      ],
+      "key_changes": [
+        "Granular data security for custom objects",
+        "Improved security policy management"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Tools > Security Console",
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High",
+      "client_relevant": true
+    },
+    {
+      "module_name": "Platform - REST APIs",
+      "pillar": "Platform",
+      "severity": "High",
+      "severity_justification": "Deprecated/removed functionality \u2014 plan migration before retirement deadline",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Breaking|Deprecation|New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Breaking changes or deprecations in core APIs can halt data synchronization between Oracle and external systems, leading to data inconsistencies and operational disruptions.",
+      "impact_description": "Several REST APIs across Financials (e.g., invoices, payments) have new versions introduced with updated payloads, while older versions are marked for deprecation. New REST APIs are available for Project Billing and HCM Workforce Structures. The Payables Invoices REST API has a breaking change to a field's data type.",
+      "affected_features": [
+        "Invoices REST API",
+        "Payments REST API",
+        "Project Billing REST API",
+        "Workforce Structures REST API"
+      ],
+      "key_changes": [
+        "Breaking: /fscmRestApi/resources/11.13.18.05/invoices/ 'Amount' field data type changed (e.g., from String to Number)",
+        "Deprecated: /fscmRestApi/resources/11.13.18.04/payments API (replaced by .05 version)",
+        "New: /hcmRestApi/resources/11.13.18.05/workforceStructures",
+        "New: /fscmRestApi/resources/11.13.18.05/projectBillings"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "N/A",
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Profile Option ORA_FND_ENABLE_GENERATIVE_AI_FEATURES",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "This new profile option controls the enablement of generative AI features across Oracle Fusion Applications, specifically impacting the AI Invoice Processing in Payables and AI Recommendations in Procurement. It's a key control for leveraging new AI capabilities.",
+      "action_required": "Navigator > Setup and Maintenance > Search 'Manage Administrator Profile Values' > Search for 'ORA_FND_ENABLE_GENERATIVE_AI_FEATURES'. Set 'Site' value to 'Yes' to enable AI features.",
+      "module": "Platform",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Search 'Manage Administrator Profile Values'",
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "client_relevant": false
+    },
+    {
+      "config_area": "Profile Option ORA_FND_REDWOOD_UI_ENABLED_FOR_FUNCTION",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "This profile option controls the Redwood UI enablement for specific functional areas. For 26B, several new module values (e.g., 'AP_INVOICES', 'HR_PERSON_MANAGEMENT') are available and need review for phased Redwood adoption.",
+      "action_required": "Navigator > Setup and Maintenance > Search 'Manage Administrator Profile Values' > Search for 'ORA_FND_REDWOOD_UI_ENABLED_FOR_FUNCTION'. Review and update specific module values to 'Y' or 'N' based on adoption strategy.",
+      "module": "Platform",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Search 'Manage Administrator Profile Values'",
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "client_relevant": false
+    },
+    {
+      "config_area": "AME Approval Rules - Payables Invoice",
+      "severity": "High",
+      "strategic_impact": "Medium",
+      "description": "With Generative AI invoice processing, new attributes or changes to existing attributes used in AME approval rules for Payables Invoices may require updates to ensure correct routing and approval flows.",
+      "action_required": "Navigator > Setup and Maintenance > Search 'Manage Approval Groups and Rules for Payables Invoices' > Review existing AME rulesets, especially those based on invoice line details or attachment information. Test all scenarios with AI-generated invoices.",
+      "module": "Financials - Payables",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Search 'Manage Approval Groups and Rules for Payables Invoices'",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/routing-incomplete-invoices.html",
+      "client_relevant": true,
+      "source_snippet": "Oracle Financials \u2014 Payables: Implementing Payables Invoice to Pay. Chapter: Routing Incomplete Invoices. Sections: Routing Rule Administration, Tasks, Rule Sets and Rules, Rule Co",
+      "citation_confidence": 0.52
+    },
+    {
+      "config_area": "Project Asset Capitalization Rules",
+      "severity": "High",
+      "strategic_impact": "Medium",
+      "description": "Enhancements to project asset capitalization provide more control over asset creation rules, necessitating a review of existing setup to leverage new capabilities and ensure accurate asset accounting.",
+      "action_required": "Navigator > Setup and Maintenance > Search 'Manage Project Standard Capitalization Rules' > Review and update rules to align with new granular controls and improved cost adjustment flows.",
+      "module": "Projects - Project Costing",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Search 'Manage Project Standard Capitalization Rules'",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/overview-of-project-financial-management-and-grants-management.html",
+      "client_relevant": true,
+      "source_snippet": "ation is shared across the Project Financial Management applications. Burdening Configure options used to calculate, group, and apply\nindirect costs to project expenditure items to",
+      "citation_confidence": 0.5
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/invoices",
+      "severity": "High",
+      "change_type": "Breaking",
+      "strategic_impact": "High",
+      "description": "The data type for the 'Amount' field within the invoice line payload has been changed from String to Number. This is a breaking change that will cause integration failures if not updated.",
+      "recommended_action": "Update all inbound integration payloads to reflect the new 'Number' data type for the 'Amount' field in invoice lines. Conduct comprehensive regression testing for all invoice creation and update integrations.",
+      "module": "Financials - Payables",
+      "affected_systems": [
+        "OIC - Create Invoice Flow",
+        "External ERP system (e.g., SAP, Salesforce)",
+        "Custom Invoice Upload Programs"
+      ],
+      "regression_risk": true,
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "client_relevant": true
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.04/payments",
+      "severity": "High",
+      "change_type": "Deprecated",
+      "strategic_impact": "High",
+      "description": "This API version for creating and managing payments has been deprecated. While it may continue to function for a limited time, it is highly recommended to migrate to the newer version to ensure future compatibility and access to new features.",
+      "recommended_action": "Identify all integrations using the deprecated /11.13.18.04/payments API. Re-engineer these integrations to use the /11.13.18.05/payments API, reviewing any payload changes or new capabilities. Test thoroughly.",
+      "module": "Financials - Cash Management",
+      "affected_systems": [
+        "OIC - Outbound Payment Status Flow",
+        "Custom Payment Processors",
+        "Bank Integration Services"
+      ],
+      "regression_risk": true,
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "client_relevant": true
+    },
+    {
+      "integration_name": "/hcmRestApi/resources/11.13.18.05/workforceStructures",
+      "severity": "Medium",
+      "change_type": "New",
+      "strategic_impact": "Medium",
+      "description": "A new REST API for managing workforce structures (e.g., organizations, jobs, positions) is introduced, providing enhanced capabilities compared to previous versions. This offers opportunities for more robust HR data synchronization.",
+      "recommended_action": "Evaluate the new API's capabilities. Consider migrating existing integrations from older HCM APIs or implementing new integrations to leverage the enhanced features for workforce structure management.",
+      "module": "HCM - Core HR",
+      "affected_systems": [
+        "OIC - HR Master Data Sync",
+        "External HR Systems",
+        "Talent Management Integrations"
+      ],
+      "regression_risk": false,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/overview-of-using-global-human-resources.html",
+      "client_relevant": true,
+      "source_snippet": "Oracle HCM \u2014 Global Human Resources: Using Global Human Resources. Chapter: Overview of Using Global Human Resources. Sections: Set Up Workforce Structures, Create and Maintain Per",
+      "citation_confidence": 0.6
+    },
+    {
+      "integration_name": "Supplier Profile FBDI (SupplierImportTemplate.xlsm)",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "strategic_impact": "Low",
+      "description": "The Supplier Profile FBDI template includes new fields to support additional supplier attributes and validations introduced with Redwood Supplier Management UI enhancements. Existing FBDI processes will need to accommodate these changes.",
+      "recommended_action": "Download the latest FBDI template for Supplier Import. Review any new columns or updated validation rules. Update existing FBDI automation scripts or manual processes to align with the new template structure to avoid import failures.",
+      "module": "Procurement - Supplier Management",
+      "affected_systems": [
+        "Custom Supplier Onboarding",
+        "Data Migration Tools"
+      ],
+      "regression_risk": true,
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "client_relevant": true
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Financials > Payables > AI Invoice Processing and 3-Way Match",
+      "priority": "P1",
+      "rationale": "The introduction of Generative AI for invoice processing directly impacts data extraction, validation, and matching logic. This is a critical financial process with high regression risk.",
+      "test_scope": "Comprehensive testing of end-to-end invoice processing from attachment to payment. Focus on various invoice formats, line types, tax calculations, and 2-way/3-way matching scenarios.",
+      "test_scenarios": [
+        "Accounts Payable Manager: Upload an invoice PDF with multiple lines and taxes via imaging. Verify AI extracts all fields accurately and creates a draft invoice.",
+        "Accounts Payable Specialist: Process an AI-generated invoice requiring 3-way match against a PO with quantity and price variances. Verify matching tolerance rules apply correctly.",
+        "Accounts Payable Manager: Verify financial distributions and GL accounts derived from an AI-processed invoice are correct and align with subledger accounting rules.",
+        "Accounts Payable Specialist: Create an invoice from an image where a PO match is required, but the PO has been closed. Verify error handling and resolution workflow."
+      ],
+      "estimated_cycles": 3,
+      "module": "Financials - Payables",
+      "linked_finding": "Financials - Payables",
+      "source_citation": "Inferred \u2014 verify against Oracle docs"
+    },
+    {
+      "area": "Procurement > Create Requisition > AI Recommendations and Approval Flow",
+      "priority": "P2",
+      "rationale": "AI-driven recommendations for requisition lines could influence purchasing behavior. Changes in change order management require validation of financial commitments.",
+      "test_scope": "Test requisition creation with and without AI recommendations. Validate approval flows for standard and change orders, ensuring budget checks and commitment updates are accurate.",
+      "test_scenarios": [
+        "Requester: Create a requisition for a common item. Verify AI provides relevant item and supplier recommendations and that the user can accept/reject them.",
+        "Purchasing Agent: Create a standard purchase order and then initiate a change order to modify item quantity. Verify the change order follows the correct approval path and updates the commitment correctly.",
+        "Requester: Create a requisition that triggers an out-of-budget warning. Verify the AI recommendation adjusts to this or provides alternative suggestions.",
+        "Purchasing Agent: Submit a change order that moves a PO into a new budget period. Verify period-end processes correctly reflect the revised commitment."
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement - Purchasing",
+      "linked_finding": "Procurement - Purchasing",
+      "source_citation": "Inferred \u2014 verify against Oracle docs"
+    },
+    {
+      "area": "HCM > Core HR > Person Management (Redwood UI)",
+      "priority": "P1",
+      "rationale": "Extensive Redwood enablement for Person Management and Workforce Structures impacts critical employee data maintenance and requires thorough UI/UX validation.",
+      "test_scope": "Full UAT for common HR scenarios using the new Redwood UI. Focus on data entry, edits, search, and navigation for employee records, assignments, and organization structures.",
+      "test_scenarios": [
+        "HR Administrator: Navigate to 'Person Management' (Redwood). Search for an employee, update their address and contact information. Verify changes are saved and displayed correctly.",
+        "HR Administrator: Navigate to 'Workforce Structures' (Redwood). Create a new department and assign an existing employee to it. Verify assignment changes are reflected.",
+        "Employee: Access 'My Information' (Redwood) to view their employment details. Verify all relevant data is displayed accurately.",
+        "HR Administrator: Perform a mass update (e.g. salary change) for a group of employees. Verify the Redwood interface accurately reflects changes after the batch process."
+      ],
+      "estimated_cycles": 3,
+      "module": "Human Capital Management - Core HR",
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "Inferred \u2014 verify against Oracle docs"
+    },
+    {
+      "area": "Financials > General Ledger > Journal Inquiry and Period Close",
+      "priority": "P2",
+      "rationale": "Redwood UI changes for GL Inquiry could affect financial reporting and period-end close data verification. It's crucial that all data is accessible and accurately presented.",
+      "test_scope": "Validate journal inquiry, drill-down capabilities, and reporting for period-end reconciliation using the new Redwood UI. Ensure subledger to GL reconciliation processes remain robust.",
+      "test_scenarios": [
+        "General Ledger Accountant: Navigate to 'Inquire on Journals' (Redwood). Filter journals by period and source. Drill down into specific journal lines to view subledger details.",
+        "General Ledger Accountant: Run a GL reconciliation report after period close. Verify the report data aligns with the balances displayed in the Redwood inquiry pages.",
+        "Financial Controller: Access the 'Account Reconciliation Dashboard' (Redwood). Verify the status and details of assigned reconciliations are correctly presented.",
+        "General Ledger Accountant: Reverse a journal entry. Verify the Redwood UI for Journal Inquiry accurately reflects the reversal and impact on account balances."
+      ],
+      "estimated_cycles": 2,
+      "module": "General Ledger",
+      "linked_finding": "General Ledger",
+      "source_citation": "Inferred \u2014 verify against Oracle docs"
+    },
+    {
+      "area": "Platform > REST API Integrations (Breaking Changes)",
+      "priority": "P1",
+      "rationale": "Breaking changes and deprecations in key REST APIs require immediate attention and comprehensive technical testing to prevent integration outages and data flow disruptions.",
+      "test_scope": "Full regression testing of all integrations consuming the impacted /invoices and /payments APIs. Test new /workforceStructures and /projectBillings APIs if implementing.",
+      "test_scenarios": [
+        "Integration Developer: Execute an OIC integration that creates a Payables Invoice via /fscmRestApi/resources/11.13.18.05/invoices. Verify the 'Amount' field (now Number) is correctly sent and processed.",
+        "Integration Developer: Execute an integration that calls the deprecated /fscmRestApi/resources/11.13.18.04/payments API. Verify the integration fails or logs a warning, then update and re-test with the /11.13.18.05 version.",
+        "Integration Developer: Test a new integration to create/update workforce structures using the /hcmRestApi/resources/11.13.18.05/workforceStructures API. Verify successful creation/update of HR data.",
+        "Integration Developer: Verify an existing integration that calls /fscmRestApi/resources/11.13.18.05/invoices handles potential new error codes or validation messages after the data type change."
+      ],
+      "estimated_cycles": 3,
+      "module": "Platform - REST APIs",
+      "linked_finding": "Platform - REST APIs",
+      "source_citation": "Inferred \u2014 verify against Oracle docs"
+    },
+    {
+      "area": "SCM > Order Management > Order Promising and Global Orchestration",
+      "priority": "P2",
+      "rationale": "New order promising and orchestration features directly impact customer delivery commitments and internal inventory planning. Any miscalculation can lead to service failures.",
+      "test_scope": "Validate various order types, fulfillment lines, and multi-leg shipping scenarios with the new order promising logic. Ensure accurate ATP/CTP calculations and shipment scheduling.",
+      "test_scenarios": [
+        "Order Entry Specialist: Create a sales order with multiple lines for different warehouses. Verify the ATP calculation and promised delivery dates are accurate.",
+        "Order Entry Specialist: Create a complex sales order that requires global orchestration (e.g., dropship from supplier). Verify the system accurately schedules and tracks the order stages.",
+        "Order Management Manager: Review order promising exception reports. Verify the new features accurately identify and flag potential delays.",
+        "Order Entry Specialist: Place an order for an item that has limited stock. Verify the system's order promising logic correctly allocates available inventory and provides a realistic delivery date."
+      ],
+      "estimated_cycles": 2,
+      "module": "SCM - Order Management",
+      "linked_finding": "SCM - Order Management",
+      "source_citation": "Inferred \u2014 verify against Oracle docs"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Enable and Configure Generative AI Features",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Evaluate the business benefits and risks of Generative AI for Invoice Processing and Procurement Recommendations. Update profile option 'ORA_FND_ENABLE_GENERATIVE_AI_FEATURES' to 'Yes' at site level. Configure specific AI settings within Payables and Purchasing modules. Develop user training materials for AI-assisted workflows.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Financials - Payables",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/complete-ingestion-steps.html",
+      "source_snippet": "Oracle HCM \u2014 Succession Planning: Implementing Talent Review and Succession Management. Chapter: Ingestion Steps for AI Apps Features. Sections: . These steps apply to all Oracle A",
+      "citation_confidence": 0.48
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Plan Redwood UI Adoption and Training",
+      "priority": "Immediate",
+      "category": "Training",
+      "description": "Review the full scope of Redwood UI enablement for Financials, HCM, and Procurement. Update profile option 'ORA_FND_REDWOOD_UI_ENABLED_FOR_FUNCTION' for specific modules based on adoption strategy. Develop and deliver targeted training sessions for impacted user groups (AP, HR, GL, Requisitioners) on the new navigation and user experience. Update user guides and SOPs.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/profile-options-for-redwood-user-experience-setup-for-payroll.html",
+      "source_snippet": "Oracle HCM \u2014 Payroll: Implementing Global Payroll. Chapter: Profile Options for Redwood User Experience Setup for Payroll. Sections: . Redwood is the new user experience in Oracle",
+      "citation_confidence": 0.64
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Update Breaking REST API Integrations",
+      "priority": "Immediate",
+      "category": "Integration",
+      "description": "Identify all integrations consuming the /fscmRestApi/resources/11.13.18.05/invoices API. Modify payloads to reflect the 'Amount' field data type change from String to Number. Perform comprehensive regression testing for all affected inbound invoice integrations.",
+      "owner_role": "Technical Architect",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Platform - REST APIs",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/how-payables-standard-invoice-import-data-is-processed.html",
+      "source_snippet": "Oracle Financials \u2014 Payables: Using Payables Invoice to Pay. Chapter: How Payables Standard Invoice Import Data Is Processed. Sections: Settings That Affect Import Payables Invoice",
+      "citation_confidence": 0.51
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Migrate Deprecated REST API Integrations",
+      "priority": "Immediate",
+      "category": "Integration",
+      "description": "Identify all integrations utilizing the deprecated /fscmRestApi/resources/11.13.18.04/payments API. Re-engineer these integrations to adopt the newer /11.13.18.05/payments API. Conduct thorough testing to ensure continuity of payment processing and status updates.",
+      "owner_role": "Integration Developer",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-003"
+      ],
+      "linked_finding": "Platform - REST APIs",
+      "source_citation": "Inferred \u2014 verify against Oracle docs"
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Review and Adjust AME Approval Rules",
+      "priority": "Short-Term",
+      "category": "Configuration",
+      "description": "Review existing AME approval rules for Payables Invoices. Identify any rules that rely on invoice line details or attachment information. Test the impact of AI-generated invoice data on these rules and adjust as necessary to ensure proper approval routing.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": false,
+      "dependencies": [
+        "RA-001"
+      ],
+      "linked_finding": "Impacted Configurations",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/routing-incomplete-invoices.html",
+      "source_snippet": "Oracle Financials \u2014 Payables: Implementing Payables Invoice to Pay. Chapter: Routing Incomplete Invoices. Sections: Routing Rule Administration, Tasks, Rule Sets and Rules, Rule Co",
+      "citation_confidence": 0.56
+    }
+  ],
+  "executive_summary": "Oracle Fusion Cloud 26B presents a high-risk release due to significant advancements in AI, pervasive Redwood UI modernization, and critical integration-breaking changes. The introduction of Generative AI for invoice processing and intelligent recommendations in Procurement will fundamentally alter financial and purchasing workflows, demanding extensive functional and user acceptance testing. Broad Redwood enablement for core Financials (GL, AP) and HCM (Person Management) requires comprehensive user training and UI validation to ensure business continuity and data accuracy. The breaking change in the Payables Invoices REST API and deprecation of an older Payments API mandate immediate technical action to prevent integration outages. Key actions include enabling and configuring AI features, planning for Redwood UI adoption and training, and rigorously testing all impacted integrations, especially those involving financial data. Given the high number of P1 regression areas, the go/no-go recommendation should prioritize successful completion of all critical integration updates and thorough user readiness for the new UI and AI features."
+}

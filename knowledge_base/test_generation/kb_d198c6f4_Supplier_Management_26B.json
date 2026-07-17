@@ -1,0 +1,118 @@
+{
+  "kb_id": "d198c6f4-2a72-40c4-8d8c-6ec619d48053",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-02T17:50:40.193957+00:00",
+  "source": "manual",
+  "oracle_version": "26B",
+  "confidence": 0.92,
+  "verified_by_human": true,
+  "expires_at": "2027-07-02T17:50:40.193443+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supplier Management",
+    "oracle_release": "26B",
+    "doc_type": "SIT",
+    "provider": "manual",
+    "model": "oracle-expert",
+    "source_filename": "",
+    "process_name": "Source-to-Pay"
+  },
+  "keywords": [
+    "supplier management",
+    "supplier",
+    "vendor",
+    "supplier registration",
+    "qualification",
+    "supplier portal",
+    "s2p"
+  ],
+  "summary": {
+    "test_cases_count": 2,
+    "elapsed_seconds": 0,
+    "provider": "manual"
+  },
+  "test_cases": [
+    {
+      "tc_id": "SUPP-001",
+      "tc_name": "Register New Supplier with Banking and Contact Details",
+      "test_type": "Positive",
+      "priority": "High",
+      "test_data": "Supplier: Omega Solutions, Type: Goods, Country: US, Tax ID: 12-3456789, Bank: Chase",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Log in as Supplier Administrator. Navigate to Procurement > Suppliers > Create Supplier",
+          "navigation_path": "Navigator > Procurement > Suppliers",
+          "expected_result": "Create Supplier page opens"
+        },
+        {
+          "step": 2,
+          "action": "Enter Supplier Name: Omega Solutions, Supplier Type: Goods, Country: US, Tax ID: 12-3456789",
+          "navigation_path": "Supplier header",
+          "expected_result": "Supplier header created"
+        },
+        {
+          "step": 3,
+          "action": "Add Address: 100 Main Street, Chicago IL 60601. Set Site Purpose: Purchasing and Payment",
+          "navigation_path": "Address and Sites",
+          "expected_result": "Site created \u2014 Purchasing and Payment purpose assigned"
+        },
+        {
+          "step": 4,
+          "action": "Add Bank Account: Chase Bank, Account: 1234567890, Routing: 021000021",
+          "navigation_path": "Bank Accounts",
+          "expected_result": "Bank account validated and saved"
+        },
+        {
+          "step": 5,
+          "action": "Add Primary Contact: John Smith, Email: jsmith@omega.com, Phone: 312-555-0100",
+          "navigation_path": "Contacts tab",
+          "expected_result": "Contact record created"
+        },
+        {
+          "step": 6,
+          "action": "Submit for approval. Procurement Manager approves",
+          "navigation_path": "Submit",
+          "expected_result": "Supplier Omega Solutions approved \u2014 Status: Active. Available for purchase orders"
+        }
+      ],
+      "expected_result": "Supplier Omega Solutions approved \u2014 Status: Active. Available for purchase orders",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Manage Leads > Collect & Manage Contact Details",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_id": "SUPP-002",
+      "tc_name": "Attempt to Create Duplicate Supplier",
+      "test_type": "Negative",
+      "priority": "High",
+      "test_data": "Supplier name: ABC Corp (already exists in system)",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate to Create Supplier. Enter Supplier Name: ABC Corp",
+          "navigation_path": "Create Supplier",
+          "expected_result": "System performs duplicate check"
+        },
+        {
+          "step": 2,
+          "action": "System alerts possible duplicate supplier found",
+          "navigation_path": "Duplicate warning",
+          "expected_result": "Warning displayed: 'ABC Corp already exists \u2014 review existing record before proceeding'"
+        },
+        {
+          "step": 3,
+          "action": "Verify duplicate check prevents creation of exact duplicate",
+          "navigation_path": "Create button",
+          "expected_result": "User prompted to confirm or cancel \u2014 prevents exact duplicates"
+        }
+      ],
+      "expected_result": "User prompted to confirm or cancel \u2014 prevents exact duplicates",
+      "taxonomy_l3": [
+        "Source to Pay > Sourcing > Manage Supplier Agreements > Create Supplier Agreement",
+        "Source to Pay > Sourcing > Manage Supplier Contracts > Create Supplier Contract"
+      ]
+    }
+  ]
+}

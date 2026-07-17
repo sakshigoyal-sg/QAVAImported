@@ -1,0 +1,93 @@
+{
+  "kb_id": "e30bde51",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-16T17:49:10.333916",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.75,
+  "verified_by_human": true,
+  "expires_at": "2026-10-14T17:49:10.333916",
+  "usage_count": 0,
+  "meta": {
+    "module": "Record to Report",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "groq",
+    "model": "llama-3.1-8b-instant",
+    "source_filename": "Record to Report — Bulk Coverage Gap Closure",
+    "process_name": "Record to Report — Coverage Gap Closure"
+  },
+  "keywords": [
+    "record to report",
+    "gap closure",
+    "taxonomy coverage"
+  ],
+  "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Record to Report.",
+  "requirements": {
+    "process_name": "Record to Report — Coverage Gap Closure",
+    "module": "Record to Report",
+    "release": "AUTO",
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "/financials/financialCloseAndReporting/financialCloseOrchestration/closeProcesses/processes/end_close_process"
+      }
+    ],
+    "business_processes": []
+  },
+  "test_cases": [
+    {
+      "tc_name": "Validate End Close Process Completion",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Financial Consolidation and Reporting setup",
+        "End Close Process configuration",
+        "User login with required access rights"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username Field",
+          "test_data": "valid username",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to End Close Process page",
+          "navigation_path": "Financials > Financial Close and Reporting > Financial Close Orchestration > End Close Process",
+          "ui_element": "End Close Process Tile",
+          "test_data": "",
+          "expected_result": "End Close Process listing page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select and complete the End Close Process",
+          "navigation_path": "/financials/financialCloseAndReporting/financialCloseOrchestration/closeProcesses/processes/end_close_process",
+          "ui_element": "Complete Button",
+          "test_data": "",
+          "expected_result": "End Close Process completed successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify End Close process completion status",
+          "navigation_path": "/financials/financialCloseAndReporting/financialCloseOrchestration/closeProcesses/processes,end_close_process",
+          "ui_element": "Completed Status",
+          "test_data": "",
+          "expected_result": "End Close process completed status should be 'Completed'"
+        }
+      ],
+      "expected_final_outcome": "Verify End Close Process is successfully completed",
+      "tc_id": "GAP-e30b-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "source": "l3_gap_closure",
+      "l2_process": "/financials/financialCloseAndReporting/financialCloseOrchestration/closeProcesses/processes/end_close_process",
+      "taxonomy_l3": [
+        "Record to Report > /financials/financialCloseAndReporting/financialCloseOrchestration/closeProcesses/processes/end_close_process"
+      ]
+    }
+  ]
+}

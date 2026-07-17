@@ -1,0 +1,186 @@
+{
+  "kb_id": "550c8ee8-fc72-4d9f-984e-3b6df59437db",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:18:18.703373+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:18:18.703388+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Target to Lead",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Target to Lead \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "define",
+    "l3_gap_closure",
+    "leads",
+    "loyalty",
+    "manage",
+    "marketing",
+    "promotions",
+    "strategy",
+    "target to lead",
+    "trade"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure",
+    "module": "Target to Lead",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Marketing > Manage Leads > Manage Lead Scored"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Marketing > Manage Trade Promotions > Establish Promotions"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Marketing > Manage Trade Promotions > Define Trade Promotion Campaigns"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Marketing > Manage Trade Promotions > Execute Trade Promotion Campaigns"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Marketing > Manage Trade Promotions > Authorize Payments and Create Claims"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Marketing > Manage Trade Promotions > Process Claims for Payment"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Marketing > Manage Trade Promotions > Record Promotion Liability Entries"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Marketing > Define Loyalty Strategy > Define Loyalty Objectives"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Marketing > Define Loyalty Strategy > Establish Loyalty Plans"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Marketing > Define Loyalty Strategy > Define Loyalty Partnership Strategy"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Loyalty Partnership Strategy",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User with Marketing Manager role is provisioned and assigned to the Marketing security profile",
+        "At least one Loyalty Program is already defined and active in the system",
+        "Partner organization (Acme Corp) is created as a Business Partner in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log into Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: marketing_mgr, Password: *****",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Loyalty Partnership Strategy page",
+          "navigation_path": "Navigator > Marketing > Loyalty Management > Define Loyalty Strategy > Define Loyalty Partnership Strategy",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Loyalty Partnership Strategy landing page is displayed with a list of existing partnership strategies"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to start a new partnership strategy",
+          "navigation_path": "Navigator > Marketing > Loyalty Management > Define Loyalty Strategy > Define Loyalty Partnership Strategy",
+          "ui_element": "Create button (icon with plus sign)",
+          "test_data": "",
+          "expected_result": "A new \u2018Create Loyalty Partnership Strategy\u2019 form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the Partner Name",
+          "navigation_path": "Create Loyalty Partnership Strategy Form",
+          "ui_element": "Partner Name field",
+          "test_data": "Acme Corp",
+          "expected_result": "Partner Name is entered and accepted"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the Loyalty Program to associate with the partner",
+          "navigation_path": "Create Loyalty Partnership Strategy Form",
+          "ui_element": "Loyalty Program lookup field",
+          "test_data": "Gold Loyalty",
+          "expected_result": "Gold Loyalty program is selected and displayed in the field"
+        },
+        {
+          "step_no": 6,
+          "action": "Choose the Partnership Type",
+          "navigation_path": "Create Loyalty Partnership Strategy Form",
+          "ui_element": "Partnership Type dropdown",
+          "test_data": "Co\u2011Branded",
+          "expected_result": "Co\u2011Branded is selected"
+        },
+        {
+          "step_no": 7,
+          "action": "Set the Effective Date to today\u2019s date",
+          "navigation_path": "Create Loyalty Partnership Strategy Form",
+          "ui_element": "Effective Date calendar picker",
+          "test_data": "2026-07-15",
+          "expected_result": "Effective Date is populated with the selected date"
+        },
+        {
+          "step_no": 8,
+          "action": "Save the new partnership strategy",
+          "navigation_path": "Create Loyalty Partnership Strategy Form",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "The system validates the input, saves the record, and returns to the Loyalty Partnership Strategy list page"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify that the newly created partnership appears in the list with Status = Active",
+          "navigation_path": "Navigator > Marketing > Loyalty Management > Define Loyalty Strategy > Define Loyalty Partnership Strategy",
+          "ui_element": "Partnership Strategy list grid",
+          "test_data": "",
+          "expected_result": "A row with Partner Name = Acme Corp, Loyalty Program = Gold Loyalty, Partnership Type = Co\u2011Branded, Effective Date = 2026-07-15, Status = Active is displayed"
+        }
+      ],
+      "expected_final_outcome": "Loyalty Partnership Strategy is successfully created and visible in the list with correct details and an Active status",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Marketing > Define Loyalty Strategy > Define Loyalty Partnership Strategy",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Define Loyalty Strategy > Define Loyalty Partnership Strategy"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

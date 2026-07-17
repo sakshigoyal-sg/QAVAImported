@@ -1,0 +1,74 @@
+{
+  "kb_id": "594aad22",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:47:00.386001+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Digital Customer Service",
+    "area": "service",
+    "feature_count": 3,
+    "module_count": 2
+  },
+  "summary": "Digital Customer Service 25D What's New: 3 features across 2 modules. 3 require opt-in/setup.",
+  "keywords": [
+    "Digital Customer Service",
+    "CX",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Digital Customer Service",
+    "Omnichannel Framework"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Digital Customer Service",
+      "module": "Digital Customer Service",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Digital Customer Service.",
+      "affected_features": [
+        "Navigational Sidebar on DCS Portal",
+        "Personalized Visual Navigator on DCS Portal"
+      ],
+      "key_changes": [
+        "Navigational Sidebar on DCS Portal",
+        "Personalized Visual Navigator on DCS Portal"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Omnichannel Framework",
+      "module": "Omnichannel Framework",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Omnichannel Framework.",
+      "affected_features": [
+        "Smart Text suggestions for chat based on categories"
+      ],
+      "key_changes": [
+        "Smart Text suggestions for chat based on categories"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Digital Customer Service",
+    "Omnichannel Framework"
+  ],
+  "recommended_actions": [
+    "Review Digital Customer Service changes and run regression tests.",
+    "Review Omnichannel Framework changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Digital Customer Service 25D delivers 3 new features and enhancements across 2 functional areas. Features requiring opt-in or setup: 3.",
+  "ai_capabilities": []
+}

@@ -1,0 +1,33 @@
+{
+  "kb_id": "c3c74acf-52d6-4d1a-aab1-6b5e9e23c938",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:35.509384+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:35.509384+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oaprc",
+    "guide_title": "Using Procurement",
+    "chapter_title": "Overview of Suppliers",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/overview-of-suppliers.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oaprc",
+    "oracle_docs",
+    "procurement"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Using Procurement. Chapter: Overview of Suppliers. Sections: . Supplier Administrators use the Suppliers\nWork Area Overview page to perform day-to-day supplier maintenance\nand administration activities. The overview page provides the Supplier Administrator\nwith the supplier information needed to carry out tasks ranging from\nroutine maintenance, to event driven administrative responsibilities.\nIn addition, the overview page contains reports that highlight supplier\nissues requiring attention and provides easy access to maintain and\nupdate supplier records. From the overview page, the Supplier Administrator\ncan quickly get in touch with a contact for a supplier reported to\nrequire communication by accessing the Actions menu. The Suppliers Work Area Overview page contains the\nfollowing reports: Incomplete Suppliers: Lists suppliers\ncreated in the past 30, 60 or 90 days with no active addresses or\ncontacts. An active address is required to procure from a supplier.\nThe Supplier Administrator should take action to complete required\nsupplier setup for this list so that each supplier is transaction\nready. This report also helps identify suppliers that must be set\nto inactivate, if the buying organization has decided not to do business\nwith the supplier. Expired and Expiring Business Classifications:\nLists suppliers for whom one or more business classification certificates\nare about to expire or have expired. This report helps the Supplier\nAdministrator keep supplier records that are in risk of losing their\ndiversity status (which could impact the supplier relationship) current\nand accurate. Suppliers Pending Review: Identifies\nsuppliers needing additional internal review to make them transaction\nready. The Review Type attribute indicates whether the supplier requires\nadditional review. The predefined default for Review Type is Registration,\nto identify suppliers created through Registration. A supplier may\nregister with minimal details and to make them transaction ready.\nIt may be required to provide more complete information including\nAddresses, Contacts, Bank Accounts, Tax Registration details and so\non. The Supplier Administrator can manually set the Review Type to\nanother selected value to ensure that the supplier is marked for additional\nreview and is included in this report. Contact Change Requests Pending Approval: This report lists all contact change requests pending approval for both active and inactive suppliers. The report helps the Supplier Administrator identify the approval queue for contact change requests requiring review by the buying organization. This report is displayed only if Oracle Supplier Portal is implemented.",
+  "chapter_title": "Overview of Suppliers",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/overview-of-suppliers.html",
+  "guide_title": "Using Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

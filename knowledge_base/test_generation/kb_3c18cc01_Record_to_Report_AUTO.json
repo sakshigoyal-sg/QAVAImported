@@ -1,0 +1,169 @@
+{
+  "kb_id": "3c18cc01-e89e-4f65-9396-aca4ba2aa8c0",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:14:24.881548+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:14:24.881576+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Record to Report",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Record to Report \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Record to Report \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "accounting",
+    "auto",
+    "close",
+    "consolidation",
+    "control",
+    "financial",
+    "l3_gap_closure",
+    "record to report",
+    "reporting"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Record to Report \u2014 Coverage Gap Closure",
+    "module": "Record to Report",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Financial Control > Close Accounting Period > Manage Corporate Close Process"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Financial Control > Close Accounting Period > Revalue Account Balances"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Financial Control > Close Accounting Period > Translate Multiple Currency Balances"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Financial Control > Close Accounting Period > Reconcile Accounts"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Financial Control > Close Accounting Period > Close Ledgers"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Financial Control > Close Accounting Period > Archive and Purge Ledger Information"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Financial Control > Close Accounting Period > Reconciliation Compliance"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Financial Consolidation and Reporting > Financial Close Orchestration > Prepare Close Tasks"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Financial Consolidation and Reporting > Financial Close Orchestration > Publish Close Process"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Financial Consolidation and Reporting > Financial Close Orchestration > Monitor Close Process"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Close Accounting Period - Reconciliation Compliance Pass",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned the Finance Manager role with access to Financial Close Manager",
+        "Accounting period FY2025 Q4 is open and all journal entries for the period have been posted",
+        "No pending approvals or unposted transactions exist for FY2025 Q4",
+        "Oracle Fusion Cloud environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "valid_user / valid_password",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator visible."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Reconciliation Compliance work area.",
+          "navigation_path": "Navigator > Financial Close Manager > Close Accounting Period > Reconciliation Compliance",
+          "ui_element": "Reconciliation Compliance link",
+          "test_data": "-",
+          "expected_result": "Reconciliation Compliance page is displayed showing the list of open accounting periods."
+        },
+        {
+          "step_no": 3,
+          "action": "Select the accounting period to close.",
+          "navigation_path": "Reconciliation Compliance page",
+          "ui_element": "Period dropdown list",
+          "test_data": "FY2025 Q4",
+          "expected_result": "The period FY2025 Q4 is selected and its details are populated on the screen."
+        },
+        {
+          "step_no": 4,
+          "action": "Initiate the compliance check for the selected period.",
+          "navigation_path": "Reconciliation Compliance page",
+          "ui_element": "Run Compliance Check button",
+          "test_data": "-",
+          "expected_result": "A job is submitted; status indicator changes to 'Running' and a progress bar appears."
+        },
+        {
+          "step_no": 5,
+          "action": "Wait for the compliance check to complete and review the results.",
+          "navigation_path": "Reconciliation Compliance page > Results tab",
+          "ui_element": "Results grid (Rule, Status, Comment columns)",
+          "test_data": "-",
+          "expected_result": "All compliance rules show Status = 'Pass' and no rows contain violations or comments."
+        },
+        {
+          "step_no": 6,
+          "action": "Approve the reconciliation to close the period.",
+          "navigation_path": "Reconciliation Compliance page",
+          "ui_element": "Approve button",
+          "test_data": "-",
+          "expected_result": "A confirmation dialog appears; after confirming, the period status updates to 'Closed \u2013 Reconciled'."
+        },
+        {
+          "step_no": 7,
+          "action": "Sign out of the application.",
+          "navigation_path": "User Icon (top right) > Sign Out",
+          "ui_element": "Sign Out link",
+          "test_data": "-",
+          "expected_result": "User is logged out and the login page is displayed."
+        }
+      ],
+      "expected_final_outcome": "Accounting period FY2025 Q4 is successfully closed with reconciliation compliance passed; no compliance exceptions remain, and the period status is 'Closed \u2013 Reconciled'.",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Financial Control > Close Accounting Period > Reconciliation Compliance",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Close Accounting Period > Reconciliation Compliance"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "[25D] Payment Processing — Partial Amounts and Upper Limits in Netting Settlements": {
+    "tc_name": "[25D] Payment Processing — Partial Amounts and Upper Limits in Netting Settlements",
+    "module": "Payment Processing",
+    "release": "26B",
+    "scenario_type": "boundary",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Boundary values for Partial Amounts and Upper Limits in Netting Settlements are documented from Oracle 26B specification",
+      "A test record or environment is available for boundary testing"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Login successful; home page loads"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Navigator > Payment Processing",
+        "navigation": "Navigator > Payment Processing",
+        "expected_result": "Payment Processing page opens"
+      },
+      {
+        "step_no": 3,
+        "action": "Open the record form to test boundary conditions for Partial Amounts and Upper Limits in Netting Settlements",
+        "navigation": "Navigator > Payment Processing",
+        "expected_result": "Record form is open"
+      },
+      {
+        "step_no": 4,
+        "action": "Test with MINIMUM boundary value (e.g., 0, 1, empty string at minimum length)",
+        "navigation": "Navigator > Payment Processing",
+        "expected_result": "System either accepts the minimum value or shows an appropriate message"
+      },
+      {
+        "step_no": 5,
+        "action": "Test with MAXIMUM boundary value (e.g., 999999999, maximum character length)",
+        "navigation": "Navigator > Payment Processing",
+        "expected_result": "System either accepts the maximum value or shows a limit-exceeded message"
+      },
+      {
+        "step_no": 6,
+        "action": "Test with a value exactly at the boundary limit",
+        "navigation": "Navigator > Payment Processing",
+        "expected_result": "System handles the boundary value correctly per Oracle Fusion 26B specification"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Partial Amounts and Upper Limits in Netting Settlements behavior at each boundary point and document results",
+        "navigation": "Navigator > Payment Processing",
+        "expected_result": "All boundary conditions are handled correctly; no system errors or unexpected behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026",
+      "Boundary Type": "Min/Max",
+      "Test Note": "Test at exact boundary limits for Partial Amounts and Upper Limits in Netting Settlements"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Partial Amounts and Upper Limits in Netting Settlements' boundary condition in Payment Processing as per specification."
+  },
+  "[26A] Payment Processing — Cross-Currency Settlements in Netting": {
+    "tc_name": "[26A] Payment Processing — Cross-Currency Settlements in Netting",
+    "module": "Payment Processing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Cross-Currency Settlements in Netting are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Payment Processing",
+        "navigation": "Navigator > Payment Processing",
+        "expected_result": "The Payment Processing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Cross-Currency Settlements in Netting",
+        "navigation": "Navigator > Payment Processing",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Cross-Currency Settlements in Netting process/flow",
+        "navigation": "Navigator > Payment Processing",
+        "expected_result": "The Cross-Currency Settlements in Netting process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Payment Processing",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Payment Processing",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Payment Processing > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Cross-Currency Settlements in Netting output and downstream data",
+        "navigation": "Navigator > Payment Processing",
+        "expected_result": "The Cross-Currency Settlements in Netting has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Cross-Currency Settlements in Netting' workflow in Payment Processing as per specification."
+  },
+  "[26C] Payment Processing — Split Installments Based on Payment Threshold Amount for Japan Supplier Payments": {
+    "tc_name": "[26C] Payment Processing — Split Installments Based on Payment Threshold Amount for Japan Supplier Payments",
+    "module": "Payment Processing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Split Installments Based on Payment Threshold Amount for Japan Supplier Payments are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Payment Processing",
+        "navigation": "Navigator > Payment Processing",
+        "expected_result": "The Payment Processing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Split Installments Based on Payment Threshold Amount for Japan Supplier Payments",
+        "navigation": "Navigator > Payment Processing",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Split Installments Based on Payment Threshold Amount for Japan Supplier Payments process/flow",
+        "navigation": "Navigator > Payment Processing",
+        "expected_result": "The Split Installments Based on Payment Threshold Amount for Japan Supplier Payments process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Payment Processing",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Payment Processing",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Payment Processing > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Split Installments Based on Payment Threshold Amount for Japan Supplier Payments output and downstream data",
+        "navigation": "Navigator > Payment Processing",
+        "expected_result": "The Split Installments Based on Payment Threshold Amount for Japan Supplier Payments has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Split Installments Based on Payment Threshold Amount for Japan Supplier Payments' workflow in Payment Processing as per specification."
+  }
+}

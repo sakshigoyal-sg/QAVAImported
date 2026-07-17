@@ -1,0 +1,236 @@
+{
+  "kb_id": "fe864938-46b2-4798-99f4-3f6f76065e23",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:28:59.122233+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:28:59.122247+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Lifecycle Management",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Product Lifecycle Management \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Product Lifecycle Management \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "administer",
+    "auto",
+    "l3_gap_closure",
+    "manage",
+    "management",
+    "product",
+    "product lifecycle management"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Product Lifecycle Management \u2014 Coverage Gap Closure",
+    "module": "Product Lifecycle Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Product Management > Manage Product Portfolio > Manage Product Portfolio Strategy"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Product Management > Manage Product Portfolio > Manage Product Portfolio"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Product Management > Administer Product Master Data > Manage Master Data"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Product Management > Administer Product Master Data > Manage Reference Data"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Product Management > Administer Product Master Data > Manage Product Data Tools"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Product Management > Manage Product Innovation > Manage Product Ideas"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Product Management > Manage Product Innovation > Manage Product Requirements"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Product Management > Manage Product Development > Manage Development Items"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Product Management > Manage Product Development > Manage Third Party Collaboration"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Product Management > Manage Product Development > Manage Product Documents & Designs"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Update Product Description in Manage Master Data",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is logged out of Oracle Fusion Cloud",
+        "User has the 'Product Management Super User' role assigned",
+        "Product with Product Number 100001 exists in the Master Data repository"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: PLMUser, Password: ******",
+          "expected_result": "User is authenticated and redirected to the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Master Data page",
+          "navigation_path": "Navigator > Product Management > Product Management > Manage Master Data",
+          "ui_element": "Navigator menu, Manage Master Data link",
+          "test_data": "N/A",
+          "expected_result": "Manage Master Data page is displayed with the Search panel visible"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the target product",
+          "navigation_path": "Manage Master Data > Search Panel",
+          "ui_element": "Product Number field, Search button",
+          "test_data": "Product Number: 100001",
+          "expected_result": "Product record 100001 appears in the Results list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the product record for editing",
+          "navigation_path": "Manage Master Data > Results List",
+          "ui_element": "Product Number link (100001)",
+          "test_data": "Click on product number 100001",
+          "expected_result": "Product Details page opens in edit mode"
+        },
+        {
+          "step_no": 5,
+          "action": "Modify the product description",
+          "navigation_path": "Product Details > General Information",
+          "ui_element": "Description field",
+          "test_data": "Updated product description for test case",
+          "expected_result": "Description field displays the entered text"
+        },
+        {
+          "step_no": 6,
+          "action": "Save the changes",
+          "navigation_path": "Product Details > Page Header",
+          "ui_element": "Save button",
+          "test_data": "N/A",
+          "expected_result": "Success toast message 'Successfully Saved' appears and the page refreshes"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify that the description was updated",
+          "navigation_path": "Navigator > Product Management > Product Management > Manage Master Data > Search Panel",
+          "ui_element": "Product Number field, Search button",
+          "test_data": "Product Number: 100001",
+          "expected_result": "Search result shows product 100001 with the updated description"
+        }
+      ],
+      "expected_final_outcome": "Product Master Data is successfully updated with the new description and the change persists across subsequent searches",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Product Management > Administer Product Master Data > Manage Master Data",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Administer Product Master Data > Manage Master Data"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Submit Product Introduction for New Product",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Product Manager' role assigned",
+        "Product master record for SKU 'TEST-001' is already created and active",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: product_manager_user; Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Product Introduction page",
+          "navigation_path": "Navigator > Product Management > Product Commercialization > Manage Product Introduction",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Manage Product Introduction' landing page is displayed with the list of existing introductions"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new product introduction",
+          "navigation_path": "Navigator > Product Management > Product Commercialization > Manage Product Introduction",
+          "ui_element": "Create button (icon) on the header toolbar",
+          "test_data": "",
+          "expected_result": "The 'Create Product Introduction' form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required product introduction details",
+          "navigation_path": "Navigator > Product Management > Product Commercialization > Manage Product Introduction > Create Product Introduction",
+          "ui_element": "Product Name field, Product SKU field, Introduction Date field, Commercialization Phase drop\u2011down, Description textarea",
+          "test_data": "Product Name: Test Product Alpha; Product SKU: TEST-001; Introduction Date: 2024-09-01; Commercialization Phase: Market Introduction; Description: Initial launch for testing",
+          "expected_result": "All entered values are accepted; mandatory field validations pass"
+        },
+        {
+          "step_no": 5,
+          "action": "Save and submit the product introduction",
+          "navigation_path": "Navigator > Product Management > Product Commercialization > Manage Product Introduction > Create Product Introduction",
+          "ui_element": "Save and Submit button on the page footer",
+          "test_data": "",
+          "expected_result": "The system processes the submission, displays a confirmation message 'Product Introduction created successfully', and returns to the Manage Product Introduction list view"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the new product introduction appears with correct status",
+          "navigation_path": "Navigator > Product Management > Product Commercialization > Manage Product Introduction",
+          "ui_element": "Search bar, Result grid columns (Product Name, SKU, Status)",
+          "test_data": "Search: TEST-001",
+          "expected_result": "The newly created record 'Test Product Alpha' is listed with Status = 'Submitted' and matches the entered data"
+        }
+      ],
+      "expected_final_outcome": "Product introduction for SKU TEST-001 is successfully created, submitted, and visible in the Manage Product Introduction list with proper status and details",
+      "tc_id": "GAP-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "l2_process": "Product Management > Manage Product Commercialization > Manage Product Introduction",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Commercialization > Manage Product Introduction"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "5cfa632f-8602-423f-a176-48663fd27abb",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:45:04.565077+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:45:04.565077+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faupm",
+    "guide_title": "Using Performance Management",
+    "chapter_title": "View Standard Performance Documents",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/view-standard-performance-documents.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faupm",
+    "hcm",
+    "oracle_docs",
+    "performance management"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Using Performance Management. Chapter: View Standard Performance Documents. Sections: . Depending on your role, you can view standard performance documents in different ways. If you're an employee, go to Me > Career and Performance > Performance . Select the review period for which the performance documents exist. The documents appear under the Performance Documents section. If you're a manager, to view your team\u2019s standard performance documents, go to the Goals and Performance Overview page under My Team . You can see the performance documents listed under each of your reports for the current review period. When you want to evaluate performance documents, use the manager Evaluate Performance page. You will see performance documents for which you are the performance document manager for the current review period. If you're an HR specialist, you can access standard performance documents using the HR administration task, Performance Documents , under My Client Groups > Performance . If you're a nonassigned manager of the employee, you can view the standard performance documents region and standard performance documents if you have the Manage Performance Document Data privilege. Standard performance documents are read-only if you're not the performance document manager.",
+  "chapter_title": "View Standard Performance Documents",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/view-standard-performance-documents.html",
+  "guide_title": "Using Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

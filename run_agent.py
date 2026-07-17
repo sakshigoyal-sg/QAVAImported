@@ -6,6 +6,8 @@ ingests Oracle Fusion / OIC knowledge, and self-improves via training.
 Usage:
   python run_agent.py                                # one-shot run
   python run_agent.py --schedule 30                  # run every 30 minutes
+  python run_agent.py --manager                      # one-shot run using ManagerAgent (orchestrated sub-agents)
+  python run_agent.py --manager --schedule 30        # ManagerAgent on a recurring schedule
   python run_agent.py --ingest-url <url>             # ingest a URL then exit
   python run_agent.py --ingest-text                  # ingest pasted text (stdin) then exit
   python run_agent.py --ingest-file <path>           # ingest a file (PDF/Excel/Word/video)
@@ -53,7 +55,7 @@ _DEFAULT_MODELS = {
     "groq":       "llama-3.3-70b-versatile",
     "openrouter": "meta-llama/llama-3.3-70b-instruct:free",
     "openai":     "gpt-4o",
-    "cerebras":   "llama-3.3-70b",
+    "cerebras":   "gpt-oss-120b",
     "togetherai": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
 }
 
@@ -125,6 +127,23 @@ def _build_agent(cfg: dict, provider=None, api_key=None, model=None):
     )
 
 
+def _build_manager_agent(cfg: dict, provider=None, api_key=None, model=None):
+    """Build a ManagerAgent from the loaded config (mirrors _build_agent)."""
+    from agent.manager_agent import ManagerAgent
+    p = provider or cfg["provider"]
+    k = api_key or cfg["api_key"]
+    m = model or cfg["model"] or _DEFAULT_MODELS.get(p, "claude-opus-4-6")
+    return ManagerAgent(
+        portal_url=cfg["portal_url"],
+        portal_email=cfg["portal_email"],
+        portal_password=cfg["portal_password"],
+        api_key=k,
+        model=m,
+        provider=p,
+        memory_dir=cfg["memory_dir"],
+    )
+
+
 def _cascade_providers(cfg: dict) -> list:
     """Return list of (provider, api_key, model) for available providers in priority order."""
     result = []
@@ -186,6 +205,33 @@ async def cmd_run_once(cfg: dict):
         print("Agent Report:")
         print("-" * 60)
         print(result["final_message"])
+
+
+async def cmd_run_manager_once(cfg: dict):
+    """Run one monitoring cycle using the ManagerAgent (orchestrated sub-agents)."""
+    logger.info("=== Oracle Agent: Manager Mode — Single Run ===")
+    manager = _build_manager_agent(cfg)
+    result = await manager.run_once()
+
+    print("\n" + "=" * 60)
+    print("ManagerAgent Run Complete")
+    print("=" * 60)
+    print(f"  Status       : {result.get('status')}")
+    print(f"  Elapsed      : {result.get('elapsed_seconds', 0)}s")
+    print()
+    print("Sub-agent Summary:")
+    print("-" * 60)
+    for agent_name, summary in result.get("agents", {}).items():
+        print(
+            f"  {agent_name:<12} status={summary.get('status'):<15} "
+            f"iterations={summary.get('iterations', 0):>2}  "
+            f"tool_calls={summary.get('tool_calls_made', 0):>2}"
+        )
+    print()
+    if result.get("report"):
+        print("Insights Report:")
+        print("-" * 60)
+        print(result["report"])
 
 
 async def cmd_schedule(cfg: dict, interval_minutes: int):
@@ -515,6 +561,8 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=__doc__,
     )
+    parser.add_argument("--manager", action="store_true",
+                        help="Use ManagerAgent (orchestrated sub-agents)")
     parser.add_argument("--schedule", type=int, metavar="MINUTES",
                         help="Run on a recurring schedule every N minutes")
     parser.add_argument("--ingest-url", metavar="URL",
@@ -549,6 +597,16 @@ def main():
     args = parser.parse_args()
 
     cfg = _get_config()
+
+    # ── ManagerAgent dispatch (checked before all other commands) ─────────────
+    if args.manager:
+        if args.schedule:
+            logger.info("=== Oracle Agent: Manager Mode — Scheduled (%d min) ===", args.schedule)
+            manager = _build_manager_agent(cfg)
+            asyncio.run(manager.run_scheduled(interval_minutes=args.schedule))
+        else:
+            asyncio.run(cmd_run_manager_once(cfg))
+        return
 
     if args.report:
         asyncio.run(cmd_report(cfg))

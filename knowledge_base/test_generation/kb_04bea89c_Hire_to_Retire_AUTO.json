@@ -1,0 +1,246 @@
+{
+  "kb_id": "04bea89c-c009-4bad-b3cf-87eb35111a2b",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:31:28.539531+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:31:28.539569+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "benefits",
+    "hire to retire",
+    "l3_gap_closure",
+    "lifecycle",
+    "manage",
+    "rewards",
+    "total",
+    "wellness"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Rewards Lifecycle > Manage Total Compensation > View Total Compensation Statements"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage Dependent Certification with Suspension"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage Dependent/Participation Certification W/O Suspension"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage Participant Enrollment Certification (EOI)"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Drop Dependent with Certification"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage DOR Approval"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Employee Wellness Activities"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Wellness Competitions"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Corporate Wellness Goals"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Personal Wellness Goals"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Validate Dependent Participation Certification without Suspension",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "HR manager user account with appropriate role (HR Benefits Manager) is active",
+        "Employee (John Doe) has active benefits enrollment and at least one dependent attached",
+        "Dependent record for Jane Doe (spouse) is marked as eligible for participation"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hr_manager@example.com; Password: ********",
+          "expected_result": "User is authenticated and the Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Benefits Certification",
+          "navigation_path": "Navigator > Rewards > Benefits Management > Manage Benefits Certification",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "Manage Benefits Certification landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the employee record",
+          "navigation_path": "Manage Benefits Certification > Search",
+          "ui_element": "Search field, Search button",
+          "test_data": "Employee Name: John Doe; Employee ID: 123456",
+          "expected_result": "Employee record appears in the result list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the employee's Benefits Certification worklet",
+          "navigation_path": "Search Results > Click on Employee Name",
+          "ui_element": "Employee Link",
+          "test_data": "",
+          "expected_result": "Benefits Certification worklet opens showing tabs for Dependent Certification"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the Dependent Certification tab",
+          "navigation_path": "Benefits Certification Worklet > Dependent Certification Tab",
+          "ui_element": "Tab label \"Dependent Certification\"",
+          "test_data": "",
+          "expected_result": "List of dependents with certification status is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Choose the dependent (Jane Doe) and click \"Certify Without Suspension\"",
+          "navigation_path": "Dependent List > Row for Jane Doe > Actions menu > Certify Without Suspension",
+          "ui_element": "Actions dropdown, Certify Without Suspension option",
+          "test_data": "",
+          "expected_result": "Certification dialog appears with pre\u2011filled dependent details"
+        },
+        {
+          "step_no": 7,
+          "action": "Confirm certification",
+          "navigation_path": "Certification Dialog > Confirm button",
+          "ui_element": "Confirm button",
+          "test_data": "",
+          "expected_result": "Dependent certification is processed and status changes to \"Certified\" without any suspension flag"
+        },
+        {
+          "step_no": 8,
+          "action": "Save and submit the Benefits Certification worklet",
+          "navigation_path": "Benefits Certification Worklet > Save & Submit button",
+          "ui_element": "Save & Submit button",
+          "test_data": "",
+          "expected_result": "Worklet is submitted successfully and a confirmation message \"Benefits Certification submitted\" is displayed"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the certification status in the audit trail",
+          "navigation_path": "Navigator > Rewards > Benefits Management > Certification Audit > Search",
+          "ui_element": "Audit search fields, Result grid",
+          "test_data": "Employee ID: 123456; Dependent Name: Jane Doe",
+          "expected_result": "Audit record shows certification action with status \"Certified\" and no suspension applied"
+        }
+      ],
+      "expected_final_outcome": "Dependent Jane Doe is certified for benefits participation without any suspension, and the certification is recorded correctly in the audit trail",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Rewards Lifecycle > Manage Benefits Certification > Manage Dependent/Participation Certification W/O Suspension",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Certification > Manage Dependent/Participation Certification W/O Suspension"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Benefits Billing Record for Active Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "HR user with 'Benefits Administrator' role logged out",
+        "Active employee record exists with eligible benefit plans",
+        "Benefit plan is configured for billing in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid user credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Login screen \u2013 Username, Password fields, Sign In button",
+          "test_data": "username: hr_admin, password: ******",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Benefits Billing page",
+          "navigation_path": "Navigator > Workforce Management > Benefits > Manage Benefits Billing",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Benefits Billing page is displayed with search toolbar"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new billing record",
+          "navigation_path": "Navigator > Workforce Management > Benefits > Manage Benefits Billing",
+          "ui_element": "Create button (green plus icon)",
+          "test_data": "",
+          "expected_result": "New Benefits Billing entry form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required billing details and save",
+          "navigation_path": "Navigator > Workforce Management > Benefits > Manage Benefits Billing > Create Benefits Billing",
+          "ui_element": "Form fields: Employee, Benefit Plan, Billing Period, Amount, Billing Frequency; Save button",
+          "test_data": "Employee: 001234 (John Doe), Benefit Plan: Health Premium, Billing Period: 2024-07, Amount: 150.00, Billing Frequency: Monthly",
+          "expected_result": "Form validates and the new record is saved; a confirmation toast 'Benefits Billing created successfully' appears"
+        },
+        {
+          "step_no": 5,
+          "action": "Search for the newly created billing record to verify it exists",
+          "navigation_path": "Navigator > Workforce Management > Benefits > Manage Benefits Billing",
+          "ui_element": "Search bar and result grid",
+          "test_data": "Employee: 001234, Billing Period: 2024-07",
+          "expected_result": "The record appears in the result grid with status 'Active' and correct details"
+        }
+      ],
+      "expected_final_outcome": "Benefits billing record is successfully created for the active employee and is visible in the Manage Benefits Billing list with correct information and an 'Active' status",
+      "tc_id": "GAP-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "l2_process": "Rewards Lifecycle > Manage Benefits Administration > Manage Benefits Billing",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Benefits Billing"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

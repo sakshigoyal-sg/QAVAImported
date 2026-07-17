@@ -1,0 +1,34 @@
+{
+  "kb_id": "d9d9ab9c-d148-4576-bc2c-97f31817748d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:34.211936+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:34.211936+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2C Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "famug",
+    "guide_title": "Using B2C Service",
+    "chapter_title": "Create a Navigation Set for the Administrator",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/famug/t-Create-a-navigation-set-for-the-administrator-am1206889.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "b2c service",
+    "chapter",
+    "cx",
+    "famug",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 B2C Service: Using B2C Service. Chapter: Create a Navigation Set for the Administrator. Sections: . Your navigation set must contain all the navigation buttons\nyou want to access. For instance, if you want to add and edit incidents,\nadd the Incidents button to your navigation set and select the reports\nyou want associated with this button. Your navigation set will include the Configuration button. This contains the configuration items you\u2019ll need to configure and modify your application. We focus on adding items to the Configuration button in this procedure. The same steps apply when adding reports and other items to any navigation button you want in your navigation set. See Overview of Navigation Sets . Log in to your application using the administrator login. Click Configuration on the navigation\npane. The default list of configuration items displays. Expand Application Appearance , and\nthen double-click Navigation Sets . Click New . The Navigation Sets editor opens. Notice that File Menu displays first in the list. While this isn\u2019t a navigation button, it's part of every navigation set, and you can configure it with the items you want to create from the application menu. Click File next to the Home tab on the ribbon to access the File Menu. You must also have the corresponding permission in your profile for every item or record type you add to this menu. See Configure the File Menu . On the content pane, scroll and select Configuration in the list of buttons. The folders display containing default configuration items associated with the Configuration button for the administrator special account. Expand each folder to view its items. File Menu always appears first in the list, but since it isn\u2019t a button that appears on the navigation pane, you can move the Configuration button under the File Menu and it will appear first on the navigation pane. Just click the button in the top portion and then click Move Up to position it where you want it in the list. On the left side of the content pane, click the plus sign\nnext to Components to expand the list of configuration items. Expand the Common and Service subfolders. Items appear in alphabetical order. Note that Outreach and Opportunity Tracking folders don\u2019t appear in the default list. In order for them to appear, you must enable them before you create your navigation set. Contact your Oracle account manager. Default Configuration Items in a New Navigation Set Folder/Configuration Item Description Staff Management This folder contains options to configure your application for profiles, staff accounts, and password requirements. Staff Accounts by Group This report lists your organization\u2019s staff accounts by group. When you access any report in this folder, you can double-click a staff account or profile in the Profiles report to open it. You can also select one and click Open. You can click New to add a staff account or profile, depending on the active report. Staff Accounts by Manager This report lists staff accounts by manager. Staff Accounts by Profile This report lists staff accounts by profil",
+  "chapter_title": "Create a Navigation Set for the Administrator",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/famug/t-Create-a-navigation-set-for-the-administrator-am1206889.html",
+  "guide_title": "Using B2C Service",
+  "product": "B2C Service",
+  "pillar": "CX"
+}

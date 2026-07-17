@@ -1,0 +1,1320 @@
+{
+  "[25C] Employment — Atomic Approvals for Redwood Additional Assignment Info Page": {
+    "tc_name": "[25C] Employment — Atomic Approvals for Redwood Additional Assignment Info Page",
+    "module": "Employment",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Atomic Approvals for Redwood Additional Assignment Info Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Employment",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the record pending approval using relevant filters",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The record is listed with status 'Pending Approval'"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and review the Atomic Approvals for Redwood Additional Assignment Info Page details",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The record details are displayed; Atomic Approvals for Redwood Additional Assignment Info Page information is complete and accurate"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Approve' button",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Approval confirmation dialog opens"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter approval comments (optional) and click 'Submit'",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Success message: 'Record approved successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status is updated",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Status changes to 'Approved' or 'Active'; Atomic Approvals for Redwood Additional Assignment Info Page is now in effect"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Atomic Approvals for Redwood Additional Assignment Info Page' workflow in Employment as per specification."
+  },
+  "[25C] Employment — Business Rule Supported for Redwood Seniority Dates Page": {
+    "tc_name": "[25C] Employment — Business Rule Supported for Redwood Seniority Dates Page",
+    "module": "Employment",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Business Rule Supported for Redwood Seniority Dates Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Employment",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Employment",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Business Rule Supported for Redwood Seniority Dates Page settings as per 26B specifications",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Business Rule Supported for Redwood Seniority Dates Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Business Rule Supported for Redwood Seniority Dates Page details are saved correctly",
+        "navigation": "Navigator > Employment",
+        "expected_result": "All entered data is displayed accurately; Business Rule Supported for Redwood Seniority Dates Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Business Rule Supported for Redwood Seniority Dates Page' workflow in Employment as per specification."
+  },
+  "[25C] Employment — Employment Contract Analyst - AI Agent": {
+    "tc_name": "[25C] Employment — Employment Contract Analyst - AI Agent",
+    "module": "Employment",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Employment Contract Analyst - AI Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Employment",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Employment",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Employment Contract Analyst - AI Agent settings as per 26B specifications",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment Contract Analyst - AI Agent configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Employment Contract Analyst - AI Agent details are saved correctly",
+        "navigation": "Navigator > Employment",
+        "expected_result": "All entered data is displayed accurately; Employment Contract Analyst - AI Agent is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Employment Contract Analyst - AI Agent' workflow in Employment as per specification."
+  },
+  "[25C] Employment — Employment Details Assistant (My Team) - AI Agent": {
+    "tc_name": "[25C] Employment — Employment Details Assistant (My Team) - AI Agent",
+    "module": "Employment",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Employment Details Assistant (My Team) - AI Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Employment",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Employment",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Employment Details Assistant (My Team) - AI Agent settings as per 26B specifications",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment Details Assistant (My Team) - AI Agent configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Employment Details Assistant (My Team) - AI Agent details are saved correctly",
+        "navigation": "Navigator > Employment",
+        "expected_result": "All entered data is displayed accurately; Employment Details Assistant (My Team) - AI Agent is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Employment Details Assistant (My Team) - AI Agent' workflow in Employment as per specification."
+  },
+  "[25D] Employment — AI-Generated Notes in Redwood Employment Processes": {
+    "tc_name": "[25D] Employment — AI-Generated Notes in Redwood Employment Processes",
+    "module": "Employment",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI-Generated Notes in Redwood Employment Processes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Employment",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for AI-Generated Notes in Redwood Employment Processes",
+        "navigation": "Navigator > Employment",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the AI-Generated Notes in Redwood Employment Processes process/flow",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The AI-Generated Notes in Redwood Employment Processes process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Employment > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the AI-Generated Notes in Redwood Employment Processes output and downstream data",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The AI-Generated Notes in Redwood Employment Processes has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI-Generated Notes in Redwood Employment Processes' workflow in Employment as per specification."
+  },
+  "[25D] Employment — Ability to Configure Frequency Fields in Redwood Employment Processes": {
+    "tc_name": "[25D] Employment — Ability to Configure Frequency Fields in Redwood Employment Processes",
+    "module": "Employment",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Ability to Configure Frequency Fields in Redwood Employment Processes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Employment",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Ability to Configure Frequency Fields in Redwood Employment Processes",
+        "navigation": "Navigator > Employment",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Ability to Configure Frequency Fields in Redwood Employment Processes process/flow",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Ability to Configure Frequency Fields in Redwood Employment Processes process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Employment > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Ability to Configure Frequency Fields in Redwood Employment Processes output and downstream data",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Ability to Configure Frequency Fields in Redwood Employment Processes has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Ability to Configure Frequency Fields in Redwood Employment Processes' workflow in Employment as per specification."
+  },
+  "[25D] Employment — Ability to Hide Buttons and Messages in Redwood Employment Processes": {
+    "tc_name": "[25D] Employment — Ability to Hide Buttons and Messages in Redwood Employment Processes",
+    "module": "Employment",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Ability to Hide Buttons and Messages in Redwood Employment Processes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Employment",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Ability to Hide Buttons and Messages in Redwood Employment Processes",
+        "navigation": "Navigator > Employment",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Ability to Hide Buttons and Messages in Redwood Employment Processes process/flow",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Ability to Hide Buttons and Messages in Redwood Employment Processes process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Employment > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Ability to Hide Buttons and Messages in Redwood Employment Processes output and downstream data",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Ability to Hide Buttons and Messages in Redwood Employment Processes has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Ability to Hide Buttons and Messages in Redwood Employment Processes' workflow in Employment as per specification."
+  },
+  "[25D] Employment — Ability to Hide Position Override Step in Redwood Employment Processes": {
+    "tc_name": "[25D] Employment — Ability to Hide Position Override Step in Redwood Employment Processes",
+    "module": "Employment",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Ability to Hide Position Override Step in Redwood Employment Processes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Employment",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Ability to Hide Position Override Step in Redwood Employment Processes",
+        "navigation": "Navigator > Employment",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Ability to Hide Position Override Step in Redwood Employment Processes process/flow",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Ability to Hide Position Override Step in Redwood Employment Processes process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Employment > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Ability to Hide Position Override Step in Redwood Employment Processes output and downstream data",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Ability to Hide Position Override Step in Redwood Employment Processes has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Ability to Hide Position Override Step in Redwood Employment Processes' workflow in Employment as per specification."
+  },
+  "[26A] Employment — AI-Generated Approval Comments in Redwood Employment Processes": {
+    "tc_name": "[26A] Employment — AI-Generated Approval Comments in Redwood Employment Processes",
+    "module": "Employment",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI-Generated Approval Comments in Redwood Employment Processes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Employment",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the record pending approval using relevant filters",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The record is listed with status 'Pending Approval'"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and review the AI-Generated Approval Comments in Redwood Employment Processes details",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The record details are displayed; AI-Generated Approval Comments in Redwood Employment Processes information is complete and accurate"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Approve' button",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Approval confirmation dialog opens"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter approval comments (optional) and click 'Submit'",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Success message: 'Record approved successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status is updated",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Status changes to 'Approved' or 'Active'; AI-Generated Approval Comments in Redwood Employment Processes is now in effect"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI-Generated Approval Comments in Redwood Employment Processes' workflow in Employment as per specification."
+  },
+  "[26A] Employment — Ability to Hide When and Why Step in Redwood Cancel Work Relationship Page": {
+    "tc_name": "[26A] Employment — Ability to Hide When and Why Step in Redwood Cancel Work Relationship Page",
+    "module": "Employment",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Ability to Hide When and Why Step in Redwood Cancel Work Relationship Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Employment",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search and locate the record to be cancelled/reversed",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The record is found with current status visible"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and verify it is eligible for cancel",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Record details are shown; cancel/reverse option is available"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Actions' > 'Cancel' (or 'Reverse')",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Confirmation dialog opens asking to confirm the cancellation"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter the reason/comments and click 'Confirm'",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Success message: 'Record cancelled successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status and verify downstream impacts of Ability to Hide When and Why Step in Redwood Cancel Work Relationship Page",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Status is 'Cancelled'; related records are updated accordingly"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Ability to Hide When and Why Step in Redwood Cancel Work Relationship Page' workflow in Employment as per specification."
+  },
+  "[26A] Employment — Ability to Make Payroll Fields Read-only in Redwood Employment Processes": {
+    "tc_name": "[26A] Employment — Ability to Make Payroll Fields Read-only in Redwood Employment Processes",
+    "module": "Employment",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Ability to Make Payroll Fields Read-only in Redwood Employment Processes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Employment",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Ability to Make Payroll Fields Read-only in Redwood Employment Processes",
+        "navigation": "Navigator > Employment",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Ability to Make Payroll Fields Read-only in Redwood Employment Processes process/flow",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Ability to Make Payroll Fields Read-only in Redwood Employment Processes process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Employment > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Ability to Make Payroll Fields Read-only in Redwood Employment Processes output and downstream data",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Ability to Make Payroll Fields Read-only in Redwood Employment Processes has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Ability to Make Payroll Fields Read-only in Redwood Employment Processes' workflow in Employment as per specification."
+  },
+  "[26A] Employment — Additional Filter of Legal Employer for Location, Job and Department in Redwood Employment Processes": {
+    "tc_name": "[26A] Employment — Additional Filter of Legal Employer for Location, Job and Department in Redwood Employment Processes",
+    "module": "Employment",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Additional Filter of Legal Employer for Location, Job and Department in Redwood Employment Processes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Employment",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Additional Filter of Legal Employer for Location, Job and Department in Redwood Employment Processes",
+        "navigation": "Navigator > Employment",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Additional Filter of Legal Employer for Location, Job and Department in Redwood Employment Processes process/flow",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Additional Filter of Legal Employer for Location, Job and Department in Redwood Employment Processes process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Employment > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Additional Filter of Legal Employer for Location, Job and Department in Redwood Employment Processes output and downstream data",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Additional Filter of Legal Employer for Location, Job and Department in Redwood Employment Processes has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Additional Filter of Legal Employer for Location, Job and Department in Redwood Employment Processes' workflow in Employment as per specification."
+  },
+  "[26B] Employment — Ability to Configure Search for Action and Action Reason LOVs in Redwood Employment Processes": {
+    "tc_name": "[26B] Employment — Ability to Configure Search for Action and Action Reason LOVs in Redwood Employment Processes",
+    "module": "Employment",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Ability to Configure Search for Action and Action Reason LOVs in Redwood Employment Processes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Employment",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Ability to Configure Search for Action and Action Reason LOVs in Redwood Employment Processes",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Ability to Configure Search for Action and Action Reason LOVs in Redwood Employment Processes information is complete and accurate",
+        "navigation": "Navigator > Employment",
+        "expected_result": "All Ability to Configure Search for Action and Action Reason LOVs in Redwood Employment Processes data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Ability to Configure Search for Action and Action Reason LOVs in Redwood Employment Processes' workflow in Employment as per specification."
+  },
+  "[26B] Employment — Additional Employment Objects Support in Offer Worker HDL": {
+    "tc_name": "[26B] Employment — Additional Employment Objects Support in Offer Worker HDL",
+    "module": "Employment",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Additional Employment Objects Support in Offer Worker HDL are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Employment",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Employment",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Additional Employment Objects Support in Offer Worker HDL settings as per 26B specifications",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Additional Employment Objects Support in Offer Worker HDL configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Additional Employment Objects Support in Offer Worker HDL details are saved correctly",
+        "navigation": "Navigator > Employment",
+        "expected_result": "All entered data is displayed accurately; Additional Employment Objects Support in Offer Worker HDL is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Additional Employment Objects Support in Offer Worker HDL' workflow in Employment as per specification."
+  },
+  "[26B] Employment — Business Rules Support for Key FlexFields on Redwood Employment Processes": {
+    "tc_name": "[26B] Employment — Business Rules Support for Key FlexFields on Redwood Employment Processes",
+    "module": "Employment",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Business Rules Support for Key FlexFields on Redwood Employment Processes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Employment",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Business Rules Support for Key FlexFields on Redwood Employment Processes",
+        "navigation": "Navigator > Employment",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Business Rules Support for Key FlexFields on Redwood Employment Processes process/flow",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Business Rules Support for Key FlexFields on Redwood Employment Processes process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Employment > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Business Rules Support for Key FlexFields on Redwood Employment Processes output and downstream data",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Business Rules Support for Key FlexFields on Redwood Employment Processes has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Business Rules Support for Key FlexFields on Redwood Employment Processes' workflow in Employment as per specification."
+  },
+  "[26B] Employment — Enhanced AI-Generated Comments for Redwood Employment Processes": {
+    "tc_name": "[26B] Employment — Enhanced AI-Generated Comments for Redwood Employment Processes",
+    "module": "Employment",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced AI-Generated Comments for Redwood Employment Processes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Employment",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Enhanced AI-Generated Comments for Redwood Employment Processes",
+        "navigation": "Navigator > Employment",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Enhanced AI-Generated Comments for Redwood Employment Processes process/flow",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Enhanced AI-Generated Comments for Redwood Employment Processes process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Employment > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Enhanced AI-Generated Comments for Redwood Employment Processes output and downstream data",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Enhanced AI-Generated Comments for Redwood Employment Processes has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced AI-Generated Comments for Redwood Employment Processes' workflow in Employment as per specification."
+  },
+  "[26C] Employment — AI Agent Enhancements for Promotion Processes": {
+    "tc_name": "[26C] Employment — AI Agent Enhancements for Promotion Processes",
+    "module": "Employment",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent Enhancements for Promotion Processes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Employment",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for AI Agent Enhancements for Promotion Processes",
+        "navigation": "Navigator > Employment",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the AI Agent Enhancements for Promotion Processes process/flow",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The AI Agent Enhancements for Promotion Processes process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Employment > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the AI Agent Enhancements for Promotion Processes output and downstream data",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The AI Agent Enhancements for Promotion Processes has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent Enhancements for Promotion Processes' workflow in Employment as per specification."
+  },
+  "[26C] Employment — AI Agent Support for Change Assignment Processes": {
+    "tc_name": "[26C] Employment — AI Agent Support for Change Assignment Processes",
+    "module": "Employment",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent Support for Change Assignment Processes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Employment",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the AI Agent Support for Change Assignment Processes field with the new value: Test Record 26B",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The AI Agent Support for Change Assignment Processes is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent Support for Change Assignment Processes' workflow in Employment as per specification."
+  },
+  "[26C] Employment — Additional Assignment Attributes for Page Properties in Redwood Employment Processes": {
+    "tc_name": "[26C] Employment — Additional Assignment Attributes for Page Properties in Redwood Employment Processes",
+    "module": "Employment",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Additional Assignment Attributes for Page Properties in Redwood Employment Processes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Employment",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Additional Assignment Attributes for Page Properties in Redwood Employment Processes",
+        "navigation": "Navigator > Employment",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Additional Assignment Attributes for Page Properties in Redwood Employment Processes process/flow",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Additional Assignment Attributes for Page Properties in Redwood Employment Processes process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Employment > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Additional Assignment Attributes for Page Properties in Redwood Employment Processes output and downstream data",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Additional Assignment Attributes for Page Properties in Redwood Employment Processes has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Additional Assignment Attributes for Page Properties in Redwood Employment Processes' workflow in Employment as per specification."
+  },
+  "[26C] Employment — Display Optional Regions in Compact Guided Process Redwood Template Pages": {
+    "tc_name": "[26C] Employment — Display Optional Regions in Compact Guided Process Redwood Template Pages",
+    "module": "Employment",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Display Optional Regions in Compact Guided Process Redwood Template Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Employment",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The Employment page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Display Optional Regions in Compact Guided Process Redwood Template Pages",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Employment",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Employment",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Display Optional Regions in Compact Guided Process Redwood Template Pages information is complete and accurate",
+        "navigation": "Navigator > Employment",
+        "expected_result": "All Display Optional Regions in Compact Guided Process Redwood Template Pages data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Display Optional Regions in Compact Guided Process Redwood Template Pages' workflow in Employment as per specification."
+  }
+}

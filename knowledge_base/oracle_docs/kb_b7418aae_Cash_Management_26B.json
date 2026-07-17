@@ -1,0 +1,37 @@
+{
+  "kb_id": "b7418aae-40a5-4e93-95b5-cdb88c7f68a1",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:10.520689+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:10.520689+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cash Management",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "occar",
+    "guide_title": "Using Cash Management",
+    "chapter_title": "View Analytics, Reports, and Dashboards",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/occar/view-analytics-reports-and-dashboards.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "cash management",
+    "chapter",
+    "financials",
+    "occar",
+    "oracle_docs",
+    "view analytics in infolets",
+    "view objects in familiar work areas and pages",
+    "view objects in the reports and analytics work\narea"
+  ],
+  "content": "Oracle Financials \u2014 Cash Management: Using Cash Management. Chapter: View Analytics, Reports, and Dashboards. Sections: View Analytics in Infolets, View Objects in Familiar Work Areas and Pages, View Objects in the Reports and Analytics Work\nArea, View Analyses, View Grouped Analyses in Dashboards. There are different ways to view and work\nwith your analytics and reports. You can view analyses, dashboards, and reports in the\ncourse of your work, on your usual pages and infolets. Or you can find them in the business\nintelligence catalog with the Reports and Analytics work area\nand the Reports and Analytics panel tab. View Analytics in Infolets Use your favorite infolet pages to find analytics. Use the page controls and Previous\nand Next icons to explore infolet pages in the home page, where they\nmay appear in infolets with summaries and aggregations or performance\nmetrics. You may also find infolets in some work areas. Click an infolet to open a detailed\nanalysis. So for example, if an infolet has transactions summed to\na total, click it to view details of the underlying transactions. Click Done . View Objects in Familiar Work Areas and Pages Use analyses, dashboards, and reports available in\nyour usual pages and work areas. Explore your pages. Some may include\nanalysis and report links or embedded objects, sometimes in tabs or\npanel tabs. Some work areas have a Reports\nand Analytics panel tab, where you explore catalog folders for relevant\nanalyses and reports for the work area. And if you have permission,\nyou can map more objects to the work area if they're appropriate. Open the panel tab. Expand the Shared Reports and Analytics\nfolder and explore the available content. Click the link for any object and\nsee its type to determine whether it's an analysis, a report, or a\ndashboard. Click View to open the object. View Objects in the Reports and Analytics Work\nArea Use the Reports and Analytics work area to search\nor browse the catalog and view any analysis, dashboard, or report\nyou have access to. It opens at the highest level of the catalog's\nfolder hierarchy with all objects you have marked as favorites. Here are some things you can do in the Reports and\nAnalytics work area. Click Navigator > Tools > Reports and Analytics . Filter and search for objects: From the Filter list, select what\nyou want to find. To view objects you have marked\nas favorites, select Favorites in the list. Or select Recent Items to view objects you recently worked with, or a recent search to\nrun it again. Enter a name or part of a name and click the Search icon. In the search results, use the\nicons to identify what the objects are. Click the name of an object to\nopen it, or click More and select\nan action. In the breadcrumbs, browse the\ncatalog folders for analytics and reports. Click any Hierarchical Selector icon to select a different\nnode for the next level in the hierarchy. Mark objects as favorites. Select Favorites in the Saved Searches to display your favorite\nobjects. Click the Add Favorites icon for an object to mark it as a favorite. Click the Remove from Favorites icon to remove an object from your\nfavorites. Create and edit analyses and reports. Click Create and select Report or Analysis . Use wizards to create your analysis\nor report. Click the Browse Ca",
+  "chapter_title": "View Analytics, Reports, and Dashboards",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/occar/view-analytics-reports-and-dashboards.html",
+  "guide_title": "Using Cash Management",
+  "product": "Cash Management",
+  "pillar": "Financials"
+}

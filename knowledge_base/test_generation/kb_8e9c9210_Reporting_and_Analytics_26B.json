@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_8e9c9210_Reporting_and_Analytics_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.655863",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.655863",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "Reporting and Analytics",
+    "pillar": "Platform",
+    "oracle_release": "26B",
+    "process_name": "Reporting and Analytics Core Workflows",
+    "source_filename": "kb_8e9c9210_Reporting_and_Analytics_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "Reporting and Analytics",
+    "pillar": "Platform"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Report with Valid Data — Reporting and Analytics",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Reporting and Analytics access role",
+        "Required configuration for Report is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Reporting and Analytics",
+          "navigation_path": "Navigator > Tools > Reports and Analytics",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Reporting and Analytics landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create Report or equivalent action",
+          "navigation_path": "Navigator > Tools > Reports and Analytics > Create Report",
+          "ui_element": "Create Report button / Add icon",
+          "test_data": "",
+          "expected_result": "Create Report form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including Data Model and save",
+          "navigation_path": "Navigator > Tools > Reports and Analytics > Create Report",
+          "ui_element": "Data Model field, required fields, Save button",
+          "test_data": "Report Name: Active_Employees_By_Department_Q3_2026, Data Model: HR_EMPLOYEES_DM, Filters: Status=Active AND HireDate>=2020-01-01, Format: HTML + Excel",
+          "expected_result": "Report is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm Report and verify success status",
+          "navigation_path": "Navigator > Tools > Reports and Analytics",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "Report status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "Report is successfully created and submitted in Reporting and Analytics. Status reflects successful processing and record is visible in the Reporting and Analytics list view."
+    },
+    {
+      "tc_name": "Submit Report Without Required Data Model — Reporting and Analytics",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has Reporting and Analytics access role",
+        "Reporting and Analytics is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Reporting and Analytics",
+          "navigation_path": "Navigator > Tools > Reports and Analytics",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Reporting and Analytics landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Report form",
+          "navigation_path": "Navigator > Tools > Reports and Analytics > Create Report",
+          "ui_element": "Create Report button",
+          "test_data": "",
+          "expected_result": "Create Report form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave Data Model field blank and attempt to save",
+          "navigation_path": "Navigator > Tools > Reports and Analytics > Create Report",
+          "ui_element": "Data Model field (left empty), Save button",
+          "test_data": "Data Model: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > Tools > Reports and Analytics > Create Report",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'Data Model is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of Report without the required Data Model. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Schedule Report to Run During System Maintenance Window — Reporting and Analytics",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has Reporting and Analytics access role",
+        "Reporting and Analytics is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Reporting and Analytics",
+          "navigation_path": "Navigator > Tools > Reports and Analytics",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Reporting and Analytics landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Report form",
+          "navigation_path": "Navigator > Tools > Reports and Analytics > Create Report",
+          "ui_element": "Create Report button",
+          "test_data": "",
+          "expected_result": "Create Report form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > Tools > Reports and Analytics > Create Report",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "Report: SCHEDULED_PAYROLL_SUMMARY, Schedule: Daily at 02:00 UTC, Maintenance Window: 01:00-03:00 UTC daily, Expected: Conflict warning or run delayed",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > Tools > Reports and Analytics > Create Report",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Report gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}

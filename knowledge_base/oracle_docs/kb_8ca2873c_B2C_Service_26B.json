@@ -1,0 +1,34 @@
+{
+  "kb_id": "8ca2873c-d4a3-47e6-b113-85474edcd75d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:38.570410+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:38.570410+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2C Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "famug",
+    "guide_title": "Using B2C Service",
+    "chapter_title": "Add Folders",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/famug/t-Adding-folders-am1178251.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "b2c service",
+    "chapter",
+    "cx",
+    "famug",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 B2C Service: Using B2C Service. Chapter: Add Folders. Sections: . Folders and subfolders provide a way to organize items in B2C Service. Certain configuration items can be organized in folders. For example, custom fields across all products, standard text and variables in Service, and the product catalog and quote templates in Opportunity Tracking. Adding folders gives you more flexibility in organizing your data. For instance, you might want to add a folder for each type of sales product your organization sells, or add folders to organize your quote templates by quote types. And after you add folders, you can move them in the tree to create the hierarchy you want. Double-click the item in the configuration list. The tree of the item displays on the content pane. Right-click in the tree and select New Folder . The Folder editor opens and a New Folder entry appears\nin the tree. Enter the folder name and press Enter. The new folder displays\nin the tree and the Label field on the editor populates with the name\nof the new folder. Tip: You can click Save or\nyou can save the new folder and close the editor simultaneously by\nclicking Save and Close . To add a subfolder, right-click a folder and select New Folder .",
+  "chapter_title": "Add Folders",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/famug/t-Adding-folders-am1178251.html",
+  "guide_title": "Using B2C Service",
+  "product": "B2C Service",
+  "pillar": "CX"
+}

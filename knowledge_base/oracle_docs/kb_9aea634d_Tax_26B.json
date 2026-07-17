@@ -1,0 +1,35 @@
+{
+  "kb_id": "9aea634d-1713-4a54-aaa4-688df7b1a7ee",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:13.984483+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:13.984483+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Tax",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fautx",
+    "guide_title": "Using Tax",
+    "chapter_title": "Tax Recovery Distributions",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/tax-recovery-distributions.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautx",
+    "financials",
+    "managing tax recovery distributions",
+    "oracle_docs",
+    "tax"
+  ],
+  "content": "Oracle Financials \u2014 Tax: Using Tax. Chapter: Tax Recovery Distributions. Sections: Managing Tax Recovery Distributions. A recoverable tax allows full or partial recovery of taxes paid on purchases, either as a recoverable payment or as a balance against taxes owed. A tax recovery rate identifies the percentage of recovery for a tax designated by the tax authority for a specific transaction line. You can review Oracle Fusion Payables tax distributions and, if applicable, update the tax recovery rate on a tax distribution depending on your tax setup and security access. The component in Oracle Fusion Purchasing is view-only. Managing Tax Recovery Distributions Oracle Fusion Tax creates recoverable distributions\nand calculates tax recovery rates when you save the line distribution.\nThe recoverable distributions and tax recovery rates are created according\nto the Determine Recovery Rate tax rule process or the default recovery\nrate. If self-assessment is enabled for the applicable party, two\ndistributions for each tax are created, one with a positive amount\nand the other with a negative amount. One recoverable distribution for the primary recovery\ntype and, if applicable, the secondary recovery type is created, for\neach tax line for each of the item distributions into which the item\nline or expense line is distributed. The tax distributions are displayed\nin this way: If the tax is nonrecoverable, one nonrecoverable\ntax distribution line for the tax is created, with the nonrecoverable\namount equal to the tax amount. You cannot update a nonrecoverable\ntax distribution nor create a manual recoverable distribution. If the tax is recoverable, two or three\ndistribution lines are displayed, one for the primary recoverable\namount, one for the secondary recoverable amount, if applicable, and\nanother for the nonrecoverable amount. If the tax\nis fully recoverable, then the recoverable distribution amount is\nequal to the tax amount and the nonrecoverable distribution amount\nis equal to zero. If the tax is recoverable and the recovery rate is\nzero, then the nonrecoverable distribution amount is equal to the\ntax amount and the recoverable distribution amount is equal to zero. If self-assessment is enabled for\nthe applicable party, the application creates two distributions for\neach tax, one with a positive amount and the other with a negative\namount. If the tax applied on the transaction is\nself-assessed, then the corresponding recoverable and nonrecoverable\ntax distributions are not visible in the distributions window, but\nthe application does generate them at the time of accounting for the\ninvoice If the tax applied on the transaction\nis of the offset type, then the application creates two distributions\nfor the recovery and nonrecovery portions of the tax. Since they are\nintended to offset each other, they are created for the same amount,\nbut one with a positive value and the other with a negative value. You can update the recovery rate code in a Payables\ntransaction if the Allow tax recovery rate\noverride option is enabled for the tax. You can update\nthe recovery rate if the Allo",
+  "chapter_title": "Tax Recovery Distributions",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/tax-recovery-distributions.html",
+  "guide_title": "Using Tax",
+  "product": "Tax",
+  "pillar": "Financials"
+}

@@ -1,0 +1,86 @@
+{
+  "kb_id": "a3986da4",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:46:49.446667+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Sales Performance Management",
+    "area": "sales",
+    "feature_count": 7,
+    "module_count": 2
+  },
+  "summary": "Sales Performance Management 25C What's New: 7 features across 2 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Sales Performance Management",
+    "CX",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Incentive Compensation"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Incentive Compensation",
+      "module": "Incentive Compensation",
+      "severity": "Low",
+      "severity_justification": "6 features, 0 require opt-in.",
+      "impact_description": "6 new features in Incentive Compensation.",
+      "affected_features": [
+        "Create expressions using Generative AI",
+        "Use Generative AI to explain compensation plans",
+        "Redwood Compensation Administration",
+        "Upload participant paysheets to payment batch in bulk",
+        "Use enhanced newsfeed for compensation dashboard",
+        "Use participant details in enhanced Incentive Compensation subject areas"
+      ],
+      "key_changes": [
+        "Create expressions using Generative AI",
+        "Use Generative AI to explain compensation plans",
+        "Redwood Compensation Administration",
+        "Upload participant paysheets to payment batch in bulk",
+        "Use enhanced newsfeed for compensation dashboard",
+        "Use participant details in enhanced Incentive Compensation subject areas"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Incentive Compensation"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Incentive Compensation changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Sales Performance Management 25C delivers 7 new features and enhancements across 2 functional areas. AI-driven features: 3. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": [
+    "Create expressions using Generative AI",
+    "Use Generative AI to explain compensation plans",
+    "Use participant details in enhanced Incentive Compensation subject areas"
+  ]
+}

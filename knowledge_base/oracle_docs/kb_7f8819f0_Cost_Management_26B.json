@@ -1,0 +1,36 @@
+{
+  "kb_id": "7f8819f0-abbe-44ae-88c6-e08771867254",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:43:36.514474+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:43:36.514474+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cost Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapma",
+    "guide_title": "Using Supply Chain Cost Management",
+    "chapter_title": "Receipt Accrual Clearing Rules",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/receipt-accrual-clearing-rules.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cost management",
+    "example",
+    "fapma",
+    "oracle_docs",
+    "predefined attributes",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Cost Management: Using Supply Chain Cost Management. Chapter: Receipt Accrual Clearing Rules. Sections: Predefined Attributes, Example. Define accrual clearing rules to clear accrual balances automatically. Accrual balances are often of unknown origin and unpredictable. With accrual clearing rules you can specify when accrual balances should be cleared and written off. The Clear Receipt Accrual Balances process scans for applicable rules on the transactions, and clears the balances when rule criteria are met. The following discusses the creation of accrual clearing rules using predefined attributes, and illustrates the results with an example. Note: You must ensure that the corresponding general ledger period is open before running the Clear Receipt Accrual Balances process. If the period is closed, then the accrual clearing is moved to the next open period. If no other period is open, then the event will fail with error. Before closing the general ledger period, you must ensure that all the events in Receipt Accounting are fully accounted. Predefined Attributes The following table describes the attributes that\nare available in the Accrual Line tree in the Conditions browser: Attribute Name Description Purchase Order Distribution Identifier Purchase order structure is based on the hierarchy\nof purchase order header > purchase order line > purchase\norder schedule > purchase order distribution . The accounting\nfor purchase order transaction is at the lowest level of purchase\norder distribution. The accrual and charge account codes are defined\nat this level. Invoices are matched and accrual is offset at the PO\ndistribution level. This attribute represents the PO distribution ID\non the PO document. Percentage Over-Invoiced At each purchase order distribution level, receipt\naccounting tracks the original ordered quantity, total received quantity,\nand total invoiced quantity. Percentage Over-Invoiced Quantity represents the\ncondition: IF (Net Rct qty - Invoice Qty) <\n0 then ABS(NetRecptQty - InvoiceQty)/ NetRecptQty Percentage Uninvoiced At each purchase order distribution level, receipt\naccounting tracks the original ordered quantity, total received quantity,\nand total invoiced quantity. Percentage Uninvoiced Quantity represents the condition: IF (Net Rct qty - Invoice Qty) > 0 then ABS(NetRecptQty\n- InvoiceQty)/ NetRecptQty PO Status Status of the purchase order document. If the PO\nstatus is Finally closed, then it's treated as Closed. You can define\nthe accrual clearing rules based on the PO Status. PO Match Option Invoice match option defined on the purchase order\nschedule. It can be PO or Receipt. Invoice Age Days or time since the latest invoice was recorded\nfor a purchase order distribution. Receipt Age Days or time since the latest receipt was recorded\nfor a purchase order distribution. Over-Invoiced Quantity When the invoiced quantity is greater than the ordered\nquantity, it represents the difference between the two: IF (Net Rct qty - Invoice Qty) < 0 then Over Invoiced\nQuantity = ABS(InvoiceQty - NetRecptQty) Under-Invoiced Quantity When the invoiced quantity is less than the",
+  "chapter_title": "Receipt Accrual Clearing Rules",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/receipt-accrual-clearing-rules.html",
+  "guide_title": "Using Supply Chain Cost Management",
+  "product": "Cost Management",
+  "pillar": "SCM"
+}

@@ -1,0 +1,1014 @@
+{
+  "kb_id": "095de503-6b02-4131-8c0d-712a13087d42",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:06:18.531783+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:06:18.531807+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order to Cash",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Order to Cash \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "l3_gap_closure",
+    "logistics",
+    "management",
+    "materials",
+    "order to cash"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure",
+    "module": "Order to Cash",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Materials Management and Logistics > Manage Inbound Materials Management > Consolidate or Deconsolidate Loads"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Materials Management and Logistics > Manage Inbound Materials Management > Put Away Loads"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Materials Management and Logistics > Manage Inbound Materials Management > Manage Supplier Returns"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Materials Management and Logistics > Manage Inbound Materials Management > Manage Receipts of Goods into Inventory"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Materials Management and Logistics > Manage Cross Docking > Plan Cross Docks"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Materials Management and Logistics > Manage Cross Docking > Execute Cross Docks"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Materials Management and Logistics > Manage Outbound Materials Management > Pick Loads"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Materials Management and Logistics > Manage Outbound Materials Management > Consolidate Orders"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Materials Management and Logistics > Manage Outbound Materials Management > Label Product and Packages"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Materials Management and Logistics > Manage Outbound Materials Management > Capture Shipping Costs and Cost to Charge"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Consolidate Two Inbound Loads into a Single Load",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Materials Management and Logistics' role with access to Manage Inbound Materials",
+        "Two inbound loads (Load001 and Load002) with status 'Received' exist in the system",
+        "Both loads belong to the same inbound purchase order and have compatible item attributes"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username=oms_user, Password=******",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Consolidate Loads page",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inbound Materials > Consolidate Loads",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Consolidate Loads page is displayed with Search criteria section"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the first load to consolidate",
+          "navigation_path": "Consolidate Loads > Search",
+          "ui_element": "Load Number field, Search button",
+          "test_data": "Load Number = Load001",
+          "expected_result": "Load001 appears in the search results grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Select Load001 from the results",
+          "navigation_path": "Consolidate Loads > Search Results",
+          "ui_element": "Checkbox next to Load001 row",
+          "test_data": "",
+          "expected_result": "Load001 is marked as selected"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Consolidate' button",
+          "navigation_path": "Consolidate Loads > Actions",
+          "ui_element": "Consolidate button",
+          "test_data": "",
+          "expected_result": "The 'Consolidate Loads' dialog opens"
+        },
+        {
+          "step_no": 6,
+          "action": "In the dialog, search for and select the second load to combine",
+          "navigation_path": "Consolidate Loads Dialog > Search",
+          "ui_element": "Load Number field, Search button, Checkbox next to Load002",
+          "test_data": "Load Number = Load002",
+          "expected_result": "Load002 is displayed and can be selected; after selection both loads appear in the 'Selected Loads' list"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the combined quantity and weight",
+          "navigation_path": "Consolidate Loads Dialog > Summary",
+          "ui_element": "Total Quantity field, Total Weight field",
+          "test_data": "",
+          "expected_result": "Total Quantity equals quantity of Load001 + quantity of Load002; Total Weight equals weight of Load001 + weight of Load002"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'OK' to perform consolidation",
+          "navigation_path": "Consolidate Loads Dialog",
+          "ui_element": "OK button",
+          "test_data": "",
+          "expected_result": "System processes consolidation and returns to the Consolidate Loads page with a success message"
+        },
+        {
+          "step_no": 9,
+          "action": "Search for the new consolidated load",
+          "navigation_path": "Consolidate Loads > Search",
+          "ui_element": "Load Number field, Search button",
+          "test_data": "Load Number = ConsolidatedLoad001 (auto\u2011generated)",
+          "expected_result": "A single load record appears representing the consolidation of Load001 and Load002"
+        },
+        {
+          "step_no": 10,
+          "action": "Open the consolidated load details and validate line items",
+          "navigation_path": "Consolidated Load > Details",
+          "ui_element": "Load Details view",
+          "test_data": "",
+          "expected_result": "The load contains line items from both original loads, with correct quantities and no duplicate records"
+        }
+      ],
+      "expected_final_outcome": "Load001 and Load002 are successfully consolidated into a single inbound load with correct aggregated quantities, and the new load is visible and accurate in the system",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Materials Management and Logistics > Manage Inbound Materials Management > Consolidate or Deconsolidate Loads",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Consolidate or Deconsolidate Loads"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Put Away Load - Successful Completion",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Supplier has created an inbound shipment and the load has been received in the receiving dock.",
+        "User has the role 'Materials Management - Inbound Operations' assigned.",
+        "Load #L12345 is displayed with status 'Received' in the system."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "Username: mm_user; Password: Password123!",
+          "expected_result": "User is authenticated and lands on the Fusion Home page."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Put Away Loads screen.",
+          "navigation_path": "Navigator > Materials Management > Inbound Management > Put Away Loads",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Put Away Loads landing page is displayed with a search toolbar."
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the inbound load.",
+          "navigation_path": "Put Away Loads > Search",
+          "ui_element": "Load Number search field / Search button",
+          "test_data": "Load Number: L12345",
+          "expected_result": "Load L12345 appears in the results grid with status 'Received'."
+        },
+        {
+          "step_no": 4,
+          "action": "Select the load row.",
+          "navigation_path": "Put Away Loads > Results Grid",
+          "ui_element": "Checkbox at the beginning of the row",
+          "test_data": "",
+          "expected_result": "The row is highlighted and the Action menu becomes enabled."
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Put Away' action.",
+          "navigation_path": "Put Away Loads > Action menu > Put Away",
+          "ui_element": "Put Away button in the Action menu",
+          "test_data": "",
+          "expected_result": "The 'Put Away Load' dialog opens."
+        },
+        {
+          "step_no": 6,
+          "action": "Enter the target location for put away.",
+          "navigation_path": "Put Away Load dialog",
+          "ui_element": "Target Location field",
+          "test_data": "Location: RECEIVING_BIN_A1",
+          "expected_result": "Location value is accepted and displayed in the field."
+        },
+        {
+          "step_no": 7,
+          "action": "Confirm the put away operation.",
+          "navigation_path": "Put Away Load dialog",
+          "ui_element": "Confirm button",
+          "test_data": "",
+          "expected_result": "A confirmation message 'Put away completed successfully' appears and the dialog closes."
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the load status has changed to 'Put Away Completed'.",
+          "navigation_path": "Put Away Loads > Search",
+          "ui_element": "Results Grid \u2013 Status column",
+          "test_data": "Load Number: L12345",
+          "expected_result": "Load L12345 now shows status 'Put Away Completed'."
+        }
+      ],
+      "expected_final_outcome": "Load L12345 is successfully put away to the specified location and its status updates to 'Put Away Completed' without errors.",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Materials Management and Logistics > Manage Inbound Materials Management > Put Away Loads",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Put Away Loads"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Submit Supplier Return for Received PO",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned to 'Supplier Returns' role is logged into Oracle Fusion Cloud",
+        "Purchase Order PO12345 has been received with at least 10 units on hand",
+        "Supplier 'ABC Supplies' is active and enabled for returns"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: test_user, Password: ********",
+          "expected_result": "User lands on the Home page with Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Supplier Returns",
+          "navigation_path": "Navigator > Materials Management and Logistics > Inbound Materials Management > Manage Supplier Returns",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Supplier Returns landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new supplier return",
+          "navigation_path": "Navigator > Materials Management and Logistics > Inbound Materials Management > Manage Supplier Returns > Create Supplier Return",
+          "ui_element": "Create button (icon)",
+          "test_data": "",
+          "expected_result": "Create Supplier Return page opens in 'Draft' mode"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the Supplier for the return",
+          "navigation_path": "Create Supplier Return > Supplier",
+          "ui_element": "Supplier lookup field",
+          "test_data": "Supplier: ABC Supplies",
+          "expected_result": "Supplier field displays 'ABC Supplies'"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the related Purchase Order",
+          "navigation_path": "Create Supplier Return > Purchase Order",
+          "ui_element": "Purchase Order lookup field",
+          "test_data": "PO Number: PO12345",
+          "expected_result": "Purchase Order PO12345 is populated and linked"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter return line details",
+          "navigation_path": "Create Supplier Return > Line Items grid",
+          "ui_element": "Quantity column, Return Reason drop\u2011down",
+          "test_data": "Quantity: 10, Return Reason: Damaged",
+          "expected_result": "Line item shows Qty 10 and Return Reason 'Damaged'"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the supplier return as draft",
+          "navigation_path": "Create Supplier Return > Save",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "System displays message 'Supplier Return saved successfully' and status shows 'Draft'"
+        },
+        {
+          "step_no": 8,
+          "action": "Submit the supplier return for approval",
+          "navigation_path": "Create Supplier Return > Submit",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "System displays 'Supplier Return submitted' and status changes to 'Submitted'"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the supplier return record",
+          "navigation_path": "Navigator > Materials Management and Logistics > Inbound Materials Management > Manage Supplier Returns > Search",
+          "ui_element": "Search results list",
+          "test_data": "Return Number: auto\u2011generated, Status filter: Submitted",
+          "expected_result": "The newly created return appears with correct supplier, PO, quantity, and status 'Submitted'"
+        }
+      ],
+      "expected_final_outcome": "Supplier Return is successfully created and submitted, reflecting correct supplier, purchase order reference, return quantity, and status 'Submitted' in the Manage Supplier Returns list.",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Materials Management and Logistics > Manage Inbound Materials Management > Manage Supplier Returns",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Manage Supplier Returns"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Post Receipt for Approved PO",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Inventory Management role",
+        "Approved Purchase Order PO12345 exists with at least one open line",
+        "Item ABC-001 is defined in Inventory Organization US-Inventory",
+        "Receiving location WH-01 is active and assigned to US-Inventory"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: inventory_user, password: ********",
+          "expected_result": "User is authenticated and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select Manage Receipts of Goods into Inventory",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Receipts of Goods into Inventory",
+          "ui_element": "Navigator search bar, Manage Receipts link",
+          "test_data": "",
+          "expected_result": "Manage Receipts page is displayed with list of existing receipts"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to start a new receipt",
+          "navigation_path": "Manage Receipts > Actions > Create",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create Receipt dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the Purchase Order number and press Enter",
+          "navigation_path": "Create Receipt dialog",
+          "ui_element": "Purchase Order Number field",
+          "test_data": "PO12345",
+          "expected_result": "PO details are fetched and PO lines are displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the PO line to receive",
+          "navigation_path": "Create Receipt dialog > PO Line grid",
+          "ui_element": "Checkbox next to PO line ABC-001",
+          "test_data": "",
+          "expected_result": "Selected PO line is highlighted"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter the quantity to receive",
+          "navigation_path": "Create Receipt dialog > Quantity Received column",
+          "ui_element": "Quantity Received field",
+          "test_data": "100",
+          "expected_result": "Quantity 100 is accepted (must be \u2264 ordered quantity)"
+        },
+        {
+          "step_no": 7,
+          "action": "Select the Inventory Organization",
+          "navigation_path": "Create Receipt dialog > Organization field",
+          "ui_element": "Organization drop\u2011down list",
+          "test_data": "US-Inventory",
+          "expected_result": "US-Inventory is selected"
+        },
+        {
+          "step_no": 8,
+          "action": "Select the Receiving Location",
+          "navigation_path": "Create Receipt dialog > Location field",
+          "ui_element": "Location drop\u2011down list",
+          "test_data": "WH-01",
+          "expected_result": "Location WH-01 is selected"
+        },
+        {
+          "step_no": 9,
+          "action": "Click the Submit button to post the receipt",
+          "navigation_path": "Create Receipt dialog",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Receipt is created, status changes to 'Posted', and a confirmation toast appears"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify the receipt appears in the receipt list with status Posted",
+          "navigation_path": "Manage Receipts > Search",
+          "ui_element": "Receipt grid",
+          "test_data": "Receipt Number displayed in step 9",
+          "expected_result": "Receipt shows status 'Posted' and quantity 100"
+        },
+        {
+          "step_no": 11,
+          "action": "Open the Inventory Transactions view for Item ABC-001",
+          "navigation_path": "Navigator > Inventory Management > Inventory Transactions",
+          "ui_element": "Item search field, Search button",
+          "test_data": "ABC-001",
+          "expected_result": "Transaction record reflecting +100 quantity for receipt appears"
+        }
+      ],
+      "expected_final_outcome": "Receipt is successfully created and posted; inventory quantity for item ABC-001 in organization US-Inventory at location WH-01 is increased by 100 units.",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Materials Management and Logistics > Manage Inbound Materials Management > Manage Receipts of Goods into Inventory",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Manage Receipts of Goods into Inventory"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Verify Cross Dock Plan for Inbound Shipments",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with role: Materials Management and Logistics - Cross Dock Planner",
+        "At least one inbound shipment with status 'Received' is available for the selected cross dock location",
+        "Cross dock location (e.g., WH01) is defined in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields and Sign In button",
+          "test_data": "Username: crossdock_user, Password: *****",
+          "expected_result": "User successfully logged in and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Plan Cross Docks page",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Cross Docking > Plan Cross Docks",
+          "ui_element": "Plan Cross Docks link in the Navigator",
+          "test_data": "",
+          "expected_result": "Plan Cross Docks page opens with the default filter view"
+        },
+        {
+          "step_no": 3,
+          "action": "Filter inbound shipments to be cross\u2011docked",
+          "navigation_path": "Plan Cross Docks > Filter",
+          "ui_element": "Filter panel \u2013 Shipment Status, Receiving Location, Date Range fields",
+          "test_data": "Shipment Status = Received; Receiving Location = WH01; Date Range = Last 7 days",
+          "expected_result": "List updates showing inbound shipments that match the criteria"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the inbound shipments to include in the cross\u2011dock plan",
+          "navigation_path": "Plan Cross Docks > Shipment List",
+          "ui_element": "Checkboxes next to each shipment row",
+          "test_data": "Select Shipment #INB-001234 and Shipment #INB-001235",
+          "expected_result": "Both shipments are highlighted/checked"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Create Cross Dock Plan' button",
+          "navigation_path": "Plan Cross Docks > Action Bar",
+          "ui_element": "\"Create Cross Dock Plan\" button",
+          "test_data": "",
+          "expected_result": "\"Create Cross Dock Plan\" dialog opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter required cross\u2011dock details and save",
+          "navigation_path": "Create Cross Dock Plan Dialog",
+          "ui_element": "Cross Dock Location field, Planned Date field, Assigned Worker drop\u2011down, Save button",
+          "test_data": "Cross Dock Location = WH01; Planned Date = 2026-07-20; Assigned Worker = John Doe",
+          "expected_result": "Plan is saved and the dialog closes, returning to the Plan Cross Docks page"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the newly created cross\u2011dock plan appears in the plan list",
+          "navigation_path": "Plan Cross Docks > Plan List",
+          "ui_element": "Plan List grid",
+          "test_data": "",
+          "expected_result": "A new row with Cross Dock Location = WH01, Planned Date = 2026-07-20, Status = Planned is displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "Validate that the selected inbound shipments status changes to 'Planned for Cross Dock'",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inbound Shipments > Search",
+          "ui_element": "Shipment Status column",
+          "test_data": "Search for Shipment #INB-001234 and #INB-001235",
+          "expected_result": "Both shipments show status = Planned for Cross Dock"
+        }
+      ],
+      "expected_final_outcome": "Cross dock plan is successfully created with correct details and selected inbound shipments reflect the new status, confirming the Plan Cross Docks process functions as expected.",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Materials Management and Logistics > Manage Cross Docking > Plan Cross Docks",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Cross Docking > Plan Cross Docks"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Execute Cross Dock - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Materials Management and Logistics role with Execute Cross Dock permission",
+        "Cross Dock ID CD12345 exists in system with pending inbound and outbound shipments",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: otms_user, Password: ********",
+          "expected_result": "User successfully logs in and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Execute Cross Docks page",
+          "navigation_path": "Navigator > Materials Management and Logistics > Cross Docking > Manage Cross Docking > Execute Cross Docks",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Execute Cross Docks landing page is displayed with search toolbar"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the prepared Cross Dock record",
+          "navigation_path": "Navigator > Materials Management and Logistics > Cross Docking > Manage Cross Docking > Execute Cross Docks",
+          "ui_element": "Search field, Search button",
+          "test_data": "Cross Dock ID: CD12345",
+          "expected_result": "Cross Dock record CD12345 appears in the result list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the Cross Dock details",
+          "navigation_path": "Navigator > Materials Management and Logistics > Cross Docking > Manage Cross Docking > Execute Cross Docks",
+          "ui_element": "Cross Dock ID link (CD12345)",
+          "test_data": "",
+          "expected_result": "Cross Dock details page opens, showing current status 'Pending Execution'"
+        },
+        {
+          "step_no": 5,
+          "action": "Initiate execution of the Cross Dock",
+          "navigation_path": "Navigator > Materials Management and Logistics > Cross Docking > Manage Cross Docking > Execute Cross Docks > Cross Dock Details",
+          "ui_element": "Execute button",
+          "test_data": "",
+          "expected_result": "Confirmation dialog titled 'Execute Cross Dock' appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Confirm execution in the dialog",
+          "navigation_path": "Navigator > Materials Management and Logistics > Cross Docking > Manage Cross Docking > Execute Cross Docks > Execute Confirmation Dialog",
+          "ui_element": "Confirm button",
+          "test_data": "",
+          "expected_result": "System processes execution, shows a progress indicator, then displays a success message 'Cross Dock executed successfully'"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the Cross Dock status and related shipments",
+          "navigation_path": "Navigator > Materials Management and Logistics > Cross Docking > Manage Cross Docking > Execute Cross Docks > Cross Dock Details",
+          "ui_element": "Status field, Linked Inbound/Outbound Shipment tabs",
+          "test_data": "",
+          "expected_result": "Status field shows 'Executed'; inbound and outbound shipments linked to CD12345 show status 'Completed'"
+        }
+      ],
+      "expected_final_outcome": "Cross Dock CD12345 is successfully executed, its status changes to Executed, and all associated inbound and outbound shipments are processed and marked Completed, confirming end\u2011to\u2011end functionality.",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Materials Management and Logistics > Manage Cross Docking > Execute Cross Docks",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Cross Docking > Execute Cross Docks"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Pick Load - Successful Completion",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned the 'Materials Management Super User' role",
+        "Login credentials (username/password) are valid",
+        "At least one outbound load with status 'Ready for Pick' exists and has allocated inventory",
+        "All required shipping documents are attached to the load"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "username: test.user@company.com, password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and access the Pick Loads screen",
+          "navigation_path": "Navigator > Materials Management > Logistics > Manage Outbound Materials Management > Pick Loads",
+          "ui_element": "Navigator search box and menu items",
+          "test_data": "",
+          "expected_result": "Pick Loads workspace is displayed with a list of loads"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific load to pick",
+          "navigation_path": "Pick Loads > Search",
+          "ui_element": "Search bar, Load Number field, Search button",
+          "test_data": "Load Number: LOAD12345",
+          "expected_result": "Load LOAD12345 appears in the result grid with status 'Ready for Pick'"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the load and click the 'Pick' action",
+          "navigation_path": "Pick Loads > Result Grid",
+          "ui_element": "Checkbox next to LOAD12345, 'Pick' button",
+          "test_data": "",
+          "expected_result": "Pick Load page opens showing line items to be picked"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter picked quantity for each line item",
+          "navigation_path": "Pick Load > Line Items",
+          "ui_element": "Picked Quantity column for each line item",
+          "test_data": "Line Item 1: 10, Line Item 2: 5",
+          "expected_result": "Picked quantities are accepted and displayed without error"
+        },
+        {
+          "step_no": 6,
+          "action": "Validate that total picked quantity matches allocated quantity",
+          "navigation_path": "Pick Load > Summary",
+          "ui_element": "Total Picked Quantity field",
+          "test_data": "",
+          "expected_result": "Total Picked Quantity equals the sum of allocated quantities"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Confirm Pick' button",
+          "navigation_path": "Pick Load > Actions",
+          "ui_element": "Confirm Pick button",
+          "test_data": "",
+          "expected_result": "System displays a confirmation message 'Pick completed successfully' and the load status changes to 'Picked'"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the load status in the Load Management screen",
+          "navigation_path": "Navigator > Materials Management > Logistics > Manage Outbound Materials Management > Load Management",
+          "ui_element": "Search bar, Load Number field, Search button",
+          "test_data": "Load Number: LOAD12345",
+          "expected_result": "Load LOAD12345 is listed with status 'Picked'"
+        }
+      ],
+      "expected_final_outcome": "The selected outbound load is successfully picked, all quantities are recorded accurately, and the load status updates to 'Picked' confirming end\u2011to\u2011end functionality of the Pick Loads process.",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Materials Management and Logistics > Manage Outbound Materials Management > Pick Loads",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Pick Loads"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Consolidate Multiple Orders into Single Shipment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Fusion Cloud security role: Materials Management Manager",
+        "At least two sales orders (e.g., SO10001 and SO10002) exist with the same shipping address and are released to fulfillment",
+        "Pick and pack for the orders have been completed and are ready for shipment"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: om_manager; Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Consolidate Orders page",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Outbound Materials Management > Consolidate Orders",
+          "ui_element": "Consolidate Orders link",
+          "test_data": "",
+          "expected_result": "Consolidate Orders screen is displayed with search criteria panel"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the orders to be consolidated",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Outbound Materials Management > Consolidate Orders",
+          "ui_element": "Order Number Search field",
+          "test_data": "SO10001, SO10002",
+          "expected_result": "Both orders appear in the result grid with status 'Ready for Shipment'"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the orders by checking their rows",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Outbound Materials Management > Consolidate Orders",
+          "ui_element": "Checkbox column in result grid",
+          "test_data": "Select rows for SO10001 and SO10002",
+          "expected_result": "The two checkboxes are marked and the 'Consolidate' button becomes enabled"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Consolidate' button",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Outbound Materials Management > Consolidate Orders",
+          "ui_element": "Consolidate button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears asking to confirm consolidation"
+        },
+        {
+          "step_no": 6,
+          "action": "Confirm consolidation in the dialog",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Outbound Materials Management > Consolidate Orders",
+          "ui_element": "Confirm button on dialog",
+          "test_data": "",
+          "expected_result": "System creates a new outbound shipment, assigns a shipment number, and updates both orders' status to 'Consolidated'"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the newly created shipment details",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Outbound Materials Management > Shipments",
+          "ui_element": "Shipment search results grid",
+          "test_data": "Shipment Number returned from step 6",
+          "expected_result": "Shipment record is found with the two orders linked, showing correct shipping address and status 'Ready to Ship'"
+        }
+      ],
+      "expected_final_outcome": "Selected orders are successfully consolidated into a single outbound shipment, a shipment number is generated, and both orders display status 'Consolidated' with the shipment linked.",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Materials Management and Logistics > Manage Outbound Materials Management > Consolidate Orders",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Consolidate Orders"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Label Product and Packages for Outbound Shipment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Materials Management and Logistics role assigned",
+        "Outbound shipment RO12345 is created, released, and has package PKG001 assigned",
+        "Label template 'Standard 4x6' is configured and active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter username and password and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: MMUser, Password: ********",
+          "expected_result": "User successfully logged into Fusion Home Page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open Navigator and select Manage Outbound Materials Management",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Outbound Materials Management",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Landing page of Manage Outbound Materials Management is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Label Product and Packages' link",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Outbound Materials Management > Label Product and Packages",
+          "ui_element": "Label Product and Packages link",
+          "test_data": "",
+          "expected_result": "Label Product and Packages page opens with list of release orders"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter Release Order Number and click Search",
+          "navigation_path": "Label Product and Packages > Search",
+          "ui_element": "Release Order field, Search button",
+          "test_data": "Release Order: RO12345",
+          "expected_result": "Release order RO12345 appears in the results grid"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the checkbox for Package ID PKG001 and click 'Select'",
+          "navigation_path": "Label Product and Packages > Results Grid",
+          "ui_element": "Checkbox next to Package ID, Select button",
+          "test_data": "Package ID: PKG001",
+          "expected_result": "Package PKG001 is moved to the Selected Packages area"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter label description and choose label template",
+          "navigation_path": "Label Product and Packages > Label Details",
+          "ui_element": "Label Description text box, Label Template dropdown",
+          "test_data": "Label Description: 'Handle with care', Label Template: 'Standard 4x6'",
+          "expected_result": "Label details are populated with the entered values"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Generate Label' button",
+          "navigation_path": "Label Product and Packages > Actions",
+          "ui_element": "Generate Label button",
+          "test_data": "",
+          "expected_result": "Label is generated and a preview is displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify that preview shows correct description and barcode",
+          "navigation_path": "Label Product and Packages > Label Preview",
+          "ui_element": "Label preview pane",
+          "test_data": "",
+          "expected_result": "Label preview matches the entered description and includes the correct barcode"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Attach Label' button",
+          "navigation_path": "Label Product and Packages > Actions",
+          "ui_element": "Attach Label button",
+          "test_data": "",
+          "expected_result": "Label is attached to package PKG001 and its status changes to 'Labeled'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Done' to return to Manage Outbound Materials Management home",
+          "navigation_path": "Label Product and Packages > Done",
+          "ui_element": "Done button",
+          "test_data": "",
+          "expected_result": "User returns to the Manage Outbound Materials Management main page"
+        }
+      ],
+      "expected_final_outcome": "Package PKG001 is successfully labeled with the correct label information and the system records the labeling operation",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Materials Management and Logistics > Manage Outbound Materials Management > Label Product and Packages",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Label Product and Packages"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Capture Shipping Costs and Cost to Charge for Outbound Shipment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the 'Logistics Manager' role and has access to Materials Management and Logistics",
+        "An outbound shipment (e.g., Shipment #SH001234) exists with status 'Ready for Shipment'",
+        "Shipping cost rates are configured in the system",
+        "Cost to Charge agreement is active for the customer associated with the shipment"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "Username: logistics_mgr@example.com, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Capture Shipping Costs and Cost to Charge task",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Outbound Materials Management > Capture Shipping Costs and Cost to Charge",
+          "ui_element": "Task list entry 'Capture Shipping Costs and Cost to Charge'",
+          "test_data": "",
+          "expected_result": "Capture Shipping Costs and Cost to Charge landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the outbound shipment using its shipment number",
+          "navigation_path": "Capture Shipping Costs and Cost to Charge > Search",
+          "ui_element": "Shipment Number search field and 'Search' button",
+          "test_data": "Shipment Number: SH001234",
+          "expected_result": "Shipment record appears in the search results list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the shipment record",
+          "navigation_path": "Capture Shipping Costs and Cost to Charge > Search Results",
+          "ui_element": "Hyperlink of Shipment Number (SH001234)",
+          "test_data": "",
+          "expected_result": "Shipment Detail page opens with tabs such as 'Header', 'Lines', 'Costs'"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Capture Shipping Cost' button",
+          "navigation_path": "Shipment Detail > Actions",
+          "ui_element": "Button labeled 'Capture Shipping Cost'",
+          "test_data": "",
+          "expected_result": "A modal dialog titled 'Capture Shipping Cost' appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter the shipping cost amount",
+          "navigation_path": "Capture Shipping Cost dialog",
+          "ui_element": "Field 'Cost Amount'",
+          "test_data": "150.00",
+          "expected_result": "Cost Amount field accepts the value"
+        },
+        {
+          "step_no": 7,
+          "action": "Select the cost type",
+          "navigation_path": "Capture Shipping Cost dialog",
+          "ui_element": "Drop\u2011down 'Cost Type'",
+          "test_data": "Freight",
+          "expected_result": "Cost Type is set to 'Freight'"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter the cost to charge amount (charge to customer)",
+          "navigation_path": "Capture Shipping Cost dialog",
+          "ui_element": "Field 'Cost to Charge Amount'",
+          "test_data": "180.00",
+          "expected_result": "Cost to Charge Amount field accepts the value"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Capture Shipping Cost dialog",
+          "ui_element": "Button labeled 'Save and Close'",
+          "test_data": "",
+          "expected_result": "Dialog closes and the shipment cost lines are refreshed"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify that the shipping cost line appears with correct details",
+          "navigation_path": "Shipment Detail > Costs tab",
+          "ui_element": "Cost line grid row",
+          "test_data": "",
+          "expected_result": "A new cost line shows Cost Type = Freight, Cost Amount = 150.00, Cost to Charge = 180.00, Status = 'Cost Captured'"
+        }
+      ],
+      "expected_final_outcome": "Shipping cost and cost to charge are successfully captured for the outbound shipment, reflected on the Costs tab with correct values and status",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Materials Management and Logistics > Manage Outbound Materials Management > Capture Shipping Costs and Cost to Charge",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Capture Shipping Costs and Cost to Charge"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

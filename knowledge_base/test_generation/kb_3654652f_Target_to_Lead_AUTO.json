@@ -1,0 +1,1062 @@
+{
+  "kb_id": "3654652f-d6eb-4fea-851c-85f48e3565dd",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T08:28:57.654773+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T08:28:57.654813+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Target to Lead",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Target to Lead \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "campaigns",
+    "define",
+    "develop",
+    "execute",
+    "l3_gap_closure",
+    "marketing",
+    "strategy,",
+    "tactical",
+    "target to lead"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure",
+    "module": "Target to Lead",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Advertising Strategy"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Marketing > Develop Tactical Campaigns > Approve Marketing Content"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Marketing > Develop Tactical Campaigns > Implement Marketing Content"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Marketing > Develop Tactical Campaigns > Design Marketing Campaigns"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Marketing > Develop Tactical Campaigns > Forecast Campaign Expenses and Request Budget"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Marketing > Develop Tactical Campaigns > Identify Sales Prospects and Target Products"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Marketing > Develop Tactical Campaigns > Define Automated / Always On Campaign Flows"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Marketing > Execute Campaigns > Test Campaign Readiness"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Marketing > Execute Campaigns > Launch Campaigns"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Marketing > Execute Campaigns > Manage Responses"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Advertising Strategy \u2013 Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned the Marketing Manager role with access to Marketing Planning",
+        "Advertising Channels (e.g., Digital, TV, Print) are already defined in the system",
+        "Fiscal Year and Currency have been set up in the budgeting module"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username / Password fields and Sign In button",
+          "test_data": "Username: marketing_mgr, Password: ******",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Advertising Strategy definition screen",
+          "navigation_path": "Navigator > Marketing > Marketing Planning > Advertising Strategy",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Advertising Strategy landing page is displayed showing existing strategies and a Create button"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button",
+          "navigation_path": "Navigator > Marketing > Marketing Planning > Advertising Strategy",
+          "ui_element": "Create button (icon with a plus sign)",
+          "test_data": "",
+          "expected_result": "New Advertising Strategy entry form is opened"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter a unique name for the advertising strategy",
+          "navigation_path": "Navigator > Marketing > Marketing Planning > Advertising Strategy > Create Advertising Strategy",
+          "ui_element": "Advertising Strategy Name field",
+          "test_data": "Winter2025_DigitalPush",
+          "expected_result": "The name is accepted and displayed in the field"
+        },
+        {
+          "step_no": 5,
+          "action": "Select an Advertising Channel",
+          "navigation_path": "Create Advertising Strategy",
+          "ui_element": "Advertising Channel dropdown",
+          "test_data": "Digital",
+          "expected_result": "Digital channel is selected"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter the budget amount",
+          "navigation_path": "Create Advertising Strategy",
+          "ui_element": "Budget Amount field",
+          "test_data": "150000",
+          "expected_result": "Budget amount is displayed with the correct currency symbol"
+        },
+        {
+          "step_no": 7,
+          "action": "Set the start and end dates for the campaign",
+          "navigation_path": "Create Advertising Strategy",
+          "ui_element": "Start Date and End Date calendar pickers",
+          "test_data": "Start Date: 2025-01-01, End Date: 2025-03-31",
+          "expected_result": "Both dates are populated and the end date is after the start date"
+        },
+        {
+          "step_no": 8,
+          "action": "Save the advertising strategy",
+          "navigation_path": "Create Advertising Strategy",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "A confirmation toast appears stating \u2018Advertising Strategy saved successfully\u2019 and the user is returned to the Advertising Strategy list page"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the newly created strategy appears in the list with correct details",
+          "navigation_path": "Navigator > Marketing > Marketing Planning > Advertising Strategy",
+          "ui_element": "Advertising Strategy list grid",
+          "test_data": "",
+          "expected_result": "The record \u2018Winter2025_DigitalPush\u2019 is listed with Channel=Digital, Budget=150,000, Start=2025\u201101\u201101, End=2025\u201103\u201131"
+        }
+      ],
+      "expected_final_outcome": "Advertising Strategy record is created without errors and is visible in the Advertising Strategy list with all entered data correctly stored",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Define Advertising Strategy",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Define Advertising Strategy"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Approve Marketing Content for Tactical Campaign",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Marketing Manager role with 'Approve Content' permission",
+        "Tactical campaign named 'Q3 Promo' exists with marketing content in 'Pending Approval' status",
+        "Content item ID 'CONTENT123' is attached to the campaign"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field",
+          "test_data": "marketing.manager@example.com",
+          "expected_result": "Username accepted"
+        },
+        {
+          "step_no": 2,
+          "action": "Enter password and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Password field",
+          "test_data": "SecurePass!23",
+          "expected_result": "User successfully logged in and Home page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Marketing module",
+          "navigation_path": "Navigator > Marketing",
+          "ui_element": "Marketing tile",
+          "test_data": "",
+          "expected_result": "Marketing Landing page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Select 'Campaign Management' work area",
+          "navigation_path": "Navigator > Marketing > Campaign Management",
+          "ui_element": "Campaign Management link",
+          "test_data": "",
+          "expected_result": "Campaign Management page displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Open 'Tactical Campaigns' tab",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Tactical Campaigns",
+          "ui_element": "Tactical Campaigns tab",
+          "test_data": "",
+          "expected_result": "List of tactical campaigns appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for campaign 'Q3 Promo'",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Tactical Campaigns",
+          "ui_element": "Search box",
+          "test_data": "Q3 Promo",
+          "expected_result": "Campaign 'Q3 Promo' appears in the results"
+        },
+        {
+          "step_no": 7,
+          "action": "Open the campaign record",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Tactical Campaigns > Q3 Promo",
+          "ui_element": "Campaign name link",
+          "test_data": "",
+          "expected_result": "Campaign detail page loads"
+        },
+        {
+          "step_no": 8,
+          "action": "Navigate to the 'Content' tab",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Tactical Campaigns > Q3 Promo > Content",
+          "ui_element": "Content tab",
+          "test_data": "",
+          "expected_result": "List of attached content items displayed"
+        },
+        {
+          "step_no": 9,
+          "action": "Select content item with ID 'CONTENT123'",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Tactical Campaigns > Q3 Promo > Content",
+          "ui_element": "Content row checkbox",
+          "test_data": "",
+          "expected_result": "Content item is selected"
+        },
+        {
+          "step_no": 10,
+          "action": "Click the 'Approve' button",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Tactical Campaigns > Q3 Promo > Content",
+          "ui_element": "Approve button",
+          "test_data": "",
+          "expected_result": "Approve confirmation dialog appears"
+        },
+        {
+          "step_no": 11,
+          "action": "Confirm approval in the dialog",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Tactical Campaigns > Q3 Promo > Content",
+          "ui_element": "Confirm button in dialog",
+          "test_data": "",
+          "expected_result": "System processes approval and shows success toast message 'Content approved successfully'"
+        },
+        {
+          "step_no": 12,
+          "action": "Verify content status changes to 'Approved'",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Tactical Campaigns > Q3 Promo > Content",
+          "ui_element": "Status column for CONTENT123",
+          "test_data": "",
+          "expected_result": "Status displays 'Approved'"
+        }
+      ],
+      "expected_final_outcome": "Marketing content ID 'CONTENT123' for tactical campaign 'Q3 Promo' is approved and its status is updated to 'Approved'",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Marketing > Develop Tactical Campaigns > Approve Marketing Content",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Approve Marketing Content"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Tactical Campaign and Add Marketing Content",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Marketing Manager security role with access to Campaign Management and Content Repository",
+        "Test campaign name \"TC_2024_Q3\" is unique",
+        "Test email template file \"promo_q3.html\" is uploaded in the Content Repository",
+        "System clock set to a date prior to campaign start date"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: marketing_user, password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator available"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Create Tactical Campaign page",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaigns > Create Tactical Campaign",
+          "ui_element": "Create Tactical Campaign link",
+          "test_data": "",
+          "expected_result": "Create Tactical Campaign form is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter campaign details and save",
+          "navigation_path": "Create Tactical Campaign form",
+          "ui_element": "Campaign Name field, Campaign Type dropdown, Start Date picker, End Date picker, Save button",
+          "test_data": "Campaign Name: TC_2024_Q3; Campaign Type: Email; Start Date: 2024-10-01; End Date: 2024-12-31",
+          "expected_result": "Campaign is created successfully and a confirmation message 'Tactical Campaign created' appears; campaign appears in Campaigns list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the newly created campaign",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaigns > Campaigns List",
+          "ui_element": "Search field, result row for TC_2024_Q3, Actions > View Details",
+          "test_data": "Search for TC_2024_Q3",
+          "expected_result": "Campaign Details page for TC_2024_Q3 is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Navigate to Manage Content for the campaign",
+          "navigation_path": "Campaign Details page > Related Links > Manage Content",
+          "ui_element": "Manage Content button/link",
+          "test_data": "",
+          "expected_result": "Manage Content screen shows a list of content items (currently empty) and an Add Content button"
+        },
+        {
+          "step_no": 6,
+          "action": "Add marketing content to the campaign",
+          "navigation_path": "Manage Content screen > Add Content dialog",
+          "ui_element": "Add Content button, Content Type dropdown, Content Repository selector, Choose File button, OK button",
+          "test_data": "Content Type: Email Template; Repository: Marketing Content Repository; File: promo_q3.html",
+          "expected_result": "Selected content is listed under the campaign with status 'Draft'"
+        },
+        {
+          "step_no": 7,
+          "action": "Configure content activation details",
+          "navigation_path": "Manage Content screen > Content Item row > Actions > Edit",
+          "ui_element": "Activation Start Date picker, Activation End Date picker, Save button",
+          "test_data": "Activation Start Date: 2024-10-01; Activation End Date: 2024-12-31",
+          "expected_result": "Content item shows updated activation dates and status remains 'Draft'"
+        },
+        {
+          "step_no": 8,
+          "action": "Activate the marketing content",
+          "navigation_path": "Manage Content screen > Content Item row > Actions > Activate",
+          "ui_element": "Activate button, Confirmation dialog > Yes",
+          "test_data": "",
+          "expected_result": "Content status changes to 'Active' and a confirmation message 'Content activated successfully' appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the content is associated and active within the campaign",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaigns > Campaigns List > Search TC_2024_Q3 > View Details > Related Links > Manage Content",
+          "ui_element": "Content Item row",
+          "test_data": "",
+          "expected_result": "The email template promo_q3.html is listed with status 'Active' and activation dates matching the campaign dates"
+        }
+      ],
+      "expected_final_outcome": "Tactical campaign TC_2024_Q3 is created and the specified marketing content is successfully added, configured, and activated, ready for execution",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Marketing > Develop Tactical Campaigns > Implement Marketing Content",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Implement Marketing Content"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Activate Tactical Marketing Campaign",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User with Marketing Manager role is provisioned in Oracle Fusion Cloud",
+        "Marketing functional setup completed (campaign types, segments, budget codes)",
+        "Test data: Campaign Name = 'Q3 Product Launch', Description = 'Launch of new product', Start Date = '2024-10-01', End Date = '2024-12-31', Budget = 50000, Target Segment = 'North America Prospects'"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter username and password, then click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: marketing_user, Password: *****",
+          "expected_result": "User is authenticated and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Marketing work area",
+          "navigation_path": "Home Page > Navigator",
+          "ui_element": "Navigator icon, Marketing tile",
+          "test_data": "",
+          "expected_result": "Marketing work area dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Campaign Management > Campaigns",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaigns",
+          "ui_element": "Campaigns link in the left navigation panel",
+          "test_data": "",
+          "expected_result": "List of existing campaigns is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the 'Create Campaign' button",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaigns",
+          "ui_element": "Create Campaign button (plus icon)",
+          "test_data": "",
+          "expected_result": "Campaign creation wizard opens with multiple tabs"
+        },
+        {
+          "step_no": 5,
+          "action": "On the 'General' tab, enter mandatory campaign details and click Next",
+          "navigation_path": "Campaign Creation Wizard > General Tab",
+          "ui_element": "Campaign Name field, Description field, Campaign Type dropdown, Start Date picker, End Date picker, Next button",
+          "test_data": "Campaign Name: Q3 Product Launch; Description: Launch of new product; Campaign Type: Tactical; Start Date: 2024-10-01; End Date: 2024-12-31",
+          "expected_result": "Entered data is saved and the wizard proceeds to the 'Audience' tab"
+        },
+        {
+          "step_no": 6,
+          "action": "On the 'Audience' tab, select the target segment and click Next",
+          "navigation_path": "Campaign Creation Wizard > Audience Tab",
+          "ui_element": "Target Segment lookup, Next button",
+          "test_data": "Target Segment: North America Prospects",
+          "expected_result": "Segment is associated with the campaign and wizard moves to the 'Budget' tab"
+        },
+        {
+          "step_no": 7,
+          "action": "On the 'Budget' tab, enter the allocated budget and click Next",
+          "navigation_path": "Campaign Creation Wizard > Budget Tab",
+          "ui_element": "Budget Amount field, Next button",
+          "test_data": "Budget: 50000",
+          "expected_result": "Budget is recorded and wizard proceeds to the 'Review' tab"
+        },
+        {
+          "step_no": 8,
+          "action": "On the 'Review' tab, verify all entered information, then click 'Save and Activate'",
+          "navigation_path": "Campaign Creation Wizard > Review Tab",
+          "ui_element": "Review summary, Save and Activate button",
+          "test_data": "",
+          "expected_result": "Campaign is saved, status changes to 'Active', and a confirmation message 'Campaign created and activated successfully' appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Return to the Campaigns list and verify the new campaign appears with status 'Active'",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaigns",
+          "ui_element": "Campaigns grid, filter/search bar",
+          "test_data": "Search: Q3 Product Launch",
+          "expected_result": "The newly created campaign is listed with status 'Active' and details match the input data"
+        }
+      ],
+      "expected_final_outcome": "A tactical marketing campaign named 'Q3 Product Launch' is successfully created, activated, and visible in the campaign list with correct details and Active status",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Marketing > Develop Tactical Campaigns > Design Marketing Campaigns",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Design Marketing Campaigns"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Forecast Campaign Expenses and Submit Budget Request for Tactical Campaign",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Marketing Manager role assigned",
+        "Tactical campaign \"Summer Promo 2025\" is already created and active",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: marketing_mgr, Password: ********",
+          "expected_result": "Dashboard loads and user is authenticated"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Forecast Campaign Expenses page",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Tactical Campaigns > Forecast Campaign Expenses",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "The \"Forecast Campaign Expenses\" landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the tactical campaign to forecast",
+          "navigation_path": "Forecast Campaign Expenses > Campaign List",
+          "ui_element": "Campaign drop\u2011down list",
+          "test_data": "Campaign: Summer Promo 2025",
+          "expected_result": "The selected campaign details are loaded"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter forecasted expense amounts for each cost category",
+          "navigation_path": "Forecast Campaign Expenses > Expense Grid",
+          "ui_element": "Editable grid cells (Media, Creative, Channel, Misc)",
+          "test_data": {
+            "Media": "15000",
+            "Creative": "8000",
+            "Channel": "12000",
+            "Misc": "2000"
+          },
+          "expected_result": "Values are accepted and total forecast (37000) is calculated"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the \"Save\" button to store the forecast",
+          "navigation_path": "Forecast Campaign Expenses > Toolbar",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "A confirmation toast message \"Forecast saved successfully\" appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Navigate to the Request Budget page",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Tactical Campaigns > Request Budget",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "The \"Request Budget\" page opens with the previously saved forecast pre\u2011populated"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the forecasted total amount is displayed correctly",
+          "navigation_path": "Request Budget > Forecast Summary",
+          "ui_element": "Total Forecast field (read\u2011only)",
+          "test_data": "",
+          "expected_result": "Total Forecast shows 37000"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter justification for the budget request",
+          "navigation_path": "Request Budget > Justification Section",
+          "ui_element": "Justification text area",
+          "test_data": "Increase media spend to capture higher market share during peak summer period.",
+          "expected_result": "Justification text is entered"
+        },
+        {
+          "step_no": 9,
+          "action": "Submit the budget request",
+          "navigation_path": "Request Budget > Toolbar",
+          "ui_element": "Submit Request button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears; user confirms \"Yes\""
+        },
+        {
+          "step_no": 10,
+          "action": "Validate that the budget request status changes to \"Requested\"",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Tactical Campaigns > Manage Campaigns",
+          "ui_element": "Status column for the campaign",
+          "test_data": "",
+          "expected_result": "Status for \"Summer Promo 2025\" shows \"Budget Requested\""
+        }
+      ],
+      "expected_final_outcome": "Forecasted campaign expenses are saved and a budget request is successfully submitted, with the campaign status updated to \"Budget Requested\" and the total forecast amount of 37000 reflected in the system.",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Marketing > Develop Tactical Campaigns > Forecast Campaign Expenses and Request Budget",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Forecast Campaign Expenses and Request Budget"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Identify Sales Prospects and Target Products for Tactical Campaign",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Marketing Manager role with access to Campaign Management",
+        "At least one tactical campaign exists in the system (e.g., \"Q3 Product Launch\")",
+        "Relevant product catalog and customer data are loaded in the system",
+        "User is logged out of the Oracle Fusion Cloud application"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: marketing_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Identify Sales Prospects screen",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Tactical Campaigns > Identify Sales Prospects",
+          "ui_element": "Navigation menu items",
+          "test_data": "",
+          "expected_result": "Identify Sales Prospects page is displayed with a list of existing prospect identification runs"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the \"New\" button to start a new prospect identification",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Tactical Campaigns > Identify Sales Prospects",
+          "ui_element": "Button: New",
+          "test_data": "",
+          "expected_result": "A \"Create Prospect Identification\" dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required details for the prospect identification",
+          "navigation_path": "Create Prospect Identification Dialog",
+          "ui_element": "Field: Identification Name; Drop\u2011down: Campaign; Drop\u2011down: Target Product; Multi\u2011select: Industry; Field: Minimum Revenue; Drop\u2011down: Region",
+          "test_data": "Identification Name: Q3_Prospects; Campaign: Q3 Product Launch; Target Product: Premium Widget; Industry: Manufacturing, Technology; Minimum Revenue: 500000; Region: North America",
+          "expected_result": "All entered values are accepted and displayed in the respective fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the \"Run Identification\" button",
+          "navigation_path": "Create Prospect Identification Dialog",
+          "ui_element": "Button: Run Identification",
+          "test_data": "",
+          "expected_result": "System processes the criteria and displays a progress indicator"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify that the prospect list is generated",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Tactical Campaigns > Identify Sales Prospects > Results",
+          "ui_element": "Results grid showing prospect records",
+          "test_data": "",
+          "expected_result": "Grid shows prospect records matching the criteria with columns: Customer Name, Account ID, Industry, Revenue, Region, Target Product"
+        },
+        {
+          "step_no": 7,
+          "action": "Select the first three prospects and click \"Add to Campaign\"",
+          "navigation_path": "Results grid",
+          "ui_element": "Checkboxes next to each prospect; Button: Add to Campaign",
+          "test_data": "",
+          "expected_result": "Selected prospects are associated with the chosen tactical campaign and a confirmation toast message appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Save the prospect identification run",
+          "navigation_path": "Identify Sales Prospects page",
+          "ui_element": "Button: Save",
+          "test_data": "",
+          "expected_result": "Identification run is saved with status \"Completed\" and appears in the identification list"
+        },
+        {
+          "step_no": 9,
+          "action": "Logout of the application",
+          "navigation_path": "Navigator > User Menu > Sign Out",
+          "ui_element": "User menu icon; Link: Sign Out",
+          "test_data": "",
+          "expected_result": "User is logged out and returned to the login page"
+        }
+      ],
+      "expected_final_outcome": "Sales prospects that meet the defined criteria are identified, linked to the tactical campaign, and saved successfully, demonstrating end\u2011to\u2011end functionality of the Identify Sales Prospects and Target Products process",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Marketing > Develop Tactical Campaigns > Identify Sales Prospects and Target Products",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Identify Sales Prospects and Target Products"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Always-On Automated Campaign Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Marketing role with permission to Create Campaign Flows",
+        "Email template 'Monthly Newsletter' is active",
+        "Target audience segment 'Subscribed Customers' exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: marketing_user; Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Define Automated/Always On Campaign Flows screen",
+          "navigation_path": "Navigator > Marketing > Develop Tactical Campaigns > Define Automated / Always On Campaign Flows",
+          "ui_element": "Navigation menu items",
+          "test_data": "",
+          "expected_result": "The 'Campaign Flows' landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new campaign flow",
+          "navigation_path": "Navigator > Marketing > Develop Tactical Campaigns > Define Automated / Always On Campaign Flows > Campaign Flows",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "The 'Create Campaign Flow' page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required campaign details",
+          "navigation_path": "Navigator > Marketing > Develop Tactical Campaigns > Define Automated / Always On Campaign Flows > Create Campaign Flow",
+          "ui_element": "Campaign Name field, Description field, Campaign Type dropdown",
+          "test_data": "Campaign Name: 'AlwaysOn_Newsletter_July2026'; Description: 'Monthly newsletter sent automatically each month'; Campaign Type: 'Always On'",
+          "expected_result": "Fields accept the input without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the trigger condition for the always\u2011on flow",
+          "navigation_path": "Create Campaign Flow > Trigger Definition Section",
+          "ui_element": "Trigger Type dropdown, Schedule expression textbox",
+          "test_data": "Trigger Type: 'Scheduled'; Schedule Expression: '0 0 1 * *' (first day of every month at 00:00)",
+          "expected_result": "Trigger condition is saved and displayed correctly"
+        },
+        {
+          "step_no": 6,
+          "action": "Assign the email template to the flow",
+          "navigation_path": "Create Campaign Flow > Actions Section",
+          "ui_element": "Add Action button, Action Type dropdown, Email Template lookup",
+          "test_data": "Action Type: 'Send Email'; Email Template: 'Monthly Newsletter'",
+          "expected_result": "Email template is linked to the action and appears in the actions list"
+        },
+        {
+          "step_no": 7,
+          "action": "Define the target audience for the flow",
+          "navigation_path": "Create Campaign Flow > Audience Section",
+          "ui_element": "Add Audience button, Audience Lookup",
+          "test_data": "Audience: 'Subscribed Customers'",
+          "expected_result": "Audience is selected and shown in the Audience pane"
+        },
+        {
+          "step_no": 8,
+          "action": "Activate the campaign flow",
+          "navigation_path": "Create Campaign Flow > Header Toolbar",
+          "ui_element": "Activate button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears, confirming activation"
+        },
+        {
+          "step_no": 9,
+          "action": "Confirm activation",
+          "navigation_path": "Create Campaign Flow > Activate Confirmation Dialog",
+          "ui_element": "Confirm button",
+          "test_data": "",
+          "expected_result": "The flow status changes to 'Active' and a success toast message 'Campaign Flow activated successfully' is displayed"
+        },
+        {
+          "step_no": 10,
+          "action": "Save the campaign flow",
+          "navigation_path": "Create Campaign Flow > Header Toolbar",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "The new campaign flow appears in the Campaign Flows list with status 'Active'"
+        }
+      ],
+      "expected_final_outcome": "An always\u2011on automated campaign flow named 'AlwaysOn_Newsletter_July2026' is created, activated, and listed in the Campaign Flows screen with correct trigger, email template, and audience settings.",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Marketing > Develop Tactical Campaigns > Define Automated / Always On Campaign Flows",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Define Automated / Always On Campaign Flows"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Validate Campaign Readiness Check for Draft Campaign",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Marketing functional security role assigned",
+        "Campaign \"Summer Promo 2024\" is created in Draft status with all required assets uploaded (email template, landing page, segmentation list)",
+        "Oracle Fusion Cloud environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: marketing_user, Password: ******",
+          "expected_result": "User is authenticated and redirected to Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Campaigns work area",
+          "navigation_path": "Navigator > Marketing > Campaigns > Campaigns",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Campaigns work area is displayed with list of campaigns"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the draft campaign and open it",
+          "navigation_path": "Campaigns work area > Search bar > Result grid",
+          "ui_element": "Search field, Search button, Campaign name link",
+          "test_data": "Campaign Name: Summer Promo 2024",
+          "expected_result": "Campaign detail page for \"Summer Promo 2024\" opens in Draft mode"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the \"Test Campaign Readiness\" button",
+          "navigation_path": "Campaign Detail page > Actions pane > Test Campaign Readiness",
+          "ui_element": "\"Test Campaign Readiness\" button",
+          "test_data": "",
+          "expected_result": "Readiness test dialog appears with a checklist of readiness criteria"
+        },
+        {
+          "step_no": 5,
+          "action": "Review the readiness results grid",
+          "navigation_path": "Readiness Test dialog > Readiness Results grid",
+          "ui_element": "Readiness Results grid showing criteria rows and status columns",
+          "test_data": "",
+          "expected_result": "All criteria rows (e.g., Email Template Assigned, Landing Page Published, Segmentation List Valid, Approval Workflow Completed) show status \"Ready\""
+        },
+        {
+          "step_no": 6,
+          "action": "Confirm the readiness summary indicates overall readiness",
+          "navigation_path": "Readiness Test dialog > Summary section",
+          "ui_element": "Overall Readiness status label",
+          "test_data": "",
+          "expected_result": "Overall Readiness status displays \"Ready for Execution\""
+        },
+        {
+          "step_no": 7,
+          "action": "Close the readiness test dialog",
+          "navigation_path": "Readiness Test dialog > Close button (X)",
+          "ui_element": "Close (X) icon",
+          "test_data": "",
+          "expected_result": "Readiness test dialog closes and user returns to the campaign detail page"
+        }
+      ],
+      "expected_final_outcome": "The campaign \"Summer Promo 2024\" passes the readiness test with all criteria marked Ready, confirming it is prepared for execution",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Marketing > Execute Campaigns > Test Campaign Readiness",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Execute Campaigns > Test Campaign Readiness"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Launch Draft Campaign \u2013 Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned Marketing Manager role",
+        "Draft campaign \"Summer2026\" exists with required assets uploaded",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: marketing_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Campaigns work area",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaigns",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "Campaigns list page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the draft campaign",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaigns",
+          "ui_element": "Search bar, Filter dropdown",
+          "test_data": "Campaign Name: Summer2026; Status: Draft",
+          "expected_result": "The campaign \"Summer2026\" appears in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the campaign record",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaigns",
+          "ui_element": "Campaign Name link",
+          "test_data": "",
+          "expected_result": "Campaign detail page opens in Edit mode"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the Launch button",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaigns > Campaign Details",
+          "ui_element": "Launch button (top action bar)",
+          "test_data": "",
+          "expected_result": "Launch Campaign dialog appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter launch parameters and confirm",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaigns > Launch Campaign Dialog",
+          "ui_element": "Launch Date field, Effective Time field, Confirm button",
+          "test_data": "Launch Date: 2026-07-15; Effective Time: 09:00 AM",
+          "expected_result": "Parameters are accepted; dialog closes after clicking Confirm"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify campaign status",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaigns > Campaign Details",
+          "ui_element": "Status field on the Summary tab",
+          "test_data": "",
+          "expected_result": "Status changes from \"Draft\" to \"Launched\""
+        },
+        {
+          "step_no": 8,
+          "action": "Validate activity feed records the launch",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaigns > Activity Feed",
+          "ui_element": "Activity Feed list",
+          "test_data": "",
+          "expected_result": "An entry showing \"Campaign launched on 2026-07-15\" is present"
+        }
+      ],
+      "expected_final_outcome": "The draft campaign \"Summer2026\" is successfully launched, status updates to \"Launched\", and the launch action is recorded in the activity feed",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Marketing > Execute Campaigns > Launch Campaigns",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Execute Campaigns > Launch Campaigns"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Manage Campaign Response \u2013 Update Status to Lead",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the Marketing Manager role",
+        "A campaign named \"Summer Promo 2026\" is already active and has at least one recorded response",
+        "Oracle Fusion Cloud environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: marketing_user, Password: ***",
+          "expected_result": "User is authenticated and lands on the Home dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the specific campaign",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaigns",
+          "ui_element": "Search box, Campaign List",
+          "test_data": "Search term: Summer Promo 2026",
+          "expected_result": "Campaign \"Summer Promo 2026\" appears in the list"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the campaign details page",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaigns > Manage Campaign",
+          "ui_element": "Campaign name link",
+          "test_data": "Click on \"Summer Promo 2026\"",
+          "expected_result": "Campaign detail page opens with tabs: Overview, Responses, Activities"
+        },
+        {
+          "step_no": 4,
+          "action": "Switch to the Responses tab",
+          "navigation_path": "Campaign Details > Responses",
+          "ui_element": "Responses tab",
+          "test_data": "",
+          "expected_result": "Responses grid is displayed showing all contacts who have interacted with the campaign"
+        },
+        {
+          "step_no": 5,
+          "action": "Filter responses to show only those with status \"Prospect\"",
+          "navigation_path": "Responses grid > Filter",
+          "ui_element": "Filter icon, Status dropdown",
+          "test_data": "Status = Prospect",
+          "expected_result": "Grid refreshes showing only prospect responses"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the first response record",
+          "navigation_path": "Responses grid",
+          "ui_element": "Row checkbox",
+          "test_data": "",
+          "expected_result": "Record is highlighted and actions toolbar becomes active"
+        },
+        {
+          "step_no": 7,
+          "action": "Click \"Add Note\" to record interaction details",
+          "navigation_path": "Responses grid > Actions Toolbar",
+          "ui_element": "Add Note button",
+          "test_data": "",
+          "expected_result": "Note entry dialog appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter note text and save",
+          "navigation_path": "Add Note Dialog",
+          "ui_element": "Note text area, Save button",
+          "test_data": "Note: Called prospect, expressed interest in product demo.",
+          "expected_result": "Note is saved and appears in the response\u2019s activity feed"
+        },
+        {
+          "step_no": 9,
+          "action": "Change the response status to \"Lead\"",
+          "navigation_path": "Responses grid > Actions Toolbar",
+          "ui_element": "Change Status dropdown, Lead option, Save button",
+          "test_data": "New Status = Lead",
+          "expected_result": "Status column updates to Lead for the selected record"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify the status change persisted",
+          "navigation_path": "Responses grid",
+          "ui_element": "Status column",
+          "test_data": "",
+          "expected_result": "The selected response now shows status \"Lead\" and the note is visible"
+        }
+      ],
+      "expected_final_outcome": "The selected campaign response is successfully updated to Lead status with the interaction note recorded, confirming that the Manage Responses functionality works as intended.",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Marketing > Execute Campaigns > Manage Responses",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Execute Campaigns > Manage Responses"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "kb_id": "f5e5801a-3c08-4338-8b44-0d9f379b93da",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:37.581982+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:37.581982+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Revenue Management",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafrm",
+    "guide_title": "Using Revenue Management",
+    "chapter_title": "Customer Contracts",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/customer-contracts.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fafrm",
+    "financials",
+    "identify contracts in revenue management",
+    "oracle_docs",
+    "revenue management"
+  ],
+  "content": "Oracle Financials \u2014 Revenue Management: Using Revenue Management. Chapter: Customer Contracts. Sections: Identify Contracts in Revenue Management. A customer contract is an agreement between two or more parties that creates enforceable rights and obligations. The contract may exist in the form of a paper document signed by both parties or it can be a contract that's agreed to orally by both parties. The Accounting Standards Codification (ASC) standard\nASC 606 and the International Financial Reporting Standards (IFRS)\nstandard IFRS 15: Define an eligible contract very\nspecifically. See IFRS 15, paragraphs 9 though 16, or ASC 606, paragraphs\n625-10-25-1 through 625-10-25-8 for details. Require that in certain circumstances,\nyou must combine contracts. See IFRS 15, paragraph 17 or ASC 606,\nparagraph 625-10-25-9. Require that you review the transaction\nat inception and identify your promises to the customer as performance\nobligations, using the criteria of distinctness. See IFRS 15, paragraph\n22, and ASC 606, paragraph 625-10-25-14. Require you to determine at inception\nwhether revenue can be recognized either over time (limited to three\ncircumstances) or at a point in time (all other circumstances). See\nIFRS 15, paragraph 32 and ASC 606, paragraph 625-10-25-24. Identify Contracts in Revenue Management In Oracle Revenue Management, customer contracts are made up of a series of source lines. These sources lines represent different portions of the contract. For example, if a customer signs a contract to supply\ncomputer hardware and also to provide technical support for one year\nfrom the date of installation, then the portion of the contract related\nto the supply of computer hardware is captured as a sales order and\nthe portion of the contract related to technical support is captured\nas a service contract. The individual documents are extracted from these\napplications at different points of time and are interfaced with Revenue\nManagement as source documents. In Revenue Management, these documents\nare identified as belonging to one customer contract. The Customer\nContract document is created with lines of these documents. To combine multiple source document lines into a\nsingle customer contract automatically, there must be a common link\nbetween these documents. This common link can be: An identifier that's captured on\nall the source documents or source document lines, for example, a\ncustomer's purchase order number. A specific time period. In other\nwords, all source document lines were created for a customer within\na short span of time. For example, multiple source\ndocument lines created for the same customer within 30 days should\nform part of one accounting contract for revenue recognition purposes. A single invoice can, from a revenue recognition\nstandpoint, represent the following three scenarios: All of the items in the invoice\nwere purchased independently and the invoice must be split into ten\ncustomer contracts. All of the items were purchased\nas one bundle and the entire invoice is identified as one customer\ncontract. Some of the items in the invoice\nare related, and the invoice must be spli",
+  "chapter_title": "Customer Contracts",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/customer-contracts.html",
+  "guide_title": "Using Revenue Management",
+  "product": "Revenue Management",
+  "pillar": "Financials"
+}

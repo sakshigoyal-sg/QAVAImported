@@ -1,0 +1,18 @@
+{
+  "id": "fdd_section12_procurement_before",
+  "type": "fdd_section_grounding",
+  "provider": "deterministic",
+  "model": "catalog-lookup",
+  "tokens": 0,
+  "reference": "FDD Section 12 (Reporting) fallback note for a module with no verified role/report catalog entry.",
+  "hypothesis": "No verified standard-report catalog entry for module 'Procurement' yet \u2014 see data/fdd_role_report_catalog.json to add one from a verified source.",
+  "output_dict": {
+    "catalog_matched": false,
+    "note": "No verified standard-report catalog entry for module 'Procurement' yet \u2014 see data/fdd_role_report_catalog.json to add one from a verified source.",
+    "reference_urls_count": 0
+  },
+  "meta": {
+    "phase": "phase3-before",
+    "module": "Procurement"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "kb_id": "e6af7e5f",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:46:48.560057+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Customer Data Management",
+    "area": "sales",
+    "feature_count": 8,
+    "module_count": 4
+  },
+  "summary": "Customer Data Management 25D What's New: 8 features across 4 modules. 2 require opt-in/setup.",
+  "keywords": [
+    "Customer Data Management",
+    "CX",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Accounts and Contacts",
+    "CX Foundation",
+    "CX Framework",
+    "Search"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Accounts and Contacts",
+      "module": "Accounts and Contacts",
+      "severity": "High",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Accounts and Contacts.",
+      "affected_features": [
+        "View Account Summary in a Banner",
+        "Support Opportunity Selection from Account Hierarchies in Business Plans"
+      ],
+      "key_changes": [
+        "View Account Summary in a Banner",
+        "Support Opportunity Selection from Account Hierarchies in Business Plans"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "CX Foundation",
+      "module": "CX Foundation",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in CX Foundation.",
+      "affected_features": [
+        "Choose Placement for Labels for CX-Picker and Single and Multiselect Fixed Choice List Pickers"
+      ],
+      "key_changes": [
+        "Choose Placement for Labels for CX-Picker and Single and Multiselect Fixed Choice List Pickers"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "CX Framework",
+      "module": "CX Framework",
+      "severity": "Low",
+      "severity_justification": "3 features, 0 require opt-in.",
+      "impact_description": "3 new features in CX Framework.",
+      "affected_features": [
+        "Add multiple records for a related object in the same flow",
+        "Global Action to display custom content and navigate to the URL",
+        "Subview fragment to add custom content"
+      ],
+      "key_changes": [
+        "Add multiple records for a related object in the same flow",
+        "Global Action to display custom content and navigate to the URL",
+        "Subview fragment to add custom content"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Search",
+      "module": "Search",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Search.",
+      "affected_features": [
+        "Hide Manage Columns from Redwood List Pages to Restrict Viewing of Certain Fields",
+        "Adaptive Search REST Describe Now OpenAPI 3.0 Compliant"
+      ],
+      "key_changes": [
+        "Hide Manage Columns from Redwood List Pages to Restrict Viewing of Certain Fields",
+        "Adaptive Search REST Describe Now OpenAPI 3.0 Compliant"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Accounts and Contacts",
+    "CX Foundation",
+    "CX Framework",
+    "Search"
+  ],
+  "recommended_actions": [
+    "Review Accounts and Contacts changes and run regression tests.",
+    "Review CX Foundation changes and run regression tests.",
+    "Review CX Framework changes and run regression tests.",
+    "Review Search changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Customer Data Management 25D delivers 8 new features and enhancements across 4 functional areas. AI-driven features: 1. Features requiring opt-in or setup: 2.",
+  "ai_capabilities": [
+    "Hide Manage Columns from Redwood List Pages to Restrict Viewing of Certain Fields"
+  ]
+}

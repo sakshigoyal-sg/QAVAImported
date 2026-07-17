@@ -1,0 +1,269 @@
+{
+  "kb_id": "11c17231-e901-418a-995d-10704db7d586",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:16:26.983809+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:16:26.983837+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Acquire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Acquire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Acquire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "acquire to retire",
+    "asset",
+    "auto",
+    "l3_gap_closure",
+    "lifecycle",
+    "management",
+    "prepare",
+    "utilize"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Acquire to Retire \u2014 Coverage Gap Closure",
+    "module": "Acquire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Asset Lifecycle Management > Prepare and Deploy Assets > Test and Accept Asset"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Asset Lifecycle Management > Prepare and Deploy Assets > Insure Asset"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Asset Lifecycle Management > Prepare and Deploy Assets > Certify Asset"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Asset Lifecycle Management > Prepare and Deploy Assets > Determine Maintenance Requirements"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Asset Lifecycle Management > Prepare and Deploy Assets > Accept Asset Custody and Deploy"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Asset Lifecycle Management > Prepare and Deploy Assets > Manage Asset Deployment"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Asset Lifecycle Management > Utilize Assets > Maintain Asset Attributes"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Asset Lifecycle Management > Utilize Assets > Manage Asset Records"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Asset Lifecycle Management > Utilize Assets > Depreciate Assets"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Asset Lifecycle Management > Utilize Assets > Impair Assets"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Certify Asset - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Asset Manager role and login credentials",
+        "Asset with number 'ASSET12345' exists in status 'Ready for Certification'",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter username and password and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "asset_manager_user / Password123!",
+          "expected_result": "User is authenticated and the Fusion Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Certify Asset task",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Prepare and Deploy Assets > Certify Asset",
+          "ui_element": "Certify Asset tile",
+          "test_data": "",
+          "expected_result": "Certify Asset landing page is displayed with a search bar"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the asset to certify",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Prepare and Deploy Assets > Certify Asset",
+          "ui_element": "Search bar",
+          "test_data": "ASSET12345",
+          "expected_result": "Asset record 'ASSET12345' appears in the result list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the asset record",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Prepare and Deploy Assets > Certify Asset",
+          "ui_element": "Asset record link (ASSET12345)",
+          "test_data": "",
+          "expected_result": "Asset detail page opens showing asset information"
+        },
+        {
+          "step_no": 5,
+          "action": "Initiate the certification process",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Prepare and Deploy Assets > Certify Asset > Asset Detail",
+          "ui_element": "Certify button",
+          "test_data": "",
+          "expected_result": "Certification dialog box is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter certification details and submit",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Prepare and Deploy Assets > Certify Asset > Certification Dialog",
+          "ui_element": "Certification Type dropdown / Certification Date field / Submit button",
+          "test_data": "Initial / 2026-07-15",
+          "expected_result": "Certification is processed and a success message 'Asset certified successfully' is shown"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the asset status has changed to Certified",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Prepare and Deploy Assets > Certify Asset > Asset Detail",
+          "ui_element": "Asset Status field",
+          "test_data": "",
+          "expected_result": "Asset status displays 'Certified'"
+        }
+      ],
+      "expected_final_outcome": "Asset ASSET12345 transitions from 'Ready for Certification' to 'Certified' without errors, and an audit log entry for the certification action is created",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Asset Lifecycle Management > Prepare and Deploy Assets > Certify Asset",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Certify Asset"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Update Asset Attributes - Location and Owner",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has 'Asset Manager' role",
+        "Asset with ID 'A12345' exists and is in Active status",
+        "Oracle Fusion Cloud environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid username and password and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "username: asset_user, password: ********",
+          "expected_result": "User is authenticated and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Asset Management tile",
+          "navigation_path": "Navigator > Asset Management > Asset Management",
+          "ui_element": "Asset Management tile",
+          "test_data": "",
+          "expected_result": "Asset Management landing page appears"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Manage Assets",
+          "navigation_path": "Navigator > Asset Management > Assets > Manage Assets",
+          "ui_element": "Manage Assets link",
+          "test_data": "",
+          "expected_result": "Manage Assets page with asset list displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter asset ID A12345 and click Search",
+          "navigation_path": "Manage Assets > Search",
+          "ui_element": "Search field, Search button",
+          "test_data": "Asset ID: A12345",
+          "expected_result": "Asset A12345 appears in the results list"
+        },
+        {
+          "step_no": 5,
+          "action": "Click on the asset ID to open the asset details page",
+          "navigation_path": "Manage Assets > Results > Asset ID Link",
+          "ui_element": "Asset ID hyperlink",
+          "test_data": "",
+          "expected_result": "Asset details page for A12345 is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Click Edit to enable edit mode",
+          "navigation_path": "Asset Details > Actions > Edit",
+          "ui_element": "Edit button",
+          "test_data": "",
+          "expected_result": "Fields become editable"
+        },
+        {
+          "step_no": 7,
+          "action": "Change Location to 'Warehouse B'",
+          "navigation_path": "Asset Details > Attributes > Location",
+          "ui_element": "Location field",
+          "test_data": "Location: Warehouse B",
+          "expected_result": "Location field shows 'Warehouse B'"
+        },
+        {
+          "step_no": 8,
+          "action": "Select new owner 'John Doe' from lookup",
+          "navigation_path": "Asset Details > Attributes > Owner",
+          "ui_element": "Owner lookup button",
+          "test_data": "Owner: John Doe",
+          "expected_result": "Owner field shows 'John Doe'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click Save",
+          "navigation_path": "Asset Details > Actions > Save",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Success message 'Asset updated successfully' appears and view mode returns"
+        },
+        {
+          "step_no": 10,
+          "action": "Confirm Location is 'Warehouse B' and Owner is 'John Doe'",
+          "navigation_path": "Asset Details > Attributes",
+          "ui_element": "Location and Owner fields",
+          "test_data": "",
+          "expected_result": "Attributes reflect updated values"
+        }
+      ],
+      "expected_final_outcome": "Asset A12345 attributes are updated with new location and owner, and changes are persisted",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Asset Lifecycle Management > Utilize Assets > Maintain Asset Attributes",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Attributes"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "a12556aa-717f-4662-8d58-468adc5dfc98",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:45:40.678762+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:45:40.678762+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faipm",
+    "guide_title": "Implementing Performance Management",
+    "chapter_title": "Update Performance Document Model Profile Competency Sections",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faipm/update-performance-document-model-profile-competency-sections.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faipm",
+    "hcm",
+    "oracle_docs",
+    "performance management"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Implementing Performance Management. Chapter: Update Performance Document Model Profile Competency Sections. Sections: . You can use the Update Performance Document Model Profile Competency Sections process to update competency sections in performance documents populated using a model profile. You can run the process to add any new competencies or remove unevaluated competencies (no rating or comments added) that were added to job, position, or organization profiles to performance documents that use those profiles. This process is available at My Client Groups > Performance > Process Mass Actions for Performance Documents . When you submit it, it only updates in-progress performance documents. In-progress performance documents are documents where the evaluation tasks, worker self-evaluation, manager evaluation, and manage participant feedback are incomplete. If performance documents include competencies that are no longer relevant, then you need to manually remove them. Competencies that are end dated in Profile Management aren\u2019t automatically removed from performance documents.",
+  "chapter_title": "Update Performance Document Model Profile Competency Sections",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faipm/update-performance-document-model-profile-competency-sections.html",
+  "guide_title": "Implementing Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

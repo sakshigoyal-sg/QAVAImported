@@ -1,0 +1,1030 @@
+{
+  "kb_id": "2ae3f685-a3cd-4e8c-b115-698bf2e4846a",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:11:31.407706+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:11:31.407735+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Source to Pay",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Source to Pay \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Source to Pay \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "cards",
+    "l3_gap_closure",
+    "manage",
+    "orders",
+    "procurement",
+    "purchase",
+    "purchasing",
+    "requisitions",
+    "source to pay",
+    "track"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 12,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 12,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Source to Pay \u2014 Coverage Gap Closure",
+    "module": "Source to Pay",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Purchasing > Manage Requisitions > Amend Requisition"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Purchasing > Manage Requisitions > Internal Material Transfer Requisition"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Purchasing > Track and Manage Delivery of Goods and Services > Receive Goods or Service"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Purchasing > Track and Manage Delivery of Goods and Services > Manage Receipts"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Purchasing > Manage Purchase Orders > Dispatch Purchase Order"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Purchasing > Manage Purchase Orders > Amend Purchase Order"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle Electronic Data Interface (EDI)"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle (Non-EDI)"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Purchasing > Manage Procurement Cards > Issue Procurement Cards"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Amend Approved Requisition - Change Quantity",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Procurement Supervisor role",
+        "Requisition REQ-001234 exists in Approved status",
+        "User has permission to Amend requisitions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: proc_user, Password: ProcPass123",
+          "expected_result": "User is authenticated and lands on Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Requisitions work area",
+          "navigation_path": "Navigator > Procurement > Requisitions > Manage Requisitions",
+          "ui_element": "Navigation menu",
+          "test_data": "",
+          "expected_result": "Manage Requisitions page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific requisition",
+          "navigation_path": "Navigator > Procurement > Requisitions > Manage Requisitions",
+          "ui_element": "Requisition Number search field",
+          "test_data": "REQ-001234",
+          "expected_result": "Requisition REQ-001234 appears in the result list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the requisition record",
+          "navigation_path": "Navigator > Procurement > Requisitions > Manage Requisitions > Search Results",
+          "ui_element": "Requisition hyperlink (REQ-001234)",
+          "test_data": "Click on REQ-001234",
+          "expected_result": "Requisition details page opens in View mode"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the Amend button to enable editing",
+          "navigation_path": "Requisition Header > Actions",
+          "ui_element": "Amend button",
+          "test_data": "",
+          "expected_result": "Requisition switches to editable mode and status changes to In Process"
+        },
+        {
+          "step_no": 6,
+          "action": "Update the quantity on line 1",
+          "navigation_path": "Requisition Lines tab",
+          "ui_element": "Quantity field of line 1",
+          "test_data": "20",
+          "expected_result": "Quantity field is updated to 20 and reflects in the line total"
+        },
+        {
+          "step_no": 7,
+          "action": "Add an amendment note",
+          "navigation_path": "Requisition > Notes",
+          "ui_element": "Add Note button and Note text area",
+          "test_data": "Increasing quantity due to demand surge",
+          "expected_result": "Note is saved and displayed in the Notes section"
+        },
+        {
+          "step_no": 8,
+          "action": "Save and close the requisition",
+          "navigation_path": "Requisition Header",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Changes are persisted and user returns to Manage Requisitions page"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the amendment persisted",
+          "navigation_path": "Navigator > Procurement > Requisitions > Manage Requisitions",
+          "ui_element": "Search results row for REQ-001234",
+          "test_data": "REQ-001234",
+          "expected_result": "Requisition shows status In Process and line quantity equals 20"
+        }
+      ],
+      "expected_final_outcome": "Requisition REQ-001234 is successfully amended with updated quantity and remains in In Process status",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Purchasing > Manage Requisitions > Amend Requisition",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Requisitions > Amend Requisition"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Internal Material Transfer Requisition - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged into Oracle Fusion Cloud with Procurement Specialist role",
+        "Business Unit 'US Manufacturing' is active",
+        "Item 'ITEM001' is defined with inventory tracking enabled",
+        "Source and Destination inventory organizations (e.g., 'Warehouse A' and 'Warehouse B') are defined",
+        "Requisition approval workflow is configured and active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test_user; Password: ******",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Requisitions page",
+          "navigation_path": "Navigator > Procurement > Requisitions > Manage Requisitions",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "Manage Requisitions landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Create Requisition' button",
+          "navigation_path": "Manage Requisitions > Create Requisition",
+          "ui_element": "Create Requisition button",
+          "test_data": "",
+          "expected_result": "Requisition creation wizard opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Select Requisition Type 'Internal Material Transfer' and enter required header information",
+          "navigation_path": "Create Requisition > Requisition Header",
+          "ui_element": "Requisition Type drop\u2011down, Business Unit field, Transaction Type field",
+          "test_data": "Requisition Type: Internal Material Transfer; Business Unit: US Manufacturing; Transaction Type: Transfer",
+          "expected_result": "Requisition Type is set to Internal Material Transfer and header fields accept the values"
+        },
+        {
+          "step_no": 5,
+          "action": "Add a line item for the material to be transferred",
+          "navigation_path": "Create Requisition > Line Items tab",
+          "ui_element": "Add Line button, Item field, Quantity field, Source Inventory Organization field, Destination Inventory Organization field",
+          "test_data": "Item: ITEM001; Quantity: 100; Source Inventory Organization: Warehouse A; Destination Inventory Organization: Warehouse B",
+          "expected_result": "Line is added with the entered values and displays without errors"
+        },
+        {
+          "step_no": 6,
+          "action": "Validate the line to ensure inventory availability at source location",
+          "navigation_path": "Create Requisition > Line Items > Validate button",
+          "ui_element": "Validate button",
+          "test_data": "",
+          "expected_result": "System validates inventory; no error messages appear; quantity is available at source location"
+        },
+        {
+          "step_no": 7,
+          "action": "Submit the requisition for approval",
+          "navigation_path": "Create Requisition > Submit button",
+          "ui_element": "Submit for Approval button",
+          "test_data": "",
+          "expected_result": "Requisition status changes to 'Pending Approval' and a confirmation toast appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Capture the generated Requisition Number from the confirmation message",
+          "navigation_path": "Create Requisition > Confirmation toast",
+          "ui_element": "Requisition Number link",
+          "test_data": "",
+          "expected_result": "Requisition Number (e.g., REQ000123) is displayed and can be clicked"
+        },
+        {
+          "step_no": 9,
+          "action": "Search for the created requisition and verify its status after workflow execution",
+          "navigation_path": "Navigator > Procurement > Requisitions > Manage Requisitions > Search",
+          "ui_element": "Search field, Status column",
+          "test_data": "Requisition Number: REQ000123",
+          "expected_result": "Requisition is found; status is 'Approved' (or appropriate final status) and line details match entered values"
+        }
+      ],
+      "expected_final_outcome": "Internal Material Transfer Requisition is successfully created, approved, and its details (item, quantity, source and destination locations) are recorded correctly in the system",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Purchasing > Manage Requisitions > Internal Material Transfer Requisition",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Requisitions > Internal Material Transfer Requisition"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Receive Goods for Approved Purchase Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned the 'Receiving Clerk' role and has access to Purchasing responsibilities.",
+        "An approved Purchase Order (PO# PO100001) with status 'Approved' exists.",
+        "Supplied goods have been physically delivered to the receiving location.",
+        "Receiving location and inventory subinventory (e.g., 'Receiving') are set up in Inventory."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: receiving_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator accessible."
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Receive Goods task.",
+          "navigation_path": "Navigator > Purchasing > Purchase Orders > Receive Goods",
+          "ui_element": "Navigator menu, Receive Goods link",
+          "test_data": "",
+          "expected_result": "The 'Receive Goods' page is displayed with a search bar for Purchase Orders."
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific Purchase Order.",
+          "navigation_path": "Receive Goods > Search",
+          "ui_element": "Search field, Search button",
+          "test_data": "Purchase Order Number: PO100001",
+          "expected_result": "The PO appears in the result list with status 'Approved' and line items."
+        },
+        {
+          "step_no": 4,
+          "action": "Select the PO and click the 'Create Receipt' button.",
+          "navigation_path": "Receive Goods > PO Results",
+          "ui_element": "Checkbox next to PO, Create Receipt button",
+          "test_data": "",
+          "expected_result": "The 'Create Receipt' wizard opens, displaying the PO line details."
+        },
+        {
+          "step_no": 5,
+          "action": "Enter receipt details for each line item.",
+          "navigation_path": "Create Receipt > Line Details",
+          "ui_element": "Quantity Received field, Receiving Subinventory dropdown, Receiving Locator field, Lot/Serial Number field (if applicable)",
+          "test_data": "Quantity Received: 100 (full quantity), Receiving Subinventory: Receiving, Receiving Locator: LOC01, Lot Number: L001",
+          "expected_result": "All required fields accept the entered data and no validation errors appear."
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Validate' button to run receipt validation.",
+          "navigation_path": "Create Receipt > Actions",
+          "ui_element": "Validate button",
+          "test_data": "",
+          "expected_result": "System validates the receipt; a confirmation message 'Validation successful' is displayed."
+        },
+        {
+          "step_no": 7,
+          "action": "Submit the receipt.",
+          "navigation_path": "Create Receipt > Actions",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "The receipt is processed, and a confirmation pop\u2011up shows 'Receipt submitted successfully' with a receipt number (e.g., REC000123)."
+        },
+        {
+          "step_no": 8,
+          "action": "Verify that the PO status updates to 'Partially Received' (or 'Closed' if full quantity received).",
+          "navigation_path": "Navigator > Purchasing > Purchase Orders > Manage Purchase Orders",
+          "ui_element": "Search field, PO status column",
+          "test_data": "Purchase Order Number: PO100001",
+          "expected_result": "PO status reflects the receipt (e.g., 'Partially Received') and the received quantity matches the entered quantity."
+        },
+        {
+          "step_no": 9,
+          "action": "Navigate to Inventory to confirm inventory balance.",
+          "navigation_path": "Navigator > Inventory Management > Inventory Balance",
+          "ui_element": "Item field, Subinventory dropdown, Locator field, Search button",
+          "test_data": "Item: ITEM001, Subinventory: Receiving, Locator: LOC01",
+          "expected_result": "The inventory balance shows the newly received quantity (100) added to the selected subinventory and locator."
+        }
+      ],
+      "expected_final_outcome": "Goods are successfully received against the approved purchase order, inventory is updated accordingly, and the PO status reflects the receipt without any errors.",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Purchasing > Track and Manage Delivery of Goods and Services > Receive Goods or Service",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Track and Manage Delivery of Goods and Services > Receive Goods or Service"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Verify Receipt for PO",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Purchase Order (PO) #PO12345 exists with line items pending receipt",
+        "User assigned to Purchasing Supervisor role with access to Manage Receipts",
+        "Supplier has shipped the goods"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "username: pproc_user, password: ******",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Receipts",
+          "navigation_path": "Navigator > Purchase > Receipts > Manage Receipts",
+          "ui_element": "Manage Receipts link",
+          "test_data": "",
+          "expected_result": "Manage Receipts work area is displayed with search option"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the PO to receive",
+          "navigation_path": "Manage Receipts > Search",
+          "ui_element": "Search field, PO Number filter",
+          "test_data": "PO Number = PO12345",
+          "expected_result": "PO #PO12345 appears in the result list with status 'Approved'"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the PO and click 'Create Receipt'",
+          "navigation_path": "Manage Receipts > Result List > Action Bar",
+          "ui_element": "Checkbox next to PO, 'Create Receipt' button",
+          "test_data": "",
+          "expected_result": "Create Receipt page opens showing PO line items"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter received quantities for each line item",
+          "navigation_path": "Create Receipt > Line Items",
+          "ui_element": "Received Quantity column",
+          "test_data": "Line 1: Received Qty = 10, Line 2: Received Qty = 5",
+          "expected_result": "Received quantities are accepted and total is calculated"
+        },
+        {
+          "step_no": 6,
+          "action": "Add receipt description and select receipt type",
+          "navigation_path": "Create Receipt > Header",
+          "ui_element": "Receipt Description field, Receipt Type dropdown",
+          "test_data": "Description = 'Goods received from Supplier X', Receipt Type = 'Standard'",
+          "expected_result": "Description and receipt type are saved"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Submit' to post the receipt",
+          "navigation_path": "Create Receipt > Action Bar",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Receipt is saved, a confirmation message 'Receipt created successfully' appears, and the system returns to Manage Receipts"
+        },
+        {
+          "step_no": 8,
+          "action": "Search for the PO again and verify receipt status",
+          "navigation_path": "Manage Receipts > Search",
+          "ui_element": "Search field, PO Number filter",
+          "test_data": "PO Number = PO12345",
+          "expected_result": "PO now shows status 'Partially Received' or 'Received' based on quantities entered"
+        },
+        {
+          "step_no": 9,
+          "action": "Open the receipt record to validate line details",
+          "navigation_path": "Manage Receipts > Result List > Receipt Number link",
+          "ui_element": "Receipt Number hyperlink",
+          "test_data": "",
+          "expected_result": "Receipt details page displays the received quantities matching the data entered"
+        }
+      ],
+      "expected_final_outcome": "Receipt is successfully created for PO #PO12345, line items show correct received quantities, and PO status updates to reflect the receipt",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Purchasing > Track and Manage Delivery of Goods and Services > Manage Receipts",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Track and Manage Delivery of Goods and Services > Manage Receipts"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Dispatch Purchase Order - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Purchasing Manager role",
+        "Purchase Order PO123456 exists in Approved status with line item quantity 100",
+        "Inventory of 100 units is available for dispatch"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: purchasing_mgr, Password: ******",
+          "expected_result": "User is authenticated and lands on the Fusion Home page."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Purchase Orders.",
+          "navigation_path": "Navigator > Procurement > Purchasing > Manage Purchase Orders",
+          "ui_element": "Manage Purchase Orders link",
+          "test_data": "",
+          "expected_result": "Manage Purchase Orders work area is displayed with search criteria panel."
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the purchase order to be dispatched.",
+          "navigation_path": "Navigator > Procurement > Purchasing > Manage Purchase Orders",
+          "ui_element": "Purchase Order Number field, Search button",
+          "test_data": "PO Number: PO123456",
+          "expected_result": "Search results list shows PO123456 in Approved status."
+        },
+        {
+          "step_no": 4,
+          "action": "Open the purchase order record.",
+          "navigation_path": "Search Results > PO123456",
+          "ui_element": "PO123456 link",
+          "test_data": "",
+          "expected_result": "Purchase Order detail page is displayed with tabs (Overview, Lines, Dispatch)."
+        },
+        {
+          "step_no": 5,
+          "action": "Select the Dispatch tab.",
+          "navigation_path": "Purchase Order Detail > Dispatch",
+          "ui_element": "Dispatch tab",
+          "test_data": "",
+          "expected_result": "Dispatch tab opens showing line items ready for dispatch."
+        },
+        {
+          "step_no": 6,
+          "action": "Enter dispatch quantity for the line item and click 'Submit'.",
+          "navigation_path": "Purchase Order Detail > Dispatch",
+          "ui_element": "Quantity to Dispatch field, Submit button",
+          "test_data": "Quantity: 100",
+          "expected_result": "System validates quantity, records the dispatch, and displays a success message."
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the purchase order status is updated.",
+          "navigation_path": "Purchase Order Detail > Overview",
+          "ui_element": "Status field",
+          "test_data": "",
+          "expected_result": "Status changes from Approved to Closed (or Dispatched) reflecting successful dispatch."
+        }
+      ],
+      "expected_final_outcome": "Purchase order PO123456 is successfully dispatched; inventory is reduced by 100 units, and the PO status reflects the completed dispatch.",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Purchasing > Manage Purchase Orders > Dispatch Purchase Order",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Dispatch Purchase Order"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Complete Purchase Order Lifecycle",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Procurement Manager role assigned",
+        "Supplier record exists (Supplier: ACME Supplies)",
+        "Item record exists (Item: 1001 - Widget)",
+        "Budget is available for the PO line"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: procurement.user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Purchase Orders",
+          "navigation_path": "Navigator > Purchasing > Purchase Orders > Manage Purchase Orders",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Purchase Orders landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new PO",
+          "navigation_path": "Navigator > Purchasing > Purchase Orders > Manage Purchase Orders",
+          "ui_element": "Create button (green) on the Manage Purchase Orders page",
+          "test_data": "",
+          "expected_result": "Create Purchase Order page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter PO header details and add a line",
+          "navigation_path": "Navigator > Purchasing > Purchase Orders > Manage Purchase Orders > Create Purchase Order",
+          "ui_element": "Supplier field, Order Type dropdown, Add Line button, Item field, Quantity field, Unit Price field",
+          "test_data": "Supplier: ACME Supplies, Order Type: Standard, Item: 1001 - Widget, Quantity: 50, Unit Price: 20.00",
+          "expected_result": "PO header saved and line appears in the draft PO with correct values"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit the PO for approval",
+          "navigation_path": "Navigator > Purchasing > Purchase Orders > Manage Purchase Orders > Draft PO",
+          "ui_element": "Submit for Approval button",
+          "test_data": "",
+          "expected_result": "PO status changes to 'Approved' after workflow completion"
+        },
+        {
+          "step_no": 6,
+          "action": "Approve the PO (if not auto\u2011approved)",
+          "navigation_path": "Navigator > Approvals > My Approvals > Purchase Order Approvals",
+          "ui_element": "Approve button on the PO approval task",
+          "test_data": "",
+          "expected_result": "PO status updates to 'Approved' and is visible in the Approved PO list"
+        },
+        {
+          "step_no": 7,
+          "action": "Record receipt of the items",
+          "navigation_path": "Navigator > Purchasing > Receipts > Manage Receipts",
+          "ui_element": "Create Receipt button, PO number field, Received Quantity field, Received Date picker",
+          "test_data": "PO Number: <generated PO>, Received Quantity: 50, Received Date: today",
+          "expected_result": "Receipt is created and PO status changes to 'Received'"
+        },
+        {
+          "step_no": 8,
+          "action": "Create an invoice for the PO",
+          "navigation_path": "Navigator > Purchasing > Invoices > Manage Invoices",
+          "ui_element": "Create Invoice button, PO number field, Invoice Amount field, Invoice Date picker",
+          "test_data": "PO Number: <generated PO>, Invoice Amount: 1000.00, Invoice Date: today",
+          "expected_result": "Invoice is generated and PO status changes to 'Invoiced'"
+        },
+        {
+          "step_no": 9,
+          "action": "Close the PO",
+          "navigation_path": "Navigator > Purchasing > Purchase Orders > Manage Purchase Orders",
+          "ui_element": "Select PO row, Close button",
+          "test_data": "",
+          "expected_result": "PO status changes to 'Closed' and no further actions can be taken on the PO"
+        }
+      ],
+      "expected_final_outcome": "Purchase order is successfully created, approved, receipt recorded, invoiced, and closed, confirming the complete PO lifecycle functions as expected",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Amend Purchase Order - Update Quantity and Add Line Item",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Procurement Manager role",
+        "Purchase Order PO12345 exists in 'Open' status",
+        "User is logged into Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "username: procurement_mgr, password: ******",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Purchase Orders",
+          "navigation_path": "Navigator > Procurement > Purchase Orders > Manage Purchase Orders",
+          "ui_element": "Navigator menu links",
+          "test_data": "",
+          "expected_result": "Manage Purchase Orders page is displayed with search criteria panel"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the target purchase order",
+          "navigation_path": "Navigator > Procurement > Purchase Orders > Manage Purchase Orders",
+          "ui_element": "Purchase Order Number search field, Search button",
+          "test_data": "PO Number: PO12345",
+          "expected_result": "Search results list shows PO12345 in 'Open' status"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the purchase order record",
+          "navigation_path": "Navigator > Procurement > Purchase Orders > Manage Purchase Orders > Results Grid",
+          "ui_element": "PO12345 link in results grid",
+          "test_data": "",
+          "expected_result": "Purchase Order Detail page opens displaying header, lines tab, and actions"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter Edit mode to amend the purchase order",
+          "navigation_path": "Navigator > Procurement > Purchase Orders > Purchase Order Details",
+          "ui_element": "Edit (pencil) icon button",
+          "test_data": "",
+          "expected_result": "Purchase Order switches to editable mode; fields become active"
+        },
+        {
+          "step_no": 6,
+          "action": "Update quantity of an existing line item",
+          "navigation_path": "Navigator > Procurement > Purchase Orders > Purchase Order Details > Lines Tab",
+          "ui_element": "Quantity field of line #1",
+          "test_data": "New Quantity: 150",
+          "expected_result": "Quantity field accepts the new value and recalculates line total"
+        },
+        {
+          "step_no": 7,
+          "action": "Add a new line item to the purchase order",
+          "navigation_path": "Navigator > Procurement > Purchase Orders > Purchase Order Details > Lines Tab",
+          "ui_element": "Add Line button, Item field, Quantity field, Unit Price field",
+          "test_data": "Item: 10000003 - Office Chair, Quantity: 20, Unit Price: 120.00",
+          "expected_result": "New line appears in the lines grid with correct values and calculated amount"
+        },
+        {
+          "step_no": 8,
+          "action": "Save and submit the amended purchase order",
+          "navigation_path": "Navigator > Procurement > Purchase Orders > Purchase Order Details",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "System validates changes, displays a confirmation message, and returns to Manage Purchase Orders page"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the amendment was applied",
+          "navigation_path": "Navigator > Procurement > Purchase Orders > Manage Purchase Orders",
+          "ui_element": "Search results grid for PO12345",
+          "test_data": "PO Number: PO12345",
+          "expected_result": "PO12345 shows updated total amount; opening the PO confirms the revised quantity on line #1 and the new line item exists"
+        }
+      ],
+      "expected_final_outcome": "Purchase order PO12345 is successfully amended: quantity of existing line updated to 150, new line item for Office Chair added, total amount reflected accordingly, and the PO remains in 'Open' status ready for further processing",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Purchasing > Manage Purchase Orders > Amend Purchase Order",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Amend Purchase Order"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and EDI\u2011Transmit Purchase Order for EDI\u2011Enabled Supplier",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Purchasing Super User role and EDI Transmission role assigned",
+        "Supplier record with EDI flag enabled and valid EDI partner profile is already created",
+        "Purchasing module and EDI integration (Outbound) are active in the environment",
+        "System time is set to a valid business date"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "User: purchasing_user@example.com / Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Purchase Orders work area",
+          "navigation_path": "Navigator > Procurement > Purchase Orders > Manage Purchase Orders",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The Manage Purchase Orders page is displayed showing the search criteria panel"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create Purchase Order' button",
+          "navigation_path": "Navigator > Procurement > Purchase Orders > Manage Purchase Orders",
+          "ui_element": "\"Create Purchase Order\" button",
+          "test_data": "",
+          "expected_result": "The Create Purchase Order wizard opens on the \"Header\" tab"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter purchase order header information",
+          "navigation_path": "Create Purchase Order > Header Tab",
+          "ui_element": "Supplier field, Order Type field, Business Unit field, Order Date field",
+          "test_data": "Supplier: EDI_Supplier_001; Order Type: Standard; Business Unit: Electronics; Order Date: Today",
+          "expected_result": "Header fields accept the values and display no validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Add a line item",
+          "navigation_path": "Create Purchase Order > Lines Tab",
+          "ui_element": "\"Add Line\" button, Item field, Quantity field, Unit Price field",
+          "test_data": "Item: 12345-ABC; Quantity: 10; Unit Price: 250.00",
+          "expected_result": "Line item appears in the grid with calculated Extended Price (2,500.00) and no errors"
+        },
+        {
+          "step_no": 6,
+          "action": "Click \"Submit\" to route the PO for approval",
+          "navigation_path": "Create Purchase Order > Header Tab",
+          "ui_element": "\"Submit\" button",
+          "test_data": "",
+          "expected_result": "The PO is saved, assigned a unique PO Number (e.g., PO-00012345) and routed to the designated approver; status = \"Pending Approval\""
+        },
+        {
+          "step_no": 7,
+          "action": "Log out and log in as the designated approver",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign Out link, Username field, Password field, Sign In button",
+          "test_data": "User: approver_user@example.com / Password: ********",
+          "expected_result": "Approver is authenticated and sees the Home page"
+        },
+        {
+          "step_no": 8,
+          "action": "Approve the purchase order",
+          "navigation_path": "Navigator > Procurement > Purchase Orders > Approve Purchase Orders",
+          "ui_element": "PO Number search field, \"Search\" button, PO result line, \"Approve\" button",
+          "test_data": "PO Number: PO-00012345",
+          "expected_result": "Approver clicks Approve and confirms; PO status changes to \"Approved\""
+        },
+        {
+          "step_no": 9,
+          "action": "Trigger the EDI outbound transmission for the approved PO",
+          "navigation_path": "Navigator > Procurement > Purchase Orders > Manage Purchase Orders",
+          "ui_element": "PO Number search field, \"Search\" button, PO result line, \"Send to Supplier\" (or \"Export to EDI\") button",
+          "test_data": "PO Number: PO-00012345",
+          "expected_result": "System queues the PO for EDI; EDI status field on the PO row shows \"Pending\""
+        },
+        {
+          "step_no": 10,
+          "action": "Verify that the EDI batch processed the PO successfully",
+          "navigation_path": "Navigator > Integration > EDI Management > Outbound EDI > Manage Outbound EDI Files",
+          "ui_element": "File ID search field, \"Search\" button, Result row showing PO-00012345",
+          "test_data": "PO Number: PO-00012345",
+          "expected_result": "Outbound EDI file containing the PO is listed with status \"Completed\" and a timestamp; a download link is available"
+        },
+        {
+          "step_no": 11,
+          "action": "Confirm that the PO status reflects EDI transmission",
+          "navigation_path": "Navigator > Procurement > Purchase Orders > Manage Purchase Orders",
+          "ui_element": "PO Number search field, \"Search\" button, PO result line, \"Details\" link",
+          "test_data": "PO Number: PO-00012345",
+          "expected_result": "PO details page shows EDI Transmission Status = \"Completed\" and the document type = \"850 Purchase Order\""
+        }
+      ],
+      "expected_final_outcome": "Purchase order is created, approved, successfully transmitted via EDI to the supplier, and the system records a Completed EDI status, providing full end\u2011to\u2011end coverage of the Manage Purchase Order Lifecycle EDI interface",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle Electronic Data Interface (EDI)",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle Electronic Data Interface (EDI)"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Approve Purchase Order in Manage Purchase Order Lifecycle",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Supplier and Item setup",
+        "Purchase Order #PO12345 exists in Draft status",
+        "User logged into Oracle Fusion Cloud with Procurement role"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log into Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid_user / valid_password",
+          "expected_result": "User successfully logged in and lands on Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Purchase Orders",
+          "navigation_path": "Navigator > Procurement > Purchase Order Management > Manage Purchase Orders",
+          "ui_element": "Manage Purchase Orders link",
+          "test_data": null,
+          "expected_result": "Manage Purchase Orders page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the draft purchase order",
+          "navigation_path": "Manage Purchase Orders > Search",
+          "ui_element": "Search field and 'Search' button",
+          "test_data": "PO Number = PO12345",
+          "expected_result": "Purchase order PO12345 appears in the results list"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the purchase order record",
+          "navigation_path": "Manage Purchase Orders > Results Grid",
+          "ui_element": "Checkbox next to PO12345",
+          "test_data": null,
+          "expected_result": "PO12345 row is highlighted"
+        },
+        {
+          "step_no": 5,
+          "action": "Open the purchase order details",
+          "navigation_path": "Manage Purchase Orders > Results Grid > Actions > View",
+          "ui_element": "View link",
+          "test_data": null,
+          "expected_result": "Purchase Order Detail page opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Access the Lifecycle tab",
+          "navigation_path": "Purchase Order Detail > Lifecycle Tab",
+          "ui_element": "Lifecycle tab",
+          "test_data": null,
+          "expected_result": "Lifecycle tab displayed with current status 'Draft'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Submit for Approval' button",
+          "navigation_path": "Purchase Order Detail > Lifecycle Tab",
+          "ui_element": "Submit for Approval button",
+          "test_data": null,
+          "expected_result": "Confirmation dialog appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Confirm submission",
+          "navigation_path": "Confirmation Dialog",
+          "ui_element": "OK button",
+          "test_data": null,
+          "expected_result": "Purchase order status changes to 'Approved' and a success toast message appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the status in the results grid",
+          "navigation_path": "Navigator > Procurement > Purchase Order Management > Manage Purchase Orders > Search",
+          "ui_element": "Status column",
+          "test_data": "PO Number = PO12345",
+          "expected_result": "Status column shows 'Approved' for PO12345"
+        }
+      ],
+      "expected_final_outcome": "Purchase order PO12345 is successfully moved from Draft to Approved status, confirming that the Manage Purchase Order Lifecycle process works as expected for non\u2011EDI orders.",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle (Non-EDI)",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle (Non-EDI)"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Issue New Procurement Card to Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Procurement Card Manager role",
+        "Procurement Card Program is active and configured",
+        "Employee record for John Doe (Employee ID 12345) exists",
+        "Card issuance budget is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "username: pc_manager, password: ******",
+          "expected_result": "Dashboard loads and user is authenticated"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Issue Procurement Cards page",
+          "navigation_path": "Navigator > Procurement Cards > Cards Management > Issue Cards",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Issue Cards page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create Card' button",
+          "navigation_path": "Navigator > Procurement Cards > Cards Management > Issue Cards",
+          "ui_element": "Create Card button",
+          "test_data": "",
+          "expected_result": "Create Card dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter Cardholder information",
+          "navigation_path": "Create Card dialog",
+          "ui_element": "Cardholder Name field, Employee ID field",
+          "test_data": "Name: John Doe, Employee ID: 12345",
+          "expected_result": "Cardholder details are populated and validated"
+        },
+        {
+          "step_no": 5,
+          "action": "Select Card Program",
+          "navigation_path": "Create Card dialog",
+          "ui_element": "Card Program dropdown",
+          "test_data": "Program: Corporate Travel Card",
+          "expected_result": "Program is selected"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter Card Limit and Expiration Date",
+          "navigation_path": "Create Card dialog",
+          "ui_element": "Credit Limit field, Expiration Date picker",
+          "test_data": "Limit: 5000 USD, Expiration: 12/31/2027",
+          "expected_result": "Values accepted"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Submit' button",
+          "navigation_path": "Create Card dialog",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Card issuance request is submitted and a confirmation message is displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "Search for the newly issued card and verify its status",
+          "navigation_path": "Navigator > Procurement Cards > Cards Management > Issue Cards",
+          "ui_element": "Cards list grid, Search field",
+          "test_data": "Employee ID: 12345",
+          "expected_result": "New card appears in the list with status 'Active' and displays correct limit and program"
+        }
+      ],
+      "expected_final_outcome": "Procurement card is successfully issued to the employee, appears as active in the system with the correct limit and program assignment",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Purchasing > Manage Procurement Cards > Issue Procurement Cards",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Procurement Cards > Issue Procurement Cards"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

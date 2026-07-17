@@ -1,0 +1,270 @@
+{
+  "kb_id": "2b53bf09",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:42:42.193773+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Manufacturing",
+    "product": "Manufacturing",
+    "area": "scm",
+    "feature_count": 57,
+    "module_count": 9
+  },
+  "summary": "Manufacturing 26A What's New: 57 features across 9 modules. 41 require opt-in/setup.",
+  "keywords": [
+    "Manufacturing",
+    "Manufacturing",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Advanced Inventory",
+    "Flow Manufacturing (Redwood Experience)",
+    "Manufacturing",
+    "Mobile Manufacturing",
+    "Process Manufacturing (Redwood Experience)"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Advanced Inventory",
+      "module": "Advanced Inventory",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Advanced Inventory.",
+      "affected_features": [
+        "Generate and Print License Plate Numbers in Labels When Reporting Completions into Inventory"
+      ],
+      "key_changes": [
+        "Generate and Print License Plate Numbers in Labels When Reporting Completions into Inventory"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Flow Manufacturing (Redwood Experience)",
+      "module": "Flow Manufacturing (Redwood Experience)",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Flow Manufacturing (Redwood Experience).",
+      "affected_features": [
+        "Sequence Flow Schedules for a Production Line Using the Scheduling Strategy Defined in Production Scheduling",
+        "Define a Production Line Calendar for Flow Schedule Execution",
+        "Import Pull Sequences and Kanban Cards with Predefined Numbers Using REST APIs and the Visual Builder Add-in for Excel"
+      ],
+      "key_changes": [
+        "Sequence Flow Schedules for a Production Line Using the Scheduling Strategy Defined in Production Scheduling",
+        "Define a Production Line Calendar for Flow Schedule Execution",
+        "Import Pull Sequences and Kanban Cards with Predefined Numbers Using REST APIs and the Visual Builder Add-in for Excel"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Manufacturing",
+      "module": "Manufacturing",
+      "severity": "High",
+      "severity_justification": "35 features, 28 require opt-in.",
+      "impact_description": "35 new features in Manufacturing.",
+      "affected_features": [
+        "AI Agent: Operations Assignment Assistant",
+        "AI Agent: Outside Processing Shipping Assistant",
+        "AI Agent: Work Order Sync Assist",
+        "Determine the Product Lot Expiry Date Based on the Earliest Expiring Material",
+        "Enforce Integer Quantities for Materials in Orderless Transactions and Flow Schedule Execution",
+        "Issue or Complete a Lot with a Specific Grade in Work Orders and Flow Schedules",
+        "Modify the Start Date for a Work Definition Version in Draft Status",
+        "Prevent Issue of Expired Lots to Work Orders",
+        "Redwood: Assess Material Availability for Work Order Prioritization",
+        "Redwood: Report Manufacturing Execution Operations Using a New User Experience"
+      ],
+      "key_changes": [
+        "AI Agent: Operations Assignment Assistant",
+        "AI Agent: Outside Processing Shipping Assistant",
+        "AI Agent: Work Order Sync Assist",
+        "Determine the Product Lot Expiry Date Based on the Earliest Expiring Material",
+        "Enforce Integer Quantities for Materials in Orderless Transactions and Flow Schedule Execution",
+        "Issue or Complete a Lot with a Specific Grade in Work Orders and Flow Schedules",
+        "Modify the Start Date for a Work Definition Version in Draft Status",
+        "Prevent Issue of Expired Lots to Work Orders",
+        "Redwood: Assess Material Availability for Work Order Prioritization",
+        "Redwood: Report Manufacturing Execution Operations Using a New User Experience",
+        "Redwood: Report Supplier Operations During Production Execution",
+        "Redwood: Resequence and Execute Work Order Operations During Production Execution",
+        "Redwood: Review Product Genealogy",
+        "Redwood: Review and Correct Errors When Importing Work Orders and Production Transactions",
+        "Redwood: Synchronize and Notify When Formula Changes Impact Process Manufacturing Work Definitions",
+        "Redwood: Use Electronic Records and Electronic Signatures to Close Exceptions When Supervising Production",
+        "Redwood: Use Electronic Signatures and Electronic Records When Completing Operations During Production Execution",
+        "Redwood: Use Electronic Signatures and Electronic Records When Creating and Editing a Standard Operation",
+        "Redwood: Use Electronic Signatures and Electronic Records When Releasing a Manufacturing Work Order",
+        "Redwood: Use Electronic Signatures and Electronic Records When Reporting Material Transactions During Production Execution",
+        "Redwood: Use Electronic Signatures and Electronic Records When Reporting Orderless Transactions",
+        "Redwood: Use Electronic Signatures and Electronic Records When Reporting Outputs During Production Execution",
+        "Redwood: Use Rework, Transform, and Nonstandard Work Order Operations During Production Execution",
+        "Review Work Order Before Manual Completion and Submission for Approval",
+        "Review and Approve a Completed Work Order for Closure",
+        "Supply the Materials of Phantom Components from the Subinventory Defined for the Phantom in the Work Definition",
+        "Sync Work Definition Changes with Unreleased and Released Work Orders",
+        "Use Scheduled Workers as Manufacturing Labor Resource Instances",
+        "Analyze Work Order Operation Execution Data Using Oracle Transactional Business Intelligence",
+        "Delete an Operation from a Released Work Order",
+        "Redwood: Access the Setup and Maintenance Page for Manufacturing Resource Instances for the Selected Organization",
+        "Redwood: Report Work Order Operation Reversal Transactions During Production Execution",
+        "Redwood: Report Work Order Transactions Post Production Using a New User Experience",
+        "Redwood: Validate Production Transaction Data for Work Orders Post Production",
+        "Redwood: View Enhanced Production Transaction History Details When Managing Work Orders and Supervising Production"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 28
+    },
+    {
+      "module_name": "Mobile Manufacturing",
+      "module": "Mobile Manufacturing",
+      "severity": "High",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Mobile Manufacturing.",
+      "affected_features": [
+        "Report Flow Schedule Completion Efficiently Using Industrial Handheld Devices",
+        "Report Orderless Transactions and Returns Using Industrial Handheld Devices"
+      ],
+      "key_changes": [
+        "Report Flow Schedule Completion Efficiently Using Industrial Handheld Devices",
+        "Report Orderless Transactions and Returns Using Industrial Handheld Devices"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Process Manufacturing (Redwood Experience)",
+      "module": "Process Manufacturing (Redwood Experience)",
+      "severity": "Low",
+      "severity_justification": "5 features, 4 require opt-in.",
+      "impact_description": "5 new features in Process Manufacturing (Redwood Experience).",
+      "affected_features": [
+        "Define Operation Yield for Calculated Batch Quantities in Process Manufacturing",
+        "Issue an Item Multiple Times in an Operation for a Process Manufacturing Work Order",
+        "Report a Co-Product or By-Product Across Multiple Operations in a Process Manufacturing Work Order",
+        "Track Intermediate Inputs and Outputs for Calculated Batch Quantities in Process Manufacturing",
+        "Select a Work Definition Based on Batch Size Range When Creating a Work Order for Process Manufacturing"
+      ],
+      "key_changes": [
+        "Define Operation Yield for Calculated Batch Quantities in Process Manufacturing",
+        "Issue an Item Multiple Times in an Operation for a Process Manufacturing Work Order",
+        "Report a Co-Product or By-Product Across Multiple Operations in a Process Manufacturing Work Order",
+        "Track Intermediate Inputs and Outputs for Calculated Batch Quantities in Process Manufacturing",
+        "Select a Work Definition Based on Batch Size Range When Creating a Work Order for Process Manufacturing"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Quality Management",
+      "module": "Quality Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Quality Management.",
+      "affected_features": [
+        "Define and Run Zero Acceptance Sampling"
+      ],
+      "key_changes": [
+        "Define and Run Zero Acceptance Sampling"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "SCM Common Components",
+      "module": "SCM Common Components",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in SCM Common Components.",
+      "affected_features": [
+        "Redwood: Extract Application Data from a Read-Optimized Data Store Using a Redwood Page"
+      ],
+      "key_changes": [
+        "Redwood: Extract Application Data from a Read-Optimized Data Store Using a Redwood Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Smart Operations for Manufacturing (Redwood Experience)",
+      "module": "Smart Operations for Manufacturing (Redwood Experience)",
+      "severity": "Low",
+      "severity_justification": "4 features, 4 require opt-in.",
+      "impact_description": "4 new features in Smart Operations for Manufacturing (Redwood Experience).",
+      "affected_features": [
+        "Automate Quality Inspections Using Connected Equipment and Vision Systems",
+        "Check In and Execute Production at Multiple Workstations Simultaneously",
+        "Monitor Production for Work Centers Without Workstations",
+        "Review Anomaly and Prediction Events from Connected Equipment"
+      ],
+      "key_changes": [
+        "Automate Quality Inspections Using Connected Equipment and Vision Systems",
+        "Check In and Execute Production at Multiple Workstations Simultaneously",
+        "Monitor Production for Work Centers Without Workstations",
+        "Review Anomaly and Prediction Events from Connected Equipment"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "5 features, 2 require opt-in.",
+      "impact_description": "5 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Use Direct Integrations Between Supply Chain Orchestration and Inventory",
+        "Use Direct Integrations Between Supply Chain Orchestration and Manufacturing",
+        "Create Intraorganization Transfer Requests Without Selecting Source Subinventory",
+        "Delete Temporary Data Created When Exploding Configured Items",
+        "Read Subinventory Descriptions in Your Language"
+      ],
+      "key_changes": [
+        "Use Direct Integrations Between Supply Chain Orchestration and Inventory",
+        "Use Direct Integrations Between Supply Chain Orchestration and Manufacturing",
+        "Create Intraorganization Transfer Requests Without Selecting Source Subinventory",
+        "Delete Temporary Data Created When Exploding Configured Items",
+        "Read Subinventory Descriptions in Your Language"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Advanced Inventory",
+    "Flow Manufacturing (Redwood Experience)",
+    "Manufacturing",
+    "Mobile Manufacturing",
+    "Process Manufacturing (Redwood Experience)",
+    "Quality Management",
+    "SCM Common Components",
+    "Smart Operations for Manufacturing (Redwood Experience)",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Advanced Inventory changes and run regression tests.",
+    "Review Flow Manufacturing (Redwood Experience) changes and run regression tests.",
+    "Review Manufacturing changes and run regression tests.",
+    "Review Mobile Manufacturing changes and run regression tests.",
+    "Review Process Manufacturing (Redwood Experience) changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Manufacturing 26A delivers 57 new features and enhancements across 9 functional areas. AI-driven features: 8. Features requiring opt-in or setup: 41.",
+  "ai_capabilities": [
+    "AI Agent: Operations Assignment Assistant",
+    "AI Agent: Outside Processing Shipping Assistant",
+    "AI Agent: Work Order Sync Assist",
+    "Redwood: Assess Material Availability for Work Order Prioritization",
+    "Redwood: Access the Setup and Maintenance Page for Manufacturing Resource Instances for the Selected Organization",
+    "Redwood: View Enhanced Production Transaction History Details When Managing Work Orders and Supervising Production",
+    "Use Direct Integrations Between Supply Chain Orchestration and Inventory",
+    "Use Direct Integrations Between Supply Chain Orchestration and Manufacturing"
+  ]
+}

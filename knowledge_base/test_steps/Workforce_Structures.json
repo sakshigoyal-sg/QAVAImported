@@ -1,0 +1,1228 @@
+{
+  "[25C] Workforce Structures — Comments and Attachments, Summary of Changes Sections Available in Business Rules for Redwood Workforce Structures Pages": {
+    "tc_name": "[25C] Workforce Structures — Comments and Attachments, Summary of Changes Sections Available in Business Rules for Redwood Workforce Structures Pages",
+    "module": "Workforce Structures",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Comments and Attachments, Summary of Changes Sections Available in Business Rules for Redwood Workforce Structures Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Structures",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Workforce Structures page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Comments and Attachments, Summary of Changes Sections Available in Business Rules for Redwood Workforce Structures Pages field with the new value: Test Record 26B",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Comments and Attachments, Summary of Changes Sections Available in Business Rules for Redwood Workforce Structures Pages is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Comments and Attachments, Summary of Changes Sections Available in Business Rules for Redwood Workforce Structures Pages' workflow in Workforce Structures as per specification."
+  },
+  "[25C] Workforce Structures — Enhanced Search Configurability for REST LOVs in Redwood Workforce Structures Pages": {
+    "tc_name": "[25C] Workforce Structures — Enhanced Search Configurability for REST LOVs in Redwood Workforce Structures Pages",
+    "module": "Workforce Structures",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced Search Configurability for REST LOVs in Redwood Workforce Structures Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Structures",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Workforce Structures page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Enhanced Search Configurability for REST LOVs in Redwood Workforce Structures Pages",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Enhanced Search Configurability for REST LOVs in Redwood Workforce Structures Pages information is complete and accurate",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All Enhanced Search Configurability for REST LOVs in Redwood Workforce Structures Pages data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Search Configurability for REST LOVs in Redwood Workforce Structures Pages' workflow in Workforce Structures as per specification."
+  },
+  "[25C] Workforce Structures — Incumbents Section Added to Request a Position Change Process in Redwood": {
+    "tc_name": "[25C] Workforce Structures — Incumbents Section Added to Request a Position Change Process in Redwood",
+    "module": "Workforce Structures",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Incumbents Section Added to Request a Position Change Process in Redwood are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Structures",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Workforce Structures page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Incumbents Section Added to Request a Position Change Process in Redwood field with the new value: Test Record 26B",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Incumbents Section Added to Request a Position Change Process in Redwood is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Incumbents Section Added to Request a Position Change Process in Redwood' workflow in Workforce Structures as per specification."
+  },
+  "[25C] Workforce Structures — Incumbents Supported in Business Rules for Redwood Positions": {
+    "tc_name": "[25C] Workforce Structures — Incumbents Supported in Business Rules for Redwood Positions",
+    "module": "Workforce Structures",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Incumbents Supported in Business Rules for Redwood Positions are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Structures",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Workforce Structures page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Incumbents Supported in Business Rules for Redwood Positions settings as per 26B specifications",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Incumbents Supported in Business Rules for Redwood Positions configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Incumbents Supported in Business Rules for Redwood Positions details are saved correctly",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All entered data is displayed accurately; Incumbents Supported in Business Rules for Redwood Positions is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Incumbents Supported in Business Rules for Redwood Positions' workflow in Workforce Structures as per specification."
+  },
+  "[25D] Workforce Structures — Ability to Mandate Grade Field in Redwood Job and Position Create Pages": {
+    "tc_name": "[25D] Workforce Structures — Ability to Mandate Grade Field in Redwood Job and Position Create Pages",
+    "module": "Workforce Structures",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Ability to Mandate Grade Field in Redwood Job and Position Create Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Structures",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Workforce Structures page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Ability to Mandate Grade Field in Redwood Job and Position Create Pages settings as per 26B specifications",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Ability to Mandate Grade Field in Redwood Job and Position Create Pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Ability to Mandate Grade Field in Redwood Job and Position Create Pages details are saved correctly",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All entered data is displayed accurately; Ability to Mandate Grade Field in Redwood Job and Position Create Pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Ability to Mandate Grade Field in Redwood Job and Position Create Pages' workflow in Workforce Structures as per specification."
+  },
+  "[25D] Workforce Structures — Associate Job Subfamilies with a Job Family": {
+    "tc_name": "[25D] Workforce Structures — Associate Job Subfamilies with a Job Family",
+    "module": "Workforce Structures",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Associate Job Subfamilies with a Job Family are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Structures",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Workforce Structures page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Associate Job Subfamilies with a Job Family settings as per 26B specifications",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Associate Job Subfamilies with a Job Family configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Associate Job Subfamilies with a Job Family details are saved correctly",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All entered data is displayed accurately; Associate Job Subfamilies with a Job Family is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Associate Job Subfamilies with a Job Family' workflow in Workforce Structures as per specification."
+  },
+  "[25D] Workforce Structures — Create New Positions or Reuse Existing Positions with AI Assistance": {
+    "tc_name": "[25D] Workforce Structures — Create New Positions or Reuse Existing Positions with AI Assistance",
+    "module": "Workforce Structures",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create New Positions or Reuse Existing Positions with AI Assistance are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Structures",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Workforce Structures page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create New Positions or Reuse Existing Positions with AI Assistance settings as per 26B specifications",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Create New Positions or Reuse Existing Positions with AI Assistance configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create New Positions or Reuse Existing Positions with AI Assistance details are saved correctly",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All entered data is displayed accurately; Create New Positions or Reuse Existing Positions with AI Assistance is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create New Positions or Reuse Existing Positions with AI Assistance' workflow in Workforce Structures as per specification."
+  },
+  "[25D] Workforce Structures — Enhanced Control with Page Properties in Redwood Workforce Structures Pages": {
+    "tc_name": "[25D] Workforce Structures — Enhanced Control with Page Properties in Redwood Workforce Structures Pages",
+    "module": "Workforce Structures",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced Control with Page Properties in Redwood Workforce Structures Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Structures",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Workforce Structures page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhanced Control with Page Properties in Redwood Workforce Structures Pages settings as per 26B specifications",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Enhanced Control with Page Properties in Redwood Workforce Structures Pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhanced Control with Page Properties in Redwood Workforce Structures Pages details are saved correctly",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All entered data is displayed accurately; Enhanced Control with Page Properties in Redwood Workforce Structures Pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Control with Page Properties in Redwood Workforce Structures Pages' workflow in Workforce Structures as per specification."
+  },
+  "[26A] Workforce Structures — Ability to Hide Buttons in Redwood Workforce Structure Pages": {
+    "tc_name": "[26A] Workforce Structures — Ability to Hide Buttons in Redwood Workforce Structure Pages",
+    "module": "Workforce Structures",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Ability to Hide Buttons in Redwood Workforce Structure Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Structures",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Workforce Structures page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Ability to Hide Buttons in Redwood Workforce Structure Pages settings as per 26B specifications",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Ability to Hide Buttons in Redwood Workforce Structure Pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Ability to Hide Buttons in Redwood Workforce Structure Pages details are saved correctly",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All entered data is displayed accurately; Ability to Hide Buttons in Redwood Workforce Structure Pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Ability to Hide Buttons in Redwood Workforce Structure Pages' workflow in Workforce Structures as per specification."
+  },
+  "[26A] Workforce Structures — Access Redwood Workforce Structures Pages from Functional Setup Manager": {
+    "tc_name": "[26A] Workforce Structures — Access Redwood Workforce Structures Pages from Functional Setup Manager",
+    "module": "Workforce Structures",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Access Redwood Workforce Structures Pages from Functional Setup Manager are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Structures",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Workforce Structures page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Access Redwood Workforce Structures Pages from Functional Setup Manager settings as per 26B specifications",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Access Redwood Workforce Structures Pages from Functional Setup Manager configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Access Redwood Workforce Structures Pages from Functional Setup Manager details are saved correctly",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All entered data is displayed accurately; Access Redwood Workforce Structures Pages from Functional Setup Manager is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Access Redwood Workforce Structures Pages from Functional Setup Manager' workflow in Workforce Structures as per specification."
+  },
+  "[26A] Workforce Structures — Analyze Workforce Structures with AI Assistance": {
+    "tc_name": "[26A] Workforce Structures — Analyze Workforce Structures with AI Assistance",
+    "module": "Workforce Structures",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Analyze Workforce Structures with AI Assistance are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Structures",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Workforce Structures page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Analyze Workforce Structures with AI Assistance settings as per 26B specifications",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Analyze Workforce Structures with AI Assistance configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Analyze Workforce Structures with AI Assistance details are saved correctly",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All entered data is displayed accurately; Analyze Workforce Structures with AI Assistance is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Analyze Workforce Structures with AI Assistance' workflow in Workforce Structures as per specification."
+  },
+  "[26A] Workforce Structures — Create Jobs with AI Assistance": {
+    "tc_name": "[26A] Workforce Structures — Create Jobs with AI Assistance",
+    "module": "Workforce Structures",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create Jobs with AI Assistance are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Structures",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Workforce Structures page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create Jobs with AI Assistance settings as per 26B specifications",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Create Jobs with AI Assistance configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create Jobs with AI Assistance details are saved correctly",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All entered data is displayed accurately; Create Jobs with AI Assistance is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create Jobs with AI Assistance' workflow in Workforce Structures as per specification."
+  },
+  "[26B] Workforce Structures — Manage Jobs with AI Assistance": {
+    "tc_name": "[26B] Workforce Structures — Manage Jobs with AI Assistance",
+    "module": "Workforce Structures",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Manage Jobs with AI Assistance are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Structures",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Workforce Structures page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Manage Jobs with AI Assistance settings as per 26B specifications",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Manage Jobs with AI Assistance configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Manage Jobs with AI Assistance details are saved correctly",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All entered data is displayed accurately; Manage Jobs with AI Assistance is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Manage Jobs with AI Assistance' workflow in Workforce Structures as per specification."
+  },
+  "[26B] Workforce Structures — Save Your Searches on Redwood Workforce Structures Search Pages": {
+    "tc_name": "[26B] Workforce Structures — Save Your Searches on Redwood Workforce Structures Search Pages",
+    "module": "Workforce Structures",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Save Your Searches on Redwood Workforce Structures Search Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Structures",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Workforce Structures page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Save Your Searches on Redwood Workforce Structures Search Pages",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Save Your Searches on Redwood Workforce Structures Search Pages information is complete and accurate",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All Save Your Searches on Redwood Workforce Structures Search Pages data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Save Your Searches on Redwood Workforce Structures Search Pages' workflow in Workforce Structures as per specification."
+  },
+  "[26B] Workforce Structures — Search Configurability of Action Reasons LOV in Redwood Workforce Structures Pages": {
+    "tc_name": "[26B] Workforce Structures — Search Configurability of Action Reasons LOV in Redwood Workforce Structures Pages",
+    "module": "Workforce Structures",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Search Configurability of Action Reasons LOV in Redwood Workforce Structures Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Structures",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Workforce Structures page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Search Configurability of Action Reasons LOV in Redwood Workforce Structures Pages",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Search Configurability of Action Reasons LOV in Redwood Workforce Structures Pages information is complete and accurate",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All Search Configurability of Action Reasons LOV in Redwood Workforce Structures Pages data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Search Configurability of Action Reasons LOV in Redwood Workforce Structures Pages' workflow in Workforce Structures as per specification."
+  },
+  "[26C] Workforce Structures — Additional Attributes Deliver-to-Site and Receivable Materials Now Available On Redwood Locations Pages": {
+    "tc_name": "[26C] Workforce Structures — Additional Attributes Deliver-to-Site and Receivable Materials Now Available On Redwood Locations Pages",
+    "module": "Workforce Structures",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Additional Attributes Deliver-to-Site and Receivable Materials Now Available On Redwood Locations Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Structures",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Workforce Structures page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the source document (PO/Order) to Ship",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Source document is found with eligible lines"
+      },
+      {
+        "step_no": 4,
+        "action": "Select the lines and click 'Ship'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Ship page opens showing the eligible lines"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required details: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All details are entered without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Review the Additional Attributes Deliver-to-Site and Receivable Materials Now Available On Redwood Locations Pages settings and click 'Confirm' or 'Submit'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Success message: 'Ship completed successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify inventory/fulfillment balances are updated",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Quantities and statuses are updated correctly; Additional Attributes Deliver-to-Site and Receivable Materials Now Available On Redwood Locations Pages is reflected"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Additional Attributes Deliver-to-Site and Receivable Materials Now Available On Redwood Locations Pages' workflow in Workforce Structures as per specification."
+  },
+  "[26C] Workforce Structures — Advanced Search Available for Position LOVs on Redwood Positions Pages": {
+    "tc_name": "[26C] Workforce Structures — Advanced Search Available for Position LOVs on Redwood Positions Pages",
+    "module": "Workforce Structures",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Advanced Search Available for Position LOVs on Redwood Positions Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Structures",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Workforce Structures page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Advanced Search Available for Position LOVs on Redwood Positions Pages",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Advanced Search Available for Position LOVs on Redwood Positions Pages information is complete and accurate",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All Advanced Search Available for Position LOVs on Redwood Positions Pages data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Advanced Search Available for Position LOVs on Redwood Positions Pages' workflow in Workforce Structures as per specification."
+  },
+  "[26C] Workforce Structures — Configure HCM Search Views for the Redwood Jobs Search Page": {
+    "tc_name": "[26C] Workforce Structures — Configure HCM Search Views for the Redwood Jobs Search Page",
+    "module": "Workforce Structures",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Configure HCM Search Views for the Redwood Jobs Search Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Structures",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Workforce Structures page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Configure HCM Search Views for the Redwood Jobs Search Page",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Configure HCM Search Views for the Redwood Jobs Search Page information is complete and accurate",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All Configure HCM Search Views for the Redwood Jobs Search Page data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configure HCM Search Views for the Redwood Jobs Search Page' workflow in Workforce Structures as per specification."
+  },
+  "[26C] Workforce Structures — Manage Jobs with AI Assistance": {
+    "tc_name": "[26C] Workforce Structures — Manage Jobs with AI Assistance",
+    "module": "Workforce Structures",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Manage Jobs with AI Assistance are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Workforce Structures",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Workforce Structures page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Manage Jobs with AI Assistance settings as per 26B specifications",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The Manage Jobs with AI Assistance configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Manage Jobs with AI Assistance details are saved correctly",
+        "navigation": "Navigator > Workforce Structures",
+        "expected_result": "All entered data is displayed accurately; Manage Jobs with AI Assistance is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Manage Jobs with AI Assistance' workflow in Workforce Structures as per specification."
+  }
+}

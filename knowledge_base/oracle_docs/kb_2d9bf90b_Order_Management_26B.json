@@ -1,0 +1,37 @@
+{
+  "kb_id": "2d9bf90b-133a-4b7b-b054-6c52e5fa7355",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:48.306998+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:48.306998+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauom",
+    "guide_title": "Using Order Management",
+    "chapter_title": "Search Sales Orders and Order Lines",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/search-an-attribute-for-more-than-one-value.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "add conditions to your search",
+    "chapter",
+    "fauom",
+    "filter your search",
+    "oracle_docs",
+    "order management",
+    "scm",
+    "search attributes for more than one value"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Using Order Management. Chapter: Search Sales Orders and Order Lines. Sections: Search Attributes for More Than One Value, Filter Your Search, Add Conditions to Your Search, Search for Your Specific Values, Improve Your Saved Searches. Search Attributes for More Than One Value If you specify more than one attribute when you search, then Order Management uses an AND condition. Assume you have these sales orders in your database: Sales Order Status 44444 Awaiting Billing 55555 Processing 66666 Draft Assume you do this search: Attribute Value Order Equals 44444 Status Equals Awaiting Billing The search results will contain order 44444. Assume you do this search: Attribute Value Order Equals 44444 Status Equals Draft The search results won't contain any value. If you specify more than one value for the same attribute, then Order Management applies an OR condition on that attribute. Assume you do this search: Attribute Value Status Equals Draft Status Equals Processing Order Management applies an OR condition between the status values: Search for order Status equals Draft, or Status equals Processing. Filter Your Search Most attributes that you can search display the top 10 values according to how frequently they occur on your sales orders or order lines, by default. For example, click Line Status but don't enter any characters, and you might see: Not Started (1982) Scheduled (565) Awaiting Shipping (1467) Manual Scheduling Required (782) Closed (348) Picked (435) Billed (303) If that list doesn't contain the values you seek, then enter a few characters. For example, enter await , and you might see: Awaiting Shipping (1467) Awaiting Billing (831) Awaiting Fulfillment (396) Awaiting Receiving (222) Awaiting Response (180) For details about how search works, see Overview of Search . Add Conditions to Your Search Search on Order Management's redesigned pages uses some special characters as delimiters, such as the space ( ), hyphen (-), and comma (,). You can use them to create an OR condition in your search. You can use the underscore (_) to create an AND condition. Assume you need to search the Warehouse Code attribute on the order header for the value 111-222, and you have these sales orders: Sales Order Warehouse Code 1 111 2 222 3 111-222 If you search for 111-222, your search will return orders 1, 2, and 3. If you search for 111_222, your search will return order 3. Search for Your Specific Values Most attributes that you can search display the top 10 values according to how frequently they occur on your sales orders or order lines, by default. For example, click Line Status but don't enter any characters, and you might see: Not Started (1982) Scheduled (565) Awaiting Shipping (1467) Manual Scheduling Required (782) Closed (348) Picked (435) Billed (303) If that list doesn't contain the values you seek, then enter a few characters. For example, enter await , and you might see: Awaiting Shipping (1467) Awaiting Billing (831) Awaiting Fulfillment (396) Awaiting Receiving (222) Awaiting Response (180) Improve Your Saved Searches See Redwood: Improve Your Saved Searches .",
+  "chapter_title": "Search Sales Orders and Order Lines",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/search-an-attribute-for-more-than-one-value.html",
+  "guide_title": "Using Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

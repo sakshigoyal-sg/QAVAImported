@@ -1,0 +1,37 @@
+{
+  "kb_id": "c16fdd31-6cd1-4cc3-a5ff-b4447f48afb7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:42:10.072422+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:42:10.072422+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Accounting Hub",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faaac",
+    "guide_title": "Implementing Accounting Hub",
+    "chapter_title": "Setup Data Import and Export for Oracle Accounting Hub Cloud",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faiac/setup-data-import-and-export-for-oracle-accounting-hub-cloud.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "accounting hub",
+    "chapter",
+    "faaac",
+    "financials",
+    "oracle_docs",
+    "setup tasks performed after import",
+    "setup tasks performed before export",
+    "setup tasks performed before import"
+  ],
+  "content": "Oracle Financials \u2014 Accounting Hub: Implementing Accounting Hub. Chapter: Setup Data Import and Export for Oracle Accounting Hub Cloud. Sections: Setup Tasks Performed Before Export, Setup Tasks Performed Before Import, Setup Tasks Performed After Import. These sections describe the manual tasks that\nyou must complete as part of the setup data export and import processes\nfor the Oracle Accounting Hub Cloud offering. This table contains manual tasks that must be completed\nas part of the setup data export and import processes for the Oracle\nAccounting Hub Cloud offering. Section Description Setup tasks performed before export You must perform these tasks prior to initiating export\nprocesses for the Oracle Accounting Hub Cloud offering. Setup tasks performed before import You must perform these tasks prior to initiating import\nprocesses for the Oracle Accounting Hub Cloud offering. Setup tasks performed after import Setup data for these tasks is not imported from the\nsource instance. Review and perform the manual setups steps on the\ntarget instance as required. Refer to the Oracle Applications Cloud Using Functional\nSetup Manager guide for the steps to perform setup data export and\nimport processes. Setup Tasks Performed Before Export Prior to initiating export processes from\nthe source instance, you must verify and update setup for this task.\nRequired to ensure that data is correctly imported into the target\ninstance. This table contains setup tasks performed before\nexport. Activity Name Task Name Setup Steps Define Chart of Accounts Manage Account Combinations Account combinations are not exported from the source\ninstance. Before exporting, navigate to the Manage Chart of Accounts\nInstance page on the source instance and verify that dynamic insertion\nis enabled for your charts of accounts. As long as dynamic insertion\nis enabled, account combinations are created automatically as needed\non the target instance. Setup Tasks Performed Before Import Prior to initiating import processes into\nthe target instance, you must verify and update setup for this task. This table contains setup tasks performed before\nimport. Activity Name Task Name Setup Steps Define Common Applications Configuration for Oracle\nAccounting Hub Cloud Define Implementation Users The import process does not include implementation\nusers and roles associated with them. For more information, see Oracle Fusion Middleware\nEnterprise Deployment Guide for Oracle Identity Management (Oracle\nFusion Applications Edition). Setup Tasks Performed After Import Setup data for the following tasks are not\nimported. Review these tasks for relevance to your implementation.\nFor relevant tasks, open the corresponding setup pages from your implementation\nproject to create the setup on the target instance as needed. This table contains setup tasks performed after import. Activity Name Task Name Define General Ledger Options Manage Journal Approval Rules Manage Document Sequences Define Document Sequences Manage Document Sequences Define Approval Management for Financials Manage Task Configurations for Financials Manage Approval Groups for Financials Setup data for the following tasks are not imported\nfrom the source instance. Review the steps in the followi",
+  "chapter_title": "Setup Data Import and Export for Oracle Accounting Hub Cloud",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faiac/setup-data-import-and-export-for-oracle-accounting-hub-cloud.html",
+  "guide_title": "Implementing Accounting Hub",
+  "product": "Accounting Hub",
+  "pillar": "Financials"
+}

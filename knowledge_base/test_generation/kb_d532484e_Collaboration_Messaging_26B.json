@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_d532484e_Collaboration_Messaging_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.653002",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.653002",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "Collaboration Messaging",
+    "pillar": "Platform",
+    "oracle_release": "26B",
+    "process_name": "Collaboration Messaging Core Workflows",
+    "source_filename": "kb_d532484e_Collaboration_Messaging_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "Collaboration Messaging",
+    "pillar": "Platform"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Message Delivery Configuration with Valid Data — Collaboration Messaging",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Collaboration Messaging access role",
+        "Required configuration for Message Delivery Configuration is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Collaboration Messaging",
+          "navigation_path": "Navigator > Tools > Collaboration Messaging Framework",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Collaboration Messaging landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create Message Delivery Configuration or equivalent action",
+          "navigation_path": "Navigator > Tools > Collaboration Messaging Framework > Create Message Delivery Configuration",
+          "ui_element": "Create Message Delivery Configuration button / Add icon",
+          "test_data": "",
+          "expected_result": "Create Message Delivery Configuration form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including Trading Partner and save",
+          "navigation_path": "Navigator > Tools > Collaboration Messaging Framework > Create Message Delivery Configuration",
+          "ui_element": "Trading Partner field, required fields, Save button",
+          "test_data": "Trading Partner: Acme Supplier EDI, Message Type: Purchase Order (850), Delivery Method: AS2, Host: supplier.acme.com:4443, Direction: Outbound",
+          "expected_result": "Message Delivery Configuration is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm Message Delivery Configuration and verify success status",
+          "navigation_path": "Navigator > Tools > Collaboration Messaging Framework",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "Message Delivery Configuration status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "Message Delivery Configuration is successfully created and submitted in Collaboration Messaging. Status reflects successful processing and record is visible in the Collaboration Messaging list view."
+    },
+    {
+      "tc_name": "Submit Message Delivery Configuration Without Required Trading Partner — Collaboration Messaging",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has Collaboration Messaging access role",
+        "Collaboration Messaging is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Collaboration Messaging",
+          "navigation_path": "Navigator > Tools > Collaboration Messaging Framework",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Collaboration Messaging landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Message Delivery Configuration form",
+          "navigation_path": "Navigator > Tools > Collaboration Messaging Framework > Create Message Delivery Configuration",
+          "ui_element": "Create Message Delivery Configuration button",
+          "test_data": "",
+          "expected_result": "Create Message Delivery Configuration form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave Trading Partner field blank and attempt to save",
+          "navigation_path": "Navigator > Tools > Collaboration Messaging Framework > Create Message Delivery Configuration",
+          "ui_element": "Trading Partner field (left empty), Save button",
+          "test_data": "Trading Partner: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > Tools > Collaboration Messaging Framework > Create Message Delivery Configuration",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'Trading Partner is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of Message Delivery Configuration without the required Trading Partner. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Send EDI Message When Trading Partner Connection Is Unavailable — Collaboration Messaging",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has Collaboration Messaging access role",
+        "Collaboration Messaging is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Collaboration Messaging",
+          "navigation_path": "Navigator > Tools > Collaboration Messaging Framework",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Collaboration Messaging landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Message Delivery Configuration form",
+          "navigation_path": "Navigator > Tools > Collaboration Messaging Framework > Create Message Delivery Configuration",
+          "ui_element": "Create Message Delivery Configuration button",
+          "test_data": "",
+          "expected_result": "Create Message Delivery Configuration form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > Tools > Collaboration Messaging Framework > Create Message Delivery Configuration",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "Trading Partner: OFFLINE_PARTNER_001, Message: PO 850, Connection Status: Timeout, Expected: Message queued for retry, alert sent to admin",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > Tools > Collaboration Messaging Framework > Create Message Delivery Configuration",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Message Delivery Configuration gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}

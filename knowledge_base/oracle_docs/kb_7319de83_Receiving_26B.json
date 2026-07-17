@@ -1,0 +1,37 @@
+{
+  "kb_id": "7319de83-ab1b-4301-b82a-953441b8547e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:42:02.960457+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:42:02.960457+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receiving",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famli",
+    "guide_title": "Using Receiving",
+    "chapter_title": "Receipt Creation",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famli/receipt-creation.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "famli",
+    "new receipt or existing receipt",
+    "oracle_docs",
+    "packing units, subinventories, and locators",
+    "quantity and date tolerances",
+    "receiving",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Receiving: Using Receiving. Chapter: Receipt Creation. Sections: New Receipt or Existing Receipt, Quantity and Date Tolerances, Packing Units, Subinventories, and Locators, Receipt Routing, Multiple Distributions. Creating receipts is the process of recording\ngoods that have arrived at the distribution center into the warehouse\nsystem. Creating receipts is also known as receiving shipment lines. These aspects are important when receiving shipment\nlines: New receipt or existing receipt Quantity and date tolerances Packing units, subinventories, and\nlocators Receipt routing Multiple distributions Lot and serial number information E-signatures for approval New Receipt or Existing Receipt You can create a new receipt or add the items\nfrom the shipment to an existing receipt. If you create a new receipt,\nyou access the Create Receipt page to enter the receipt header details.\nIf you add the items to an existing receipt, you access the Add to\nReceipt page to select the receipt number. Quantity and Date Tolerances Oracle Receiving performs checks against the quantity and date when receiving items. These checks include: Overreceipt tolerance The maximum acceptable percentage of quantity that can\nbe received in excess of the order quantity. Your organization indicates\nthe overreceipt tolerance and whether to prohibit the transaction,\ndisplay a warning message while permitting the transaction, or permit\nthe transaction without a warning, Early and late receipt tolerance The number of calendar days before and after the shipment\ndelivery date that you allow receipt. Your organization indicates\nthe early and late receipt tolerances and whether to prohibit the\ntransaction, display a warning message while permitting the transaction,\nor permit the transaction without a warning. Note: The warehouse manager can edit the quantity and date\ntolerances on the Manage Receiving Parameters page. Packing Units, Subinventories, and Locators Many distribution centers have a large receiving\narea that's divided into many subinventories and locators. These distribution\ncenters also store received material in containers known as packing\nunits. When creating the receipt, you can optionally enter packing\nunit, subinventory, and locator information. Receipt Routing When you receive a shipment line with direct\nreceipt routing, items are put away automatically upon receipt creation. For all other routing methods, you must manually put\naway the received items. Multiple Distributions When a purchase order schedule contains multiple\ndistributions and the receipt routing is set to direct delivery, the\ndestination type defaults to Multiple . You receive at the distribution level if the receipt routing is\ndirect delivery. You receive at the schedule level if the receipt\nrouting is standard or inspection required. To expand the line and\nshow all distributions, select the Show All\nDistributions item from the Actions menu of the Receive Lines and Receive Line pages. For requisition-sourced transfer order lines that\nuse direct receipt routing, select the Show\nAll Distributions item from the Actions menu to obtain the transfer order distributions\nand populate the receipt quantity for each distribution li",
+  "chapter_title": "Receipt Creation",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famli/receipt-creation.html",
+  "guide_title": "Using Receiving",
+  "product": "Receiving",
+  "pillar": "SCM"
+}

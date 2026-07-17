@@ -368,5 +368,10 @@
       ]
     }
   ],
-  "executive_summary": "Oracle Fusion Cloud release 26A introduces significant changes across Human Capital Management (HCM), Financials, Procurement, Supply Chain Management (SCM), and Platform/Integration. The overall risk rating is High due to the potential impact on existing configurations and integrations. The top 3 highest-risk areas are the changes to the purchase orders API, the View Legal Employer Changes dashboard, and the Manage Workforce Structures feature. Immediate actions are required to review and update profile options for Redwood enablement, test the purchase orders API, and update approval rules. The estimated total testing effort is High, and a go/no-go recommendation is contingent upon successful testing and validation of the changes."
+  "executive_summary": "Oracle Fusion Cloud release 26A introduces significant changes across Human Capital Management (HCM), Financials, Procurement, Supply Chain Management (SCM), and Platform/Integration. The overall risk rating is High due to the potential impact on existing configurations and integrations. The top 3 highest-risk areas are the changes to the purchase orders API, the View Legal Employer Changes dashboard, and the Manage Workforce Structures feature. Immediate actions are required to review and update profile options for Redwood enablement, test the purchase orders API, and update approval rules. The estimated total testing effort is High, and a go/no-go recommendation is contingent upon successful testing and validation of the changes.",
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-12T12:04:26.050973+00:00",
+  "usage_count": 0
 }

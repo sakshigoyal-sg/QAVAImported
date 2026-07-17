@@ -1,0 +1,36 @@
+{
+  "kb_id": "bda602a6-b93d-405b-a890-e6f47821ccef",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:06.617787+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:06.617787+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oapro",
+    "guide_title": "Implementing Procurement",
+    "chapter_title": "Guidelines for Creating Conversion Rate Types",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/guidelines-for-creating-conversion-rate-types.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "enforce inverse relationships",
+    "oapro",
+    "oracle_docs",
+    "procurement",
+    "select contra currencies",
+    "select pivot currencies"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Implementing Procurement. Chapter: Guidelines for Creating Conversion Rate Types. Sections: Enforce Inverse Relationships, Select Pivot Currencies, Select Contra Currencies, Enable Cross Rates and Allow Cross Rate Overrides, Maintain Cross Rate Rules. Maintain different conversion rates between currencies for the same period using conversion rate types. The following conversion rate types are predefined: Spot Corporate User Fixed You can use different rate types for different business\nneeds. During journal entry, the conversion rate is provided automatically\nbased on the selected conversion rate type and currency, unless the\nrate type is User . For User rate types, you must enter a conversion\nrate. You can define additional rate types as needed. Set your most\nfrequently used rate type as the default. Conversion rate types can't\nbe deleted. Assign conversion rate types to automatically populate\nthe associated rate for your period average and period end rates for\nthe ledger. For example, you can assign the conversion rate type of Spot to populate period average rates, and\nthe conversion rate type of Corporate to populate period end rates. Period average and period end rates\nare used in translation of account balances. Conversion rate types are used to automatically assign\na rate when you perform the following accounting functions: Convert foreign currency journal\namounts to ledger currency equivalents. Convert journal amounts from source\nledgers to reporting currencies or secondary ledgers. Run revaluation or translation processes. When creating conversion rates, decide whether to: Enforce inverse relationships Select pivot currencies Select contra currencies Enable cross rates and allow cross-rate\noverrides Maintain cross-rate rules Enforce Inverse Relationships The Enforce Inverse\nRelationship option indicates whether to enforce the automatic\ncalculation of inverse conversion rates when defining daily rates.\nThe following table describes the impact of selecting or not selecting\nthe option. Action Results Selected When you enter a daily rate to convert currency A\nto currency B, the inverse rate of currency B to currency A is automatically\ncalculated and entered in the adjacent column. If either rate is changed,\nthe application automatically recalculates the other rate. You can update the application calculated inverse\nrate, but once you do, the related rate is updated. The option enforces\nthe inverse relationship is maintained but doesn't prevent you from\nupdating the rates. Not Selected The inverse rate is calculated, but you can change\nthe rate and update the daily rates table without the corresponding\nrate being updated. Select Pivot Currencies Select a pivot currency that's commonly used\nin your currency conversions. A pivot currency is the central currency\nthat interacts with contra currencies. For example, you set up a daily\nrate between the US dollar (USD) and the Euro currency (EUR) and another\nbetween the USD and the Canadian dollar (CAD). USD is the pivot currency\nin creating a rate between EUR and CAD. EUR and CAD are the contra\ncurrencies. Select the pivot currency from the list of values which\ncontains those currencies that are enabled, effective, and not a statistical\n(STAT) curre",
+  "chapter_title": "Guidelines for Creating Conversion Rate Types",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/guidelines-for-creating-conversion-rate-types.html",
+  "guide_title": "Implementing Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

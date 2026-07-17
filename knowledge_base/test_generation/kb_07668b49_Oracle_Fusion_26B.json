@@ -1,0 +1,1353 @@
+{
+  "kb_id": "07668b49-5704-40e4-9b88-789cf82b6eee",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-03T02:12:23.358538+00:00",
+  "source": "auto_save",
+  "oracle_version": "26B",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-10-01T02:12:23.358545+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Oracle Fusion",
+    "oracle_release": "26B",
+    "doc_type": "SCENARIO_BUILDER",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "source_filename": "",
+    "process_name": "Order Management"
+  },
+  "keywords": [
+    "26b",
+    "approval",
+    "business",
+    "creating",
+    "creatinga",
+    "data",
+    "field",
+    "happy",
+    "mandatory",
+    "oracle fusion",
+    "order",
+    "path:",
+    "rule",
+    "sales",
+    "scenario_builder",
+    "scope:",
+    "test",
+    "user-specified",
+    "validation",
+    "workflow"
+  ],
+  "summary": {
+    "scenarios_count": 2,
+    "test_cases_count": 17,
+    "requirements_count": 4,
+    "elapsed_seconds": 293.1,
+    "positive_count": 4,
+    "negative_count": 7,
+    "boundary_count": 3,
+    "security_count": 3
+  },
+  "requirements": {
+    "process_name": "Order Management",
+    "module": "Oracle Fusion",
+    "business_processes": [
+      {
+        "id": "BP-001",
+        "name": "Sales Orders",
+        "description": "creatinga sales order and complete payment",
+        "roles": [
+          ""
+        ],
+        "navigation_path": "Navigator > Oracle Fusion",
+        "workflow_steps": [
+          "creating a sales order, shipping, POD, invoice, AR, Pyament, GL"
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      }
+    ],
+    "functional_requirements": [
+      {
+        "id": "FR-001",
+        "process_id": "BP-001",
+        "description": "Happy path: creatinga sales order and complete payment",
+        "acceptance_criteria": "creating a sales order, shipping, POD, invoice, AR, Pyament, GL",
+        "test_types_needed": [
+          "Positive"
+        ]
+      },
+      {
+        "id": "FR-002",
+        "process_id": "BP-001",
+        "description": "Data validation and mandatory field enforcement for: creatinga sales order and complete payment",
+        "acceptance_criteria": "System enforces mandatory fields, rejects invalid values with specific Oracle error messages",
+        "test_types_needed": [
+          "Negative"
+        ]
+      },
+      {
+        "id": "FR-003",
+        "process_id": "BP-001",
+        "description": "Business rule and approval workflow validation for Sales Orders",
+        "acceptance_criteria": "Approval routing correct, business rules enforced, status transitions verified",
+        "test_types_needed": [
+          "Positive",
+          "Negative"
+        ]
+      },
+      {
+        "id": "FR-004",
+        "process_id": "BP-001",
+        "description": "User-specified test scope: creating a sales order, shipping, POD, invoice, AR, Pyament, GL",
+        "acceptance_criteria": "creating a sales order, shipping, POD, invoice, AR, Pyament, GL",
+        "test_types_needed": [
+          "Positive",
+          "Negative"
+        ]
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "s_no": 1,
+      "tc_id": "ORA-001",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Functional",
+      "module": "Order Management",
+      "sub_module": "Sales Orders",
+      "summary": "Validates the successful creation of a sales order, fulfillment, invoicing, and payment processing through to General Ledger.",
+      "tc_name": "Successfully Create Standard Sales Order, Complete Shipping, Generate Invoice, Apply AR Payment, and Verify GL Entry",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Logged in as Order Manager (ORA_DOO_ORDER_MANAGER_JOB)",
+        "Customer 'Vision Corporation' (ID: CUST-001) exists with valid address and 'Net 30' payment terms",
+        "Item 'AS54888' is defined, available in inventory with on-hand quantity of 50, and has a defined sales price",
+        "Financial configurations for AR and GL are active"
+      ],
+      "test_data": {
+        "Customer": "Vision Corporation",
+        "Order Type": "Standard",
+        "Requested Date": "Current Date + 7 Days",
+        "Item": "AS54888",
+        "Quantity": "5",
+        "Unit Price": "120.00",
+        "Payment Terms": "Net 30",
+        "Shipping Method": "Standard Ground",
+        "Ship-to Customer": "Vision Corporation",
+        "Bill-to Customer": "Vision Corporation",
+        "AR Receipt Method": "Bank Transfer",
+        "Amount Received": "600.00"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud as Order Manager (ORA_DOO_ORDER_MANAGER_JOB)",
+          "navigation_path": "https://[instance].oraclecloud.com",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click 'Navigator' icon",
+          "navigation_path": null,
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Order Management' in Navigator",
+          "navigation_path": "Navigator > Order Management",
+          "ui_element": "Order Management",
+          "test_data_value": null,
+          "expected_result": "Order Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Tasks' panel",
+          "navigation_path": null,
+          "ui_element": "Tasks panel (right side)",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Create Order'",
+          "navigation_path": "Navigator > Order Management > Tasks > Create Order",
+          "ui_element": "Create Order",
+          "test_data_value": null,
+          "expected_result": "Create Order page opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Customer' field",
+          "navigation_path": null,
+          "ui_element": "Customer text input",
+          "test_data_value": "Vision Corporation",
+          "expected_result": "Field displays 'Vision Corporation'"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter 'Vision Corporation' in 'Customer' field",
+          "navigation_path": null,
+          "ui_element": "Customer text input",
+          "test_data_value": "Vision Corporation",
+          "expected_result": "Field displays 'Vision Corporation'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Order Type' dropdown",
+          "navigation_path": null,
+          "ui_element": "Order Type dropdown",
+          "test_data_value": "Standard",
+          "expected_result": "Order Type dropdown selected to 'Standard'"
+        },
+        {
+          "step_no": 9,
+          "action": "Enter 'Current Date + 7 Days' in 'Requested Date' field",
+          "navigation_path": null,
+          "ui_element": "Requested Date date picker",
+          "test_data_value": "Current Date + 7 Days",
+          "expected_result": "Field displays 'Current Date + 7 Days'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Add Row' button in Lines section",
+          "navigation_path": null,
+          "ui_element": "Add Row button",
+          "test_data_value": null,
+          "expected_result": "New line item row appears"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Item' field in Line 1",
+          "navigation_path": null,
+          "ui_element": "Item text input",
+          "test_data_value": "AS54888",
+          "expected_result": "Field displays 'AS54888'"
+        },
+        {
+          "step_no": 12,
+          "action": "Enter 'AS54888' in 'Item' field in Line 1",
+          "navigation_path": null,
+          "ui_element": "Item text input",
+          "test_data_value": "AS54888",
+          "expected_result": "Field displays 'AS54888'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Quantity' field in Line 1",
+          "navigation_path": null,
+          "ui_element": "Quantity number input",
+          "test_data_value": "5",
+          "expected_result": "Field displays '5'"
+        },
+        {
+          "step_no": 14,
+          "action": "Enter '5' in 'Quantity' field in Line 1",
+          "navigation_path": null,
+          "ui_element": "Quantity number input",
+          "test_data_value": "5",
+          "expected_result": "Field displays '5'"
+        },
+        {
+          "step_no": 15,
+          "action": "Click 'Submit' button",
+          "navigation_path": null,
+          "ui_element": "Submit button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message 'Order XXXXX has been submitted.' displays, and Order details page loads with Status 'Processing'"
+        }
+      ],
+      "expected_final_outcome": "Sales order (Order XXXXX) created, processed through shipping and POD, invoiced, AR payment applied, and corresponding General Ledger entries generated and posted successfully.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Customer: Vision Corporation (CUST-001), Item: AS54888, Inventory Org: Vision Operations, Pricing: Standard List Price",
+      "automation_feasibility": "High",
+      "automation_notes": "Requires orchestration across Order Management, Inventory, Shipping, Receivables, and General Ledger modules.",
+      "oracle_notes": "Order fulfillment steps (pick, pack, ship) would typically be executed in Oracle Shipping/Warehouse Management.",
+      "created_date": "2026-07-03",
+      "l2_process": "Sales Orders",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
+        "Lead to Order > Sales > Analyze Sales > Generate Sales Intelligence"
+      ]
+    },
+    {
+      "s_no": 2,
+      "tc_id": "ORA-002",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Functional",
+      "module": "Order Management",
+      "sub_module": "Sales Orders",
+      "summary": "Verifies that submitting a sales order with a blank Customer field triggers the mandatory field validation error.",
+      "tc_name": "Prevent Sales Order Submission When Mandatory Customer Field Is Blank and Verify Validation Error Message",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Order Manager (ORA_DOO_ORDER_MANAGER_JOB)",
+        "Item 'AS54888' is defined"
+      ],
+      "test_data": {
+        "Customer": "",
+        "Order Type": "Standard",
+        "Requested Date": "Current Date + 7 Days",
+        "Item": "AS54888",
+        "Quantity": "1"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud as Order Manager (ORA_DOO_ORDER_MANAGER_JOB)",
+          "navigation_path": "https://[instance].oraclecloud.com",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click 'Navigator' icon",
+          "navigation_path": null,
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Order Management' in Navigator",
+          "navigation_path": "Navigator > Order Management",
+          "ui_element": "Order Management",
+          "test_data_value": null,
+          "expected_result": "Order Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Tasks' panel",
+          "navigation_path": null,
+          "ui_element": "Tasks panel (right side)",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Create Order'",
+          "navigation_path": "Navigator > Order Management > Tasks > Create Order",
+          "ui_element": "Create Order",
+          "test_data_value": null,
+          "expected_result": "Create Order page opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Leave 'Customer' field blank",
+          "navigation_path": null,
+          "ui_element": "Customer text input",
+          "test_data_value": "",
+          "expected_result": "Customer field remains blank"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Order Type' dropdown",
+          "navigation_path": null,
+          "ui_element": "Order Type dropdown",
+          "test_data_value": "Standard",
+          "expected_result": "Order Type dropdown selected to 'Standard'"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'Current Date + 7 Days' in 'Requested Date' field",
+          "navigation_path": null,
+          "ui_element": "Requested Date date picker",
+          "test_data_value": "Current Date + 7 Days",
+          "expected_result": "Field displays 'Current Date + 7 Days'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Add Row' button in Lines section",
+          "navigation_path": null,
+          "ui_element": "Add Row button",
+          "test_data_value": null,
+          "expected_result": "New line item row appears"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter 'AS54888' in 'Item' field in Line 1",
+          "navigation_path": null,
+          "ui_element": "Item text input",
+          "test_data_value": "AS54888",
+          "expected_result": "Field displays 'AS54888'"
+        },
+        {
+          "step_no": 11,
+          "action": "Enter '1' in 'Quantity' field in Line 1",
+          "navigation_path": null,
+          "ui_element": "Quantity number input",
+          "test_data_value": "1",
+          "expected_result": "Field displays '1'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Submit' button",
+          "navigation_path": null,
+          "ui_element": "Submit button",
+          "test_data_value": null,
+          "expected_result": "Error message popup 'You must enter a value for Customer.' displays"
+        }
+      ],
+      "expected_final_outcome": "Sales Order is not submitted, and a validation error indicating 'Customer' is required is displayed.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You must enter a value for Customer.",
+      "test_data_setup": "Item: AS54888",
+      "automation_feasibility": "High",
+      "automation_notes": "Straightforward UI interaction and error message validation.",
+      "oracle_notes": null,
+      "created_date": "2026-07-03",
+      "l2_process": "Sales Orders",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
+      ]
+    },
+    {
+      "s_no": 3,
+      "tc_id": "ORA-003",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Functional",
+      "module": "Order Management",
+      "sub_module": "Sales Orders",
+      "summary": "Confirms that an order line item quantity of zero is not permitted for sales orders and triggers an appropriate error.",
+      "tc_name": "Prevent Sales Order Line Submission with Zero Quantity and Verify Oracle Validation Error",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Order Manager (ORA_DOO_ORDER_MANAGER_JOB)",
+        "Customer 'Vision Corporation' (ID: CUST-001) exists",
+        "Item 'AS54888' is defined"
+      ],
+      "test_data": {
+        "Customer": "Vision Corporation",
+        "Order Type": "Standard",
+        "Requested Date": "Current Date + 7 Days",
+        "Item": "AS54888",
+        "Quantity": "0"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud as Order Manager (ORA_DOO_ORDER_MANAGER_JOB)",
+          "navigation_path": "https://[instance].oraclecloud.com",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click 'Navigator' icon",
+          "navigation_path": null,
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Order Management' in Navigator",
+          "navigation_path": "Navigator > Order Management",
+          "ui_element": "Order Management",
+          "test_data_value": null,
+          "expected_result": "Order Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Tasks' panel",
+          "navigation_path": null,
+          "ui_element": "Tasks panel (right side)",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Create Order'",
+          "navigation_path": "Navigator > Order Management > Tasks > Create Order",
+          "ui_element": "Create Order",
+          "test_data_value": null,
+          "expected_result": "Create Order page opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter 'Vision Corporation' in 'Customer' field",
+          "navigation_path": null,
+          "ui_element": "Customer text input",
+          "test_data_value": "Vision Corporation",
+          "expected_result": "Field displays 'Vision Corporation'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Add Row' button in Lines section",
+          "navigation_path": null,
+          "ui_element": "Add Row button",
+          "test_data_value": null,
+          "expected_result": "New line item row appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'AS54888' in 'Item' field in Line 1",
+          "navigation_path": null,
+          "ui_element": "Item text input",
+          "test_data_value": "AS54888",
+          "expected_result": "Field displays 'AS54888'"
+        },
+        {
+          "step_no": 9,
+          "action": "Enter '0' in 'Quantity' field in Line 1",
+          "navigation_path": null,
+          "ui_element": "Quantity number input",
+          "test_data_value": "0",
+          "expected_result": "Field displays '0'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Submit' button",
+          "navigation_path": null,
+          "ui_element": "Submit button",
+          "test_data_value": null,
+          "expected_result": "Error message popup 'The quantity must be greater than zero.' displays"
+        }
+      ],
+      "expected_final_outcome": "Sales Order is not submitted, and a validation error indicating 'Quantity' must be greater than zero is displayed.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The quantity must be greater than zero.",
+      "test_data_setup": "Customer: Vision Corporation (CUST-001), Item: AS54888",
+      "automation_feasibility": "High",
+      "automation_notes": "Focus on the quantity field validation.",
+      "oracle_notes": null,
+      "created_date": "2026-07-03",
+      "l2_process": "Sales Orders",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
+      ]
+    },
+    {
+      "s_no": 4,
+      "tc_id": "ORA-004",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Functional",
+      "module": "Order Management",
+      "sub_module": "Sales Orders",
+      "summary": "Tests sales order creation with a 'Reference' field value at its maximum allowed character length.",
+      "tc_name": "Create Sales Order Successfully with Maximum Character Length for Order Reference Field",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Order Manager (ORA_DOO_ORDER_MANAGER_JOB)",
+        "Customer 'Vision Corporation' (ID: CUST-001) exists",
+        "Item 'AS54888' is defined"
+      ],
+      "test_data": {
+        "Customer": "Vision Corporation",
+        "Order Type": "Standard",
+        "Requested Date": "Current Date + 7 Days",
+        "Reference": "This is a very long reference text to test the maximum character limit for the Sales Order Reference field in Oracle Fusion Cloud. It needs to be exactly 240 characters long to ensure that the boundary condition is met and the system accepts the input without truncation or error.",
+        "Item": "AS54888",
+        "Quantity": "1"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud as Order Manager (ORA_DOO_ORDER_MANAGER_JOB)",
+          "navigation_path": "https://[instance].oraclecloud.com",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click 'Navigator' icon",
+          "navigation_path": null,
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Order Management' in Navigator",
+          "navigation_path": "Navigator > Order Management",
+          "ui_element": "Order Management",
+          "test_data_value": null,
+          "expected_result": "Order Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Tasks' panel",
+          "navigation_path": null,
+          "ui_element": "Tasks panel (right side)",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Create Order'",
+          "navigation_path": "Navigator > Order Management > Tasks > Create Order",
+          "ui_element": "Create Order",
+          "test_data_value": null,
+          "expected_result": "Create Order page opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter 'Vision Corporation' in 'Customer' field",
+          "navigation_path": null,
+          "ui_element": "Customer text input",
+          "test_data_value": "Vision Corporation",
+          "expected_result": "Field displays 'Vision Corporation'"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter 'This is a very long reference text to test the maximum character limit for the Sales Order Reference field in Oracle Fusion Cloud. It needs to be exactly 240 characters long to ensure that the boundary condition is met and the system accepts the input without truncation or error.' in 'Reference' field",
+          "navigation_path": null,
+          "ui_element": "Reference text input",
+          "test_data_value": "This is a very long reference text to test the maximum character limit for the Sales Order Reference field in Oracle Fusion Cloud. It needs to be exactly 240 characters long to ensure that the boundary condition is met and the system accepts the input without truncation or error.",
+          "expected_result": "Field displays the full 240-character reference text"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Add Row' button in Lines section",
+          "navigation_path": null,
+          "ui_element": "Add Row button",
+          "test_data_value": null,
+          "expected_result": "New line item row appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Enter 'AS54888' in 'Item' field in Line 1",
+          "navigation_path": null,
+          "ui_element": "Item text input",
+          "test_data_value": "AS54888",
+          "expected_result": "Field displays 'AS54888'"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter '1' in 'Quantity' field in Line 1",
+          "navigation_path": null,
+          "ui_element": "Quantity number input",
+          "test_data_value": "1",
+          "expected_result": "Field displays '1'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Submit' button",
+          "navigation_path": null,
+          "ui_element": "Submit button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message 'Order XXXXX has been submitted.' displays, and Order details page loads with Status 'Processing'"
+        }
+      ],
+      "expected_final_outcome": "Sales order is successfully submitted with the full 240-character reference text retained and displayed.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Customer: Vision Corporation (CUST-001), Item: AS54888",
+      "automation_feasibility": "High",
+      "automation_notes": "String length validation and submission verification.",
+      "oracle_notes": "The 'Reference' field typically refers to 'Customer PO Number' or a similar free-text field, often with a 240-character limit.",
+      "created_date": "2026-07-03",
+      "l2_process": "Sales Orders",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
+      ]
+    },
+    {
+      "s_no": 5,
+      "tc_id": "ORA-005",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Security",
+      "module": "Order Management",
+      "sub_module": "Sales Orders",
+      "summary": "Ensures that a user without the 'Order Manager' role cannot access or create sales orders.",
+      "tc_name": "Block Unauthorized Sales Order Creation Attempt by Accounts Payable Manager Role",
+      "test_type": "Security",
+      "priority": "P3",
+      "preconditions": [
+        "Logged in as Accounts Payable Manager (ORA_AP_ACCOUNTS_PAYABLE_MANAGER_JOB)"
+      ],
+      "test_data": {},
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud as Accounts Payable Manager (ORA_AP_ACCOUNTS_PAYABLE_MANAGER_JOB)",
+          "navigation_path": "https://[instance].oraclecloud.com",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click 'Navigator' icon",
+          "navigation_path": null,
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Attempt to click 'Order Management' in Navigator",
+          "navigation_path": "Navigator > Order Management",
+          "ui_element": "Order Management",
+          "test_data_value": null,
+          "expected_result": "'Order Management' option is not visible or is disabled"
+        },
+        {
+          "step_no": 4,
+          "action": "Alternatively, attempt to directly navigate to '/fscmUI/faces/FuseOverview?fndGlobalItemNodeId=DOO_ORDER_MANAGEMENT_OVERVIEW' if menu is bypassed",
+          "navigation_path": "/fscmUI/faces/FuseOverview?fndGlobalItemNodeId=DOO_ORDER_MANAGEMENT_OVERVIEW",
+          "ui_element": "URL bar",
+          "test_data_value": null,
+          "expected_result": "Page displays 'You don't have permission to access this page.' or redirects to the home page"
+        }
+      ],
+      "expected_final_outcome": "User with 'Accounts Payable Manager' role is prevented from accessing the 'Order Management' workarea or creating sales orders.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You don't have permission to access this page.",
+      "test_data_setup": "User 'AP_MANAGER' assigned role 'Accounts Payable Manager'",
+      "automation_feasibility": "High",
+      "automation_notes": "Verification of menu item visibility/accessibility or direct URL access attempt.",
+      "oracle_notes": "Security is enforced at the functional and data level by Oracle roles.",
+      "created_date": "2026-07-03",
+      "l2_process": "Sales Orders",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
+      ]
+    },
+    {
+      "s_no": 6,
+      "tc_id": "ORA-006",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "Order Management",
+      "sub_module": "Sales Orders",
+      "summary": "Validates sales order creation with all required fields accurately populated and confirms successful submission.",
+      "tc_name": "Create Standard Sales Order with All Mandatory Fields Populated and Successfully Submit for Processing",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Logged in as Order Manager (ORA_DOO_ORDER_MANAGER_JOB)",
+        "Customer 'Global Corp' (ID: CUST-002) exists with valid address",
+        "Item 'AC99887' is defined and has available on-hand quantity"
+      ],
+      "test_data": {
+        "Customer": "Global Corp",
+        "Order Type": "Standard",
+        "Requested Date": "Current Date + 5 Days",
+        "Item": "AC99887",
+        "Quantity": "2",
+        "Shipping Method": "Express"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud as Order Manager (ORA_DOO_ORDER_MANAGER_JOB)",
+          "navigation_path": "https://[instance].oraclecloud.com",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click 'Navigator' icon",
+          "navigation_path": null,
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Order Management' in Navigator",
+          "navigation_path": "Navigator > Order Management",
+          "ui_element": "Order Management",
+          "test_data_value": null,
+          "expected_result": "Order Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Tasks' panel",
+          "navigation_path": null,
+          "ui_element": "Tasks panel (right side)",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Create Order'",
+          "navigation_path": "Navigator > Order Management > Tasks > Create Order",
+          "ui_element": "Create Order",
+          "test_data_value": null,
+          "expected_result": "Create Order page opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter 'Global Corp' in 'Customer' field",
+          "navigation_path": null,
+          "ui_element": "Customer text input",
+          "test_data_value": "Global Corp",
+          "expected_result": "Field displays 'Global Corp'"
+        },
+        {
+          "step_no": 7,
+          "action": "Select 'Standard' from 'Order Type' dropdown",
+          "navigation_path": null,
+          "ui_element": "Order Type dropdown",
+          "test_data_value": "Standard",
+          "expected_result": "Order Type dropdown selected to 'Standard'"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'Current Date + 5 Days' in 'Requested Date' field",
+          "navigation_path": null,
+          "ui_element": "Requested Date date picker",
+          "test_data_value": "Current Date + 5 Days",
+          "expected_result": "Field displays 'Current Date + 5 Days'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Add Row' button in Lines section",
+          "navigation_path": null,
+          "ui_element": "Add Row button",
+          "test_data_value": null,
+          "expected_result": "New line item row appears"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter 'AC99887' in 'Item' field in Line 1",
+          "navigation_path": null,
+          "ui_element": "Item text input",
+          "test_data_value": "AC99887",
+          "expected_result": "Field displays 'AC99887'"
+        },
+        {
+          "step_no": 11,
+          "action": "Enter '2' in 'Quantity' field in Line 1",
+          "navigation_path": null,
+          "ui_element": "Quantity number input",
+          "test_data_value": "2",
+          "expected_result": "Field displays '2'"
+        },
+        {
+          "step_no": 12,
+          "action": "Select 'Express' from 'Shipping Method' dropdown in Line 1 (Shipping tab)",
+          "navigation_path": null,
+          "ui_element": "Shipping Method dropdown",
+          "test_data_value": "Express",
+          "expected_result": "Shipping Method selected to 'Express'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Submit' button",
+          "navigation_path": null,
+          "ui_element": "Submit button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message 'Order XXXXX has been submitted.' displays, and Order details page loads with Status 'Processing'"
+        }
+      ],
+      "expected_final_outcome": "Sales order (Order XXXXX) is successfully created and submitted with all mandatory fields populated.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Customer: Global Corp (CUST-002), Item: AC99887",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard happy path flow, good candidate for regression.",
+      "oracle_notes": null,
+      "created_date": "2026-07-03",
+      "l2_process": "Sales Orders",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
+      ]
+    },
+    {
+      "s_no": 7,
+      "tc_id": "ORA-007",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "Order Management",
+      "sub_module": "Sales Orders",
+      "summary": "Confirms that leaving the 'Item' field blank on a sales order line triggers the mandatory field validation.",
+      "tc_name": "Block Sales Order Line Item Creation When Mandatory Item Field Is Blank and Verify Oracle Error",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Order Manager (ORA_DOO_ORDER_MANAGER_JOB)",
+        "Customer 'Global Corp' (ID: CUST-002) exists"
+      ],
+      "test_data": {
+        "Customer": "Global Corp",
+        "Order Type": "Standard",
+        "Requested Date": "Current Date + 5 Days",
+        "Item": "",
+        "Quantity": "1"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud as Order Manager (ORA_DOO_ORDER_MANAGER_JOB)",
+          "navigation_path": "https://[instance].oraclecloud.com",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click 'Navigator' icon",
+          "navigation_path": null,
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Order Management' in Navigator",
+          "navigation_path": "Navigator > Order Management",
+          "ui_element": "Order Management",
+          "test_data_value": null,
+          "expected_result": "Order Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Tasks' panel",
+          "navigation_path": null,
+          "ui_element": "Tasks panel (right side)",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Create Order'",
+          "navigation_path": "Navigator > Order Management > Tasks > Create Order",
+          "ui_element": "Create Order",
+          "test_data_value": null,
+          "expected_result": "Create Order page opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter 'Global Corp' in 'Customer' field",
+          "navigation_path": null,
+          "ui_element": "Customer text input",
+          "test_data_value": "Global Corp",
+          "expected_result": "Field displays 'Global Corp'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Add Row' button in Lines section",
+          "navigation_path": null,
+          "ui_element": "Add Row button",
+          "test_data_value": null,
+          "expected_result": "New line item row appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Leave 'Item' field blank in Line 1",
+          "navigation_path": null,
+          "ui_element": "Item text input",
+          "test_data_value": "",
+          "expected_result": "Item field remains blank"
+        },
+        {
+          "step_no": 9,
+          "action": "Enter '1' in 'Quantity' field in Line 1",
+          "navigation_path": null,
+          "ui_element": "Quantity number input",
+          "test_data_value": "1",
+          "expected_result": "Field displays '1'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Submit' button",
+          "navigation_path": null,
+          "ui_element": "Submit button",
+          "test_data_value": null,
+          "expected_result": "Error message popup 'You must enter a value for Item.' displays"
+        }
+      ],
+      "expected_final_outcome": "Sales Order is not submitted due to missing 'Item' on the line, and a validation error is displayed.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You must enter a value for Item.",
+      "test_data_setup": "Customer: Global Corp (CUST-002)",
+      "automation_feasibility": "High",
+      "automation_notes": "Focus on line item mandatory field validation.",
+      "oracle_notes": null,
+      "created_date": "2026-07-03",
+      "l2_process": "Sales Orders",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
+      ]
+    },
+    {
+      "s_no": 8,
+      "tc_id": "ORA-008",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "Order Management",
+      "sub_module": "Sales Orders",
+      "summary": "Validates that submitting a sales order with an invalid or non-existent item triggers a system error.",
+      "tc_name": "Prevent Sales Order Creation with Non-Existent Item and Verify Item Validation Error",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Order Manager (ORA_DOO_ORDER_MANAGER_JOB)",
+        "Customer 'Global Corp' (ID: CUST-002) exists"
+      ],
+      "test_data": {
+        "Customer": "Global Corp",
+        "Order Type": "Standard",
+        "Requested Date": "Current Date + 5 Days",
+        "Item": "INVALID_ITEM_XYZ",
+        "Quantity": "1"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud as Order Manager (ORA_DOO_ORDER_MANAGER_JOB)",
+          "navigation_path": "https://[instance].oraclecloud.com",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click 'Navigator' icon",
+          "navigation_path": null,
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Order Management' in Navigator",
+          "navigation_path": "Navigator > Order Management",
+          "ui_element": "Order Management",
+          "test_data_value": null,
+          "expected_result": "Order Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Tasks' panel",
+          "navigation_path": null,
+          "ui_element": "Tasks panel (right side)",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Create Order'",
+          "navigation_path": "Navigator > Order Management > Tasks > Create Order",
+          "ui_element": "Create Order",
+          "test_data_value": null,
+          "expected_result": "Create Order page opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter 'Global Corp' in 'Customer' field",
+          "navigation_path": null,
+          "ui_element": "Customer text input",
+          "test_data_value": "Global Corp",
+          "expected_result": "Field displays 'Global Corp'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Add Row' button in Lines section",
+          "navigation_path": null,
+          "ui_element": "Add Row button",
+          "test_data_value": null,
+          "expected_result": "New line item row appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'INVALID_ITEM_XYZ' in 'Item' field in Line 1",
+          "navigation_path": null,
+          "ui_element": "Item text input",
+          "test_data_value": "INVALID_ITEM_XYZ",
+          "expected_result": "Field displays 'INVALID_ITEM_XYZ'"
+        },
+        {
+          "step_no": 9,
+          "action": "Enter '1' in 'Quantity' field in Line 1",
+          "navigation_path": null,
+          "ui_element": "Quantity number input",
+          "test_data_value": "1",
+          "expected_result": "Field displays '1'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Submit' button",
+          "navigation_path": null,
+          "ui_element": "Submit button",
+          "test_data_value": null,
+          "expected_result": "Error message popup 'The value provided for the Item attribute is invalid.' displays"
+        }
+      ],
+      "expected_final_outcome": "Sales Order is not submitted due to an invalid item, and a validation error is displayed.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The value provided for the Item attribute is invalid.",
+      "test_data_setup": "Customer: Global Corp (CUST-002)",
+      "automation_feasibility": "High",
+      "automation_notes": "Validation for non-existent master data.",
+      "oracle_notes": null,
+      "created_date": "2026-07-03",
+      "l2_process": "Sales Orders",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
+      ]
+    },
+    {
+      "s_no": 9,
+      "tc_id": "ORA-009",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "Order Management",
+      "sub_module": "Sales Orders",
+      "summary": "Verifies that an extremely high quantity for an item (e.g., 999999) is accepted by the system for a sales order line.",
+      "tc_name": "Create Sales Order with Extremely High Item Quantity (999999) and Verify System Acceptance",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Order Manager (ORA_DOO_ORDER_MANAGER_JOB)",
+        "Customer 'Global Corp' (ID: CUST-002) exists",
+        "Item 'AC99887' is defined"
+      ],
+      "test_data": {
+        "Customer": "Global Corp",
+        "Order Type": "Standard",
+        "Requested Date": "Current Date + 5 Days",
+        "Item": "AC99887",
+        "Quantity": "999999"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud as Order Manager (ORA_DOO_ORDER_MANAGER_JOB)",
+          "navigation_path": "https://[instance].oraclecloud.com",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click 'Navigator' icon",
+          "navigation_path": null,
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Order Management' in Navigator",
+          "navigation_path": "Navigator > Order Management",
+          "ui_element": "Order Management",
+          "test_data_value": null,
+          "expected_result": "Order Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Tasks' panel",
+          "navigation_path": null,
+          "ui_element": "Tasks panel (right side)",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Create Order'",
+          "navigation_path": "Navigator > Order Management > Tasks > Create Order",
+          "ui_element": "Create Order",
+          "test_data_value": null,
+          "expected_result": "Create Order page opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter 'Global Corp' in 'Customer' field",
+          "navigation_path": null,
+          "ui_element": "Customer text input",
+          "test_data_value": "Global Corp",
+          "expected_result": "Field displays 'Global Corp'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Add Row' button in Lines section",
+          "navigation_path": null,
+          "ui_element": "Add Row button",
+          "test_data_value": null,
+          "expected_result": "New line item row appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'AC99887' in 'Item' field in Line 1",
+          "navigation_path": null,
+          "ui_element": "Item text input",
+          "test_data_value": "AC99887",
+          "expected_result": "Field displays 'AC99887'"
+        },
+        {
+          "step_no": 9,
+          "action": "Enter '999999' in 'Quantity' field in Line 1",
+          "navigation_path": null,
+          "ui_element": "Quantity number input",
+          "test_data_value": "999999",
+          "expected_result": "Field displays '999999'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Submit' button",
+          "navigation_path": null,
+          "ui_element": "Submit button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message 'Order XXXXX has been submitted.' displays, and Order details page loads with Status 'Processing'"
+        }
+      ],
+      "expected_final_outcome": "Sales order (Order XXXXX) is successfully submitted with the maximum allowed quantity, demonstrating system capacity.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Customer: Global Corp (CUST-002), Item: AC99887, ensure sufficient inventory for 'available to promise' or bypass ATP for test.",
+      "automation_feasibility": "High",
+      "automation_notes": "Numerical boundary check, may require ATP rule bypass if actual inventory is constrained.",
+      "oracle_notes": "Actual maximum quantity can vary by item setup and system configuration.",
+      "created_date": "2026-07-03",
+      "l2_process": "Sales Orders",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
+      ]
+    },
+    {
+      "s_no": 10,
+      "tc_id": "ORA-010",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-002",
+      "pillar": "Security",
+      "module": "Order Management",
+      "sub_module": "Sales Orders",
+      "summary": "Verifies that an 'End User' role cannot access the 'Create Order' task in Order Management.",
+      "tc_name": "Block End User Role from Accessing Create Order Task in Order Management Module",
+      "test_type": "Security",
+      "priority": "P3",
+      "preconditions": [
+        "Logged in as End User (ORA_FND_END_USER_JOB)"
+      ],
+      "test_data": {},
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud as End User (ORA_FND_END_USER_JOB)",
+          "navigation_path": "https://[instance].oraclecloud.com",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click 'Navigator' icon",
+          "navigation_path": null,
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Attempt to click 'Order Management' in Navigator",
+          "navigation_path": "Navigator > Order Management",
+          "ui_element": "Order Management",
+          "test_data_value": null,
+          "expected_result": "'Order Management' option is not visible or is disabled"
+        },
+        {
+          "step_no": 4,
+          "action": "If 'Order Management' is visible, click 'Order Management' in Navigator",
+          "navigation_path": "Navigator > Order Management",
+          "ui_element": "Order Management",
+          "test_data_value": null,
+          "expected_result": "Order Management workarea loads (or permission denied)"
+        },
+        {
+          "step_no": 5,
+          "action": "If workarea loads, click 'Tasks' panel",
+          "navigation_path": null,
+          "ui_element": "Tasks panel (right side)",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Attempt to click 'Create Order' in Tasks panel",
+          "navigation_path": "Navigator > Order Management > Tasks > Create Order",
+          "ui_element": "Create Order",
+          "test_data_value": null,
+          "expected_result": "'Create Order' task is not visible or is disabled, or a permission error is displayed upon click"
+        }
+      ],
+      "expected_final_outcome": "User with 'End User' role is prevented from accessing the 'Create Order' task within the Order Management module.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You don't have permission to access this page.",
+      "test_data_setup": "User 'END_USER' assigned role 'End User'",
+      "automation_feasibility": "High",
+      "automation_notes": "Verification of task visibility and access rights.",
+      "oracle_notes": "The 'End User' role has minimal permissions by default.",
+      "created_date": "2026-07-03",
+      "l2_process": "Sales Orders",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
+      ]
+    }
+  ]
+}

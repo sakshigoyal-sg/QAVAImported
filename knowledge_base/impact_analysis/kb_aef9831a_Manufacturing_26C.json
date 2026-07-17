@@ -1,0 +1,166 @@
+{
+  "kb_id": "aef9831a-e159-4a37-970b-2d065c58b988",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-08T16:10:18.884554+00:00",
+  "oracle_version": "26C",
+  "confidence": 0.75,
+  "verified_by_human": false,
+  "expires_at": "2027-01-04T16:10:18.884554+00:00",
+  "usage_count": 0,
+  "source": "release_ingester",
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26C",
+    "source": "oracle_cloud_readiness",
+    "auto_ingested": true,
+    "ai_agents_found": 11
+  },
+  "keywords": [
+    "26c",
+    "manufacturing",
+    "what's new",
+    "release notes",
+    "oracle cloud readiness",
+    "new feature"
+  ],
+  "summary": {
+    "module": "Manufacturing",
+    "oracle_release": "26C",
+    "ai_agents_found": 11,
+    "content_chars": 10790,
+    "source": "oracle_cloud_readiness"
+  },
+  "release_notes_text": "Oracle Fusion Cloud Manufacturing 26C What's New. . What's New Update 26C G57009-03 Title and Copyright Information Oracle Fusion Cloud Manufacturing 26C What's New G57009-03 Copyright \u00a9 2026, Oracle and/or its affiliates.\n\nRevision History. . Revision History This document will continue to evolve as existing sections change and new information is added. All updates appear in the following table: Date Module Feature Notes 19 JUN 2026 Manufacturing AI Agentic App: Production Shift Operations Workspace - Use Enhanced Advisors Added feature. 19 JUN 2026 Flow Manufacturing AI Agentic App: Kanban Administration Workspace Added images. 05 JUN 2026 Created initial document. The table includes a chronological listing of document changes.\n\nOverview. . Overview Have an idea? We're here and we're listening. If you have a suggestion on how to make our cloud services even better then go ahead and tell us. There are several ways to submit your ideas, for example, through the Ideas Lab on Oracle Customer Connect. Wherever you see this icon before the feature name it means we delivered one of your ideas. Give us feedback We welcome your comments and suggestions to improve the content. Please send us your feedback at oracle_fusion_applications_help_ww_grp@oracle.com . Disclaimer The information contained in this document may include statements about Oracle's product development plans. Many factors can materially affect Oracle's product development plans and the nature and timing of future product releases. Accordingly, this Informat\n\nPre-Update and Post-Update Tasks. . Pre-Update and Post-Update Tasks Depending on the features you're using in your Cloud applications, you may be required to perform certain steps immediately before or after your quarterly update. For details of these pre-update and post-update steps and the product areas that are affected, refer to Oracle Fusion Cloud SCM: Performing Your Quarterly Update (KB12324) on My Oracle Support.\n\nOptional Uptake of New Features (Opt In). . Optional Uptake of New Features (Opt In) Oracle Cloud Applications delivers new updates every quarter. This means every three months you'll receive new functionality to help you efficiently and effectively manage your business. Some features are delivered Enabled meaning they are immediately available to end users. Other features are delivered Disabled meaning you have to take action to make available. Features delivered Disabled can be activated for end users by stepping through the following instructions using the following privileges: Review Applications Offering (ASM_REVIEW_APPLICATIONS_OFFERINGS_PRIV) Configure Oracle Fusion Applications Offering (ASM_CONFIGURE_OFFERING_PRIV) Here\u2019s how you opt in to new features: Click Navigator > My Enterp\n\nFeature Summary. . Feature Summary Impact to Existing Processes Definitions Large scale: These features have a higher potential impact on users due to their complex designs. Focus your acceptance testing on these features. Small scale: These features have minimal impact on users and typically involve minor changes to fields, validations, or programs. Report: These features have minimal impact on users and include new or modified, Oracle-delivered, ready-to-run reports. None: These features are not delivered enabled. These features will need steps to use. You can choose if and when to enable them. Potential Setup: Features showing Potential Setup in Actions to Enable indicate that there is prerequisite or optional configuration to consider. This may change the feature's impact to your busin\n\nCreate Work Orders with Find Numbers for Substituted Components. . Supply Chain Orchestration now supports receiving find numbers for substituted components from Oracle Supply Chain Planning and passing them to Oracle Manufacturing during work order creation. This enhancement preserves component-specific details when the same item appears multiple times in an item structure with different sequence numbers and is assigned to the same operation. As a result, work orders can retain find numbers for substituted components, improving visibility when material requirements are consolidated. Realize the following benefits: Receive find numbers for substituted components from Oracle Supply Chain Planning. Pass find numbers through Supply Chain Orchestration to Oracle Manufacturing during work order\n\nCreate Transfer Orders with Header Level Descriptive Flexfields. . Use the Oracle Supply Chain Orchestration Supply Requests REST API and the Supply Order Import FBDI template to create transfer orders with header level descriptive flexfields. Oracle Supply Chain Orchestration now supports transfer order header-level descriptive flexfields in the Supply Requests REST API and the Supply Order Import FBDI template. When you create a transfer order through either integration path, Supply Chain Orchestration passes the header-level descriptive flexfield values to Oracle Inventory Management, which creates the transfer order with those values. Realize these benefits: Include transfer order header-level descriptive flexfield values in Supply Requests REST API payloads. Include transfer order hea\n\nRedwood: Build an Expression to Calculate an Inspection Result. . Previously, quality engineers relied on their own procedures to determine whether an inspection result should be calculated from prior inspection data. This approach required manual validation and kept critical calculation logic outside the system. You can now define calculated expressions for numeric inspection characteristics to automatically derive result values during inspection execution. This capability is available within inspection plan specifications, enabling more flexible and dynamic quality data capture. Use the Build Expression action on a characteristic to configure the calculation logic. The defined expression is then used to compute the result value based on other numeric characteristics in the inspection pla\n\nAI Agentic App: Production Shift Operations Workspace - Use Enhanced Advisors. . Production Shift Operations Workspace is an AI-powered agentic application that enables production supervisors to efficiently manage shop floor activities for the shift. The application consolidates operational insights, highlights exceptions, and provides intelligent recommendations to improve decision-making and execution. In this update, enhancements have been made to the Production Shift Operations Workspace AI agentic app to further streamline and expand the information presented by the existing advisors. These updates help production supervisors quickly identify risks, review operational trends, and take recommended actions to keep production on track. Work Order Advisor The Work Order Advisor has been e\n\nRedwood: Manage Tabular Data Efficiently in the Work Definition Pages. . In this update, the Redwood Work Definition data grid pages have been enhanced to improve usability and data handling efficiency across the following pages: Operations, Operation Dependencies, Operation Outputs, Operation Items, Operation Resources, Instructions, and Parameters. The following capabilities have been added: Column Sorting You can sort on key columns of type numeric and text. Copy & Paste You can perform copy and paste using the keyboard shortcuts Control+C and Control+V at the cell level. You can copy and paste between data grid cells or from the data grid to another software application and vice versa. Row Insertion via Context Menu You can now perform Insert Row Above and Insert Row Below using right-\n\nRedwood: Use Built-in KPIs to Filter Work Definitions. . Currently, the list of work definitions on the Work Definition Overview page is static. It displays all work definitions in the manufacturing plant. With this update, the list of work definitions displayed is based on the selected KPI. The following KPIs are available on the Work Definition Overview page: New Work Definitions - Past 30 Days. Updated Work Definitions - Past 30 Days. Work Definitions with Structure Changes - Next 30 Days. Draft Work Definitions - When electronic signatures are enabled for work definitions in the plant. Pending Approval Work Definitions - When electronic signatures are enabled for work definitions in the plant. KPI: New Work Definitions Created in the Past 30 Days KPI: Work Definitions Updated in the Pa\n\nRedwood: Use Built-in KPIs to Filter Work Execution Objects. . Currently, the list of work execution objects on the Work Execution Overview page is static. It displays past due work orders that are expedited. With this update, the list of work execution objects displayed is determined by the selected KPI. The following KPIs are available on the Work Execution Overview page: Past-Due Work Orders - Through today. Past-Due Operations - Through today. Open Exceptions - Through today. Past-Due and In-Progress Supplier Operations - Through today. WIP Inspections - Past 7 days. Past-Due Work Orders Through Today Past-Due Operations Through Today Open Exceptions Through Today Past-Due and In-Progress Supplier Operations Through Today WIP Inspections Through Today Replacing a static list of expedit\n\nAssign and Sync Global Work Definitions Using FBDI. . In the previous update, you could create a global work definition in an item master organization and assign it to child organizations enabled as manufacturing plants using the Redwood page for Work Definition. With this update, you can now use File-Based Data Import (FBDI) to assign and synchronize a global work definition with all child organizations. A new column Replicate Global Work Definition is now included in the FBDI templates for discrete manufacturing and process manufacturing. This column is applicable only for the item master organization. Specifying Yes when creating a new work definition in an item master organization creates the work definition as a global work definition and automatically assigns it to all child organiza\n\nManage Global Standard Operations in an Item Master Organization. . Manufacturers need a scalable way to standardize and maintain identical standard operations across multiple organizations to support multi-plant rollout, contract manufacturers, and global maintenance programs. With this update, you can now create a global standard operation in an item master organization enabled as a manufacturing plant or maintenance organization and assign it to child organizations enabled as manufacturing plants or maintenance organizations. When you are in the item master organization, a new action Assign Global Standard Operation is available on the Standard Operations page. You can selectively assign a global standard operation to chosen child organizations or to all child organizations. The assignm",
+  "ai_agents_discovered": [
+    {
+      "agent_name": "None Process Manufacturing Ai Agent",
+      "module": "Manufacturing",
+      "description": "anges to Work Definitions Scheduled Process and Purge Item Structure Events Small scale Potential Setup Manufacturing Redwood: Manage Tabular Data Efficiently in the Work Definition Pages Small scale None Process Manufacturing AI Agent: Batch Conformance Guide None Opt In Process Manufacturing AI Ag",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/mfg26c/26C-mfg-wn-t73333.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Scm Common Components Ai Agent",
+      "module": "Manufacturing",
+      "description": "None Process Manufacturing Manage Process Manufacturing Recipes in a Spreadsheet Small scale None Quality Management Redwood: Build an Expression to Calculate an Inspection Result None Setup Required SCM Common Components AI Agent - AI Workflow: Inventory Organization Update Assistant Small scale No",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/mfg26c/26C-mfg-wn-t73333.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Inventory Organization Update Assistant",
+      "module": "Manufacturing",
+      "description": "facturing Recipes in a Spreadsheet Small scale None Quality Management Redwood: Build an Expression to Calculate an Inspection Result None Setup Required SCM Common Components AI Agent - AI Workflow: Inventory Organization Update Assistant Small scale None Smart Operations Execute Multiple Work Orde",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/mfg26c/26C-mfg-wn-t73333.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Work Order Advisor",
+      "module": "Manufacturing",
+      "description": "information presented by the existing advisors. These updates help production supervisors quickly identify risks, review operational trends, and take recommended actions to keep production on track. Work Order Advisor The Work Order Advisor has been enhanced to improve prioritization, visibility, an",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/mfg26c/26C-mfg-wn-f49850.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Expanded View Work Order Advisor",
+      "module": "Manufacturing",
+      "description": "ited work order operations to workstations. The Recommended Work Order Operation Rescheduling panel now displays actions to reschedule work order operations that are behind plan. Work Order Advisor - Expanded View Work Order Advisor - Recommended Actions to Assign and Reschedule Operations Productio",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/mfg26c/26C-mfg-wn-f49850.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Reschedule Operations Production Health Advisor",
+      "module": "Manufacturing",
+      "description": "r Operation Rescheduling panel now displays actions to reschedule work order operations that are behind plan. Work Order Advisor - Expanded View Work Order Advisor - Recommended Actions to Assign and Reschedule Operations Production Health Advisor The expanded view of the Production Health Advisor n",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/mfg26c/26C-mfg-wn-f49850.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Production Health Advisor",
+      "module": "Manufacturing",
+      "description": "der operations that are behind plan. Work Order Advisor - Expanded View Work Order Advisor - Recommended Actions to Assign and Reschedule Operations Production Health Advisor The expanded view of the Production Health Advisor now includes additional panels with production health metric trends and an",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/mfg26c/26C-mfg-wn-f49850.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Additional Panels Assigned Operator Advisor",
+      "module": "Manufacturing",
+      "description": "Completed Quantity Scrapped Quantity Rejected Quantity Top Drivers of OEE Loss: Shows the top three reasons contributing to loss in Overall Equipment Effectiveness (OEE). Production Health Advisor - Additional Panels Assigned Operator Advisor Qualification checks have been added to the Assigned Oper",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/mfg26c/26C-mfg-wn-f49850.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Assigned Operator Advisor",
+      "module": "Manufacturing",
+      "description": "he top three reasons contributing to loss in Overall Equipment Effectiveness (OEE). Production Health Advisor - Additional Panels Assigned Operator Advisor Qualification checks have been added to the Assigned Operator Advisor. Work order operations for which the assigned operator is not qualified ar",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/mfg26c/26C-mfg-wn-f49850.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Assigned Operators Advisor Exceptions Advisor",
+      "module": "Manufacturing",
+      "description": "the assigned operator is not qualified are now highlighted. Additional enhancements have also been made to the headline summary to provide greater insights into operator activity at the workstation. Assigned Operators Advisor Exceptions Advisor The Exceptions Advisor has been enhanced to support res",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/mfg26c/26C-mfg-wn-f49850.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Exceptions Advisor",
+      "module": "Manufacturing",
+      "description": "w highlighted. Additional enhancements have also been made to the headline summary to provide greater insights into operator activity at the workstation. Assigned Operators Advisor Exceptions Advisor The Exceptions Advisor has been enhanced to support resolution of resource type exceptions, such as:",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/mfg26c/26C-mfg-wn-f49850.htm",
+      "discovered_from": "release_ingester"
+    }
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Manufacturing",
+      "overall_impact": "Review Required",
+      "severity": "Medium",
+      "summary": "Oracle 26C What's New for Manufacturing \u2014 see release_notes_text for details",
+      "oracle_release": "26C"
+    }
+  ]
+}

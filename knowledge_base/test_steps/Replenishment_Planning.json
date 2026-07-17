@@ -1,0 +1,1345 @@
+{
+  "[25C] Replenishment Planning — AI Agent: Supply Chain Planning Process Advisor": {
+    "tc_name": "[25C] Replenishment Planning — AI Agent: Supply Chain Planning Process Advisor",
+    "module": "Replenishment Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Supply Chain Planning Process Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Replenishment Planning",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Replenishment Planning page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for AI Agent: Supply Chain Planning Process Advisor",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the AI Agent: Supply Chain Planning Process Advisor process/flow",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The AI Agent: Supply Chain Planning Process Advisor process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Replenishment Planning > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the AI Agent: Supply Chain Planning Process Advisor output and downstream data",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The AI Agent: Supply Chain Planning Process Advisor has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Supply Chain Planning Process Advisor' workflow in Replenishment Planning as per specification."
+  },
+  "[25C] Replenishment Planning — Redwood: Analyze Planning Data Quality Issues": {
+    "tc_name": "[25C] Replenishment Planning — Redwood: Analyze Planning Data Quality Issues",
+    "module": "Replenishment Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Analyze Planning Data Quality Issues are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Replenishment Planning",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Replenishment Planning page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Analyze Planning Data Quality Issues settings as per 26B specifications",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Redwood: Analyze Planning Data Quality Issues configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Analyze Planning Data Quality Issues details are saved correctly",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All entered data is displayed accurately; Redwood: Analyze Planning Data Quality Issues is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Analyze Planning Data Quality Issues' workflow in Replenishment Planning as per specification."
+  },
+  "[25C] Replenishment Planning — Redwood: Calculate Measure-Based Exceptions Using a New User Experience": {
+    "tc_name": "[25C] Replenishment Planning — Redwood: Calculate Measure-Based Exceptions Using a New User Experience",
+    "module": "Replenishment Planning",
+    "release": "26B",
+    "scenario_type": "negative",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Test data prepared with intentionally invalid values for record create",
+      "Understand Oracle Fusion 26B validation rules for the feature under test"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Login successful; Oracle Fusion home page loads"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Navigator > Replenishment Planning",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The page opens showing record list"
+      },
+      {
+        "step_no": 3,
+        "action": "Attempt to create a record related to Redwood: Calculate Measure-Based Exceptions Using a New User Experience with invalid or missing data",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "System accepts the navigation to the create/edit form"
+      },
+      {
+        "step_no": 4,
+        "action": "Intentionally leave a mandatory field blank OR enter an invalid value (e.g., text in a numeric field, past date, duplicate record)",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Field remains blank or shows the invalid value"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Save' or 'Submit'",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "System displays a validation error message — the {obj} is NOT saved"
+      },
+      {
+        "step_no": 6,
+        "action": "Note the exact error message displayed",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Error message is clear, specific to the Redwood: Calculate Measure-Based Exceptions Using a New User Experience violation, and provides guidance to correct"
+      },
+      {
+        "step_no": 7,
+        "action": "Correct the data with valid values and resubmit",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "With valid data, the record is saved successfully — confirming the validation is working correctly"
+      }
+    ],
+    "test_data": {
+      "Name": "INVALID_VALUE_FOR_TEST",
+      "Status": "Active",
+      "Effective Date": "01/01/2026",
+      "Test Note": "Use INVALID values to trigger validation error for Redwood: Calculate Measure-Based Exceptions Using a New User Experience"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Calculate Measure-Based Exceptions Using a New User Experience' validation error in Replenishment Planning as per specification."
+  },
+  "[25C] Replenishment Planning — Redwood: Create Replenishment Plans and Edit Replenishment Plan Options Using a New User Experience": {
+    "tc_name": "[25C] Replenishment Planning — Redwood: Create Replenishment Plans and Edit Replenishment Plan Options Using a New User Experience",
+    "module": "Replenishment Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Create Replenishment Plans and Edit Replenishment Plan Options Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Replenishment Planning",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Replenishment Planning page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create Replenishment Plans and Edit Replenishment Plan Options Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Redwood: Create Replenishment Plans and Edit Replenishment Plan Options Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Create Replenishment Plans and Edit Replenishment Plan Options Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create Replenishment Plans and Edit Replenishment Plan Options Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create Replenishment Plans and Edit Replenishment Plan Options Using a New User Experience' workflow in Replenishment Planning as per specification."
+  },
+  "[25D] Replenishment Planning — AI Agent: Planning Advisor for Notes": {
+    "tc_name": "[25D] Replenishment Planning — AI Agent: Planning Advisor for Notes",
+    "module": "Replenishment Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Planning Advisor for Notes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Replenishment Planning",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Replenishment Planning page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Planning Advisor for Notes settings as per 26B specifications",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The AI Agent: Planning Advisor for Notes configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Planning Advisor for Notes details are saved correctly",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Planning Advisor for Notes is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Planning Advisor for Notes' workflow in Replenishment Planning as per specification."
+  },
+  "[25D] Replenishment Planning — Redwood: Add New Items to a Simulation Set": {
+    "tc_name": "[25D] Replenishment Planning — Redwood: Add New Items to a Simulation Set",
+    "module": "Replenishment Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Add New Items to a Simulation Set are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Replenishment Planning",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Replenishment Planning page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Add New Items to a Simulation Set settings as per 26B specifications",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Redwood: Add New Items to a Simulation Set configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Add New Items to a Simulation Set details are saved correctly",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All entered data is displayed accurately; Redwood: Add New Items to a Simulation Set is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Add New Items to a Simulation Set' workflow in Replenishment Planning as per specification."
+  },
+  "[25D] Replenishment Planning — Redwood: Manage Forecasting Profiles Using a New User Experience": {
+    "tc_name": "[25D] Replenishment Planning — Redwood: Manage Forecasting Profiles Using a New User Experience",
+    "module": "Replenishment Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Manage Forecasting Profiles Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Replenishment Planning",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Replenishment Planning page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Forecasting Profiles Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Redwood: Manage Forecasting Profiles Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Manage Forecasting Profiles Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Forecasting Profiles Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Forecasting Profiles Using a New User Experience' workflow in Replenishment Planning as per specification."
+  },
+  "[25D] Replenishment Planning — Redwood: Manage Items in Replenishment Planning Using a New User Experience": {
+    "tc_name": "[25D] Replenishment Planning — Redwood: Manage Items in Replenishment Planning Using a New User Experience",
+    "module": "Replenishment Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Manage Items in Replenishment Planning Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Replenishment Planning",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Replenishment Planning page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Items in Replenishment Planning Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Redwood: Manage Items in Replenishment Planning Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Manage Items in Replenishment Planning Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Items in Replenishment Planning Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Items in Replenishment Planning Using a New User Experience' workflow in Replenishment Planning as per specification."
+  },
+  "[26A] Replenishment Planning — AI Agent: Planning Measure Expression Assistant": {
+    "tc_name": "[26A] Replenishment Planning — AI Agent: Planning Measure Expression Assistant",
+    "module": "Replenishment Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Planning Measure Expression Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Replenishment Planning",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Replenishment Planning page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Planning Measure Expression Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The AI Agent: Planning Measure Expression Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Planning Measure Expression Assistant details are saved correctly",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Planning Measure Expression Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Planning Measure Expression Assistant' workflow in Replenishment Planning as per specification."
+  },
+  "[26A] Replenishment Planning — Redwood: Compare and Approve Policy Values Using a New User Experience": {
+    "tc_name": "[26A] Replenishment Planning — Redwood: Compare and Approve Policy Values Using a New User Experience",
+    "module": "Replenishment Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Compare and Approve Policy Values Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Replenishment Planning",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Replenishment Planning page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Compare and Approve Policy Values Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Redwood: Compare and Approve Policy Values Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Compare and Approve Policy Values Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All entered data is displayed accurately; Redwood: Compare and Approve Policy Values Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Compare and Approve Policy Values Using a New User Experience' workflow in Replenishment Planning as per specification."
+  },
+  "[26A] Replenishment Planning — Redwood: Create Link to External Systems Using a New User Experience": {
+    "tc_name": "[26A] Replenishment Planning — Redwood: Create Link to External Systems Using a New User Experience",
+    "module": "Replenishment Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Create Link to External Systems Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Replenishment Planning",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Replenishment Planning page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create Link to External Systems Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Redwood: Create Link to External Systems Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Create Link to External Systems Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create Link to External Systems Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create Link to External Systems Using a New User Experience' workflow in Replenishment Planning as per specification."
+  },
+  "[26A] Replenishment Planning — Redwood: Create a Duplicate of an Existing Visualization": {
+    "tc_name": "[26A] Replenishment Planning — Redwood: Create a Duplicate of an Existing Visualization",
+    "module": "Replenishment Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Create a Duplicate of an Existing Visualization are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Replenishment Planning",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Replenishment Planning page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create a Duplicate of an Existing Visualization settings as per 26B specifications",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Redwood: Create a Duplicate of an Existing Visualization configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Create a Duplicate of an Existing Visualization details are saved correctly",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create a Duplicate of an Existing Visualization is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create a Duplicate of an Existing Visualization' workflow in Replenishment Planning as per specification."
+  },
+  "[26B] Replenishment Planning — AI Agent: Planning Stockout Advisor": {
+    "tc_name": "[26B] Replenishment Planning — AI Agent: Planning Stockout Advisor",
+    "module": "Replenishment Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Planning Stockout Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Replenishment Planning",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Replenishment Planning page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Planning Stockout Advisor settings as per 26B specifications",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The AI Agent: Planning Stockout Advisor configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Planning Stockout Advisor details are saved correctly",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Planning Stockout Advisor is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Planning Stockout Advisor' workflow in Replenishment Planning as per specification."
+  },
+  "[26B] Replenishment Planning — Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems": {
+    "tc_name": "[26B] Replenishment Planning — Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems",
+    "module": "Replenishment Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Replenishment Planning",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Replenishment Planning page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems settings as per 26B specifications",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems details are saved correctly",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All entered data is displayed accurately; Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems' workflow in Replenishment Planning as per specification."
+  },
+  "[26B] Replenishment Planning — Redwood: Assign Any Public Page Group as the Default Page Group": {
+    "tc_name": "[26B] Replenishment Planning — Redwood: Assign Any Public Page Group as the Default Page Group",
+    "module": "Replenishment Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Assign Any Public Page Group as the Default Page Group are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Replenishment Planning",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Replenishment Planning page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Assign Any Public Page Group as the Default Page Group settings as per 26B specifications",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Redwood: Assign Any Public Page Group as the Default Page Group configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Assign Any Public Page Group as the Default Page Group details are saved correctly",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All entered data is displayed accurately; Redwood: Assign Any Public Page Group as the Default Page Group is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Assign Any Public Page Group as the Default Page Group' workflow in Replenishment Planning as per specification."
+  },
+  "[26B] Replenishment Planning — Redwood: Collect Planning Data Using a New User Experience": {
+    "tc_name": "[26B] Replenishment Planning — Redwood: Collect Planning Data Using a New User Experience",
+    "module": "Replenishment Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Collect Planning Data Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Replenishment Planning",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Replenishment Planning page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Collect Planning Data Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Redwood: Collect Planning Data Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Collect Planning Data Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All entered data is displayed accurately; Redwood: Collect Planning Data Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Collect Planning Data Using a New User Experience' workflow in Replenishment Planning as per specification."
+  },
+  "[26C] Replenishment Planning — AI Agentic App: Inventory Planning Command Center": {
+    "tc_name": "[26C] Replenishment Planning — AI Agentic App: Inventory Planning Command Center",
+    "module": "Replenishment Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agentic App: Inventory Planning Command Center are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Replenishment Planning",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Replenishment Planning page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agentic App: Inventory Planning Command Center settings as per 26B specifications",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The AI Agentic App: Inventory Planning Command Center configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agentic App: Inventory Planning Command Center details are saved correctly",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All entered data is displayed accurately; AI Agentic App: Inventory Planning Command Center is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agentic App: Inventory Planning Command Center' workflow in Replenishment Planning as per specification."
+  },
+  "[26C] Replenishment Planning — Redwood: Create Link to AI Agents Using a New User Experience": {
+    "tc_name": "[26C] Replenishment Planning — Redwood: Create Link to AI Agents Using a New User Experience",
+    "module": "Replenishment Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Create Link to AI Agents Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Replenishment Planning",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Replenishment Planning page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create Link to AI Agents Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Redwood: Create Link to AI Agents Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Create Link to AI Agents Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create Link to AI Agents Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create Link to AI Agents Using a New User Experience' workflow in Replenishment Planning as per specification."
+  },
+  "[26C] Replenishment Planning — Redwood: Enable Wildcard Search": {
+    "tc_name": "[26C] Replenishment Planning — Redwood: Enable Wildcard Search",
+    "module": "Replenishment Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Enable Wildcard Search are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Replenishment Planning",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Replenishment Planning page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: Enable Wildcard Search",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: Enable Wildcard Search information is complete and accurate",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All Redwood: Enable Wildcard Search data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Enable Wildcard Search' workflow in Replenishment Planning as per specification."
+  },
+  "[26C] Replenishment Planning — Use Safety Stock from an Inventory Optimization Plan in Replenishment Planning": {
+    "tc_name": "[26C] Replenishment Planning — Use Safety Stock from an Inventory Optimization Plan in Replenishment Planning",
+    "module": "Replenishment Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Use Safety Stock from an Inventory Optimization Plan in Replenishment Planning are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Replenishment Planning",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Replenishment Planning page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Use Safety Stock from an Inventory Optimization Plan in Replenishment Planning settings as per 26B specifications",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The Use Safety Stock from an Inventory Optimization Plan in Replenishment Planning configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Use Safety Stock from an Inventory Optimization Plan in Replenishment Planning details are saved correctly",
+        "navigation": "Navigator > Replenishment Planning",
+        "expected_result": "All entered data is displayed accurately; Use Safety Stock from an Inventory Optimization Plan in Replenishment Planning is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use Safety Stock from an Inventory Optimization Plan in Replenishment Planning' workflow in Replenishment Planning as per specification."
+  }
+}

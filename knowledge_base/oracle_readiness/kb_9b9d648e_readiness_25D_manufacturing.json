@@ -1,0 +1,201 @@
+{
+  "kb_id": "9b9d648e",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:42:42.000101+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Manufacturing",
+    "product": "Manufacturing",
+    "area": "scm",
+    "feature_count": 27,
+    "module_count": 7
+  },
+  "summary": "Manufacturing 25D What's New: 27 features across 7 modules. 13 require opt-in/setup.",
+  "keywords": [
+    "Manufacturing",
+    "Manufacturing",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Advanced Inventory",
+    "Manufacturing",
+    "Mobile Manufacturing",
+    "Quality Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Advanced Inventory",
+      "module": "Advanced Inventory",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Advanced Inventory.",
+      "affected_features": [
+        "Issue Materials and Complete Products in a Work Order Operation Using a License Plate Number"
+      ],
+      "key_changes": [
+        "Issue Materials and Complete Products in a Work Order Operation Using a License Plate Number"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Manufacturing",
+      "module": "Manufacturing",
+      "severity": "Low",
+      "severity_justification": "9 features, 6 require opt-in.",
+      "impact_description": "9 new features in Manufacturing.",
+      "affected_features": [
+        "AI Agent: Disposition Assistant for Rejects",
+        "Complete an Operation with Variance in a Process Manufacturing Work Order",
+        "Create a Process Manufacturing Work Definition Based on a Formula",
+        "Define the Operation Yield for the Work Definition to Model the Expected Quantity for an Operation in Process Manufacturing",
+        "Enforce Integer Quantities for Materials in Work Orders and Production Transactions",
+        "Redwood: View Production Transaction History Using a New User Experience",
+        "Analyze Workstation Execution Data with Additional Context Using Oracle Transactional Business Intelligence",
+        "Combine Subject Areas Using the Work Definition Common Dimension in Oracle Transactional Business Intelligence",
+        "Redwood: Group Work Orders to Perform Mass Actions"
+      ],
+      "key_changes": [
+        "AI Agent: Disposition Assistant for Rejects",
+        "Complete an Operation with Variance in a Process Manufacturing Work Order",
+        "Create a Process Manufacturing Work Definition Based on a Formula",
+        "Define the Operation Yield for the Work Definition to Model the Expected Quantity for an Operation in Process Manufacturing",
+        "Enforce Integer Quantities for Materials in Work Orders and Production Transactions",
+        "Redwood: View Production Transaction History Using a New User Experience",
+        "Analyze Workstation Execution Data with Additional Context Using Oracle Transactional Business Intelligence",
+        "Combine Subject Areas Using the Work Definition Common Dimension in Oracle Transactional Business Intelligence",
+        "Redwood: Group Work Orders to Perform Mass Actions"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Mobile Manufacturing",
+      "module": "Mobile Manufacturing",
+      "severity": "High",
+      "severity_justification": "3 features, 0 require opt-in.",
+      "impact_description": "3 new features in Mobile Manufacturing.",
+      "affected_features": [
+        "Issue and Return Materials Efficiently Using Industrial Handheld Devices",
+        "Report Operation Completions, Rejections, and Scrap Efficiently Using Industrial Handheld Devices",
+        "Report Operation Outputs Efficiently Using Industrial Handheld Devices"
+      ],
+      "key_changes": [
+        "Issue and Return Materials Efficiently Using Industrial Handheld Devices",
+        "Report Operation Completions, Rejections, and Scrap Efficiently Using Industrial Handheld Devices",
+        "Report Operation Outputs Efficiently Using Industrial Handheld Devices"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Quality Management",
+      "module": "Quality Management",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Quality Management.",
+      "affected_features": [
+        "Redwood: Inspect Received Goods Using Industrial Handheld Devices",
+        "Redwood: Use Electronic Records and Electronic Signatures When Reporting Quality Inspection Results",
+        "Redwood: Use Global Search on the Quality Management Landing Page"
+      ],
+      "key_changes": [
+        "Redwood: Inspect Received Goods Using Industrial Handheld Devices",
+        "Redwood: Use Electronic Records and Electronic Signatures When Reporting Quality Inspection Results",
+        "Redwood: Use Global Search on the Quality Management Landing Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Smart Operations for Manufacturing (Redwood Experience)",
+      "module": "Smart Operations for Manufacturing (Redwood Experience)",
+      "severity": "Low",
+      "severity_justification": "4 features, 3 require opt-in.",
+      "impact_description": "4 new features in Smart Operations for Manufacturing (Redwood Experience).",
+      "affected_features": [
+        "Automate Operation Completion and Exception Reporting Using Equipment Events for Process Manufacturing Work Orders",
+        "Execute Production Without Defining Workstations",
+        "Send Equipment Set Points and Program Information to Connected Equipment Using Bidirectional Communication",
+        "Set an Inactivation Date for a Workstation"
+      ],
+      "key_changes": [
+        "Automate Operation Completion and Exception Reporting Using Equipment Events for Process Manufacturing Work Orders",
+        "Execute Production Without Defining Workstations",
+        "Send Equipment Set Points and Program Information to Connected Equipment Using Bidirectional Communication",
+        "Set an Inactivation Date for a Workstation"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "6 features, 1 require opt-in.",
+      "impact_description": "6 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration",
+        "Add Lines to Existing Transfer Orders Using a REST Resource",
+        "Create Purchase Orders in Alternative UOMs",
+        "Create Work Orders Using the Supply Requests REST Resource",
+        "Notify Order Management When Back-to-Back Supply Arrives Early",
+        "Redwood: Add Lines to Existing Transfer Orders Using a Redwood Page"
+      ],
+      "key_changes": [
+        "Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration",
+        "Add Lines to Existing Transfer Orders Using a REST Resource",
+        "Create Purchase Orders in Alternative UOMs",
+        "Create Work Orders Using the Supply Requests REST Resource",
+        "Notify Order Management When Back-to-Back Supply Arrives Early",
+        "Redwood: Add Lines to Existing Transfer Orders Using a Redwood Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Advanced Inventory",
+    "Manufacturing",
+    "Mobile Manufacturing",
+    "Quality Management",
+    "Smart Operations for Manufacturing (Redwood Experience)",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Advanced Inventory changes and run regression tests.",
+    "Review Manufacturing changes and run regression tests.",
+    "Review Mobile Manufacturing changes and run regression tests.",
+    "Review Quality Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Manufacturing 25D delivers 27 new features and enhancements across 7 functional areas. AI-driven features: 2. Features requiring opt-in or setup: 13.",
+  "ai_capabilities": [
+    "AI Agent: Disposition Assistant for Rejects",
+    "Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration"
+  ]
+}

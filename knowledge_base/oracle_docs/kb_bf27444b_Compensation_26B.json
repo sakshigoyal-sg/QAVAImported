@@ -1,0 +1,34 @@
+{
+  "kb_id": "bf27444b-cda7-4adb-89d8-ca517ade2ea7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:24.384892+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:24.384892+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Compensation",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "facmc",
+    "guide_title": "Using Compensation",
+    "chapter_title": "Salary Adjustment Amount and Currency Changes",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmc/salary-adjustment-amount-and-currency-changes.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "compensation",
+    "facmc",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Compensation: Using Compensation. Chapter: Salary Adjustment Amount and Currency Changes. Sections: . When you change a salary amount, the adjustment amount shows the numeric difference between the current and proposed salary amounts. The adjustment amount doesn't account for any currency conversions. For example, if you change a person's salary from 68,000 USD to 60,000 EURO, the adjustment amount is -8,000. The adjustment amount is negative even though 60,000 EURO is about 73,200 USD at a conversion rate of 1.22 USD to 1 EURO.",
+  "chapter_title": "Salary Adjustment Amount and Currency Changes",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmc/salary-adjustment-amount-and-currency-changes.html",
+  "guide_title": "Using Compensation",
+  "product": "Compensation",
+  "pillar": "HCM"
+}

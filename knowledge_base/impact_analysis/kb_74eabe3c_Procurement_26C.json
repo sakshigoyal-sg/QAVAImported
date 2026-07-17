@@ -1,0 +1,44 @@
+{
+  "kb_id": "74eabe3c-ccd2-4196-a1cc-7826d10a3504",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-04T03:00:28.551574+00:00",
+  "oracle_version": "26C",
+  "confidence": 0.75,
+  "verified_by_human": false,
+  "expires_at": "2026-12-31T03:00:28.551574+00:00",
+  "usage_count": 0,
+  "source": "release_ingester",
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26C",
+    "source": "oracle_cloud_readiness",
+    "auto_ingested": true,
+    "ai_agents_found": 0
+  },
+  "keywords": [
+    "26c",
+    "procurement",
+    "what's new",
+    "release notes",
+    "oracle cloud readiness",
+    "new feature"
+  ],
+  "summary": {
+    "module": "Procurement",
+    "oracle_release": "26C",
+    "ai_agents_found": 0,
+    "content_chars": 1036,
+    "source": "oracle_cloud_readiness"
+  },
+  "release_notes_text": "Oracle Procurement 26B. Home > Cloud > Cloud Applications > Procurement > 26B. Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood All Books APIs & Schema Videos Top Tasks Use Implement Administer Configure and Extend Secure Analyze and Report Integrate Home Cloud Cloud Applications Procurement 26B Oracle Procurement 26B Get Started Use Oracle Procurement to simplify and modernize your procurement infrastructure. Streamline your source-to-pay process through automation and social collaboration, while controlling costs and achieving higher margins. Select your update: Oracle Procurement 26B \\ Oracle Procurement 26C Oracle Procurement 26A Learn What's New in Your Update See What's New Access readiness announcements Understand Your Solution Review cumulative documentation Watch how-to videos See Oracle Architecture Center See Oracle Transactional Business Intelligence library Join Communities Join Oracle Cloud Customer Connect Start Your Subscription Activate your order Manage and monitor services",
+  "ai_agents_discovered": [],
+  "impacted_modules": [
+    {
+      "module_name": "Procurement",
+      "overall_impact": "Review Required",
+      "severity": "Medium",
+      "summary": "Oracle 26C What's New for Procurement \u2014 see release_notes_text for details",
+      "oracle_release": "26C"
+    }
+  ]
+}

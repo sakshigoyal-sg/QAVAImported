@@ -1,0 +1,117 @@
+{
+  "kb_id": "9c5eab49-2925-494d-9d89-755c6ba7c243",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-02T17:50:40.193957+00:00",
+  "source": "manual",
+  "oracle_version": "26B",
+  "confidence": 0.92,
+  "verified_by_human": true,
+  "expires_at": "2027-07-02T17:50:40.193443+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cash Management",
+    "oracle_release": "26B",
+    "doc_type": "SIT",
+    "provider": "manual",
+    "model": "oracle-expert",
+    "source_filename": "",
+    "process_name": "Bank Reconciliation"
+  },
+  "keywords": [
+    "cash management",
+    "bank reconciliation",
+    "bank statement",
+    "reconciliation",
+    "treasury",
+    "payment clearing"
+  ],
+  "summary": {
+    "test_cases_count": 2,
+    "elapsed_seconds": 0,
+    "provider": "manual"
+  },
+  "test_cases": [
+    {
+      "tc_id": "CM-001",
+      "tc_name": "Import Bank Statement and Perform Bank Reconciliation",
+      "test_type": "Positive",
+      "priority": "Critical",
+      "test_data": "Bank: Chase-001, Statement Date: month-end, Transactions: 25, Total Credits: 50000, Total Debits: 45000",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Log in as Cash Manager. Navigate to Cash Management > Bank Statements and Reconciliation",
+          "navigation_path": "Navigator > Financials > Cash Management > Bank Statements and Reconciliation",
+          "expected_result": "Bank Statements and Reconciliation page opens"
+        },
+        {
+          "step": 2,
+          "action": "Click 'Load Bank Statements'. Select bank account Chase-001 and import statement file",
+          "navigation_path": "Load Bank Statements > Select file",
+          "expected_result": "Bank statement imported \u2014 25 transactions loaded"
+        },
+        {
+          "step": 3,
+          "action": "Run AutoReconciliation: Cash Management > Manage Bank Statement Reconciliation",
+          "navigation_path": "Auto Reconciliation",
+          "expected_result": "AutoReconciliation matches transactions \u2014 23 of 25 matched automatically"
+        },
+        {
+          "step": 4,
+          "action": "Manually reconcile remaining 2 unmatched transactions",
+          "navigation_path": "Unreconciled items",
+          "expected_result": "Transactions matched \u2014 all 25 reconciled"
+        },
+        {
+          "step": 5,
+          "action": "Verify closing balance matches bank statement ending balance",
+          "navigation_path": "Reconciliation Summary",
+          "expected_result": "Closing balance matches \u2014 no unreconciled differences"
+        },
+        {
+          "step": 6,
+          "action": "Mark statement as Reconciled",
+          "navigation_path": "Mark as Reconciled",
+          "expected_result": "Statement status: Reconciled. Period ready to close"
+        }
+      ],
+      "expected_result": "Statement status: Reconciled. Period ready to close",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Pre-Processing > Perform Pre-Payroll Processes"
+      ]
+    },
+    {
+      "tc_id": "CM-002",
+      "tc_name": "Investigate Unreconciled Bank Statement Transaction",
+      "test_type": "Positive",
+      "priority": "High",
+      "test_data": "Unmatched bank debit: 1200 (bank fee). No corresponding Oracle transaction.",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate to unreconciled items in bank statement",
+          "navigation_path": "Unreconciled Items",
+          "expected_result": "Unmatched bank debit of 1200 displayed"
+        },
+        {
+          "step": 2,
+          "action": "Create Oracle cash transaction for bank fee",
+          "navigation_path": "Create Transaction > Miscellaneous Receipt/Payment",
+          "expected_result": "Miscellaneous payment of 1200 created"
+        },
+        {
+          "step": 3,
+          "action": "Match bank statement line to newly created transaction",
+          "navigation_path": "Manual Match",
+          "expected_result": "Transaction matched \u2014 reconciliation complete"
+        }
+      ],
+      "expected_result": "Transaction matched \u2014 reconciliation complete",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Process Bank Deposits",
+        "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data"
+      ]
+    }
+  ]
+}

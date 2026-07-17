@@ -1,0 +1,186 @@
+{
+  "kb_id": "84bb7941",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:46:57.225893+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Service Center",
+    "area": "service",
+    "feature_count": 25,
+    "module_count": 6
+  },
+  "summary": "Service Center 25C What's New: 25 features across 6 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Service Center",
+    "CX",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Digital Engagement Channels",
+    "Service Analytics",
+    "Service Channels",
+    "Service Request Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Digital Engagement Channels",
+      "module": "Digital Engagement Channels",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Digital Engagement Channels.",
+      "affected_features": [
+        "Supervisor Dashboard for Queue & Agent Performance",
+        "Supervisor Monitoring, Coaching, and Assist"
+      ],
+      "key_changes": [
+        "Supervisor Dashboard for Queue & Agent Performance",
+        "Supervisor Monitoring, Coaching, and Assist"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Service Analytics",
+      "module": "Service Analytics",
+      "severity": "Low",
+      "severity_justification": "5 features, 0 require opt-in.",
+      "impact_description": "5 new features in Service Analytics.",
+      "affected_features": [
+        "Analyze Work Orders and SLA Milestones by Service Profiles",
+        "Measure service performance based on your company's work calendar",
+        "Extract chat data via BI Cloud Connector",
+        "Install Base Asset Extensibility in Subject Areas",
+        "Public APIs to retrieve summarized historical Service Request metrics"
+      ],
+      "key_changes": [
+        "Analyze Work Orders and SLA Milestones by Service Profiles",
+        "Measure service performance based on your company's work calendar",
+        "Extract chat data via BI Cloud Connector",
+        "Install Base Asset Extensibility in Subject Areas",
+        "Public APIs to retrieve summarized historical Service Request metrics"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Service Channels",
+      "module": "Service Channels",
+      "severity": "Low",
+      "severity_justification": "4 features, 0 require opt-in.",
+      "impact_description": "4 new features in Service Channels.",
+      "affected_features": [
+        "Render chat and phone call panels in the UI pages based on custom objects",
+        "Support Outbound Dialing initiated from the media toolbar",
+        "Contact selection when multiple matching records are found",
+        "Creation of a Service Request or other Business Object from a Chat or Call"
+      ],
+      "key_changes": [
+        "Render chat and phone call panels in the UI pages based on custom objects",
+        "Support Outbound Dialing initiated from the media toolbar",
+        "Contact selection when multiple matching records are found",
+        "Creation of a Service Request or other Business Object from a Chat or Call"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Service Request Management",
+      "module": "Service Request Management",
+      "severity": "Low",
+      "severity_justification": "10 features, 0 require opt-in.",
+      "impact_description": "10 new features in Service Request Management.",
+      "affected_features": [
+        "AI Assist and AI Overview UI Extensibility",
+        "Ability to view and associate related objects to conversation messages",
+        "Allow retries for the notification dispatcher",
+        "Enhance the Service Agent experience with the new SR Details Page design",
+        "Find results using partial terms or separators in phone number and PUID fields in Adaptive Search",
+        "Hide previous responses when viewing a customer reply in Service Center or Help Desk",
+        "Human-in-the-Loop: Review and Share AI Recommendations Effectively",
+        "Standardized Event Handling for System Implementors",
+        "Enable Save As Draft when Composing Web Message in Redwood UI",
+        "New Smart Actions are available in the Action Bar in the Redwood Service Center new SR Details Page"
+      ],
+      "key_changes": [
+        "AI Assist and AI Overview UI Extensibility",
+        "Ability to view and associate related objects to conversation messages",
+        "Allow retries for the notification dispatcher",
+        "Enhance the Service Agent experience with the new SR Details Page design",
+        "Find results using partial terms or separators in phone number and PUID fields in Adaptive Search",
+        "Hide previous responses when viewing a customer reply in Service Center or Help Desk",
+        "Human-in-the-Loop: Review and Share AI Recommendations Effectively",
+        "Standardized Event Handling for System Implementors",
+        "Enable Save As Draft when Composing Web Message in Redwood UI",
+        "New Smart Actions are available in the Action Bar in the Redwood Service Center new SR Details Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Work Order Management",
+      "module": "Work Order Management",
+      "severity": "Low",
+      "severity_justification": "3 features, 0 require opt-in.",
+      "impact_description": "3 new features in Work Order Management.",
+      "affected_features": [
+        "Create a Draft Field Service Work Order",
+        "Quota-based Scheduler UI now supports Availability-based Booking in the Redwood User Experience",
+        "Import and Export Service Work Orders"
+      ],
+      "key_changes": [
+        "Create a Draft Field Service Work Order",
+        "Quota-based Scheduler UI now supports Availability-based Booking in the Redwood User Experience",
+        "Import and Export Service Work Orders"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Digital Engagement Channels",
+    "Service Analytics",
+    "Service Channels",
+    "Service Request Management",
+    "Work Order Management"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Digital Engagement Channels changes and run regression tests.",
+    "Review Service Analytics changes and run regression tests.",
+    "Review Service Channels changes and run regression tests.",
+    "Review Service Request Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Service Center 25C delivers 25 new features and enhancements across 6 functional areas. AI-driven features: 5. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": [
+    "AI Assist and AI Overview UI Extensibility",
+    "Enhance the Service Agent experience with the new SR Details Page design",
+    "Human-in-the-Loop: Review and Share AI Recommendations Effectively",
+    "New Smart Actions are available in the Action Bar in the Redwood Service Center new SR Details Page",
+    "Quota-based Scheduler UI now supports Availability-based Booking in the Redwood User Experience"
+  ]
+}

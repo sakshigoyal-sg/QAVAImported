@@ -1,0 +1,36 @@
+{
+  "kb_id": "0753f4f8-1dc2-4470-a59b-32e7d1275f1e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:37.173316+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:37.173316+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigp",
+    "guide_title": "Implementing Global Payroll",
+    "chapter_title": "How Country Extensions are Selected",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/how-country-extensions-are-selected.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigp",
+    "hcm",
+    "human resources or none",
+    "oracle_docs",
+    "payroll",
+    "payroll interface"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Implementing Global Payroll. Chapter: How Country Extensions are Selected. Sections: Payroll, Payroll Interface, Human Resources or None. Use the Features by Country or Territory task under Payroll in My Client Groups, to select the correct product for your legislations. The country extension setting ensures that certain payroll-related features, such as element templates, work correctly in your implementation. By default, each country's extension is set to Human Resources or None, which means no payroll product is selected. If you plan to use payroll or any predefined payroll interface extracts for a country or territory, you must set its country extension to the appropriate payroll setting. The options available for selection is given here. Payroll Payroll Interface Human Resources or None For some countries or territories, the options available\nfor selection may be restricted. Setting the country extension to Payroll ensures\nthat all payroll features function correctly. The other product settings\nyou select control the functions of payroll-related features when\nyou aren't using Global Payroll. Payroll The implications of setting the country extension\nto Payroll are as given here. When creating elements, the element\ntemplates generate formulas and other associated items that are required for costing or payment\nprocessing in Global Payroll. The new-hire process includes country-specific\nfeatures, such as automatic generation of calculation cards for statutory\ndeductions and validation of address formats. Payroll definitions require associated\norganization payment methods. You must select payment methods that\ninclude a payment source. Defining payment sources requires\nsource banks in Oracle Fusion Financials. Payroll Interface The implications of setting the country extension\nto Payroll Interface is as given here. The element templates for creating\nregular and supplemental earnings elements generate associated objects,\nsuch as input values, formulas, and balances. These objects are required\nfor including employee data in the Calculate Gross Earnings process. For all other elements, the simplified element templates\ncreate only the element and no associated objects. The new hire process includes country-specific\nvalidations. Validations on payroll objects\nare less restrictive to support sending employee bank information\nas follows: No requirement for payment sources\nin organization payment methods No dependency on source banks in\nFinancials Human Resources or None The implications of setting the country extension\nto Human Resources or None is as given here. The element templates for creating\nstandard earnings, supplemental earnings, direct payments, and taxable\nbenefits elements with flat amount calculation rule generates the\nelement definition and three input values, such as amount, periodicity\nand full time equivalent. This template for percentage calculation\nrule generates percentage input value and factor input value for factor\ncalculation rule. It doesn't generate any other objects, such as fast\nformulas and balances. The element templates for creating\nthe other elements generat",
+  "chapter_title": "How Country Extensions are Selected",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/how-country-extensions-are-selected.html",
+  "guide_title": "Implementing Global Payroll",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

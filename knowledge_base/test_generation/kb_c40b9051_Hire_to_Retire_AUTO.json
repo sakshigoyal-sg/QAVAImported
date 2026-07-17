@@ -1,0 +1,953 @@
+{
+  "kb_id": "c40b9051-ac62-4d34-9062-eb84a60159e6",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T08:31:58.155984+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T08:31:58.156022+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "analyze",
+    "auto",
+    "benefits",
+    "hire to retire",
+    "l3_gap_closure",
+    "lifecycle",
+    "manage",
+    "rewards",
+    "wellness"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 13,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 13,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage Dependent Certification with Suspension"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Drop Dependent with Certification"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage DOR Approval"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Wellness Competitions"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Corporate Wellness Goals"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Personal Wellness Goals"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Rewards Lifecycle > Manage Benefits Administration > Manage Court Orders"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Rewards Lifecycle > Manage Benefits Administration > Adding/Removing Life Events (Admin)"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Rewards Lifecycle > Manage Benefits Administration > ACA Administration"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Rewards Lifecycle > Analyze Benefits & Compensation Management > Analyze Benefits & Compensation Management Performance"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Validate Dependent Certification Creation and Suspension",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "HR Specialist role assigned to test user",
+        "Employee record (Employee ID: 123456) with active benefits exists",
+        "Employee has at least one existing dependent (Dependent ID: D001)",
+        "Oracle Fusion Cloud environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hr_user, Password: ********",
+          "expected_result": "User is authenticated and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Benefits work area",
+          "navigation_path": "Home > Navigator > Benefits",
+          "ui_element": "Navigator pane > Benefits",
+          "test_data": "",
+          "expected_result": "Benefits work area landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Manage Benefits Certification",
+          "navigation_path": "Navigator > Benefits > Reward Lifecycle > Manage Benefits Certification",
+          "ui_element": "Menu link: Manage Benefits Certification",
+          "test_data": "",
+          "expected_result": "Manage Benefits Certification page opens with search criteria fields"
+        },
+        {
+          "step_no": 4,
+          "action": "Search for the employee using Employee ID",
+          "navigation_path": "Manage Benefits Certification > Search",
+          "ui_element": "Employee ID field, Search button",
+          "test_data": "Employee ID: 123456",
+          "expected_result": "Employee record appears in the results grid"
+        },
+        {
+          "step_no": 5,
+          "action": "Open the Dependent Certification tab for the selected employee",
+          "navigation_path": "Manage Benefits Certification > Results Grid > Actions > View Dependent Certification",
+          "ui_element": "Action button: View Dependent Certification",
+          "test_data": "",
+          "expected_result": "Dependent Certification page loads showing existing dependents"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Add Dependent' and enter new dependent details",
+          "navigation_path": "Dependent Certification > Add Dependent",
+          "ui_element": "Add Dependent button, Dependent Name field, Relationship dropdown, Effective Date picker",
+          "test_data": "Dependent Name: Jane Doe, Relationship: Spouse, Effective Date: 2024-08-01",
+          "expected_result": "New dependent row is added in the Dependent list with status 'Pending Certification'"
+        },
+        {
+          "step_no": 7,
+          "action": "Select the newly added dependent and click 'Certify'",
+          "navigation_path": "Dependent Certification > Dependent List > Action > Certify",
+          "ui_element": "Checkbox next to Jane Doe, Certify button",
+          "test_data": "",
+          "expected_result": "Dependent certification status changes to 'Certified' and a certification record is created"
+        },
+        {
+          "step_no": 8,
+          "action": "Select the same dependent and click 'Suspend Certification'",
+          "navigation_path": "Dependent Certification > Dependent List > Action > Suspend Certification",
+          "ui_element": "Checkbox next to Jane Doe, Suspend Certification button, Suspension Reason field, Effective Suspension Date picker",
+          "test_data": "Suspension Reason: Administrative Hold, Effective Suspension Date: 2025-01-01",
+          "expected_result": "Dependent certification status updates to 'Suspended' and suspension details are recorded"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify that the dependent's certification status is displayed as 'Suspended' and that suspension details are correct",
+          "navigation_path": "Dependent Certification > Dependent List",
+          "ui_element": "Status column, Suspension Reason column, Effective Suspension Date column",
+          "test_data": "",
+          "expected_result": "Status shows 'Suspended', Reason shows 'Administrative Hold', Effective Date shows '2025-01-01'"
+        }
+      ],
+      "expected_final_outcome": "The dependent is successfully certified and subsequently suspended with accurate suspension information reflected in the system",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Rewards Lifecycle > Manage Benefits Certification > Manage Dependent Certification with Suspension",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Certification > Manage Dependent Certification with Suspension"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Drop Dependent with Certification - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "HR Specialist user account with 'Manage Benefits Certification' role",
+        "Employee with active Benefits Certification (Employee ID: 12345) and a dependent (Dependent ID: D987) that is certified",
+        "System time within open certification period"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: hr.specialist, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Benefits Certification work area",
+          "navigation_path": "Navigator > Benefits > Benefits Management > Manage Benefits Certification",
+          "ui_element": "Manage Benefits Certification tile",
+          "test_data": "",
+          "expected_result": "Manage Benefits Certification landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the employee",
+          "navigation_path": "Manage Benefits Certification > Search",
+          "ui_element": "Search bar (Employee ID field)",
+          "test_data": "Employee ID: 12345",
+          "expected_result": "Employee record appears in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the employee's certification details",
+          "navigation_path": "Manage Benefits Certification > Employee Record > Certification Details",
+          "ui_element": "Employee Name link",
+          "test_data": "",
+          "expected_result": "Certification details page opens, showing list of certified dependents"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the dependent to be dropped",
+          "navigation_path": "Certification Details > Dependents Tab",
+          "ui_element": "Checkbox next to Dependent ID D987",
+          "test_data": "",
+          "expected_result": "Dependent D987 is selected"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Drop Dependent' button",
+          "navigation_path": "Certification Details > Actions",
+          "ui_element": "'Drop Dependent' button",
+          "test_data": "",
+          "expected_result": "Drop Dependent confirmation dialog appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Confirm the drop operation",
+          "navigation_path": "Drop Dependent Dialog",
+          "ui_element": "'Confirm' button",
+          "test_data": "",
+          "expected_result": "System processes the request and shows a success message"
+        },
+        {
+          "step_no": 8,
+          "action": "Validate that the dependent is removed from the certification list",
+          "navigation_path": "Certification Details > Dependents Tab",
+          "ui_element": "Dependents list",
+          "test_data": "",
+          "expected_result": "Dependent D987 no longer appears in the list; certification status updates to reflect removal"
+        },
+        {
+          "step_no": 9,
+          "action": "Logout of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User icon, Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and returned to the login page"
+        }
+      ],
+      "expected_final_outcome": "The dependent with certification is successfully dropped, the employee\u2019s benefits certification is updated, a success message is displayed, and no errors occur.",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Rewards Lifecycle > Manage Benefits Certification > Drop Dependent with Certification",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Certification > Drop Dependent with Certification"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Manage DOR Approval for Benefits Certification",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "HR Specialist user (e.g., hr_specialist1) is logged out",
+        "DOR Approver user (e.g., dor_approver1) is logged out",
+        "Employee record (Employee ID: 100123) has an active Benefits Certification pending DOR approval",
+        "HR Specialist and DOR Approver roles have appropriate access to Benefits Management and DOR Approval tasks"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as HR Specialist",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "User Name field, Password field, Sign In button",
+          "test_data": "Username: hr_specialist1, Password: ****",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Benefits Certification work area",
+          "navigation_path": "Navigator > HR Management > Benefits > Manage Benefits Certification",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "The Manage Benefits Certification page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the employee's certification",
+          "navigation_path": "Navigator > HR Management > Benefits > Manage Benefits Certification",
+          "ui_element": "Search box, Search button",
+          "test_data": "Employee ID: 100123",
+          "expected_result": "The certification record for Employee ID 100123 appears in the result list with status 'Pending DOR Approval'"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the certification details",
+          "navigation_path": "Navigator > HR Management > Benefits > Manage Benefits Certification",
+          "ui_element": "Certification ID link",
+          "test_data": "Certification ID: BEN-2024-00123",
+          "expected_result": "Certification details page opens showing all benefit lines and a 'Submit for DOR Approval' button"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit the certification for DOR approval",
+          "navigation_path": "Navigator > HR Management > Benefits > Manage Benefits Certification > Certification Details",
+          "ui_element": "Submit for DOR Approval button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears; after confirming, the status changes to 'Submitted to DOR' and a system-generated task is created for the DOR Approver"
+        },
+        {
+          "step_no": 6,
+          "action": "Log out as HR Specialist and log in as DOR Approver",
+          "navigation_path": "User Icon > Sign Out; Oracle Fusion Cloud Login Page",
+          "ui_element": "User Icon, Sign Out link, Login fields",
+          "test_data": "Username: dor_approver1, Password: ****",
+          "expected_result": "DOR Approver is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 7,
+          "action": "Navigate to Manage DOR Approvals work area",
+          "navigation_path": "Navigator > HR Management > Benefits > Manage DOR Approvals",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "The Manage DOR Approvals page is displayed with a list of pending DOR tasks"
+        },
+        {
+          "step_no": 8,
+          "action": "Locate and open the pending certification task",
+          "navigation_path": "Navigator > HR Management > Benefits > Manage DOR Approvals",
+          "ui_element": "Task list filter, Task link",
+          "test_data": "Employee ID: 100123 or Task ID: DOR-2024-0456",
+          "expected_result": "The task detail page opens showing the certification and an 'Approve' button"
+        },
+        {
+          "step_no": 9,
+          "action": "Approve the benefits certification",
+          "navigation_path": "Navigator > HR Management > Benefits > Manage DOR Approvals > Task Details",
+          "ui_element": "Approve button, Confirmation dialog",
+          "test_data": "",
+          "expected_result": "After confirming, the certification status updates to 'Approved by DOR' and the task status changes to 'Completed'"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify the final status of the certification",
+          "navigation_path": "Navigator > HR Management > Benefits > Manage Benefits Certification",
+          "ui_element": "Search box, Status column",
+          "test_data": "Employee ID: 100123",
+          "expected_result": "The certification record shows status 'Approved by DOR' and no further DOR tasks are pending"
+        }
+      ],
+      "expected_final_outcome": "The employee's Benefits Certification is successfully approved by the DOR approver, status changes to 'Approved by DOR', and all related DOR approval tasks are closed",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Rewards Lifecycle > Manage Benefits Certification > Manage DOR Approval",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Certification > Manage DOR Approval"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Wellness Competition - Positive",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged into Oracle Fusion Cloud with HR Manager role",
+        "Wellness program is active in the system",
+        "User has the 'Manage Wellness Competitions' duty assigned"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid HR manager credentials (username/password)",
+          "expected_result": "User successfully logs in and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Wellness Competitions",
+          "navigation_path": "Navigator > Rewards Lifecycle > Manage Wellness > Manage Wellness Competitions",
+          "ui_element": "Manage Wellness Competitions link",
+          "test_data": "",
+          "expected_result": "Manage Wellness Competitions page is displayed with a list of existing competitions"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button",
+          "navigation_path": "Navigator > Rewards Lifecycle > Manage Wellness > Manage Wellness Competitions",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create Competition dialog/page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter competition details",
+          "navigation_path": "Create Competition page",
+          "ui_element": "Fields: Competition Name, Description, Start Date, End Date, Points Awarded, Eligibility Criteria",
+          "test_data": "Wellness Challenge Q3 2026; Quarterly wellness challenge; 2026-07-15; 2026-10-15; 100; All active employees",
+          "expected_result": "All fields accept the input and display the entered values"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the competition",
+          "navigation_path": "Create Competition page",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Competition is saved, user returns to Manage Wellness Competitions page and the new competition appears in the list with status 'Active'"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify competition details",
+          "navigation_path": "Navigator > Rewards Lifecycle > Manage Wellness > Manage Wellness Competitions",
+          "ui_element": "Competition row for 'Wellness Challenge Q3 2026'",
+          "test_data": "",
+          "expected_result": "Details page shows the correct values entered and the competition status is 'Active'"
+        }
+      ],
+      "expected_final_outcome": "New wellness competition is successfully created and appears in the competition list with correct details and active status",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Rewards Lifecycle > Manage Wellness > Manage Wellness Competitions",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Wellness > Manage Wellness Competitions"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Corporate Wellness Goal - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is logged into Oracle Fusion Cloud as HR Manager with the 'Wellness Administrator' role",
+        "Rewards > Manage Wellness feature is enabled for the tenant",
+        "No existing corporate wellness goal with name 'Annual Fitness Challenge'"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "hr_manager_user / SecurePass123!",
+          "expected_result": "User is authenticated and the Fusion Landing Page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Corporate Wellness Goals work area",
+          "navigation_path": "Navigator > Rewards > Wellness > Manage Corporate Wellness Goals",
+          "ui_element": "Work Area link",
+          "test_data": "",
+          "expected_result": "Corporate Wellness Goals landing page opens showing the list of existing goals"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new goal",
+          "navigation_path": "Navigator > Rewards > Wellness > Manage Corporate Wellness Goals",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "The 'Create Corporate Wellness Goal' page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter a unique goal name",
+          "navigation_path": "Navigator > Rewards > Wellness > Manage Corporate Wellness Goals > Create Corporate Wellness Goal",
+          "ui_element": "Goal Name field",
+          "test_data": "Annual Fitness Challenge",
+          "expected_result": "Goal Name is entered and accepted"
+        },
+        {
+          "step_no": 5,
+          "action": "Provide a description for the goal",
+          "navigation_path": "Navigator > Rewards > Wellness > Manage Corporate Wellness Goals > Create Corporate Wellness Goal",
+          "ui_element": "Goal Description field",
+          "test_data": "Encourage employees to log at least 1500 minutes of physical activity during the year",
+          "expected_result": "Description is entered and displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Set the numeric target for the goal",
+          "navigation_path": "Navigator > Rewards > Wellness > Manage Corporate Wellness Goals > Create Corporate Wellness Goal",
+          "ui_element": "Goal Target field",
+          "test_data": "1500",
+          "expected_result": "Goal Target value is accepted"
+        },
+        {
+          "step_no": 7,
+          "action": "Specify the goal period (start and end dates)",
+          "navigation_path": "Navigator > Rewards > Wellness > Manage Corporate Wellness Goals > Create Corporate Wellness Goal",
+          "ui_element": "Start Date picker, End Date picker",
+          "test_data": "2024-01-01 / 2024-12-31",
+          "expected_result": "Start and End dates are set and validated"
+        },
+        {
+          "step_no": 8,
+          "action": "Select the employee group(s) that the goal applies to",
+          "navigation_path": "Navigator > Rewards > Wellness > Manage Corporate Wellness Goals > Create Corporate Wellness Goal",
+          "ui_element": "Employee Group lookup",
+          "test_data": "All Employees",
+          "expected_result": "Employee group is selected and displayed in the chosen list"
+        },
+        {
+          "step_no": 9,
+          "action": "Save the new corporate wellness goal and return to the list view",
+          "navigation_path": "Navigator > Rewards > Wellness > Manage Corporate Wellness Goals > Create Corporate Wellness Goal",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Goal is saved without errors and the landing page shows the new goal with status 'Active'"
+        }
+      ],
+      "expected_final_outcome": "A new corporate wellness goal named 'Annual Fitness Challenge' is successfully created, saved, and appears in the Corporate Wellness Goals list with correct details and an Active status",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Rewards Lifecycle > Manage Wellness > Manage Corporate Wellness Goals",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Wellness > Manage Corporate Wellness Goals"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Personal Wellness Goal - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'HR Specialist' role and access to Rewards module",
+        "User is an active employee with a wellness profile in Oracle Fusion Cloud",
+        "User is logged out of the application"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: hr_user, Password: ******",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator available"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Personal Wellness Goals",
+          "navigation_path": "Navigator > Rewards > Manage Wellness > Personal Wellness Goals",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Personal Wellness Goals' page is displayed showing a list of existing goals (if any) and a 'Create Goal' button"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create Goal' button",
+          "navigation_path": "Navigator > Rewards > Manage Wellness > Personal Wellness Goals",
+          "ui_element": "\"Create Goal\" button",
+          "test_data": "",
+          "expected_result": "The 'Create Personal Wellness Goal' dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter goal details and save",
+          "navigation_path": "Create Personal Wellness Goal Dialog",
+          "ui_element": "Goal Name field, Description field, Category dropdown, Target Date picker, Save button",
+          "test_data": "Goal Name: \"Run 5k 3 Times a Week\", Description: \"Improve cardiovascular health\", Category: \"Physical Activity\", Target Date: \"12/31/2024\"",
+          "expected_result": "The dialog closes and the new goal appears in the list with status 'Active'"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify goal details in the list",
+          "navigation_path": "Navigator > Rewards > Manage Wellness > Personal Wellness Goals",
+          "ui_element": "Goal list row for the created goal",
+          "test_data": "",
+          "expected_result": "The newly created goal shows correct Name, Category, Target Date, and Status 'Active'"
+        },
+        {
+          "step_no": 6,
+          "action": "Logout of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User icon, Sign Out option",
+          "test_data": "",
+          "expected_result": "User is logged out and redirected to the login page"
+        }
+      ],
+      "expected_final_outcome": "Personal wellness goal is successfully created, displayed correctly in the Manage Personal Wellness Goals page, and the user can log out without errors",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Rewards Lifecycle > Manage Wellness > Manage Personal Wellness Goals",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Wellness > Manage Personal Wellness Goals"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Court Order for Employee Benefits",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Benefits Supervisor role assigned",
+        "Employee record exists with active benefit enrollment",
+        "Test court order data prepared"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hr.supervisor@testcompany.com; Password: ********",
+          "expected_result": "User is authenticated and the Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Court Orders page",
+          "navigation_path": "Navigator > Benefits > Benefits Administration > Manage Court Orders",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Manage Court Orders landing page is displayed with list of existing court orders"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to initiate a new court order",
+          "navigation_path": "Navigator > Benefits > Benefits Administration > Manage Court Orders",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create Court Order page opens with empty form fields"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter court order details and save",
+          "navigation_path": "Navigator > Benefits > Benefits Administration > Manage Court Orders > Create Court Order",
+          "ui_element": "Court Order Number field, Court Order Type dropdown, Effective Start Date field, Effective End Date field, Description field, Save button",
+          "test_data": "Court Order Number: CO-2023-001; Court Order Type: Divorce Settlement; Effective Start Date: 2023-07-01; Effective End Date: 2024-06-30; Description: Court order for child support",
+          "expected_result": "The system validates the entries and displays a success message; the new court order appears in the court orders list with status 'Active'"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify that the newly created court order is correctly linked to the employee\u2019s benefit coverage",
+          "navigation_path": "Navigator > Benefits > Benefits Administration > Manage Court Orders",
+          "ui_element": "Search field, Result row for CO-2023-001, Details link",
+          "test_data": "Search: CO-2023-001",
+          "expected_result": "Search returns the newly created court order; opening the Details view shows the entered data and indicates that benefit coverage has been adjusted according to the court order"
+        }
+      ],
+      "expected_final_outcome": "A new court order is successfully created, appears in the Manage Court Orders list with correct details, and the employee\u2019s benefit coverage reflects the court order adjustments",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Rewards Lifecycle > Manage Benefits Administration > Manage Court Orders",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Court Orders"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Add and Remove Life Event in Benefits Administration",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Benefits Administrator role",
+        "User is logged out of the application",
+        "Life Event named \"Marriage\" does not exist in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: admin_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Life Events page",
+          "navigation_path": "Navigator > Benefits Administration > Benefits Administration > Life Events",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "Life Events landing page is displayed with a search bar and list of existing events"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for an existing \"Marriage\" life event to confirm it does not already exist",
+          "navigation_path": "Navigator > Benefits Administration > Benefits Administration > Life Events",
+          "ui_element": "Search bar, Search button",
+          "test_data": "Search Text: Marriage",
+          "expected_result": "No records found message is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the \"Create\" button to add a new life event",
+          "navigation_path": "Navigator > Benefits Administration > Benefits Administration > Life Events",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create Life Event dialog opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter life event details",
+          "navigation_path": "Navigator > Benefits Administration > Benefits Administration > Life Events > Create Life Event dialog",
+          "ui_element": "Event Name field, Description field, Category dropdown, Effective Date picker",
+          "test_data": "Event Name: Marriage; Description: Employee gets married; Category: Personal; Effective Date: 01/01/2025",
+          "expected_result": "All fields accept the input without validation errors"
+        },
+        {
+          "step_no": 6,
+          "action": "Save the new life event",
+          "navigation_path": "Navigator > Benefits Administration > Benefits Administration > Life Events > Create Life Event dialog",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Life Event \"Marriage\" is created and appears in the Life Events list with correct details"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the newly created life event appears in the list",
+          "navigation_path": "Navigator > Benefits Administration > Benefits Administration > Life Events",
+          "ui_element": "Search bar, Life Events table",
+          "test_data": "Search Text: Marriage",
+          "expected_result": "One record is returned showing Event Name = Marriage, Category = Personal, Effective Date = 01/01/2025"
+        },
+        {
+          "step_no": 8,
+          "action": "Select the \"Marriage\" life event row and click the \"Delete\" button",
+          "navigation_path": "Navigator > Benefits Administration > Benefits Administration > Life Events",
+          "ui_element": "Life Events table row checkbox, Delete button",
+          "test_data": "",
+          "expected_result": "Delete confirmation dialog is displayed"
+        },
+        {
+          "step_no": 9,
+          "action": "Confirm deletion by clicking \"Yes\" in the confirmation dialog",
+          "navigation_path": "Navigator > Benefits Administration > Benefits Administration > Life Events",
+          "ui_element": "Yes button on confirmation dialog",
+          "test_data": "",
+          "expected_result": "Life Event \"Marriage\" is removed; the list no longer shows the record"
+        }
+      ],
+      "expected_final_outcome": "The administrator successfully adds a new life event (Marriage) and then removes it, confirming full CRUD capability for life events in Benefits Administration.",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Rewards Lifecycle > Manage Benefits Administration > Adding/Removing Life Events (Admin)",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Adding/Removing Life Events (Admin)"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create ACA Benefit Record for Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "HR Specialist user assigned the 'Benefits Administrator' role",
+        "Employee record exists with Employee ID 100123 in the system",
+        "ACA Benefit Plan 'Standard ACA' is configured and active",
+        "Current date is within the open enrollment period for ACA benefits"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hradmin, Password: ValidPassword123",
+          "expected_result": "User is directed to the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to ACA Administration work area",
+          "navigation_path": "Navigator > My Workforce > Benefits > ACA Administration",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "ACA Administration landing page is displayed with list of existing ACA benefit records"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new ACA benefit record",
+          "navigation_path": "Navigator > My Workforce > Benefits > ACA Administration",
+          "ui_element": "Create button (green plus icon)",
+          "test_data": "",
+          "expected_result": "Create ACA Benefit page opens in edit mode"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the Employee ID",
+          "navigation_path": "Create ACA Benefit Page",
+          "ui_element": "Employee field (lookup icon)",
+          "test_data": "Employee ID: 100123",
+          "expected_result": "Employee name and details are auto\u2011populated and displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the ACA Benefit Plan",
+          "navigation_path": "Create ACA Benefit Page",
+          "ui_element": "Benefit Plan drop\u2011down list",
+          "test_data": "Benefit Plan: Standard ACA",
+          "expected_result": "Selected plan is displayed and plan\u2011specific fields become active"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter the Effective Date for the benefit",
+          "navigation_path": "Create ACA Benefit Page",
+          "ui_element": "Effective Date calendar field",
+          "test_data": "Effective Date: 01/01/2025",
+          "expected_result": "Date is accepted and shown in MM/DD/YYYY format"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter the Employee Contribution percentage",
+          "navigation_path": "Create ACA Benefit Page",
+          "ui_element": "Employee Contribution % field",
+          "test_data": "Employee Contribution %: 5",
+          "expected_result": "Value is accepted and displayed with % symbol"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Save and Close' to submit the record",
+          "navigation_path": "Create ACA Benefit Page",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Record is saved, user returns to the ACA Administration list page, and a confirmation toast 'ACA Benefit record created successfully' appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Search for the newly created ACA benefit record",
+          "navigation_path": "Navigator > My Workforce > Benefits > ACA Administration",
+          "ui_element": "Search bar and filter controls",
+          "test_data": "Employee ID: 100123",
+          "expected_result": "The record appears in the results with Status = 'Active' and calculated contribution amount reflecting 5% of the employee's eligible compensation"
+        }
+      ],
+      "expected_final_outcome": "A new ACA benefit record is created for Employee ID 100123, status is set to Active, contribution calculations are applied per the Standard ACA plan, and the record is visible in the ACA Administration work area.",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Rewards Lifecycle > Manage Benefits Administration > ACA Administration",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > ACA Administration"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Analyze Benefits & Compensation Management Performance for Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Analyst role with access to Rewards > Analyze Benefits & Compensation Management",
+        "Employee record EMP00123 exists and is active",
+        "Benefit plans and compensation data are loaded for fiscal year FY2025"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "Username: HR_Analyst_User, Password: ********",
+          "expected_result": "User is authenticated and the Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Analyze Benefits & Compensation Management",
+          "navigation_path": "Navigator > Rewards > Analyze Benefits & Compensation Management",
+          "ui_element": "Analyze Benefits & Compensation Management link",
+          "test_data": "",
+          "expected_result": "Landing page for Analyze Benefits & Compensation Management is opened"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the Performance Analysis work area",
+          "navigation_path": "Analyze Benefits & Compensation Management > Performance",
+          "ui_element": "Performance Analysis button",
+          "test_data": "",
+          "expected_result": "Performance Analysis screen appears with filter criteria fields"
+        },
+        {
+          "step_no": 4,
+          "action": "Set filter criteria for the analysis",
+          "navigation_path": "Performance Analysis screen",
+          "ui_element": "Period dropdown, Employee Search field",
+          "test_data": "Period: FY2025, Employee: EMP00123",
+          "expected_result": "Filters are applied and the employee\u2019s benefit records are listed"
+        },
+        {
+          "step_no": 5,
+          "action": "Run the benefits and compensation performance analysis",
+          "navigation_path": "Performance Analysis screen",
+          "ui_element": "Run Analysis button",
+          "test_data": "",
+          "expected_result": "Analysis completes and a summary grid shows calculated compensation components for EMP00123"
+        },
+        {
+          "step_no": 6,
+          "action": "Validate the compensation values displayed",
+          "navigation_path": "Performance Analysis result grid",
+          "ui_element": "Base Salary column, Bonus column, Total Compensation column",
+          "test_data": "",
+          "expected_result": "Base Salary = $80,000, Bonus = $5,000, Total Compensation = $85,000 (matches expected data for FY2025)"
+        },
+        {
+          "step_no": 7,
+          "action": "Export the analysis results to Excel",
+          "navigation_path": "Performance Analysis screen",
+          "ui_element": "Export button > Excel format",
+          "test_data": "",
+          "expected_result": "An Excel file is downloaded containing the same data shown in the result grid"
+        },
+        {
+          "step_no": 8,
+          "action": "Sign out of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "Sign Out option",
+          "test_data": "",
+          "expected_result": "User is logged out and the login page is displayed"
+        }
+      ],
+      "expected_final_outcome": "Benefits and compensation performance analysis for employee EMP00123 is successfully executed, the calculated values are correct, and the results can be exported without errors",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Rewards Lifecycle > Analyze Benefits & Compensation Management > Analyze Benefits & Compensation Management Performance",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Analyze Benefits & Compensation Management > Analyze Benefits & Compensation Management Performance"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

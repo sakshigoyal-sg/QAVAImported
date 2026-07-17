@@ -1,0 +1,351 @@
+{
+  "kb_id": "8967890e",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:42:46.645156+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Human Resources",
+    "area": "hcm",
+    "feature_count": 67,
+    "module_count": 12
+  },
+  "summary": "Human Resources 25D What's New: 67 features across 12 modules. 46 require opt-in/setup.",
+  "keywords": [
+    "Human Resources",
+    "HCM",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Document Records",
+    "Employment",
+    "Extended Lookup Codes",
+    "Global Human Resources",
+    "Global Payroll Interface"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Document Records",
+      "module": "Document Records",
+      "severity": "Low",
+      "severity_justification": "14 features, 11 require opt-in.",
+      "impact_description": "14 new features in Document Records.",
+      "affected_features": [
+        "Ability to Make Document Records Attachments Read Only",
+        "Configured Labels for Document Type Attributes Displayed in Document Records Approval Notifications",
+        "Enhanced Control with Page Properties in Redwood Document Records Pages",
+        "Enhanced Search Configurability for REST LOVs in Redwood Workforce Structures Pages",
+        "Hide\u00a0View Document Button on Redwood Document Records Page",
+        "Improved AI Generated Issuing Comments for Document Records and Description for Document Types",
+        "Override Configuration Using Business Rules for Redwood Document Records Pages",
+        "Redwood Document Records Plug-In Section Displayed as a Panel Drawer",
+        "Redwood Enabled by Default for Document Records",
+        "Seeded Document Records AutoComplete Rules Available in Business Rules"
+      ],
+      "key_changes": [
+        "Ability to Make Document Records Attachments Read Only",
+        "Configured Labels for Document Type Attributes Displayed in Document Records Approval Notifications",
+        "Enhanced Control with Page Properties in Redwood Document Records Pages",
+        "Enhanced Search Configurability for REST LOVs in Redwood Workforce Structures Pages",
+        "Hide\u00a0View Document Button on Redwood Document Records Page",
+        "Improved AI Generated Issuing Comments for Document Records and Description for Document Types",
+        "Override Configuration Using Business Rules for Redwood Document Records Pages",
+        "Redwood Document Records Plug-In Section Displayed as a Panel Drawer",
+        "Redwood Enabled by Default for Document Records",
+        "Seeded Document Records AutoComplete Rules Available in Business Rules",
+        "Translation Editor Support on Redwood Document Types Page",
+        "Column Selection Stays Persistent on Redwood Document Types and Document Type Delivery Preferences Pages",
+        "Delete Button Replaced With Reset Action for Document Delivery Preferences",
+        "Redwood Document Record Editing in a Panel Drawer"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 11
+    },
+    {
+      "module_name": "Employment",
+      "module": "Employment",
+      "severity": "High",
+      "severity_justification": "14 features, 9 require opt-in.",
+      "impact_description": "14 new features in Employment.",
+      "affected_features": [
+        "AI-Generated Notes in Redwood Employment Processes",
+        "Ability to Configure Frequency Fields in Redwood Employment Processes",
+        "Ability to Hide Buttons and Messages in Redwood Employment Processes",
+        "Ability to Hide Position Override Step in Redwood Employment Processes",
+        "Business Rules Support for Promote and Change Position",
+        "Business Rules and Page Properties Support for Document Records Section in Redwood Employment Processes",
+        "Enhanced Business Rules Configuration for Redwood Employment Flows",
+        "Manage Employment Information with AI Assistance",
+        "Promote Workers with AI Assistance",
+        "Business Rule Supported for Redwood Additional Assignment Info Page"
+      ],
+      "key_changes": [
+        "AI-Generated Notes in Redwood Employment Processes",
+        "Ability to Configure Frequency Fields in Redwood Employment Processes",
+        "Ability to Hide Buttons and Messages in Redwood Employment Processes",
+        "Ability to Hide Position Override Step in Redwood Employment Processes",
+        "Business Rules Support for Promote and Change Position",
+        "Business Rules and Page Properties Support for Document Records Section in Redwood Employment Processes",
+        "Enhanced Business Rules Configuration for Redwood Employment Flows",
+        "Manage Employment Information with AI Assistance",
+        "Promote Workers with AI Assistance",
+        "Business Rule Supported for Redwood Additional Assignment Info Page",
+        "Enhanced Redwood Style Notifications for Employment Flows",
+        "Enhancements to Redwood Employment Update Processes",
+        "Redwood Employment BIP Notifications Support for Document Records",
+        "Work Pattern Enhancements"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 9
+    },
+    {
+      "module_name": "Extended Lookup Codes",
+      "module": "Extended Lookup Codes",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Extended Lookup Codes.",
+      "affected_features": [
+        "Translation Editor Support on Redwood Extended Lookup Codes Page",
+        "Column Selection Stays Persistent on Redwood Extended Lookup Codes Page"
+      ],
+      "key_changes": [
+        "Translation Editor Support on Redwood Extended Lookup Codes Page",
+        "Column Selection Stays Persistent on Redwood Extended Lookup Codes Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Global Human Resources",
+      "module": "Global Human Resources",
+      "severity": "High",
+      "severity_justification": "4 features, 3 require opt-in.",
+      "impact_description": "4 new features in Global Human Resources.",
+      "affected_features": [
+        "Business Rule Configuration Based on Initiated from Offer Supported in Redwood Employment Processes",
+        "Improved Capability to Schedule Recurring Non-Survey Journeys",
+        "New Profile Option for Enabling Blind Query in Redwood Address LOVs",
+        "Reference Assigned Journeys Based on Person's Assignment"
+      ],
+      "key_changes": [
+        "Business Rule Configuration Based on Initiated from Offer Supported in Redwood Employment Processes",
+        "Improved Capability to Schedule Recurring Non-Survey Journeys",
+        "New Profile Option for Enabling Blind Query in Redwood Address LOVs",
+        "Reference Assigned Journeys Based on Person's Assignment"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Global Payroll Interface",
+      "module": "Global Payroll Interface",
+      "severity": "Low",
+      "severity_justification": "3 features, 0 require opt-in.",
+      "impact_description": "3 new features in Global Payroll Interface.",
+      "affected_features": [
+        "Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll V2 for Canada",
+        "Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll for Canada",
+        "Save Payload Rules for Canada for Payroll Interface for ADP Global Payroll V2"
+      ],
+      "key_changes": [
+        "Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll V2 for Canada",
+        "Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll for Canada",
+        "Save Payload Rules for Canada for Payroll Interface for ADP Global Payroll V2"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Human Capital Management for France",
+      "module": "Human Capital Management for France",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Human Capital Management for France.",
+      "affected_features": [
+        "Record Termination Data"
+      ],
+      "key_changes": [
+        "Record Termination Data"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Human Capital Management for New Zealand",
+      "module": "Human Capital Management for New Zealand",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Human Capital Management for New Zealand.",
+      "affected_features": [
+        "IRD Number Validation"
+      ],
+      "key_changes": [
+        "IRD Number Validation"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Journeys",
+      "module": "Journeys",
+      "severity": "Low",
+      "severity_justification": "10 features, 10 require opt-in.",
+      "impact_description": "10 new features in Journeys.",
+      "affected_features": [
+        "Agent Workflows Supported for External Guided Journeys",
+        "Background Image Supported for Guided Journey Tasks",
+        "Configure Journey Task Completion Criteria Based on Developer Descriptive Flexfields",
+        "Create Journey Task Instructions Using Generative AI",
+        "Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages",
+        "More eSignature Options for Journey Tasks",
+        "Onboard New Hires with AI Assistance",
+        "Summarized Task List Layout for Assigned Journeys",
+        "Trigger Journeys Automatically for Additional Event Attributes",
+        "Visualization Configuration Analytics Subtask Type in Journeys"
+      ],
+      "key_changes": [
+        "Agent Workflows Supported for External Guided Journeys",
+        "Background Image Supported for Guided Journey Tasks",
+        "Configure Journey Task Completion Criteria Based on Developer Descriptive Flexfields",
+        "Create Journey Task Instructions Using Generative AI",
+        "Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages",
+        "More eSignature Options for Journey Tasks",
+        "Onboard New Hires with AI Assistance",
+        "Summarized Task List Layout for Assigned Journeys",
+        "Trigger Journeys Automatically for Additional Event Attributes",
+        "Visualization Configuration Analytics Subtask Type in Journeys"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 10
+    },
+    {
+      "module_name": "Person",
+      "module": "Person",
+      "severity": "Low",
+      "severity_justification": "6 features, 3 require opt-in.",
+      "impact_description": "6 new features in Person.",
+      "affected_features": [
+        "Business Rules for Redwood Contact Info Page Includes Order of Preference",
+        "Change Photo Approval Rule Now Supports Approval Simulation",
+        "View Employee Personal Information with AI Assistance",
+        "Access Redwood Additional Person Info for Contacts",
+        "Help Text Displayed for Date-Effective Personal Info Regions",
+        "Warning Displayed While Deleting Disability Info and Photo on Redwood Personal Details Page"
+      ],
+      "key_changes": [
+        "Business Rules for Redwood Contact Info Page Includes Order of Preference",
+        "Change Photo Approval Rule Now Supports Approval Simulation",
+        "View Employee Personal Information with AI Assistance",
+        "Access Redwood Additional Person Info for Contacts",
+        "Help Text Displayed for Date-Effective Personal Info Regions",
+        "Warning Displayed While Deleting Disability Info and Photo on Redwood Personal Details Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Transactional Business Intelligence for Human Resources",
+      "module": "Transactional Business Intelligence for Human Resources",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Transactional Business Intelligence for Human Resources.",
+      "affected_features": [
+        "New Metrics in Workforce Management - Workforce Trend Real Time Subject Area"
+      ],
+      "key_changes": [
+        "New Metrics in Workforce Management - Workforce Trend Real Time Subject Area"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Workforce Directory Management",
+      "module": "Workforce Directory Management",
+      "severity": "High",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Workforce Directory Management.",
+      "affected_features": [
+        "Enhanced Connections"
+      ],
+      "key_changes": [
+        "Enhanced Connections"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Workforce Structures",
+      "module": "Workforce Structures",
+      "severity": "Low",
+      "severity_justification": "10 features, 8 require opt-in.",
+      "impact_description": "10 new features in Workforce Structures.",
+      "affected_features": [
+        "Ability to Mandate Grade Field in Redwood Job and Position Create Pages",
+        "Associate Job Subfamilies with a Job Family",
+        "Create New Positions or Reuse Existing Positions with AI Assistance",
+        "Enhanced Control with Page Properties in Redwood Workforce Structures Pages",
+        "Enhanced Search Configurability for REST LoVs in Redwood Document Record Pages",
+        "Location Address Displayed on Workforce Structures Organization Pages in Redwood",
+        "Position Budgeting Streamlined by Simplifying Allocate By Options",
+        "View and Manage Position Budgets Using New Redwood Page",
+        "Associate More Than 10 Valid Grades with Redwood Jobs and Positions",
+        "Job Family Code Defaulted on the Redwood Job Family Page"
+      ],
+      "key_changes": [
+        "Ability to Mandate Grade Field in Redwood Job and Position Create Pages",
+        "Associate Job Subfamilies with a Job Family",
+        "Create New Positions or Reuse Existing Positions with AI Assistance",
+        "Enhanced Control with Page Properties in Redwood Workforce Structures Pages",
+        "Enhanced Search Configurability for REST LoVs in Redwood Document Record Pages",
+        "Location Address Displayed on Workforce Structures Organization Pages in Redwood",
+        "Position Budgeting Streamlined by Simplifying Allocate By Options",
+        "View and Manage Position Budgets Using New Redwood Page",
+        "Associate More Than 10 Valid Grades with Redwood Jobs and Positions",
+        "Job Family Code Defaulted on the Redwood Job Family Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 8
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Document Records",
+    "Employment",
+    "Extended Lookup Codes",
+    "Global Human Resources",
+    "Global Payroll Interface",
+    "Human Capital Management for France",
+    "Human Capital Management for New Zealand",
+    "Journeys",
+    "Person",
+    "Transactional Business Intelligence for Human Resources",
+    "Workforce Directory Management",
+    "Workforce Structures"
+  ],
+  "recommended_actions": [
+    "Review Document Records changes and run regression tests.",
+    "Review Employment changes and run regression tests.",
+    "Review Extended Lookup Codes changes and run regression tests.",
+    "Review Global Human Resources changes and run regression tests.",
+    "Review Global Payroll Interface changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Human Resources 25D delivers 67 new features and enhancements across 12 functional areas. AI-driven features: 11. Features requiring opt-in or setup: 46.",
+  "ai_capabilities": [
+    "Improved AI Generated Issuing Comments for Document Records and Description for Document Types",
+    "Seeded Document Records AutoComplete Rules Available in Business Rules",
+    "AI-Generated Notes in Redwood Employment Processes",
+    "Manage Employment Information with AI Assistance",
+    "Promote Workers with AI Assistance",
+    "Create Journey Task Instructions Using Generative AI",
+    "Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages",
+    "Onboard New Hires with AI Assistance",
+    "View Employee Personal Information with AI Assistance",
+    "Warning Displayed While Deleting Disability Info and Photo on Redwood Personal Details Page"
+  ]
+}

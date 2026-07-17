@@ -1,0 +1,281 @@
+{
+  "kb_id": "05f29e5e",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:42:01.754592+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Recruiting",
+    "area": "hcm",
+    "feature_count": 49,
+    "module_count": 10
+  },
+  "summary": "Recruiting 26C What's New: 49 features across 10 modules. 41 require opt-in/setup.",
+  "keywords": [
+    "Recruiting",
+    "HCM",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Activity Centers",
+    "Agentic Apps",
+    "Candidate Experience",
+    "Candidate Interviews",
+    "Candidate Messaging"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Activity Centers",
+      "module": "Activity Centers",
+      "severity": "Low",
+      "severity_justification": "4 features, 4 require opt-in.",
+      "impact_description": "4 new features in Activity Centers.",
+      "affected_features": [
+        "Activity Centers: Automatically Launch AI Agents from Activities",
+        "Activity Centers: Initiate Sourcing Efforts Using AI Agent",
+        "Recruiting Activity Center: Message Team Action",
+        "Sourcing Activity Center: Requisition Activities in Sourcing Activity Center"
+      ],
+      "key_changes": [
+        "Activity Centers: Automatically Launch AI Agents from Activities",
+        "Activity Centers: Initiate Sourcing Efforts Using AI Agent",
+        "Recruiting Activity Center: Message Team Action",
+        "Sourcing Activity Center: Requisition Activities in Sourcing Activity Center"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Agentic Apps",
+      "module": "Agentic Apps",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Agentic Apps.",
+      "affected_features": [
+        "Hiring Workspace for Store Managers"
+      ],
+      "key_changes": [
+        "Hiring Workspace for Store Managers"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Candidate Experience",
+      "module": "Candidate Experience",
+      "severity": "Low",
+      "severity_justification": "5 features, 4 require opt-in.",
+      "impact_description": "5 new features in Candidate Experience.",
+      "affected_features": [
+        "Allow Nonlibrary Skills During Job Application",
+        "Apply with Indeed Scheduled for Discontinuation in 27A",
+        "New Blocks Added to Talent Community Sign-Up",
+        "Smart Search Enhancements",
+        "Workflow Agent to Power AI Assist in External Candidate Experience"
+      ],
+      "key_changes": [
+        "Allow Nonlibrary Skills During Job Application",
+        "Apply with Indeed Scheduled for Discontinuation in 27A",
+        "New Blocks Added to Talent Community Sign-Up",
+        "Smart Search Enhancements",
+        "Workflow Agent to Power AI Assist in External Candidate Experience"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Candidate Interviews",
+      "module": "Candidate Interviews",
+      "severity": "Low",
+      "severity_justification": "4 features, 4 require opt-in.",
+      "impact_description": "4 new features in Candidate Interviews.",
+      "affected_features": [
+        "Redwood Experience: Create Interview Summary and Populate Questionnaires Using AI Agent",
+        "Redwood Experience: Feedback Tab in Coordinate Interviews Area",
+        "Redwood Experience: Interview Companion",
+        "Redwood Experience: My Feedback Tab in Interviews Area"
+      ],
+      "key_changes": [
+        "Redwood Experience: Create Interview Summary and Populate Questionnaires Using AI Agent",
+        "Redwood Experience: Feedback Tab in Coordinate Interviews Area",
+        "Redwood Experience: Interview Companion",
+        "Redwood Experience: My Feedback Tab in Interviews Area"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Candidate Messaging",
+      "module": "Candidate Messaging",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Candidate Messaging.",
+      "affected_features": [
+        "Send Email Alerts for Communication Failures"
+      ],
+      "key_changes": [
+        "Send Email Alerts for Communication Failures"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Candidate Selection",
+      "module": "Candidate Selection",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Candidate Selection.",
+      "affected_features": [
+        "Candidate Selection Process: Automatically Launch AI Agents"
+      ],
+      "key_changes": [
+        "Candidate Selection Process: Automatically Launch AI Agents"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Events",
+      "module": "Events",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Events.",
+      "affected_features": [
+        "Redwood Experience: Associate Requisitions with Events",
+        "Redwood Experience: Internal Hiring Events"
+      ],
+      "key_changes": [
+        "Redwood Experience: Associate Requisitions with Events",
+        "Redwood Experience: Internal Hiring Events"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Redwood Experience",
+      "module": "Redwood Experience",
+      "severity": "Low",
+      "severity_justification": "24 features, 21 require opt-in.",
+      "impact_description": "24 new features in Redwood Experience.",
+      "affected_features": [
+        "Display Optional Regions in Compact Guided Process Redwood Template Pages",
+        "Redwood Experience: Additional Person Types Considered as Candidates",
+        "Redwood Experience: Advanced Search for Position Selector",
+        "Redwood Experience: Bulk Actions on the Job Requisitions List",
+        "Redwood Experience: Bulk Candidate Creation by Uploading Resumes",
+        "Redwood Experience: Capture Electronic Signature on Multiple Offer Documents",
+        "Redwood Experience: Change Posting Locations of Non-Draft Job Requisitions",
+        "Redwood Experience: Customize Payroll and Position Override Sections in the Create and Edit Job Offer Flows",
+        "Redwood Experience: Dedicated Security Privilege to Invite Recruiting Agents to Submit Candidates for a Job Requisition",
+        "Redwood Experience: Defaulting and Validation Rules For Job Requisition Details Section in Request New Position Flow"
+      ],
+      "key_changes": [
+        "Display Optional Regions in Compact Guided Process Redwood Template Pages",
+        "Redwood Experience: Additional Person Types Considered as Candidates",
+        "Redwood Experience: Advanced Search for Position Selector",
+        "Redwood Experience: Bulk Actions on the Job Requisitions List",
+        "Redwood Experience: Bulk Candidate Creation by Uploading Resumes",
+        "Redwood Experience: Capture Electronic Signature on Multiple Offer Documents",
+        "Redwood Experience: Change Posting Locations of Non-Draft Job Requisitions",
+        "Redwood Experience: Customize Payroll and Position Override Sections in the Create and Edit Job Offer Flows",
+        "Redwood Experience: Dedicated Security Privilege to Invite Recruiting Agents to Submit Candidates for a Job Requisition",
+        "Redwood Experience: Defaulting and Validation Rules For Job Requisition Details Section in Request New Position Flow",
+        "Redwood Experience: Display Relationship Between Interviews and Feedback Requests",
+        "Redwood Experience: Generate Interview Resources Using AI Agent",
+        "Redwood Experience: Generate Job Requisition Posting Description Using AI Agent",
+        "Redwood Experience: Job Application AI Overview Enhancements",
+        "Redwood Experience: Job Application E-Signature Section Enhancements",
+        "Redwood Experience: Job Offer Enhancements for Employees with Multiple Assignments",
+        "Redwood Experience: Job Offer Letter Versioning Enhancement",
+        "Redwood Experience: More Use Cases for Defaulting and Validation Rules for Create Job Requisition Flow",
+        "Redwood Experience: Move Action Extensibility in Hiring Section of Job Applications and Candidate Profiles",
+        "Redwood Experience: Move and Continue Action When Moving a Job Application",
+        "Redwood Experience: New Notification for Unsolicited Feedback",
+        "Redwood Experience: Pipeline Requisitions Enhancements",
+        "Redwood Experience: View Pipeline Questions on Linked Job Applications",
+        "Redwood Experience: Keyword Parameter in Search URL"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 21
+    },
+    {
+      "module_name": "Transactional Business Intelligence for Recruiting",
+      "module": "Transactional Business Intelligence for Recruiting",
+      "severity": "Low",
+      "severity_justification": "4 features, 1 require opt-in.",
+      "impact_description": "4 new features in Transactional Business Intelligence for Recruiting.",
+      "affected_features": [
+        "Redwood Experience: Enhanced Editing for Private Hiring Events",
+        "Add Country Code and Area Code in Reports",
+        "Add New Attachment Fields in Reports",
+        "Add Pool Status in Candidate Pool Reports"
+      ],
+      "key_changes": [
+        "Redwood Experience: Enhanced Editing for Private Hiring Events",
+        "Add Country Code and Area Code in Reports",
+        "Add New Attachment Fields in Reports",
+        "Add Pool Status in Candidate Pool Reports"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Two-Way Candidate Messaging",
+      "module": "Two-Way Candidate Messaging",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Two-Way Candidate Messaging.",
+      "affected_features": [
+        "Redwood Experience: Candidate Outreach",
+        "Redwood Experience: Categorize and Save Email Attachments Using AI Agent",
+        "Enhanced Candidate Search When Composing Messages in Message Center"
+      ],
+      "key_changes": [
+        "Redwood Experience: Candidate Outreach",
+        "Redwood Experience: Categorize and Save Email Attachments Using AI Agent",
+        "Enhanced Candidate Search When Composing Messages in Message Center"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Activity Centers",
+    "Agentic Apps",
+    "Candidate Experience",
+    "Candidate Interviews",
+    "Candidate Messaging",
+    "Candidate Selection",
+    "Events",
+    "Redwood Experience",
+    "Transactional Business Intelligence for Recruiting",
+    "Two-Way Candidate Messaging"
+  ],
+  "recommended_actions": [
+    "Review Activity Centers changes and run regression tests.",
+    "Review Agentic Apps changes and run regression tests.",
+    "Review Candidate Experience changes and run regression tests.",
+    "Review Candidate Interviews changes and run regression tests.",
+    "Review Candidate Messaging changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Recruiting 26C delivers 49 new features and enhancements across 10 functional areas. AI-driven features: 11. Features requiring opt-in or setup: 41.",
+  "ai_capabilities": [
+    "Activity Centers: Automatically Launch AI Agents from Activities",
+    "Activity Centers: Initiate Sourcing Efforts Using AI Agent",
+    "Workflow Agent to Power AI Assist in External Candidate Experience",
+    "Redwood Experience: Create Interview Summary and Populate Questionnaires Using AI Agent",
+    "Send Email Alerts for Communication Failures",
+    "Candidate Selection Process: Automatically Launch AI Agents",
+    "Redwood Experience: Defaulting and Validation Rules For Job Requisition Details Section in Request New Position Flow",
+    "Redwood Experience: Generate Interview Resources Using AI Agent",
+    "Redwood Experience: Generate Job Requisition Posting Description Using AI Agent",
+    "Redwood Experience: Job Application AI Overview Enhancements"
+  ]
+}

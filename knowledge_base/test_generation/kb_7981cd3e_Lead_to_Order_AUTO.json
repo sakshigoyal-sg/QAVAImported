@@ -1,0 +1,170 @@
+{
+  "kb_id": "7981cd3e-3dc3-4901-827a-eb772251c350",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:55:42.489196+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:55:42.489217+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Lead to Order",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Lead to Order \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "analyze",
+    "auto",
+    "compensation",
+    "incentive",
+    "l3_gap_closure",
+    "lead to order",
+    "manage",
+    "negotiations",
+    "sales",
+    "seller",
+    "subscriptions"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure",
+    "module": "Lead to Order",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Sales > Manage Seller Negotiations > Evaluate Seller Negotiation"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Sales > Manage Incentive Compensation > Monitor Performance and Review Incentive Results"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Sales > Manage Incentive Compensation > Manage Incentive Disputes"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Sales > Analyze Sales > Analyze Sales Performance"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Sales > Manage Subscriptions > Create Subscription"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Sales > Manage Subscriptions > Validate and Approve Subscription"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Sales > Manage Subscriptions > Activate Subscription"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Sales > Manage Subscriptions > Amend Subscription"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Sales > Manage Subscriptions > Renew Subscription"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Sales > Manage Subscriptions > Update Subscription Usage"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Monitor Incentive Compensation Performance and Review Results",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned Sales role with 'Manage Incentive Compensation' permission",
+        "Active incentive compensation plan with performance data loaded for the period",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: sales_user, Password: ******",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Monitor Performance screen",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation > Monitor Performance and Review Incentive Results",
+          "ui_element": "Monitor Performance link",
+          "test_data": "",
+          "expected_result": "Monitor Performance page is displayed with default filter criteria"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the desired performance period",
+          "navigation_path": "Monitor Performance page",
+          "ui_element": "Performance Period dropdown",
+          "test_data": "Q2 2024",
+          "expected_result": "The page refreshes and shows incentive data for Q2 2024"
+        },
+        {
+          "step_no": 4,
+          "action": "Apply additional filter to view results for a specific sales rep",
+          "navigation_path": "Monitor Performance page > Filter section",
+          "ui_element": "Sales Rep lookup field",
+          "test_data": "John Doe",
+          "expected_result": "List of incentive compensation results is filtered to only show records for John Doe"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the incentive calculations displayed",
+          "navigation_path": "Monitor Performance page > Results grid",
+          "ui_element": "Columns: Target Amount, Achieved Amount, Incentive % , Incentive Earned",
+          "test_data": "",
+          "expected_result": "Values match the expected calculation rules defined in the compensation plan"
+        },
+        {
+          "step_no": 6,
+          "action": "Export the incentive results to Excel",
+          "navigation_path": "Monitor Performance page > Actions menu",
+          "ui_element": "Export to Excel button",
+          "test_data": "",
+          "expected_result": "An Excel file is downloaded containing the same data as shown in the grid"
+        },
+        {
+          "step_no": 7,
+          "action": "Log out of the application",
+          "navigation_path": "User icon > Sign Out",
+          "ui_element": "Sign Out button",
+          "test_data": "",
+          "expected_result": "User is logged out and redirected to the login page"
+        }
+      ],
+      "expected_final_outcome": "User successfully views, validates, and exports incentive compensation results for the selected period and sales rep, confirming that the Monitor Performance functionality works as intended.",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Sales > Manage Incentive Compensation > Monitor Performance and Review Incentive Results",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Incentive Compensation > Monitor Performance and Review Incentive Results"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

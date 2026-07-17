@@ -1,0 +1,391 @@
+{
+  "kb_id": "38745438",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:46:45.902860+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Global Trade Management",
+    "area": "logistics",
+    "feature_count": 65,
+    "module_count": 15
+  },
+  "summary": "Global Trade Management 26A What's New: 65 features across 15 modules. 32 require opt-in/setup.",
+  "keywords": [
+    "Global Trade Management",
+    "SCM",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Customs Management",
+    "Data Export API",
+    "Enhanced Workbench Improvements",
+    "Global Trade Intelligence (GTI)",
+    "Global Trade Management (Base)"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Customs Management",
+      "module": "Customs Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Customs Management.",
+      "affected_features": [
+        "Tracking and Reporting of Steel Content"
+      ],
+      "key_changes": [
+        "Tracking and Reporting of Steel Content"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Data Export API",
+      "module": "Data Export API",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Data Export API.",
+      "affected_features": [
+        "Data Export - Deletes - Include Timestamp"
+      ],
+      "key_changes": [
+        "Data Export - Deletes - Include Timestamp"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Enhanced Workbench Improvements",
+      "module": "Enhanced Workbench Improvements",
+      "severity": "Low",
+      "severity_justification": "7 features, 5 require opt-in.",
+      "impact_description": "7 new features in Enhanced Workbench Improvements.",
+      "affected_features": [
+        "24-Hour Time Format - Enhanced Workbench Tables",
+        "Filter Text Box Access Options",
+        "Grouped Table - By Columns - Detail Table Grouping",
+        "Show/Hide Time Zone Dropdown For Inline Edit and Mass Update",
+        "Workbench Table - Display Unit of Measure (UOM) Fields As Entered",
+        "Advanced Sort",
+        "Export/Import of Personalization Data"
+      ],
+      "key_changes": [
+        "24-Hour Time Format - Enhanced Workbench Tables",
+        "Filter Text Box Access Options",
+        "Grouped Table - By Columns - Detail Table Grouping",
+        "Show/Hide Time Zone Dropdown For Inline Edit and Mass Update",
+        "Workbench Table - Display Unit of Measure (UOM) Fields As Entered",
+        "Advanced Sort",
+        "Export/Import of Personalization Data"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Global Trade Intelligence (GTI)",
+      "module": "Global Trade Intelligence (GTI)",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Global Trade Intelligence (GTI).",
+      "affected_features": [
+        "Additional Global Trade Operational Intelligence Subject Areas"
+      ],
+      "key_changes": [
+        "Additional Global Trade Operational Intelligence Subject Areas"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Global Trade Management (Base)",
+      "module": "Global Trade Management (Base)",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Global Trade Management (Base).",
+      "affected_features": [
+        "Get Items Without Prod Class Code GID",
+        "Inline Edit and Mass Update for Dates on GTM Objects",
+        "Work Queue Support for Additional GTM Objects"
+      ],
+      "key_changes": [
+        "Get Items Without Prod Class Code GID",
+        "Inline Edit and Mass Update for Dates on GTM Objects",
+        "Work Queue Support for Additional GTM Objects"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Integration and REST Services",
+      "module": "Integration and REST Services",
+      "severity": "Low",
+      "severity_justification": "4 features, 4 require opt-in.",
+      "impact_description": "4 new features in Integration and REST Services.",
+      "affected_features": [
+        "Enforce Strict Attribute Parsing For REST",
+        "HTTP Header Profile",
+        "Invoke Patch Calls Using HttpClient",
+        "REST Custom Action - Change External Status"
+      ],
+      "key_changes": [
+        "Enforce Strict Attribute Parsing For REST",
+        "HTTP Header Profile",
+        "Invoke Patch Calls Using HttpClient",
+        "REST Custom Action - Change External Status"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Product Classification",
+      "module": "Product Classification",
+      "severity": "Low",
+      "severity_justification": "6 features, 3 require opt-in.",
+      "impact_description": "6 new features in Product Classification.",
+      "affected_features": [
+        "Define Default Parameters for the Propose Classification Code Action",
+        "Suppress Duplicate Classification Processing",
+        "Use Penalty Code on Tariff Rate",
+        "Enhancements to Propose Classification Code Action",
+        "New Property to Configure More Than One Chapter 98-99 Code",
+        "Propose Classification Code Agent Action Available"
+      ],
+      "key_changes": [
+        "Define Default Parameters for the Propose Classification Code Action",
+        "Suppress Duplicate Classification Processing",
+        "Use Penalty Code on Tariff Rate",
+        "Enhancements to Propose Classification Code Action",
+        "New Property to Configure More Than One Chapter 98-99 Code",
+        "Propose Classification Code Agent Action Available"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Redwood",
+      "module": "Redwood",
+      "severity": "High",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Redwood.",
+      "affected_features": [
+        "Smart Search",
+        "Try the New Redwood Experience"
+      ],
+      "key_changes": [
+        "Smart Search",
+        "Try the New Redwood Experience"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Restricted Party Screening",
+      "module": "Restricted Party Screening",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Restricted Party Screening.",
+      "affected_features": [
+        "Enhancements to Screening Multiple Service Preferences Against a Party",
+        "Improved Adhoc Restricted Party Screening UI Available"
+      ],
+      "key_changes": [
+        "Enhancements to Screening Multiple Service Preferences Against a Party",
+        "Improved Adhoc Restricted Party Screening UI Available"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "SQL Performance Monitoring",
+      "module": "SQL Performance Monitoring",
+      "severity": "Low",
+      "severity_justification": "4 features, 3 require opt-in.",
+      "impact_description": "4 new features in SQL Performance Monitoring.",
+      "affected_features": [
+        "Annotates Custom SQL",
+        "Support SQL Cache Monitoring",
+        "Support SQL Performance IDs",
+        "SQL Performance Monitoring"
+      ],
+      "key_changes": [
+        "Annotates Custom SQL",
+        "Support SQL Cache Monitoring",
+        "Support SQL Performance IDs",
+        "SQL Performance Monitoring"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Supplier Solicitation",
+      "module": "Supplier Solicitation",
+      "severity": "Low",
+      "severity_justification": "4 features, 0 require opt-in.",
+      "impact_description": "4 new features in Supplier Solicitation.",
+      "affected_features": [
+        "Enhancements to Campaign Administrator Workbench",
+        "Enhancements to the Campaign Line",
+        "Populate Trade Program on Item Qualification When Approving Campaign",
+        "Supplier Part Number Available on Certificate of Origin"
+      ],
+      "key_changes": [
+        "Enhancements to Campaign Administrator Workbench",
+        "Enhancements to the Campaign Line",
+        "Populate Trade Program on Item Qualification When Approving Campaign",
+        "Supplier Part Number Available on Certificate of Origin"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Trade Agreements",
+      "module": "Trade Agreements",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Trade Agreements.",
+      "affected_features": [
+        "Support For Tolerance When Qualifying for a Trade Agreement",
+        "Support for Percentage Sourced of Less Than 100%",
+        "Support for an Internal Business Unit as a Supplier in Trade Agreements"
+      ],
+      "key_changes": [
+        "Support For Tolerance When Qualifying for a Trade Agreement",
+        "Support for Percentage Sourced of Less Than 100%",
+        "Support for an Internal Business Unit as a Supplier in Trade Agreements"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Trade Compliance",
+      "module": "Trade Compliance",
+      "severity": "Low",
+      "severity_justification": "5 features, 1 require opt-in.",
+      "impact_description": "5 new features in Trade Compliance.",
+      "affected_features": [
+        "Assign Additional Value From License Line",
+        "Apply Authorization Control Screening Results via Integration",
+        "Download Documents on Trade Transaction",
+        "License Information Available in Trade Transaction and Declaration REST API",
+        "Release License Reservation Balance via Process Management"
+      ],
+      "key_changes": [
+        "Assign Additional Value From License Line",
+        "Apply Authorization Control Screening Results via Integration",
+        "Download Documents on Trade Transaction",
+        "License Information Available in Trade Transaction and Declaration REST API",
+        "Release License Reservation Balance via Process Management"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Trade Incentive Programs",
+      "module": "Trade Incentive Programs",
+      "severity": "Low",
+      "severity_justification": "16 features, 2 require opt-in.",
+      "impact_description": "16 new features in Trade Incentive Programs.",
+      "affected_features": [
+        "Define Prior Zone Status for Exit from a Foreign Trade Zone",
+        "Identify the Privileged Zone Statuses for Foreign Trade Zones",
+        "Additional Search Criteria on Trade Incentive Program Authorization Finder",
+        "Change of Zone Status within an FTZ",
+        "Configure Source Inventory Organization and Destination Inventory Organization",
+        "Copy Data from Inventory to Exit Declaration",
+        "Discharge Period is Optional in Trade Incentive Program",
+        "Inventory Reservation Available for Trade Incentive Programs",
+        "New Statuses for Trade Incentive Programs",
+        "REST APIs Available for Inventory and Inventory Movement"
+      ],
+      "key_changes": [
+        "Define Prior Zone Status for Exit from a Foreign Trade Zone",
+        "Identify the Privileged Zone Statuses for Foreign Trade Zones",
+        "Additional Search Criteria on Trade Incentive Program Authorization Finder",
+        "Change of Zone Status within an FTZ",
+        "Configure Source Inventory Organization and Destination Inventory Organization",
+        "Copy Data from Inventory to Exit Declaration",
+        "Discharge Period is Optional in Trade Incentive Program",
+        "Inventory Reservation Available for Trade Incentive Programs",
+        "New Statuses for Trade Incentive Programs",
+        "REST APIs Available for Inventory and Inventory Movement",
+        "Release Non-processed Goods from Foreign Trade Zone",
+        "Revert Entry/Exit Recording Action Available on GTM Objects",
+        "Split Privileged Declaration Lines for Manufactured Goods Exiting Foreign Trade Zone",
+        "Support for First Filing Rule for Duty Drawback",
+        "Trade Transaction/Declaration Purge Process Avoids Templates",
+        "Update Zone Status When Creating a Declaration from Inventory"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Usability, Performance and Stability",
+      "module": "Usability, Performance and Stability",
+      "severity": "Low",
+      "severity_justification": "6 features, 5 require opt-in.",
+      "impact_description": "6 new features in Usability, Performance and Stability.",
+      "affected_features": [
+        "Handle Dups When Copying REFNUM and Involved Party",
+        "Include Period In XID Restricted Characters",
+        "Log the Event GID for Custom Events",
+        "Optimize Oracle Cloud Infrastructure Use for Email",
+        "Support Copy REFNUMS for Composite Primary Key",
+        "Enhanced Exception Logging"
+      ],
+      "key_changes": [
+        "Handle Dups When Copying REFNUM and Involved Party",
+        "Include Period In XID Restricted Characters",
+        "Log the Event GID for Custom Events",
+        "Optimize Oracle Cloud Infrastructure Use for Email",
+        "Support Copy REFNUMS for Composite Primary Key",
+        "Enhanced Exception Logging"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Customs Management",
+    "Data Export API",
+    "Enhanced Workbench Improvements",
+    "Global Trade Intelligence (GTI)",
+    "Global Trade Management (Base)",
+    "Integration and REST Services",
+    "Product Classification",
+    "Redwood",
+    "Restricted Party Screening",
+    "SQL Performance Monitoring",
+    "Supplier Solicitation",
+    "Trade Agreements",
+    "Trade Compliance",
+    "Trade Incentive Programs",
+    "Usability, Performance and Stability"
+  ],
+  "recommended_actions": [
+    "Review Customs Management changes and run regression tests.",
+    "Review Data Export API changes and run regression tests.",
+    "Review Enhanced Workbench Improvements changes and run regression tests.",
+    "Review Global Trade Intelligence (GTI) changes and run regression tests.",
+    "Review Global Trade Management (Base) changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Global Trade Management 26A delivers 65 new features and enhancements across 15 functional areas. AI-driven features: 13. Features requiring opt-in or setup: 32.",
+  "ai_capabilities": [
+    "Grouped Table - By Columns - Detail Table Grouping",
+    "Propose Classification Code Agent Action Available",
+    "Enhancements to Screening Multiple Service Preferences Against a Party",
+    "Improved Adhoc Restricted Party Screening UI Available",
+    "Enhancements to Campaign Administrator Workbench",
+    "Enhancements to the Campaign Line",
+    "Populate Trade Program on Item Qualification When Approving Campaign",
+    "Supplier Part Number Available on Certificate of Origin",
+    "License Information Available in Trade Transaction and Declaration REST API",
+    "Inventory Reservation Available for Trade Incentive Programs"
+  ]
+}

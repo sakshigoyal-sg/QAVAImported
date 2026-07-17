@@ -1,0 +1,178 @@
+{
+  "kb_id": "3c12b545-0969-4bfa-95ca-b02479b1f06c",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:46:56.953605+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:46:56.953618+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Record to Report",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Record to Report \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Record to Report \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "capture",
+    "control",
+    "direct",
+    "financial",
+    "indirect",
+    "l3_gap_closure",
+    "manage",
+    "record to report",
+    "transactions"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Record to Report \u2014 Coverage Gap Closure",
+    "module": "Record to Report",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Financial Control > Capture Transactions > Record and Edit Standard Journal Entries"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Financial Control > Capture Transactions > Record Allocations and Periodic Entries"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Financial Control > Manage Direct Taxes > Update Return to Accrual Amounts"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Financial Control > Manage Direct Taxes > Book to Tax Adjustments"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Financial Control > Manage Direct Taxes > Calculate Deferred Tax"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Financial Control > Manage Direct Taxes > Manage Consolidated Tax Provision"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Financial Control > Manage Direct Taxes > Calculate and Manage Pillar 2 Filings"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Financial Control > Manage Direct Taxes > Manage Tax Filing"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Financial Control > Manage Indirect Taxes > Manage External Taxable Transactions"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Financial Control > Manage Indirect Taxes > Calculate Transaction Taxes"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Calculate and Submit Pillar 2 Filing - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Financial Tax Manager role and access to Tax Management functional area",
+        "Pillar 2 tax configuration (tax rates, jurisdictions, filing templates) is active",
+        "Relevant fiscal period (2024) is open",
+        "Test company record with taxable income data is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: tax_manager_user, Password: ********",
+          "expected_result": "User is authenticated and landing on Fusion Home page with Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Pillar 2 calculation screen",
+          "navigation_path": "Navigator > Financial Management > Tax Management > Direct Tax > Pillar 2 > Calculate Filings",
+          "ui_element": "Pillar 2 Filings work area",
+          "test_data": "",
+          "expected_result": "Pillar 2 Filings page is displayed with list of existing filings and a 'New' button"
+        },
+        {
+          "step_no": 3,
+          "action": "Initiate a new Pillar 2 filing calculation",
+          "navigation_path": "Navigator > Financial Management > Tax Management > Direct Tax > Pillar 2 > Calculate Filings",
+          "ui_element": "New button",
+          "test_data": "",
+          "expected_result": "New Calculation dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required filing information",
+          "navigation_path": "New Calculation Dialog",
+          "ui_element": "Tax Year field, Jurisdiction drop\u2011down, Taxable Income input",
+          "test_data": "Tax Year: 2024, Jurisdiction: CountryX, Taxable Income: 10000000",
+          "expected_result": "All fields accept the entered values without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Run the Pillar 2 calculation",
+          "navigation_path": "New Calculation Dialog",
+          "ui_element": "Run Calculation button",
+          "test_data": "",
+          "expected_result": "System processes the calculation and displays a progress indicator; upon completion a Calculation Result summary appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Review the calculation result summary",
+          "navigation_path": "Calculation Result Summary pane",
+          "ui_element": "Summary grid showing Taxable Income, Tax Rate, Pillar 2 Tax Due",
+          "test_data": "",
+          "expected_result": "Summary shows Pillar 2 Tax Due = 1,500,000 (example based on 15% rate) and no error messages"
+        },
+        {
+          "step_no": 7,
+          "action": "Submit the filing for CountryX",
+          "navigation_path": "Calculation Result Summary pane",
+          "ui_element": "Submit Filing button",
+          "test_data": "",
+          "expected_result": "Confirmation dialog appears; after confirming, filing status changes to 'Submitted' in the filings list"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify that the filing appears in the list with correct status",
+          "navigation_path": "Navigator > Financial Management > Tax Management > Direct Tax > Pillar 2 > Filings List",
+          "ui_element": "Filings grid",
+          "test_data": "",
+          "expected_result": "New filing row is present with Tax Year 2024, Jurisdiction CountryX, Status 'Submitted', and Tax Due 1,500,000"
+        }
+      ],
+      "expected_final_outcome": "Pillar 2 filing for Tax Year 2024, Jurisdiction CountryX is successfully calculated and submitted, appearing in the Filings list with status 'Submitted' and correct tax amount",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Financial Control > Manage Direct Taxes > Calculate and Manage Pillar 2 Filings",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Direct Taxes > Calculate and Manage Pillar 2 Filings"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

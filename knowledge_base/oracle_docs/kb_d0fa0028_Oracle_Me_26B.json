@@ -1,0 +1,34 @@
+{
+  "kb_id": "d0fa0028-dbc8-4ea5-af00-3e348df6ce5e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:43:11.845681+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:43:11.845681+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Oracle Me",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fauat",
+    "guide_title": "Administering and Using Oracle Me Applications",
+    "chapter_title": "Introduction to Oracle Celebrate",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/introduction-to-oracle-celebrate.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauat",
+    "hcm",
+    "oracle me",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Oracle Me: Administering and Using Oracle Me Applications. Chapter: Introduction to Oracle Celebrate. Sections: . Oracle Celebrate enables employees to recognize and share their colleagues' achievements, encouraging a culture of appreciation within the organization. Create recognition programs based on core values, across your organization. Enable employees to participate in the programs, send reward points, post congratulatory messages that others can see, and react on their dashboards. How You Configure Oracle Celebrate Administrators configure global settings and create recognition programs. Employees use the Celebrate work area to select a recognition program and send recognitions to their colleagues.",
+  "chapter_title": "Introduction to Oracle Celebrate",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/introduction-to-oracle-celebrate.html",
+  "guide_title": "Administering and Using Oracle Me Applications",
+  "product": "Oracle Me",
+  "pillar": "HCM"
+}

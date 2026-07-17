@@ -255,5 +255,10 @@
   "impacted_integrations": [],
   "regression_test_areas": [],
   "recommended_actions": [],
-  "executive_summary": ""
+  "executive_summary": "",
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-12T09:05:33.715734+00:00",
+  "usage_count": 0
 }

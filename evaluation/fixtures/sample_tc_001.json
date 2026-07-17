@@ -1,0 +1,16 @@
+{
+  "id": "tc_001",
+  "type": "test_generation",
+  "provider": "anthropic",
+  "model": "claude-opus-4-6",
+  "tokens": 3200,
+  "reference": "Test case for Oracle Procurement Purchase Order creation with positive, negative, and boundary scenarios including supplier validation, PO amount limits, and approval workflow testing.",
+  "hypothesis": "Test scenario covers Oracle Procurement module - Purchase Order creation flow. Includes positive test for standard PO creation with valid supplier, negative test for invalid supplier ID, and boundary test for maximum PO amount threshold. Navigator path: Procurement > Purchase Orders > Manage Orders.",
+  "output_dict": {
+    "impacted_modules": [
+      {"module_name": "Procurement", "severity": "Medium"}
+    ],
+    "risk_score": 42,
+    "executive_summary": "Oracle 26A Procurement module impact assessment."
+  }
+}

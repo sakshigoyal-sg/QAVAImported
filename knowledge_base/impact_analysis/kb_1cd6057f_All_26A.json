@@ -1,0 +1,530 @@
+{
+  "kb_id": "1cd6057f-a0a3-410e-8942-1d5e42f69094",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-06-29T17:14:56.682689+00:00",
+  "source": "auto_save",
+  "oracle_version": "26A",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-09-27T17:14:56.682694+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "All",
+    "oracle_release": "26A",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26a",
+    "all",
+    "bi publisher",
+    "breaking",
+    "general ledger",
+    "human capital management - core hr",
+    "inventory management",
+    "order management",
+    "otbi",
+    "procurement",
+    "project management",
+    "security console"
+  ],
+  "summary": {
+    "total_impacted_modules": 9,
+    "high_severity_count": 13,
+    "breaking_changes": 1,
+    "elapsed_seconds": 31.4
+  },
+  "impacted_modules": [
+    {
+      "module_name": "General Ledger",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "The new Redwood pages for Financial Reporting and Analysis provide enhanced reporting capabilities, but require significant setup and configuration.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to financial reporting and analysis may impact existing financial processes and integrations.",
+      "impact_description": "The new Redwood pages for Financial Reporting and Analysis provide enhanced reporting capabilities, but require significant setup and configuration. This change may impact existing financial processes and integrations.",
+      "affected_features": [
+        "Financial Reporting",
+        "Financial Analysis"
+      ],
+      "key_changes": [
+        "New Redwood pages for Financial Reporting and Analysis",
+        "Enhanced reporting capabilities"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > General Ledger > Financial Reporting and Analysis",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Procurement",
+      "pillar": "Procurement",
+      "severity": "High",
+      "severity_justification": "The new Redwood pages for Supplier Registration and Profile Change Request provide enhanced supplier management capabilities, but require significant setup and configuration.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to supplier management may impact existing procurement processes and integrations.",
+      "impact_description": "The new Redwood pages for Supplier Registration and Profile Change Request provide enhanced supplier management capabilities, but require significant setup and configuration. This change may impact existing procurement processes and integrations.",
+      "affected_features": [
+        "Supplier Registration",
+        "Profile Change Request"
+      ],
+      "key_changes": [
+        "New Redwood pages for Supplier Registration and Profile Change Request",
+        "Enhanced supplier management capabilities"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Procurement > Supplier Management",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "pillar": "HCM",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": false,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "UI (Redwood)",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": false,
+      "regression_risk_reason": "",
+      "impact_description": "The adoption of Redwood UI provides an enhanced user experience, but may require some configuration and testing.",
+      "affected_features": [
+        "Core HR"
+      ],
+      "key_changes": [
+        "Adoption of Redwood UI"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Human Capital Management > Core HR",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High"
+    },
+    {
+      "module_name": "Inventory Management",
+      "pillar": "SCM",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": false,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to inventory management may impact existing supply chain processes and integrations.",
+      "impact_description": "The new Redwood pages for Inventory Management provide enhanced inventory management capabilities, but require some setup and configuration. This change may impact existing supply chain processes and integrations.",
+      "affected_features": [
+        "Inventory Management"
+      ],
+      "key_changes": [
+        "New Redwood pages for Inventory Management",
+        "Enhanced inventory management capabilities"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Inventory Management",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High"
+    },
+    {
+      "module_name": "Order Management",
+      "pillar": "SCM",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": false,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to order management may impact existing supply chain processes and integrations.",
+      "impact_description": "The new Redwood pages for Order Management provide enhanced order management capabilities, but require some setup and configuration. This change may impact existing supply chain processes and integrations.",
+      "affected_features": [
+        "Order Management"
+      ],
+      "key_changes": [
+        "New Redwood pages for Order Management",
+        "Enhanced order management capabilities"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Order Management",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High"
+    },
+    {
+      "module_name": "Project Management",
+      "pillar": "Projects",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": false,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to project management may impact existing project processes and integrations.",
+      "impact_description": "The new Redwood pages for Project Management provide enhanced project management capabilities, but require some setup and configuration. This change may impact existing project processes and integrations.",
+      "affected_features": [
+        "Project Management"
+      ],
+      "key_changes": [
+        "New Redwood pages for Project Management",
+        "Enhanced project management capabilities"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Project Management",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High"
+    },
+    {
+      "module_name": "Security Console",
+      "pillar": "Platform",
+      "severity": "High",
+      "severity_justification": "The new Redwood pages for Security Console provide enhanced security management capabilities, but require significant setup and configuration.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to security management may impact existing security processes and integrations.",
+      "impact_description": "The new Redwood pages for Security Console provide enhanced security management capabilities, but require significant setup and configuration. This change may impact existing security processes and integrations.",
+      "affected_features": [
+        "Security Console"
+      ],
+      "key_changes": [
+        "New Redwood pages for Security Console",
+        "Enhanced security management capabilities"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Security Console",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "OTBI",
+      "pillar": "Platform",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": false,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "UI (Redwood)",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": false,
+      "regression_risk_reason": "",
+      "impact_description": "The adoption of Redwood UI provides an enhanced user experience, but may require some configuration and testing.",
+      "affected_features": [
+        "OTBI"
+      ],
+      "key_changes": [
+        "Adoption of Redwood UI"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > OTBI",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High"
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "ORA_FND_ENABLE_REDWOOD_UI",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "The ORA_FND_ENABLE_REDWOOD_UI profile option must be enabled to use the Redwood UI.",
+      "action_required": "Update the ORA_FND_ENABLE_REDWOOD_UI profile option to enable the Redwood UI.",
+      "module": "General Ledger",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "config_area": "ORA_FND_SETUP_DATA_EXPORT_IMPORT",
+      "severity": "High",
+      "strategic_impact": "Medium",
+      "description": "The ORA_FND_SETUP_DATA_EXPORT_IMPORT profile option must be configured to export and import setup data.",
+      "action_required": "Update the ORA_FND_SETUP_DATA_EXPORT_IMPORT profile option to configure setup data export and import.",
+      "module": "Procurement",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "config_area": "ORA_FND_SECURITY_CONSOLE",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "The ORA_FND_SECURITY_CONSOLE profile option must be configured to use the Security Console.",
+      "action_required": "Update the ORA_FND_SECURITY_CONSOLE profile option to configure the Security Console.",
+      "module": "Security Console",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "config_area": "ORA_FND_OTBI",
+      "severity": "High",
+      "strategic_impact": "Medium",
+      "description": "The ORA_FND_OTBI profile option must be configured to use OTBI.",
+      "action_required": "Update the ORA_FND_OTBI profile option to configure OTBI.",
+      "module": "OTBI",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options",
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/generalLedger",
+      "severity": "High",
+      "change_type": "Breaking",
+      "strategic_impact": "High",
+      "description": "The generalLedger API has been updated to use the Redwood UI.",
+      "recommended_action": "Update the API payload to use the new Redwood UI.",
+      "module": "General Ledger",
+      "affected_systems": [
+        "External System 1",
+        "External System 2"
+      ],
+      "regression_risk": true,
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/procurement",
+      "severity": "High",
+      "change_type": "Enhanced",
+      "strategic_impact": "Medium",
+      "description": "The procurement API has been updated to use the Redwood UI.",
+      "recommended_action": "Update the API payload to use the new Redwood UI.",
+      "module": "Procurement",
+      "affected_systems": [
+        "External System 1",
+        "External System 2"
+      ],
+      "regression_risk": true,
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "Changes to procurement may impact existing procurement processes and integrations.",
+      "test_scope": "Test the creation of a standard PO with 3-way match validation.",
+      "test_scenarios": [
+        "Create a standard PO with 3-way match validation and verify that the PO is created successfully.",
+        "Create a standard PO with 3-way match validation and verify that the PO is not created successfully due to invalid data."
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement",
+      "linked_finding": "Procurement",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "General Ledger > Financial Reporting and Analysis",
+      "priority": "P1",
+      "rationale": "Changes to general ledger may impact existing financial processes and integrations.",
+      "test_scope": "Test the financial reporting and analysis functionality.",
+      "test_scenarios": [
+        "Run a financial report and verify that the report is generated successfully.",
+        "Run a financial report and verify that the report is not generated successfully due to invalid data."
+      ],
+      "estimated_cycles": 2,
+      "module": "General Ledger",
+      "linked_finding": "General Ledger",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "General Ledger > Payments",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The new Redwood pages for Financial Reporting and Analysis provide enhanced reporting capabilities, but require significant setup and configuration. This change may impact existing financial processes",
+      "test_scope": "Verify Payments in General Ledger after  upgrade. Test all scenarios identified in: The new Redwood pages for Financial Reporting and Analysis provide enhanced reporting capabilities, but require significant setup and configuration. This change may impact existing financial processes. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify New Redwood pages for Financial Reporting and Analysis in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Enhanced reporting capabilities in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Financial Reporting \u2014 validate all existing configurations still function correctly",
+        "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "General Ledger",
+      "linked_finding": "General Ledger",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "General Ledger > AutoInvoice",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The new Redwood pages for Financial Reporting and Analysis provide enhanced reporting capabilities, but require significant setup and configuration. This change may impact existing financial processes",
+      "test_scope": "Verify AutoInvoice in General Ledger after  upgrade. Test all scenarios identified in: The new Redwood pages for Financial Reporting and Analysis provide enhanced reporting capabilities, but require significant setup and configuration. This change may impact existing financial processes. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify New Redwood pages for Financial Reporting and Analysis in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Enhanced reporting capabilities in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Financial Reporting \u2014 validate all existing configurations still function correctly",
+        "Test AutoInvoice with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "General Ledger",
+      "linked_finding": "General Ledger",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Procurement > End-to-End Transaction Flow",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The new Redwood pages for Supplier Registration and Profile Change Request provide enhanced supplier management capabilities, but require significant setup and configuration. This change may impact ex",
+      "test_scope": "Verify End-to-End Transaction Flow in Procurement after  upgrade. Test all scenarios identified in: The new Redwood pages for Supplier Registration and Profile Change Request provide enhanced supplier management capabilities, but require significant setup and configuration. This change may impact ex. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify New Redwood pages for Supplier Registration and Profile Change Request in Procurement \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Enhanced supplier management capabilities in Procurement \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Supplier Registration \u2014 validate all existing configurations still function correctly",
+        "Test End-to-End Transaction Flow with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement",
+      "linked_finding": "Procurement",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Procurement > Integration Points Validation",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The new Redwood pages for Supplier Registration and Profile Change Request provide enhanced supplier management capabilities, but require significant setup and configuration. This change may impact ex",
+      "test_scope": "Verify Integration Points Validation in Procurement after  upgrade. Test all scenarios identified in: The new Redwood pages for Supplier Registration and Profile Change Request provide enhanced supplier management capabilities, but require significant setup and configuration. This change may impact ex. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify New Redwood pages for Supplier Registration and Profile Change Request in Procurement \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Enhanced supplier management capabilities in Procurement \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Supplier Registration \u2014 validate all existing configurations still function correctly",
+        "Test Integration Points Validation with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement",
+      "linked_finding": "Procurement",
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Update ORA_FND_ENABLE_REDWOOD_UI",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Update the ORA_FND_ENABLE_REDWOOD_UI profile option to enable the Redwood UI.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "General Ledger",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Test Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "Immediate",
+      "category": "Testing",
+      "description": "Test the creation of a standard PO with 3-way match validation.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ],
+      "linked_finding": "Procurement",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Address High Impact: General Ledger",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "High-severity finding in General Ledger: The new Redwood pages for Financial Reporting and Analysis provide enhanced reporting capabilities, but require significant setup and configuration. This change may impact existing financial processes and integrations.\n\nRequired changes:\n\u2022 New Redwood pages for Financial Reporting and Analysis\n\u2022 Enhanced reporting capabilities",
+      "owner_role": "Oracle Financials Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "General Ledger",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Address High Impact: Procurement",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "High-severity finding in Procurement: The new Redwood pages for Supplier Registration and Profile Change Request provide enhanced supplier management capabilities, but require significant setup and configuration. This change may impact existing procurement processes and integrations.\n\nRequired changes:\n\u2022 New Redwood pages for Supplier Registration and Profile Change Request\n\u2022 Enhanced supplier management capabilities",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Procurement",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Address High Impact: Human Capital Management - Core HR",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "High-severity finding in Human Capital Management - Core HR: The adoption of Redwood UI provides an enhanced user experience, but may require some configuration and testing.\n\nRequired changes:\n\u2022 Adoption of Redwood UI",
+      "owner_role": "Technical Architect / OIC Developer",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant changes across all pillars, including Financials, Procurement, HCM, SCM, Projects, and Platform. The adoption of Redwood UI provides an enhanced user experience, but may require some configuration and testing. The new Redwood pages for Financial Reporting and Analysis, Supplier Registration and Profile Change Request, and Security Console provide enhanced capabilities, but require significant setup and configuration. The overall risk of this release is High, and it is recommended that customers take immediate action to update their configurations and test their integrations."
+}

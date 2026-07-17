@@ -1,0 +1,34 @@
+{
+  "kb_id": "7f586d75-c1ea-4a6a-8920-57939f120ab7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:44:35.091428+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:44:35.091428+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faush",
+    "guide_title": "Using Recruiting",
+    "chapter_title": "Edit the Locations of a Job Requisition with Job Applications",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/edit-the-locations-of-a-job-requisition-with-job-applications.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faush",
+    "hcm",
+    "oracle_docs",
+    "recruiting"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Using Recruiting. Chapter: Edit the Locations of a Job Requisition with Job Applications. Sections: . You can modify the primary location and the other locations of job requisitions that you can no longer redraft because they have job applications, prospects, or linked requisitions. For example, you want to modify posting locations to reach out to candidates in more locations. Or you forgot to include a location or included an incorrect one. All operations that consider the locations of a job requisition will immediately consider the latest posting locations of the requisition. For example, the requisition is posted or unposted from contextualized career sites based on the latest posting locations. When you change the posting locations of a job requisition, it won\u2019t update other requisition values that are contextualized such as the candidate selection process or prescreening questions. These values may not be aligned with the new posting locations. When you change the locations of a posted job requisition, it may cause a temporary mismatch of information until the Maintain Candidates and Job Requisitions for Search scheduled process is run to update the search index. Everything relying on the index will be outdated until the process is run. For example, a candidate looking at jobs on a career site may notice a mismatch between the locations displayed in the job details of a job and the location facets for which this job is returned. Before you start You need these privileges: Update Job Requisition (IRC_UPDATE_JOB_REQUISITION) Update Job Requisition Posting Locations (IRC_UPDATE_JOB_REQUISITION_POSTING_LOCATIONS) Here's what to do On the Job Requisitions page, click on a job requisition. In the Requisition Structure section, click Edit . Add, remove, or change the existing primary location and other locations as needed. Click Save .",
+  "chapter_title": "Edit the Locations of a Job Requisition with Job Applications",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/edit-the-locations-of-a-job-requisition-with-job-applications.html",
+  "guide_title": "Using Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

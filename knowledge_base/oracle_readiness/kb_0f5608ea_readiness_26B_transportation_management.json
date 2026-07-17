@@ -1,0 +1,357 @@
+{
+  "kb_id": "0f5608ea",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:46:44.140782+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Transportation Management",
+    "area": "logistics",
+    "feature_count": 31,
+    "module_count": 17
+  },
+  "summary": "Transportation Management 26B What's New: 31 features across 17 modules. 19 require opt-in/setup.",
+  "keywords": [
+    "Transportation Management",
+    "SCM",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "AI - Agents",
+    "Appointment Management",
+    "Calendars",
+    "Document Management",
+    "Enhanced Workbench Gantt"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "AI - Agents",
+      "module": "AI - Agents",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in AI - Agents.",
+      "affected_features": [
+        "AI Agent: OTM Bulk Plan Diagnostic Analyst",
+        "AI Agent: OTM Rate Inquiry Assistant",
+        "AI Agentic App: Logistics Execution Command Center"
+      ],
+      "key_changes": [
+        "AI Agent: OTM Bulk Plan Diagnostic Analyst",
+        "AI Agent: OTM Rate Inquiry Assistant",
+        "AI Agentic App: Logistics Execution Command Center"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Appointment Management",
+      "module": "Appointment Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Appointment Management.",
+      "affected_features": [
+        "Display Appointment Options - Current Time Forward"
+      ],
+      "key_changes": [
+        "Display Appointment Options - Current Time Forward"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Calendars",
+      "module": "Calendars",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Calendars.",
+      "affected_features": [
+        "Override Calendar Action"
+      ],
+      "key_changes": [
+        "Override Calendar Action"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Document Management",
+      "module": "Document Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Document Management.",
+      "affected_features": [
+        "Documents for Shipment Ship Unit"
+      ],
+      "key_changes": [
+        "Documents for Shipment Ship Unit"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Enhanced Workbench Gantt",
+      "module": "Enhanced Workbench Gantt",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Enhanced Workbench Gantt.",
+      "affected_features": [
+        "Task Height Parameter for Gantts"
+      ],
+      "key_changes": [
+        "Task Height Parameter for Gantts"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Freight Payment, Billing, and Claims",
+      "module": "Freight Payment, Billing, and Claims",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Freight Payment, Billing, and Claims.",
+      "affected_features": [
+        "Text Template Added to Claim"
+      ],
+      "key_changes": [
+        "Text Template Added to Claim"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Fusion AI Agent Studio",
+      "module": "Fusion AI Agent Studio",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Fusion AI Agent Studio.",
+      "affected_features": [
+        "Fusion AI Agent Studio Support"
+      ],
+      "key_changes": [
+        "Fusion AI Agent Studio Support"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Generative AI",
+      "module": "Generative AI",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Generative AI.",
+      "affected_features": [
+        "Analyze SQL Using AI",
+        "Summarize Explain Plan Using AI",
+        "Shipment Summary Using AI"
+      ],
+      "key_changes": [
+        "Analyze SQL Using AI",
+        "Summarize Explain Plan Using AI",
+        "Shipment Summary Using AI"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Logistics Network Modeling",
+      "module": "Logistics Network Modeling",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Logistics Network Modeling.",
+      "affected_features": [
+        "LNM - Updates on SCP - OTM/LNM Integration"
+      ],
+      "key_changes": [
+        "LNM - Updates on SCP - OTM/LNM Integration"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Mobile",
+      "module": "Mobile",
+      "severity": "Low",
+      "severity_justification": "3 features, 0 require opt-in.",
+      "impact_description": "3 new features in Mobile.",
+      "affected_features": [
+        "Mobile - Planner Flow Dock Appointment Scheduling",
+        "Mobile - Custom Sort-By Fields for Date and Number",
+        "Mobile - Offline Feature Improvements"
+      ],
+      "key_changes": [
+        "Mobile - Planner Flow Dock Appointment Scheduling",
+        "Mobile - Custom Sort-By Fields for Date and Number",
+        "Mobile - Offline Feature Improvements"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Planning Actions",
+      "module": "Planning Actions",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Planning Actions.",
+      "affected_features": [
+        "Merge Shipments - Reuse Action"
+      ],
+      "key_changes": [
+        "Merge Shipments - Reuse Action"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "REST Services",
+      "module": "REST Services",
+      "severity": "Low",
+      "severity_justification": "6 features, 6 require opt-in.",
+      "impact_description": "6 new features in REST Services.",
+      "affected_features": [
+        "Append Refobject for Ref Attr Not Ending with GID",
+        "Enable Apply Child Filter On Out JSON Profile",
+        "Enable JSON Patch Fix To Not Update XID",
+        "Enable Retrieval Of Updated Children Page Details",
+        "Out JSON Profile Child Resource Filter Criteria",
+        "REST Enabled Business Actions for Secure Resources and Withdraw Tender"
+      ],
+      "key_changes": [
+        "Append Refobject for Ref Attr Not Ending with GID",
+        "Enable Apply Child Filter On Out JSON Profile",
+        "Enable JSON Patch Fix To Not Update XID",
+        "Enable Retrieval Of Updated Children Page Details",
+        "Out JSON Profile Child Resource Filter Criteria",
+        "REST Enabled Business Actions for Secure Resources and Withdraw Tender"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Redwood UI",
+      "module": "Redwood UI",
+      "severity": "High",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Redwood UI.",
+      "affected_features": [
+        "Try the New Redwood Experience - Redwood for All"
+      ],
+      "key_changes": [
+        "Try the New Redwood Experience - Redwood for All"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Secondary Charge Shipments",
+      "module": "Secondary Charge Shipments",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Secondary Charge Shipments.",
+      "affected_features": [
+        "Bulk Secondary Charge Shipments Creation Action"
+      ],
+      "key_changes": [
+        "Bulk Secondary Charge Shipments Creation Action"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Spot Bid Tender and Online Booking/Tendering",
+      "module": "Spot Bid Tender and Online Booking/Tendering",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Spot Bid Tender and Online Booking/Tendering.",
+      "affected_features": [
+        "Audit Trail for Spot Bid Tender",
+        "Shipment Group Tender With REST Communication Method"
+      ],
+      "key_changes": [
+        "Audit Trail for Spot Bid Tender",
+        "Shipment Group Tender With REST Communication Method"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Transportation Intelligence",
+      "module": "Transportation Intelligence",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Transportation Intelligence.",
+      "affected_features": [
+        "TOI Extension \u00e2\u0080\u0093 Invoice, Location Attributes, Local Dates"
+      ],
+      "key_changes": [
+        "TOI Extension \u00e2\u0080\u0093 Invoice, Location Attributes, Local Dates"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Transportation Operational Planning",
+      "module": "Transportation Operational Planning",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Transportation Operational Planning.",
+      "affected_features": [
+        "Bulk MIP - Split Only Across Compartments",
+        "Loading Point Penalty Considered in Ground and Ocean FCL Consols",
+        "Move Order to Flexible Route Shipment"
+      ],
+      "key_changes": [
+        "Bulk MIP - Split Only Across Compartments",
+        "Loading Point Penalty Considered in Ground and Ocean FCL Consols",
+        "Move Order to Flexible Route Shipment"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "AI - Agents",
+    "Appointment Management",
+    "Calendars",
+    "Document Management",
+    "Enhanced Workbench Gantt",
+    "Freight Payment, Billing, and Claims",
+    "Fusion AI Agent Studio",
+    "Generative AI",
+    "Logistics Network Modeling",
+    "Mobile",
+    "Planning Actions",
+    "REST Services",
+    "Redwood UI",
+    "Secondary Charge Shipments",
+    "Spot Bid Tender and Online Booking/Tendering",
+    "Transportation Intelligence",
+    "Transportation Operational Planning"
+  ],
+  "recommended_actions": [
+    "Review AI - Agents changes and run regression tests.",
+    "Review Appointment Management changes and run regression tests.",
+    "Review Calendars changes and run regression tests.",
+    "Review Document Management changes and run regression tests.",
+    "Review Enhanced Workbench Gantt changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Transportation Management 26B delivers 31 new features and enhancements across 17 functional areas. AI-driven features: 10. Features requiring opt-in or setup: 19.",
+  "ai_capabilities": [
+    "AI Agent: OTM Bulk Plan Diagnostic Analyst",
+    "AI Agent: OTM Rate Inquiry Assistant",
+    "AI Agentic App: Logistics Execution Command Center",
+    "Text Template Added to Claim",
+    "Fusion AI Agent Studio Support",
+    "Analyze SQL Using AI",
+    "Summarize Explain Plan Using AI",
+    "Shipment Summary Using AI",
+    "Enable Retrieval Of Updated Children Page Details",
+    "Audit Trail for Spot Bid Tender"
+  ]
+}

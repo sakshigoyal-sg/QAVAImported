@@ -1,0 +1,36 @@
+{
+  "kb_id": "bd9fc9e5-bbd7-4edf-a919-570e8010cd8f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:42:21.623620+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:42:21.623620+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Shipping",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famlo",
+    "guide_title": "Using Shipping",
+    "chapter_title": "Considerations for Pick Wave Options",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famlo/considerations-for-pick-wave-options.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "famlo",
+    "fulfillment criteria",
+    "oracle_docs",
+    "processing criteria",
+    "scm",
+    "shipping"
+  ],
+  "content": "Oracle SCM \u2014 Shipping: Using Shipping. Chapter: Considerations for Pick Wave Options. Sections: Fulfillment Criteria, Processing Criteria. Options criteria impact the way lines are fulfilled and processed. Before selecting the options criteria, consider: Fulfillment criteria Processing criteria Fulfillment Criteria Before you select the fulfillment criteria,\nyou must plan how your organization prefers lines to be fulfilled. What pick-from subinventory and pick-from\nlocator will you specify? Consider your organization's\nusage of a specific subinventory and locator to pick material from. Note: This is an optional criteria. What staging subinventory and locator\nwill you specify? Consider your organization's\nusage of a specific subinventory and locator to deposit the picked\nmaterial for staging. Processing Criteria Before you select the processing criteria,\nyou must consider your organization's preference for processing lines. What release sequence rule will you\nspecify? Consider your organization's preference\nregarding the order in which lines are allocated during pick release. What pick slip grouping rule will\nyou specify? Consider your organization's preference\nregarding grouping of lines onto pick slips. What ship confirm rule will you specify? Consider if your organization prefers shipments to\nbe ship confirmed as part of pick release. Will you automatically confirm pick\nslips? Consider if your organization prefers pick\nslips to be automatically confirmed during pick release. Will you create shipments? Consider if your organization prefers shipments to be\ncreated during the pick release process. Which shipment creation criteria\nwill you use? Consider your organization's criteria\nfor creating shipments--whether a shipment can be created across orders\nor must be created from within an order. Will you automatically pack shipments? Consider if your organization prefers shipments to\nbe automatically packed. Will you append existing shipments? Consider if your organization prefers to append shipment\nlines to the existing shipments. Note: Here are the prerequisites for appending shipment lines: The appending limit must be defined as a value other than Do not append on the Manage Shipping Parameters page. An organization must be specified. Create shipments functionality must be enabled. Shipment creation criteria must be defined as across orders. Autoconfirm pick slips functionality must be disabled.",
+  "chapter_title": "Considerations for Pick Wave Options",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famlo/considerations-for-pick-wave-options.html",
+  "guide_title": "Using Shipping",
+  "product": "Shipping",
+  "pillar": "SCM"
+}

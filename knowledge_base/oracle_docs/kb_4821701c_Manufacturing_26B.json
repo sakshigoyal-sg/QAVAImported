@@ -1,0 +1,36 @@
+{
+  "kb_id": "4821701c-b925-45e2-be0b-de1f9be6764c",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-06-30T05:39:38.904032+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:38.904032+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumf",
+    "guide_title": "Using Manufacturing",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumf/index.html",
+    "chapters_ingested": 11,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "faumf",
+    "manufacturing",
+    "oracle_docs",
+    "scm"
+  ],
+  "summary": {
+    "guide_title": "Using Manufacturing",
+    "product": "Manufacturing",
+    "pillar": "SCM",
+    "chapters_ingested": 11,
+    "topics_covered": "Add Workstations; Add Production Lines; Resource Instances; Associate Labor Resource Instances; Associate Equipment Resource Instances",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumf/index.html"
+  }
+}

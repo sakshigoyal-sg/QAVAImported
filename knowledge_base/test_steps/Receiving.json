@@ -1,0 +1,1526 @@
+{
+  "SCM - Inbound Materials Management - Receiving and Inspecting Material - Boundary": {
+    "tc_name": "SCM - Inbound Materials Management - Receiving and Inspecting Material - Boundary",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "boundary",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Boundary values for Receiving and Inspecting Material are documented from Oracle 26B specification",
+      "A test receipt or environment is available for boundary testing"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Login successful; home page loads"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Navigator > Supply Chain Execution > Receiving",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Receiving page opens"
+      },
+      {
+        "step_no": 3,
+        "action": "Open the receipt form to test boundary conditions for Receiving and Inspecting Material",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Receipt form is open"
+      },
+      {
+        "step_no": 4,
+        "action": "Test with MINIMUM boundary value (e.g., 0, 1, empty string at minimum length)",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "System either accepts the minimum value or shows an appropriate message"
+      },
+      {
+        "step_no": 5,
+        "action": "Test with MAXIMUM boundary value (e.g., 999999999, maximum character length)",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "System either accepts the maximum value or shows a limit-exceeded message"
+      },
+      {
+        "step_no": 6,
+        "action": "Test with a value exactly at the boundary limit",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "System handles the boundary value correctly per Oracle Fusion 26B specification"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Receiving and Inspecting Material behavior at each boundary point and document results",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "All boundary conditions are handled correctly; no system errors or unexpected behavior"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5",
+      "Boundary Type": "Min/Max",
+      "Test Note": "Test at exact boundary limits for Receiving and Inspecting Material"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Receiving and Inspecting Material' boundary condition in Receiving as per specification."
+  },
+  "SCM - Inbound Materials Management - Receiving and Inspecting Material - Negative": {
+    "tc_name": "SCM - Inbound Materials Management - Receiving and Inspecting Material - Negative",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "negative",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Test data prepared with intentionally invalid values for receipt create",
+      "Understand Oracle Fusion 26B validation rules for the feature under test"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Login successful; Oracle Fusion home page loads"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Navigator > Supply Chain Execution > Receiving",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The page opens showing receipt list"
+      },
+      {
+        "step_no": 3,
+        "action": "Attempt to create a receipt related to Receiving and Inspecting Material with invalid or missing data",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "System accepts the navigation to the create/edit form"
+      },
+      {
+        "step_no": 4,
+        "action": "Intentionally leave a mandatory field blank OR enter an invalid value (e.g., text in a numeric field, past date, duplicate record)",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Field remains blank or shows the invalid value"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Save' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "System displays a validation error message — the {obj} is NOT saved"
+      },
+      {
+        "step_no": 6,
+        "action": "Note the exact error message displayed",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Error message is clear, specific to the Receiving and Inspecting Material violation, and provides guidance to correct"
+      },
+      {
+        "step_no": 7,
+        "action": "Correct the data with valid values and resubmit",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "With valid data, the receipt is saved successfully — confirming the validation is working correctly"
+      }
+    ],
+    "test_data": {
+      "Organization": "INVALID_VALUE_FOR_TEST",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5",
+      "Test Note": "Use INVALID values to trigger validation error for Receiving and Inspecting Material"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Receiving and Inspecting Material' validation error in Receiving as per specification."
+  },
+  "SCM - Inbound Materials Management - Receiving and Inspecting Material - Positive": {
+    "tc_name": "SCM - Inbound Materials Management - Receiving and Inspecting Material - Positive",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for Receiving and Inspecting Material are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receiving",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The Receiving page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new receipt",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Create Receipt dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Organization: V1 - Seattle Mfg, PO Number: PO-26B-001, Supplier: Oracle Test Supplier, Quantity: 5",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Receiving and Inspecting Material settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The Receiving and Inspecting Material configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Success confirmation message appears: 'Receipt created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created receipt in the list",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The receipt appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the receipt and verify all Receiving and Inspecting Material details are saved correctly",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "All entered data is displayed accurately; Receiving and Inspecting Material is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Receiving and Inspecting Material' workflow in Receiving as per specification."
+  },
+  "[25C] Receiving — Redwood: Use Additional Receipt Delivery Capabilities": {
+    "tc_name": "[25C] Receiving — Redwood: Use Additional Receipt Delivery Capabilities",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for Redwood: Use Additional Receipt Delivery Capabilities are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receipts",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "The Receipts page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the source document (PO/Order) to Receive",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Source document is found with eligible lines"
+      },
+      {
+        "step_no": 4,
+        "action": "Select the lines and click 'Receive'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Receive page opens showing the eligible lines"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required details: Organization: V1 - Seattle Mfg, PO Number: PO-26B-001, Supplier: Oracle Test Supplier",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "All details are entered without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Review the Redwood: Use Additional Receipt Delivery Capabilities settings and click 'Confirm' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Success message: 'Receive completed successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify inventory/fulfillment balances are updated",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Quantities and statuses are updated correctly; Redwood: Use Additional Receipt Delivery Capabilities is reflected"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use Additional Receipt Delivery Capabilities' workflow in Receiving as per specification."
+  },
+  "[25C] Receiving — Redwood: Use Dock Logging to Record Carrier Packages": {
+    "tc_name": "[25C] Receiving — Redwood: Use Dock Logging to Record Carrier Packages",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for Redwood: Use Dock Logging to Record Carrier Packages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receiving",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The Receiving page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new receipt",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Create Receipt dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Organization: V1 - Seattle Mfg, PO Number: PO-26B-001, Supplier: Oracle Test Supplier, Quantity: 5",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Use Dock Logging to Record Carrier Packages settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The Redwood: Use Dock Logging to Record Carrier Packages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Success confirmation message appears: 'Receipt created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created receipt in the list",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The receipt appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the receipt and verify all Redwood: Use Dock Logging to Record Carrier Packages details are saved correctly",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "All entered data is displayed accurately; Redwood: Use Dock Logging to Record Carrier Packages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use Dock Logging to Record Carrier Packages' workflow in Receiving as per specification."
+  },
+  "[25C] Receiving — Return Budget-Controlled Transfer Orders from Expense Destination and Selected Inventory Destination Receipts": {
+    "tc_name": "[25C] Receiving — Return Budget-Controlled Transfer Orders from Expense Destination and Selected Inventory Destination Receipts",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for Return Budget-Controlled Transfer Orders from Expense Destination and Selected Inventory Destination Receipts are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receipts",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "The Receipts page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant receipt for the Return Budget-Controlled Transfer Orders from Expense Destination and Selected Inventory Destination Receipts test",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Receipt is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Return Budget-Controlled Transfer Orders from Expense Destination and Selected Inventory Destination Receipts action",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "The Return Budget-Controlled Transfer Orders from Expense Destination and Selected Inventory Destination Receipts process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Organization: V1 - Seattle Mfg, PO Number: PO-26B-001, Supplier: Oracle Test Supplier",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Return Budget-Controlled Transfer Orders from Expense Destination and Selected Inventory Destination Receipts result in the system",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "System reflects the Return Budget-Controlled Transfer Orders from Expense Destination and Selected Inventory Destination Receipts changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Return Budget-Controlled Transfer Orders from Expense Destination and Selected Inventory Destination Receipts' workflow in Receiving as per specification."
+  },
+  "[25C] Receiving — Return Project-Based Transfer Orders from Expense Destination and Selected Inventory Destination Receipts": {
+    "tc_name": "[25C] Receiving — Return Project-Based Transfer Orders from Expense Destination and Selected Inventory Destination Receipts",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for Return Project-Based Transfer Orders from Expense Destination and Selected Inventory Destination Receipts are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receipts",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "The Receipts page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant receipt for the Return Project-Based Transfer Orders from Expense Destination and Selected Inventory Destination Receipts test",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Receipt is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Return Project-Based Transfer Orders from Expense Destination and Selected Inventory Destination Receipts action",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "The Return Project-Based Transfer Orders from Expense Destination and Selected Inventory Destination Receipts process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Organization: V1 - Seattle Mfg, PO Number: PO-26B-001, Supplier: Oracle Test Supplier",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Return Project-Based Transfer Orders from Expense Destination and Selected Inventory Destination Receipts result in the system",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "System reflects the Return Project-Based Transfer Orders from Expense Destination and Selected Inventory Destination Receipts changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Return Project-Based Transfer Orders from Expense Destination and Selected Inventory Destination Receipts' workflow in Receiving as per specification."
+  },
+  "[25D] Receiving — AI Agent: ASN Creation Assistant": {
+    "tc_name": "[25D] Receiving — AI Agent: ASN Creation Assistant",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for AI Agent: ASN Creation Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receiving",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The Receiving page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new receipt",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Create Receipt dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Organization: V1 - Seattle Mfg, PO Number: PO-26B-001, Supplier: Oracle Test Supplier, Quantity: 5",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: ASN Creation Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The AI Agent: ASN Creation Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Success confirmation message appears: 'Receipt created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created receipt in the list",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The receipt appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the receipt and verify all AI Agent: ASN Creation Assistant details are saved correctly",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "All entered data is displayed accurately; AI Agent: ASN Creation Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: ASN Creation Assistant' workflow in Receiving as per specification."
+  },
+  "[25D] Receiving — Ensure a Match Between the Lot or Serial Number Received for a Referenced RMA and the Lot or Serial Number Shipped": {
+    "tc_name": "[25D] Receiving — Ensure a Match Between the Lot or Serial Number Received for a Referenced RMA and the Lot or Serial Number Shipped",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for Ensure a Match Between the Lot or Serial Number Received for a Referenced RMA and the Lot or Serial Number Shipped are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receiving",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The Receiving page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the source document (PO/Order) to Receive",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Source document is found with eligible lines"
+      },
+      {
+        "step_no": 4,
+        "action": "Select the lines and click 'Receive'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Receive page opens showing the eligible lines"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required details: Organization: V1 - Seattle Mfg, PO Number: PO-26B-001, Supplier: Oracle Test Supplier",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "All details are entered without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Review the Ensure a Match Between the Lot or Serial Number Received for a Referenced RMA and the Lot or Serial Number Shipped settings and click 'Confirm' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Success message: 'Receive completed successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify inventory/fulfillment balances are updated",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Quantities and statuses are updated correctly; Ensure a Match Between the Lot or Serial Number Received for a Referenced RMA and the Lot or Serial Number Shipped is reflected"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Ensure a Match Between the Lot or Serial Number Received for a Referenced RMA and the Lot or Serial Number Shipped' workflow in Receiving as per specification."
+  },
+  "[25D] Receiving — Redwood: Capture Receipt Notes on the Receipt Header in Self-Service Receiving": {
+    "tc_name": "[25D] Receiving — Redwood: Capture Receipt Notes on the Receipt Header in Self-Service Receiving",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for Redwood: Capture Receipt Notes on the Receipt Header in Self-Service Receiving are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receipts",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "The Receipts page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the source document (PO/Order) to Receive",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Source document is found with eligible lines"
+      },
+      {
+        "step_no": 4,
+        "action": "Select the lines and click 'Receive'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Receive page opens showing the eligible lines"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required details: Organization: V1 - Seattle Mfg, PO Number: PO-26B-001, Supplier: Oracle Test Supplier",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "All details are entered without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Review the Redwood: Capture Receipt Notes on the Receipt Header in Self-Service Receiving settings and click 'Confirm' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Success message: 'Receive completed successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify inventory/fulfillment balances are updated",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Quantities and statuses are updated correctly; Redwood: Capture Receipt Notes on the Receipt Header in Self-Service Receiving is reflected"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Capture Receipt Notes on the Receipt Header in Self-Service Receiving' workflow in Receiving as per specification."
+  },
+  "[25D] Receiving — Redwood: Manage Processing of ASN in Drop Ship Flow When Ownership Change is Invoice Match": {
+    "tc_name": "[25D] Receiving — Redwood: Manage Processing of ASN in Drop Ship Flow When Ownership Change is Invoice Match",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for Redwood: Manage Processing of ASN in Drop Ship Flow When Ownership Change is Invoice Match are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receiving",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The Receiving page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing receipt using filters",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The receipt is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the receipt name to open it",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Receipt details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Receipt is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Redwood: Manage Processing of ASN in Drop Ship Flow When Ownership Change is Invoice Match field with the new value: V1 - Seattle Mfg",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Success message: 'Receipt updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the receipt to verify the changes",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The Redwood: Manage Processing of ASN in Drop Ship Flow When Ownership Change is Invoice Match is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Processing of ASN in Drop Ship Flow When Ownership Change is Invoice Match' workflow in Receiving as per specification."
+  },
+  "[26A] Receiving — AI Agent: Receipt Creation Assistant": {
+    "tc_name": "[26A] Receiving — AI Agent: Receipt Creation Assistant",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for AI Agent: Receipt Creation Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receipts",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "The Receipts page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new receipt",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Create Receipt dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Organization: V1 - Seattle Mfg, PO Number: PO-26B-001, Supplier: Oracle Test Supplier, Quantity: 5",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Receipt Creation Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "The AI Agent: Receipt Creation Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Success confirmation message appears: 'Receipt created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created receipt in the list",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "The receipt appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the receipt and verify all AI Agent: Receipt Creation Assistant details are saved correctly",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Receipt Creation Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Receipt Creation Assistant' workflow in Receiving as per specification."
+  },
+  "[26A] Receiving — Redwood: Capture Lot and Serial Numbers During Receiving Only": {
+    "tc_name": "[26A] Receiving — Redwood: Capture Lot and Serial Numbers During Receiving Only",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for Redwood: Capture Lot and Serial Numbers During Receiving Only are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receiving",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The Receiving page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new receipt",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Create Receipt dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Organization: V1 - Seattle Mfg, PO Number: PO-26B-001, Supplier: Oracle Test Supplier, Quantity: 5",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Capture Lot and Serial Numbers During Receiving Only settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The Redwood: Capture Lot and Serial Numbers During Receiving Only configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Success confirmation message appears: 'Receipt created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created receipt in the list",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The receipt appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the receipt and verify all Redwood: Capture Lot and Serial Numbers During Receiving Only details are saved correctly",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "All entered data is displayed accurately; Redwood: Capture Lot and Serial Numbers During Receiving Only is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Capture Lot and Serial Numbers During Receiving Only' workflow in Receiving as per specification."
+  },
+  "[26A] Receiving — Redwood: Configure Document Output Preferences for Receiving Documents": {
+    "tc_name": "[26A] Receiving — Redwood: Configure Document Output Preferences for Receiving Documents",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for Redwood: Configure Document Output Preferences for Receiving Documents are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receiving",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The Receiving page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new receipt",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Create Receipt dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Organization: V1 - Seattle Mfg, PO Number: PO-26B-001, Supplier: Oracle Test Supplier, Quantity: 5",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Configure Document Output Preferences for Receiving Documents settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The Redwood: Configure Document Output Preferences for Receiving Documents configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Success confirmation message appears: 'Receipt created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created receipt in the list",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The receipt appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the receipt and verify all Redwood: Configure Document Output Preferences for Receiving Documents details are saved correctly",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "All entered data is displayed accurately; Redwood: Configure Document Output Preferences for Receiving Documents is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Configure Document Output Preferences for Receiving Documents' workflow in Receiving as per specification."
+  },
+  "[26A] Receiving — Redwood: Use Additional Capabilities for Receipt Delivery Carts": {
+    "tc_name": "[26A] Receiving — Redwood: Use Additional Capabilities for Receipt Delivery Carts",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for Redwood: Use Additional Capabilities for Receipt Delivery Carts are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receipts",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "The Receipts page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the source document (PO/Order) to Receive",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Source document is found with eligible lines"
+      },
+      {
+        "step_no": 4,
+        "action": "Select the lines and click 'Receive'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Receive page opens showing the eligible lines"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required details: Organization: V1 - Seattle Mfg, PO Number: PO-26B-001, Supplier: Oracle Test Supplier",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "All details are entered without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Review the Redwood: Use Additional Capabilities for Receipt Delivery Carts settings and click 'Confirm' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Success message: 'Receive completed successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify inventory/fulfillment balances are updated",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Quantities and statuses are updated correctly; Redwood: Use Additional Capabilities for Receipt Delivery Carts is reflected"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use Additional Capabilities for Receipt Delivery Carts' workflow in Receiving as per specification."
+  },
+  "[26B] Receiving — AI Agent: ASN Creation Assistant - Create ASN Through Email": {
+    "tc_name": "[26B] Receiving — AI Agent: ASN Creation Assistant - Create ASN Through Email",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for AI Agent: ASN Creation Assistant - Create ASN Through Email are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receiving",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The Receiving page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new receipt",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Create Receipt dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Organization: V1 - Seattle Mfg, PO Number: PO-26B-001, Supplier: Oracle Test Supplier, Quantity: 5",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: ASN Creation Assistant - Create ASN Through Email settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The AI Agent: ASN Creation Assistant - Create ASN Through Email configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Success confirmation message appears: 'Receipt created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created receipt in the list",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The receipt appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the receipt and verify all AI Agent: ASN Creation Assistant - Create ASN Through Email details are saved correctly",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "All entered data is displayed accurately; AI Agent: ASN Creation Assistant - Create ASN Through Email is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: ASN Creation Assistant - Create ASN Through Email' workflow in Receiving as per specification."
+  },
+  "[26B] Receiving — AI Agent: Receipt Creation Assistant - Create Receipt Through Email": {
+    "tc_name": "[26B] Receiving — AI Agent: Receipt Creation Assistant - Create Receipt Through Email",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for AI Agent: Receipt Creation Assistant - Create Receipt Through Email are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receipts",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "The Receipts page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new receipt",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Create Receipt dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Organization: V1 - Seattle Mfg, PO Number: PO-26B-001, Supplier: Oracle Test Supplier, Quantity: 5",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Receipt Creation Assistant - Create Receipt Through Email settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "The AI Agent: Receipt Creation Assistant - Create Receipt Through Email configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Success confirmation message appears: 'Receipt created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created receipt in the list",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "The receipt appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the receipt and verify all AI Agent: Receipt Creation Assistant - Create Receipt Through Email details are saved correctly",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Receipt Creation Assistant - Create Receipt Through Email is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Receipt Creation Assistant - Create Receipt Through Email' workflow in Receiving as per specification."
+  },
+  "[26B] Receiving — Redwood: Add Attachments and Update Descriptive Flexfields on Existing Receipts": {
+    "tc_name": "[26B] Receiving — Redwood: Add Attachments and Update Descriptive Flexfields on Existing Receipts",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for Redwood: Add Attachments and Update Descriptive Flexfields on Existing Receipts are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receipts",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "The Receipts page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new receipt",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Create Receipt dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Organization: V1 - Seattle Mfg, PO Number: PO-26B-001, Supplier: Oracle Test Supplier, Quantity: 5",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Add Attachments and Update Descriptive Flexfields on Existing Receipts settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "The Redwood: Add Attachments and Update Descriptive Flexfields on Existing Receipts configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Success confirmation message appears: 'Receipt created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created receipt in the list",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "The receipt appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the receipt and verify all Redwood: Add Attachments and Update Descriptive Flexfields on Existing Receipts details are saved correctly",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "All entered data is displayed accurately; Redwood: Add Attachments and Update Descriptive Flexfields on Existing Receipts is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Add Attachments and Update Descriptive Flexfields on Existing Receipts' workflow in Receiving as per specification."
+  },
+  "[26B] Receiving — Redwood: Copy Lot and Serial Numbers from an ASN or Transfer Order When Using a Mobile Device to Receive or Put Away Goods": {
+    "tc_name": "[26B] Receiving — Redwood: Copy Lot and Serial Numbers from an ASN or Transfer Order When Using a Mobile Device to Receive or Put Away Goods",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for Redwood: Copy Lot and Serial Numbers from an ASN or Transfer Order When Using a Mobile Device to Receive or Put Away Goods are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receiving",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The Receiving page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant receipt for the Redwood: Copy Lot and Serial Numbers from an ASN or Transfer Order When Using a Mobile Device to Receive or Put Away Goods test",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Receipt is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Redwood: Copy Lot and Serial Numbers from an ASN or Transfer Order When Using a Mobile Device to Receive or Put Away Goods action",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The Redwood: Copy Lot and Serial Numbers from an ASN or Transfer Order When Using a Mobile Device to Receive or Put Away Goods process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Organization: V1 - Seattle Mfg, PO Number: PO-26B-001, Supplier: Oracle Test Supplier",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Redwood: Copy Lot and Serial Numbers from an ASN or Transfer Order When Using a Mobile Device to Receive or Put Away Goods result in the system",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "System reflects the Redwood: Copy Lot and Serial Numbers from an ASN or Transfer Order When Using a Mobile Device to Receive or Put Away Goods changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Copy Lot and Serial Numbers from an ASN or Transfer Order When Using a Mobile Device to Receive or Put Away Goods' workflow in Receiving as per specification."
+  },
+  "[26C] Receiving — AI Agent: Goods Return Assistant": {
+    "tc_name": "[26C] Receiving — AI Agent: Goods Return Assistant",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for AI Agent: Goods Return Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receiving",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The Receiving page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new receipt",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Create Receipt dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Organization: V1 - Seattle Mfg, PO Number: PO-26B-001, Supplier: Oracle Test Supplier, Quantity: 5",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Goods Return Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The AI Agent: Goods Return Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Success confirmation message appears: 'Receipt created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created receipt in the list",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The receipt appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the receipt and verify all AI Agent: Goods Return Assistant details are saved correctly",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Goods Return Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Goods Return Assistant' workflow in Receiving as per specification."
+  },
+  "[26C] Receiving — Redwood: Cancel a Receipt Delivery": {
+    "tc_name": "[26C] Receiving — Redwood: Cancel a Receipt Delivery",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for Redwood: Cancel a Receipt Delivery are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receipts",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "The Receipts page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Search and locate the receipt to be cancelled/reversed",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "The receipt is found with current status visible"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the receipt and verify it is eligible for cancel",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Receipt details are shown; cancel/reverse option is available"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Actions' > 'Cancel' (or 'Reverse')",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Confirmation dialog opens asking to confirm the cancellation"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter the reason/comments and click 'Confirm'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Success message: 'Receipt cancelled successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the receipt status and verify downstream impacts of Redwood: Cancel a Receipt Delivery",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Status is 'Cancelled'; related records are updated accordingly"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Cancel a Receipt Delivery' workflow in Receiving as per specification."
+  },
+  "[26C] Receiving — Redwood: Correct Serial Number on a Drop Ship ASN": {
+    "tc_name": "[26C] Receiving — Redwood: Correct Serial Number on a Drop Ship ASN",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for Redwood: Correct Serial Number on a Drop Ship ASN are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receiving",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The Receiving page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing receipt using filters",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The receipt is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the receipt name to open it",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Receipt details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Receipt is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Redwood: Correct Serial Number on a Drop Ship ASN field with the new value: V1 - Seattle Mfg",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "Success message: 'Receipt updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the receipt to verify the changes",
+        "navigation": "Navigator > Supply Chain Execution > Receiving",
+        "expected_result": "The Redwood: Correct Serial Number on a Drop Ship ASN is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Correct Serial Number on a Drop Ship ASN' workflow in Receiving as per specification."
+  },
+  "[26C] Receiving — Redwood: Use a REST Resource for Receipt Deliveries": {
+    "tc_name": "[26C] Receiving — Redwood: Use a REST Resource for Receipt Deliveries",
+    "module": "Receiving",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Warehouse Operator' role with appropriate privileges",
+      "Master data is available: Organization, PO Number",
+      "Required setups for Redwood: Use a REST Resource for Receipt Deliveries are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Receipts",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "The Receipts page opens with the list of receipts"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the source document (PO/Order) to Receive",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Source document is found with eligible lines"
+      },
+      {
+        "step_no": 4,
+        "action": "Select the lines and click 'Receive'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Receive page opens showing the eligible lines"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required details: Organization: V1 - Seattle Mfg, PO Number: PO-26B-001, Supplier: Oracle Test Supplier",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "All details are entered without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Review the Redwood: Use a REST Resource for Receipt Deliveries settings and click 'Confirm' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Success message: 'Receive completed successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify inventory/fulfillment balances are updated",
+        "navigation": "Navigator > Supply Chain Execution > Receiving > Receipts",
+        "expected_result": "Quantities and statuses are updated correctly; Redwood: Use a REST Resource for Receipt Deliveries is reflected"
+      }
+    ],
+    "test_data": {
+      "Organization": "V1 - Seattle Mfg",
+      "PO Number": "PO-26B-001",
+      "Supplier": "Oracle Test Supplier",
+      "Quantity": "5"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use a REST Resource for Receipt Deliveries' workflow in Receiving as per specification."
+  }
+}

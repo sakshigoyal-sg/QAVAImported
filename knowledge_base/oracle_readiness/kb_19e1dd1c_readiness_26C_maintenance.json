@@ -1,0 +1,134 @@
+{
+  "kb_id": "19e1dd1c",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:46:38.344416+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Maintenance",
+    "area": "scm",
+    "feature_count": 21,
+    "module_count": 3
+  },
+  "summary": "Maintenance 26C What's New: 21 features across 3 modules. 13 require opt-in/setup.",
+  "keywords": [
+    "Maintenance",
+    "SCM",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Maintenance",
+    "SCM Common Components",
+    "Service Logistics"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Maintenance",
+      "module": "Maintenance",
+      "severity": "High",
+      "severity_justification": "13 features, 7 require opt-in.",
+      "impact_description": "13 new features in Maintenance.",
+      "affected_features": [
+        "Creating requisitions for work orders with deliver-to-site locations",
+        "Manage Global Standard Operations in an Item Master Organization",
+        "Manage Organizations for Global Work Definitions Using File-Based Data Import",
+        "Redwood: Add Restricted Inventory Items to Work Orders in Maintenance Supervision",
+        "Redwood: Enable the Maintenance Work Order Cost Task",
+        "Redwood: Perform Additional Actions on Asset Details",
+        "Use Advanced Scheduling and Assignments for Maintenance Work Orders",
+        "Clock In and Clock Out of Work Order Operations in My Maintenance Work",
+        "Manage Work Requests in My Maintenance Work and Maintenance Supervision",
+        "Redwood: Copy and Edit Work Orders in Maintenance Supervision"
+      ],
+      "key_changes": [
+        "Creating requisitions for work orders with deliver-to-site locations",
+        "Manage Global Standard Operations in an Item Master Organization",
+        "Manage Organizations for Global Work Definitions Using File-Based Data Import",
+        "Redwood: Add Restricted Inventory Items to Work Orders in Maintenance Supervision",
+        "Redwood: Enable the Maintenance Work Order Cost Task",
+        "Redwood: Perform Additional Actions on Asset Details",
+        "Use Advanced Scheduling and Assignments for Maintenance Work Orders",
+        "Clock In and Clock Out of Work Order Operations in My Maintenance Work",
+        "Manage Work Requests in My Maintenance Work and Maintenance Supervision",
+        "Redwood: Copy and Edit Work Orders in Maintenance Supervision",
+        "Redwood: Create and Manage Follow Up Work Orders in My Maintenance Work",
+        "Redwood: Edit Work Orders from My Maintenance Work",
+        "Use Expanded Description Fields for Work Orders and Operations"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 7
+    },
+    {
+      "module_name": "SCM Common Components",
+      "module": "SCM Common Components",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in SCM Common Components.",
+      "affected_features": [
+        "AI Agent - AI Workflow: Inventory Organization Update Assistant"
+      ],
+      "key_changes": [
+        "AI Agent - AI Workflow: Inventory Organization Update Assistant"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Service Logistics",
+      "module": "Service Logistics",
+      "severity": "Low",
+      "severity_justification": "7 features, 6 require opt-in.",
+      "impact_description": "7 new features in Service Logistics.",
+      "affected_features": [
+        "AI Agent: Service Charges Advisor",
+        "Redwood: Capture Service Estimate Approvals",
+        "Redwood: Improve Usability with the New Receive Part UI",
+        "Redwood: Incorporate Ship Method Schedules in Parts Search",
+        "Redwood: Support Credit Card Payment Method",
+        "Redwood: Validate Serial Number When Debriefing Material Return",
+        "Redwood: Update Preventive Maintenance Service Requests and Work Orders for Changes in Associated Maintenance Plan"
+      ],
+      "key_changes": [
+        "AI Agent: Service Charges Advisor",
+        "Redwood: Capture Service Estimate Approvals",
+        "Redwood: Improve Usability with the New Receive Part UI",
+        "Redwood: Incorporate Ship Method Schedules in Parts Search",
+        "Redwood: Support Credit Card Payment Method",
+        "Redwood: Validate Serial Number When Debriefing Material Return",
+        "Redwood: Update Preventive Maintenance Service Requests and Work Orders for Changes in Associated Maintenance Plan"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 6
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Maintenance",
+    "SCM Common Components",
+    "Service Logistics"
+  ],
+  "recommended_actions": [
+    "Review Maintenance changes and run regression tests.",
+    "Review SCM Common Components changes and run regression tests.",
+    "Review Service Logistics changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Maintenance 26C delivers 21 new features and enhancements across 3 functional areas. AI-driven features: 12. Features requiring opt-in or setup: 13.",
+  "ai_capabilities": [
+    "Redwood: Add Restricted Inventory Items to Work Orders in Maintenance Supervision",
+    "Redwood: Enable the Maintenance Work Order Cost Task",
+    "Redwood: Perform Additional Actions on Asset Details",
+    "Use Advanced Scheduling and Assignments for Maintenance Work Orders",
+    "Clock In and Clock Out of Work Order Operations in My Maintenance Work",
+    "Manage Work Requests in My Maintenance Work and Maintenance Supervision",
+    "Redwood: Copy and Edit Work Orders in Maintenance Supervision",
+    "Redwood: Create and Manage Follow Up Work Orders in My Maintenance Work",
+    "Redwood: Edit Work Orders from My Maintenance Work",
+    "AI Agent - AI Workflow: Inventory Organization Update Assistant"
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "kb_id": "38db4958-81ae-4c82-b772-240be891aa35",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:41:10.723079+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:41:10.723107+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "benefits",
+    "hire to retire",
+    "l3_gap_closure",
+    "lifecycle",
+    "manage",
+    "rewards",
+    "total",
+    "wellness"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Rewards Lifecycle > Manage Total Compensation > View Total Compensation Statements"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage Dependent Certification with Suspension"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage Participant Enrollment Certification (EOI)"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Drop Dependent with Certification"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage DOR Approval"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Wellness Competitions"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Corporate Wellness Goals"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Personal Wellness Goals"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Rewards Lifecycle > Manage Benefits Administration > Manage Court Orders"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Rewards Lifecycle > Manage Benefits Administration > Manage Benefits Plans, Programs, and Events"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "View Total Compensation Statement for a Specific Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned the 'Compensation Analyst' role in Oracle Fusion Cloud",
+        "Test employee (EMP001234) exists with a populated total compensation record for the current fiscal year",
+        "User has valid Oracle Fusion Cloud credentials"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: comp_analyst_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the View Total Compensation Statements page",
+          "navigation_path": "Navigator > Workforce Management > Compensation > Total Compensation > View Total Compensation Statements",
+          "ui_element": "\"View Total Compensation Statements\" link",
+          "test_data": "",
+          "expected_result": "The 'View Total Compensation Statements' landing page is displayed with a search panel"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the test employee",
+          "navigation_path": "Navigator > Workforce Management > Compensation > Total Compensation > View Total Compensation Statements",
+          "ui_element": "Search field (Employee ID)",
+          "test_data": "EMP001234",
+          "expected_result": "The employee record appears in the result grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the Total Compensation Statement for the employee",
+          "navigation_path": "Navigator > Workforce Management > Compensation > Total Compensation > View Total Compensation Statements",
+          "ui_element": "Employee row > \"View\" link",
+          "test_data": "",
+          "expected_result": "The Total Compensation Statement detail page opens for EMP001234"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the compensation components displayed",
+          "navigation_path": "Navigator > Workforce Management > Compensation > Total Compensation > View Total Compensation Statements > Statement Details",
+          "ui_element": "Base Salary field, Bonus field, Benefits field, Effective Date field",
+          "test_data": "Base Salary = $80,000; Bonus = $10,000; Benefits = $5,000; Effective Date = 01-Jan-2024",
+          "expected_result": "All fields show the expected values as per the employee\u2019s compensation record"
+        },
+        {
+          "step_no": 6,
+          "action": "Export the statement to PDF",
+          "navigation_path": "Navigator > Workforce Management > Compensation > Total Compensation > View Total Compensation Statements > Statement Details",
+          "ui_element": "\"Export to PDF\" button",
+          "test_data": "",
+          "expected_result": "A PDF file is downloaded and opens, containing the same compensation details shown on the screen"
+        }
+      ],
+      "expected_final_outcome": "The user successfully views and exports the total compensation statement for EMP001234, with all compensation components matching the expected data",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Rewards Lifecycle > Manage Total Compensation > View Total Compensation Statements",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Total Compensation > View Total Compensation Statements"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Approve Employee Claim Reimbursement",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "HR Manager user with role 'Benefits Administrator' is active",
+        "Employee (ID: 123456) has a submitted claim (Claim ID: CLM-7890) pending reimbursement",
+        "Reimbursement amount is $150.00"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with HR Manager credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: hr_manager, password: ********",
+          "expected_result": "Dashboard loads and user is authenticated"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the benefits claim reimbursement work area",
+          "navigation_path": "Navigator > Benefits > Manage Claim Reimbursements",
+          "ui_element": "Navigator menu item 'Manage Claim Reimbursements'",
+          "test_data": "",
+          "expected_result": "Manage Claim Reimbursements page is displayed with search panel"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the employee's pending claim",
+          "navigation_path": "Manage Claim Reimbursements > Search",
+          "ui_element": "Employee ID search field, Search button",
+          "test_data": "Employee ID: 123456",
+          "expected_result": "Result list shows claim CLM-7890 with status 'Pending Approval'"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the claim details",
+          "navigation_path": "Search Results > Claim ID link",
+          "ui_element": "Claim ID hyperlink (CLM-7890)",
+          "test_data": "",
+          "expected_result": "Claim Details page opens showing claim amount, receipt, and current status"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Approve' button to approve the reimbursement",
+          "navigation_path": "Claim Details > Action Buttons",
+          "ui_element": "Approve button",
+          "test_data": "",
+          "expected_result": "A dialog titled 'Approve Reimbursement' appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter the reimbursement amount and confirm approval",
+          "navigation_path": "Approve Reimbursement Dialog",
+          "ui_element": "Reimbursement Amount field, Confirm button",
+          "test_data": "Reimbursement Amount: 150.00",
+          "expected_result": "System validates amount and updates claim status to 'Approved'; a confirmation toast 'Reimbursement approved' appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the claim status in the search results",
+          "navigation_path": "Navigate back > Manage Claim Reimbursements > Search",
+          "ui_element": "Search field, Refresh button",
+          "test_data": "Employee ID: 123456",
+          "expected_result": "Claim CLM-7890 now shows status 'Approved' and reimbursement amount $150.00"
+        }
+      ],
+      "expected_final_outcome": "The employee's claim reimbursement is approved, the claim status updates to 'Approved', and the reimbursement amount is recorded in the benefits ledger.",
+      "tc_id": "GAP-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "l2_process": "Rewards Lifecycle > Manage Benefits Administration > Manage Claim Reimbursements",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Claim Reimbursements"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

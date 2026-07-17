@@ -1,0 +1,1705 @@
+{
+  "kb_id": "43a38fc0",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-16T17:42:08.045829",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.75,
+  "verified_by_human": true,
+  "expires_at": "2026-10-14T17:42:08.045829",
+  "usage_count": 0,
+  "meta": {
+    "module": "Plan to Perform",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "source_filename": "Plan to Perform — Bulk Coverage Gap Closure",
+    "process_name": "Plan to Perform — Coverage Gap Closure"
+  },
+  "keywords": [
+    "plan to perform",
+    "gap closure",
+    "taxonomy coverage"
+  ],
+  "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Plan to Perform.",
+  "requirements": {
+    "process_name": "Plan to Perform — Coverage Gap Closure",
+    "module": "Plan to Perform",
+    "release": "AUTO",
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Planning, Budgeting and Forecasting > Define Business Strategy > Establish Business Goals and Objectives (Offline)"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Planning, Budgeting and Forecasting > Define Business Strategy > Define Enterprise Performance Measurements (Offline)"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Planning, Budgeting and Forecasting > Define Business Strategy > Formulate Planning Model"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Planning, Budgeting and Forecasting > Create Strategic Plans > Define Strategic Goals"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Planning, Budgeting and Forecasting > Create Strategic Plans > Perform Scenario Modeling and Impact Analysis"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Planning, Budgeting and Forecasting > Create Strategic Plans > Allocate Goals Across Organizations and Lines of Business"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Manage Plans and Determine Main KPIs"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Workforce Plans"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Project Portfolio Plans"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Capital Plans"
+      },
+      {
+        "id": "GAP-11",
+        "description": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Operational Plans"
+      },
+      {
+        "id": "GAP-12",
+        "description": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Financial Plans"
+      },
+      {
+        "id": "GAP-13",
+        "description": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Validate and Reconcile Plans"
+      },
+      {
+        "id": "GAP-14",
+        "description": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Monitor and Manage Budgets Submission Process"
+      },
+      {
+        "id": "GAP-15",
+        "description": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Consolidate Financial Plans"
+      },
+      {
+        "id": "GAP-16",
+        "description": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Manage Actual Data in Forecast"
+      },
+      {
+        "id": "GAP-17",
+        "description": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Workforce Forecasts"
+      },
+      {
+        "id": "GAP-18",
+        "description": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Project Portfolio Forecasts"
+      },
+      {
+        "id": "GAP-19",
+        "description": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Capital Forecasts"
+      },
+      {
+        "id": "GAP-20",
+        "description": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Operational Forecasts"
+      },
+      {
+        "id": "GAP-21",
+        "description": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Financial Forecasts"
+      },
+      {
+        "id": "GAP-22",
+        "description": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Analyze Forecast Trends"
+      },
+      {
+        "id": "GAP-23",
+        "description": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Consolidate Financial Forecasts"
+      },
+      {
+        "id": "GAP-24",
+        "description": "Reporting and Analysis > Manage Enterprise Performance > Monitor Enterprise Performance KPIs"
+      },
+      {
+        "id": "GAP-25",
+        "description": "Reporting and Analysis > Manage Enterprise Performance > Generate Enterprise Performance Intelligence"
+      },
+      {
+        "id": "GAP-26",
+        "description": "Reporting and Analysis > Manage Enterprise Performance > Manage Business Decisions (Offline)"
+      }
+    ],
+    "business_processes": []
+  },
+  "test_cases": [
+    {
+      "tc_name": "Define Business Goals and Objectives",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions",
+        "Offline application is installed and configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Launch Offline application",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Offline application opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Define new business goal",
+          "navigation_path": "",
+          "ui_element": "Goal definition form",
+          "test_data": "sample goal data",
+          "expected_result": "Goal is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Define new business objective",
+          "navigation_path": "",
+          "ui_element": "Objective definition form",
+          "test_data": "sample objective data",
+          "expected_result": "Objective is created successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Sync offline data with Oracle Fusion Cloud",
+          "navigation_path": "",
+          "ui_element": "Sync button",
+          "test_data": "",
+          "expected_result": "Data is synced successfully"
+        }
+      ],
+      "expected_final_outcome": "Business goals and objectives are successfully defined and synced with Oracle Fusion Cloud",
+      "tc_id": "GAP-43a3-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Define Business Strategy > Establish Business Goals and Objectives (Offline)",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Define Business Strategy > Establish Business Goals and Objectives (Offline)"
+      ]
+    },
+    {
+      "tc_name": "Define Enterprise Performance Measurements",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions",
+        "Offline application is installed and configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Launch Offline application",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Offline application opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Define new performance measurement",
+          "navigation_path": "",
+          "ui_element": "Performance measurement form",
+          "test_data": "sample measurement data",
+          "expected_result": "Performance measurement is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Configure measurement settings",
+          "navigation_path": "",
+          "ui_element": "Settings form",
+          "test_data": "sample settings data",
+          "expected_result": "Settings are saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Sync offline data with Oracle Fusion Cloud",
+          "navigation_path": "",
+          "ui_element": "Sync button",
+          "test_data": "",
+          "expected_result": "Data is synced successfully"
+        }
+      ],
+      "expected_final_outcome": "Enterprise performance measurements are successfully defined and synced with Oracle Fusion Cloud",
+      "tc_id": "GAP-43a3-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Define Business Strategy > Define Enterprise Performance Measurements (Offline)",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Define Business Strategy > Define Enterprise Performance Measurements (Offline)"
+      ]
+    },
+    {
+      "tc_name": "Formulate Planning Model",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions",
+        "Planning and Budgeting Cloud service is enabled"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Planning and Budgeting Cloud",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning",
+          "ui_element": "Planning link",
+          "test_data": "",
+          "expected_result": "Planning page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new planning model",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning",
+          "ui_element": "Create Model button",
+          "test_data": "sample model data",
+          "expected_result": "Model is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Configure model settings",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning",
+          "ui_element": "Model settings form",
+          "test_data": "sample settings data",
+          "expected_result": "Settings are saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Save and validate model",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning",
+          "ui_element": "Save and Validate button",
+          "test_data": "",
+          "expected_result": "Model is saved and validated successfully"
+        }
+      ],
+      "expected_final_outcome": "Planning model is successfully formulated and saved",
+      "tc_id": "GAP-43a3-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Define Business Strategy > Formulate Planning Model",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Define Business Strategy > Formulate Planning Model"
+      ]
+    },
+    {
+      "tc_name": "Define Strategic Goals",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions",
+        "Planning and Budgeting Cloud service is enabled"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Planning and Budgeting Cloud",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning",
+          "ui_element": "Planning link",
+          "test_data": "",
+          "expected_result": "Planning page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new strategic plan",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning",
+          "ui_element": "Create Plan button",
+          "test_data": "sample plan data",
+          "expected_result": "Plan is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Define strategic goals",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning",
+          "ui_element": "Goal definition form",
+          "test_data": "sample goal data",
+          "expected_result": "Goals are defined successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Save and validate plan",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning",
+          "ui_element": "Save and Validate button",
+          "test_data": "",
+          "expected_result": "Plan is saved and validated successfully"
+        }
+      ],
+      "expected_final_outcome": "Strategic goals are successfully defined and saved",
+      "tc_id": "GAP-43a3-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Create Strategic Plans > Define Strategic Goals",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create Strategic Plans > Define Strategic Goals"
+      ]
+    },
+    {
+      "tc_name": "Perform Scenario Modeling and Impact Analysis",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions",
+        "Planning and Budgeting Cloud service is enabled"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Planning and Budgeting Cloud",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning",
+          "ui_element": "Planning link",
+          "test_data": "",
+          "expected_result": "Planning page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Select existing strategic plan",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning",
+          "ui_element": "Plan selection dropdown",
+          "test_data": "sample plan name",
+          "expected_result": "Plan is selected successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Create new scenario model",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning",
+          "ui_element": "Create Model button",
+          "test_data": "sample model data",
+          "expected_result": "Model is created successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Perform impact analysis",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning",
+          "ui_element": "Analyze button",
+          "test_data": "",
+          "expected_result": "Impact analysis is performed successfully"
+        }
+      ],
+      "expected_final_outcome": "Scenario modeling and impact analysis are successfully performed",
+      "tc_id": "GAP-43a3-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Create Strategic Plans > Perform Scenario Modeling and Impact Analysis",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create Strategic Plans > Perform Scenario Modeling and Impact Analysis"
+      ]
+    },
+    {
+      "tc_name": "Allocate Strategic Goals Across Orgs",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Strategic plan exists",
+        "Organizational structure is set up"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Strategic Plan",
+          "navigation_path": "Navigator > Planning and Budgeting > Strategic Planning > Strategic Plans",
+          "ui_element": "Strategic Plan link",
+          "test_data": "existing plan name",
+          "expected_result": "Strategic plan details page"
+        },
+        {
+          "step_no": 3,
+          "action": "Allocate Goals Across Organizations",
+          "navigation_path": "Navigator > Planning and Budgeting > Strategic Planning > Strategic Plans",
+          "ui_element": "Allocate Goals button",
+          "test_data": "select organization and goal percentage",
+          "expected_result": "Goals allocated successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify Allocation",
+          "navigation_path": "Navigator > Planning and Budgeting > Strategic Planning > Strategic Plans",
+          "ui_element": "View Allocations link",
+          "test_data": "none",
+          "expected_result": "Allocated goals displayed correctly"
+        },
+        {
+          "step_no": 5,
+          "action": "Save and Close",
+          "navigation_path": "Navigator > Planning and Budgeting > Strategic Planning > Strategic Plans",
+          "ui_element": "Save and Close button",
+          "test_data": "none",
+          "expected_result": "Plan saved and closed successfully"
+        }
+      ],
+      "expected_final_outcome": "Strategic goals allocated successfully across organizations",
+      "tc_id": "GAP-43a3-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Create Strategic Plans > Allocate Goals Across Organizations and Lines of Business",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create Strategic Plans > Allocate Goals Across Organizations and Lines of Business"
+      ]
+    },
+    {
+      "tc_name": "Manage Plans and Determine KPIs",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Plan exists",
+        "KPIs are defined"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Plan Management",
+          "navigation_path": "Navigator > Planning and Budgeting > Plan Management",
+          "ui_element": "Plan Management link",
+          "test_data": "none",
+          "expected_result": "Plan management page"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Plan and KPIs",
+          "navigation_path": "Navigator > Planning and Budgeting > Plan Management",
+          "ui_element": "Plan and KPI selection fields",
+          "test_data": "select plan and KPIs",
+          "expected_result": "Plan and KPIs selected successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Determine Main KPIs",
+          "navigation_path": "Navigator > Planning and Budgeting > Plan Management",
+          "ui_element": "Determine KPIs button",
+          "test_data": "none",
+          "expected_result": "Main KPIs determined successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Save and Close",
+          "navigation_path": "Navigator > Planning and Budgeting > Plan Management",
+          "ui_element": "Save and Close button",
+          "test_data": "none",
+          "expected_result": "Plan and KPIs saved and closed successfully"
+        }
+      ],
+      "expected_final_outcome": "Plans and main KPIs managed and determined successfully",
+      "tc_id": "GAP-43a3-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Manage Plans and Determine Main KPIs",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Manage Plans and Determine Main KPIs"
+      ]
+    },
+    {
+      "tc_name": "Create Workforce Plan",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Workforce plan template exists",
+        "Workforce data is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Workforce Planning",
+          "navigation_path": "Navigator > Workforce Management > Workforce Planning",
+          "ui_element": "Workforce Planning link",
+          "test_data": "none",
+          "expected_result": "Workforce planning page"
+        },
+        {
+          "step_no": 3,
+          "action": "Create Workforce Plan",
+          "navigation_path": "Navigator > Workforce Management > Workforce Planning",
+          "ui_element": "Create Plan button",
+          "test_data": "plan name and details",
+          "expected_result": "Workforce plan created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Add Workforce Plan Details",
+          "navigation_path": "Navigator > Workforce Management > Workforce Planning",
+          "ui_element": "Add Details button",
+          "test_data": "workforce plan details",
+          "expected_result": "Workforce plan details added successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Save and Close",
+          "navigation_path": "Navigator > Workforce Management > Workforce Planning",
+          "ui_element": "Save and Close button",
+          "test_data": "none",
+          "expected_result": "Workforce plan saved and closed successfully"
+        }
+      ],
+      "expected_final_outcome": "Workforce plan created successfully",
+      "tc_id": "GAP-43a3-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Workforce Plans",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Workforce Plans"
+      ]
+    },
+    {
+      "tc_name": "Create Project Portfolio Plan",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Project portfolio plan template exists",
+        "Project data is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Project Portfolio Planning",
+          "navigation_path": "Navigator > Project Portfolio Management > Project Planning",
+          "ui_element": "Project Planning link",
+          "test_data": "none",
+          "expected_result": "Project planning page"
+        },
+        {
+          "step_no": 3,
+          "action": "Create Project Portfolio Plan",
+          "navigation_path": "Navigator > Project Portfolio Management > Project Planning",
+          "ui_element": "Create Plan button",
+          "test_data": "plan name and details",
+          "expected_result": "Project portfolio plan created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Add Project Portfolio Plan Details",
+          "navigation_path": "Navigator > Project Portfolio Management > Project Planning",
+          "ui_element": "Add Details button",
+          "test_data": "project portfolio plan details",
+          "expected_result": "Project portfolio plan details added successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Save and Close",
+          "navigation_path": "Navigator > Project Portfolio Management > Project Planning",
+          "ui_element": "Save and Close button",
+          "test_data": "none",
+          "expected_result": "Project portfolio plan saved and closed successfully"
+        }
+      ],
+      "expected_final_outcome": "Project portfolio plan created successfully",
+      "tc_id": "GAP-43a3-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Project Portfolio Plans",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Project Portfolio Plans"
+      ]
+    },
+    {
+      "tc_name": "Create Capital Plan",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Capital plan template exists",
+        "Capital data is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Capital Planning",
+          "navigation_path": "Navigator > Financial Management > Capital Planning",
+          "ui_element": "Capital Planning link",
+          "test_data": "none",
+          "expected_result": "Capital planning page"
+        },
+        {
+          "step_no": 3,
+          "action": "Create Capital Plan",
+          "navigation_path": "Navigator > Financial Management > Capital Planning",
+          "ui_element": "Create Plan button",
+          "test_data": "plan name and details",
+          "expected_result": "Capital plan created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Add Capital Plan Details",
+          "navigation_path": "Navigator > Financial Management > Capital Planning",
+          "ui_element": "Add Details button",
+          "test_data": "capital plan details",
+          "expected_result": "Capital plan details added successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Save and Close",
+          "navigation_path": "Navigator > Financial Management > Capital Planning",
+          "ui_element": "Save and Close button",
+          "test_data": "none",
+          "expected_result": "Capital plan saved and closed successfully"
+        }
+      ],
+      "expected_final_outcome": "Capital plan created successfully",
+      "tc_id": "GAP-43a3-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Capital Plans",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Capital Plans"
+      ]
+    },
+    {
+      "tc_name": "Create Operational Plan",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Access to Planning and Budgeting Cloud",
+        "Valid user credentials"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Planning and Budgeting Cloud",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning",
+          "ui_element": "Planning link",
+          "test_data": "None",
+          "expected_result": "Planning and Budgeting Cloud pages loads"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new operational plan",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Plans",
+          "ui_element": "Create Plan button",
+          "test_data": "Plan name and description",
+          "expected_result": "New plan created"
+        },
+        {
+          "step_no": 4,
+          "action": "Add plan details",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Plans",
+          "ui_element": "Plan details fields",
+          "test_data": "Plan start and end dates, currency",
+          "expected_result": "Plan details updated"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the plan",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Plans",
+          "ui_element": "Save button",
+          "test_data": "None",
+          "expected_result": "Plan saved successfully"
+        }
+      ],
+      "expected_final_outcome": "Operational plan created and saved successfully",
+      "tc_id": "GAP-43a3-011",
+      "scenario_id": "GAP-11",
+      "requirement_id": "GAP-11",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Operational Plans",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Operational Plans"
+      ]
+    },
+    {
+      "tc_name": "Create Financial Plan",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Access to Planning and Budgeting Cloud",
+        "Valid user credentials"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Planning and Budgeting Cloud",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning",
+          "ui_element": "Planning link",
+          "test_data": "None",
+          "expected_result": "Planning and Budgeting Cloud pages loads"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new financial plan",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Financial Plans",
+          "ui_element": "Create Financial Plan button",
+          "test_data": "Plan name and description",
+          "expected_result": "New financial plan created"
+        },
+        {
+          "step_no": 4,
+          "action": "Add financial plan details",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Financial Plans",
+          "ui_element": "Financial plan details fields",
+          "test_data": "Plan start and end dates, currency",
+          "expected_result": "Financial plan details updated"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the financial plan",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Financial Plans",
+          "ui_element": "Save button",
+          "test_data": "None",
+          "expected_result": "Financial plan saved successfully"
+        }
+      ],
+      "expected_final_outcome": "Financial plan created and saved successfully",
+      "tc_id": "GAP-43a3-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Financial Plans",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Financial Plans"
+      ]
+    },
+    {
+      "tc_name": "Validate and Reconcile Plan",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Access to Planning and Budgeting Cloud",
+        "Valid user credentials",
+        "Existing plan to validate and reconcile"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Planning and Budgeting Cloud",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning",
+          "ui_element": "Planning link",
+          "test_data": "None",
+          "expected_result": "Planning and Budgeting Cloud pages loads"
+        },
+        {
+          "step_no": 3,
+          "action": "Select plan to validate and reconcile",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Plans",
+          "ui_element": "Plan selection dropdown",
+          "test_data": "Existing plan name",
+          "expected_result": "Plan selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Run validation and reconciliation",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Plans",
+          "ui_element": "Validate and Reconcile button",
+          "test_data": "None",
+          "expected_result": "Validation and reconciliation process starts"
+        },
+        {
+          "step_no": 5,
+          "action": "Review validation and reconciliation results",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Plans",
+          "ui_element": "Validation and reconciliation results table",
+          "test_data": "None",
+          "expected_result": "Validation and reconciliation results displayed"
+        }
+      ],
+      "expected_final_outcome": "Plan validated and reconciled successfully",
+      "tc_id": "GAP-43a3-013",
+      "scenario_id": "GAP-13",
+      "requirement_id": "GAP-13",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Validate and Reconcile Plans",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Validate and Reconcile Plans"
+      ]
+    },
+    {
+      "tc_name": "Monitor and Manage Budgets Submission",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Access to Planning and Budgeting Cloud",
+        "Valid user credentials",
+        "Existing budget to monitor and manage"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Planning and Budgeting Cloud",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning",
+          "ui_element": "Planning link",
+          "test_data": "None",
+          "expected_result": "Planning and Budgeting Cloud pages loads"
+        },
+        {
+          "step_no": 3,
+          "action": "Select budget to monitor and manage",
+          "navigation_path": "Navigator > Planning and Budgeting > Budgeting > Budgets",
+          "ui_element": "Budget selection dropdown",
+          "test_data": "Existing budget name",
+          "expected_result": "Budget selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Review budget submission status",
+          "navigation_path": "Navigator > Planning and Budgeting > Budgeting > Budgets",
+          "ui_element": "Budget submission status table",
+          "test_data": "None",
+          "expected_result": "Budget submission status displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Manage budget submission process",
+          "navigation_path": "Navigator > Planning and Budgeting > Budgeting > Budgets",
+          "ui_element": "Manage Budget Submission button",
+          "test_data": "None",
+          "expected_result": "Budget submission process managed successfully"
+        }
+      ],
+      "expected_final_outcome": "Budget submission process monitored and managed successfully",
+      "tc_id": "GAP-43a3-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Monitor and Manage Budgets Submission Process",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Monitor and Manage Budgets Submission Process"
+      ]
+    },
+    {
+      "tc_name": "Consolidate Financial Plans",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Access to Planning and Budgeting Cloud",
+        "Valid user credentials",
+        "Existing financial plans to consolidate"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Planning and Budgeting Cloud",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning",
+          "ui_element": "Planning link",
+          "test_data": "None",
+          "expected_result": "Planning and Budgeting Cloud pages loads"
+        },
+        {
+          "step_no": 3,
+          "action": "Select financial plans to consolidate",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Financial Plans",
+          "ui_element": "Financial plan selection dropdown",
+          "test_data": "Existing financial plan names",
+          "expected_result": "Financial plans selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Run consolidation process",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Financial Plans",
+          "ui_element": "Consolidate button",
+          "test_data": "None",
+          "expected_result": "Consolidation process starts"
+        },
+        {
+          "step_no": 5,
+          "action": "Review consolidated financial plan",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Financial Plans",
+          "ui_element": "Consolidated financial plan table",
+          "test_data": "None",
+          "expected_result": "Consolidated financial plan displayed"
+        }
+      ],
+      "expected_final_outcome": "Financial plans consolidated successfully",
+      "tc_id": "GAP-43a3-015",
+      "scenario_id": "GAP-15",
+      "requirement_id": "GAP-15",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Consolidate Financial Plans",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Consolidate Financial Plans"
+      ]
+    },
+    {
+      "tc_name": "Manage Actual Data in Forecast Test",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Financial forecast is created",
+        "Actual data is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Financial Forecasting",
+          "navigation_path": "Navigator > Financial Planning > Forecasting",
+          "ui_element": "Forecasting link",
+          "test_data": "None",
+          "expected_result": "Forecasting page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select a forecast",
+          "navigation_path": "Navigator > Financial Planning > Forecasting",
+          "ui_element": "Forecast selection dropdown",
+          "test_data": "Select a forecast",
+          "expected_result": "Forecast details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Manage actual data",
+          "navigation_path": "Navigator > Financial Planning > Forecasting > Manage Actual Data",
+          "ui_element": "Manage Actual Data button",
+          "test_data": "Update actual data",
+          "expected_result": "Actual data is updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify updated actual data",
+          "navigation_path": "Navigator > Financial Planning > Forecasting > Manage Actual Data",
+          "ui_element": "Actual data table",
+          "test_data": "None",
+          "expected_result": "Actual data is updated and reflected in the forecast"
+        }
+      ],
+      "expected_final_outcome": "Actual data in forecast is updated successfully",
+      "tc_id": "GAP-43a3-016",
+      "scenario_id": "GAP-16",
+      "requirement_id": "GAP-16",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Manage Actual Data in Forecast",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Manage Actual Data in Forecast"
+      ]
+    },
+    {
+      "tc_name": "Create Workforce Forecast Test",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Workforce data is available",
+        "Forecasting setup is complete"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Workforce Forecasting",
+          "navigation_path": "Navigator > Workforce Planning > Forecasting",
+          "ui_element": "Forecasting link",
+          "test_data": "None",
+          "expected_result": "Forecasting page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new workforce forecast",
+          "navigation_path": "Navigator > Workforce Planning > Forecasting",
+          "ui_element": "Create Forecast button",
+          "test_data": "Select forecast type and period",
+          "expected_result": "Forecast creation page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter workforce forecast data",
+          "navigation_path": "Navigator > Workforce Planning > Forecasting > Create Forecast",
+          "ui_element": "Forecast data fields",
+          "test_data": "Enter forecast data",
+          "expected_result": "Forecast data is saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify workforce forecast creation",
+          "navigation_path": "Navigator > Workforce Planning > Forecasting",
+          "ui_element": "Forecast list",
+          "test_data": "None",
+          "expected_result": "Workforce forecast is created and listed"
+        }
+      ],
+      "expected_final_outcome": "Workforce forecast is created successfully",
+      "tc_id": "GAP-43a3-017",
+      "scenario_id": "GAP-17",
+      "requirement_id": "GAP-17",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Workforce Forecasts",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Workforce Forecasts"
+      ]
+    },
+    {
+      "tc_name": "Create Project Portfolio Forecast Test",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Project portfolio data is available",
+        "Forecasting setup is complete"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Project Portfolio Forecasting",
+          "navigation_path": "Navigator > Project Portfolio Management > Forecasting",
+          "ui_element": "Forecasting link",
+          "test_data": "None",
+          "expected_result": "Forecasting page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new project portfolio forecast",
+          "navigation_path": "Navigator > Project Portfolio Management > Forecasting",
+          "ui_element": "Create Forecast button",
+          "test_data": "Select forecast type and period",
+          "expected_result": "Forecast creation page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter project portfolio forecast data",
+          "navigation_path": "Navigator > Project Portfolio Management > Forecasting > Create Forecast",
+          "ui_element": "Forecast data fields",
+          "test_data": "Enter forecast data",
+          "expected_result": "Forecast data is saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify project portfolio forecast creation",
+          "navigation_path": "Navigator > Project Portfolio Management > Forecasting",
+          "ui_element": "Forecast list",
+          "test_data": "None",
+          "expected_result": "Project portfolio forecast is created and listed"
+        }
+      ],
+      "expected_final_outcome": "Project portfolio forecast is created successfully",
+      "tc_id": "GAP-43a3-018",
+      "scenario_id": "GAP-18",
+      "requirement_id": "GAP-18",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Project Portfolio Forecasts",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Project Portfolio Forecasts"
+      ]
+    },
+    {
+      "tc_name": "Create Capital Forecast Test",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Capital data is available",
+        "Forecasting setup is complete"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Capital Forecasting",
+          "navigation_path": "Navigator > Capital Planning > Forecasting",
+          "ui_element": "Forecasting link",
+          "test_data": "None",
+          "expected_result": "Forecasting page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new capital forecast",
+          "navigation_path": "Navigator > Capital Planning > Forecasting",
+          "ui_element": "Create Forecast button",
+          "test_data": "Select forecast type and period",
+          "expected_result": "Forecast creation page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter capital forecast data",
+          "navigation_path": "Navigator > Capital Planning > Forecasting > Create Forecast",
+          "ui_element": "Forecast data fields",
+          "test_data": "Enter forecast data",
+          "expected_result": "Forecast data is saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify capital forecast creation",
+          "navigation_path": "Navigator > Capital Planning > Forecasting",
+          "ui_element": "Forecast list",
+          "test_data": "None",
+          "expected_result": "Capital forecast is created and listed"
+        }
+      ],
+      "expected_final_outcome": "Capital forecast is created successfully",
+      "tc_id": "GAP-43a3-019",
+      "scenario_id": "GAP-19",
+      "requirement_id": "GAP-19",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Capital Forecasts",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Capital Forecasts"
+      ]
+    },
+    {
+      "tc_name": "Create Operational Forecast Test",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Operational data is available",
+        "Forecasting setup is complete"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Operational Forecasting",
+          "navigation_path": "Navigator > Financial Planning > Forecasting",
+          "ui_element": "Forecasting link",
+          "test_data": "None",
+          "expected_result": "Forecasting page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new operational forecast",
+          "navigation_path": "Navigator > Financial Planning > Forecasting",
+          "ui_element": "Create Forecast button",
+          "test_data": "Select forecast type and period",
+          "expected_result": "Forecast creation page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter operational forecast data",
+          "navigation_path": "Navigator > Financial Planning > Forecasting > Create Forecast",
+          "ui_element": "Forecast data fields",
+          "test_data": "Enter forecast data",
+          "expected_result": "Forecast data is saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify operational forecast creation",
+          "navigation_path": "Navigator > Financial Planning > Forecasting",
+          "ui_element": "Forecast list",
+          "test_data": "None",
+          "expected_result": "Operational forecast is created and listed"
+        }
+      ],
+      "expected_final_outcome": "Operational forecast is created successfully",
+      "tc_id": "GAP-43a3-020",
+      "scenario_id": "GAP-20",
+      "requirement_id": "GAP-20",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Operational Forecasts",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Operational Forecasts"
+      ]
+    },
+    {
+      "tc_name": "Create Financial Forecast",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Access to Planning, Budgeting and Forecasting module"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Planning, Budgeting and Forecasting module",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning",
+          "ui_element": "Planning and Budgeting link",
+          "test_data": "None",
+          "expected_result": "Planning, Budgeting and Forecasting module page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new financial forecast",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Forecasting",
+          "ui_element": "Create Forecast button",
+          "test_data": "Forecast name, start period, end period",
+          "expected_result": "Forecast created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify forecast details",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Forecasting",
+          "ui_element": "Forecast details table",
+          "test_data": "None",
+          "expected_result": "Forecast details are displayed correctly"
+        },
+        {
+          "step_no": 5,
+          "action": "Save and close the forecast",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Forecasting",
+          "ui_element": "Save and Close button",
+          "test_data": "None",
+          "expected_result": "Forecast is saved and closed successfully"
+        }
+      ],
+      "expected_final_outcome": "A new financial forecast is created and saved successfully",
+      "tc_id": "GAP-43a3-021",
+      "scenario_id": "GAP-21",
+      "requirement_id": "GAP-21",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Financial Forecasts",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Financial Forecasts"
+      ]
+    },
+    {
+      "tc_name": "Analyze Forecast Trends",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Access to Planning, Budgeting and Forecasting module",
+        "Existing financial forecast"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Planning, Budgeting and Forecasting module",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning",
+          "ui_element": "Planning and Budgeting link",
+          "test_data": "None",
+          "expected_result": "Planning, Budgeting and Forecasting module page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Open an existing financial forecast",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Forecasting",
+          "ui_element": "Forecast name link",
+          "test_data": "None",
+          "expected_result": "Forecast details page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Analyze forecast trends",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Forecasting > Trend Analysis",
+          "ui_element": "Trend Analysis button",
+          "test_data": "None",
+          "expected_result": "Trend analysis chart is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify trend analysis results",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Forecasting > Trend Analysis",
+          "ui_element": "Trend analysis table",
+          "test_data": "None",
+          "expected_result": "Trend analysis results are displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Forecast trends are analyzed and displayed correctly",
+      "tc_id": "GAP-43a3-022",
+      "scenario_id": "GAP-22",
+      "requirement_id": "GAP-22",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Analyze Forecast Trends",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Analyze Forecast Trends"
+      ]
+    },
+    {
+      "tc_name": "Consolidate Financial Forecasts",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Access to Planning, Budgeting and Forecasting module",
+        "Multiple existing financial forecasts"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Planning, Budgeting and Forecasting module",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning",
+          "ui_element": "Planning and Budgeting link",
+          "test_data": "None",
+          "expected_result": "Planning, Budgeting and Forecasting module page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Select multiple financial forecasts to consolidate",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Forecasting",
+          "ui_element": "Forecast name checkboxes",
+          "test_data": "None",
+          "expected_result": "Selected forecasts are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Consolidate the selected forecasts",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Forecasting > Consolidation",
+          "ui_element": "Consolidate button",
+          "test_data": "None",
+          "expected_result": "Forecasts are consolidated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify consolidated forecast results",
+          "navigation_path": "Navigator > Planning and Budgeting > Planning > Forecasting > Consolidation",
+          "ui_element": "Consolidated forecast table",
+          "test_data": "None",
+          "expected_result": "Consolidated forecast results are displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Multiple financial forecasts are consolidated successfully",
+      "tc_id": "GAP-43a3-023",
+      "scenario_id": "GAP-23",
+      "requirement_id": "GAP-23",
+      "source": "l3_gap_closure",
+      "l2_process": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Consolidate Financial Forecasts",
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Consolidate Financial Forecasts"
+      ]
+    },
+    {
+      "tc_name": "Monitor Enterprise Performance KPIs",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Access to Reporting and Analysis module"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Reporting and Analysis module",
+          "navigation_path": "Navigator > Reporting and Analysis",
+          "ui_element": "Reporting and Analysis link",
+          "test_data": "None",
+          "expected_result": "Reporting and Analysis module page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the Enterprise Performance KPIs dashboard",
+          "navigation_path": "Navigator > Reporting and Analysis > Enterprise Performance Management",
+          "ui_element": "Enterprise Performance KPIs link",
+          "test_data": "None",
+          "expected_result": "Enterprise Performance KPIs dashboard opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Monitor KPIs",
+          "navigation_path": "Navigator > Reporting and Analysis > Enterprise Performance Management > KPIs",
+          "ui_element": "KPI chart",
+          "test_data": "None",
+          "expected_result": "KPIs are displayed correctly"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify KPI drill-down functionality",
+          "navigation_path": "Navigator > Reporting and Analysis > Enterprise Performance Management > KPIs",
+          "ui_element": "KPI drill-down link",
+          "test_data": "None",
+          "expected_result": "KPI drill-down functionality works correctly"
+        }
+      ],
+      "expected_final_outcome": "Enterprise Performance KPIs are monitored and displayed correctly",
+      "tc_id": "GAP-43a3-024",
+      "scenario_id": "GAP-24",
+      "requirement_id": "GAP-24",
+      "source": "l3_gap_closure",
+      "l2_process": "Reporting and Analysis > Manage Enterprise Performance > Monitor Enterprise Performance KPIs",
+      "taxonomy_l3": [
+        "Plan to Perform > Reporting and Analysis > Manage Enterprise Performance > Monitor Enterprise Performance KPIs"
+      ]
+    },
+    {
+      "tc_name": "Generate Enterprise Performance Intelligence",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Access to Reporting and Analysis module"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Reporting and Analysis module",
+          "navigation_path": "Navigator > Reporting and Analysis",
+          "ui_element": "Reporting and Analysis link",
+          "test_data": "None",
+          "expected_result": "Reporting and Analysis module page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the Enterprise Performance Intelligence dashboard",
+          "navigation_path": "Navigator > Reporting and Analysis > Enterprise Performance Management",
+          "ui_element": "Enterprise Performance Intelligence link",
+          "test_data": "None",
+          "expected_result": "Enterprise Performance Intelligence dashboard opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Generate enterprise performance intelligence report",
+          "navigation_path": "Navigator > Reporting and Analysis > Enterprise Performance Management > Intelligence",
+          "ui_element": "Generate Report button",
+          "test_data": "Report parameters",
+          "expected_result": "Report is generated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify report contents",
+          "navigation_path": "Navigator > Reporting and Analysis > Enterprise Performance Management > Intelligence",
+          "ui_element": "Report table",
+          "test_data": "None",
+          "expected_result": "Report contents are displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Enterprise Performance Intelligence report is generated and displayed correctly",
+      "tc_id": "GAP-43a3-025",
+      "scenario_id": "GAP-25",
+      "requirement_id": "GAP-25",
+      "source": "l3_gap_closure",
+      "l2_process": "Reporting and Analysis > Manage Enterprise Performance > Generate Enterprise Performance Intelligence",
+      "taxonomy_l3": [
+        "Plan to Perform > Reporting and Analysis > Manage Enterprise Performance > Generate Enterprise Performance Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Create New Business Decision",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions to access Business Decisions",
+        "At least one business model is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login to the dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Business Decisions",
+          "navigation_path": "Navigator > Tools > Business Decisions",
+          "ui_element": "Business Decisions link",
+          "test_data": "",
+          "expected_result": "Business Decisions page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new business decision",
+          "navigation_path": "Navigator > Tools > Business Decisions",
+          "ui_element": "Create Button",
+          "test_data": "Enter decision name and description",
+          "expected_result": "New business decision is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Add a business model to the decision",
+          "navigation_path": "Navigator > Tools > Business Decisions",
+          "ui_element": "Add Business Model button",
+          "test_data": "Select an available business model",
+          "expected_result": "Business model is added to the decision"
+        },
+        {
+          "step_no": 5,
+          "action": "Save and close the business decision",
+          "navigation_path": "Navigator > Tools > Business Decisions",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Business decision is saved and closed successfully"
+        }
+      ],
+      "expected_final_outcome": "A new business decision is created and saved successfully with an added business model",
+      "tc_id": "GAP-43a3-026",
+      "scenario_id": "GAP-26",
+      "requirement_id": "GAP-26",
+      "source": "l3_gap_closure",
+      "l2_process": "Reporting and Analysis > Manage Enterprise Performance > Manage Business Decisions (Offline)",
+      "taxonomy_l3": [
+        "Plan to Perform > Reporting and Analysis > Manage Enterprise Performance > Manage Business Decisions (Offline)"
+      ]
+    }
+  ]
+}

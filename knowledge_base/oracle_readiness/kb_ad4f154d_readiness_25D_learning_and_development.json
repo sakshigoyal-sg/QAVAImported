@@ -1,0 +1,254 @@
+{
+  "kb_id": "ad4f154d",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:42:54.350423+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Learning and Development",
+    "area": "hcm",
+    "feature_count": 41,
+    "module_count": 9
+  },
+  "summary": "Learning and Development 25D What's New: 41 features across 9 modules. 32 require opt-in/setup.",
+  "keywords": [
+    "Learning and Development",
+    "HCM",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "AI Agents",
+    "Content Providers",
+    "Dynamic Skills",
+    "Grow for Me",
+    "Learner"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "AI Agents",
+      "module": "AI Agents",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in AI Agents.",
+      "affected_features": [
+        "Ask Oracle: Learning Tutor for Self-Directed Learning",
+        "Ask Oracle: My Learning Assistant",
+        "Learning Creation Assistant AI Agent"
+      ],
+      "key_changes": [
+        "Ask Oracle: Learning Tutor for Self-Directed Learning",
+        "Ask Oracle: My Learning Assistant",
+        "Learning Creation Assistant AI Agent"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Content Providers",
+      "module": "Content Providers",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Content Providers.",
+      "affected_features": [
+        "Edflex Content Provider Integration",
+        "Intuition Content Provider Integration"
+      ],
+      "key_changes": [
+        "Edflex Content Provider Integration",
+        "Intuition Content Provider Integration"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Dynamic Skills",
+      "module": "Dynamic Skills",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Dynamic Skills.",
+      "affected_features": [
+        "Add Skill Descriptions Using the Skills Library Description Agent",
+        "Ability to Search Skills in Item Catalog Using Business Driver, Business Capability, and Domain"
+      ],
+      "key_changes": [
+        "Add Skill Descriptions Using the Skills Library Description Agent",
+        "Ability to Search Skills in Item Catalog Using Business Driver, Business Capability, and Domain"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Grow for Me",
+      "module": "Grow for Me",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Grow for Me.",
+      "affected_features": [
+        "Display Description, Business Driver, Business Capability, and Domain on the Rating Guidance and Skill Details Page",
+        "Show Learning Resources for Uncurated Skills on Skill Tabs",
+        "View Your Skills Represented as a Spider Chart"
+      ],
+      "key_changes": [
+        "Display Description, Business Driver, Business Capability, and Domain on the Rating Guidance and Skill Details Page",
+        "Show Learning Resources for Uncurated Skills on Skill Tabs",
+        "View Your Skills Represented as a Spider Chart"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Learner",
+      "module": "Learner",
+      "severity": "Low",
+      "severity_justification": "12 features, 8 require opt-in.",
+      "impact_description": "12 new features in Learner.",
+      "affected_features": [
+        "Effort Calculation Rule and Display Formatting",
+        "Guide and Engage Learners with Journeys and Nudges",
+        "Optimize Cover Art Alignment on Learning Detail Pages",
+        "Retake Self-Paced Learning",
+        "Self-Paced Learning Enrollment Period",
+        "Self-paced Learning: Completion Certificate",
+        "Support for Microsoft PowerPoint Self-Paced Learning",
+        "Withdrawal Rules for Self-paced Learning",
+        "Enhanced Offering Selection and Learning Catalog Navigation",
+        "Enhancements to Timed Assessments"
+      ],
+      "key_changes": [
+        "Effort Calculation Rule and Display Formatting",
+        "Guide and Engage Learners with Journeys and Nudges",
+        "Optimize Cover Art Alignment on Learning Detail Pages",
+        "Retake Self-Paced Learning",
+        "Self-Paced Learning Enrollment Period",
+        "Self-paced Learning: Completion Certificate",
+        "Support for Microsoft PowerPoint Self-Paced Learning",
+        "Withdrawal Rules for Self-paced Learning",
+        "Enhanced Offering Selection and Learning Catalog Navigation",
+        "Enhancements to Timed Assessments",
+        "Improved ILT Activity Information for Learners",
+        "LinkedIn Learning and Udemy Business Published Dates"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 8
+    },
+    {
+      "module_name": "Learning Administrators",
+      "module": "Learning Administrators",
+      "severity": "Low",
+      "severity_justification": "13 features, 10 require opt-in.",
+      "impact_description": "13 new features in Learning Administrators.",
+      "affected_features": [
+        "Associate Skills with Learning Items as Outcomes Using HCM Data Loader",
+        "Automated Learning Assignment Reconciliation",
+        "Configurable Audience and Categorization for External Content",
+        "Configure Calendar Event Body",
+        "Control Who Can Moderate Ratings",
+        "Delete a Self-Paced Learning",
+        "Enhanced Content Processing",
+        "Increased Upload Limit for Learning Content",
+        "Learning Catalog Filter Improvements",
+        "Unified Learning Catalog Administration and Access Control"
+      ],
+      "key_changes": [
+        "Associate Skills with Learning Items as Outcomes Using HCM Data Loader",
+        "Automated Learning Assignment Reconciliation",
+        "Configurable Audience and Categorization for External Content",
+        "Configure Calendar Event Body",
+        "Control Who Can Moderate Ratings",
+        "Delete a Self-Paced Learning",
+        "Enhanced Content Processing",
+        "Increased Upload Limit for Learning Content",
+        "Learning Catalog Filter Improvements",
+        "Unified Learning Catalog Administration and Access Control",
+        "Classroom and Instructor Enhancements",
+        "Hide Rate and Report Actions",
+        "Setting Skill and Qualification Levels Without Updating the Person Profile"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 10
+    },
+    {
+      "module_name": "Learning and Development Controlled Availability",
+      "module": "Learning and Development Controlled Availability",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Learning and Development Controlled Availability.",
+      "affected_features": [
+        "Create and Manage Skill Rating Assessments",
+        "Use Skill Rating Advisor to Rate Your Skills"
+      ],
+      "key_changes": [
+        "Create and Manage Skill Rating Assessments",
+        "Use Skill Rating Advisor to Rate Your Skills"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Manager",
+      "module": "Manager",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Manager.",
+      "affected_features": [
+        "Enhanced Learner Assignment for Managers",
+        "Let Managers Mark Self-Paced Learning Assignments as Complete"
+      ],
+      "key_changes": [
+        "Enhanced Learner Assignment for Managers",
+        "Let Managers Mark Self-Paced Learning Assignments as Complete"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Recommendations Management",
+      "module": "Recommendations Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Recommendations Management.",
+      "affected_features": [
+        "Define Recommendation Audiences Using User Groups",
+        "Recommendation Profiles Business Rules"
+      ],
+      "key_changes": [
+        "Define Recommendation Audiences Using User Groups",
+        "Recommendation Profiles Business Rules"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "AI Agents",
+    "Content Providers",
+    "Dynamic Skills",
+    "Grow for Me",
+    "Learner",
+    "Learning Administrators",
+    "Learning and Development Controlled Availability",
+    "Manager",
+    "Recommendations Management"
+  ],
+  "recommended_actions": [
+    "Review AI Agents changes and run regression tests.",
+    "Review Content Providers changes and run regression tests.",
+    "Review Dynamic Skills changes and run regression tests.",
+    "Review Grow for Me changes and run regression tests.",
+    "Review Learner changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Learning and Development 25D delivers 41 new features and enhancements across 9 functional areas. AI-driven features: 4. Features requiring opt-in or setup: 32.",
+  "ai_capabilities": [
+    "Learning Creation Assistant AI Agent",
+    "Ability to Search Skills in Item Catalog Using Business Driver, Business Capability, and Domain",
+    "Display Description, Business Driver, Business Capability, and Domain on the Rating Guidance and Skill Details Page",
+    "Optimize Cover Art Alignment on Learning Detail Pages"
+  ]
+}

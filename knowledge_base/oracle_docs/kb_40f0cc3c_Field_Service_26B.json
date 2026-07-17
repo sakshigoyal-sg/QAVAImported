@@ -1,0 +1,34 @@
+{
+  "kb_id": "40f0cc3c-6be3-48e7-8130-462c4cb937c6",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:11.407816+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:11.407816+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faadu",
+    "guide_title": "Administering Oracle Fusion Field Service",
+    "chapter_title": "Delete a Map Layer",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/t-deleteMapLayer.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faadu",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Administering Oracle Fusion Field Service. Chapter: Delete a Map Layer. Sections: . You can delete just a map layer, or a layer and its associated shape files. You can delete the layer using the metadata API, or through the Business Rules page. Click Configuration > Business Rules . Go to the Map layers section. Click the menu on the right against the layer that you\nwant to delete and click Delete . The Delete map layer dialog box appears. To delete just the layer, click Delete . If you go to the Add map layer dialog box and select the Use already uploaded shapefile option, the shape file that was related to the deleted layer is displayed in the list. To delete the layer and its associated shape files, select Delete associated shapes and then click Delete . If you go to the Add map layer dialog box, the Use already uploaded shape file option is not available. This is because, the shape file that was associated with deleted layer was removed from the Geospatial Database. Click Save on the Business Rules page. Note: Deleting a layer and its associated shape file is possible only through the Core Application interface. The metadata API DELETE method removes only the layers from the database.",
+  "chapter_title": "Delete a Map Layer",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/t-deleteMapLayer.html",
+  "guide_title": "Administering Oracle Fusion Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

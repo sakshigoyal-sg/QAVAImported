@@ -1,0 +1,540 @@
+{
+  "kb_id": "f5ca22d5-7126-4888-8865-259c29899525",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-01T01:38:47.547398+00:00",
+  "source": "auto_save",
+  "oracle_version": "26B",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-09-29T01:38:47.547406+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "SCM",
+    "oracle_release": "26B",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26b",
+    "breaking",
+    "financials - general ledger",
+    "fulfillment",
+    "inventory",
+    "item master",
+    "lot number",
+    "order management",
+    "platform - security console",
+    "procurement - purchasing",
+    "projects - project management",
+    "scm",
+    "scm - manufacturing",
+    "scm - order management",
+    "scm - warehouse management",
+    "serial number",
+    "shipping",
+    "subinventory",
+    "supply chain",
+    "supply chain management - inventory",
+    "warehouse"
+  ],
+  "summary": {
+    "total_impacted_modules": 8,
+    "high_severity_count": 9,
+    "breaking_changes": 1,
+    "elapsed_seconds": 29.6
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Supply Chain Management - Inventory",
+      "pillar": "SCM",
+      "severity": "High",
+      "severity_justification": "The release introduces new features for inventory optimization and automated replenishment, which may require significant changes to existing business processes.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "The new inventory optimization features may affect existing inventory management processes.",
+      "impact_description": "The release introduces new features for inventory optimization and automated replenishment, simplifying inventory management and improving supply chain efficiency.",
+      "affected_features": [
+        "Inventory Optimization",
+        "Automated Replenishment"
+      ],
+      "key_changes": [
+        "Enhanced serialization",
+        "Automated replenishment"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Supply Chain Management > Inventory",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "The enhanced budgeting and forecasting capabilities may affect existing financial reporting processes.",
+      "impact_description": "The release includes enhancements to budgeting and forecasting capabilities, allowing for more detailed and accurate financial planning.",
+      "affected_features": [
+        "Budgeting",
+        "Forecasting"
+      ],
+      "key_changes": [
+        "Enhanced budgeting and forecasting"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Financials > General Ledger",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Procurement - Purchasing",
+      "pillar": "Procurement",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "The updated purchasing processes may affect existing procurement workflows.",
+      "impact_description": "The release includes updates to purchasing processes, improving procurement efficiency and reducing costs.",
+      "affected_features": [
+        "Purchasing",
+        "Procurement Workflows"
+      ],
+      "key_changes": [
+        "Updated purchasing processes"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Procurement > Purchasing",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Projects - Project Management",
+      "pillar": "Projects",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "The updated project management processes may affect existing project workflows.",
+      "impact_description": "The release includes updates to project management processes, improving project efficiency and reducing costs.",
+      "affected_features": [
+        "Project Management",
+        "Project Workflows"
+      ],
+      "key_changes": [
+        "Updated project management processes"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Projects > Project Management",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Platform - Security Console",
+      "pillar": "Platform",
+      "severity": "High",
+      "severity_justification": "The release includes updates to security features, which may require changes to existing security configurations.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "The updated security features may affect existing security configurations.",
+      "impact_description": "The release includes updates to security features, improving security and reducing risk.",
+      "affected_features": [
+        "Security Console",
+        "Security Configurations"
+      ],
+      "key_changes": [
+        "Updated security features"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Platform > Security Console",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "SCM - Order Management",
+      "pillar": "SCM",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "The updated order management processes may affect existing order workflows.",
+      "impact_description": "The release includes updates to order management processes, improving order efficiency and reducing costs.",
+      "affected_features": [
+        "Order Management",
+        "Order Workflows"
+      ],
+      "key_changes": [
+        "Updated order management processes"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Supply Chain Management > Order Management",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "SCM - Manufacturing",
+      "pillar": "SCM",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "The updated manufacturing processes may affect existing manufacturing workflows.",
+      "impact_description": "The release includes updates to manufacturing processes, improving manufacturing efficiency and reducing costs.",
+      "affected_features": [
+        "Manufacturing",
+        "Manufacturing Workflows"
+      ],
+      "key_changes": [
+        "Updated manufacturing processes"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Supply Chain Management > Manufacturing",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "SCM - Warehouse Management",
+      "pillar": "SCM",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "The updated warehouse management processes may affect existing warehouse workflows.",
+      "impact_description": "The release includes updates to warehouse management processes, improving warehouse efficiency and reducing costs.",
+      "affected_features": [
+        "Warehouse Management",
+        "Warehouse Workflows"
+      ],
+      "key_changes": [
+        "Updated warehouse management processes"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Supply Chain Management > Warehouse Management",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Profile Option: ORA_INV_OPTIMIZATION_ENABLED",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "The inventory optimization feature is enabled by default, which may require changes to existing inventory management processes.",
+      "action_required": "Review and update the profile option to ensure it is set correctly for your organization.",
+      "module": "Supply Chain Management - Inventory",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "config_area": "AME Rule Set: INV_OPTIMIZATION_RULES",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The inventory optimization rules have been updated, which may require changes to existing approval management engine rules.",
+      "action_required": "Review and update the AME rule set to ensure it is set correctly for your organization.",
+      "module": "Supply Chain Management - Inventory",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Approval Management Engine",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "config_area": "Lookup Type: INV_STATUS",
+      "severity": "Low",
+      "strategic_impact": "Low",
+      "description": "The inventory status lookup type has been updated, which may require changes to existing inventory management processes.",
+      "action_required": "Review and update the lookup type to ensure it is set correctly for your organization.",
+      "module": "Supply Chain Management - Inventory",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Lookups",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "config_area": "BIP Path: INV_REPORTS",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The inventory reports BIP path has been updated, which may require changes to existing reporting processes.",
+      "action_required": "Review and update the BIP path to ensure it is set correctly for your organization.",
+      "module": "Supply Chain Management - Inventory",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > BI Publisher",
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/inventory",
+      "severity": "High",
+      "change_type": "Breaking",
+      "strategic_impact": "High",
+      "description": "The inventory API has been updated, which may require changes to existing integrations.",
+      "recommended_action": "Review and update the integration to ensure it is compatible with the updated API.",
+      "module": "Supply Chain Management - Inventory",
+      "affected_systems": [
+        "External System 1",
+        "External System 2"
+      ],
+      "regression_risk": true,
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/orders",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "strategic_impact": "Medium",
+      "description": "The orders API has been updated, which may require changes to existing integrations.",
+      "recommended_action": "Review and update the integration to ensure it is compatible with the updated API.",
+      "module": "Supply Chain Management - Order Management",
+      "affected_systems": [
+        "External System 1",
+        "External System 2"
+      ],
+      "regression_risk": true,
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "The updated purchasing processes may affect existing procurement workflows.",
+      "test_scope": "Test the 3-way match validation process for standard POs.",
+      "test_scenarios": [
+        "Create a standard PO with a 3-way match validation rule.",
+        "Verify that the 3-way match validation rule is applied correctly."
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement - Purchasing",
+      "linked_finding": "Procurement - Purchasing",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "SCM > Inventory > Inventory Optimization",
+      "priority": "P1",
+      "rationale": "The updated inventory optimization feature may affect existing inventory management processes.",
+      "test_scope": "Test the inventory optimization feature.",
+      "test_scenarios": [
+        "Create an inventory optimization rule.",
+        "Verify that the inventory optimization rule is applied correctly."
+      ],
+      "estimated_cycles": 2,
+      "module": "Supply Chain Management - Inventory",
+      "linked_finding": "Supply Chain Management - Inventory",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Supply Chain Management - Inventory > End-to-End Transaction Flow",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The release introduces new features for inventory optimization and automated replenishment, simplifying inventory management and improving supply chain efficiency.",
+      "test_scope": "Verify End-to-End Transaction Flow in Supply Chain Management - Inventory after  upgrade. Test all scenarios identified in: The release introduces new features for inventory optimization and automated replenishment, simplifying inventory management and improving supply chain efficiency.. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Enhanced serialization in Supply Chain Management - Inventory \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Automated replenishment in Supply Chain Management - Inventory \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Inventory Optimization \u2014 validate all existing configurations still function correctly",
+        "Test End-to-End Transaction Flow with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Supply Chain Management - Inventory",
+      "linked_finding": "Supply Chain Management - Inventory",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Supply Chain Management - Inventory > Integration Points Validation",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The release introduces new features for inventory optimization and automated replenishment, simplifying inventory management and improving supply chain efficiency.",
+      "test_scope": "Verify Integration Points Validation in Supply Chain Management - Inventory after  upgrade. Test all scenarios identified in: The release introduces new features for inventory optimization and automated replenishment, simplifying inventory management and improving supply chain efficiency.. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Enhanced serialization in Supply Chain Management - Inventory \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Automated replenishment in Supply Chain Management - Inventory \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Inventory Optimization \u2014 validate all existing configurations still function correctly",
+        "Test Integration Points Validation with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Supply Chain Management - Inventory",
+      "linked_finding": "Supply Chain Management - Inventory",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Financials - General Ledger > Payments",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The release includes enhancements to budgeting and forecasting capabilities, allowing for more detailed and accurate financial planning.",
+      "test_scope": "Verify Payments in Financials - General Ledger after  upgrade. Test all scenarios identified in: The release includes enhancements to budgeting and forecasting capabilities, allowing for more detailed and accurate financial planning.. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Enhanced budgeting and forecasting in Financials - General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Budgeting \u2014 validate all existing configurations still function correctly",
+        "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Financials - General Ledger",
+      "linked_finding": "Financials - General Ledger",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Financials - General Ledger > AutoInvoice",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The release includes enhancements to budgeting and forecasting capabilities, allowing for more detailed and accurate financial planning.",
+      "test_scope": "Verify AutoInvoice in Financials - General Ledger after  upgrade. Test all scenarios identified in: The release includes enhancements to budgeting and forecasting capabilities, allowing for more detailed and accurate financial planning.. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Enhanced budgeting and forecasting in Financials - General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Budgeting \u2014 validate all existing configurations still function correctly",
+        "Test AutoInvoice with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Financials - General Ledger",
+      "linked_finding": "Financials - General Ledger",
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Review Inventory Optimization Rules",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update the inventory optimization rules to ensure they are set correctly for your organization.",
+      "owner_role": "Supply Chain Manager",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-002"
+      ],
+      "linked_finding": "Supply Chain Management - Inventory",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Update Approval Management Engine Rules",
+      "priority": "Short-Term",
+      "category": "Configuration",
+      "description": "Review and update the approval management engine rules to ensure they are set correctly for your organization.",
+      "owner_role": "Supply Chain Manager",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ],
+      "linked_finding": "Supply Chain Management - Inventory",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Address High Impact: Supply Chain Management - Inventory",
+      "priority": "Immediate",
+      "category": "Testing",
+      "description": "High-severity finding in Supply Chain Management - Inventory: The release introduces new features for inventory optimization and automated replenishment, simplifying inventory management and improving supply chain efficiency.\n\nRequired changes:\n\u2022 Enhanced serialization\n\u2022 Automated replenishment",
+      "owner_role": "Oracle SCM Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Supply Chain Management - Inventory",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Address High Impact: Financials - General Ledger",
+      "priority": "Immediate",
+      "category": "Testing",
+      "description": "High-severity finding in Financials - General Ledger: The release includes enhancements to budgeting and forecasting capabilities, allowing for more detailed and accurate financial planning.\n\nRequired changes:\n\u2022 Enhanced budgeting and forecasting",
+      "owner_role": "Oracle Financials Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Financials - General Ledger",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Address High Impact: Procurement - Purchasing",
+      "priority": "Immediate",
+      "category": "Testing",
+      "description": "High-severity finding in Procurement - Purchasing: The release includes updates to purchasing processes, improving procurement efficiency and reducing costs.\n\nRequired changes:\n\u2022 Updated purchasing processes",
+      "owner_role": "Oracle Procurement Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Procurement - Purchasing",
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant enhancements to the Supply Chain Management (SCM) pillar, including improved inventory tracking and management capabilities. The release also includes updates to the Financials, Procurement, and Projects pillars. The overall risk of this release is High, due to the potential impact on existing business processes and integrations. The top 3 risk areas are inventory optimization, purchasing processes, and security features. Critical actions include reviewing and updating inventory optimization rules, approval management engine rules, and security configurations. The testing effort estimate is Medium to High, and the go/no-go recommendation is to proceed with caution and thorough testing."
+}

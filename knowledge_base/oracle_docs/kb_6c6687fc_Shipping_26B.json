@@ -1,0 +1,37 @@
+{
+  "kb_id": "6c6687fc-d038-4c1f-824e-3147bc88f3a4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:42:17.460363+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:42:17.460363+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Shipping",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famlo",
+    "guide_title": "Using Shipping",
+    "chapter_title": "Pick Waves",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famlo/pick-waves.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "famlo",
+    "fulfill a particular customer demand",
+    "fulfill backorders to reduce delay in shipment",
+    "optimize transportation",
+    "oracle_docs",
+    "scm",
+    "shipping"
+  ],
+  "content": "Oracle SCM \u2014 Shipping: Using Shipping. Chapter: Pick Waves. Sections: Fulfill a Particular Customer Demand, Optimize Transportation, Fulfill Backorders to Reduce Delay in Shipment. A pick wave is a batch of shipment lines that\nare pick released together based on certain business-related criteria. Examples of when you might want to use pick waves include: Fulfilling a particular customer\ndemand Optimizing transportation Fulfilling backorders to reduce delay\nin shipment Fulfill a Particular Customer Demand If your organization has customers who have\nspecific quality demands, then you can create a pick wave to perform\nextra quality checks or follow special procedures during shipping. Optimize Transportation You can process a batch of shipment lines\nthat are bound by common ship-to location, shipping method, and shipping\npriority in order to optimize transportation. If your organization\nhas several customers in one location, then your organization can\nchoose to collect all the shipment lines for those customers and ship\nthem together through a common carrier. For example, if an organization\nhas 10 customers in location B, then it can collect all shipment lines\nfor location B and create a pick wave to ship them together using\na common carrier, such as UPS truck service. Fulfill Backorders to Reduce Delay in Shipment If your organization chooses to fulfill backorders\nby putting them on a faster shipping schedule, then you can create\na pick wave for all the backordered lines and ship them using a faster\nshipping method, such as Air.",
+  "chapter_title": "Pick Waves",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famlo/pick-waves.html",
+  "guide_title": "Using Shipping",
+  "product": "Shipping",
+  "pillar": "SCM"
+}

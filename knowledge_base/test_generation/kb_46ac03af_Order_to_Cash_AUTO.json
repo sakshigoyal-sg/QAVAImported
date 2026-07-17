@@ -1,0 +1,927 @@
+{
+  "kb_id": "46ac03af-83ba-451f-9652-2968326df9a5",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T08:38:00.244622+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T08:38:00.244647+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order to Cash",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Order to Cash \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "l3_gap_closure",
+    "logistics",
+    "management",
+    "materials",
+    "order to cash"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure",
+    "module": "Order to Cash",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Materials Management and Logistics > Manage Inventory Operations > Define and Maintain Cost Groups"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Materials Management and Logistics > Manage Inventory Operations > Manage Supplier Managed Inventory to Customer"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Materials Management and Logistics > Manage Inventory Operations > Manage Inventory Transactions"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Materials Management and Logistics > Manage Inventory Operations > Review Inventory Balances"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Materials Management and Logistics > Manage Inventory Operations > Define ABC Classifications"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Materials Management and Logistics > Manage Inventory Operations > Perform Cycle Counting"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Materials Management and Logistics > Manage Inbound Materials Management > Perform Yard Management"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Materials Management and Logistics > Manage Inbound Materials Management > Communicate Receiving Messages and Updates with Trading Partners"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Materials Management and Logistics > Manage Inbound Materials Management > Manage and Disposition Inventory Returns"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create new Cost Group and verify persistence",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has role 'Inventory Management Super User' and is assigned to the appropriate inventory organization",
+        "Test data prepared: Cost Group Code = CG001, Cost Group Description = \"Test Cost Group\""
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Valid user credentials",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Cost Groups page",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inventory Operations > Cost Groups > Define Cost Groups",
+          "ui_element": "Define Cost Groups link",
+          "test_data": "",
+          "expected_result": "Define Cost Groups page is displayed with a list of existing cost groups"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new cost group",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inventory Operations > Cost Groups > Define Cost Groups",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "New Cost Group entry form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter cost group details",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inventory Operations > Cost Groups > Define Cost Groups",
+          "ui_element": "Cost Group field, Cost Group Description field",
+          "test_data": "Cost Group = CG001, Cost Group Description = \"Test Cost Group\"",
+          "expected_result": "Fields accept the entered values without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new cost group",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inventory Operations > Cost Groups > Define Cost Groups",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Success message 'Cost Group successfully created' appears and the form closes"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created cost group to verify it exists",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inventory Operations > Cost Groups > Define Cost Groups",
+          "ui_element": "Search field, Search button, Result grid",
+          "test_data": "Search criteria: Cost Group = CG001",
+          "expected_result": "The result grid displays the newly created cost group with correct description"
+        }
+      ],
+      "expected_final_outcome": "The new Cost Group CG001 is created, saved, and appears in the Cost Groups list with the correct description, confirming that the Define and Maintain Cost Groups process works as intended",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Materials Management and Logistics > Manage Inventory Operations > Define and Maintain Cost Groups",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Define and Maintain Cost Groups"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Supplier Managed Inventory to Customer - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Inventory Manager role and permission to access Supplier Managed Inventory",
+        "Supplier, Customer, Inventory Organization, and Inventory Item are already defined in the system",
+        "The Inventory Item is set as 'Inventory' and is active",
+        "Fusion environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: inventory_manager, Password: ******",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the required menu path",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inventory Operations > Supplier Managed Inventory > Create",
+          "ui_element": "Navigator search bar, 'Supplier Managed Inventory' link, 'Create' button",
+          "test_data": "",
+          "expected_result": "The 'Create Supplier Managed Inventory' page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter mandatory header information",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inventory Operations > Supplier Managed Inventory > Create",
+          "ui_element": "Supplier lookup field, Customer lookup field, Inventory Organization drop\u2011down, Business Unit drop\u2011down",
+          "test_data": "Supplier: ACME Supplies, Customer: Global Retail, Inventory Organization: Main Warehouse, Business Unit: Retail BU",
+          "expected_result": "Header fields are populated with the selected values and no validation errors appear"
+        },
+        {
+          "step_no": 4,
+          "action": "Add a new line for the inventory item",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inventory Operations > Supplier Managed Inventory > Create > Line Items tab",
+          "ui_element": "Add Row button, Item lookup field, Supply Type drop\u2011down, Effective Start Date field, Effective End Date field, Quantity field, Replenishment Method drop\u2011down",
+          "test_data": "Item: 1001-Widget, Supply Type: 'Direct', Effective Start Date: 2026-08-01, Effective End Date: 2027-07-31, Quantity: 500, Replenishment Method: 'Automatic'",
+          "expected_result": "Line is added with the entered details and passes all field validations"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the Supplier Managed Inventory record",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inventory Operations > Supplier Managed Inventory > Create",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "A confirmation message 'Supplier Managed Inventory created successfully' appears and the user is returned to the Supplier Managed Inventory search page"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the newly created record",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inventory Operations > Supplier Managed Inventory > Search",
+          "ui_element": "Search fields, Result grid",
+          "test_data": "Search by Supplier: ACME Supplies, Customer: Global Retail, Item: 1001-Widget",
+          "expected_result": "The record is found with Status = 'Active', Quantity = 500, and details match the data entered in steps 3\u20114"
+        }
+      ],
+      "expected_final_outcome": "Supplier Managed Inventory record is successfully created, appears as active in the search results, and inventory balances are updated to reflect the new SMI quantity.",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Materials Management and Logistics > Manage Inventory Operations > Manage Supplier Managed Inventory to Customer",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Supplier Managed Inventory to Customer"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Inventory Transaction - Receipt",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Inventory Manager' role assigned",
+        "Item 'ITEM001' exists and is active in the inventory catalog",
+        "Location 'LOC001' exists and is active",
+        "No pending inventory transactions for Item 'ITEM001' at Location 'LOC001'"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud using valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: inventory_user, Password: ******",
+          "expected_result": "User is authenticated and directed to the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Inventory Transactions",
+          "navigation_path": "Navigator > Inventory Management > Inventory Workbench > Manage Inventory Transactions",
+          "ui_element": "Navigator search box, Inventory Workbench link",
+          "test_data": "",
+          "expected_result": "Manage Inventory Transactions page is displayed with a list of existing transactions"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to initiate a new inventory transaction",
+          "navigation_path": "Navigator > Inventory Management > Inventory Workbench > Manage Inventory Transactions",
+          "ui_element": "'Create' button",
+          "test_data": "",
+          "expected_result": "Create Inventory Transaction form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the Transaction Type",
+          "navigation_path": "Create Inventory Transaction > General",
+          "ui_element": "Transaction Type dropdown",
+          "test_data": "Receipt",
+          "expected_result": "Transaction Type is set to Receipt"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter the Inventory Item",
+          "navigation_path": "Create Inventory Transaction > General",
+          "ui_element": "Item field (searchable)",
+          "test_data": "ITEM001",
+          "expected_result": "Item 'ITEM001' is resolved and its description appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter the Quantity to be received",
+          "navigation_path": "Create Inventory Transaction > General",
+          "ui_element": "Quantity field",
+          "test_data": "100",
+          "expected_result": "Quantity field accepts the value 100"
+        },
+        {
+          "step_no": 7,
+          "action": "Select the Destination Location",
+          "navigation_path": "Create Inventory Transaction > General",
+          "ui_element": "Location field (searchable)",
+          "test_data": "LOC001",
+          "expected_result": "Location 'LOC001' is selected"
+        },
+        {
+          "step_no": 8,
+          "action": "Submit the inventory transaction",
+          "navigation_path": "Create Inventory Transaction > General",
+          "ui_element": "'Submit' button",
+          "test_data": "",
+          "expected_result": "Transaction is saved; status changes to 'Completed' and the system updates inventory quantity"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the newly created transaction appears in the transaction list",
+          "navigation_path": "Navigator > Inventory Management > Inventory Workbench > Manage Inventory Transactions",
+          "ui_element": "Search field, transaction results table",
+          "test_data": "Filter by Item = ITEM001",
+          "expected_result": "New transaction is listed with Transaction Type = Receipt, Quantity = 100, Location = LOC001, and Status = Completed"
+        }
+      ],
+      "expected_final_outcome": "The receipt inventory transaction is created successfully, inventory quantity for Item 'ITEM001' at Location 'LOC001' is increased by 100, and the transaction appears in the list with a Completed status.",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Materials Management and Logistics > Manage Inventory Operations > Manage Inventory Transactions",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Inventory Transactions"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Review Inventory Balances for Specific Item",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the Inventory Manager role",
+        "Item XYZ123 exists in inventory with known quantity",
+        "User is logged out before test execution"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: inventory_manager, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Review Inventory Balances page",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inventory Operations > Review Inventory Balances",
+          "ui_element": "Review Inventory Balances link",
+          "test_data": "",
+          "expected_result": "Review Inventory Balances page is displayed with Search criteria panel"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter search criteria for the item",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inventory Operations > Review Inventory Balances",
+          "ui_element": "Item Number field, Organization field",
+          "test_data": "Item Number: XYZ123; Organization: US01",
+          "expected_result": "Search fields are populated with the provided values"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the Search button",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inventory Operations > Review Inventory Balances",
+          "ui_element": "Search button",
+          "test_data": "",
+          "expected_result": "The system processes the request and displays matching inventory balance rows"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify inventory balance details in the result grid",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inventory Operations > Review Inventory Balances",
+          "ui_element": "Result grid columns: Item Number, Organization, Quantity on Hand, Available Quantity, Unit of Measure",
+          "test_data": "",
+          "expected_result": "Row shows Item Number XYZ123, Organization US01, Quantity on Hand matches expected quantity (e.g., 150), Available Quantity reflects allocated quantity"
+        },
+        {
+          "step_no": 6,
+          "action": "Open the inventory balance detail view",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inventory Operations > Review Inventory Balances",
+          "ui_element": "Item Number hyperlink",
+          "test_data": "",
+          "expected_result": "Inventory Balance Detail page opens displaying transaction history, lot/serial information, and location balances"
+        }
+      ],
+      "expected_final_outcome": "The user can successfully retrieve and view accurate inventory balance information for the specified item and organization, confirming that the Review Inventory Balances functionality works as expected.",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Materials Management and Logistics > Manage Inventory Operations > Review Inventory Balances",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Review Inventory Balances"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create ABC Classification - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Inventory Manager role and access to Materials Management functional area",
+        "Login credentials for a valid Fusion Cloud user",
+        "At least one inventory organization is active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid_user / valid_password",
+          "expected_result": "User is authenticated and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Define ABC Classifications page",
+          "navigation_path": "Navigator > Materials Management > Inventory Management > Manage Inventory Operations > Define ABC Classifications",
+          "ui_element": "Navigation menu",
+          "test_data": "",
+          "expected_result": "Define ABC Classifications landing page is displayed with list of existing classifications"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new classification",
+          "navigation_path": "Navigator > Materials Management > Inventory Management > Manage Inventory Operations > Define ABC Classifications",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "Create ABC Classification dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter classification details",
+          "navigation_path": "Create ABC Classification dialog",
+          "ui_element": "Classification Name field, Description field, Classification Criteria radio buttons, Threshold fields",
+          "test_data": "Classification Name: Test_ABC_Class_01; Description: Automated test classification; Criteria: Annual usage value; A Threshold: >10000; B Threshold: 5000-10000; C Threshold: <5000",
+          "expected_result": "All entered values are accepted and no validation errors are shown"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new classification",
+          "navigation_path": "Create ABC Classification dialog",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Dialog closes and a confirmation toast 'ABC Classification saved successfully' appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created classification in the list",
+          "navigation_path": "Navigator > Materials Management > Inventory Management > Manage Inventory Operations > Define ABC Classifications",
+          "ui_element": "Search box",
+          "test_data": "Test_ABC_Class_01",
+          "expected_result": "The newly created classification appears in the result set with correct details"
+        },
+        {
+          "step_no": 7,
+          "action": "Open the classification record to verify persisted data",
+          "navigation_path": "Result row > Actions > View",
+          "ui_element": "View link",
+          "test_data": "",
+          "expected_result": "Classification details screen shows the same values entered in step 4"
+        }
+      ],
+      "expected_final_outcome": "ABC Classification 'Test_ABC_Class_01' is created, saved, and displayed correctly in the Define ABC Classifications list without errors",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Materials Management and Logistics > Manage Inventory Operations > Define ABC Classifications",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Define ABC Classifications"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Perform Cycle Counting for a Single Item",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Inventory Manager role",
+        "Cycle Count Schedule \"Annual Cycle Count 2026\" is active",
+        "Item \"SKU12345\" exists with On Hand Quantity > 0 in the selected organization",
+        "Organization \"US_Warehouse_01\" is set as the default inventory organization"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: inventory_manager, password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and search for \"Perform Cycle Count\"",
+          "navigation_path": "Home Page > Navigator",
+          "ui_element": "Navigator search box",
+          "test_data": "Search term: Perform Cycle Count",
+          "expected_result": "Result list displays \"Materials Management and Logistics > Inventory Management > Cycle Counting > Perform Cycle Count\""
+        },
+        {
+          "step_no": 3,
+          "action": "Click the link to navigate to the Perform Cycle Count page",
+          "navigation_path": "Navigator > Materials Management and Logistics > Inventory Management > Cycle Counting > Perform Cycle Count",
+          "ui_element": "Perform Cycle Count link",
+          "test_data": "",
+          "expected_result": "Perform Cycle Count workbench page loads with the list of active cycle count schedules"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the cycle count schedule \"Annual Cycle Count 2026\" and click \"Start Count\"",
+          "navigation_path": "Perform Cycle Count > Cycle Count Schedule List",
+          "ui_element": "Cycle Count Schedule grid row, Start Count button",
+          "test_data": "Schedule Name: Annual Cycle Count 2026",
+          "expected_result": "System opens the Count Entry page showing items assigned to the schedule"
+        },
+        {
+          "step_no": 5,
+          "action": "Locate item \"SKU12345\" in the count list and enter the physical quantity \"150\"",
+          "navigation_path": "Perform Cycle Count > Count Entry",
+          "ui_element": "Item grid row, Physical Quantity field",
+          "test_data": "Item: SKU12345, Physical Quantity: 150",
+          "expected_result": "Physical Quantity field accepts the value and displays it without error"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the \"Submit Count\" button to finalize the cycle count for the item",
+          "navigation_path": "Perform Cycle Count > Count Entry",
+          "ui_element": "Submit Count button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears; after confirming, the count is recorded and the status changes to \"Completed\" for the item"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify that the count status for \"SKU12345\" is \"Completed\" and that the inventory quantity is updated",
+          "navigation_path": "Navigator > Materials Management and Logistics > Inventory Management > Inventory Balances",
+          "ui_element": "Inventory Balances search page, Item search field",
+          "test_data": "Item: SKU12345, Organization: US_Warehouse_01",
+          "expected_result": "Item record shows Updated Quantity = 150 and Count Status = Completed"
+        }
+      ],
+      "expected_final_outcome": "Cycle count for item SKU12345 is successfully completed, inventory quantity is updated to the counted value, and no error messages are displayed",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Materials Management and Logistics > Manage Inventory Operations > Perform Cycle Counting",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Perform Cycle Counting"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Plan Inventory Replenishment for Single Item",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the Inventory Management role",
+        "Item ITEM001 is active in inventory with current on\u2011hand quantity of 200 units",
+        "Organization US_Warehouse is set up with a safety stock of 100 units"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Username: inventory_user, Password: ******",
+          "expected_result": "User lands on the Home page and the Navigator is visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Plan Inventory Replenishment work area",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment",
+          "ui_element": "Plan Inventory Replenishment link",
+          "test_data": "",
+          "expected_result": "Plan Inventory Replenishment work area opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the organization",
+          "navigation_path": "Plan Inventory Replenishment > Organization Selector",
+          "ui_element": "Organization dropdown",
+          "test_data": "US_Warehouse",
+          "expected_result": "Organization US_Warehouse is selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Search for the item",
+          "navigation_path": "Plan Inventory Replenishment > Item Search",
+          "ui_element": "Item search field",
+          "test_data": "Item: ITEM001",
+          "expected_result": "Item ITEM001 appears in the item list"
+        },
+        {
+          "step_no": 5,
+          "action": "Set the planning horizon",
+          "navigation_path": "Plan Inventory Replenishment > Planning Horizon",
+          "ui_element": "Planning Horizon field",
+          "test_data": "3 months",
+          "expected_result": "Planning horizon set to 3 months"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter safety stock and forecast quantity",
+          "navigation_path": "Plan Inventory Replenishment > Forecast Input",
+          "ui_element": "Safety Stock field, Forecast Quantity field",
+          "test_data": "Safety Stock: 100 units, Forecast Quantity: 500 units",
+          "expected_result": "Values entered and accepted"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Generate Replenishment Plan' button",
+          "navigation_path": "Plan Inventory Replenishment > Actions",
+          "ui_element": "'Generate Replenishment Plan' button",
+          "test_data": "",
+          "expected_result": "System runs the planning algorithm and displays the Replenishment Plan grid"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the suggested order quantity",
+          "navigation_path": "Plan Inventory Replenishment > Replenishment Plan Results",
+          "ui_element": "Suggested Order Quantity column",
+          "test_data": "",
+          "expected_result": "Suggested Order Quantity equals 400 units (Forecast 500 \u2013 On\u2011Hand 200 + Safety 100)"
+        },
+        {
+          "step_no": 9,
+          "action": "Save the replenishment plan",
+          "navigation_path": "Plan Inventory Replenishment > Actions",
+          "ui_element": "'Save' button",
+          "test_data": "",
+          "expected_result": "Plan is saved and status changes to 'Planned'"
+        },
+        {
+          "step_no": 10,
+          "action": "Log out of the application",
+          "navigation_path": "User Icon > Logout",
+          "ui_element": "Logout option",
+          "test_data": "",
+          "expected_result": "User is logged out and returned to the login page"
+        }
+      ],
+      "expected_final_outcome": "Replenishment plan is successfully generated, shows the correct suggested order quantity, and is saved without errors.",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Perform Yard Management for Inbound Shipment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Inbound Logistics Manager role assigned",
+        "Inbound shipment (e.g., SHIP12345) is created and scheduled in the system",
+        "Yard locations (e.g., Yard A) are configured in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field",
+          "test_data": "inbound_user",
+          "expected_result": "User successfully logs in and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Inbound Materials Management work area",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inbound Materials Management",
+          "ui_element": "Manage Inbound Materials Management menu item",
+          "test_data": "",
+          "expected_result": "Manage Inbound Materials Management landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Open Yard Management",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inbound Materials Management > Yard Management",
+          "ui_element": "Yard Management link",
+          "test_data": "",
+          "expected_result": "Yard Management work area opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Search for the inbound shipment",
+          "navigation_path": "Yard Management > Search",
+          "ui_element": "Shipment Number search field",
+          "test_data": "SHIP12345",
+          "expected_result": "Shipment SHIP12345 appears in the search results"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the shipment row and click 'Assign to Yard'",
+          "navigation_path": "Yard Management > Shipment Details",
+          "ui_element": "Assign to Yard button",
+          "test_data": "",
+          "expected_result": "Assign to Yard dialog box is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Choose a yard location",
+          "navigation_path": "Assign to Yard dialog",
+          "ui_element": "Yard dropdown list",
+          "test_data": "Yard A",
+          "expected_result": "Yard A is selected"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter the expected arrival time for the shipment",
+          "navigation_path": "Assign to Yard dialog",
+          "ui_element": "Expected Arrival Time field",
+          "test_data": "2026-07-20 08:00",
+          "expected_result": "Arrival time is entered"
+        },
+        {
+          "step_no": 8,
+          "action": "Confirm the yard assignment",
+          "navigation_path": "Assign to Yard dialog",
+          "ui_element": "Confirm button",
+          "test_data": "",
+          "expected_result": "Shipment status changes to 'Yard Assigned' and the assignment is saved"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the shipment appears in the yard schedule",
+          "navigation_path": "Yard Management > Yard Schedule",
+          "ui_element": "Yard Schedule grid",
+          "test_data": "",
+          "expected_result": "Shipment SHIP12345 is listed under Yard A with the correct expected arrival time"
+        }
+      ],
+      "expected_final_outcome": "Inbound shipment is successfully assigned to the selected yard and displayed in the yard schedule, confirming that the Perform Yard Management process works end\u2011to\u2011end.",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Materials Management and Logistics > Manage Inbound Materials Management > Perform Yard Management",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Perform Yard Management"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Communicate Receiving Message to Trading Partner for Inbound Shipment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Logistics Manager role and access to Materials Management and Logistics functions",
+        "Inbound shipment INB-12345 exists in 'Received' status in the system",
+        "Trading partner 'ABC Supplies Inc.' is configured with a valid AS2 communication protocol",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter username and password and click Sign In.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: OCM_User, password: ********",
+          "expected_result": "User successfully logged in and lands on the Home page."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate through the UI to the Communicate Receiving Messages page.",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inbound Materials Management > Communicate Receiving Messages and Updates with Trading Partners",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Communicate Receiving Messages page is displayed with Search and List sections."
+        },
+        {
+          "step_no": 3,
+          "action": "Enter the inbound shipment number and click Search.",
+          "navigation_path": "Communicate Receiving Messages > Search",
+          "ui_element": "Inbound Shipment Search field, Search button",
+          "test_data": "Inbound Shipment #: INB-12345",
+          "expected_result": "The inbound shipment INB-12345 appears in the results list."
+        },
+        {
+          "step_no": 4,
+          "action": "Select the checkbox next to the inbound shipment and click the 'Communicate' button.",
+          "navigation_path": "Communicate Receiving Messages > List of Shipments",
+          "ui_element": "Checkbox for shipment, Communicate button",
+          "test_data": "",
+          "expected_result": "Communicate dialog opens for the selected shipment."
+        },
+        {
+          "step_no": 5,
+          "action": "Select the trading partner and message type for the communication.",
+          "navigation_path": "Communicate Dialog",
+          "ui_element": "Trading Partner drop\u2011down, Message Type drop\u2011down",
+          "test_data": "Trading Partner: ABC Supplies Inc., Message Type: Advanced Shipping Notice",
+          "expected_result": "Trading partner and message type are set in the dialog."
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Send' button to transmit the message.",
+          "navigation_path": "Communicate Dialog",
+          "ui_element": "Send button",
+          "test_data": "",
+          "expected_result": "Success notification appears and the shipment status updates to 'Message Sent'."
+        },
+        {
+          "step_no": 7,
+          "action": "Open the Message Log tab and verify the sent message entry.",
+          "navigation_path": "Communicate Receiving Messages > Message Log",
+          "ui_element": "Message Log table",
+          "test_data": "",
+          "expected_result": "Log shows the AS2/EDI Advanced Shipping Notice with status 'Completed' and timestamp."
+        }
+      ],
+      "expected_final_outcome": "The receiving message is successfully communicated to the selected trading partner and the system reflects the sent status with a corresponding log entry.",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Materials Management and Logistics > Manage Inbound Materials Management > Communicate Receiving Messages and Updates with Trading Partners",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Communicate Receiving Messages and Updates with Trading Partners"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create, Receive, and Putaway Inventory Return",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Inventory Returns Manager role and is logged into Oracle Fusion Cloud",
+        "Item FG-1001 exists in the Item Master with sufficient on-hand quantity",
+        "Inventory locations WH1-LOC1 and WH1-LOC2 are active and assigned to the site",
+        "Purchase Order associated with the return has been approved"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username / Password fields, Sign In button",
+          "test_data": "Username: inventory_user, Password: *****",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage and Disposition Inventory Returns",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inbound Materials Management > Manage and Disposition Inventory Returns",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage and Disposition Inventory Returns landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the \"Create\" button",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inbound Materials Management > Manage and Disposition Inventory Returns",
+          "ui_element": "Create button (green plus icon)",
+          "test_data": "",
+          "expected_result": "New Inventory Return form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter basic return information",
+          "navigation_path": "Create Inventory Return page",
+          "ui_element": "Return Type dropdown, Return Reason field",
+          "test_data": "Return Type: Purchase Return, Return Reason: Defective goods",
+          "expected_result": "Return Type is set to Purchase Return and reason is recorded"
+        },
+        {
+          "step_no": 5,
+          "action": "Add a return line for the item",
+          "navigation_path": "Create Inventory Return page > Return Lines tab",
+          "ui_element": "Add Line button, Item field, Quantity field, UOM dropdown, Expected Return Date picker",
+          "test_data": "Item: FG-1001, Quantity: 10, UOM: EA, Expected Return Date: 2026-07-20",
+          "expected_result": "Return line is populated with the entered data and appears in the grid"
+        },
+        {
+          "step_no": 6,
+          "action": "Save the inventory return",
+          "navigation_path": "Create Inventory Return page",
+          "ui_element": "Save button (disk icon)",
+          "test_data": "",
+          "expected_result": "Inventory Return is saved and assigned a system-generated Return Number (e.g., IR-000123)"
+        },
+        {
+          "step_no": 7,
+          "action": "Submit the return for receiving",
+          "navigation_path": "Manage and Disposition Inventory Returns > Search tab > Locate IR-000123 > Actions menu",
+          "ui_element": "Submit for Receiving option",
+          "test_data": "",
+          "expected_result": "Return status changes to \"Pending Receipt\""
+        },
+        {
+          "step_no": 8,
+          "action": "Perform the receive transaction",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inbound Materials Management > Receive Inventory Returns",
+          "ui_element": "Receive button on the return record, Received Quantity field, Inventory Locator dropdown",
+          "test_data": "Received Quantity: 10, Inventory Locator: WH1-LOC1",
+          "expected_result": "Received quantity is recorded, inventory at WH1-LOC1 is increased by 10 EA, status changes to \"Received\""
+        },
+        {
+          "step_no": 9,
+          "action": "Disposition the received inventory to putaway location",
+          "navigation_path": "Navigator > Materials Management and Logistics > Manage Inbound Materials Management > Disposition Inventory Returns",
+          "ui_element": "Disposition button, Disposition Type dropdown, Target Location field",
+          "test_data": "Disposition Type: Putaway, Target Location: WH1-LOC2",
+          "expected_result": "Inventory is moved from WH1-LOC1 to WH1-LOC2, on\u2011hand quantity at WH1-LOC2 increases by 10 EA"
+        },
+        {
+          "step_no": 10,
+          "action": "Complete the disposition and verify final status",
+          "navigation_path": "Manage and Disposition Inventory Returns > Search tab > Locate IR-000123 > Actions menu",
+          "ui_element": "Complete Disposition option, Status field",
+          "test_data": "",
+          "expected_result": "Return status changes to \"Closed\" and no pending transactions remain"
+        }
+      ],
+      "expected_final_outcome": "The inventory return is successfully created, received, and putaway; inventory quantities are updated correctly at the source and target locations, and the return record is closed with status \"Closed\"",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Materials Management and Logistics > Manage Inbound Materials Management > Manage and Disposition Inventory Returns",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Manage and Disposition Inventory Returns"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

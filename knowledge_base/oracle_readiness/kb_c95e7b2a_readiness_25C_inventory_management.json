@@ -1,0 +1,388 @@
+{
+  "kb_id": "c95e7b2a",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:42:43.345022+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Inventory Management",
+    "area": "scm",
+    "feature_count": 61,
+    "module_count": 15
+  },
+  "summary": "Inventory Management 25C What's New: 61 features across 15 modules. 40 require opt-in/setup.",
+  "keywords": [
+    "Inventory Management",
+    "SCM",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Advanced Inventory Management",
+    "Collaboration Messaging Framework",
+    "Cost Management",
+    "E-Signatures and E-Records",
+    "Fiscal Document Capture"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Advanced Inventory Management",
+      "module": "Advanced Inventory Management",
+      "severity": "Low",
+      "severity_justification": "5 features, 5 require opt-in.",
+      "impact_description": "5 new features in Advanced Inventory Management.",
+      "affected_features": [
+        "Redwood: Assign Pick Slips, PAR Counts, Cycle Counts, Physical Counts, and Deliveries to a User",
+        "Redwood: Assign a Load Number to Group Shipments and Shipment Lines for Fulfillment",
+        "Redwood: Notify Users of Cross-Docking Opportunities",
+        "Redwood: Suggest a Put-Away Location for Goods",
+        "Redwood: Use License Plate Numbers to Perform Inventory Transactions"
+      ],
+      "key_changes": [
+        "Redwood: Assign Pick Slips, PAR Counts, Cycle Counts, Physical Counts, and Deliveries to a User",
+        "Redwood: Assign a Load Number to Group Shipments and Shipment Lines for Fulfillment",
+        "Redwood: Notify Users of Cross-Docking Opportunities",
+        "Redwood: Suggest a Put-Away Location for Goods",
+        "Redwood: Use License Plate Numbers to Perform Inventory Transactions"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Collaboration Messaging Framework",
+      "module": "Collaboration Messaging Framework",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Collaboration Messaging Framework.",
+      "affected_features": [
+        "AI Agent: B2B Message Processor",
+        "Selected Collaboration Messaging Framework Bug Fixes in This Update"
+      ],
+      "key_changes": [
+        "AI Agent: B2B Message Processor",
+        "Selected Collaboration Messaging Framework Bug Fixes in This Update"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Cost Management",
+      "module": "Cost Management",
+      "severity": "High",
+      "severity_justification": "10 features, 7 require opt-in.",
+      "impact_description": "10 new features in Cost Management.",
+      "affected_features": [
+        "AI Agent: Costing Setup Assistant",
+        "AI Agent: Costing Period Close Assistant",
+        "Account for Service Costs",
+        "Redwood: Review Period Close Summary Using Generative AI",
+        "Redwood: Scenario Events Timeline Using a New User Experience",
+        "Redwood: Troubleshoot Cost Processing Errors Using Generative AI",
+        "Redwood: View Distributions Summary by Reference Number",
+        "Account for Issuing and Consuming the Same Item in a Process Manufacturing Work Order",
+        "Account for Return of Budget-Controlled Transfer Orders from Expense Destination and Selected Inventory Destination Receipts",
+        "Account for Return of Project-Based Transfer Orders from Expense Destination and Selected Inventory Destination Receipts"
+      ],
+      "key_changes": [
+        "AI Agent: Costing Setup Assistant",
+        "AI Agent: Costing Period Close Assistant",
+        "Account for Service Costs",
+        "Redwood: Review Period Close Summary Using Generative AI",
+        "Redwood: Scenario Events Timeline Using a New User Experience",
+        "Redwood: Troubleshoot Cost Processing Errors Using Generative AI",
+        "Redwood: View Distributions Summary by Reference Number",
+        "Account for Issuing and Consuming the Same Item in a Process Manufacturing Work Order",
+        "Account for Return of Budget-Controlled Transfer Orders from Expense Destination and Selected Inventory Destination Receipts",
+        "Account for Return of Project-Based Transfer Orders from Expense Destination and Selected Inventory Destination Receipts"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 7
+    },
+    {
+      "module_name": "E-Signatures and E-Records",
+      "module": "E-Signatures and E-Records",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in E-Signatures and E-Records.",
+      "affected_features": [
+        "Redwood: Configure E-Signature Preferences"
+      ],
+      "key_changes": [
+        "Redwood: Configure E-Signature Preferences"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Fiscal Document Capture",
+      "module": "Fiscal Document Capture",
+      "severity": "High",
+      "severity_justification": "5 features, 1 require opt-in.",
+      "impact_description": "5 new features in Fiscal Document Capture.",
+      "affected_features": [
+        "Redwood: Perform Fiscal Document Capture from a New Home Experience",
+        "Use the New REST Service to Release Holds on Fiscal Documents",
+        "Use the New REST Service to Update Fiscal Document Status",
+        "Record Additional Fiscal Attributes in Compliance with the Latest Tax Regime",
+        "Record Fiscal Documents for Return Transfer Orders from Expense Destination and Selected Inventory Destination Receipts"
+      ],
+      "key_changes": [
+        "Redwood: Perform Fiscal Document Capture from a New Home Experience",
+        "Use the New REST Service to Release Holds on Fiscal Documents",
+        "Use the New REST Service to Update Fiscal Document Status",
+        "Record Additional Fiscal Attributes in Compliance with the Latest Tax Regime",
+        "Record Fiscal Documents for Return Transfer Orders from Expense Destination and Selected Inventory Destination Receipts"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Intrastat",
+      "module": "Intrastat",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Intrastat.",
+      "affected_features": [
+        "Redwood: View Intrastat Reporting Using a Redwood Page",
+        "Redwood: Set Up Intrastat Reporting Using Redwood Pages"
+      ],
+      "key_changes": [
+        "Redwood: View Intrastat Reporting Using a Redwood Page",
+        "Redwood: Set Up Intrastat Reporting Using Redwood Pages"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Inventory Management",
+      "module": "Inventory Management",
+      "severity": "Low",
+      "severity_justification": "11 features, 8 require opt-in.",
+      "impact_description": "11 new features in Inventory Management.",
+      "affected_features": [
+        "AI Agent: Outbound Compliance Advisor, Material Handling Advisor, Goods Delivery Advisor, and Item Shortages Analysis Advisor",
+        "Redwood: Manage Inventory Balance Messages Using a Spreadsheet",
+        "Redwood: Manage Notifications and Actions for Expiring Lots",
+        "Redwood: Navigate Directly to an Object from the Inventory Management Landing Page",
+        "Redwood: Review Cycle Count Interface Records Using a Spreadsheet",
+        "Redwood: Review Replenishment Requests Using a Spreadsheet",
+        "Redwood: Use Business Rules to Default Values in a Field",
+        "Redwood: Use Improved Filtering Capabilities to Search on the RFID Events Page",
+        "Redwood: Use Redwood Template for ERES Approval Notifications and Approve Using Deferred Mode",
+        "Redwood: Generate Reports on Demand"
+      ],
+      "key_changes": [
+        "AI Agent: Outbound Compliance Advisor, Material Handling Advisor, Goods Delivery Advisor, and Item Shortages Analysis Advisor",
+        "Redwood: Manage Inventory Balance Messages Using a Spreadsheet",
+        "Redwood: Manage Notifications and Actions for Expiring Lots",
+        "Redwood: Navigate Directly to an Object from the Inventory Management Landing Page",
+        "Redwood: Review Cycle Count Interface Records Using a Spreadsheet",
+        "Redwood: Review Replenishment Requests Using a Spreadsheet",
+        "Redwood: Use Business Rules to Default Values in a Field",
+        "Redwood: Use Improved Filtering Capabilities to Search on the RFID Events Page",
+        "Redwood: Use Redwood Template for ERES Approval Notifications and Approve Using Deferred Mode",
+        "Redwood: Generate Reports on Demand",
+        "View Descriptive Flexfields, Work Order Numbers, Transfer Order Numbers, and Unreplenished Pull Sequences and Kanban Cards in OTBI"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 8
+    },
+    {
+      "module_name": "Mobile Inventory",
+      "module": "Mobile Inventory",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Mobile Inventory.",
+      "affected_features": [
+        "Redwood: Use Additional Fields When Performing Transactions Using a Mobile Device",
+        "Redwood: Receive, Inspect, and Put Away Additional Order Types Using a Mobile Device"
+      ],
+      "key_changes": [
+        "Redwood: Use Additional Fields When Performing Transactions Using a Mobile Device",
+        "Redwood: Receive, Inspect, and Put Away Additional Order Types Using a Mobile Device"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Product Recall Management",
+      "module": "Product Recall Management",
+      "severity": "High",
+      "severity_justification": "4 features, 3 require opt-in.",
+      "impact_description": "4 new features in Product Recall Management.",
+      "affected_features": [
+        "Receive Recall Alerts From Oracle Content Curation Service in your Google Email Account",
+        "Use Descriptive Flexfields for Recall Notices",
+        "Use Redwood-Style FYI Notifications in Recall Management",
+        "Capture and Review Expansion Recalls"
+      ],
+      "key_changes": [
+        "Receive Recall Alerts From Oracle Content Curation Service in your Google Email Account",
+        "Use Descriptive Flexfields for Recall Notices",
+        "Use Redwood-Style FYI Notifications in Recall Management",
+        "Capture and Review Expansion Recalls"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Receipt Accounting",
+      "module": "Receipt Accounting",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Receipt Accounting.",
+      "affected_features": [
+        "Redwood: Perform Receipt Accounting from a New Home Experience"
+      ],
+      "key_changes": [
+        "Redwood: Perform Receipt Accounting from a New Home Experience"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Receiving",
+      "module": "Receiving",
+      "severity": "High",
+      "severity_justification": "4 features, 2 require opt-in.",
+      "impact_description": "4 new features in Receiving.",
+      "affected_features": [
+        "Redwood: Use Additional Receipt Delivery Capabilities",
+        "Redwood: Use Dock Logging to Record Carrier Packages",
+        "Return Budget-Controlled Transfer Orders from Expense Destination and Selected Inventory Destination Receipts",
+        "Return Project-Based Transfer Orders from Expense Destination and Selected Inventory Destination Receipts"
+      ],
+      "key_changes": [
+        "Redwood: Use Additional Receipt Delivery Capabilities",
+        "Redwood: Use Dock Logging to Record Carrier Packages",
+        "Return Budget-Controlled Transfer Orders from Expense Destination and Selected Inventory Destination Receipts",
+        "Return Project-Based Transfer Orders from Expense Destination and Selected Inventory Destination Receipts"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Shipping",
+      "module": "Shipping",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Shipping.",
+      "affected_features": [
+        "Automatically Ship Confirm Goods After Manual Pick Confirmation"
+      ],
+      "key_changes": [
+        "Automatically Ship Confirm Goods After Manual Pick Confirmation"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Streamline Configuration and Processing of B2B Messaging",
+      "module": "Streamline Configuration and Processing of B2B Messaging",
+      "severity": "Low",
+      "severity_justification": "5 features, 5 require opt-in.",
+      "impact_description": "5 new features in Streamline Configuration and Processing of B2B Messaging.",
+      "affected_features": [
+        "Redwood: Comply with French E-Reporting Requirements",
+        "Redwood: Define Default Connection and Message Routing Options for B2B Messages",
+        "Redwood: Eliminate Account and Site Specific Setup for E-Invoicing",
+        "Redwood: Eliminate Supplier Setup for Purchasing and Receiving",
+        "Redwood: Simplify Configuration and Processing for B2B Messaging"
+      ],
+      "key_changes": [
+        "Redwood: Comply with French E-Reporting Requirements",
+        "Redwood: Define Default Connection and Message Routing Options for B2B Messages",
+        "Redwood: Eliminate Account and Site Specific Setup for E-Invoicing",
+        "Redwood: Eliminate Supplier Setup for Purchasing and Receiving",
+        "Redwood: Simplify Configuration and Processing for B2B Messaging"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Supply Chain Financial Orchestration",
+      "module": "Supply Chain Financial Orchestration",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Supply Chain Financial Orchestration.",
+      "affected_features": [
+        "Redwood: Perform Supply Chain Financial Orchestration from a New Home Experience",
+        "Use the New Transfer Price REST Resource to Get Estimated Transfer Price for Shipment and Drop Ship Flows",
+        "Use Enhanced Financial Orchestration OTBI Subject Area to Report on External Trade Event Transactions"
+      ],
+      "key_changes": [
+        "Redwood: Perform Supply Chain Financial Orchestration from a New Home Experience",
+        "Use the New Transfer Price REST Resource to Get Estimated Transfer Price for Shipment and Drop Ship Flows",
+        "Use Enhanced Financial Orchestration OTBI Subject Area to Report on External Trade Event Transactions"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "5 features, 3 require opt-in.",
+      "impact_description": "5 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Notify Users About Supply Disruptions",
+        "Redwood: Include Item Details from Product Information Management When You Search",
+        "Use Direct Integrations Between Supply Chain Orchestration and Procurement",
+        "Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning",
+        "Redwood: Use Supply Chain Orchestration's Redesigned Landing Page"
+      ],
+      "key_changes": [
+        "Notify Users About Supply Disruptions",
+        "Redwood: Include Item Details from Product Information Management When You Search",
+        "Use Direct Integrations Between Supply Chain Orchestration and Procurement",
+        "Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning",
+        "Redwood: Use Supply Chain Orchestration's Redesigned Landing Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Advanced Inventory Management",
+    "Collaboration Messaging Framework",
+    "Cost Management",
+    "E-Signatures and E-Records",
+    "Fiscal Document Capture",
+    "Intrastat",
+    "Inventory Management",
+    "Mobile Inventory",
+    "Product Recall Management",
+    "Receipt Accounting",
+    "Receiving",
+    "Shipping",
+    "Streamline Configuration and Processing of B2B Messaging",
+    "Supply Chain Financial Orchestration",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Advanced Inventory Management changes and run regression tests.",
+    "Review Collaboration Messaging Framework changes and run regression tests.",
+    "Review Cost Management changes and run regression tests.",
+    "Review E-Signatures and E-Records changes and run regression tests.",
+    "Review Fiscal Document Capture changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Inventory Management 25C delivers 61 new features and enhancements across 15 functional areas. AI-driven features: 12. Features requiring opt-in or setup: 40.",
+  "ai_capabilities": [
+    "AI Agent: B2B Message Processor",
+    "AI Agent: Costing Setup Assistant",
+    "AI Agent: Costing Period Close Assistant",
+    "Redwood: Review Period Close Summary Using Generative AI",
+    "Redwood: Troubleshoot Cost Processing Errors Using Generative AI",
+    "AI Agent: Outbound Compliance Advisor, Material Handling Advisor, Goods Delivery Advisor, and Item Shortages Analysis Advisor",
+    "Receive Recall Alerts From Oracle Content Curation Service in your Google Email Account",
+    "Redwood: Perform Supply Chain Financial Orchestration from a New Home Experience",
+    "Redwood: Include Item Details from Product Information Management When You Search",
+    "Use Direct Integrations Between Supply Chain Orchestration and Procurement"
+  ]
+}

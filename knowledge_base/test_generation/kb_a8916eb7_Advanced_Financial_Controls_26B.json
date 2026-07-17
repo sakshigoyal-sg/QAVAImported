@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_a8916eb7_Advanced_Financial_Controls_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.601289",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.601289",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "Advanced Financial Controls",
+    "pillar": "Finance",
+    "oracle_release": "26B",
+    "process_name": "Advanced Financial Controls Core Workflows",
+    "source_filename": "kb_a8916eb7_Advanced_Financial_Controls_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "Advanced Financial Controls",
+    "pillar": "Finance"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Financial Control with Valid Data — Advanced Financial Controls",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Advanced Financial Controls access role",
+        "Required configuration for Financial Control is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Advanced Financial Controls",
+          "navigation_path": "Navigator > Financial Reporting Compliance > Advanced Financial Controls",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Advanced Financial Controls landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create Financial Control or equivalent action",
+          "navigation_path": "Navigator > Financial Reporting Compliance > Advanced Financial Controls > Create Financial Control",
+          "ui_element": "Create Financial Control button / Add icon",
+          "test_data": "",
+          "expected_result": "Create Financial Control form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including Risk Category and save",
+          "navigation_path": "Navigator > Financial Reporting Compliance > Advanced Financial Controls > Create Financial Control",
+          "ui_element": "Risk Category field, required fields, Save button",
+          "test_data": "Control Name: FC_DUPLICATE_INVOICE_001, Risk Category: Fraud, Business Object: Payables Invoice, Status: Active",
+          "expected_result": "Financial Control is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm Financial Control and verify success status",
+          "navigation_path": "Navigator > Financial Reporting Compliance > Advanced Financial Controls",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "Financial Control status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "Financial Control is successfully created and submitted in Advanced Financial Controls. Status reflects successful processing and record is visible in the Advanced Financial Controls list view."
+    },
+    {
+      "tc_name": "Submit Financial Control Without Required Risk Category — Advanced Financial Controls",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has Advanced Financial Controls access role",
+        "Advanced Financial Controls is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Advanced Financial Controls",
+          "navigation_path": "Navigator > Financial Reporting Compliance > Advanced Financial Controls",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Advanced Financial Controls landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Financial Control form",
+          "navigation_path": "Navigator > Financial Reporting Compliance > Advanced Financial Controls > Create Financial Control",
+          "ui_element": "Create Financial Control button",
+          "test_data": "",
+          "expected_result": "Create Financial Control form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave Risk Category field blank and attempt to save",
+          "navigation_path": "Navigator > Financial Reporting Compliance > Advanced Financial Controls > Create Financial Control",
+          "ui_element": "Risk Category field (left empty), Save button",
+          "test_data": "Risk Category: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > Financial Reporting Compliance > Advanced Financial Controls > Create Financial Control",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'Risk Category is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of Financial Control without the required Risk Category. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Monitor Financial Control with Maximum Transaction Volume (10,000 Transactions) — Advanced Financial Controls",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has Advanced Financial Controls access role",
+        "Advanced Financial Controls is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Advanced Financial Controls",
+          "navigation_path": "Navigator > Financial Reporting Compliance > Advanced Financial Controls",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Advanced Financial Controls landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Financial Control form",
+          "navigation_path": "Navigator > Financial Reporting Compliance > Advanced Financial Controls > Create Financial Control",
+          "ui_element": "Create Financial Control button",
+          "test_data": "",
+          "expected_result": "Create Financial Control form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > Financial Reporting Compliance > Advanced Financial Controls > Create Financial Control",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "Control Name: FC_HIGH_VOLUME, Monitoring Scope: 10000 transactions, Date Range: 1 year",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > Financial Reporting Compliance > Advanced Financial Controls > Create Financial Control",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Financial Control gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}

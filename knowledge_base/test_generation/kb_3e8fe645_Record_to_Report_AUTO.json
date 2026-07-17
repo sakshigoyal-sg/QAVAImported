@@ -1,0 +1,170 @@
+{
+  "kb_id": "3e8fe645-7547-40bf-933c-65fc4119828f",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:42:59.701082+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:42:59.701109+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Record to Report",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Record to Report \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Record to Report \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "capture",
+    "control",
+    "direct",
+    "financial",
+    "indirect",
+    "l3_gap_closure",
+    "manage",
+    "record to report",
+    "transactions"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Record to Report \u2014 Coverage Gap Closure",
+    "module": "Record to Report",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Financial Control > Capture Transactions > Record and Edit Standard Journal Entries"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Financial Control > Capture Transactions > Record Allocations and Periodic Entries"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Financial Control > Manage Direct Taxes > Update Return to Accrual Amounts"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Financial Control > Manage Direct Taxes > Book to Tax Adjustments"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Financial Control > Manage Direct Taxes > Calculate Deferred Tax"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Financial Control > Manage Direct Taxes > Manage Consolidated Tax Provision"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Financial Control > Manage Direct Taxes > Manage CBCR Filings (Country by Country)"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Financial Control > Manage Direct Taxes > Calculate and Manage Pillar 2 Filings"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Financial Control > Manage Direct Taxes > Manage Tax Filing"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Financial Control > Manage Indirect Taxes > Manage External Taxable Transactions"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit CBCR Filing for FY2025",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Tax Manager role with duty: Manage Direct Taxes",
+        "Country By Country Reporting (CBCR) configuration is active for the legal entity",
+        "Fiscal year 2025 is open",
+        "Required tax codes and jurisdictions are defined"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: tax_manager_user, password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage CBCR Filings page",
+          "navigation_path": "Navigator > Tax Management > Direct Taxes > Manage CBCR Filings",
+          "ui_element": "Manage CBCR Filings link",
+          "test_data": "",
+          "expected_result": "Manage CBCR Filings landing page is displayed with a list of existing filings"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new CBCR filing",
+          "navigation_path": "Navigator > Tax Management > Direct Taxes > Manage CBCR Filings",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "The 'Create CBCR Filing' form is opened"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter mandatory filing details and save",
+          "navigation_path": "Navigator > Tax Management > Direct Taxes > Manage CBCR Filings > Create CBCR Filing",
+          "ui_element": "Fiscal Year dropdown, Reporting Period field, Jurisdiction dropdown, Filing Name field, Save button",
+          "test_data": "Fiscal Year: 2025, Reporting Period: Q4, Jurisdiction: United States, Filing Name: CBCR_Q4_2025_US",
+          "expected_result": "The filing record is saved and appears in the list with status 'Draft'"
+        },
+        {
+          "step_no": 5,
+          "action": "Upload supporting documentation",
+          "navigation_path": "Navigator > Tax Management > Direct Taxes > Manage CBCR Filings > CBCR Filing Details",
+          "ui_element": "Attachments tab, 'Add File' button, File chooser",
+          "test_data": "File: CBCR_Q4_2025_US_Support.pdf (size < 5 MB)",
+          "expected_result": "The attachment is uploaded and listed under the Attachments section"
+        },
+        {
+          "step_no": 6,
+          "action": "Submit the CBCR filing for approval",
+          "navigation_path": "Navigator > Tax Management > Direct Taxes > Manage CBCR Filings > CBCR Filing Details",
+          "ui_element": "Submit button, Confirmation dialog 'Yes'",
+          "test_data": "",
+          "expected_result": "The filing status changes from 'Draft' to 'Submitted' and a confirmation message 'CBCR filing submitted successfully' is displayed"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the filing appears in the list with correct status",
+          "navigation_path": "Navigator > Tax Management > Direct Taxes > Manage CBCR Filings",
+          "ui_element": "Filings list grid",
+          "test_data": "",
+          "expected_result": "The newly created filing 'CBCR_Q4_2025_US' is listed with Status = 'Submitted' and Reporting Period = Q4 2025"
+        }
+      ],
+      "expected_final_outcome": "CBCR filing for FY2025 Q4 United States is created, attachment is uploaded, and the filing is successfully submitted with status 'Submitted' displayed in the Manage CBCR Filings list.",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Financial Control > Manage Direct Taxes > Manage CBCR Filings (Country by Country)",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Direct Taxes > Manage CBCR Filings (Country by Country)"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

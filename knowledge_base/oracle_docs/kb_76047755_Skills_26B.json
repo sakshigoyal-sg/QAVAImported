@@ -1,0 +1,37 @@
+{
+  "kb_id": "76047755-4e98-42b5-94e0-d2e368d3f773",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:48:24.095367+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:48:24.095367+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Skills",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faudy",
+    "guide_title": "Using Dynamic Skills",
+    "chapter_title": "Pathways to Enhanced Dynamic Skills",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faudy/pathways-to-next-gen-dynamic-skills.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faudy",
+    "hcm",
+    "oracle_docs",
+    "pathway 1",
+    "pathway 2",
+    "pathway 3",
+    "skills"
+  ],
+  "content": "Oracle HCM \u2014 Skills: Using Dynamic Skills. Chapter: Pathways to Enhanced Dynamic Skills. Sections: Pathway 1, Pathway 2, Pathway 3, Pathway 4, Pathway 5. There are different pathways to upgrade to Enhanced Dynamic Skills, depending on your current Talent Profile Type configuration. Review the considerations below to pick the one that\u2019s relevant for your configuration. Pathway 1 You don't have any skills content section. Run the Prepare Application for Skills Enrichment job. This will bootstrap the setup and configuration of your new Skills Center application. Pathway 2 You've only one skills content section that neither the Talent Profile nor the Skills Center are subscribed to. Below are some further considerations: Do you want to choose this content section as the Skills Center? Do you want to apply security to your existing content section? ** Steps to get you started No Yes or No Run the Prepare Application for Skills Enrichment job. This will bootstrap the setup and configuration of your new Skills Center application. Yes Yes You can't use the current content section for Dynamic Skills, you however, you can run the Prepare Application for Skills Enrichment job to bootstrap the setup and configuration of your new Skills Center application. Yes No Add Skills Center as a subscriber on this content section. Then, run the Prepare Application for Skills Enrichment job. This will bootstrap the setup and configuration of your new Skills Center application. ** The Skills Center content section is considered public and doesn't honor content section security. Pathway 3 You've one or more skills content sections and Skills Center is subscribed to one of them. Run Prepare Application for Skills Enrichment to upgrade your skills framework and any transactions in the Skills Center-subscribed content section. Pathway 4 You've one or more skills content sections and the content section you want to choose as the Skills Center content section is subscribed to by Talent Profile. Below are some further considerations. Retain data in section to use with Dynamic Skills? Is Recruiting, Learning, or Journeys subscribed to the content section? Do you want to apply security to your existing content section? ** Steps to get you started No Yes or No Yes or No Run the Prepare Application for Skills Enrichment job. This will bootstrap the setup and configuration of your new Skills Center application. Yes Yes or No Yes This setup isn't yet eligible for Dynamic Skills. Yes No No This setup isn't yet eligible for Dynamic Skills. Yes Yes No This setup isn't yet eligible for Dynamic Skills. Pathway 5 You've one or more skills content sections and the content section you want to choose as the Skills Center content section isn\u2019t subscribed to by Talent Profile. See Pathway 2.",
+  "chapter_title": "Pathways to Enhanced Dynamic Skills",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faudy/pathways-to-next-gen-dynamic-skills.html",
+  "guide_title": "Using Dynamic Skills",
+  "product": "Skills",
+  "pillar": "HCM"
+}

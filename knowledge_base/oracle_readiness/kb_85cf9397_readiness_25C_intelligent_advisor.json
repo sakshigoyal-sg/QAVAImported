@@ -1,0 +1,84 @@
+{
+  "kb_id": "85cf9397",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:47:01.999863+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Intelligent Advisor",
+    "area": "service",
+    "feature_count": 8,
+    "module_count": 2
+  },
+  "summary": "Intelligent Advisor 25C What's New: 8 features across 2 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Intelligent Advisor",
+    "CX",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Intelligent Advisor"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Intelligent Advisor",
+      "module": "Intelligent Advisor",
+      "severity": "Low",
+      "severity_justification": "7 features, 0 require opt-in.",
+      "impact_description": "7 new features in Intelligent Advisor.",
+      "affected_features": [
+        "Arabic Hub User Interface",
+        "Custom Properties in Transcripts",
+        "Deter Inclusion Overwrite",
+        "Namespaces for Projects and Deployments",
+        "Reference Inputs in Decision Service Contracts",
+        "Review Test Suites and Test Run Results",
+        "Tasks List in Web Projects"
+      ],
+      "key_changes": [
+        "Arabic Hub User Interface",
+        "Custom Properties in Transcripts",
+        "Deter Inclusion Overwrite",
+        "Namespaces for Projects and Deployments",
+        "Reference Inputs in Decision Service Contracts",
+        "Review Test Suites and Test Run Results",
+        "Tasks List in Web Projects"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Intelligent Advisor"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Intelligent Advisor changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Intelligent Advisor 25C delivers 8 new features and enhancements across 2 functional areas. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": []
+}

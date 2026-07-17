@@ -1,0 +1,192 @@
+{
+  "kb_id": "16d97b76-d5e9-4c5c-8775-44f5bb946a18",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:48:05.735696+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:48:05.735737+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "benefits",
+    "hire to retire",
+    "l3_gap_closure",
+    "lifecycle",
+    "manage",
+    "rewards",
+    "wellness"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage Dependent Certification with Suspension"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage Participant Enrollment Certification (EOI)"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Drop Dependent with Certification"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage DOR Approval"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Wellness Competitions"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Corporate Wellness Goals"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Personal Wellness Goals"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Rewards Lifecycle > Manage Benefits Administration > Manage Court Orders"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Rewards Lifecycle > Manage Benefits Administration > Manage Benefits Plans, Programs, and Events"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Rewards Lifecycle > Manage Benefits Administration > Adding/Removing Life Events (Admin)"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Benefits Plan with Program and Event",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "HR Manager user with role 'Benefits Administrator' provisioned",
+        "User has access to Oracle Fusion Cloud HCM and Rewards modules",
+        "Authentication credentials (username/password) are available",
+        "No existing benefits plan with the same name 'Test Plan 2026'"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: HR_Manager_User, Password: ********",
+          "expected_result": "Login successful and Home page displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Benefits Plans",
+          "navigation_path": "Navigator > Benefits > Benefits Administration > Manage Benefits Plans",
+          "ui_element": "Manage Benefits Plans link",
+          "test_data": "",
+          "expected_result": "Manage Benefits Plans page is displayed with list of existing plans"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to start a new benefits plan",
+          "navigation_path": "Navigator > Benefits > Benefits Administration > Manage Benefits Plans",
+          "ui_element": "Create button (plus icon) on the toolbar",
+          "test_data": "",
+          "expected_result": "Create Benefits Plan dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter plan details and save",
+          "navigation_path": "Create Benefits Plan dialog",
+          "ui_element": "Plan Name field, Description field, Plan Type dropdown, Effective Date calendar",
+          "test_data": "Plan Name: Test Plan 2026; Description: Automated test plan for 2026; Plan Type: Health; Effective Date: 01-Jan-2026",
+          "expected_result": "Plan is saved and appears in the plan list with status 'Active'"
+        },
+        {
+          "step_no": 5,
+          "action": "Open the newly created plan to add a program",
+          "navigation_path": "Manage Benefits Plans page > Plan row for 'Test Plan 2026'",
+          "ui_element": "Plan name link",
+          "test_data": "",
+          "expected_result": "Plan detail page opens showing tabs: Overview, Programs, Events"
+        },
+        {
+          "step_no": 6,
+          "action": "Navigate to Programs tab and click Add Program",
+          "navigation_path": "Plan Detail page > Programs tab",
+          "ui_element": "Programs tab, Add Program button",
+          "test_data": "",
+          "expected_result": "Add Program dialog appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter program details and save",
+          "navigation_path": "Add Program dialog",
+          "ui_element": "Program Name field, Description field, Eligibility Criteria dropdown",
+          "test_data": "Program Name: Health Insurance Program; Description: Core health coverage; Eligibility Criteria: All active employees",
+          "expected_result": "Program is added and listed under Programs tab"
+        },
+        {
+          "step_no": 8,
+          "action": "Within the newly added program, navigate to Events tab and click Add Event",
+          "navigation_path": "Plan Detail page > Programs tab > Health Insurance Program > Events sub\u2011tab",
+          "ui_element": "Events sub\u2011tab, Add Event button",
+          "test_data": "",
+          "expected_result": "Add Event dialog opens"
+        },
+        {
+          "step_no": 9,
+          "action": "Enter event details and save",
+          "navigation_path": "Add Event dialog",
+          "ui_element": "Event Name field, Start Date calendar, End Date calendar, Event Type dropdown",
+          "test_data": "Event Name: Open Enrollment 2026; Start Date: 01-Feb-2026; End Date: 28-Feb-2026; Event Type: Enrollment",
+          "expected_result": "Event is created and displayed under Events tab with correct dates"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify that the Benefits Plan, Program, and Event are correctly linked and visible",
+          "navigation_path": "Navigator > Benefits > Benefits Administration > Manage Benefits Plans",
+          "ui_element": "Plan list, Program and Event columns",
+          "test_data": "",
+          "expected_result": "Plan 'Test Plan 2026' shows one program 'Health Insurance Program' and within it one event 'Open Enrollment 2026' with the specified dates"
+        }
+      ],
+      "expected_final_outcome": "Benefits Plan 'Test Plan 2026' is successfully created with an associated Health Insurance Program and an Open Enrollment 2026 event, all visible and correctly linked in the Manage Benefits Plans UI",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Rewards Lifecycle > Manage Benefits Administration > Manage Benefits Plans, Programs, and Events",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Benefits Plans, Programs, and Events"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

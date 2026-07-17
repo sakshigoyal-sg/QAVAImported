@@ -1,0 +1,36 @@
+{
+  "kb_id": "c497166b-3946-44a8-9e20-cfa94fab3be7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:46.948556+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:46.948556+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faivc",
+    "guide_title": "Implementing Supply Chain Planning",
+    "chapter_title": "Supply Chain Planning Configuration Tasks",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/supply-chain-planning-configuration-tasks.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faivc",
+    "oracle_docs",
+    "scm",
+    "supply chain planning",
+    "the tasks included in the task list",
+    "work areas to use to access the tasks"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Planning: Implementing Supply Chain Planning. Chapter: Supply Chain Planning Configuration Tasks. Sections: The Tasks Included in the Task List, Work Areas to Use to Access the Tasks. The Define Supply Chain Planning Configuration task list is part of the Supply Chain Planning offering. If you have navigated to the Setup: Supply Chain Planning page from the Supply Chain Planning offering in the Setup and Maintenance work area, the Supply Chain Planning Configuration functional area corresponds to the Define Supply Chain Planning Configuration task list. The task list, or functional area, contains six tasks, two of which are required to set up the Planning Central, Supply Planning, Demand Management, and Sales and Operations Planning work areas. This topic explains the following: The tasks included in the task\nlist, or functional area, and which tasks are required. The work areas you can use to access\nthe tasks. The Tasks Included in the Task List The following table specifies which tasks are included\nin the Define Supply Chain Planning Configuration task list or Supply\nChain Planning Configuration functional area. The table also specifies\nwhich tasks are required. Task Required or Optional Comments Manage Trading Community Source Systems Optional The Oracle Fusion source system is predefined. You\nmust create a trading community model if the source system version\nis External Manage Planning Source Systems Optional The Oracle Fusion source system is predefined. You must add a source system if you plan to perform\nsupply chain planning for external source systems. Manage Planning Profile Options Optional You can use the predefined values for all of the\nprofile options. To use the Order Promising work area, there is one\nprofile option you must define: the Order Promising Sourcing Assignment\nSet. Collect Planning Data Required Planning Central, Supply Planning, Demand Management,\nand Sales and Operations Planning work areas use data collected into\nthe planing data repository. You must collect planning data to use any of these\nproducts. Load Planning Data from Files Optional If you are not using the Oracle source system to\ncollect data, you can load data from CSV files for usage by Supply\nChain Planning work areas. For example, if you are using external data for Order\nPromising work area, you must load data from these external source\nsystems. Configure Planning Analytics Required A minimum set of steps must be completed for this\ntask for plans to run successfully. Collect calendars from the Oracle Fusion source. Add the following to the default Dimension catalog: At least one calendar to the Time\nhierarchy. At least one product catalog to\nthe Product Hierarchy, if the default Planning Catalog is not collected. Default hierarchies can be used for the other dimensions. Work Areas to Use to Access the Tasks You can access the tasks included in the Define Supply\nChain Planning Configuration task list from the following work areas: Setup and Maintenance: Use the Supply Chain Planning offering on the Setup and Maintenance work area. For more details regarding using the Setup and Maintenance work area to perform setup tasks, see the Oracle ",
+  "chapter_title": "Supply Chain Planning Configuration Tasks",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/supply-chain-planning-configuration-tasks.html",
+  "guide_title": "Implementing Supply Chain Planning",
+  "product": "Supply Chain Planning",
+  "pillar": "SCM"
+}

@@ -1,0 +1,2280 @@
+{
+  "[25C] Oracle Me Employee Experience — Feature": {
+    "tc_name": "[25C] Oracle Me Employee Experience — Feature",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Feature details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[25C] Oracle Me Employee Experience — HCM Communicate is Renamed to Oracle Communicate": {
+    "tc_name": "[25C] Oracle Me Employee Experience — HCM Communicate is Renamed to Oracle Communicate",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for HCM Communicate is Renamed to Oracle Communicate are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the HCM Communicate is Renamed to Oracle Communicate settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The HCM Communicate is Renamed to Oracle Communicate configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all HCM Communicate is Renamed to Oracle Communicate details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; HCM Communicate is Renamed to Oracle Communicate is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'HCM Communicate is Renamed to Oracle Communicate' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[25C] Oracle Me Employee Experience — Name Change for Grow Notifications Scheduled Process": {
+    "tc_name": "[25C] Oracle Me Employee Experience — Name Change for Grow Notifications Scheduled Process",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Name Change for Grow Notifications Scheduled Process are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Name Change for Grow Notifications Scheduled Process field with the new value: Test Record 26B",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Name Change for Grow Notifications Scheduled Process is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Name Change for Grow Notifications Scheduled Process' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[25C] Oracle Me Employee Experience — New Subject Area - Celebration Real Time": {
+    "tc_name": "[25C] Oracle Me Employee Experience — New Subject Area - Celebration Real Time",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for New Subject Area - Celebration Real Time are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the New Subject Area - Celebration Real Time settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The New Subject Area - Celebration Real Time configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all New Subject Area - Celebration Real Time details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; New Subject Area - Celebration Real Time is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'New Subject Area - Celebration Real Time' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[25C] Oracle Me Employee Experience — Nomination Awards": {
+    "tc_name": "[25C] Oracle Me Employee Experience — Nomination Awards",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Nomination Awards are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Nomination Awards settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Nomination Awards configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Nomination Awards details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; Nomination Awards is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Nomination Awards' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[25C] Oracle Me Employee Experience — Reporting Name for Program Grouping": {
+    "tc_name": "[25C] Oracle Me Employee Experience — Reporting Name for Program Grouping",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Reporting Name for Program Grouping are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to Reporting Name for Program Grouping",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Reporting Name for Program Grouping data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Reporting Name for Program Grouping' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[25D] Oracle Me Employee Experience — Access Communications and Events in the Hub": {
+    "tc_name": "[25D] Oracle Me Employee Experience — Access Communications and Events in the Hub",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Access Communications and Events in the Hub are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Access Communications and Events in the Hub settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Access Communications and Events in the Hub configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Access Communications and Events in the Hub details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; Access Communications and Events in the Hub is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Access Communications and Events in the Hub' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[25D] Oracle Me Employee Experience — Alerts to Notify a Manager When an Employee Self Rates on a Skill": {
+    "tc_name": "[25D] Oracle Me Employee Experience — Alerts to Notify a Manager When an Employee Self Rates on a Skill",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Alerts to Notify a Manager When an Employee Self Rates on a Skill are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Alerts to Notify a Manager When an Employee Self Rates on a Skill settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Alerts to Notify a Manager When an Employee Self Rates on a Skill configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Alerts to Notify a Manager When an Employee Self Rates on a Skill details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; Alerts to Notify a Manager When an Employee Self Rates on a Skill is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Alerts to Notify a Manager When an Employee Self Rates on a Skill' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[25D] Oracle Me Employee Experience — Display Description, Business Driver, Business Capability, and Domain on the Rating Guidance and Skill Details Page": {
+    "tc_name": "[25D] Oracle Me Employee Experience — Display Description, Business Driver, Business Capability, and Domain on the Rating Guidance and Skill Details Page",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Display Description, Business Driver, Business Capability, and Domain on the Rating Guidance and Skill Details Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Display Description, Business Driver, Business Capability, and Domain on the Rating Guidance and Skill Details Page",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Display Description, Business Driver, Business Capability, and Domain on the Rating Guidance and Skill Details Page information is complete and accurate",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All Display Description, Business Driver, Business Capability, and Domain on the Rating Guidance and Skill Details Page data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Display Description, Business Driver, Business Capability, and Domain on the Rating Guidance and Skill Details Page' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[25D] Oracle Me Employee Experience — Enhance Audience Selection with Profile Option": {
+    "tc_name": "[25D] Oracle Me Employee Experience — Enhance Audience Selection with Profile Option",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhance Audience Selection with Profile Option are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhance Audience Selection with Profile Option settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Enhance Audience Selection with Profile Option configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhance Audience Selection with Profile Option details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; Enhance Audience Selection with Profile Option is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhance Audience Selection with Profile Option' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[25D] Oracle Me Employee Experience — Generative AI Message Assistance for Awards": {
+    "tc_name": "[25D] Oracle Me Employee Experience — Generative AI Message Assistance for Awards",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Generative AI Message Assistance for Awards are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Generative AI Message Assistance for Awards",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Generative AI Message Assistance for Awards process/flow",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Generative AI Message Assistance for Awards process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Oracle Me Employee Experience > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Generative AI Message Assistance for Awards output and downstream data",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Generative AI Message Assistance for Awards has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Generative AI Message Assistance for Awards' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[25D] Oracle Me Employee Experience — HCM Search in Celebrate Work Area": {
+    "tc_name": "[25D] Oracle Me Employee Experience — HCM Search in Celebrate Work Area",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for HCM Search in Celebrate Work Area are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to HCM Search in Celebrate Work Area",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the HCM Search in Celebrate Work Area information is complete and accurate",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All HCM Search in Celebrate Work Area data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'HCM Search in Celebrate Work Area' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[25D] Oracle Me Employee Experience — HDL Support for Award Creation and Management": {
+    "tc_name": "[25D] Oracle Me Employee Experience — HDL Support for Award Creation and Management",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for HDL Support for Award Creation and Management are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the HDL Support for Award Creation and Management settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The HDL Support for Award Creation and Management configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all HDL Support for Award Creation and Management details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; HDL Support for Award Creation and Management is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'HDL Support for Award Creation and Management' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[25D] Oracle Me Employee Experience — New HTML Editor for Oracle Communicate": {
+    "tc_name": "[25D] Oracle Me Employee Experience — New HTML Editor for Oracle Communicate",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for New HTML Editor for Oracle Communicate are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the New HTML Editor for Oracle Communicate settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The New HTML Editor for Oracle Communicate configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all New HTML Editor for Oracle Communicate details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; New HTML Editor for Oracle Communicate is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'New HTML Editor for Oracle Communicate' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[25D] Oracle Me Employee Experience — Questionnaire Integration for Nomination-Based Awards": {
+    "tc_name": "[25D] Oracle Me Employee Experience — Questionnaire Integration for Nomination-Based Awards",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Questionnaire Integration for Nomination-Based Awards are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Questionnaire Integration for Nomination-Based Awards test",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Questionnaire Integration for Nomination-Based Awards action",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Questionnaire Integration for Nomination-Based Awards process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Questionnaire Integration for Nomination-Based Awards result in the system",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "System reflects the Questionnaire Integration for Nomination-Based Awards changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Questionnaire Integration for Nomination-Based Awards' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[25D] Oracle Me Employee Experience — Redwood Experience: Create, Manage, and Register for Employee Events": {
+    "tc_name": "[25D] Oracle Me Employee Experience — Redwood Experience: Create, Manage, and Register for Employee Events",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Experience: Create, Manage, and Register for Employee Events are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood Experience: Create, Manage, and Register for Employee Events settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Redwood Experience: Create, Manage, and Register for Employee Events configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood Experience: Create, Manage, and Register for Employee Events details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; Redwood Experience: Create, Manage, and Register for Employee Events is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Experience: Create, Manage, and Register for Employee Events' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[25D] Oracle Me Employee Experience — Show Learning Resources for Uncurated Skills on Skill Tabs": {
+    "tc_name": "[25D] Oracle Me Employee Experience — Show Learning Resources for Uncurated Skills on Skill Tabs",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Show Learning Resources for Uncurated Skills on Skill Tabs are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Show Learning Resources for Uncurated Skills on Skill Tabs settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Show Learning Resources for Uncurated Skills on Skill Tabs configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Show Learning Resources for Uncurated Skills on Skill Tabs details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; Show Learning Resources for Uncurated Skills on Skill Tabs is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Show Learning Resources for Uncurated Skills on Skill Tabs' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[25D] Oracle Me Employee Experience — Team Sync Agent": {
+    "tc_name": "[25D] Oracle Me Employee Experience — Team Sync Agent",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Team Sync Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Team Sync Agent test",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Team Sync Agent action",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Team Sync Agent process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Team Sync Agent result in the system",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "System reflects the Team Sync Agent changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Team Sync Agent' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[25D] Oracle Me Employee Experience — View Your Skills Represented as a Spider Chart": {
+    "tc_name": "[25D] Oracle Me Employee Experience — View Your Skills Represented as a Spider Chart",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for View Your Skills Represented as a Spider Chart are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to View Your Skills Represented as a Spider Chart",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the View Your Skills Represented as a Spider Chart information is complete and accurate",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All View Your Skills Represented as a Spider Chart data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'View Your Skills Represented as a Spider Chart' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[26B] Oracle Me Employee Experience — Cash Awards for Service Anniversaries": {
+    "tc_name": "[26B] Oracle Me Employee Experience — Cash Awards for Service Anniversaries",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Cash Awards for Service Anniversaries are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Cash Awards for Service Anniversaries settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Cash Awards for Service Anniversaries configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Cash Awards for Service Anniversaries details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; Cash Awards for Service Anniversaries is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Cash Awards for Service Anniversaries' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[26B] Oracle Me Employee Experience — Configurable Seniority Date for Anniversary Awards": {
+    "tc_name": "[26B] Oracle Me Employee Experience — Configurable Seniority Date for Anniversary Awards",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Configurable Seniority Date for Anniversary Awards are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Configurable Seniority Date for Anniversary Awards settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Configurable Seniority Date for Anniversary Awards configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Configurable Seniority Date for Anniversary Awards details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; Configurable Seniority Date for Anniversary Awards is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configurable Seniority Date for Anniversary Awards' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[26B] Oracle Me Employee Experience — Enhanced Career Path Listing Page": {
+    "tc_name": "[26B] Oracle Me Employee Experience — Enhanced Career Path Listing Page",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced Career Path Listing Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhanced Career Path Listing Page settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Enhanced Career Path Listing Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhanced Career Path Listing Page details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; Enhanced Career Path Listing Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Career Path Listing Page' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[26B] Oracle Me Employee Experience — Enlighten Employees with Digest Email About Priority Communications and Upcoming Events": {
+    "tc_name": "[26B] Oracle Me Employee Experience — Enlighten Employees with Digest Email About Priority Communications and Upcoming Events",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enlighten Employees with Digest Email About Priority Communications and Upcoming Events are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enlighten Employees with Digest Email About Priority Communications and Upcoming Events settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Enlighten Employees with Digest Email About Priority Communications and Upcoming Events configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enlighten Employees with Digest Email About Priority Communications and Upcoming Events details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; Enlighten Employees with Digest Email About Priority Communications and Upcoming Events is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enlighten Employees with Digest Email About Priority Communications and Upcoming Events' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[26B] Oracle Me Employee Experience — Redwood Experience: Changing the Theme for Employee Events": {
+    "tc_name": "[26B] Oracle Me Employee Experience — Redwood Experience: Changing the Theme for Employee Events",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Experience: Changing the Theme for Employee Events are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Redwood Experience: Changing the Theme for Employee Events field with the new value: Test Record 26B",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Redwood Experience: Changing the Theme for Employee Events is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Experience: Changing the Theme for Employee Events' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[26B] Oracle Me Employee Experience — Redwood Experience: Promote Events to Employees": {
+    "tc_name": "[26B] Oracle Me Employee Experience — Redwood Experience: Promote Events to Employees",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Experience: Promote Events to Employees are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood Experience: Promote Events to Employees settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Redwood Experience: Promote Events to Employees configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood Experience: Promote Events to Employees details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; Redwood Experience: Promote Events to Employees is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Experience: Promote Events to Employees' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[26B] Oracle Me Employee Experience — Redwood: Integrate Microsoft Teams": {
+    "tc_name": "[26B] Oracle Me Employee Experience — Redwood: Integrate Microsoft Teams",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Integrate Microsoft Teams are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Redwood: Integrate Microsoft Teams test",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Redwood: Integrate Microsoft Teams action",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Redwood: Integrate Microsoft Teams process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Redwood: Integrate Microsoft Teams result in the system",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "System reflects the Redwood: Integrate Microsoft Teams changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Integrate Microsoft Teams' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[26B] Oracle Me Employee Experience — View Career Paths for Your Careers of Interest": {
+    "tc_name": "[26B] Oracle Me Employee Experience — View Career Paths for Your Careers of Interest",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for View Career Paths for Your Careers of Interest are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to View Career Paths for Your Careers of Interest",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the View Career Paths for Your Careers of Interest information is complete and accurate",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All View Career Paths for Your Careers of Interest data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'View Career Paths for Your Careers of Interest' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[26B] Oracle Me Employee Experience — View Career Paths for Your Role": {
+    "tc_name": "[26B] Oracle Me Employee Experience — View Career Paths for Your Role",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for View Career Paths for Your Role are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to View Career Paths for Your Role",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the View Career Paths for Your Role information is complete and accurate",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All View Career Paths for Your Role data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'View Career Paths for Your Role' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[26C] Oracle Me Employee Experience — Express Communication Teams": {
+    "tc_name": "[26C] Oracle Me Employee Experience — Express Communication Teams",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Express Communication Teams are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Express Communication Teams settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Express Communication Teams configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Express Communication Teams details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; Express Communication Teams is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Express Communication Teams' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[26C] Oracle Me Employee Experience — Personalized Learning Guidance Using Grow Coach": {
+    "tc_name": "[26C] Oracle Me Employee Experience — Personalized Learning Guidance Using Grow Coach",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Personalized Learning Guidance Using Grow Coach are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Personalized Learning Guidance Using Grow Coach settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Personalized Learning Guidance Using Grow Coach configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Personalized Learning Guidance Using Grow Coach details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; Personalized Learning Guidance Using Grow Coach is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Personalized Learning Guidance Using Grow Coach' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[26C] Oracle Me Employee Experience — Redwood Experience: Custom Questions for Employee Events": {
+    "tc_name": "[26C] Oracle Me Employee Experience — Redwood Experience: Custom Questions for Employee Events",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Experience: Custom Questions for Employee Events are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood Experience: Custom Questions for Employee Events settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Redwood Experience: Custom Questions for Employee Events configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood Experience: Custom Questions for Employee Events details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; Redwood Experience: Custom Questions for Employee Events is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Experience: Custom Questions for Employee Events' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[26C] Oracle Me Employee Experience — Redwood Experience: Express Communication Template for Employee Event Invitations": {
+    "tc_name": "[26C] Oracle Me Employee Experience — Redwood Experience: Express Communication Template for Employee Event Invitations",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Experience: Express Communication Template for Employee Event Invitations are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood Experience: Express Communication Template for Employee Event Invitations settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Redwood Experience: Express Communication Template for Employee Event Invitations configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood Experience: Express Communication Template for Employee Event Invitations details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; Redwood Experience: Express Communication Template for Employee Event Invitations is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Experience: Express Communication Template for Employee Event Invitations' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[26C] Oracle Me Employee Experience — Redwood: AI Recommendations for Key Communications to Employees": {
+    "tc_name": "[26C] Oracle Me Employee Experience — Redwood: AI Recommendations for Key Communications to Employees",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: AI Recommendations for Key Communications to Employees are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: AI Recommendations for Key Communications to Employees settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Redwood: AI Recommendations for Key Communications to Employees configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: AI Recommendations for Key Communications to Employees details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; Redwood: AI Recommendations for Key Communications to Employees is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: AI Recommendations for Key Communications to Employees' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[26C] Oracle Me Employee Experience — Redwood: Create Employee Communities for Employees with Common Interests": {
+    "tc_name": "[26C] Oracle Me Employee Experience — Redwood: Create Employee Communities for Employees with Common Interests",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Create Employee Communities for Employees with Common Interests are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create Employee Communities for Employees with Common Interests settings as per 26B specifications",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Redwood: Create Employee Communities for Employees with Common Interests configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Create Employee Communities for Employees with Common Interests details are saved correctly",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create Employee Communities for Employees with Common Interests is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create Employee Communities for Employees with Common Interests' workflow in Oracle Me Employee Experience as per specification."
+  },
+  "[26C] Oracle Me Employee Experience — Reporting on Celebrate Posted Recognitions Columns": {
+    "tc_name": "[26C] Oracle Me Employee Experience — Reporting on Celebrate Posted Recognitions Columns",
+    "module": "Oracle Me Employee Experience",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Reporting on Celebrate Posted Recognitions Columns are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Oracle Me Employee Experience",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "The Oracle Me Employee Experience page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to Reporting on Celebrate Posted Recognitions Columns",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Oracle Me Employee Experience",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Reporting on Celebrate Posted Recognitions Columns data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Reporting on Celebrate Posted Recognitions Columns' workflow in Oracle Me Employee Experience as per specification."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "4774f870-20b6-40db-944f-53434709e6ed",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:47:09.124039+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:47:09.124039+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Learning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiml",
+    "guide_title": "Implementing Learning",
+    "chapter_title": "Specialist-Initiated Completion Lookup Types for Oracle Learning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faiml/specialist-initiated-completion-lookup-types-for-learning.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faiml",
+    "hcm",
+    "learning",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Learning: Implementing Learning. Chapter: Specialist-Initiated Completion Lookup Types for Oracle Learning. Sections: . These lookup types have the Reason for Completion choices that learning specialists can select when they change the status of people's learning assignments. The choices depend on what type of learning item they're changing the status for. Lookup Type Code Description ORA_WLF_COMPLT_RSN_ONLINE_IL The reasons for learning specialist to mark virtual instructor-led activities as complete. Example reasons include them exempting a learner because the learner completed the activity elsewhere or attained a higher-level certification. Or they verified that the learner completed the activity offline or didn\u2019t attend. ORA_WLF_COMPLT_RSN_ONSITE_IL The reasons learning specialists select from to mark instructor-led activities as complete. Example reasons include them exempting a learner because the learner completed the activity elsewhere or attained a higher-level certification. Or they verified that the learner completed the activity offline or didn\u2019t attend. ORA_WLF_COMPLT_RSN_OFFLINE_SP The reasons learning specialists select from to mark self-paced offline activities as completed. Example reasons include them exempting a learner because the learner completed the activity elsewhere or attained a higher-level certification. Or they verified that the learner completed the activity offline. ORA_WLF_COMPLT_RSN_ONLINE_SP The reasons for learning specialists to mark self-paced online activities as complete. Example reasons include them exempting a learner because the learner completed the activity elsewhere or attained a higher-level certification. Or they verified that the learner completed the activity offline. ORA_WLF_COMPLT_RSN_SPEC The reasons learning specialists mark learner assignments completed. For example, they exempt a learner because the learner completed the assigned learning elsewhere or attained a higher-level certification. Or they verified that the learner completed the assigned learning offline. ORA_WLF_COMPLT_RSN_EVAL The reasons learning specialists mark evaluations as completed. For example, they exempt a learner because the learner completed the evaluation elsewhere or attained a higher-level certification. Or they verified that the learner completed the evaluation offline. To review the delivered reasons and descriptions, go to Setup and Maintenance > Tasks panel > Search > Manage Common Lookups .",
+  "chapter_title": "Specialist-Initiated Completion Lookup Types for Oracle Learning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faiml/specialist-initiated-completion-lookup-types-for-learning.html",
+  "guide_title": "Implementing Learning",
+  "product": "Learning",
+  "pillar": "HCM"
+}

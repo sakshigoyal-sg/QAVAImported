@@ -1,0 +1,68 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment / secrets
+.env
+*.env.local
+*.env.production
+
+# Encryption keys — NEVER commit
+data/.fernet_key
+*.key
+*.pem
+oci_api_key*
+
+# Project outputs (generated files — don't commit)
+outputs/
+uploads/
+
+# Database files
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.db.*
+
+# Knowledge base (auto-generated — commit to persist training data across deploys)
+# Uncomment the next line to exclude from git (useful if KB is large or frequently rebuilt):
+# knowledge_base/
+
+# VS Code (keep .vscode/ for shared project settings, not personal logs)
+.vscode/*.log
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Agent memory
+# agent_state.json persists agent learning — commit it to preserve knowledge across deploys.
+# Exclude only the runtime log:
+agent_memory/*.log
+# agent_memory/agent_state.json  ← uncomment to exclude from git entirely
+
+# Server watchdog runtime log
+watchdog.log

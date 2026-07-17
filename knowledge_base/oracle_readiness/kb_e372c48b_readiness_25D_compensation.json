@@ -1,0 +1,110 @@
+{
+  "kb_id": "e372c48b",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:42:51.096279+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Compensation",
+    "area": "hcm",
+    "feature_count": 27,
+    "module_count": 2
+  },
+  "summary": "Compensation 25D What's New: 27 features across 2 modules. 20 require opt-in/setup.",
+  "keywords": [
+    "Compensation",
+    "HCM",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Compensation",
+    "Transactional Business Intelligence Enterprise for Compensation"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Compensation",
+      "module": "Compensation",
+      "severity": "Low",
+      "severity_justification": "26 features, 19 require opt-in.",
+      "impact_description": "26 new features in Compensation.",
+      "affected_features": [
+        "Adjustment Amount and Percentage Introduction for Rates-Based Salary",
+        "Exclude Future Individual Compensation Details from My Compensation, Compensation Info Pages",
+        "Exclude Pending Worker Details from My Compensation, Compensation Info Pages",
+        "Factor Displayed for Derived Rate Definitions",
+        "Hide or Show Component Columns on Salary Pages",
+        "Market Data: Manage Survey Data",
+        "Minor Enhancements to Redwood Compensation Spotlight and Compensation History Extensibility",
+        "Redwood Experience for Available Plans",
+        "Redwood Experience for Global Models",
+        "Redwood Experience for Manager Models"
+      ],
+      "key_changes": [
+        "Adjustment Amount and Percentage Introduction for Rates-Based Salary",
+        "Exclude Future Individual Compensation Details from My Compensation, Compensation Info Pages",
+        "Exclude Pending Worker Details from My Compensation, Compensation Info Pages",
+        "Factor Displayed for Derived Rate Definitions",
+        "Hide or Show Component Columns on Salary Pages",
+        "Market Data: Manage Survey Data",
+        "Minor Enhancements to Redwood Compensation Spotlight and Compensation History Extensibility",
+        "Redwood Experience for Available Plans",
+        "Redwood Experience for Global Models",
+        "Redwood Experience for Manager Models",
+        "Redwood Experience for Search and Select in Workforce Compensation Administer Workers",
+        "Redwood Experience for Workforce Compensation Feedback Survey",
+        "Redwood Experience for Workforce Compensation Landing Page",
+        "Redwood Experience for Workforce Compensation Landing Page Configuration",
+        "Redwood Experience for Workforce Compensation Manager-Level Budgeting",
+        "Restrict Salary, Individual Compensation, Payments Data from My Compensation Pages",
+        "Stock: Hide Stock Section in My Comp / Comp Info",
+        "Stock: Introduction of a New Task for Stock Profile",
+        "Total Compensation Statement: Redwood Experience for View Total Compensation Statement Reports",
+        "Enhancement to Redwood Experience for Review Proposed Progressions and Salary Updates",
+        "Job and Position Descriptive Flexfield Database Items Supported for Rates-based Salary Calculations",
+        "Limit Manager Budget Methods",
+        "Minor Enhancements to Redwood Individual Compensation Extensibility",
+        "Minor Enhancements to Redwood Salary Extensibility",
+        "Performance Improvements to My Compensation, Compensation Info Pages",
+        "Simulate Salary Ranges using Adjusted FTE"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 19
+    },
+    {
+      "module_name": "Transactional Business Intelligence Enterprise for Compensation",
+      "module": "Transactional Business Intelligence Enterprise for Compensation",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Transactional Business Intelligence Enterprise for Compensation.",
+      "affected_features": [
+        "Reporting on Compensation Assignment Segments in Workforce Compensation Real Time Subject Area"
+      ],
+      "key_changes": [
+        "Reporting on Compensation Assignment Segments in Workforce Compensation Real Time Subject Area"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Compensation",
+    "Transactional Business Intelligence Enterprise for Compensation"
+  ],
+  "recommended_actions": [
+    "Review Compensation changes and run regression tests.",
+    "Review Transactional Business Intelligence Enterprise for Compensation changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Compensation 25D delivers 27 new features and enhancements across 2 functional areas. AI-driven features: 3. Features requiring opt-in or setup: 20.",
+  "ai_capabilities": [
+    "Exclude Future Individual Compensation Details from My Compensation, Compensation Info Pages",
+    "Exclude Pending Worker Details from My Compensation, Compensation Info Pages",
+    "Redwood Experience for Available Plans"
+  ]
+}

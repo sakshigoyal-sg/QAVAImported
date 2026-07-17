@@ -1,0 +1,130 @@
+{
+  "kb_id": "84b02699",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:46:53.923055+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "B2B Commerce",
+    "area": "sales",
+    "feature_count": 7,
+    "module_count": 5
+  },
+  "summary": "B2B Commerce 25C What's New: 7 features across 5 modules. 4 require opt-in/setup.",
+  "keywords": [
+    "B2B Commerce",
+    "CX",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Admin",
+    "Integrations",
+    "Open Storefront Framework",
+    "Platform",
+    "Storefront"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Admin",
+      "module": "Admin",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Admin.",
+      "affected_features": [
+        "Allow designated IDs for organization",
+        "Assign at least one legal approver during account onboarding"
+      ],
+      "key_changes": [
+        "Allow designated IDs for organization",
+        "Assign at least one legal approver during account onboarding"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Integrations",
+      "module": "Integrations",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Integrations.",
+      "affected_features": [
+        "Oracle IDCS OAuth support for CPQ configuration"
+      ],
+      "key_changes": [
+        "Oracle IDCS OAuth support for CPQ configuration"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Open Storefront Framework",
+      "module": "Open Storefront Framework",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Open Storefront Framework.",
+      "affected_features": [
+        "Reference store - approval of orders"
+      ],
+      "key_changes": [
+        "Reference store - approval of orders"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Platform",
+      "module": "Platform",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Platform.",
+      "affected_features": [
+        "Caching support for self-service APIs"
+      ],
+      "key_changes": [
+        "Caching support for self-service APIs"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Storefront",
+      "module": "Storefront",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Storefront.",
+      "affected_features": [
+        "Native quoting integration with Oracle CPQ",
+        "Enhancements to quote process: sales rep assistance, e-signature management, and buyer-seller interaction"
+      ],
+      "key_changes": [
+        "Native quoting integration with Oracle CPQ",
+        "Enhancements to quote process: sales rep assistance, e-signature management, and buyer-seller interaction"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Admin",
+    "Integrations",
+    "Open Storefront Framework",
+    "Platform",
+    "Storefront"
+  ],
+  "recommended_actions": [
+    "Review Admin changes and run regression tests.",
+    "Review Integrations changes and run regression tests.",
+    "Review Open Storefront Framework changes and run regression tests.",
+    "Review Platform changes and run regression tests.",
+    "Review Storefront changes and run regression tests."
+  ],
+  "executive_summary": "Oracle B2B Commerce 25C delivers 7 new features and enhancements across 5 functional areas. Features requiring opt-in or setup: 4.",
+  "ai_capabilities": []
+}

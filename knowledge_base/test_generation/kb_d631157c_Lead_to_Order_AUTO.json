@@ -1,0 +1,1121 @@
+{
+  "kb_id": "d631157c-50df-4a38-94ce-8180537e63c8",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T08:35:00.203667+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T08:35:00.203694+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Lead to Order",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Lead to Order \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "contracts",
+    "customer",
+    "l3_gap_closure",
+    "lead to order",
+    "manage",
+    "negotiations",
+    "quotes",
+    "sales",
+    "seller"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure",
+    "module": "Lead to Order",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Sales > Manage Customer Contracts > Amend Customer Contract"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Sales > Manage Customer Contracts > Renew Customer Contract"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Sales > Manage Customer Contracts > Manage Subcontracts"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Sales > Manage Quotes > Create Quote"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Sales > Manage Quotes > Create Proposal"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Sales > Manage Quotes > Approve Proposal"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Sales > Manage Seller Negotiations > Award Seller Negotiation"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Sales > Manage Seller Negotiations > Capture Bidder Response"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Sales > Manage Seller Negotiations > Create Seller Negotiation"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Sales > Manage Seller Negotiations > Determine Seller Requirements"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Amend Existing Customer Contract - Change Quantity and Pricing",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with role 'Contract Management Specialist' and has 'Manage Customer Contracts' permission",
+        "Active customer contract exists with Contract Number = C123456",
+        "Test data: New Quantity = 150, New List Price = 12.50 USD"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username & Password fields, Sign In button",
+          "test_data": "Username: test.user, Password: ****",
+          "expected_result": "User is authenticated and lands on Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Customer Contracts",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Contracts",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Contracts landing page is displayed with contract search toolbar"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the contract to amend",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Contracts",
+          "ui_element": "Search box (Contract Number field) and Go button",
+          "test_data": "Contract Number = C123456",
+          "expected_result": "Contract C123456 appears in the result grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the contract record",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Contracts",
+          "ui_element": "Contract Number link in result grid",
+          "test_data": "",
+          "expected_result": "Contract detail page opens in 'View' mode"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Amend' button",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Contract Details",
+          "ui_element": "Amend button (top toolbar)",
+          "test_data": "",
+          "expected_result": "Amend Contract page opens with editable fields"
+        },
+        {
+          "step_no": 6,
+          "action": "Update the contract line quantity",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Amend Contract",
+          "ui_element": "Contract Line Grid > Quantity column for line item",
+          "test_data": "New Quantity = 150",
+          "expected_result": "Quantity field reflects value 150"
+        },
+        {
+          "step_no": 7,
+          "action": "Update the list price for the line item",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Amend Contract",
+          "ui_element": "Contract Line Grid > List Price column for same line item",
+          "test_data": "New List Price = 12.50 USD",
+          "expected_result": "List Price field reflects value 12.50 USD"
+        },
+        {
+          "step_no": 8,
+          "action": "Change the contract effective start date",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Amend Contract",
+          "ui_element": "Effective Start Date field",
+          "test_data": "Effective Start Date = 2024-08-01",
+          "expected_result": "Effective Start Date field shows 2024-08-01"
+        },
+        {
+          "step_no": 9,
+          "action": "Validate the amended contract",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Amend Contract",
+          "ui_element": "Validate button (top toolbar)",
+          "test_data": "",
+          "expected_result": "System validates with no errors and displays 'Validation successful' message"
+        },
+        {
+          "step_no": 10,
+          "action": "Submit the amendment",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Amend Contract",
+          "ui_element": "Submit button (top toolbar)",
+          "test_data": "",
+          "expected_result": "Amendment is saved, status changes to 'Amended', and a confirmation toast appears"
+        },
+        {
+          "step_no": 11,
+          "action": "Verify the amended contract details",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Contracts",
+          "ui_element": "Search box (Contract Number) and result grid",
+          "test_data": "Contract Number = C123456",
+          "expected_result": "Contract status = Amended, Quantity = 150, List Price = 12.50 USD, Effective Start Date = 2024-08-01"
+        }
+      ],
+      "expected_final_outcome": "Customer contract C123456 is successfully amended with updated quantity, pricing, and effective start date; the contract status reflects 'Amended' and all changes are persisted.",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Sales > Manage Customer Contracts > Amend Customer Contract",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Customer Contracts > Amend Customer Contract"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Renew Customer Contract - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned Sales Representative role with contract renewal permission",
+        "Existing active customer contract C12345 for Customer ABC",
+        "Test data: Username = test.user@company.com, Password = Test@123",
+        "Renewal dates prepared: Start Date = 2025-01-01, End Date = 2025-12-31"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid user credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "User Name field, Password field",
+          "test_data": "Username: test.user@company.com; Password: Test@123",
+          "expected_result": "Credentials entered and Sign In button becomes enabled"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign In button",
+          "test_data": "",
+          "expected_result": "User is authenticated and redirected to the Home page"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Manage Customer Contracts",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts",
+          "ui_element": "Manage Customer Contracts tile",
+          "test_data": "",
+          "expected_result": "Manage Customer Contracts work area is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Search for the existing contract",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Search",
+          "ui_element": "Contract Number search field",
+          "test_data": "Contract Number: C12345",
+          "expected_result": "Contract C12345 appears in the result list"
+        },
+        {
+          "step_no": 5,
+          "action": "Open the contract details",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Results > C12345",
+          "ui_element": "Contract Number link",
+          "test_data": "",
+          "expected_result": "Contract detail page opens showing contract summary"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Renew' button",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Contract Details",
+          "ui_element": "Renew button",
+          "test_data": "",
+          "expected_result": "Renew Contract dialog appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter renewal information",
+          "navigation_path": "Renew Contract Dialog",
+          "ui_element": "Start Date field, End Date field, Reason field",
+          "test_data": "Start Date: 2025-01-01; End Date: 2025-12-31; Reason: Annual renewal",
+          "expected_result": "Renewal details entered and Submit button becomes enabled"
+        },
+        {
+          "step_no": 8,
+          "action": "Submit the renewal request",
+          "navigation_path": "Renew Contract Dialog",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Renewal processed and confirmation message 'Contract renewed successfully' displayed"
+        },
+        {
+          "step_no": 9,
+          "action": "Validate the new contract version",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Search",
+          "ui_element": "Contract Number link",
+          "test_data": "Contract Number: C12345",
+          "expected_result": "New contract version appears with updated start/end dates and status 'Active'"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify renewal entry in contract history",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Contract Details > History",
+          "ui_element": "History tab",
+          "test_data": "",
+          "expected_result": "Renewal activity recorded with correct dates and reason"
+        }
+      ],
+      "expected_final_outcome": "Customer contract C12345 is renewed successfully, a new contract version is created with start date 2025-01-01, end date 2025-12-31, status 'Active', and renewal details are captured in the contract history.",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Sales > Manage Customer Contracts > Renew Customer Contract",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Customer Contracts > Renew Customer Contract"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Subcontract under Existing Customer Contract",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Sales Manager role",
+        "Parent Customer Contract (Contract #C12345) exists and is Active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log into Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid_user / valid_password",
+          "expected_result": "User successfully logged in and Home page displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Customer Contracts",
+          "navigation_path": "Navigator > Sales > Customer Contracts > Manage Customer Contracts",
+          "ui_element": "Navigator menu",
+          "test_data": null,
+          "expected_result": "Manage Customer Contracts landing page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the parent contract",
+          "navigation_path": "Manage Customer Contracts > Search",
+          "ui_element": "Search bar and filter fields",
+          "test_data": "Contract Number = C12345",
+          "expected_result": "Parent contract C12345 appears in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the parent contract record",
+          "navigation_path": "Manage Customer Contracts > Results > Contract C12345",
+          "ui_element": "Contract hyperlink",
+          "test_data": null,
+          "expected_result": "Contract details page for C12345 opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Navigate to Subcontracts related tab",
+          "navigation_path": "Contract Details > Related > Subcontracts",
+          "ui_element": "Related tab > Subcontracts link",
+          "test_data": null,
+          "expected_result": "Subcontracts list for contract C12345 displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' to add a new subcontract",
+          "navigation_path": "Subcontracts list > Create",
+          "ui_element": "Create button",
+          "test_data": null,
+          "expected_result": "Create Subcontract page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter subcontract details",
+          "navigation_path": "Create Subcontract page",
+          "ui_element": "Fields: Subcontract Name, Subcontract Number, Start Date, End Date, Status, Description",
+          "test_data": "Subcontract Name=Test Subcontract, Subcontract Number=S12345, Start Date=2024-08-01, End Date=2025-07-31, Status=Active, Description=Baseline test",
+          "expected_result": "All mandatory fields populated and valid"
+        },
+        {
+          "step_no": 8,
+          "action": "Save the new subcontract",
+          "navigation_path": "Create Subcontract page",
+          "ui_element": "Save and Close button",
+          "test_data": null,
+          "expected_result": "Subcontract S12345 is saved, confirmation toast appears, and the Subcontracts list refreshes showing the new record"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify subcontract details",
+          "navigation_path": "Subcontracts list > Contract S12345",
+          "ui_element": "Subcontract hyperlink",
+          "test_data": null,
+          "expected_result": "Subcontract record opens showing the entered values matching test data"
+        }
+      ],
+      "expected_final_outcome": "Subcontract S12345 is successfully created under parent contract C12345 and all entered information is persisted and visible in the Manage Subcontracts view",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Sales > Manage Customer Contracts > Manage Subcontracts",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Customer Contracts > Manage Subcontracts"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Quote with Valid Customer and Line Items",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Quote Manager role assigned",
+        "Customer record \"Acme Corp\" exists in the system",
+        "Item \"Item001\" is active in the Product Catalog with a defined price list",
+        "User is logged out of the Oracle Fusion Cloud application"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter username and password then click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test_user, Password: Test@1234",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Manage Quotes page",
+          "navigation_path": "Navigator > Sales > Manage Quotes",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Manage Quotes landing page is displayed with list of existing quotes"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the \"Create Quote\" button",
+          "navigation_path": "Navigator > Sales > Manage Quotes",
+          "ui_element": "Create Quote button",
+          "test_data": "",
+          "expected_result": "Create Quote page opens in edit mode"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter a unique Quote Number",
+          "navigation_path": "Create Quote > Quote Header",
+          "ui_element": "Quote Number field",
+          "test_data": "QT-00123",
+          "expected_result": "Quote Number is accepted and displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Select Customer \"Acme Corp\" using the lookup",
+          "navigation_path": "Create Quote > Quote Header",
+          "ui_element": "Customer lookup field",
+          "test_data": "Acme Corp",
+          "expected_result": "Customer name and address are populated on the header"
+        },
+        {
+          "step_no": 6,
+          "action": "Set \"Valid From\" date to today\u2019s date",
+          "navigation_path": "Create Quote > Quote Header",
+          "ui_element": "Valid From date picker",
+          "test_data": "2026-07-15",
+          "expected_result": "Valid From date is set correctly"
+        },
+        {
+          "step_no": 7,
+          "action": "Set \"Valid Through\" date to 30 days from today",
+          "navigation_path": "Create Quote > Quote Header",
+          "ui_element": "Valid Through date picker",
+          "test_data": "2026-08-14",
+          "expected_result": "Valid Through date is set correctly"
+        },
+        {
+          "step_no": 8,
+          "action": "Click the \"Add Line\" button to insert a new line item",
+          "navigation_path": "Create Quote > Lines",
+          "ui_element": "Add Line button",
+          "test_data": "",
+          "expected_result": "A new blank line row appears in the Lines grid"
+        },
+        {
+          "step_no": 9,
+          "action": "Enter Item \"Item001\" in the Item field",
+          "navigation_path": "Create Quote > Lines",
+          "ui_element": "Item field",
+          "test_data": "Item001",
+          "expected_result": "Item description and default unit price are populated"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter Quantity \"10\"",
+          "navigation_path": "Create Quote > Lines",
+          "ui_element": "Quantity field",
+          "test_data": "10",
+          "expected_result": "Quantity is accepted and total line amount is calculated"
+        },
+        {
+          "step_no": 11,
+          "action": "Enter Unit Price \"100\" (override if needed)",
+          "navigation_path": "Create Quote > Lines",
+          "ui_element": "Unit Price field",
+          "test_data": "100",
+          "expected_result": "Unit price is accepted and line total updates to 1,000"
+        },
+        {
+          "step_no": 12,
+          "action": "Click the \"Save\" button to persist the quote",
+          "navigation_path": "Create Quote",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Quote is saved without errors and status changes to \"Draft\""
+        },
+        {
+          "step_no": 13,
+          "action": "Return to Manage Quotes page and search for the newly created quote",
+          "navigation_path": "Navigator > Sales > Manage Quotes",
+          "ui_element": "Search field, Results grid",
+          "test_data": "QT-00123",
+          "expected_result": "Quote QT-00123 appears in the list with status \"Draft\" and correct header information"
+        }
+      ],
+      "expected_final_outcome": "Quote QT-00123 is created successfully with the specified customer, validity dates, and line item details, and is listed in Manage Quotes with status Draft",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Sales > Manage Quotes > Create Quote",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Quotes > Create Quote"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Proposal from Quote - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Sales Manager role",
+        "Customer record exists: ACME Corp",
+        "Quote exists for customer: Quote# Q12345",
+        "Products available in inventory: PROD001, PROD002"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Login fields (Username, Password)",
+          "test_data": "Username: sales_manager, Password: ********",
+          "expected_result": "User successfully logged in and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Quotes work area",
+          "navigation_path": "Navigator > Sales > Manage Quotes",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Manage Quotes work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the existing quote",
+          "navigation_path": "Navigator > Sales > Manage Quotes > Search",
+          "ui_element": "Quote Number search field",
+          "test_data": "Quote Number: Q12345",
+          "expected_result": "Quote Q12345 appears in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the quote and click 'Create Proposal'",
+          "navigation_path": "Navigator > Sales > Manage Quotes > Create Proposal",
+          "ui_element": "\"Create Proposal\" button",
+          "test_data": "",
+          "expected_result": "Create Proposal page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter proposal header details",
+          "navigation_path": "Navigator > Sales > Manage Quotes > Create Proposal > Proposal Header",
+          "ui_element": "Proposal Name field",
+          "test_data": "Proposal Name: Q12345_Proposal",
+          "expected_result": "Proposal Name is entered"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the customer for the proposal",
+          "navigation_path": "Navigator > Sales > Manage Quotes > Create Proposal > Proposal Header",
+          "ui_element": "Customer lookup field",
+          "test_data": "Customer: ACME Corp",
+          "expected_result": "Customer ACME Corp is populated"
+        },
+        {
+          "step_no": 7,
+          "action": "Set proposal validity dates",
+          "navigation_path": "Navigator > Sales > Manage Quotes > Create Proposal > Proposal Header",
+          "ui_element": "Valid From and Valid To date fields",
+          "test_data": "Valid From: 2024-08-01, Valid To: 2024-09-30",
+          "expected_result": "Validity dates are set correctly"
+        },
+        {
+          "step_no": 8,
+          "action": "Add first line item",
+          "navigation_path": "Navigator > Sales > Manage Quotes > Create Proposal > Lines",
+          "ui_element": "\"Add Line\" button",
+          "test_data": "Product: PROD001, Quantity: 10, Unit Price: 100",
+          "expected_result": "First line item appears in the proposal lines grid"
+        },
+        {
+          "step_no": 9,
+          "action": "Add second line item",
+          "navigation_path": "Navigator > Sales > Manage Quotes > Create Proposal > Lines",
+          "ui_element": "\"Add Line\" button",
+          "test_data": "Product: PROD002, Quantity: 5, Unit Price: 200",
+          "expected_result": "Second line item appears in the proposal lines grid"
+        },
+        {
+          "step_no": 10,
+          "action": "Save the proposal",
+          "navigation_path": "Navigator > Sales > Manage Quotes > Create Proposal",
+          "ui_element": "\"Save\" button",
+          "test_data": "",
+          "expected_result": "Proposal is saved successfully and a Proposal Number is generated"
+        },
+        {
+          "step_no": 11,
+          "action": "Verify proposal status",
+          "navigation_path": "Navigator > Sales > Manage Quotes > Search",
+          "ui_element": "Proposal Status column",
+          "test_data": "",
+          "expected_result": "Newly created proposal appears with status \"Draft\""
+        }
+      ],
+      "expected_final_outcome": "Proposal is successfully created from the quoted quote with correct header and line details, saved in Draft status, and a unique Proposal Number is generated.",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Sales > Manage Quotes > Create Proposal",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Quotes > Create Proposal"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Approve Quote Proposal from Manage Quotes",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sales role with Quote Approve permission",
+        "Quote Q12345 exists in 'Submitted' status",
+        "User is logged out before test starts"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and log in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field and Password field",
+          "test_data": "sales_user / SecurePass123",
+          "expected_result": "User is authenticated and redirected to the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Quotes work area",
+          "navigation_path": "Navigator > Sales > Manage Quotes",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "Manage Quotes landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the quote to be approved",
+          "navigation_path": "Navigator > Sales > Manage Quotes > Search",
+          "ui_element": "Quote Number field",
+          "test_data": "Q12345",
+          "expected_result": "Quote Q12345 appears in the search results with status 'Submitted'"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the quote details page",
+          "navigation_path": "Navigator > Sales > Manage Quotes > Quote Details",
+          "ui_element": "Result link for Q12345",
+          "test_data": "",
+          "expected_result": "Quote detail page opens showing all line items and current status 'Submitted'"
+        },
+        {
+          "step_no": 5,
+          "action": "Initiate the approval of the proposal",
+          "navigation_path": "Navigator > Sales > Manage Quotes > Quote Details > Approve Proposal",
+          "ui_element": "Approve button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog titled 'Approve Proposal' is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Confirm the approval",
+          "navigation_path": "Navigator > Sales > Manage Quotes > Quote Details > Approve Proposal > Confirmation",
+          "ui_element": "Confirm button in dialog",
+          "test_data": "",
+          "expected_result": "Quote status changes to 'Approved' and a success toast message 'Quote approved successfully' appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the quote status reflects the approval",
+          "navigation_path": "Navigator > Sales > Manage Quotes > Quote Details",
+          "ui_element": "Status field on Summary tab",
+          "test_data": "",
+          "expected_result": "Status field displays 'Approved'"
+        }
+      ],
+      "expected_final_outcome": "Quote proposal is successfully approved, the quote status updates to Approved, and appropriate success messages are shown to the user",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Sales > Manage Quotes > Approve Proposal",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Quotes > Approve Proposal"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Award Seller Negotiation and Verify Order Creation",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Seller negotiation record SN-00123 exists with status 'Pending Award'",
+        "Test user has role 'Seller Negotiation Manager' and access to Sales > Manage Seller Negotiations",
+        "Award amount of $10,000 is permissible for this negotiation"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: test_user, password: Test@1234",
+          "expected_result": "User successfully logged in and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Seller Negotiations work area",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Manage Seller Negotiations",
+          "ui_element": "Navigation menu links",
+          "test_data": "",
+          "expected_result": "Seller Negotiations landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific negotiation",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Manage Seller Negotiations",
+          "ui_element": "Search field, Search button",
+          "test_data": "Negotiation ID = SN-00123",
+          "expected_result": "Negotiation SN-00123 appears in the result list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the negotiation record",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Manage Seller Negotiations",
+          "ui_element": "Negotiation ID hyperlink",
+          "test_data": "",
+          "expected_result": "Seller Negotiation detail page for SN-00123 opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the current status of the negotiation",
+          "navigation_path": "Seller Negotiation Details",
+          "ui_element": "Status field",
+          "test_data": "",
+          "expected_result": "Status shows 'Pending Award'"
+        },
+        {
+          "step_no": 6,
+          "action": "Initiate the award process",
+          "navigation_path": "Seller Negotiation Details",
+          "ui_element": "Award button on the toolbar",
+          "test_data": "",
+          "expected_result": "Award Seller Negotiation dialog is displayed"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter award details and confirm",
+          "navigation_path": "Award Seller Negotiation Dialog",
+          "ui_element": "Award Date field, Award Amount field, Award Reason drop\u2011down, OK button",
+          "test_data": "Award Date = today (2026-07-15), Award Amount = 10000, Award Reason = Best Price",
+          "expected_result": "Dialog closes and the negotiation status changes to 'Awarded'"
+        },
+        {
+          "step_no": 8,
+          "action": "Save the awarded negotiation",
+          "navigation_path": "Seller Negotiation Details",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Changes are saved and a confirmation toast 'Seller negotiation updated successfully' appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Validate that an order was created as a result of the award",
+          "navigation_path": "Navigator > Order Management > Order Management > Manage Orders",
+          "ui_element": "Search field, Search button",
+          "test_data": "Reference = SN-00123",
+          "expected_result": "Order linked to SN-00123 is displayed with status 'Created'"
+        },
+        {
+          "step_no": 10,
+          "action": "Log out of the application",
+          "navigation_path": "Oracle Fusion Cloud Home",
+          "ui_element": "User menu > Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and returned to the login page"
+        }
+      ],
+      "expected_final_outcome": "Seller negotiation SN-00123 is successfully awarded and an associated order is created with status 'Created'",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Sales > Manage Seller Negotiations > Award Seller Negotiation",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Seller Negotiations > Award Seller Negotiation"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Capture Bidder Response for Existing Seller Negotiation",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sales Representative role with access to Manage Seller Negotiations",
+        "Seller Negotiation record N1001 exists with status 'Pending Bidder Response'",
+        "At least one bidder (Bidder A) has been invited to the negotiation",
+        "Test data: Bidder A response amount = 150,000 USD, response date = today"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "username: sales_user; password: Password123!",
+          "expected_result": "User successfully logged in and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Seller Negotiations work area",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Manage Seller Negotiations",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Seller Negotiations landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the negotiation record N1001",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Manage Seller Negotiations",
+          "ui_element": "Search box and filter panel",
+          "test_data": "Negotiation Number = N1001",
+          "expected_result": "Negotiation N1001 appears in the result list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the negotiation details",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Manage Seller Negotiations",
+          "ui_element": "Negotiation number link (N1001)",
+          "test_data": "",
+          "expected_result": "Negotiation detail page loads with tabs for Overview, Bidders, etc."
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Capture Bidder Response' button",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Manage Seller Negotiations > Capture Bidder Response",
+          "ui_element": "Button labeled 'Capture Bidder Response'",
+          "test_data": "",
+          "expected_result": "Capture Bidder Response page opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the bidder and enter response details",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Manage Seller Negotiations > Capture Bidder Response",
+          "ui_element": "Bidder dropdown, Bid Amount field, Response Date field, Comments textarea, Attachment upload control",
+          "test_data": "Bidder = Bidder A; Bid Amount = 150000; Response Date = today's date; Comments = 'All terms acceptable'; Attachment = 'BidderA_Quote.pdf'",
+          "expected_result": "All entered values are reflected in the respective fields without validation errors"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the bidder response",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Manage Seller Negotiations > Capture Bidder Response",
+          "ui_element": "Button labeled 'Submit'",
+          "test_data": "",
+          "expected_result": "Success message 'Bidder response captured successfully' appears and the page returns to the negotiation detail view"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify that the bidder response is recorded and the negotiation status updates",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Manage Seller Negotiations",
+          "ui_element": "Bidders tab, Status field on Overview tab",
+          "test_data": "",
+          "expected_result": "Bidder A shows response amount 150,000 USD and response date; Negotiation status changes to 'Response Received'"
+        },
+        {
+          "step_no": 9,
+          "action": "Logout of the application",
+          "navigation_path": "User Menu > Sign Out",
+          "ui_element": "User avatar dropdown > Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and the login page is displayed"
+        }
+      ],
+      "expected_final_outcome": "Bidder response is successfully captured for negotiation N1001, all details are saved, and the negotiation status reflects 'Response Received'",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Sales > Manage Seller Negotiations > Capture Bidder Response",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Seller Negotiation - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has role 'Seller Negotiation Manager' and valid login credentials",
+        "Seller party (Party ID: 100001) and Buyer party (Party ID: 200001) exist in the system",
+        "Negotiation Type 'Price' is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid username and password, then click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: seller_mgr, Password: P@ssw0rd!",
+          "expected_result": "User is authenticated and redirected to the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Sales functional area",
+          "navigation_path": "Home > Navigator",
+          "ui_element": "Navigator icon, Sales link",
+          "test_data": "",
+          "expected_result": "Sales functional area expands showing its tasks"
+        },
+        {
+          "step_no": 3,
+          "action": "Click on 'Manage Seller Negotiations' tile",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations",
+          "ui_element": "Manage Seller Negotiations tile",
+          "test_data": "",
+          "expected_result": "The Manage Seller Negotiations page is displayed with a list of existing negotiations"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the 'Create Seller Negotiation' button",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Create Seller Negotiation",
+          "ui_element": "Create Seller Negotiation button",
+          "test_data": "",
+          "expected_result": "The 'Create Seller Negotiation' dialog/form opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter the Seller party",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Create Seller Negotiation",
+          "ui_element": "Seller Party lookup field",
+          "test_data": "Party ID: 100001",
+          "expected_result": "Seller party is populated and validated"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter the Buyer party",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Create Seller Negotiation",
+          "ui_element": "Buyer Party lookup field",
+          "test_data": "Party ID: 200001",
+          "expected_result": "Buyer party is populated and validated"
+        },
+        {
+          "step_no": 7,
+          "action": "Select Negotiation Type",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Create Seller Negotiation",
+          "ui_element": "Negotiation Type dropdown",
+          "test_data": "Price",
+          "expected_result": "Negotiation Type set to 'Price'"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter a unique Negotiation Name",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Create Seller Negotiation",
+          "ui_element": "Negotiation Name text field",
+          "test_data": "AutoNeg_2024_07_15",
+          "expected_result": "Negotiation Name is accepted"
+        },
+        {
+          "step_no": 9,
+          "action": "Set Start Date to today and End Date to 30 days from today",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Create Seller Negotiation",
+          "ui_element": "Start Date calendar, End Date calendar",
+          "test_data": "Start Date: 2024-07-15, End Date: 2024-08-14",
+          "expected_result": "Dates are populated and validated (End Date > Start Date)"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter a short description in the Description field",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Create Seller Negotiation",
+          "ui_element": "Description text area",
+          "test_data": "Quarterly price negotiation for product line X",
+          "expected_result": "Description is saved"
+        },
+        {
+          "step_no": 11,
+          "action": "Add a negotiation line: select Item, Quantity, and Proposed Unit Price",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Create Seller Negotiation > Line Items",
+          "ui_element": "Add Line button, Item lookup, Quantity field, Unit Price field",
+          "test_data": "Item: ITEM-1001, Quantity: 500, Unit Price: 12.50",
+          "expected_result": "Line item appears in the grid with calculated total"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Create Seller Negotiation",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "The negotiation is saved and the user returns to the Manage Seller Negotiations list page"
+        },
+        {
+          "step_no": 13,
+          "action": "Search for the newly created negotiation using its Negotiation Name",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations",
+          "ui_element": "Search bar, Negotiation Name filter",
+          "test_data": "AutoNeg_2024_07_15",
+          "expected_result": "The negotiation appears in the results with Status = 'In Progress'"
+        }
+      ],
+      "expected_final_outcome": "Seller Negotiation 'AutoNeg_2024_07_15' is created successfully and listed in Manage Seller Negotiations with status 'In Progress'",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Sales > Manage Seller Negotiations > Create Seller Negotiation",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Seller Negotiations > Create Seller Negotiation"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Determine Seller Requirements - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned the 'Sales Manager' role",
+        "A seller negotiation record exists with ID NEG-00123 in 'Negotiation Created' status"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid username and password and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: sales_user, password: Pass@123",
+          "expected_result": "User is authenticated and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Click on the 'Seller Negotiations' link",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Seller Negotiations",
+          "ui_element": "Seller Negotiations link",
+          "test_data": "-",
+          "expected_result": "Seller Negotiations work area opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter negotiation ID in the search bar and click Search",
+          "navigation_path": "Seller Negotiations work area",
+          "ui_element": "Search field, Search button",
+          "test_data": "Negotiation ID: NEG-00123",
+          "expected_result": "Negotiation record NEG-00123 appears in the results list"
+        },
+        {
+          "step_no": 4,
+          "action": "Click on the negotiation ID hyperlink to open the negotiation details page",
+          "navigation_path": "Seller Negotiations results list",
+          "ui_element": "Negotiation ID hyperlink",
+          "test_data": "-",
+          "expected_result": "Negotiation Details page for NEG-00123 is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Determine Seller Requirements' button",
+          "navigation_path": "Seller Negotiation - Details Page",
+          "ui_element": "Determine Seller Requirements button",
+          "test_data": "-",
+          "expected_result": "Determine Seller Requirements page opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter required seller details and click Save",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Determine Seller Requirements",
+          "ui_element": "Minimum Order Quantity field, Delivery Lead Time field, Warranty Terms field, Save button",
+          "test_data": "Minimum Order Quantity: 500, Delivery Lead Time: 30 days, Warranty Terms: 12 months",
+          "expected_result": "Entered data is accepted and a confirmation toast 'Seller requirements saved' appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Close' button to return to the negotiation details page",
+          "navigation_path": "Determine Seller Requirements page",
+          "ui_element": "Close button",
+          "test_data": "-",
+          "expected_result": "Negotiation Details page is displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify that the negotiation status updates to 'Requirements Determined' and that the entered requirements are displayed",
+          "navigation_path": "Seller Negotiation - Details Page",
+          "ui_element": "Status field, Minimum Order Quantity field, Delivery Lead Time field, Warranty Terms field",
+          "test_data": "-",
+          "expected_result": "Status shows 'Requirements Determined' and the values 500, 30 days, 12 months are shown correctly"
+        }
+      ],
+      "expected_final_outcome": "Seller requirements are successfully captured, saved, and the negotiation status reflects 'Requirements Determined' with accurate data displayed",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Sales > Manage Seller Negotiations > Determine Seller Requirements",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Seller Negotiations > Determine Seller Requirements"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

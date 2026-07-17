@@ -1,0 +1,132 @@
+{
+  "kb_id": "c02cd121",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:46:58.555224+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Service Center",
+    "area": "service",
+    "feature_count": 21,
+    "module_count": 3
+  },
+  "summary": "Service Center 26C What's New: 21 features across 3 modules. 5 require opt-in/setup.",
+  "keywords": [
+    "Service Center",
+    "CX",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Service Channels",
+    "Service Request Management",
+    "Work Order Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Service Channels",
+      "module": "Service Channels",
+      "severity": "High",
+      "severity_justification": "4 features, 1 require opt-in.",
+      "impact_description": "4 new features in Service Channels.",
+      "affected_features": [
+        "AI Service Request Assistant for Chat and Voice",
+        "New Admin Page to Review Inbound Email Messages",
+        "Automatically create a Contact from inbound email",
+        "Duplicate Contact Detection"
+      ],
+      "key_changes": [
+        "AI Service Request Assistant for Chat and Voice",
+        "New Admin Page to Review Inbound Email Messages",
+        "Automatically create a Contact from inbound email",
+        "Duplicate Contact Detection"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Service Request Management",
+      "module": "Service Request Management",
+      "severity": "Low",
+      "severity_justification": "15 features, 4 require opt-in.",
+      "impact_description": "15 new features in Service Request Management.",
+      "affected_features": [
+        "CX Service Global Functions Now Powered by Runnable AI Agents",
+        "Differentiate Contacts vs Partner Contacts in the Service Request Contacts Table",
+        "Extensible Recommendation Cards for the Service Request Details Page and other SR pages",
+        "Filter Recent Service Requests by Primary Contact for Improved Performance",
+        "Multi-task more naturally across SRs and interactions while conversing with AI agents",
+        "Refine SR Summaries with interactive AI",
+        "Service Contact Insights: AI-Powered Interaction Summaries for Faster Service",
+        "Service Request Resolution Workflow Advisor Enhancements",
+        "Support Event Handling from the AI Conversation panel",
+        "Enhancements Related to Message Prioritization and Timestamp Preservation"
+      ],
+      "key_changes": [
+        "CX Service Global Functions Now Powered by Runnable AI Agents",
+        "Differentiate Contacts vs Partner Contacts in the Service Request Contacts Table",
+        "Extensible Recommendation Cards for the Service Request Details Page and other SR pages",
+        "Filter Recent Service Requests by Primary Contact for Improved Performance",
+        "Multi-task more naturally across SRs and interactions while conversing with AI agents",
+        "Refine SR Summaries with interactive AI",
+        "Service Contact Insights: AI-Powered Interaction Summaries for Faster Service",
+        "Service Request Resolution Workflow Advisor Enhancements",
+        "Support Event Handling from the AI Conversation panel",
+        "Enhancements Related to Message Prioritization and Timestamp Preservation",
+        "Initiate Smart Actions added to the SR action plan directly from the SR Pending Section",
+        "Operations Dashboard for Customer Service Managers",
+        "Search by SR Status in the Service Contact Page",
+        "The Critical indicator displays only in the expanded mode of the SR details side panel",
+        "View and Customize Seeded Policy Models in AI Agent Studio"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Work Order Management",
+      "module": "Work Order Management",
+      "severity": "High",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Work Order Management.",
+      "affected_features": [
+        "Ability to Reschedule, Cancel and Edit Fusion Field Service Activities from Service Work Order",
+        "Manage technician preferences and access schedules from the Service Profile fold-out view"
+      ],
+      "key_changes": [
+        "Ability to Reschedule, Cancel and Edit Fusion Field Service Activities from Service Work Order",
+        "Manage technician preferences and access schedules from the Service Profile fold-out view"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Service Channels",
+    "Service Request Management",
+    "Work Order Management"
+  ],
+  "recommended_actions": [
+    "Review Service Channels changes and run regression tests.",
+    "Review Service Request Management changes and run regression tests.",
+    "Review Work Order Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Service Center 26C delivers 21 new features and enhancements across 3 functional areas. AI-driven features: 11. Features requiring opt-in or setup: 5.",
+  "ai_capabilities": [
+    "AI Service Request Assistant for Chat and Voice",
+    "New Admin Page to Review Inbound Email Messages",
+    "Automatically create a Contact from inbound email",
+    "CX Service Global Functions Now Powered by Runnable AI Agents",
+    "Extensible Recommendation Cards for the Service Request Details Page and other SR pages",
+    "Multi-task more naturally across SRs and interactions while conversing with AI agents",
+    "Refine SR Summaries with interactive AI",
+    "Service Contact Insights: AI-Powered Interaction Summaries for Faster Service",
+    "Support Event Handling from the AI Conversation panel",
+    "The Critical indicator displays only in the expanded mode of the SR details side panel"
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "kb_id": "0952ff79",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:46:41.072475+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Product Lifecycle Management",
+    "area": "scm",
+    "feature_count": 26,
+    "module_count": 3
+  },
+  "summary": "Product Lifecycle Management 26A What's New: 26 features across 3 modules. 18 require opt-in/setup.",
+  "keywords": [
+    "Product Lifecycle Management",
+    "SCM",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Product Management",
+    "Quality Management",
+    "SCM Common Components"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Product Management",
+      "module": "Product Management",
+      "severity": "Low",
+      "severity_justification": "23 features, 17 require opt-in.",
+      "impact_description": "23 new features in Product Management.",
+      "affected_features": [
+        "AI Agent: Product 360 Advisor - Get Concise Response for User Queries",
+        "AI Agent: Product Comparison Advisor - Answer Follow Up Questions",
+        "AI Agent: Use the Improved Component Replacement Assistant",
+        "Redwood: Allow Supplier Portal Users to Access Redwood Pages",
+        "Redwood: Create Common Structures in Bulk Using Guided Tasks",
+        "Redwood: Create and Edit Catalogs",
+        "Redwood: Create and Manage Import Maps",
+        "Redwood: Create and Manage Products and Product Variants",
+        "Redwood: Extend Formula Management Capabilities",
+        "Redwood: Manage Trading Partner Items"
+      ],
+      "key_changes": [
+        "AI Agent: Product 360 Advisor - Get Concise Response for User Queries",
+        "AI Agent: Product Comparison Advisor - Answer Follow Up Questions",
+        "AI Agent: Use the Improved Component Replacement Assistant",
+        "Redwood: Allow Supplier Portal Users to Access Redwood Pages",
+        "Redwood: Create Common Structures in Bulk Using Guided Tasks",
+        "Redwood: Create and Edit Catalogs",
+        "Redwood: Create and Manage Import Maps",
+        "Redwood: Create and Manage Products and Product Variants",
+        "Redwood: Extend Formula Management Capabilities",
+        "Redwood: Manage Trading Partner Items",
+        "Redwood: Mass Assign Items to or Unassign Items From Catalog Categories",
+        "Redwood: Mass Change Item Class",
+        "Redwood: Record Item History",
+        "Redwood: Use Improved Access Control Lists for Items and Manufacturers",
+        "Redwood: Use Improved Access Control Lists for Workflows",
+        "Redwood: Use Improved Workflow",
+        "Retrieve Structure Details Using Rest API",
+        "Synchronize Items, Item Usage, and Bill-only Requisitions Between Oracle Cloud ERP and Oracle Health",
+        "Redwood: Augment Structure Creation and Management and Optimize Where Used",
+        "Redwood: Organize Actions for Items and Workflows",
+        "Redwood: Use Additional Item Actions",
+        "Redwood: Use Workflow Approvals for Item Associations",
+        "Selected Product Management Bug Fixes In This Update"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 17
+    },
+    {
+      "module_name": "Quality Management",
+      "module": "Quality Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Quality Management.",
+      "affected_features": [
+        "Define and Run Zero Acceptance Sampling"
+      ],
+      "key_changes": [
+        "Define and Run Zero Acceptance Sampling"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "SCM Common Components",
+      "module": "SCM Common Components",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in SCM Common Components.",
+      "affected_features": [
+        "Redwood: Extract Application Data from a Read-Optimized Data Store Using a Redwood Page",
+        "Redwood: Translate Units of Measure in Multiple Languages Using a New User Experience"
+      ],
+      "key_changes": [
+        "Redwood: Extract Application Data from a Read-Optimized Data Store Using a Redwood Page",
+        "Redwood: Translate Units of Measure in Multiple Languages Using a New User Experience"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Product Management",
+    "Quality Management",
+    "SCM Common Components"
+  ],
+  "recommended_actions": [
+    "Review Product Management changes and run regression tests.",
+    "Review Quality Management changes and run regression tests.",
+    "Review SCM Common Components changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Product Lifecycle Management 26A delivers 26 new features and enhancements across 3 functional areas. AI-driven features: 4. Features requiring opt-in or setup: 18.",
+  "ai_capabilities": [
+    "AI Agent: Product 360 Advisor - Get Concise Response for User Queries",
+    "AI Agent: Product Comparison Advisor - Answer Follow Up Questions",
+    "AI Agent: Use the Improved Component Replacement Assistant",
+    "Retrieve Structure Details Using Rest API"
+  ]
+}

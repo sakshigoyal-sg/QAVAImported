@@ -1,0 +1,3937 @@
+{
+  "kb_id": "349eb37e-057b-47b4-b7d3-7c408ece2b85",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-13T14:29:14.542759+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-11T14:29:14.542774+00:00",
+  "usage_count": 4,
+  "meta": {
+    "module": "Inventory Management",
+    "oracle_release": "AUTO",
+    "doc_type": "FDD",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "source_filename": "5315c604-a213-4f32-9856-aafc40a9f04a_AUTO_AUTO_FDD_20260713_115506_TestCases.docx",
+    "process_name": ""
+  },
+  "keywords": [
+    "account",
+    "accounting",
+    "actions",
+    "auto",
+    "balance",
+    "chain",
+    "configure",
+    "connection",
+    "cross-docking",
+    "default",
+    "define",
+    "directly",
+    "e-signature",
+    "eliminate",
+    "fdd",
+    "financial",
+    "from",
+    "inventory",
+    "inventory management",
+    "manage",
+    "message",
+    "messages",
+    "navigate",
+    "notifications",
+    "notify",
+    "object",
+    "opportunities",
+    "orchestration",
+    "perform",
+    "preferences",
+    "purchasing",
+    "receipt",
+    "setup",
+    "site",
+    "specific",
+    "supplier",
+    "supply",
+    "users",
+    "using"
+  ],
+  "summary": {
+    "scenarios_count": 6,
+    "test_cases_count": 30,
+    "requirements_count": 349,
+    "elapsed_seconds": 21373.6,
+    "positive_count": 6,
+    "negative_count": 12,
+    "boundary_count": 6,
+    "security_count": 6
+  },
+  "requirements": {
+    "process_name": "",
+    "module": "Inventory Management",
+    "business_processes": [
+      {
+        "id": "BP-001",
+        "name": "Cycle Count Management",
+        "description": "Manages the automated generation of cycle counts, approval of variances, and subsequent inventory adjustments to maintain accurate inventory records.",
+        "roles": [
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Oracle Fusion Cloud 26B environment is accessible and operational",
+          "Test user has the 'Inventory Manager' role with appropriate privileges",
+          "Required setups for Cycle Count Management are completed in Oracle Fusion 26B"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Counts > Manage Cycle Counts",
+        "workflow_steps": [
+          "Generate cycle counts automatically",
+          "Review and approve cycle count variances",
+          "Perform inventory adjustments based on approved variances"
+        ],
+        "business_rules": [],
+        "complexity": "Medium",
+        "priority": "P2"
+      },
+      {
+        "id": "BP-002",
+        "name": "Inter-Organization Transfer Order Management",
+        "description": "Handles the creation of inter-organization transfer orders, manages multi-level approvals for transfers, and supports partial receipts of transferred goods between inventory organizations.",
+        "roles": [
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Oracle Fusion Cloud 26B environment is accessible and operational",
+          "Test user has the 'Inventory Manager' role with appropriate privileges",
+          "Required setups for Inter-Organization Transfer Orders are completed in Oracle Fusion 26B"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Inventory > Create Interorganization Transfer",
+        "workflow_steps": [
+          "Create inter-organization transfer orders",
+          "Process multi-level approvals for transfers",
+          "Record partial receipts for transferred inventory"
+        ],
+        "business_rules": [],
+        "complexity": "Medium",
+        "priority": "P2"
+      },
+      {
+        "id": "BP-003",
+        "name": "Capture Serial Number",
+        "description": "The process of capturing serial numbers for inventory items during relevant inventory transactions.",
+        "roles": [
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Oracle Fusion Cloud 26B environment is accessible and operational",
+          "Test user has the 'Inventory Manager' role with appropriate privileges",
+          "Master data is available: Organization, Subinventory",
+          "Required setups for Capture Serial Number are completed in Oracle Fusion 26B"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Inventory > Manage Item Quantities (or relevant transaction screen requiring serial entry)",
+        "workflow_steps": [],
+        "business_rules": [],
+        "complexity": "Low",
+        "priority": "P2"
+      },
+      {
+        "id": "BP-004",
+        "name": "Create Purchase Order",
+        "description": "The process of creating purchase orders within Inventory Management to procure materials.",
+        "roles": [
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Oracle Fusion Cloud 26B environment is accessible and operational",
+          "Test user has the 'Inventory Manager' role with appropriate privileges",
+          "Master data is available: Organization, Subinventory",
+          "Required setups for Create Purchase Order are completed in Oracle Fusion 26B"
+        ],
+        "navigation_path": "Navigator > Procurement > Purchase Orders > Create Order",
+        "workflow_steps": [],
+        "business_rules": [],
+        "complexity": "Medium",
+        "priority": "P2"
+      },
+      {
+        "id": "BP-005",
+        "name": "Create Purchase Order and Receive Inventory",
+        "description": "The end-to-end process of creating a purchase order and subsequently receiving the procured inventory.",
+        "roles": [
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Oracle Fusion Cloud 26B environment is accessible and operational",
+          "Test user has the 'Inventory Manager' role with appropriate privileges",
+          "Master data is available: Organization, Subinventory",
+          "Required setups for Create Purchase Order and Receive Inventory are completed in Oracle Fusion 26B"
+        ],
+        "navigation_path": "Navigator > Procurement > Purchase Orders > Create Order (then Navigator > Supply Chain Execution > Receipts > Receive Expected Shipments)",
+        "workflow_steps": [],
+        "business_rules": [],
+        "complexity": "Medium",
+        "priority": "P2"
+      }
+    ],
+    "functional_requirements": [
+      {
+        "id": "FR-001",
+        "description": "Configure E-Signature Preferences",
+        "process_id": "BP-001",
+        "acceptance_criteria": "E-Signature preferences are successfully configured and saved.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [],
+        "test_types_needed": [
+          "Positive"
+        ]
+      },
+      {
+        "id": "FR-002",
+        "description": "Define Default Connection and Message Routing Options for B2B Messages",
+        "process_id": "BP-002",
+        "acceptance_criteria": "Default B2B connection and message routing options are successfully defined and saved.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [],
+        "test_types_needed": [
+          "Positive"
+        ]
+      },
+      {
+        "id": "FR-003",
+        "description": "Eliminate Account and Site Specific Setup for E-Invoicing",
+        "process_id": "BP-003",
+        "acceptance_criteria": "System no longer requires account and site specific setup for e-invoicing.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [],
+        "test_types_needed": [
+          "Positive"
+        ]
+      },
+      {
+        "id": "FR-004",
+        "description": "Eliminate Supplier Setup for Purchasing and Receiving",
+        "process_id": "BP-004",
+        "acceptance_criteria": "System no longer requires specific supplier setup for purchasing and receiving.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [],
+        "test_types_needed": [
+          "Positive"
+        ]
+      },
+      {
+        "id": "FR-005",
+        "description": "Manage Inventory Balance Messages Using a Spreadsheet",
+        "process_id": "BP-005",
+        "acceptance_criteria": "Inventory balance messages can be successfully managed (e.g., imported, updated) using a spreadsheet.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [],
+        "test_types_needed": [
+          "Positive"
+        ]
+      },
+      {
+        "id": "FR-006",
+        "description": "Manage Notifications and Actions for Expiring Lots",
+        "process_id": "BP-006",
+        "acceptance_criteria": "Notifications for expiring lots are generated and actions can be defined and executed successfully.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [],
+        "test_types_needed": [
+          "Positive"
+        ]
+      },
+      {
+        "id": "FR-007",
+        "description": "Navigate Directly to an Object from the Inventory Management Landing Page",
+        "process_id": "BP-007",
+        "acceptance_criteria": "Users can successfully navigate directly to a specified inventory object from the Inventory Management landing page.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [],
+        "test_types_needed": [
+          "Positive"
+        ]
+      },
+      {
+        "id": "FR-008",
+        "description": "Notify Users of Cross-Docking Opportunities",
+        "process_id": "BP-008",
+        "acceptance_criteria": "Users receive notifications when cross-docking opportunities are identified.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [],
+        "test_types_needed": [
+          "Positive"
+        ]
+      },
+      {
+        "id": "FR-009",
+        "description": "Perform Receipt Accounting from a New Home Experience",
+        "process_id": "BP-009",
+        "acceptance_criteria": "Receipt accounting can be successfully performed from the new home experience page.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [],
+        "test_types_needed": [
+          "Positive"
+        ]
+      },
+      {
+        "id": "FR-010",
+        "description": "Perform Supply Chain Financial Orchestration from a New Home Experience",
+        "process_id": "BP-010",
+        "acceptance_criteria": "Supply chain financial orchestration tasks can be successfully performed from the new home experience page.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [],
+        "test_types_needed": [
+          "Positive"
+        ]
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "s_no": 134,
+      "tc_id": "INV-134",
+      "scenario_id": "TS-INV-001",
+      "requirement_id": "FR-074",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Shipping",
+      "summary": "Verify successful search for open pick slips by a valid destination location.",
+      "tc_name": "Search for Open Pick Slips by Valid Destination Location and Verify Results Display",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Warehouse Manager role assigned",
+        "At least one open pick slip exists with Destination Location 'MERIDIAN_DOCK'",
+        "Oracle Fusion Cloud 26B environment accessible"
+      ],
+      "test_data": {
+        "Destination Location": "MERIDIAN_DOCK"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution sub-menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Manage Pick Slips'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Pick Slips link",
+          "test_data_value": null,
+          "expected_result": "Manage Pick Slips page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Show More' link",
+          "navigation_path": "Manage Pick Slips page",
+          "ui_element": "Show More link",
+          "test_data_value": null,
+          "expected_result": "Additional search fields become visible"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Destination Location' field",
+          "navigation_path": "Manage Pick Slips page",
+          "ui_element": "Destination Location field",
+          "test_data_value": "MERIDIAN_DOCK",
+          "expected_result": "Field displays 'MERIDIAN_DOCK'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Search' button",
+          "navigation_path": "Manage Pick Slips page",
+          "ui_element": "Search button",
+          "test_data_value": null,
+          "expected_result": "Search results table refreshes showing pick slips for 'MERIDIAN_DOCK'"
+        }
+      ],
+      "expected_final_outcome": "Open pick slips with Destination Location 'MERIDIAN_DOCK' are displayed in the search results table.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Pre-existing pick slip with Destination Location 'MERIDIAN_DOCK'.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard UI elements, direct field input and button clicks.",
+      "oracle_notes": "Redwood mobile interface for searching pick slips is expected to be responsive and intuitive.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 135,
+      "tc_id": "INV-135",
+      "scenario_id": "TS-INV-001",
+      "requirement_id": "FR-074",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Shipping",
+      "summary": "Verify error when attempting to search pick slips with a mandatory field (e.g., Organization) left blank.",
+      "tc_name": "Prevent Pick Slip Search When Organization Field Is Blank And Verify Validation Error",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Warehouse Manager role assigned",
+        "Oracle Fusion Cloud 26B environment accessible",
+        "Organization is configured as a mandatory search field for pick slips (if applicable, or use another known mandatory field like 'Shipment Status')"
+      ],
+      "test_data": {
+        "Organization": "",
+        "Pick Slip Number": "PS-AUTO-001"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution sub-menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Manage Pick Slips'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Pick Slips link",
+          "test_data_value": null,
+          "expected_result": "Manage Pick Slips page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Clear' button to ensure all fields are empty",
+          "navigation_path": "Manage Pick Slips page",
+          "ui_element": "Clear button",
+          "test_data_value": null,
+          "expected_result": "All search fields are cleared"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Search' button",
+          "navigation_path": "Manage Pick Slips page",
+          "ui_element": "Search button",
+          "test_data_value": null,
+          "expected_result": "Validation error message 'You must enter a value for Organization.' or similar appears"
+        }
+      ],
+      "expected_final_outcome": "The system displays an error message indicating a mandatory field is missing, and the search does not proceed.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You must enter a value for Organization.",
+      "test_data_setup": "No specific data setup, relies on mandatory field configuration.",
+      "automation_feasibility": "High",
+      "automation_notes": "Verification of pop-up message for validation.",
+      "oracle_notes": "Exact error message may vary depending on the specific mandatory field left blank and Oracle's current validation wording for Redwood pages.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 136,
+      "tc_id": "INV-136",
+      "scenario_id": "TS-INV-001",
+      "requirement_id": "FR-074",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Shipping",
+      "summary": "Verify search for pick slips with an invalid combination of criteria yields no results or an error.",
+      "tc_name": "Search Pick Slips with Conflicting Status and Date Range — Verify No Records Found",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Warehouse Manager role assigned",
+        "Oracle Fusion Cloud 26B environment accessible"
+      ],
+      "test_data": {
+        "Shipment Status": "Shipped",
+        "Creation Date From": "2026-01-01",
+        "Creation Date To": "2025-12-31"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution sub-menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Manage Pick Slips'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Pick Slips link",
+          "test_data_value": null,
+          "expected_result": "Manage Pick Slips page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Show More' link",
+          "navigation_path": "Manage Pick Slips page",
+          "ui_element": "Show More link",
+          "test_data_value": null,
+          "expected_result": "Additional search fields become visible"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Shipment Status' dropdown",
+          "navigation_path": "Manage Pick Slips page",
+          "ui_element": "Shipment Status dropdown",
+          "test_data_value": "Shipped",
+          "expected_result": "Dropdown displays 'Shipped'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Creation Date From' field",
+          "navigation_path": "Manage Pick Slips page",
+          "ui_element": "Creation Date From field",
+          "test_data_value": "2026-01-01",
+          "expected_result": "Field displays '01/01/2026'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Creation Date To' field",
+          "navigation_path": "Manage Pick Slips page",
+          "ui_element": "Creation Date To field",
+          "test_data_value": "2025-12-31",
+          "expected_result": "Field displays '12/31/2025'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Search' button",
+          "navigation_path": "Manage Pick Slips page",
+          "ui_element": "Search button",
+          "test_data_value": null,
+          "expected_result": "Search results table displays 'No data to display' or a validation error for invalid date range"
+        }
+      ],
+      "expected_final_outcome": "No pick slips are found or an error message 'The From Date must be earlier than or equal to the To Date.' is displayed due to the invalid date range.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The From Date must be earlier than or equal to the To Date.",
+      "test_data_setup": "No specific data needed, testing date logic.",
+      "automation_feasibility": "High",
+      "automation_notes": "Date picker interaction and verification of 'No data' message or validation error.",
+      "oracle_notes": "Oracle's date validation typically prevents 'From' date after 'To' date directly on UI or shows 'No data' if not explicitly blocked.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 137,
+      "tc_id": "INV-137",
+      "scenario_id": "TS-INV-001",
+      "requirement_id": "FR-074",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Shipping",
+      "summary": "Verify pick slip search functionality with a very long Pick Slip Number (max characters).",
+      "tc_name": "Search Pick Slips Using Max Character Length for Pick Slip Number Field",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "Warehouse Manager role assigned",
+        "At least one pick slip exists with a Pick Slip Number matching the max character length boundary value",
+        "Pick Slip Number field supports up to 240 characters (per common Oracle standard)"
+      ],
+      "test_data": {
+        "Pick Slip Number": "PSLIP-01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution sub-menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Manage Pick Slips'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Pick Slips link",
+          "test_data_value": null,
+          "expected_result": "Manage Pick Slips page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Pick Slip Number' field",
+          "navigation_path": "Manage Pick Slips page",
+          "ui_element": "Pick Slip Number field",
+          "test_data_value": "PSLIP-01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789",
+          "expected_result": "Field displays full 240-character Pick Slip Number"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Search' button",
+          "navigation_path": "Manage Pick Slips page",
+          "ui_element": "Search button",
+          "test_data_value": null,
+          "expected_result": "Search results display the pick slip matching the long number or 'No data to display' if not found"
+        }
+      ],
+      "expected_final_outcome": "The system successfully processes the search query with the maximum character length Pick Slip Number without truncation or error, displaying the matching pick slip if it exists.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Pre-existing pick slip with an extremely long Pick Slip Number (240 characters).",
+      "automation_feasibility": "High",
+      "automation_notes": "Inputting long string and verifying display. Assumes field accepts max length.",
+      "oracle_notes": "Max character length for 'Pick Slip Number' is assumed to be 240, common for identifier fields in Oracle Fusion. System should handle exact boundary correctly.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 138,
+      "tc_id": "INV-138",
+      "scenario_id": "TS-INV-001",
+      "requirement_id": "FR-074",
+      "pillar": "Security",
+      "module": "Inventory Management",
+      "sub_module": "Shipping",
+      "summary": "Verify that a user with 'Receiving Clerk' role cannot access 'Manage Pick Slips'.",
+      "tc_name": "Prevent Receiving Clerk from Accessing Manage Pick Slips Task — Verify Access Denied",
+      "test_type": "Security",
+      "priority": "P2",
+      "preconditions": [
+        "Receiving Clerk role assigned to test user",
+        "Oracle Fusion Cloud 26B environment accessible"
+      ],
+      "test_data": {},
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Receiving Clerk at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Home page loads for Receiving Clerk role"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution sub-menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Attempt to locate and click 'Manage Pick Slips'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Pick Slips link",
+          "test_data_value": null,
+          "expected_result": "The 'Manage Pick Slips' link is not visible or is greyed out, or attempting to click results in 'You don't have permission to access this page.' error"
+        }
+      ],
+      "expected_final_outcome": "The 'Receiving Clerk' user is prevented from accessing the 'Manage Pick Slips' task, demonstrating proper role-based access control.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You don't have permission to access this page.",
+      "test_data_setup": "User 'Receiving Clerk' created without 'Warehouse Manager' or 'Shipping Clerk' roles.",
+      "automation_feasibility": "Medium",
+      "automation_notes": "Requires verification of UI element visibility or specific error message. XPath/CSS selector might be needed to check element properties.",
+      "oracle_notes": "Access restriction might manifest as the menu item not appearing at all, being disabled, or an explicit error message after clicking (less common for navigation items).",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 139,
+      "tc_id": "INV-139",
+      "scenario_id": "TS-INV-002",
+      "requirement_id": "FR-094",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count",
+      "summary": "Successfully auto-generate a weekly cycle count schedule for Class A items in Meridian East DC.",
+      "tc_name": "Auto-Generate Weekly Cycle Count Schedule for Class A Items in Meridian East DC Successfully",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Inventory Manager role assigned",
+        "ABC Classification 'Class A' items configured in Meridian East DC (Organization 'MERIDIAN_EAST_DC')",
+        "Cycle Count Name 'WEEKLY_CLASS_A' already defined and active",
+        "Oracle Fusion Cloud 26B environment accessible"
+      ],
+      "test_data": {
+        "Cycle Count Name": "WEEKLY_CLASS_A",
+        "Organization": "MERIDIAN_EAST_DC"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution sub-menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Manage Cycle Counts'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Counts link",
+          "test_data_value": null,
+          "expected_result": "Manage Cycle Counts page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Cycle Count Name' field",
+          "navigation_path": "Manage Cycle Counts page",
+          "ui_element": "Cycle Count Name field",
+          "test_data_value": "WEEKLY_CLASS_A",
+          "expected_result": "Field displays 'WEEKLY_CLASS_A'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Search' button",
+          "navigation_path": "Manage Cycle Counts page",
+          "ui_element": "Search button",
+          "test_data_value": null,
+          "expected_result": "Search results display the 'WEEKLY_CLASS_A' cycle count"
+        },
+        {
+          "step_no": 9,
+          "action": "Select the 'WEEKLY_CLASS_A' cycle count record",
+          "navigation_path": "Manage Cycle Counts page > Search Results",
+          "ui_element": "Row for WEEKLY_CLASS_A",
+          "test_data_value": null,
+          "expected_result": "Record is highlighted"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Actions' menu",
+          "navigation_path": "Manage Cycle Counts page",
+          "ui_element": "Actions button",
+          "test_data_value": null,
+          "expected_result": "Actions menu expands"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Generate Cycle Count Schedules'",
+          "navigation_path": "Manage Cycle Counts page > Actions",
+          "ui_element": "Generate Cycle Count Schedules option",
+          "test_data_value": null,
+          "expected_result": "Generate Cycle Count Schedules dialog appears"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Submit' button",
+          "navigation_path": "Generate Cycle Count Schedules dialog",
+          "ui_element": "Submit button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message 'Process XXXXXX was submitted.' appears, and cycle count entries are generated for WEEKLY_CLASS_A"
+        }
+      ],
+      "expected_final_outcome": "A new cycle count schedule for 'WEEKLY_CLASS_A' is successfully generated for Meridian East DC, containing Class A items, and a process ID is provided.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Pre-configured cycle count 'WEEKLY_CLASS_A' with scope for Class A items in 'MERIDIAN_EAST_DC'.",
+      "automation_feasibility": "High",
+      "automation_notes": "Verifying process submission success. Requires checking process status in 'Scheduled Processes' later for full verification.",
+      "oracle_notes": "Process 'Generate Cycle Count Schedules' should complete with 'Succeeded' status in a reasonable timeframe. OIC integration for cycle count adjustment posting to Meridian WMS is a potential follow-up if discrepancies are found.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 140,
+      "tc_id": "INV-140",
+      "scenario_id": "TS-INV-002",
+      "requirement_id": "FR-094",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count",
+      "summary": "Verify error when attempting to generate cycle count schedule with a mandatory field (e.g., 'Cycle Count Name') left blank.",
+      "tc_name": "Prevent Cycle Count Schedule Generation When Cycle Count Name Is Blank — Verify Validation Error",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Inventory Manager role assigned",
+        "Oracle Fusion Cloud 26B environment accessible"
+      ],
+      "test_data": {
+        "Cycle Count Name": ""
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution sub-menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Manage Cycle Counts'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Counts link",
+          "test_data_value": null,
+          "expected_result": "Manage Cycle Counts page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Create' icon to add a new cycle count",
+          "navigation_path": "Manage Cycle Counts page",
+          "ui_element": "Create icon",
+          "test_data_value": null,
+          "expected_result": "Create Cycle Count dialog appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Leave 'Cycle Count Name' field blank",
+          "navigation_path": "Create Cycle Count dialog",
+          "ui_element": "Cycle Count Name field",
+          "test_data_value": "",
+          "expected_result": "Field remains empty"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Organization' field",
+          "navigation_path": "Create Cycle Count dialog",
+          "ui_element": "Organization field",
+          "test_data_value": "MERIDIAN_EAST_DC",
+          "expected_result": "Field displays 'MERIDIAN_EAST_DC'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Cycle Count dialog",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message 'You must enter a value for Cycle Count Name.' appears"
+        }
+      ],
+      "expected_final_outcome": "The system prevents saving the cycle count configuration and displays an error, indicating 'Cycle Count Name' is a mandatory field.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You must enter a value for Cycle Count Name.",
+      "test_data_setup": "No specific data needed, testing mandatory field validation.",
+      "automation_feasibility": "High",
+      "automation_notes": "Verifying specific error message. Simpler to test during creation of CC rather than generation for clear mandatory field error.",
+      "oracle_notes": "Mandatory field validation is a core part of Oracle Fusion Cloud. The exact error message format is crucial.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 141,
+      "tc_id": "INV-141",
+      "scenario_id": "TS-INV-002",
+      "requirement_id": "FR-094",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count",
+      "summary": "Verify the system prevents auto-generating a cycle count schedule if the specified cycle count is inactive.",
+      "tc_name": "Prevent Generating Cycle Count Schedule for Inactive Cycle Count Definition — Verify System Blocks Submission",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Inventory Manager role assigned",
+        "A cycle count 'INACTIVE_WEEKLY_CC' exists and is set to 'Inactive'",
+        "Oracle Fusion Cloud 26B environment accessible"
+      ],
+      "test_data": {
+        "Cycle Count Name": "INACTIVE_WEEKLY_CC",
+        "Organization": "MERIDIAN_EAST_DC"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution sub-menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Manage Cycle Counts'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Counts link",
+          "test_data_value": null,
+          "expected_result": "Manage Cycle Counts page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Cycle Count Name' field",
+          "navigation_path": "Manage Cycle Counts page",
+          "ui_element": "Cycle Count Name field",
+          "test_data_value": "INACTIVE_WEEKLY_CC",
+          "expected_result": "Field displays 'INACTIVE_WEEKLY_CC'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Search' button",
+          "navigation_path": "Manage Cycle Counts page",
+          "ui_element": "Search button",
+          "test_data_value": null,
+          "expected_result": "Search results display the 'INACTIVE_WEEKLY_CC' cycle count"
+        },
+        {
+          "step_no": 9,
+          "action": "Select the 'INACTIVE_WEEKLY_CC' cycle count record",
+          "navigation_path": "Manage Cycle Counts page > Search Results",
+          "ui_element": "Row for INACTIVE_WEEKLY_CC",
+          "test_data_value": null,
+          "expected_result": "Record is highlighted"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Actions' menu",
+          "navigation_path": "Manage Cycle Counts page",
+          "ui_element": "Actions button",
+          "test_data_value": null,
+          "expected_result": "Actions menu expands"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Generate Cycle Count Schedules'",
+          "navigation_path": "Manage Cycle Counts page > Actions",
+          "ui_element": "Generate Cycle Count Schedules option",
+          "test_data_value": null,
+          "expected_result": "Generate Cycle Count Schedules dialog appears"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Submit' button",
+          "navigation_path": "Generate Cycle Count Schedules dialog",
+          "ui_element": "Submit button",
+          "test_data_value": null,
+          "expected_result": "Error message 'You cannot generate a schedule for an inactive cycle count.' or similar appears, and process is not submitted"
+        }
+      ],
+      "expected_final_outcome": "The system prevents the submission of the 'Generate Cycle Count Schedules' process for an inactive cycle count and displays an appropriate error message.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You cannot generate a schedule for an inactive cycle count.",
+      "test_data_setup": "Pre-configured cycle count 'INACTIVE_WEEKLY_CC' with Status = 'Inactive'.",
+      "automation_feasibility": "High",
+      "automation_notes": "Verification of specific error message and non-submission of process.",
+      "oracle_notes": "System should enforce business rules, such as not generating schedules for inactive configurations. The exact wording of the error message is critical.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 142,
+      "tc_id": "INV-142",
+      "scenario_id": "TS-INV-002",
+      "requirement_id": "FR-094",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count",
+      "summary": "Verify the system handles generation of cycle count schedules when the scheduled date is a past date.",
+      "tc_name": "Attempt Generating Cycle Count Schedule with Past Scheduled Date — Verify System Rejects Submission",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "Inventory Manager role assigned",
+        "A cycle count 'DAILY_CC_TEST' exists and is active",
+        "Oracle Fusion Cloud 26B environment accessible"
+      ],
+      "test_data": {
+        "Cycle Count Name": "DAILY_CC_TEST",
+        "Organization": "MERIDIAN_EAST_DC",
+        "Scheduled Date": "2024-01-01"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution sub-menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Manage Cycle Counts'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Counts link",
+          "test_data_value": null,
+          "expected_result": "Manage Cycle Counts page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Cycle Count Name' field",
+          "navigation_path": "Manage Cycle Counts page",
+          "ui_element": "Cycle Count Name field",
+          "test_data_value": "DAILY_CC_TEST",
+          "expected_result": "Field displays 'DAILY_CC_TEST'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Search' button",
+          "navigation_path": "Manage Cycle Counts page",
+          "ui_element": "Search button",
+          "test_data_value": null,
+          "expected_result": "Search results display the 'DAILY_CC_TEST' cycle count"
+        },
+        {
+          "step_no": 9,
+          "action": "Select the 'DAILY_CC_TEST' cycle count record",
+          "navigation_path": "Manage Cycle Counts page > Search Results",
+          "ui_element": "Row for DAILY_CC_TEST",
+          "test_data_value": null,
+          "expected_result": "Record is highlighted"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Actions' menu",
+          "navigation_path": "Manage Cycle Counts page",
+          "ui_element": "Actions button",
+          "test_data_value": null,
+          "expected_result": "Actions menu expands"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Generate Cycle Count Schedules'",
+          "navigation_path": "Manage Cycle Counts page > Actions",
+          "ui_element": "Generate Cycle Count Schedules option",
+          "test_data_value": null,
+          "expected_result": "Generate Cycle Count Schedules dialog appears"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Scheduled Date' field",
+          "navigation_path": "Generate Cycle Count Schedules dialog",
+          "ui_element": "Scheduled Date field",
+          "test_data_value": "2024-01-01",
+          "expected_result": "Field displays '01/01/2024'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Submit' button",
+          "navigation_path": "Generate Cycle Count Schedules dialog",
+          "ui_element": "Submit button",
+          "test_data_value": null,
+          "expected_result": "Error message 'The scheduled date cannot be in the past.' or similar appears"
+        }
+      ],
+      "expected_final_outcome": "The system prevents generating a cycle count schedule with a past 'Scheduled Date' and displays a validation error.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The scheduled date cannot be in the past.",
+      "test_data_setup": "Pre-configured active cycle count 'DAILY_CC_TEST'.",
+      "automation_feasibility": "High",
+      "automation_notes": "Interaction with date picker and verification of specific error message.",
+      "oracle_notes": "Oracle Fusion Cloud should have robust date validation for scheduled processes.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 143,
+      "tc_id": "INV-143",
+      "scenario_id": "TS-INV-002",
+      "requirement_id": "FR-094",
+      "pillar": "Security",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count",
+      "summary": "Verify that a user with 'Shipping Clerk' role cannot generate cycle count schedules.",
+      "tc_name": "Prevent Shipping Clerk from Generating Cycle Count Schedules — Verify Access Denied",
+      "test_type": "Security",
+      "priority": "P2",
+      "preconditions": [
+        "Shipping Clerk role assigned to test user",
+        "Oracle Fusion Cloud 26B environment accessible"
+      ],
+      "test_data": {},
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Shipping Clerk at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Home page loads for Shipping Clerk role"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution sub-menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Attempt to locate and click 'Manage Cycle Counts'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Counts link",
+          "test_data_value": null,
+          "expected_result": "The 'Manage Cycle Counts' link is not visible or is greyed out, preventing access to the cycle count generation feature."
+        }
+      ],
+      "expected_final_outcome": "The 'Shipping Clerk' user is unable to access the 'Manage Cycle Counts' task, confirming that the role lacks the privilege to generate cycle count schedules.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You don't have permission to access this page.",
+      "test_data_setup": "User 'Shipping Clerk' created without 'Inventory Manager' role.",
+      "automation_feasibility": "Medium",
+      "automation_notes": "Requires checking UI element visibility or specific error message upon attempted navigation.",
+      "oracle_notes": "Security configuration should prevent roles like 'Shipping Clerk' from managing or generating cycle counts, as per standard role segregation of duties.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 144,
+      "tc_id": "INV-144",
+      "scenario_id": "TS-INV-003",
+      "requirement_id": "FR-095",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count",
+      "summary": "Successfully create and submit a cycle count for V1 - Seattle Mfg.",
+      "tc_name": "Create and Submit Manual Cycle Count for V1 Seattle Manufacturing Successfully",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Inventory Manager role assigned",
+        "Organization 'V1 - Seattle Mfg' is configured",
+        "Item 'AS54888' exists in 'FGI' subinventory within 'V1 - Seattle Mfg'",
+        "Oracle Fusion Cloud 26B environment accessible"
+      ],
+      "test_data": {
+        "Organization": "V1 - Seattle Mfg",
+        "Subinventory": "FGI",
+        "Item": "AS54888",
+        "Quantity": "100",
+        "UOM": "EA",
+        "Transaction Date": "01/15/2026",
+        "Cycle Count Name": "MANUAL_CC_001"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution sub-menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "The Inventory Management workarea loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Manage Cycle Counts'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Counts link",
+          "test_data_value": null,
+          "expected_result": "Manage Cycle Counts page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Create' icon to add a new cycle count",
+          "navigation_path": "Manage Cycle Counts page",
+          "ui_element": "Create icon",
+          "test_data_value": null,
+          "expected_result": "Create Cycle Count dialog/page opens"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Cycle Count Name' field",
+          "navigation_path": "Create Cycle Count dialog",
+          "ui_element": "Cycle Count Name field",
+          "test_data_value": "MANUAL_CC_001",
+          "expected_result": "Field displays 'MANUAL_CC_001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Organization' field",
+          "navigation_path": "Create Cycle Count dialog",
+          "ui_element": "Organization field",
+          "test_data_value": "V1 - Seattle Mfg",
+          "expected_result": "Field displays 'V1 - Seattle Mfg'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Cycle Count dialog",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message 'Cycle Count MANUAL_CC_001 was created.' appears, and the record is saved"
+        }
+      ],
+      "expected_final_outcome": "A new cycle count with name 'MANUAL_CC_001' is successfully created for 'V1 - Seattle Mfg' organization.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Organization: V1 - Seattle Mfg, Subinventory: FGI, Item: AS54888.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard field input and button click, verifying confirmation message.",
+      "oracle_notes": "This case validates the creation of the cycle count definition itself, not the generation of entries.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 145,
+      "tc_id": "INV-145",
+      "scenario_id": "TS-INV-003",
+      "requirement_id": "FR-095",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count",
+      "summary": "Verify error when attempting to generate a cycle count schedule with a blank 'Organization' field.",
+      "tc_name": "Prevent Cycle Count Schedule Generation When Organization Field Is Blank — Verify Validation Error",
+      "test_type": "Negative",
+      "priority": "P1",
+      "preconditions": [
+        "Inventory Manager role assigned",
+        "Oracle Fusion Cloud 26B environment accessible",
+        "A cycle count 'MANUAL_CC_MISS_ORG' is pre-configured and active (will attempt to modify/generate with blank org)"
+      ],
+      "test_data": {
+        "Cycle Count Name": "MANUAL_CC_MISS_ORG",
+        "Organization": ""
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Login successful; Oracle Fusion home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution sub-menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "The page opens showing inventory transaction list"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Manage Cycle Counts'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Counts link",
+          "test_data_value": null,
+          "expected_result": "Manage Cycle Counts page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Create' icon to create a new cycle count",
+          "navigation_path": "Manage Cycle Counts page",
+          "ui_element": "Create icon",
+          "test_data_value": null,
+          "expected_result": "Create Cycle Count dialog/page opens"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Cycle Count Name' field",
+          "navigation_path": "Create Cycle Count dialog",
+          "ui_element": "Cycle Count Name field",
+          "test_data_value": "MANUAL_CC_MISS_ORG",
+          "expected_result": "Field displays 'MANUAL_CC_MISS_ORG'"
+        },
+        {
+          "step_no": 9,
+          "action": "Leave 'Organization' field blank",
+          "navigation_path": "Create Cycle Count dialog",
+          "ui_element": "Organization field",
+          "test_data_value": "",
+          "expected_result": "Field remains empty"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Cycle Count dialog",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message 'You must enter a value for Organization.' appears, and the record is not saved"
+        }
+      ],
+      "expected_final_outcome": "The system displays an error message 'You must enter a value for Organization.' and prevents the creation of the cycle count definition, adhering to the mandatory field rule.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You must enter a value for Organization.",
+      "test_data_setup": "Test data prepared with intentionally invalid values for inventory transaction create (INV-KB-002).",
+      "automation_feasibility": "High",
+      "automation_notes": "Verification of specific error message and non-submission.",
+      "oracle_notes": "This directly addresses FR-095. The error message 'You must enter a value for Organization.' is the expected Redwood UI behavior for mandatory field validation.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 146,
+      "tc_id": "INV-146",
+      "scenario_id": "TS-INV-003",
+      "requirement_id": "FR-095",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count",
+      "summary": "Verify the system prevents creating a duplicate cycle count definition with the same name and organization.",
+      "tc_name": "Prevent Creating Duplicate Cycle Count Definition With Same Name and Organization — Verify System Blocks Creation",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Inventory Manager role assigned",
+        "A cycle count 'EXISTING_CYCLE_COUNT_001' for 'V1 - Seattle Mfg' already exists and is active",
+        "Oracle Fusion Cloud 26B environment accessible"
+      ],
+      "test_data": {
+        "Organization": "V1 - Seattle Mfg",
+        "Cycle Count Name": "EXISTING_CYCLE_COUNT_001"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Login successful; Oracle Fusion home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution sub-menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "The page opens showing inventory transaction list"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Manage Cycle Counts'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Counts link",
+          "test_data_value": null,
+          "expected_result": "Manage Cycle Counts page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Create' icon to create a new cycle count",
+          "navigation_path": "Manage Cycle Counts page",
+          "ui_element": "Create icon",
+          "test_data_value": null,
+          "expected_result": "Create Cycle Count dialog/page opens"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Cycle Count Name' field",
+          "navigation_path": "Create Cycle Count dialog",
+          "ui_element": "Cycle Count Name field",
+          "test_data_value": "EXISTING_CYCLE_COUNT_001",
+          "expected_result": "Field displays 'EXISTING_CYCLE_COUNT_001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Organization' field",
+          "navigation_path": "Create Cycle Count dialog",
+          "ui_element": "Organization field",
+          "test_data_value": "V1 - Seattle Mfg",
+          "expected_result": "Field displays 'V1 - Seattle Mfg'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Cycle Count dialog",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message 'A cycle count with this name already exists for this organization. Enter a unique combination.' appears"
+        }
+      ],
+      "expected_final_outcome": "The system displays an error message 'A cycle count with this name already exists for this organization. Enter a unique combination.' and prevents the creation of a duplicate cycle count.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "A cycle count with this name already exists for this organization. Enter a unique combination.",
+      "test_data_setup": "Pre-existing cycle count 'EXISTING_CYCLE_COUNT_001' in 'V1 - Seattle Mfg'.",
+      "automation_feasibility": "High",
+      "automation_notes": "Verifying specific error message for duplicate entry.",
+      "oracle_notes": "Uniqueness constraint on Cycle Count Name + Organization is a standard business rule. Exact error message wording is important.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 147,
+      "tc_id": "INV-147",
+      "scenario_id": "TS-INV-003",
+      "requirement_id": "FR-095",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count",
+      "summary": "Verify the system handles max character length for Cycle Count Name during creation.",
+      "tc_name": "Create Cycle Count Definition Using Max Character Length for Cycle Count Name — Verify Success",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "Inventory Manager role assigned",
+        "Organization 'V1 - Seattle Mfg' is configured",
+        "Cycle Count Name field supports up to 30 characters (common Oracle standard)",
+        "Oracle Fusion Cloud 26B environment accessible"
+      ],
+      "test_data": {
+        "Organization": "V1 - Seattle Mfg",
+        "Cycle Count Name": "ABCDEFGHIJABCDEFGHIJABCDEFGH"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Login successful; home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution sub-menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Manage Cycle Counts'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Counts link",
+          "test_data_value": null,
+          "expected_result": "Manage Cycle Counts page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Create' icon to add a new cycle count",
+          "navigation_path": "Manage Cycle Counts page",
+          "ui_element": "Create icon",
+          "test_data_value": null,
+          "expected_result": "Create Cycle Count dialog/page opens"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Cycle Count Name' field",
+          "navigation_path": "Create Cycle Count dialog",
+          "ui_element": "Cycle Count Name field",
+          "test_data_value": "ABCDEFGHIJABCDEFGHIJABCDEFGH",
+          "expected_result": "Field displays 'ABCDEFGHIJABCDEFGHIJABCDEFGH'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Organization' field",
+          "navigation_path": "Create Cycle Count dialog",
+          "ui_element": "Organization field",
+          "test_data_value": "V1 - Seattle Mfg",
+          "expected_result": "Field displays 'V1 - Seattle Mfg'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Cycle Count dialog",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message 'Cycle Count ABCDEFGHIJABCDEFGHIJABCDEFGH was created.' appears"
+        }
+      ],
+      "expected_final_outcome": "A new cycle count is successfully created with a 'Cycle Count Name' at its maximum allowed character length.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Master data: Organization 'V1 - Seattle Mfg'.",
+      "automation_feasibility": "High",
+      "automation_notes": "Inputting max string length and verifying successful save.",
+      "oracle_notes": "Common Oracle Fusion fields for names/codes typically have a 30-character limit. Testing this boundary confirms proper field validation.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 148,
+      "tc_id": "INV-148",
+      "scenario_id": "TS-INV-003",
+      "requirement_id": "FR-095",
+      "pillar": "Security",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count",
+      "summary": "Verify that a user with 'Inventory Analyst' role cannot create a new cycle count schedule.",
+      "tc_name": "Prevent Inventory Analyst from Creating Cycle Count Schedules — Verify Access Denied",
+      "test_type": "Security",
+      "priority": "P2",
+      "preconditions": [
+        "Inventory Analyst role assigned to test user",
+        "Oracle Fusion Cloud 26B environment accessible"
+      ],
+      "test_data": {},
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Analyst at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Login successful; Oracle Fusion home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution sub-menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "The page opens showing inventory transaction list"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Attempt to locate and click 'Manage Cycle Counts'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Counts link",
+          "test_data_value": null,
+          "expected_result": "The 'Manage Cycle Counts' link is not visible or attempting to click results in 'You don't have permission to access this page.' error"
+        }
+      ],
+      "expected_final_outcome": "The 'Inventory Analyst' user is unable to access the 'Manage Cycle Counts' task, confirming that this role lacks the privilege to create or manage cycle count schedules.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You don't have permission to access this page.",
+      "test_data_setup": "User 'Inventory Analyst' created without 'Inventory Manager' role.",
+      "automation_feasibility": "Medium",
+      "automation_notes": "Requires verifying non-visibility of a menu item or a specific access denied message.",
+      "oracle_notes": "Role-based access control must prevent unauthorized users (e.g., Inventory Analyst) from creating or managing cycle counts if they are not assigned the appropriate 'Inventory Manager' role.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 149,
+      "tc_id": "INV-149",
+      "scenario_id": "TS-INV-CC-001",
+      "requirement_id": "FR-096",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count Management",
+      "summary": "Verify successful blocking of a new cycle count for an item already under open count.",
+      "tc_name": "Block New Cycle Count Generation for Item Already Under Open Count Successfully",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Inventory Manager role",
+        "An existing cycle count (e.g., CC-2026-001) is open for Item AS54888 in V1 - Seattle Mfg, Subinventory FGI.",
+        "Organization: V1 - Seattle Mfg is configured for cycle counting."
+      ],
+      "test_data": {
+        "Organization": "V1 - Seattle Mfg",
+        "Cycle Count Name": "CC-2026-002",
+        "Description": "Attempt to create a new count while AS54888 has an open count",
+        "Item": "AS54888",
+        "Subinventory": "FGI"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Cycle Counts'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Counts link",
+          "test_data_value": null,
+          "expected_result": "Manage Cycle Counts page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Cycle Counts page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Cycle Count page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Organization' field",
+          "navigation_path": "Create Cycle Count page",
+          "ui_element": "Organization dropdown",
+          "test_data_value": "V1 - Seattle Mfg",
+          "expected_result": "Field displays 'V1 - Seattle Mfg'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Cycle Count Name' field",
+          "navigation_path": "Create Cycle Count page",
+          "ui_element": "Cycle Count Name text input",
+          "test_data_value": "CC-2026-002",
+          "expected_result": "Field displays 'CC-2026-002'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Description' field",
+          "navigation_path": "Create Cycle Count page",
+          "ui_element": "Description text input",
+          "test_data_value": "Attempt to create a new count while AS54888 has an open count",
+          "expected_result": "Field displays 'Attempt to create a new count while AS54888 has an open count'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Add Item' button",
+          "navigation_path": "Create Cycle Count page",
+          "ui_element": "Add Item button",
+          "test_data_value": null,
+          "expected_result": "Add Item dialog opens"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Item' field in Add Item dialog",
+          "navigation_path": "Create Cycle Count page > Add Item dialog",
+          "ui_element": "Item text input",
+          "test_data_value": "AS54888",
+          "expected_result": "Field displays 'AS54888'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Subinventory' field in Add Item dialog",
+          "navigation_path": "Create Cycle Count page > Add Item dialog",
+          "ui_element": "Subinventory text input",
+          "test_data_value": "FGI",
+          "expected_result": "Field displays 'FGI'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'OK' button in Add Item dialog",
+          "navigation_path": "Create Cycle Count page > Add Item dialog",
+          "ui_element": "OK button",
+          "test_data_value": null,
+          "expected_result": "System displays a warning message and item is not added"
+        }
+      ],
+      "expected_final_outcome": "Cycle Count for Item AS54888 is not created, and system displays a warning message indicating an open count already exists for the item.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "A cycle count for item AS54888 in subinventory FGI already exists and has an open count. You cannot create a new cycle count for this item while the existing count is open.",
+      "test_data_setup": "Pre-existing open cycle count CC-2026-001 for Item AS54888, Subinventory FGI, Organization V1 - Seattle Mfg.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard UI interactions, identifiable elements.",
+      "oracle_notes": "This business rule is enforced at the time of adding items to a new cycle count.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 150,
+      "tc_id": "INV-150",
+      "scenario_id": "TS-INV-CC-001",
+      "requirement_id": "FR-096",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count Management",
+      "summary": "Verify the system prevents cycle count creation when the Cycle Count Name is missing.",
+      "tc_name": "Prevent Cycle Count Creation When Cycle Count Name Field Is Blank And System Prompts Error",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Inventory Manager role",
+        "Organization: V1 - Seattle Mfg is configured for cycle counting."
+      ],
+      "test_data": {
+        "Organization": "V1 - Seattle Mfg",
+        "Cycle Count Name": "",
+        "Description": "Test missing Cycle Count Name",
+        "Item": "AS54889",
+        "Subinventory": "FGI"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Cycle Counts'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Counts link",
+          "test_data_value": null,
+          "expected_result": "Manage Cycle Counts page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Cycle Counts page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Cycle Count page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Organization' field",
+          "navigation_path": "Create Cycle Count page",
+          "ui_element": "Organization dropdown",
+          "test_data_value": "V1 - Seattle Mfg",
+          "expected_result": "Field displays 'V1 - Seattle Mfg'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Description' field",
+          "navigation_path": "Create Cycle Count page",
+          "ui_element": "Description text input",
+          "test_data_value": "Test missing Cycle Count Name",
+          "expected_result": "Field displays 'Test missing Cycle Count Name'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Cycle Count page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Validation error message appears: 'You must enter a value for the Cycle Count Name field.'"
+        }
+      ],
+      "expected_final_outcome": "Cycle Count is not created, and an error message prompts the user to enter the mandatory 'Cycle Count Name' field.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You must enter a value for the Cycle Count Name field.",
+      "test_data_setup": "None",
+      "automation_feasibility": "High",
+      "automation_notes": "Mandatory field validation is a common and easily automated check.",
+      "oracle_notes": "Standard Oracle field validation behavior.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 151,
+      "tc_id": "INV-151",
+      "scenario_id": "TS-INV-CC-001",
+      "requirement_id": "FR-096",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count Management",
+      "summary": "Verify the system prevents creating a cycle count with a duplicate name within the same organization.",
+      "tc_name": "Prevent Cycle Count Creation When Cycle Count Name Is Duplicate Within Same Organization",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Inventory Manager role",
+        "A cycle count named 'DailyCount001' already exists for V1 - Seattle Mfg.",
+        "Organization: V1 - Seattle Mfg is configured for cycle counting."
+      ],
+      "test_data": {
+        "Organization": "V1 - Seattle Mfg",
+        "Cycle Count Name": "DailyCount001",
+        "Description": "Attempt to create a duplicate count name",
+        "Item": "AS54890",
+        "Subinventory": "FGI"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Cycle Counts'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Counts link",
+          "test_data_value": null,
+          "expected_result": "Manage Cycle Counts page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Cycle Counts page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Cycle Count page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Organization' field",
+          "navigation_path": "Create Cycle Count page",
+          "ui_element": "Organization dropdown",
+          "test_data_value": "V1 - Seattle Mfg",
+          "expected_result": "Field displays 'V1 - Seattle Mfg'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Cycle Count Name' field",
+          "navigation_path": "Create Cycle Count page",
+          "ui_element": "Cycle Count Name text input",
+          "test_data_value": "DailyCount001",
+          "expected_result": "Field displays 'DailyCount001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Description' field",
+          "navigation_path": "Create Cycle Count page",
+          "ui_element": "Description text input",
+          "test_data_value": "Attempt to create a duplicate count name",
+          "expected_result": "Field displays 'Attempt to create a duplicate count name'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Cycle Count page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message appears: 'A cycle count with this name already exists for this organization. Enter a unique name.'"
+        }
+      ],
+      "expected_final_outcome": "Cycle Count is not created, and an error message indicates that a cycle count with the same name already exists for the organization.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "A cycle count with this name already exists for this organization. Enter a unique name.",
+      "test_data_setup": "Pre-existing Cycle Count 'DailyCount001' in Organization V1 - Seattle Mfg.",
+      "automation_feasibility": "High",
+      "automation_notes": "Duplication checks are standard business rule validations.",
+      "oracle_notes": "Unique key constraint on Cycle Count Name per organization.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 152,
+      "tc_id": "INV-152",
+      "scenario_id": "TS-INV-CC-001",
+      "requirement_id": "FR-096",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count Management",
+      "summary": "Verify the 'Description' field accepts maximum character length (240 characters) without error.",
+      "tc_name": "Create Cycle Count with Description Field Using Maximum Allowed Character Length of 240",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "Inventory Manager role",
+        "Organization: V1 - Seattle Mfg is configured for cycle counting."
+      ],
+      "test_data": {
+        "Organization": "V1 - Seattle Mfg",
+        "Cycle Count Name": "LongDescCount001",
+        "Description": "This is a very long description field specifically designed to test the boundary conditions of the Cycle Count Description field in Oracle Fusion Cloud. It contains exactly 240 characters to ensure that the system handles maximum length input correctly without truncation or error.",
+        "Item": "AS54891",
+        "Subinventory": "FGI"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Cycle Counts'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Counts link",
+          "test_data_value": null,
+          "expected_result": "Manage Cycle Counts page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Cycle Counts page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Cycle Count page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Organization' field",
+          "navigation_path": "Create Cycle Count page",
+          "ui_element": "Organization dropdown",
+          "test_data_value": "V1 - Seattle Mfg",
+          "expected_result": "Field displays 'V1 - Seattle Mfg'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Cycle Count Name' field",
+          "navigation_path": "Create Cycle Count page",
+          "ui_element": "Cycle Count Name text input",
+          "test_data_value": "LongDescCount001",
+          "expected_result": "Field displays 'LongDescCount001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Description' field",
+          "navigation_path": "Create Cycle Count page",
+          "ui_element": "Description text input",
+          "test_data_value": "This is a very long description field specifically designed to test the boundary conditions of the Cycle Count Description field in Oracle Fusion Cloud. It contains exactly 240 characters to ensure that the system handles maximum length input correctly without truncation or error.",
+          "expected_result": "Field displays 'This is a very long description field specifically designed to test the boundary conditions of the Cycle Count Description field in Oracle Fusion Cloud. It contains exactly 240 characters to ensure that the system handles maximum length input correctly without truncation or error.'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Create Cycle Count page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message 'Cycle Count LongDescCount001 was created.' displays, and the Cycle Count is saved with the full description."
+        }
+      ],
+      "expected_final_outcome": "Cycle Count 'LongDescCount001' is created successfully with the full 240-character description.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "None",
+      "automation_feasibility": "High",
+      "automation_notes": "Long text input is generally straightforward to automate.",
+      "oracle_notes": "Standard field length validation for text fields.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 153,
+      "tc_id": "INV-153",
+      "scenario_id": "TS-INV-CC-001",
+      "requirement_id": "FR-096",
+      "pillar": "Security",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count Management",
+      "summary": "Verify a Shipping Clerk cannot access the 'Manage Cycle Counts' task.",
+      "tc_name": "Prevent Shipping Clerk Role From Accessing Manage Cycle Counts Task",
+      "test_type": "Security",
+      "priority": "P2",
+      "preconditions": [
+        "Shipping Clerk role assigned",
+        "No 'Inventory Manager' or similar cycle count creation privileges for Shipping Clerk."
+      ],
+      "test_data": {},
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Shipping Clerk at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Attempt to locate 'Manage Cycle Counts' link in the Tasks panel",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "'Manage Cycle Counts' link",
+          "test_data_value": null,
+          "expected_result": "'Manage Cycle Counts' link is not visible or is disabled"
+        }
+      ],
+      "expected_final_outcome": "Shipping Clerk role is unable to access the 'Manage Cycle Counts' task, demonstrating proper role-based access control.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The 'Manage Cycle Counts' link should not be present or should be greyed out/inaccessible for the 'Shipping Clerk' role.",
+      "test_data_setup": "User 'Shipping Clerk' created and assigned 'Shipping Clerk' role only.",
+      "automation_feasibility": "Medium",
+      "automation_notes": "Verification of element visibility or enabled state is required.",
+      "oracle_notes": "Role-based security configuration is key here. 'Shipping Clerk' should not have privileges for cycle count management.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 154,
+      "tc_id": "INV-154",
+      "scenario_id": "TS-INV-CC-002",
+      "requirement_id": "FR-097",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count Management",
+      "summary": "Verify successful generation of a cycle count schedule with a past effective date.",
+      "tc_name": "Generate Cycle Count Schedule With Past Effective Date And System Processes Successfully",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Inventory Manager role",
+        "Organization: V1 - Seattle Mfg is configured for cycle counting.",
+        "Item AS54888 exists and is assigned to 'A-items (weekly)' ABC class."
+      ],
+      "test_data": {
+        "Organization": "V1 - Seattle Mfg",
+        "Cycle Count Name": "PastDateCount001",
+        "Description": "Schedule with a past effective date",
+        "ABC Class": "A-items (weekly)",
+        "Schedule Type": "Weekly",
+        "Effective Date": "2023-01-01",
+        "Recurrence Interval": "1"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Cycle Count Schedules'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Count Schedules link",
+          "test_data_value": null,
+          "expected_result": "Manage Cycle Count Schedules page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Cycle Count Schedules page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Cycle Count Schedule page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Organization' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Organization dropdown",
+          "test_data_value": "V1 - Seattle Mfg",
+          "expected_result": "Field displays 'V1 - Seattle Mfg'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Cycle Count Name' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Cycle Count Name text input",
+          "test_data_value": "PastDateCount001",
+          "expected_result": "Field displays 'PastDateCount001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Description' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Description text input",
+          "test_data_value": "Schedule with a past effective date",
+          "expected_result": "Field displays 'Schedule with a past effective date'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'ABC Class' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "ABC Class dropdown",
+          "test_data_value": "A-items (weekly)",
+          "expected_result": "Field displays 'A-items (weekly)'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Schedule Type' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Schedule Type dropdown",
+          "test_data_value": "Weekly",
+          "expected_result": "Field displays 'Weekly'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Effective Date' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Effective Date date picker",
+          "test_data_value": "2023-01-01",
+          "expected_result": "Field displays '2023-01-01'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Recurrence Interval' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Recurrence Interval text input",
+          "test_data_value": "1",
+          "expected_result": "Field displays '1'"
+        },
+        {
+          "step_no": 14,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message 'Cycle Count Schedule PastDateCount001 was created.' displays, and the schedule is saved."
+        }
+      ],
+      "expected_final_outcome": "Cycle Count Schedule 'PastDateCount001' is created successfully with the past effective date. The system should process counts based on the schedule, starting from the past date, and generate relevant count requests.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "None",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard form filling and date picker interaction. Verification involves checking the creation of count requests as per the past schedule.",
+      "oracle_notes": "Oracle allows past effective dates for cycle count schedules, and the system typically back-generates counts if the schedule is active from a past date.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 155,
+      "tc_id": "INV-155",
+      "scenario_id": "TS-INV-CC-002",
+      "requirement_id": "FR-097",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count Management",
+      "summary": "Verify the system prevents cycle count schedule creation when 'Schedule Type' is missing.",
+      "tc_name": "Prevent Cycle Count Schedule Creation When Schedule Type Field Is Missing And System Prompts Error",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Inventory Manager role",
+        "Organization: V1 - Seattle Mfg is configured for cycle counting."
+      ],
+      "test_data": {
+        "Organization": "V1 - Seattle Mfg",
+        "Cycle Count Name": "MissingScheduleType",
+        "Description": "Test missing Schedule Type",
+        "ABC Class": "A-items (weekly)",
+        "Schedule Type": "",
+        "Effective Date": "2024-01-01",
+        "Recurrence Interval": "1"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Cycle Count Schedules'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Count Schedules link",
+          "test_data_value": null,
+          "expected_result": "Manage Cycle Count Schedules page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Cycle Count Schedules page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Cycle Count Schedule page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Organization' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Organization dropdown",
+          "test_data_value": "V1 - Seattle Mfg",
+          "expected_result": "Field displays 'V1 - Seattle Mfg'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Cycle Count Name' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Cycle Count Name text input",
+          "test_data_value": "MissingScheduleType",
+          "expected_result": "Field displays 'MissingScheduleType'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'ABC Class' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "ABC Class dropdown",
+          "test_data_value": "A-items (weekly)",
+          "expected_result": "Field displays 'A-items (weekly)'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Effective Date' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Effective Date date picker",
+          "test_data_value": "2024-01-01",
+          "expected_result": "Field displays '2024-01-01'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Recurrence Interval' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Recurrence Interval text input",
+          "test_data_value": "1",
+          "expected_result": "Field displays '1'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Validation error message appears: 'You must enter a value for the Schedule Type field.'"
+        }
+      ],
+      "expected_final_outcome": "Cycle Count Schedule is not created, and an error message prompts the user to enter the mandatory 'Schedule Type' field.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You must enter a value for the Schedule Type field.",
+      "test_data_setup": "None",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard mandatory field validation.",
+      "oracle_notes": "Standard Oracle field validation behavior.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 156,
+      "tc_id": "INV-156",
+      "scenario_id": "TS-INV-CC-002",
+      "requirement_id": "FR-097",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count Management",
+      "summary": "Verify the system prevents creating a cycle count schedule with an ABC Class that does not exist.",
+      "tc_name": "Prevent Cycle Count Schedule Creation When ABC Class Is Invalid And System Prompts Error",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Inventory Manager role",
+        "Organization: V1 - Seattle Mfg is configured for cycle counting.",
+        "ABC Class 'INVALID_CLASS' does not exist in the system."
+      ],
+      "test_data": {
+        "Organization": "V1 - Seattle Mfg",
+        "Cycle Count Name": "InvalidABCClass",
+        "Description": "Schedule with invalid ABC Class",
+        "ABC Class": "INVALID_CLASS",
+        "Schedule Type": "Weekly",
+        "Effective Date": "2024-01-01",
+        "Recurrence Interval": "1"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Cycle Count Schedules'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Count Schedules link",
+          "test_data_value": null,
+          "expected_result": "Manage Cycle Count Schedules page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Cycle Count Schedules page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Cycle Count Schedule page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Organization' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Organization dropdown",
+          "test_data_value": "V1 - Seattle Mfg",
+          "expected_result": "Field displays 'V1 - Seattle Mfg'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Cycle Count Name' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Cycle Count Name text input",
+          "test_data_value": "InvalidABCClass",
+          "expected_result": "Field displays 'InvalidABCClass'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'ABC Class' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "ABC Class dropdown",
+          "test_data_value": "INVALID_CLASS",
+          "expected_result": "Field displays 'INVALID_CLASS' (or attempts to)"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Schedule Type' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Schedule Type dropdown",
+          "test_data_value": "Weekly",
+          "expected_result": "Field displays 'Weekly'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Effective Date' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Effective Date date picker",
+          "test_data_value": "2024-01-01",
+          "expected_result": "Field displays '2024-01-01'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Recurrence Interval' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Recurrence Interval text input",
+          "test_data_value": "1",
+          "expected_result": "Field displays '1'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Validation error message appears: 'The value provided for the ABC Class is invalid. Verify the value and try again.'"
+        }
+      ],
+      "expected_final_outcome": "Cycle Count Schedule is not created, and an error message indicates the ABC Class is invalid.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The value provided for the ABC Class is invalid. Verify the value and try again.",
+      "test_data_setup": "None",
+      "automation_feasibility": "High",
+      "automation_notes": "Input validation for dropdowns or lookups is usually handled by the UI.",
+      "oracle_notes": "Standard Oracle data validation checks against master data.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 157,
+      "tc_id": "INV-157",
+      "scenario_id": "TS-INV-CC-002",
+      "requirement_id": "FR-097",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count Management",
+      "summary": "Verify the 'Recurrence Interval' field accepts zero quantity for a cycle count schedule.",
+      "tc_name": "Create Cycle Count Schedule With Zero Quantity For Recurrence Interval Field",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "Inventory Manager role",
+        "Organization: V1 - Seattle Mfg is configured for cycle counting.",
+        "Item AS54888 exists and is assigned to 'A-items (weekly)' ABC class."
+      ],
+      "test_data": {
+        "Organization": "V1 - Seattle Mfg",
+        "Cycle Count Name": "ZeroRecurrence",
+        "Description": "Schedule with zero recurrence interval",
+        "ABC Class": "A-items (weekly)",
+        "Schedule Type": "Weekly",
+        "Effective Date": "2024-06-01",
+        "Recurrence Interval": "0"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Cycle Count Schedules'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Count Schedules link",
+          "test_data_value": null,
+          "expected_result": "Manage Cycle Count Schedules page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Cycle Count Schedules page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Cycle Count Schedule page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Organization' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Organization dropdown",
+          "test_data_value": "V1 - Seattle Mfg",
+          "expected_result": "Field displays 'V1 - Seattle Mfg'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Cycle Count Name' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Cycle Count Name text input",
+          "test_data_value": "ZeroRecurrence",
+          "expected_result": "Field displays 'ZeroRecurrence'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'ABC Class' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "ABC Class dropdown",
+          "test_data_value": "A-items (weekly)",
+          "expected_result": "Field displays 'A-items (weekly)'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Schedule Type' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Schedule Type dropdown",
+          "test_data_value": "Weekly",
+          "expected_result": "Field displays 'Weekly'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Effective Date' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Effective Date date picker",
+          "test_data_value": "2024-06-01",
+          "expected_result": "Field displays '2024-06-01'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Recurrence Interval' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Recurrence Interval text input",
+          "test_data_value": "0",
+          "expected_result": "Field displays '0'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Validation error message appears: 'The value for Recurrence Interval must be greater than 0.'"
+        }
+      ],
+      "expected_final_outcome": "Cycle Count Schedule is not created, and an error message prevents saving with a zero recurrence interval.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The value for Recurrence Interval must be greater than 0.",
+      "test_data_setup": "None",
+      "automation_feasibility": "High",
+      "automation_notes": "Numerical input validation and error message capture.",
+      "oracle_notes": "Recurrence interval typically must be a positive integer for scheduling purposes.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 158,
+      "tc_id": "INV-158",
+      "scenario_id": "TS-INV-CC-002",
+      "requirement_id": "FR-097",
+      "pillar": "Security",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count Management",
+      "summary": "Verify an Inventory Analyst cannot create cycle count schedules.",
+      "tc_name": "Prevent Inventory Analyst Role From Creating Cycle Count Schedules",
+      "test_type": "Security",
+      "priority": "P2",
+      "preconditions": [
+        "Inventory Analyst role assigned",
+        "No 'Inventory Manager' or similar cycle count schedule creation privileges for Inventory Analyst."
+      ],
+      "test_data": {},
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Analyst at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Attempt to locate 'Manage Cycle Count Schedules' link in the Tasks panel",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "'Manage Cycle Count Schedules' link",
+          "test_data_value": null,
+          "expected_result": "'Manage Cycle Count Schedules' link is not visible or is disabled"
+        }
+      ],
+      "expected_final_outcome": "Inventory Analyst role is unable to access the 'Manage Cycle Count Schedules' task, demonstrating proper role-based access control.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The 'Manage Cycle Count Schedules' link should not be present or should be greyed out/inaccessible for the 'Inventory Analyst' role.",
+      "test_data_setup": "User 'Inventory Analyst' created and assigned 'Inventory Analyst' role only.",
+      "automation_feasibility": "Medium",
+      "automation_notes": "Verification of element visibility or enabled state is required.",
+      "oracle_notes": "Role-based security configuration ensures only authorized roles can manage cycle count schedules.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 159,
+      "tc_id": "INV-159",
+      "scenario_id": "TS-INV-CC-003",
+      "requirement_id": "FR-106",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count Management",
+      "summary": "Verify successful generation of a weekly cycle count schedule for 'A-items (weekly)' classification.",
+      "tc_name": "Generate Weekly Cycle Count Schedule For A-Items Weekly Classification Successfully",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Inventory Manager role",
+        "Organization: V1 - Seattle Mfg is configured for cycle counting.",
+        "'A-items (weekly)' ABC class is defined and associated with items (e.g., AS54888).",
+        "Cycle count schedule 'WeeklyAItems' does not exist."
+      ],
+      "test_data": {
+        "Organization": "V1 - Seattle Mfg",
+        "Cycle Count Name": "WeeklyAItems",
+        "Description": "Weekly schedule for A-items",
+        "ABC Class": "A-items (weekly)",
+        "Schedule Type": "Weekly",
+        "Effective Date": "2024-07-01",
+        "Recurrence Interval": "1"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Cycle Count Schedules'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Count Schedules link",
+          "test_data_value": null,
+          "expected_result": "Manage Cycle Count Schedules page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Cycle Count Schedules page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Cycle Count Schedule page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Organization' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Organization dropdown",
+          "test_data_value": "V1 - Seattle Mfg",
+          "expected_result": "Field displays 'V1 - Seattle Mfg'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Cycle Count Name' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Cycle Count Name text input",
+          "test_data_value": "WeeklyAItems",
+          "expected_result": "Field displays 'WeeklyAItems'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Description' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Description text input",
+          "test_data_value": "Weekly schedule for A-items",
+          "expected_result": "Field displays 'Weekly schedule for A-items'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'ABC Class' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "ABC Class dropdown",
+          "test_data_value": "A-items (weekly)",
+          "expected_result": "Field displays 'A-items (weekly)'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Schedule Type' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Schedule Type dropdown",
+          "test_data_value": "Weekly",
+          "expected_result": "Field displays 'Weekly'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Effective Date' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Effective Date date picker",
+          "test_data_value": "2024-07-01",
+          "expected_result": "Field displays '2024-07-01'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Recurrence Interval' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Recurrence Interval text input",
+          "test_data_value": "1",
+          "expected_result": "Field displays '1'"
+        },
+        {
+          "step_no": 14,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message 'Cycle Count Schedule WeeklyAItems was created.' displays, and the schedule is saved."
+        }
+      ],
+      "expected_final_outcome": "Cycle Count Schedule 'WeeklyAItems' is created successfully for the 'A-items (weekly)' ABC class, set to recur weekly.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "ABC Class 'A-items (weekly)' defined; items classified as 'A-items (weekly)'.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard creation flow. Verification involves checking for the created schedule in the list.",
+      "oracle_notes": "Proper configuration of ABC classes is a prerequisite for this functionality.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 160,
+      "tc_id": "INV-160",
+      "scenario_id": "TS-INV-CC-003",
+      "requirement_id": "FR-106",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count Management",
+      "summary": "Verify the system prevents cycle count schedule creation when 'Organization' is missing.",
+      "tc_name": "Prevent Cycle Count Schedule Creation When Organization Field Is Blank And System Prompts Error",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Inventory Manager role"
+      ],
+      "test_data": {
+        "Organization": "",
+        "Cycle Count Name": "MissingOrg",
+        "Description": "Test missing Organization",
+        "ABC Class": "A-items (weekly)",
+        "Schedule Type": "Weekly",
+        "Effective Date": "2024-07-01",
+        "Recurrence Interval": "1"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Cycle Count Schedules'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Count Schedules link",
+          "test_data_value": null,
+          "expected_result": "Manage Cycle Count Schedules page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Cycle Count Schedules page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Cycle Count Schedule page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Cycle Count Name' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Cycle Count Name text input",
+          "test_data_value": "MissingOrg",
+          "expected_result": "Field displays 'MissingOrg'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'ABC Class' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "ABC Class dropdown",
+          "test_data_value": "A-items (weekly)",
+          "expected_result": "Field displays 'A-items (weekly)'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Schedule Type' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Schedule Type dropdown",
+          "test_data_value": "Weekly",
+          "expected_result": "Field displays 'Weekly'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Effective Date' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Effective Date date picker",
+          "test_data_value": "2024-07-01",
+          "expected_result": "Field displays '2024-07-01'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Recurrence Interval' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Recurrence Interval text input",
+          "test_data_value": "1",
+          "expected_result": "Field displays '1'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Validation error message appears: 'You must enter a value for the Organization field.'"
+        }
+      ],
+      "expected_final_outcome": "Cycle Count Schedule is not created, and an error message prompts the user to enter the mandatory 'Organization' field.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You must enter a value for the Organization field.",
+      "test_data_setup": "None",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard mandatory field validation.",
+      "oracle_notes": "Organization is a fundamental mandatory field for most SCM configurations.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 161,
+      "tc_id": "INV-161",
+      "scenario_id": "TS-INV-CC-003",
+      "requirement_id": "FR-106",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count Management",
+      "summary": "Verify the system prevents creating a weekly cycle count schedule for an ABC class configured for daily counts.",
+      "tc_name": "Prevent Weekly Cycle Count Schedule Generation For ABC Class Configured For Daily Count",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Inventory Manager role",
+        "Organization: V1 - Seattle Mfg is configured for cycle counting.",
+        "'B-items (daily)' ABC class is defined and configured for Daily schedule type.",
+        "Cycle count schedule 'ConflictingSchedule' does not exist."
+      ],
+      "test_data": {
+        "Organization": "V1 - Seattle Mfg",
+        "Cycle Count Name": "ConflictingSchedule",
+        "Description": "Attempt weekly for daily ABC class",
+        "ABC Class": "B-items (daily)",
+        "Schedule Type": "Weekly",
+        "Effective Date": "2024-07-01",
+        "Recurrence Interval": "1"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Cycle Count Schedules'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Count Schedules link",
+          "test_data_value": null,
+          "expected_result": "Manage Cycle Count Schedules page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Cycle Count Schedules page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Cycle Count Schedule page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Organization' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Organization dropdown",
+          "test_data_value": "V1 - Seattle Mfg",
+          "expected_result": "Field displays 'V1 - Seattle Mfg'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Cycle Count Name' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Cycle Count Name text input",
+          "test_data_value": "ConflictingSchedule",
+          "expected_result": "Field displays 'ConflictingSchedule'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'ABC Class' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "ABC Class dropdown",
+          "test_data_value": "B-items (daily)",
+          "expected_result": "Field displays 'B-items (daily)'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Schedule Type' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Schedule Type dropdown",
+          "test_data_value": "Weekly",
+          "expected_result": "Field displays 'Weekly'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Effective Date' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Effective Date date picker",
+          "test_data_value": "2024-07-01",
+          "expected_result": "Field displays '2024-07-01'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Recurrence Interval' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Recurrence Interval text input",
+          "test_data_value": "1",
+          "expected_result": "Field displays '1'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Validation error message appears: 'The Schedule Type specified is not compatible with the selected ABC Class. Review the ABC Class setup.'"
+        }
+      ],
+      "expected_final_outcome": "Cycle Count Schedule is not created, and an error message indicates an incompatibility between the selected Schedule Type and ABC Class configuration.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The Schedule Type specified is not compatible with the selected ABC Class. Review the ABC Class setup.",
+      "test_data_setup": "ABC Class 'B-items (daily)' configured for Daily counts.",
+      "automation_feasibility": "High",
+      "automation_notes": "Business rule validation, error message capture.",
+      "oracle_notes": "ABC Class setup defines allowable schedule types. This is a configurable business rule.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 162,
+      "tc_id": "INV-162",
+      "scenario_id": "TS-INV-CC-003",
+      "requirement_id": "FR-106",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count Management",
+      "summary": "Verify the 'Recurrence Interval' field accepts maximum value (e.g., 999) for a cycle count schedule.",
+      "tc_name": "Create Cycle Count Schedule With Maximum Recurrence Interval Value Of 999",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "Inventory Manager role",
+        "Organization: V1 - Seattle Mfg is configured for cycle counting.",
+        "'A-items (weekly)' ABC class is defined and associated with items (e.g., AS54888)."
+      ],
+      "test_data": {
+        "Organization": "V1 - Seattle Mfg",
+        "Cycle Count Name": "MaxRecurrence999",
+        "Description": "Schedule with maximum recurrence interval",
+        "ABC Class": "A-items (weekly)",
+        "Schedule Type": "Weekly",
+        "Effective Date": "2024-07-01",
+        "Recurrence Interval": "999"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Cycle Count Schedules'",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "Manage Cycle Count Schedules link",
+          "test_data_value": null,
+          "expected_result": "Manage Cycle Count Schedules page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create' button",
+          "navigation_path": "Manage Cycle Count Schedules page",
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Cycle Count Schedule page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Organization' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Organization dropdown",
+          "test_data_value": "V1 - Seattle Mfg",
+          "expected_result": "Field displays 'V1 - Seattle Mfg'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Cycle Count Name' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Cycle Count Name text input",
+          "test_data_value": "MaxRecurrence999",
+          "expected_result": "Field displays 'MaxRecurrence999'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'ABC Class' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "ABC Class dropdown",
+          "test_data_value": "A-items (weekly)",
+          "expected_result": "Field displays 'A-items (weekly)'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Schedule Type' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Schedule Type dropdown",
+          "test_data_value": "Weekly",
+          "expected_result": "Field displays 'Weekly'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Effective Date' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Effective Date date picker",
+          "test_data_value": "2024-07-01",
+          "expected_result": "Field displays '2024-07-01'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Recurrence Interval' field",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Recurrence Interval text input",
+          "test_data_value": "999",
+          "expected_result": "Field displays '999'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Create Cycle Count Schedule page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message 'Cycle Count Schedule MaxRecurrence999 was created.' displays, and the schedule is saved."
+        }
+      ],
+      "expected_final_outcome": "Cycle Count Schedule 'MaxRecurrence999' is created successfully with the maximum recurrence interval value.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "None",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard numeric input validation.",
+      "oracle_notes": "The maximum allowed value for recurrence interval can vary, 999 is a common upper limit for such fields.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    },
+    {
+      "s_no": 163,
+      "tc_id": "INV-163",
+      "scenario_id": "TS-INV-CC-003",
+      "requirement_id": "FR-106",
+      "pillar": "Security",
+      "module": "Inventory Management",
+      "sub_module": "Cycle Count Management",
+      "summary": "Verify a Receiving Clerk cannot create cycle count schedules.",
+      "tc_name": "Prevent Receiving Clerk Role From Creating Cycle Count Schedules",
+      "test_type": "Security",
+      "priority": "P2",
+      "preconditions": [
+        "Receiving Clerk role assigned",
+        "No 'Inventory Manager' or similar cycle count schedule creation privileges for Receiving Clerk."
+      ],
+      "test_data": {},
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Receiving Clerk at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and password fields",
+          "test_data_value": null,
+          "expected_result": "Login successful; Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": "Home page",
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in Navigator",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks' panel tab",
+          "navigation_path": "Inventory Management workarea",
+          "ui_element": "Tasks panel tab",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Attempt to locate 'Manage Cycle Count Schedules' link in the Tasks panel",
+          "navigation_path": "Inventory Management workarea > Tasks",
+          "ui_element": "'Manage Cycle Count Schedules' link",
+          "test_data_value": null,
+          "expected_result": "'Manage Cycle Count Schedules' link is not visible or is disabled"
+        }
+      ],
+      "expected_final_outcome": "Receiving Clerk role is unable to access the 'Manage Cycle Count Schedules' task, demonstrating proper role-based access control.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The 'Manage Cycle Count Schedules' link should not be present or should be greyed out/inaccessible for the 'Receiving Clerk' role.",
+      "test_data_setup": "User 'Receiving Clerk' created and assigned 'Receiving Clerk' role only.",
+      "automation_feasibility": "Medium",
+      "automation_notes": "Verification of element visibility or enabled state is required.",
+      "oracle_notes": "Role-based security configuration ensures only authorized roles can manage cycle count schedules.",
+      "created_date": "2026-07-13",
+      "l2_process": "Cycle Count Management",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "feature_tags": []
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 101,
+  "review_notes": "",
+  "reviewed_by": 1,
+  "reviewed_at": "2026-07-15T03:00:53.966631+00:00"
+}

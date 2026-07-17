@@ -1,0 +1,1184 @@
+{
+  "[25C] Mobile Manufacturing — Mobile - Dock Appointment Scheduling": {
+    "tc_name": "[25C] Mobile Manufacturing — Mobile - Dock Appointment Scheduling",
+    "module": "Mobile Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Mobile - Dock Appointment Scheduling are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Mobile Manufacturing",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Mobile - Dock Appointment Scheduling settings as per 26B specifications",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile - Dock Appointment Scheduling configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Mobile - Dock Appointment Scheduling details are saved correctly",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All entered data is displayed accurately; Mobile - Dock Appointment Scheduling is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Mobile - Dock Appointment Scheduling' workflow in Mobile Manufacturing as per specification."
+  },
+  "[25C] Mobile Manufacturing — Mobile - Managing Service Provider Invoices": {
+    "tc_name": "[25C] Mobile Manufacturing — Mobile - Managing Service Provider Invoices",
+    "module": "Mobile Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Mobile - Managing Service Provider Invoices are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Mobile Manufacturing",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Mobile - Managing Service Provider Invoices settings as per 26B specifications",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile - Managing Service Provider Invoices configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Mobile - Managing Service Provider Invoices details are saved correctly",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All entered data is displayed accurately; Mobile - Managing Service Provider Invoices is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Mobile - Managing Service Provider Invoices' workflow in Mobile Manufacturing as per specification."
+  },
+  "[25D] Mobile Manufacturing — Issue and Return Materials Efficiently Using Industrial Handheld Devices": {
+    "tc_name": "[25D] Mobile Manufacturing — Issue and Return Materials Efficiently Using Industrial Handheld Devices",
+    "module": "Mobile Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Issue and Return Materials Efficiently Using Industrial Handheld Devices are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Mobile Manufacturing",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Issue and Return Materials Efficiently Using Industrial Handheld Devices settings as per 26B specifications",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Issue and Return Materials Efficiently Using Industrial Handheld Devices configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Issue and Return Materials Efficiently Using Industrial Handheld Devices details are saved correctly",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All entered data is displayed accurately; Issue and Return Materials Efficiently Using Industrial Handheld Devices is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Issue and Return Materials Efficiently Using Industrial Handheld Devices' workflow in Mobile Manufacturing as per specification."
+  },
+  "[25D] Mobile Manufacturing — Report Operation Completions, Rejections, and Scrap Efficiently Using Industrial Handheld Devices": {
+    "tc_name": "[25D] Mobile Manufacturing — Report Operation Completions, Rejections, and Scrap Efficiently Using Industrial Handheld Devices",
+    "module": "Mobile Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Report Operation Completions, Rejections, and Scrap Efficiently Using Industrial Handheld Devices are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Mobile Manufacturing",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search and locate the record to be cancelled/reversed",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The record is found with current status visible"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and verify it is eligible for cancel",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Record details are shown; cancel/reverse option is available"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Actions' > 'Cancel' (or 'Reverse')",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Confirmation dialog opens asking to confirm the cancellation"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter the reason/comments and click 'Confirm'",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Success message: 'Record cancelled successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status and verify downstream impacts of Report Operation Completions, Rejections, and Scrap Efficiently Using Industrial Handheld Devices",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Status is 'Cancelled'; related records are updated accordingly"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Report Operation Completions, Rejections, and Scrap Efficiently Using Industrial Handheld Devices' workflow in Mobile Manufacturing as per specification."
+  },
+  "[25D] Mobile Manufacturing — Report Operation Outputs Efficiently Using Industrial Handheld Devices": {
+    "tc_name": "[25D] Mobile Manufacturing — Report Operation Outputs Efficiently Using Industrial Handheld Devices",
+    "module": "Mobile Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Report Operation Outputs Efficiently Using Industrial Handheld Devices are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Mobile Manufacturing",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to Report Operation Outputs Efficiently Using Industrial Handheld Devices",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Report Operation Outputs Efficiently Using Industrial Handheld Devices data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Report Operation Outputs Efficiently Using Industrial Handheld Devices' workflow in Mobile Manufacturing as per specification."
+  },
+  "[26A] Mobile Manufacturing — Mobile - Ability to add Line Details in Shipment Actuals": {
+    "tc_name": "[26A] Mobile Manufacturing — Mobile - Ability to add Line Details in Shipment Actuals",
+    "module": "Mobile Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Mobile - Ability to add Line Details in Shipment Actuals are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Mobile Manufacturing",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Mobile - Ability to add Line Details in Shipment Actuals settings as per 26B specifications",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile - Ability to add Line Details in Shipment Actuals configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Mobile - Ability to add Line Details in Shipment Actuals details are saved correctly",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All entered data is displayed accurately; Mobile - Ability to add Line Details in Shipment Actuals is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Mobile - Ability to add Line Details in Shipment Actuals' workflow in Mobile Manufacturing as per specification."
+  },
+  "[26A] Mobile Manufacturing — Mobile - Button to Show Documents": {
+    "tc_name": "[26A] Mobile Manufacturing — Mobile - Button to Show Documents",
+    "module": "Mobile Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Mobile - Button to Show Documents are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Mobile Manufacturing",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Mobile - Button to Show Documents settings as per 26B specifications",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile - Button to Show Documents configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Mobile - Button to Show Documents details are saved correctly",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All entered data is displayed accurately; Mobile - Button to Show Documents is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Mobile - Button to Show Documents' workflow in Mobile Manufacturing as per specification."
+  },
+  "[26A] Mobile Manufacturing — Mobile - New Planner Flow": {
+    "tc_name": "[26A] Mobile Manufacturing — Mobile - New Planner Flow",
+    "module": "Mobile Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Mobile - New Planner Flow are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Mobile Manufacturing",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Mobile - New Planner Flow settings as per 26B specifications",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile - New Planner Flow configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Mobile - New Planner Flow details are saved correctly",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All entered data is displayed accurately; Mobile - New Planner Flow is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Mobile - New Planner Flow' workflow in Mobile Manufacturing as per specification."
+  },
+  "[26A] Mobile Manufacturing — Mobile - Redwood Update": {
+    "tc_name": "[26A] Mobile Manufacturing — Mobile - Redwood Update",
+    "module": "Mobile Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Mobile - Redwood Update are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Mobile Manufacturing",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Mobile - Redwood Update field with the new value: Test Record 26B",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile - Redwood Update is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Mobile - Redwood Update' workflow in Mobile Manufacturing as per specification."
+  },
+  "[26A] Mobile Manufacturing — Report Flow Schedule Completion Efficiently Using Industrial Handheld Devices": {
+    "tc_name": "[26A] Mobile Manufacturing — Report Flow Schedule Completion Efficiently Using Industrial Handheld Devices",
+    "module": "Mobile Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Report Flow Schedule Completion Efficiently Using Industrial Handheld Devices are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Mobile Manufacturing",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Report Flow Schedule Completion Efficiently Using Industrial Handheld Devices",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Report Flow Schedule Completion Efficiently Using Industrial Handheld Devices process/flow",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Report Flow Schedule Completion Efficiently Using Industrial Handheld Devices process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Mobile Manufacturing > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Report Flow Schedule Completion Efficiently Using Industrial Handheld Devices output and downstream data",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Report Flow Schedule Completion Efficiently Using Industrial Handheld Devices has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Report Flow Schedule Completion Efficiently Using Industrial Handheld Devices' workflow in Mobile Manufacturing as per specification."
+  },
+  "[26A] Mobile Manufacturing — Report Orderless Transactions and Returns Using Industrial Handheld Devices": {
+    "tc_name": "[26A] Mobile Manufacturing — Report Orderless Transactions and Returns Using Industrial Handheld Devices",
+    "module": "Mobile Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Report Orderless Transactions and Returns Using Industrial Handheld Devices are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Mobile Manufacturing",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to Report Orderless Transactions and Returns Using Industrial Handheld Devices",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Report Orderless Transactions and Returns Using Industrial Handheld Devices data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Report Orderless Transactions and Returns Using Industrial Handheld Devices' workflow in Mobile Manufacturing as per specification."
+  },
+  "[26B] Mobile Manufacturing — Charge and Reverse Charge Resources Using Industrial Handheld Devices": {
+    "tc_name": "[26B] Mobile Manufacturing — Charge and Reverse Charge Resources Using Industrial Handheld Devices",
+    "module": "Mobile Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Charge and Reverse Charge Resources Using Industrial Handheld Devices are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Mobile Manufacturing",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search and locate the record to be cancelled/reversed",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The record is found with current status visible"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and verify it is eligible for cancel",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Record details are shown; cancel/reverse option is available"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Actions' > 'Cancel' (or 'Reverse')",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Confirmation dialog opens asking to confirm the cancellation"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter the reason/comments and click 'Confirm'",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Success message: 'Record cancelled successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status and verify downstream impacts of Charge and Reverse Charge Resources Using Industrial Handheld Devices",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Status is 'Cancelled'; related records are updated accordingly"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Charge and Reverse Charge Resources Using Industrial Handheld Devices' workflow in Mobile Manufacturing as per specification."
+  },
+  "[26B] Mobile Manufacturing — Mobile - Custom Sort-By Fields for Date and Number": {
+    "tc_name": "[26B] Mobile Manufacturing — Mobile - Custom Sort-By Fields for Date and Number",
+    "module": "Mobile Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Mobile - Custom Sort-By Fields for Date and Number are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Mobile Manufacturing",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Mobile - Custom Sort-By Fields for Date and Number settings as per 26B specifications",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile - Custom Sort-By Fields for Date and Number configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Mobile - Custom Sort-By Fields for Date and Number details are saved correctly",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All entered data is displayed accurately; Mobile - Custom Sort-By Fields for Date and Number is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Mobile - Custom Sort-By Fields for Date and Number' workflow in Mobile Manufacturing as per specification."
+  },
+  "[26B] Mobile Manufacturing — Mobile - Offline Feature Improvements": {
+    "tc_name": "[26B] Mobile Manufacturing — Mobile - Offline Feature Improvements",
+    "module": "Mobile Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Mobile - Offline Feature Improvements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Mobile Manufacturing",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Mobile - Offline Feature Improvements settings as per 26B specifications",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile - Offline Feature Improvements configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Mobile - Offline Feature Improvements details are saved correctly",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All entered data is displayed accurately; Mobile - Offline Feature Improvements is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Mobile - Offline Feature Improvements' workflow in Mobile Manufacturing as per specification."
+  },
+  "[26B] Mobile Manufacturing — Mobile - Planner Flow Dock Appointment Scheduling": {
+    "tc_name": "[26B] Mobile Manufacturing — Mobile - Planner Flow Dock Appointment Scheduling",
+    "module": "Mobile Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Mobile - Planner Flow Dock Appointment Scheduling are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Mobile Manufacturing",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Mobile - Planner Flow Dock Appointment Scheduling settings as per 26B specifications",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile - Planner Flow Dock Appointment Scheduling configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Mobile - Planner Flow Dock Appointment Scheduling details are saved correctly",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All entered data is displayed accurately; Mobile - Planner Flow Dock Appointment Scheduling is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Mobile - Planner Flow Dock Appointment Scheduling' workflow in Mobile Manufacturing as per specification."
+  },
+  "[26B] Mobile Manufacturing — Print Product or LPN Labels from Handheld Devices": {
+    "tc_name": "[26B] Mobile Manufacturing — Print Product or LPN Labels from Handheld Devices",
+    "module": "Mobile Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Print Product or LPN Labels from Handheld Devices are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Mobile Manufacturing",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Print Product or LPN Labels from Handheld Devices settings as per 26B specifications",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Print Product or LPN Labels from Handheld Devices configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Print Product or LPN Labels from Handheld Devices details are saved correctly",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All entered data is displayed accurately; Print Product or LPN Labels from Handheld Devices is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Print Product or LPN Labels from Handheld Devices' workflow in Mobile Manufacturing as per specification."
+  },
+  "[26B] Mobile Manufacturing — Reverse Operation Completions, Rejections, and Scrap Using Industrial Handheld Devices": {
+    "tc_name": "[26B] Mobile Manufacturing — Reverse Operation Completions, Rejections, and Scrap Using Industrial Handheld Devices",
+    "module": "Mobile Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Reverse Operation Completions, Rejections, and Scrap Using Industrial Handheld Devices are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Mobile Manufacturing",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search and locate the record to be cancelled/reversed",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The record is found with current status visible"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and verify it is eligible for cancel",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Record details are shown; cancel/reverse option is available"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Actions' > 'Cancel' (or 'Reverse')",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Confirmation dialog opens asking to confirm the cancellation"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter the reason/comments and click 'Confirm'",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Success message: 'Record cancelled successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status and verify downstream impacts of Reverse Operation Completions, Rejections, and Scrap Using Industrial Handheld Devices",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Status is 'Cancelled'; related records are updated accordingly"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Reverse Operation Completions, Rejections, and Scrap Using Industrial Handheld Devices' workflow in Mobile Manufacturing as per specification."
+  },
+  "[26C] Mobile Manufacturing — Mobile Invoice Enhancements": {
+    "tc_name": "[26C] Mobile Manufacturing — Mobile Invoice Enhancements",
+    "module": "Mobile Manufacturing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Mobile Invoice Enhancements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Mobile Manufacturing",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile Manufacturing page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Mobile Invoice Enhancements settings as per 26B specifications",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The Mobile Invoice Enhancements configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Mobile Invoice Enhancements details are saved correctly",
+        "navigation": "Navigator > Mobile Manufacturing",
+        "expected_result": "All entered data is displayed accurately; Mobile Invoice Enhancements is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Mobile Invoice Enhancements' workflow in Mobile Manufacturing as per specification."
+  }
+}

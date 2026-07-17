@@ -1,0 +1,1502 @@
+{
+  "kb_id": "1e9063c0",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-16T17:47:58.859741",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.75,
+  "verified_by_human": true,
+  "expires_at": "2026-10-14T17:47:58.859741",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Lifecycle Management",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "groq",
+    "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+    "source_filename": "Product Lifecycle Management — Bulk Coverage Gap Closure",
+    "process_name": "Product Lifecycle Management — Coverage Gap Closure"
+  },
+  "keywords": [
+    "product lifecycle management",
+    "gap closure",
+    "taxonomy coverage"
+  ],
+  "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Product Lifecycle Management.",
+  "requirements": {
+    "process_name": "Product Lifecycle Management — Coverage Gap Closure",
+    "module": "Product Lifecycle Management",
+    "release": "AUTO",
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Product Management > Manage Product Portfolio > Manage Product Portfolio Strategy"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Product Management > Manage Product Portfolio > Manage Product Portfolio"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Product Management > Administer Product Master Data > Manage Reference Data"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Product Management > Manage Product Innovation > Manage Product Ideas"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Product Management > Manage Product Innovation > Manage Product Requirements"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Product Management > Manage Product Development > Manage Development Items"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Product Management > Manage Product Development > Manage Third Party Collaboration"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Product Management > Manage Product Development > Manage Product Documents & Designs"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Product Management > Manage Product Development > Manage Design Structures"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Product Management > Manage Product Development > Manage Prototyping"
+      },
+      {
+        "id": "GAP-11",
+        "description": "Product Management > Manage Product Commercialization > Manage Product Definition"
+      },
+      {
+        "id": "GAP-12",
+        "description": "Product Management > Manage Product Commercialization > Manage Product Readiness"
+      },
+      {
+        "id": "GAP-13",
+        "description": "Product Management > Manage Product Commercialization > Manage Product Launch"
+      },
+      {
+        "id": "GAP-14",
+        "description": "Product Management > Manage Product Quality > Establish Quality Control Requirements"
+      },
+      {
+        "id": "GAP-15",
+        "description": "Product Management > Manage Product Quality > Manage Product Inspection"
+      },
+      {
+        "id": "GAP-16",
+        "description": "Product Management > Manage Product Quality > Collect Quality Data"
+      },
+      {
+        "id": "GAP-17",
+        "description": "Product Management > Manage Product Quality > Determine Disposition & Corrective Action"
+      },
+      {
+        "id": "GAP-18",
+        "description": "Product Management > Manage Product Quality > Issue Resolution"
+      },
+      {
+        "id": "GAP-19",
+        "description": "Product Management > Manage Product Data Governance > Manage Product Change Requests"
+      },
+      {
+        "id": "GAP-20",
+        "description": "Product Management > Manage Product Data Governance > Manage Product Change Orders"
+      },
+      {
+        "id": "GAP-21",
+        "description": "Product Management > Manage Product Data Governance > Publish Change"
+      },
+      {
+        "id": "GAP-22",
+        "description": "Product Management > Manage Product Retirement > Perform Cross-Functional Impact Assessment"
+      },
+      {
+        "id": "GAP-23",
+        "description": "Product Management > Manage Product Retirement > Establish Retirement Plan"
+      },
+      {
+        "id": "GAP-24",
+        "description": "Product Management > Manage Product Retirement > Execute Retirement Plan"
+      },
+      {
+        "id": "GAP-25",
+        "description": "Product Management > Analyze Product Lifecycle > Generate Product Intelligence"
+      },
+      {
+        "id": "GAP-26",
+        "description": "Product Management > Analyze Product Lifecycle > Monitor Product Performance & Drive Improvements"
+      }
+    ],
+    "business_processes": []
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Product Portfolio Strategy",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Product Management role assigned"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Product Portfolio Strategy",
+          "navigation_path": "Navigator > Product Management > Manage Product Portfolio > Manage Product Portfolio Strategy",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Product Portfolio Strategy page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new product portfolio strategy",
+          "navigation_path": "",
+          "ui_element": "Create Strategy button",
+          "test_data": "Sample strategy name, description",
+          "expected_result": "New strategy created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter strategy details",
+          "navigation_path": "",
+          "ui_element": "Strategy Name, Description fields",
+          "test_data": "Sample strategy name, description",
+          "expected_result": "Strategy details saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify strategy creation",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "New strategy displayed in strategy list"
+        }
+      ],
+      "expected_final_outcome": "Product portfolio strategy created successfully",
+      "tc_id": "GAP-1e90-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Portfolio > Manage Product Portfolio Strategy",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Portfolio > Manage Product Portfolio Strategy"
+      ]
+    },
+    {
+      "tc_name": "View Product Portfolio",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Product Management role assigned"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Product Portfolio",
+          "navigation_path": "Navigator > Product Management > Manage Product Portfolio > Manage Product Portfolio",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Product Portfolio page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for products",
+          "navigation_path": "",
+          "ui_element": "Search field",
+          "test_data": "Sample product name",
+          "expected_result": "Product list displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "View product details",
+          "navigation_path": "",
+          "ui_element": "Product row",
+          "test_data": "",
+          "expected_result": "Product details displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify product information",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Product information matches expected details"
+        }
+      ],
+      "expected_final_outcome": "Product portfolio viewed successfully",
+      "tc_id": "GAP-1e90-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Portfolio > Manage Product Portfolio",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Portfolio > Manage Product Portfolio"
+      ]
+    },
+    {
+      "tc_name": "Create Reference Data",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Product Management role assigned"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Reference Data",
+          "navigation_path": "Navigator > Product Management > Administer Product Master Data > Manage Reference Data",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Reference Data page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new reference data",
+          "navigation_path": "",
+          "ui_element": "Create Reference Data button",
+          "test_data": "Sample reference data name, description",
+          "expected_result": "New reference data created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter reference data details",
+          "navigation_path": "",
+          "ui_element": "Reference Data Name, Description fields",
+          "test_data": "Sample reference data name, description",
+          "expected_result": "Reference data details saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify reference data creation",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "New reference data displayed in reference data list"
+        }
+      ],
+      "expected_final_outcome": "Reference data created successfully",
+      "tc_id": "GAP-1e90-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Administer Product Master Data > Manage Reference Data",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Administer Product Master Data > Manage Reference Data"
+      ]
+    },
+    {
+      "tc_name": "Create Product Idea",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Product Management role assigned"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Product Ideas",
+          "navigation_path": "Navigator > Product Management > Manage Product Innovation > Manage Product Ideas",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Product Ideas page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new product idea",
+          "navigation_path": "",
+          "ui_element": "Create Idea button",
+          "test_data": "Sample idea name, description",
+          "expected_result": "New idea created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter idea details",
+          "navigation_path": "",
+          "ui_element": "Idea Name, Description fields",
+          "test_data": "Sample idea name, description",
+          "expected_result": "Idea details saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify idea creation",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "New idea displayed in idea list"
+        }
+      ],
+      "expected_final_outcome": "Product idea created successfully",
+      "tc_id": "GAP-1e90-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Innovation > Manage Product Ideas",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Innovation > Manage Product Ideas"
+      ]
+    },
+    {
+      "tc_name": "Create Product Requirement",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Product Management role assigned"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Product Requirements",
+          "navigation_path": "Navigator > Product Management > Manage Product Innovation > Manage Product Requirements",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Product Requirements page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new product requirement",
+          "navigation_path": "",
+          "ui_element": "Create Requirement button",
+          "test_data": "Sample requirement name, description",
+          "expected_result": "New requirement created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter requirement details",
+          "navigation_path": "",
+          "ui_element": "Requirement Name, Description fields",
+          "test_data": "Sample requirement name, description",
+          "expected_result": "Requirement details saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify requirement creation",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "New requirement displayed in requirement list"
+        }
+      ],
+      "expected_final_outcome": "Product requirement created successfully",
+      "tc_id": "GAP-1e90-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Innovation > Manage Product Requirements",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Innovation > Manage Product Requirements"
+      ]
+    },
+    {
+      "tc_name": "Create Development Item",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Product development permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Development Items",
+          "navigation_path": "Navigator > Product Management > Manage Product Development > Manage Development Items",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Development Items page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new development item",
+          "navigation_path": "",
+          "ui_element": "Create",
+          "test_data": "Item Name: Test Item",
+          "expected_result": "New development item is created"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter item details",
+          "navigation_path": "",
+          "ui_element": "Item Description",
+          "test_data": "Test item description",
+          "expected_result": "Item details are saved"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify item creation",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "New development item is displayed in the list"
+        }
+      ],
+      "expected_final_outcome": "A new development item is created successfully",
+      "tc_id": "GAP-1e90-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Development > Manage Development Items",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Development > Manage Development Items"
+      ]
+    },
+    {
+      "tc_name": "Invite Third-Party Collaborator",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Product development permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Third Party Collaboration",
+          "navigation_path": "Navigator > Product Management > Manage Product Development > Manage Third Party Collaboration",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Third Party Collaboration page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Invite a new collaborator",
+          "navigation_path": "",
+          "ui_element": "Invite Collaborator",
+          "test_data": "Email: collaborator@example.com",
+          "expected_result": "Collaborator invitation is sent"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify collaborator invitation",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Collaborator is listed as pending"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify collaboration permissions",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Collaborator has correct permissions"
+        }
+      ],
+      "expected_final_outcome": "A new third-party collaborator is invited successfully",
+      "tc_id": "GAP-1e90-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Development > Manage Third Party Collaboration",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Development > Manage Third Party Collaboration"
+      ]
+    },
+    {
+      "tc_name": "Upload Product Document",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Product development permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Product Documents & Designs",
+          "navigation_path": "Navigator > Product Management > Manage Product Development > Manage Product Documents & Designs",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Product Documents & Designs page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Upload a new document",
+          "navigation_path": "",
+          "ui_element": "Upload Document",
+          "test_data": "Document: example.docx",
+          "expected_result": "Document is uploaded"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter document details",
+          "navigation_path": "",
+          "ui_element": "Document Description",
+          "test_data": "Test document description",
+          "expected_result": "Document details are saved"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify document upload",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "New document is displayed in the list"
+        }
+      ],
+      "expected_final_outcome": "A new product document is uploaded successfully",
+      "tc_id": "GAP-1e90-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Development > Manage Product Documents & Designs",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Development > Manage Product Documents & Designs"
+      ]
+    },
+    {
+      "tc_name": "Create Design Structure",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Product development permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Design Structures",
+          "navigation_path": "Navigator > Product Management > Manage Product Development > Manage Design Structures",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Design Structures page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new design structure",
+          "navigation_path": "",
+          "ui_element": "Create",
+          "test_data": "Structure Name: Test Structure",
+          "expected_result": "New design structure is created"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter structure details",
+          "navigation_path": "",
+          "ui_element": "Structure Description",
+          "test_data": "Test structure description",
+          "expected_result": "Structure details are saved"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify structure creation",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "New design structure is displayed in the list"
+        }
+      ],
+      "expected_final_outcome": "A new design structure is created successfully",
+      "tc_id": "GAP-1e90-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Development > Manage Design Structures",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Development > Manage Design Structures"
+      ]
+    },
+    {
+      "tc_name": "Create Prototype",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Product development permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Prototyping",
+          "navigation_path": "Navigator > Product Management > Manage Product Development > Manage Prototyping",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Prototyping page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new prototype",
+          "navigation_path": "",
+          "ui_element": "Create",
+          "test_data": "Prototype Name: Test Prototype",
+          "expected_result": "New prototype is created"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter prototype details",
+          "navigation_path": "",
+          "ui_element": "Prototype Description",
+          "test_data": "Test prototype description",
+          "expected_result": "Prototype details are saved"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify prototype creation",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "New prototype is displayed in the list"
+        }
+      ],
+      "expected_final_outcome": "A new prototype is created successfully",
+      "tc_id": "GAP-1e90-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Development > Manage Prototyping",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Development > Manage Prototyping"
+      ]
+    },
+    {
+      "tc_name": "Assess Product Readiness",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Product Management privileges"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Product Readiness",
+          "navigation_path": "Navigator > Product Management > Manage Product Commercialization > Manage Product Readiness",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Manage Product Readiness page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select product to assess",
+          "navigation_path": null,
+          "ui_element": "Product selection field",
+          "test_data": "sample product",
+          "expected_result": "Product selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Assess product readiness",
+          "navigation_path": null,
+          "ui_element": "Assess Readiness button",
+          "test_data": null,
+          "expected_result": "Product readiness assessment results displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Review and finalize assessment",
+          "navigation_path": null,
+          "ui_element": "Finalize Assessment button",
+          "test_data": null,
+          "expected_result": "Product readiness assessment finalized"
+        }
+      ],
+      "expected_final_outcome": "Product readiness is assessed and finalized successfully",
+      "tc_id": "GAP-1e90-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Commercialization > Manage Product Readiness",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Commercialization > Manage Product Readiness"
+      ]
+    },
+    {
+      "tc_name": "Establish Quality Control Requirements",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Product Management privileges"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Establish Quality Control Requirements",
+          "navigation_path": "Navigator > Product Management > Manage Product Quality > Establish Quality Control Requirements",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Establish Quality Control Requirements page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select product to establish quality control requirements",
+          "navigation_path": null,
+          "ui_element": "Product selection field",
+          "test_data": "sample product",
+          "expected_result": "Product selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Establish quality control requirements",
+          "navigation_path": null,
+          "ui_element": "Establish Requirements button",
+          "test_data": null,
+          "expected_result": "Quality control requirements established"
+        },
+        {
+          "step_no": 5,
+          "action": "Save quality control requirements",
+          "navigation_path": null,
+          "ui_element": "Save",
+          "test_data": null,
+          "expected_result": "Quality control requirements saved successfully"
+        }
+      ],
+      "expected_final_outcome": "Quality control requirements are established and saved successfully",
+      "tc_id": "GAP-1e90-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Quality > Establish Quality Control Requirements",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Quality > Establish Quality Control Requirements"
+      ]
+    },
+    {
+      "tc_name": "Plan Product Inspection",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Product Management privileges"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Product Inspection",
+          "navigation_path": "Navigator > Product Management > Manage Product Quality > Manage Product Inspection",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Manage Product Inspection page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new product inspection plan",
+          "navigation_path": null,
+          "ui_element": "New",
+          "test_data": "sample product inspection plan data",
+          "expected_result": "New product inspection plan created"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter product inspection plan details",
+          "navigation_path": null,
+          "ui_element": "Product Inspection Plan fields",
+          "test_data": "sample product inspection plan details",
+          "expected_result": "Product inspection plan details entered"
+        },
+        {
+          "step_no": 5,
+          "action": "Save product inspection plan",
+          "navigation_path": null,
+          "ui_element": "Save",
+          "test_data": null,
+          "expected_result": "Product inspection plan saved successfully"
+        }
+      ],
+      "expected_final_outcome": "A new product inspection plan is created and saved successfully",
+      "tc_id": "GAP-1e90-015",
+      "scenario_id": "GAP-15",
+      "requirement_id": "GAP-15",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Quality > Manage Product Inspection",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Quality > Manage Product Inspection"
+      ]
+    },
+    {
+      "tc_name": "Collect Quality Data for a Product",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid product exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Collect Quality Data page",
+          "navigation_path": "Navigator > Product Management > Manage Product Quality > Collect Quality Data",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter quality data for a product",
+          "navigation_path": null,
+          "ui_element": "Quality Data form",
+          "test_data": "Sample quality data",
+          "expected_result": "Data saved successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify quality data is saved",
+          "navigation_path": null,
+          "ui_element": "Quality Data table",
+          "test_data": null,
+          "expected_result": "Quality data is displayed"
+        }
+      ],
+      "expected_final_outcome": "Quality data is collected and saved for a product",
+      "tc_id": "GAP-1e90-016",
+      "scenario_id": "GAP-16",
+      "requirement_id": "GAP-16",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Quality > Collect Quality Data",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Quality > Collect Quality Data"
+      ]
+    },
+    {
+      "tc_name": "Determine Disposition and Corrective Action for a Product",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid product exists with quality data",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Determine Disposition & Corrective Action page",
+          "navigation_path": "Navigator > Product Management > Manage Product Quality > Determine Disposition & Corrective Action",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select a product with quality data",
+          "navigation_path": null,
+          "ui_element": "Product table",
+          "test_data": null,
+          "expected_result": "Product details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter disposition and corrective action",
+          "navigation_path": null,
+          "ui_element": "Disposition and Corrective Action form",
+          "test_data": "Sample disposition and corrective action",
+          "expected_result": "Data saved successfully"
+        }
+      ],
+      "expected_final_outcome": "Disposition and corrective action are determined and saved for a product",
+      "tc_id": "GAP-1e90-017",
+      "scenario_id": "GAP-17",
+      "requirement_id": "GAP-17",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Quality > Determine Disposition & Corrective Action",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Quality > Determine Disposition & Corrective Action"
+      ]
+    },
+    {
+      "tc_name": "Resolve an Issue for a Product",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid product exists with an issue",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Issue Resolution page",
+          "navigation_path": "Navigator > Product Management > Manage Product Quality > Issue Resolution",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select a product with an issue",
+          "navigation_path": null,
+          "ui_element": "Product table",
+          "test_data": null,
+          "expected_result": "Product details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter issue resolution",
+          "navigation_path": null,
+          "ui_element": "Issue Resolution form",
+          "test_data": "Sample issue resolution",
+          "expected_result": "Data saved successfully"
+        }
+      ],
+      "expected_final_outcome": "Issue is resolved and saved for a product",
+      "tc_id": "GAP-1e90-018",
+      "scenario_id": "GAP-18",
+      "requirement_id": "GAP-18",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Quality > Issue Resolution",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Quality > Issue Resolution"
+      ]
+    },
+    {
+      "tc_name": "Create and Manage a Product Change Request",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid product exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Product Change Requests page",
+          "navigation_path": "Navigator > Product Management > Manage Product Data Governance > Manage Product Change Requests",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new product change request",
+          "navigation_path": null,
+          "ui_element": "Product Change Request form",
+          "test_data": "Sample product change request data",
+          "expected_result": "Product change request created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify product change request is created",
+          "navigation_path": null,
+          "ui_element": "Product Change Request table",
+          "test_data": null,
+          "expected_result": "Product change request is displayed"
+        }
+      ],
+      "expected_final_outcome": "Product change request is created and managed",
+      "tc_id": "GAP-1e90-019",
+      "scenario_id": "GAP-19",
+      "requirement_id": "GAP-19",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Data Governance > Manage Product Change Requests",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Data Governance > Manage Product Change Requests"
+      ]
+    },
+    {
+      "tc_name": "Create and Manage a Product Change Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid product exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Product Change Orders page",
+          "navigation_path": "Navigator > Product Management > Manage Product Data Governance > Manage Product Change Orders",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new product change order",
+          "navigation_path": null,
+          "ui_element": "Product Change Order form",
+          "test_data": "Sample product change order data",
+          "expected_result": "Product change order created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify product change order is created",
+          "navigation_path": null,
+          "ui_element": "Product Change Order table",
+          "test_data": null,
+          "expected_result": "Product change order is displayed"
+        }
+      ],
+      "expected_final_outcome": "Product change order is created and managed",
+      "tc_id": "GAP-1e90-020",
+      "scenario_id": "GAP-20",
+      "requirement_id": "GAP-20",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Data Governance > Manage Product Change Orders",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Data Governance > Manage Product Change Orders"
+      ]
+    },
+    {
+      "tc_name": "Publish Change with Valid Data",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with Product Management privileges",
+        "Product data exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Product Data Governance",
+          "navigation_path": "Navigator > Product Management > Manage Product Data Governance",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Manage Product Data Governance page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select product and publish change",
+          "navigation_path": null,
+          "ui_element": "Product list table > Publish Change button",
+          "test_data": "Valid product data",
+          "expected_result": "Change published successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify published change",
+          "navigation_path": null,
+          "ui_element": "Product list table > Change history",
+          "test_data": null,
+          "expected_result": "Published change displayed in change history"
+        }
+      ],
+      "expected_final_outcome": "Change published successfully",
+      "tc_id": "GAP-1e90-021",
+      "scenario_id": "GAP-21",
+      "requirement_id": "GAP-21",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Data Governance > Publish Change",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Data Governance > Publish Change"
+      ]
+    },
+    {
+      "tc_name": "Perform Cross-Functional Impact Assessment with Valid Data",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with Product Management privileges",
+        "Product data exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Product Retirement",
+          "navigation_path": "Navigator > Product Management > Manage Product Retirement",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Manage Product Retirement page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select product and initiate impact assessment",
+          "navigation_path": null,
+          "ui_element": "Product list table > Perform Cross-Functional Impact Assessment button",
+          "test_data": "Valid product data",
+          "expected_result": "Impact assessment initiated successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Complete impact assessment",
+          "navigation_path": null,
+          "ui_element": "Impact assessment form > Submit button",
+          "test_data": "Valid impact assessment data",
+          "expected_result": "Impact assessment completed successfully"
+        }
+      ],
+      "expected_final_outcome": "Impact assessment completed successfully",
+      "tc_id": "GAP-1e90-022",
+      "scenario_id": "GAP-22",
+      "requirement_id": "GAP-22",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Retirement > Perform Cross-Functional Impact Assessment",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Retirement > Perform Cross-Functional Impact Assessment"
+      ]
+    },
+    {
+      "tc_name": "Establish Retirement Plan with Valid Data",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with Product Management privileges",
+        "Product data exists",
+        "Cross-functional impact assessment completed"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Product Retirement",
+          "navigation_path": "Navigator > Product Management > Manage Product Retirement",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Manage Product Retirement page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select product and establish retirement plan",
+          "navigation_path": null,
+          "ui_element": "Product list table > Establish Retirement Plan button",
+          "test_data": "Valid product data",
+          "expected_result": "Retirement plan established successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Complete retirement plan",
+          "navigation_path": null,
+          "ui_element": "Retirement plan form > Submit button",
+          "test_data": "Valid retirement plan data",
+          "expected_result": "Retirement plan completed successfully"
+        }
+      ],
+      "expected_final_outcome": "Retirement plan established successfully",
+      "tc_id": "GAP-1e90-023",
+      "scenario_id": "GAP-23",
+      "requirement_id": "GAP-23",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Retirement > Establish Retirement Plan",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Retirement > Establish Retirement Plan"
+      ]
+    },
+    {
+      "tc_name": "Execute Retirement Plan with Valid Data",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with Product Management privileges",
+        "Product data exists",
+        "Retirement plan established"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Product Retirement",
+          "navigation_path": "Navigator > Product Management > Manage Product Retirement",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Manage Product Retirement page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select product and execute retirement plan",
+          "navigation_path": null,
+          "ui_element": "Product list table > Execute Retirement Plan button",
+          "test_data": "Valid product data",
+          "expected_result": "Retirement plan executed successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify retirement plan execution",
+          "navigation_path": null,
+          "ui_element": "Product list table > Retirement plan status",
+          "test_data": null,
+          "expected_result": "Retirement plan execution verified"
+        }
+      ],
+      "expected_final_outcome": "Retirement plan executed successfully",
+      "tc_id": "GAP-1e90-024",
+      "scenario_id": "GAP-24",
+      "requirement_id": "GAP-24",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Manage Product Retirement > Execute Retirement Plan",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Retirement > Execute Retirement Plan"
+      ]
+    },
+    {
+      "tc_name": "Generate Product Intelligence with Valid Data",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with Product Management privileges",
+        "Product data exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Analyze Product Lifecycle",
+          "navigation_path": "Navigator > Product Management > Analyze Product Lifecycle",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Analyze Product Lifecycle page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select product and generate product intelligence",
+          "navigation_path": null,
+          "ui_element": "Product list table > Generate Product Intelligence button",
+          "test_data": "Valid product data",
+          "expected_result": "Product intelligence generated successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify product intelligence",
+          "navigation_path": null,
+          "ui_element": "Product intelligence report > View report",
+          "test_data": null,
+          "expected_result": "Product intelligence report displayed"
+        }
+      ],
+      "expected_final_outcome": "Product intelligence generated successfully",
+      "tc_id": "GAP-1e90-025",
+      "scenario_id": "GAP-25",
+      "requirement_id": "GAP-25",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Analyze Product Lifecycle > Generate Product Intelligence",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Analyze Product Lifecycle > Generate Product Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Monitor Product Performance",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Access to Product Management module"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Product Management module",
+          "navigation_path": "Navigator > Product Management > Analyze Product Lifecycle",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Product Management page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Access Monitor Product Performance page",
+          "navigation_path": "Navigator > Product Management > Analyze Product Lifecycle > Monitor Product Performance & Drive Improvements",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Monitor Product Performance page displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "View product performance metrics",
+          "navigation_path": null,
+          "ui_element": "Product Performance Metrics table",
+          "test_data": null,
+          "expected_result": "Product performance metrics displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Analyze product performance data",
+          "navigation_path": null,
+          "ui_element": "Product Performance Analysis chart",
+          "test_data": null,
+          "expected_result": "Product performance analysis chart displayed"
+        }
+      ],
+      "expected_final_outcome": "Product performance metrics and analysis displayed successfully",
+      "tc_id": "GAP-1e90-026",
+      "scenario_id": "GAP-26",
+      "requirement_id": "GAP-26",
+      "source": "l3_gap_closure",
+      "l2_process": "Product Management > Analyze Product Lifecycle > Monitor Product Performance & Drive Improvements",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Analyze Product Lifecycle > Monitor Product Performance & Drive Improvements"
+      ]
+    }
+  ]
+}

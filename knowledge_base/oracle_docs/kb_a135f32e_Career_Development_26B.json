@@ -1,0 +1,35 @@
+{
+  "kb_id": "a135f32e-98f2-4284-b6c1-cfc62a616026",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:48:04.232564+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:48:04.232564+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Career Development",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faucd",
+    "guide_title": "Using Career Development",
+    "chapter_title": "Access the Best-Fit Feature as a Worker",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/access-the-best-fit-feature-as-a-worker.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "career development",
+    "chapter",
+    "faucd",
+    "finding the best-fit job",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Career Development: Using Career Development. Chapter: Access the Best-Fit Feature as a Worker. Sections: Finding the Best-fit Job. Depending on the privileges assigned to the employee role, workers can find the best-fit job profile for their person profile or add the job profile to their careers of interest list. Note: As a worker, if you find the person best suited to\nyour profile, by default, the search results display your profile. Finding the Best-fit Job Workers can use one of the following navigation paths\nto access the best-fit job feature: From the Skills and Qualifications\npage: Select Navigator > Me > Skills and Qualifications . In the Related Links panel, click Find Best Fit Job . From the person smart navigation\nwindow: Click the More icon for your name\non application pages to open the person smart navigation window. Select Talent Management and click Find Best Fit Job . By default, the Find Best Fit Job page displays results\nfor job with overall fit greater than or equal to 90% criteria. You\ncan modify the criteria to find the best-fit job for your role.",
+  "chapter_title": "Access the Best-Fit Feature as a Worker",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/access-the-best-fit-feature-as-a-worker.html",
+  "guide_title": "Using Career Development",
+  "product": "Career Development",
+  "pillar": "HCM"
+}

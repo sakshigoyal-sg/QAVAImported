@@ -1,0 +1,1685 @@
+{
+  "[25C] Benefits — Additional attributes to participant rate value dimension in enrollments subject area": {
+    "tc_name": "[25C] Benefits — Additional attributes to participant rate value dimension in enrollments subject area",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Additional attributes to participant rate value dimension in enrollments subject area are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Person Enrollment",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "The Person Enrollment page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new benefit plan",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "Create Benefit Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Program: US Benefits Program, Plan: Medical PPO, Effective Date: 01/01/2026, Coverage Level: Employee + Family",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Additional attributes to participant rate value dimension in enrollments subject area settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "The Additional attributes to participant rate value dimension in enrollments subject area configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "Success confirmation message appears: 'Benefit Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created benefit plan in the list",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "The benefit plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the benefit plan and verify all Additional attributes to participant rate value dimension in enrollments subject area details are saved correctly",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "All entered data is displayed accurately; Additional attributes to participant rate value dimension in enrollments subject area is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Additional attributes to participant rate value dimension in enrollments subject area' workflow in Benefits as per specification."
+  },
+  "[25C] Benefits — Benefits Analyst - AI Agent": {
+    "tc_name": "[25C] Benefits — Benefits Analyst - AI Agent",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Benefits Analyst - AI Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Benefits",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Benefits page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new benefit plan",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Create Benefit Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Program: US Benefits Program, Plan: Medical PPO, Effective Date: 01/01/2026, Coverage Level: Employee + Family",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Benefits Analyst - AI Agent settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Benefits Analyst - AI Agent configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Success confirmation message appears: 'Benefit Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created benefit plan in the list",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The benefit plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the benefit plan and verify all Benefits Analyst - AI Agent details are saved correctly",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All entered data is displayed accurately; Benefits Analyst - AI Agent is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Benefits Analyst - AI Agent' workflow in Benefits as per specification."
+  },
+  "[25C] Benefits — Benefits Policy Advisor - AI Agent": {
+    "tc_name": "[25C] Benefits — Benefits Policy Advisor - AI Agent",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Benefits Policy Advisor - AI Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Benefits",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Benefits page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new benefit plan",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Create Benefit Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Program: US Benefits Program, Plan: Medical PPO, Effective Date: 01/01/2026, Coverage Level: Employee + Family",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Benefits Policy Advisor - AI Agent settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Benefits Policy Advisor - AI Agent configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Success confirmation message appears: 'Benefit Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created benefit plan in the list",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The benefit plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the benefit plan and verify all Benefits Policy Advisor - AI Agent details are saved correctly",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All entered data is displayed accurately; Benefits Policy Advisor - AI Agent is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Benefits Policy Advisor - AI Agent' workflow in Benefits as per specification."
+  },
+  "[25C] Benefits — Enable Redwood Experience for the override eligibility page within the Benefits Summary Page": {
+    "tc_name": "[25C] Benefits — Enable Redwood Experience for the override eligibility page within the Benefits Summary Page",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Enable Redwood Experience for the override eligibility page within the Benefits Summary Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Benefits",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Benefits page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new benefit plan",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Create Benefit Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Program: US Benefits Program, Plan: Medical PPO, Effective Date: 01/01/2026, Coverage Level: Employee + Family",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enable Redwood Experience for the override eligibility page within the Benefits Summary Page settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Enable Redwood Experience for the override eligibility page within the Benefits Summary Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Success confirmation message appears: 'Benefit Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created benefit plan in the list",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The benefit plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the benefit plan and verify all Enable Redwood Experience for the override eligibility page within the Benefits Summary Page details are saved correctly",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All entered data is displayed accurately; Enable Redwood Experience for the override eligibility page within the Benefits Summary Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enable Redwood Experience for the override eligibility page within the Benefits Summary Page' workflow in Benefits as per specification."
+  },
+  "[25C] Benefits — Feature": {
+    "tc_name": "[25C] Benefits — Feature",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Benefits",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Benefits page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new benefit plan",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Create Benefit Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Program: US Benefits Program, Plan: Medical PPO, Effective Date: 01/01/2026, Coverage Level: Employee + Family",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Success confirmation message appears: 'Benefit Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created benefit plan in the list",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The benefit plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the benefit plan and verify all Feature details are saved correctly",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Benefits as per specification."
+  },
+  "[25C] Benefits — Hide annual cost by plan in the Redwood Benefit Enrollment pages": {
+    "tc_name": "[25C] Benefits — Hide annual cost by plan in the Redwood Benefit Enrollment pages",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Hide annual cost by plan in the Redwood Benefit Enrollment pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Benefit Plans",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "The Benefit Plans page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new benefit plan",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "Create Benefit Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Program: US Benefits Program, Plan: Medical PPO, Effective Date: 01/01/2026, Coverage Level: Employee + Family",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Hide annual cost by plan in the Redwood Benefit Enrollment pages settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "The Hide annual cost by plan in the Redwood Benefit Enrollment pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "Success confirmation message appears: 'Benefit Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created benefit plan in the list",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "The benefit plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the benefit plan and verify all Hide annual cost by plan in the Redwood Benefit Enrollment pages details are saved correctly",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "All entered data is displayed accurately; Hide annual cost by plan in the Redwood Benefit Enrollment pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Hide annual cost by plan in the Redwood Benefit Enrollment pages' workflow in Benefits as per specification."
+  },
+  "[25C] Benefits — Security related changes to Benefits subject areas": {
+    "tc_name": "[25C] Benefits — Security related changes to Benefits subject areas",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Security related changes to Benefits subject areas are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Benefits",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Benefits page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing benefit plan using filters",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The benefit plan is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the benefit plan name to open it",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Benefit Plan details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Benefit Plan is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Security related changes to Benefits subject areas field with the new value: US Benefits Program",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Success message: 'Benefit Plan updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the benefit plan to verify the changes",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Security related changes to Benefits subject areas is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Security related changes to Benefits subject areas' workflow in Benefits as per specification."
+  },
+  "[25C] Benefits — Self reported life events in potential Life Events subject area": {
+    "tc_name": "[25C] Benefits — Self reported life events in potential Life Events subject area",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Self reported life events in potential Life Events subject area are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Benefits",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Benefits page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the benefit plans related to Self reported life events in potential Life Events subject area",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Self reported life events in potential Life Events subject area data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Self reported life events in potential Life Events subject area' workflow in Benefits as per specification."
+  },
+  "[25D] Benefits — Benefits Court Orders Agent": {
+    "tc_name": "[25D] Benefits — Benefits Court Orders Agent",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Benefits Court Orders Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Benefits",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Benefits page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new benefit plan",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Create Benefit Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Program: US Benefits Program, Plan: Medical PPO, Effective Date: 01/01/2026, Coverage Level: Employee + Family",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Benefits Court Orders Agent settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Benefits Court Orders Agent configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Success confirmation message appears: 'Benefit Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created benefit plan in the list",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The benefit plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the benefit plan and verify all Benefits Court Orders Agent details are saved correctly",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All entered data is displayed accurately; Benefits Court Orders Agent is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Benefits Court Orders Agent' workflow in Benefits as per specification."
+  },
+  "[25D] Benefits — Benefits Plan Advisor Agent": {
+    "tc_name": "[25D] Benefits — Benefits Plan Advisor Agent",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Benefits Plan Advisor Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Benefit Plans",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "The Benefit Plans page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new benefit plan",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "Create Benefit Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Program: US Benefits Program, Plan: Medical PPO, Effective Date: 01/01/2026, Coverage Level: Employee + Family",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Benefits Plan Advisor Agent settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "The Benefits Plan Advisor Agent configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "Success confirmation message appears: 'Benefit Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created benefit plan in the list",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "The benefit plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the benefit plan and verify all Benefits Plan Advisor Agent details are saved correctly",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "All entered data is displayed accurately; Benefits Plan Advisor Agent is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Benefits Plan Advisor Agent' workflow in Benefits as per specification."
+  },
+  "[25D] Benefits — Enhanced Legal Disclaimer in Redwood Self-Service Benefits": {
+    "tc_name": "[25D] Benefits — Enhanced Legal Disclaimer in Redwood Self-Service Benefits",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Enhanced Legal Disclaimer in Redwood Self-Service Benefits are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Benefits",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Benefits page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new benefit plan",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Create Benefit Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Program: US Benefits Program, Plan: Medical PPO, Effective Date: 01/01/2026, Coverage Level: Employee + Family",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhanced Legal Disclaimer in Redwood Self-Service Benefits settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Enhanced Legal Disclaimer in Redwood Self-Service Benefits configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Success confirmation message appears: 'Benefit Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created benefit plan in the list",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The benefit plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the benefit plan and verify all Enhanced Legal Disclaimer in Redwood Self-Service Benefits details are saved correctly",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All entered data is displayed accurately; Enhanced Legal Disclaimer in Redwood Self-Service Benefits is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Legal Disclaimer in Redwood Self-Service Benefits' workflow in Benefits as per specification."
+  },
+  "[25D] Benefits — Enhanced Plan Type Grouping Filter in Redwood Benefits Enrollment": {
+    "tc_name": "[25D] Benefits — Enhanced Plan Type Grouping Filter in Redwood Benefits Enrollment",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Enhanced Plan Type Grouping Filter in Redwood Benefits Enrollment are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Benefit Plans",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "The Benefit Plans page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new benefit plan",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "Create Benefit Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Program: US Benefits Program, Plan: Medical PPO, Effective Date: 01/01/2026, Coverage Level: Employee + Family",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhanced Plan Type Grouping Filter in Redwood Benefits Enrollment settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "The Enhanced Plan Type Grouping Filter in Redwood Benefits Enrollment configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "Success confirmation message appears: 'Benefit Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created benefit plan in the list",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "The benefit plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the benefit plan and verify all Enhanced Plan Type Grouping Filter in Redwood Benefits Enrollment details are saved correctly",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "All entered data is displayed accurately; Enhanced Plan Type Grouping Filter in Redwood Benefits Enrollment is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Plan Type Grouping Filter in Redwood Benefits Enrollment' workflow in Benefits as per specification."
+  },
+  "[25D] Benefits — Feature": {
+    "tc_name": "[25D] Benefits — Feature",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Benefits",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Benefits page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new benefit plan",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Create Benefit Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Program: US Benefits Program, Plan: Medical PPO, Effective Date: 01/01/2026, Coverage Level: Employee + Family",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Success confirmation message appears: 'Benefit Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created benefit plan in the list",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The benefit plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the benefit plan and verify all Feature details are saved correctly",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Benefits as per specification."
+  },
+  "[26A] Benefits — Default Enrollment Path Selection for Redwood Self-Service Benefits": {
+    "tc_name": "[26A] Benefits — Default Enrollment Path Selection for Redwood Self-Service Benefits",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Default Enrollment Path Selection for Redwood Self-Service Benefits are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Person Enrollment",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "The Person Enrollment page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new benefit plan",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "Create Benefit Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Program: US Benefits Program, Plan: Medical PPO, Effective Date: 01/01/2026, Coverage Level: Employee + Family",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Default Enrollment Path Selection for Redwood Self-Service Benefits settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "The Default Enrollment Path Selection for Redwood Self-Service Benefits configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "Success confirmation message appears: 'Benefit Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created benefit plan in the list",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "The benefit plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the benefit plan and verify all Default Enrollment Path Selection for Redwood Self-Service Benefits details are saved correctly",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "All entered data is displayed accurately; Default Enrollment Path Selection for Redwood Self-Service Benefits is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Default Enrollment Path Selection for Redwood Self-Service Benefits' workflow in Benefits as per specification."
+  },
+  "[26A] Benefits — Expansion of Enrollment Summary Cards on Redwood Self Service Landing Page to 12": {
+    "tc_name": "[26A] Benefits — Expansion of Enrollment Summary Cards on Redwood Self Service Landing Page to 12",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Expansion of Enrollment Summary Cards on Redwood Self Service Landing Page to 12 are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Person Enrollment",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "The Person Enrollment page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new benefit plan",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "Create Benefit Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Program: US Benefits Program, Plan: Medical PPO, Effective Date: 01/01/2026, Coverage Level: Employee + Family",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Expansion of Enrollment Summary Cards on Redwood Self Service Landing Page to 12 settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "The Expansion of Enrollment Summary Cards on Redwood Self Service Landing Page to 12 configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "Success confirmation message appears: 'Benefit Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created benefit plan in the list",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "The benefit plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the benefit plan and verify all Expansion of Enrollment Summary Cards on Redwood Self Service Landing Page to 12 details are saved correctly",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "All entered data is displayed accurately; Expansion of Enrollment Summary Cards on Redwood Self Service Landing Page to 12 is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Expansion of Enrollment Summary Cards on Redwood Self Service Landing Page to 12' workflow in Benefits as per specification."
+  },
+  "[26A] Benefits — Redwood Enhancement to Get To Know Your Benefits Journey Task": {
+    "tc_name": "[26A] Benefits — Redwood Enhancement to Get To Know Your Benefits Journey Task",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Redwood Enhancement to Get To Know Your Benefits Journey Task are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Benefits",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Benefits page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new benefit plan",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Create Benefit Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Program: US Benefits Program, Plan: Medical PPO, Effective Date: 01/01/2026, Coverage Level: Employee + Family",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood Enhancement to Get To Know Your Benefits Journey Task settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Redwood Enhancement to Get To Know Your Benefits Journey Task configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Success confirmation message appears: 'Benefit Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created benefit plan in the list",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The benefit plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the benefit plan and verify all Redwood Enhancement to Get To Know Your Benefits Journey Task details are saved correctly",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All entered data is displayed accurately; Redwood Enhancement to Get To Know Your Benefits Journey Task is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Enhancement to Get To Know Your Benefits Journey Task' workflow in Benefits as per specification."
+  },
+  "[26A] Benefits — Redwood Enhancements to Benefits Enrollment Journey Tasks": {
+    "tc_name": "[26A] Benefits — Redwood Enhancements to Benefits Enrollment Journey Tasks",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Redwood Enhancements to Benefits Enrollment Journey Tasks are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Person Enrollment",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "The Person Enrollment page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new benefit plan",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "Create Benefit Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Program: US Benefits Program, Plan: Medical PPO, Effective Date: 01/01/2026, Coverage Level: Employee + Family",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood Enhancements to Benefits Enrollment Journey Tasks settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "The Redwood Enhancements to Benefits Enrollment Journey Tasks configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "Success confirmation message appears: 'Benefit Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created benefit plan in the list",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "The benefit plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the benefit plan and verify all Redwood Enhancements to Benefits Enrollment Journey Tasks details are saved correctly",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "All entered data is displayed accurately; Redwood Enhancements to Benefits Enrollment Journey Tasks is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Enhancements to Benefits Enrollment Journey Tasks' workflow in Benefits as per specification."
+  },
+  "[26B] Benefits — Atom Feeds for Benefits Enrollments": {
+    "tc_name": "[26B] Benefits — Atom Feeds for Benefits Enrollments",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Atom Feeds for Benefits Enrollments are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Person Enrollment",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "The Person Enrollment page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new benefit plan",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "Create Benefit Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Program: US Benefits Program, Plan: Medical PPO, Effective Date: 01/01/2026, Coverage Level: Employee + Family",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Atom Feeds for Benefits Enrollments settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "The Atom Feeds for Benefits Enrollments configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "Success confirmation message appears: 'Benefit Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created benefit plan in the list",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "The benefit plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the benefit plan and verify all Atom Feeds for Benefits Enrollments details are saved correctly",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "All entered data is displayed accurately; Atom Feeds for Benefits Enrollments is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Atom Feeds for Benefits Enrollments' workflow in Benefits as per specification."
+  },
+  "[26B] Benefits — Benefits Certification Agent": {
+    "tc_name": "[26B] Benefits — Benefits Certification Agent",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Benefits Certification Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Benefits",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Benefits page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new benefit plan",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Create Benefit Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Program: US Benefits Program, Plan: Medical PPO, Effective Date: 01/01/2026, Coverage Level: Employee + Family",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Benefits Certification Agent settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Benefits Certification Agent configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Success confirmation message appears: 'Benefit Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created benefit plan in the list",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The benefit plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the benefit plan and verify all Benefits Certification Agent details are saved correctly",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All entered data is displayed accurately; Benefits Certification Agent is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Benefits Certification Agent' workflow in Benefits as per specification."
+  },
+  "[26B] Benefits — Court Order Intake Assistant": {
+    "tc_name": "[26B] Benefits — Court Order Intake Assistant",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Court Order Intake Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Benefits",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Benefits page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new benefit plan",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Create Benefit Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Program: US Benefits Program, Plan: Medical PPO, Effective Date: 01/01/2026, Coverage Level: Employee + Family",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Court Order Intake Assistant settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Court Order Intake Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Success confirmation message appears: 'Benefit Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created benefit plan in the list",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The benefit plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the benefit plan and verify all Court Order Intake Assistant details are saved correctly",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All entered data is displayed accurately; Court Order Intake Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Court Order Intake Assistant' workflow in Benefits as per specification."
+  },
+  "[26B] Benefits — Display Sequence for Benefit Programs and Plans Not in Program in Redwood Self-Service": {
+    "tc_name": "[26B] Benefits — Display Sequence for Benefit Programs and Plans Not in Program in Redwood Self-Service",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Display Sequence for Benefit Programs and Plans Not in Program in Redwood Self-Service are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Benefit Plans",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "The Benefit Plans page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Display Sequence for Benefit Programs and Plans Not in Program in Redwood Self-Service",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Program = 'US Benefits Program'",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "The benefit plan details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Display Sequence for Benefit Programs and Plans Not in Program in Redwood Self-Service information is complete and accurate",
+        "navigation": "Navigator > My Team > Benefits > Benefit Plans",
+        "expected_result": "All Display Sequence for Benefit Programs and Plans Not in Program in Redwood Self-Service data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Display Sequence for Benefit Programs and Plans Not in Program in Redwood Self-Service' workflow in Benefits as per specification."
+  },
+  "[26C] Benefits — Configure Attachment Options for Redwood Benefits Pending Actions": {
+    "tc_name": "[26C] Benefits — Configure Attachment Options for Redwood Benefits Pending Actions",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Configure Attachment Options for Redwood Benefits Pending Actions are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Benefits",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Benefits page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new benefit plan",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Create Benefit Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Program: US Benefits Program, Plan: Medical PPO, Effective Date: 01/01/2026, Coverage Level: Employee + Family",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Configure Attachment Options for Redwood Benefits Pending Actions settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Configure Attachment Options for Redwood Benefits Pending Actions configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Success confirmation message appears: 'Benefit Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created benefit plan in the list",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The benefit plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the benefit plan and verify all Configure Attachment Options for Redwood Benefits Pending Actions details are saved correctly",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All entered data is displayed accurately; Configure Attachment Options for Redwood Benefits Pending Actions is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configure Attachment Options for Redwood Benefits Pending Actions' workflow in Benefits as per specification."
+  },
+  "[26C] Benefits — Configure Enrollment Confirmation Alerts by Life Event": {
+    "tc_name": "[26C] Benefits — Configure Enrollment Confirmation Alerts by Life Event",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Configure Enrollment Confirmation Alerts by Life Event are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Person Enrollment",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "The Person Enrollment page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the benefit plan pending approval using relevant filters",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "The benefit plan is listed with status 'Pending Approval'"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the benefit plan and review the Configure Enrollment Confirmation Alerts by Life Event details",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "The benefit plan details are displayed; Configure Enrollment Confirmation Alerts by Life Event information is complete and accurate"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Approve' button",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "Approval confirmation dialog opens"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter approval comments (optional) and click 'Submit'",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "Success message: 'Benefit Plan approved successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the benefit plan status is updated",
+        "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+        "expected_result": "Status changes to 'Approved' or 'Active'; Configure Enrollment Confirmation Alerts by Life Event is now in effect"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configure Enrollment Confirmation Alerts by Life Event' workflow in Benefits as per specification."
+  },
+  "[26C] Benefits — Configure Rules for Benefits Redwood Page Properties": {
+    "tc_name": "[26C] Benefits — Configure Rules for Benefits Redwood Page Properties",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Configure Rules for Benefits Redwood Page Properties are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Benefits",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Benefits page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new benefit plan",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Create Benefit Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Program: US Benefits Program, Plan: Medical PPO, Effective Date: 01/01/2026, Coverage Level: Employee + Family",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Configure Rules for Benefits Redwood Page Properties settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Configure Rules for Benefits Redwood Page Properties configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Success confirmation message appears: 'Benefit Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created benefit plan in the list",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The benefit plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the benefit plan and verify all Configure Rules for Benefits Redwood Page Properties details are saved correctly",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All entered data is displayed accurately; Configure Rules for Benefits Redwood Page Properties is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configure Rules for Benefits Redwood Page Properties' workflow in Benefits as per specification."
+  },
+  "[26C] Benefits — Display Benefits Document Type Names in Certification Panel Drawers": {
+    "tc_name": "[26C] Benefits — Display Benefits Document Type Names in Certification Panel Drawers",
+    "module": "Benefits",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Benefits Administrator' role with appropriate privileges",
+      "Master data is available: Program, Plan",
+      "Required setups for Display Benefits Document Type Names in Certification Panel Drawers are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Benefits Administrator",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Benefits",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The Benefits page opens with the list of benefit plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Display Benefits Document Type Names in Certification Panel Drawers",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Program = 'US Benefits Program'",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "The benefit plan details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Display Benefits Document Type Names in Certification Panel Drawers information is complete and accurate",
+        "navigation": "Navigator > My Team > Benefits",
+        "expected_result": "All Display Benefits Document Type Names in Certification Panel Drawers data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Program": "US Benefits Program",
+      "Plan": "Medical PPO",
+      "Effective Date": "01/01/2026",
+      "Coverage Level": "Employee + Family"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Display Benefits Document Type Names in Certification Panel Drawers' workflow in Benefits as per specification."
+  }
+}

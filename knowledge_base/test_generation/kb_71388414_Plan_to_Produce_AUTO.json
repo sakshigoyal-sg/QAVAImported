@@ -1,0 +1,301 @@
+{
+  "kb_id": "71388414-1a33-4189-afeb-5dbe60900852",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:35:34.054056+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:35:34.054074+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Plan to Produce",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Plan to Produce \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "chain",
+    "l3_gap_closure",
+    "manage",
+    "plan to produce",
+    "planning",
+    "supply"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure",
+    "module": "Plan to Produce",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Supply Chain Planning > Manage Demand Planning > Manage Demand Plans"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Supply Chain Planning > Manage Demand Planning > Simulate Demand Plan Changes"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Supply Chain Planning > Manage Supply Planning > Manage Supply Plans"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Supply Chain Planning > Manage Supply Planning > Simulate Supply Plan Changes"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Supply Chain Planning > Manage Supply Planning > Analyze Supply Plan"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Supply Chain Planning > Manage Supply Planning > Implement Planning Recommendations"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Simulate Integrated Demand and Supply Plan Changes"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Supply Chain Planning > Manage Planning Collaboration > Maintain Planning Collaboration Process"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Supply Chain Planning > Manage Planning Collaboration > Manage Planning Collaboration Inputs"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Run New Demand Plan",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Supply Chain Planning (Demand Planning) role assigned",
+        "Item and Location master data are set up in the system",
+        "Forecast CSV file (forecast_TC_DemandPlan_01.csv) is prepared and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: test_user, password: Test@123",
+          "expected_result": "User is authenticated and the Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Demand Plans",
+          "navigation_path": "Navigator > Supply Chain Planning > Demand Planning > Manage Demand Plans",
+          "ui_element": "Manage Demand Plans link",
+          "test_data": "",
+          "expected_result": "Manage Demand Plans page opens showing the list of existing demand plans"
+        },
+        {
+          "step_no": 3,
+          "action": "Initiate creation of a new demand plan",
+          "navigation_path": "Navigator > Supply Chain Planning > Demand Planning > Manage Demand Plans",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "New Demand Plan dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter demand plan details",
+          "navigation_path": "Navigator > Supply Chain Planning > Demand Planning > Manage Demand Plans > New Demand Plan dialog",
+          "ui_element": "Demand Plan Name field, Description field, Planning Horizon dropdown, Frequency dropdown",
+          "test_data": "Demand Plan Name: TC_DemandPlan_01, Description: Baseline demand plan for test, Planning Horizon: 12 months, Frequency: Monthly",
+          "expected_result": "All fields accept the input and display the entered values"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new demand plan",
+          "navigation_path": "Navigator > Supply Chain Planning > Demand Planning > Manage Demand Plans > New Demand Plan dialog",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Demand plan is created and appears in the list with status \"Draft\""
+        },
+        {
+          "step_no": 6,
+          "action": "Open the newly created demand plan",
+          "navigation_path": "Navigator > Supply Chain Planning > Demand Planning > Manage Demand Plans",
+          "ui_element": "TC_DemandPlan_01 link",
+          "test_data": "",
+          "expected_result": "Demand Plan details page is displayed"
+        },
+        {
+          "step_no": 7,
+          "action": "Open the Upload Forecast function",
+          "navigation_path": "Navigator > Supply Chain Planning > Demand Planning > Manage Demand Plans > Demand Plan Details",
+          "ui_element": "Upload Forecast button",
+          "test_data": "",
+          "expected_result": "Upload Forecast dialog appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Select the forecast file to upload",
+          "navigation_path": "Navigator > Supply Chain Planning > Demand Planning > Manage Demand Plans > Upload Forecast dialog",
+          "ui_element": "Browse button, File path field",
+          "test_data": "filepath: C:\\TestData\\forecast_TC_DemandPlan_01.csv",
+          "expected_result": "File is selected and displayed in the file path field"
+        },
+        {
+          "step_no": 9,
+          "action": "Upload the selected forecast file",
+          "navigation_path": "Navigator > Supply Chain Planning > Demand Planning > Manage Demand Plans > Upload Forecast dialog",
+          "ui_element": "Upload button",
+          "test_data": "",
+          "expected_result": "Forecast data is processed and a summary shows the number of rows imported successfully"
+        },
+        {
+          "step_no": 10,
+          "action": "Start the demand plan execution",
+          "navigation_path": "Navigator > Supply Chain Planning > Demand Planning > Manage Demand Plans > Demand Plan Details",
+          "ui_element": "Run button",
+          "test_data": "",
+          "expected_result": "Run Demand Plan dialog appears"
+        },
+        {
+          "step_no": 11,
+          "action": "Confirm run parameters and initiate execution",
+          "navigation_path": "Navigator > Supply Chain Planning > Demand Planning > Manage Demand Plans > Run Demand Plan dialog",
+          "ui_element": "OK button",
+          "test_data": "",
+          "expected_result": "Demand plan execution starts and the status column changes to \"Running\""
+        },
+        {
+          "step_no": 12,
+          "action": "Monitor execution until completion",
+          "navigation_path": "Navigator > Supply Chain Planning > Demand Planning > Manage Demand Plans",
+          "ui_element": "Status column for TC_DemandPlan_01",
+          "test_data": "",
+          "expected_result": "Status updates to \"Completed\" within the expected time window"
+        },
+        {
+          "step_no": 13,
+          "action": "View the results of the completed demand plan",
+          "navigation_path": "Navigator > Supply Chain Planning > Demand Planning > Manage Demand Plans > Demand Plan Details",
+          "ui_element": "View Results button",
+          "test_data": "",
+          "expected_result": "Results page displays forecast vs. actual quantities for the planning horizon"
+        },
+        {
+          "step_no": 14,
+          "action": "Log out of the application",
+          "navigation_path": "User menu > Sign Out",
+          "ui_element": "User icon, Sign Out option",
+          "test_data": "",
+          "expected_result": "User is logged out and the login page is displayed"
+        }
+      ],
+      "expected_final_outcome": "A new demand plan is successfully created, forecast data is uploaded, the plan runs to completion, and the resulting forecast values are viewable, confirming that the Manage Demand Plans process functions correctly.",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Supply Chain Planning > Manage Demand Planning > Manage Demand Plans",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Demand Planning > Manage Demand Plans"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Contract Manufacturing Collaboration",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Fusion Cloud role \"Supply Chain Planner\" and access to Supply Chain Planning responsibilities",
+        "Supplier record \"Acme Manufacturing\" exists and is active",
+        "Contract record \"CM-2024-001\" (Contract Manufacturing) is approved and active",
+        "Planning data for the relevant business unit is loaded"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: planner_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Contract Manufacturing Collaboration work area",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
+          "ui_element": "Menu items",
+          "test_data": "",
+          "expected_result": "The \"Manage Contract Manufacturing Collaboration\" work area is displayed with a list of existing collaborations"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the \"Create\" button to start a new collaboration",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
+          "ui_element": "Create button (icon)",
+          "test_data": "",
+          "expected_result": "The \"Create Contract Manufacturing Collaboration\" entry form appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required collaboration details",
+          "navigation_path": "Create Contract Manufacturing Collaboration Form",
+          "ui_element": "Collaboration Name field, Contract field (lookup), Supplier field (lookup), Effective Start Date, Effective End Date, Description field",
+          "test_data": "Collaboration Name: \"CM Collaboration Q3 2024\", Contract: \"CM-2024-001\", Supplier: \"Acme Manufacturing\", Effective Start Date: \"2024-07-01\", Effective End Date: \"2024-12-31\", Description: \"Quarter 3 contract manufacturing collaboration\"",
+          "expected_result": "All fields accept the input without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new collaboration",
+          "navigation_path": "Create Contract Manufacturing Collaboration Form",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "A confirmation message \"Collaboration created successfully\" is displayed and the user is returned to the list view"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created collaboration in the list",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
+          "ui_element": "Search box, Filter panel",
+          "test_data": "Search term: \"CM Collaboration Q3 2024\"",
+          "expected_result": "The collaboration appears in the results with Status = \"Active\""
+        },
+        {
+          "step_no": 7,
+          "action": "Open the collaboration record to verify details",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
+          "ui_element": "Collaboration row > Edit icon",
+          "test_data": "",
+          "expected_result": "The detail page shows the same values entered in step 4"
+        }
+      ],
+      "expected_final_outcome": "A new contract manufacturing collaboration is successfully created, appears in the collaboration list with status Active, and all entered details are correctly stored",
+      "tc_id": "GAP-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "l2_process": "Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

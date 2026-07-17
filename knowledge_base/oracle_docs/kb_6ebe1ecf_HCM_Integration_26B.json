@@ -1,0 +1,34 @@
+{
+  "kb_id": "6ebe1ecf-b975-441a-a960-74b35a715039",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:43:35.816198+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:43:35.816198+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Integration",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fahdl",
+    "guide_title": "HCM Data Loader",
+    "chapter_title": "How Data Is Loaded Using HCM Data Loader",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/how-data-is-loaded-using-hcm-data-loader.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fahdl",
+    "hcm",
+    "hcm integration",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 HCM Integration: HCM Data Loader. Chapter: How Data Is Loaded Using HCM Data Loader. Sections: . This topic outlines the process of loading\ndata in bulk from .dat files using HCM Data Loader. The data can be\nfrom any source. This figure provides a high-level\nsummary of the process. The steps of this process are: You place a .zip file containing your .dat files on the Oracle WebCenter Content server. You can upload your file directly to the server, or use the HCM Data Loader interface for local files. You submit a request to HCM Data\nLoader to import and load the .zip file. For this step, you can use\neither the HCM Data Loader interface or the HcmCommonDataLoader web\nservice. HCM Data Loader decompresses the\n.zip file and imports individual data lines to its stage tables. In the stage tables,\nrelated data lines are grouped to form business objects. Any errors that occur during the import phase are reported\non the HCM Data Loader interface. HCM Data Loader elevates the user before calling the relevant logical object interface method (delivered in product services) to load valid objects to the application tables. Any errors that occur during the load phase are reported in the HCM\nData Loader interface. You review any errors from the\nimport and load phases. You can perform this step either on the HCM\nData Loader interface or using the HCM Data Loader Data Set Summary\nextract. You correct errors from the import\nand load phases in your source data. You load a new .zip file containing\nthe corrected data to the WebCenter Content server. You repeat this process from step 2 until all of\nthe data is successfully loaded. Note: By loading your data with the elevated user, HCM Data Loader bypasses the data security policies configured for the session user. However, you must supply data in the language configured for the FUSION_APPS_HCM_ESS_LOADER_APPID user, usually it is the base language of your environment. Tip: You can also correct load errors interactively on\nthe HCM Data Loader interface and resubmit any corrected data from\nthere.",
+  "chapter_title": "How Data Is Loaded Using HCM Data Loader",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/how-data-is-loaded-using-hcm-data-loader.html",
+  "guide_title": "HCM Data Loader",
+  "product": "HCM Integration",
+  "pillar": "HCM"
+}

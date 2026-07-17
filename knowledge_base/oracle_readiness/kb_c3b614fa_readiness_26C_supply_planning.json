@@ -1,0 +1,145 @@
+{
+  "kb_id": "c3b614fa",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:46:36.280017+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Supply Planning",
+    "area": "scm",
+    "feature_count": 23,
+    "module_count": 4
+  },
+  "summary": "Supply Planning 26C What's New: 23 features across 4 modules. 3 require opt-in/setup.",
+  "keywords": [
+    "Supply Planning",
+    "SCM",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Backlog Management",
+    "Production Scheduling",
+    "Supply Chain Orchestration",
+    "Supply Planning"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Backlog Management",
+      "module": "Backlog Management",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Backlog Management.",
+      "affected_features": [
+        "Redwood: Enable Wildcard Search",
+        "Schedule PTO Kits at Any Level of a PTO Model Configuration in Backlog Management",
+        "Redwood: Deep Links to Planning Pages and Visualizations with Context"
+      ],
+      "key_changes": [
+        "Redwood: Enable Wildcard Search",
+        "Schedule PTO Kits at Any Level of a PTO Model Configuration in Backlog Management",
+        "Redwood: Deep Links to Planning Pages and Visualizations with Context"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Production Scheduling",
+      "module": "Production Scheduling",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Production Scheduling.",
+      "affected_features": [
+        "Consider Item Lead Time as an Optional Constraint",
+        "Display Pegging Data Table"
+      ],
+      "key_changes": [
+        "Consider Item Lead Time as an Optional Constraint",
+        "Display Pegging Data Table"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Create Transfer Orders with Header Level Descriptive Flexfields",
+        "Create Work Orders with Find Numbers for Substituted Components"
+      ],
+      "key_changes": [
+        "Create Transfer Orders with Header Level Descriptive Flexfields",
+        "Create Work Orders with Find Numbers for Substituted Components"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Supply Planning",
+      "module": "Supply Planning",
+      "severity": "Low",
+      "severity_justification": "16 features, 0 require opt-in.",
+      "impact_description": "16 new features in Supply Planning.",
+      "affected_features": [
+        "AI Agent: Planning Order Release Assistant - Root Cause Analysis",
+        "Enable Buyer Planning for Supply Planning",
+        "Redwood: Create Link to AI Agents Using a New User Experience",
+        "Redwood: Enable Wildcard Search",
+        "Ensure Each Demand Order Consumes from a Single Forecast",
+        "Net the Supplies and Demands Pooled Across Multiple Organizations in Constrained Supply Plans",
+        "Plan Parallel Operations with Split Percentages",
+        "Redwood: Compare a Plan to its Archived Versions Using a New User Experience",
+        "Redwood: Deep Links to Planning Pages and Visualizations with Context",
+        "Redwood: Manage Analysis Sets Using a New User Experience"
+      ],
+      "key_changes": [
+        "AI Agent: Planning Order Release Assistant - Root Cause Analysis",
+        "Enable Buyer Planning for Supply Planning",
+        "Redwood: Create Link to AI Agents Using a New User Experience",
+        "Redwood: Enable Wildcard Search",
+        "Ensure Each Demand Order Consumes from a Single Forecast",
+        "Net the Supplies and Demands Pooled Across Multiple Organizations in Constrained Supply Plans",
+        "Plan Parallel Operations with Split Percentages",
+        "Redwood: Compare a Plan to its Archived Versions Using a New User Experience",
+        "Redwood: Deep Links to Planning Pages and Visualizations with Context",
+        "Redwood: Manage Analysis Sets Using a New User Experience",
+        "Redwood: Manage Stacked Visualizations Using a New User Experience",
+        "Redwood: Plan Supply for Forecasts Generated at Product Family Level",
+        "Redwood: Save Column Filters and Measure Filters",
+        "Redwood: Set Up Waterfall and Trend Analyses and Plan Comparisons Using a New User Experience",
+        "Use Firm Supplies Before Creating Planned Orders",
+        "Use Safety Stock from an Inventory Optimization Plan in Supply Planning"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Backlog Management",
+    "Production Scheduling",
+    "Supply Chain Orchestration",
+    "Supply Planning"
+  ],
+  "recommended_actions": [
+    "Review Backlog Management changes and run regression tests.",
+    "Review Production Scheduling changes and run regression tests.",
+    "Review Supply Chain Orchestration changes and run regression tests.",
+    "Review Supply Planning changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Supply Planning 26C delivers 23 new features and enhancements across 4 functional areas. AI-driven features: 4. Features requiring opt-in or setup: 3.",
+  "ai_capabilities": [
+    "Consider Item Lead Time as an Optional Constraint",
+    "AI Agent: Planning Order Release Assistant - Root Cause Analysis",
+    "Redwood: Create Link to AI Agents Using a New User Experience",
+    "Net the Supplies and Demands Pooled Across Multiple Organizations in Constrained Supply Plans"
+  ]
+}

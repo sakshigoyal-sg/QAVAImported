@@ -1,0 +1,261 @@
+{
+  "kb_id": "3c20aa91-fb64-4d4e-aed6-ea5258431139",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:16:40.637941+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:16:40.637980+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Plan to Produce",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Plan to Produce \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "chain",
+    "l3_gap_closure",
+    "manage",
+    "plan to produce",
+    "planning",
+    "supply"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure",
+    "module": "Plan to Produce",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Supply Chain Planning > Manage Demand Planning > Maintain Demand Planning Process"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Supply Chain Planning > Manage Demand Planning > Manage Demand Planning Inputs"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Supply Chain Planning > Manage Demand Planning > Manage Demand Plans"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Supply Chain Planning > Manage Demand Planning > Analyze Demand Plan"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Supply Chain Planning > Manage Demand Planning > Simulate Demand Plan Changes"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Supply Chain Planning > Manage Supply Planning > Manage Supply Plans"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Supply Chain Planning > Manage Supply Planning > Simulate Supply Plan Changes"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Supply Chain Planning > Manage Supply Planning > Analyze Supply Plan"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Supply Chain Planning > Manage Supply Planning > Implement Planning Recommendations"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Demand Planning Input Record",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Demand Planning Manager' role assigned",
+        "A valid Planning Area and Planning Version are already defined in the system",
+        "Oracle Fusion Cloud application is accessible and the user is logged out"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid user credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: dp_manager_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Manage Demand Planning Inputs page",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Demand Planning > Manage Demand Planning Inputs",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "Manage Demand Planning Inputs page is displayed with a list of existing inputs"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new demand planning input",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Demand Planning > Manage Demand Planning Inputs",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "Create Demand Planning Input dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter mandatory fields for the new input",
+          "navigation_path": "Create Demand Planning Input dialog",
+          "ui_element": "Planning Area dropdown, Planning Version dropdown, Forecast Category field, Demand Item field, Quantity field",
+          "test_data": "Planning Area: US_Warehouse, Planning Version: V1, Forecast Category: STAT, Demand Item: ITEM001, Quantity: 500",
+          "expected_result": "All entered values are accepted and displayed correctly in the respective fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Save and Close' button",
+          "navigation_path": "Create Demand Planning Input dialog",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "The dialog closes and a confirmation toast 'Demand Planning Input created successfully' appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created input using the Demand Item value",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Demand Planning > Manage Demand Planning Inputs",
+          "ui_element": "Search bar, Filter dropdown",
+          "test_data": "Search term: ITEM001",
+          "expected_result": "The newly created demand planning input appears in the result list with the correct values"
+        },
+        {
+          "step_no": 7,
+          "action": "Open the record to verify details",
+          "navigation_path": "Result list > Demand Planning Input record",
+          "ui_element": "Record link (ITEM001)",
+          "test_data": "",
+          "expected_result": "Detail page shows Planning Area = US_Warehouse, Planning Version = V1, Forecast Category = STAT, Quantity = 500"
+        }
+      ],
+      "expected_final_outcome": "Demand planning input is successfully created, saved, and displayed with accurate data in the Manage Demand Planning Inputs list",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Supply Chain Planning > Manage Demand Planning > Manage Demand Planning Inputs",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Demand Planning > Manage Demand Planning Inputs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Run Integrated Demand and Supply Plan",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned the 'Supply Chain Planner' role",
+        "Master data for items, sites, and forecasts is loaded and active",
+        "Planning period (e.g., FY2025) is open",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: planner_user, Password: ********",
+          "expected_result": "Successful authentication and landing on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Integrated Demand and Supply Plans work area",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Plans",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Manage Integrated Demand and Supply Plans' page is displayed with a list of existing plans"
+        },
+        {
+          "step_no": 3,
+          "action": "Initiate creation of a new Integrated Demand and Supply Plan",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Plans",
+          "ui_element": "Create button (green plus icon)",
+          "test_data": "",
+          "expected_result": "The 'Create Integrated Demand and Supply Plan' dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required plan details and save",
+          "navigation_path": "Create Integrated Demand and Supply Plan dialog",
+          "ui_element": "Plan Name field, Planning Scenario dropdown, Planning Horizon start/end date pickers, Save and Continue button",
+          "test_data": "Plan Name: AUTO_PLAN_001, Planning Scenario: GLOBAL_SCENARIO, Planning Horizon: 01-Jan-2025 to 31-Dec-2025",
+          "expected_result": "Plan is saved and the 'Plan Details' page opens with the entered values"
+        },
+        {
+          "step_no": 5,
+          "action": "Configure planning parameters",
+          "navigation_path": "Plan Details > Parameters tab",
+          "ui_element": "Supply Plan Type dropdown, Demand Plan Type dropdown, Run Options checkbox",
+          "test_data": "Supply Plan Type: Final Supply Plan, Demand Plan Type: Final Demand Plan, Run Options: Include Safety Stock",
+          "expected_result": "Parameters are set and reflected in the UI"
+        },
+        {
+          "step_no": 6,
+          "action": "Start the planning run",
+          "navigation_path": "Plan Details > Actions toolbar",
+          "ui_element": "Run Planning button (rocket icon)",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears; after confirming, the planning job is submitted"
+        },
+        {
+          "step_no": 7,
+          "action": "Monitor the planning job until completion",
+          "navigation_path": "Navigator > Supply Chain Planning > Monitor Planning Jobs",
+          "ui_element": "Job Status grid, Refresh button",
+          "test_data": "Job ID: displayed for AUTO_PLAN_001",
+          "expected_result": "Job status changes from 'Running' to 'Completed' within the SLA"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the newly created plan appears in the plan list with status 'Completed'",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Plans",
+          "ui_element": "Plan list grid, Status column",
+          "test_data": "Plan Name: AUTO_PLAN_001",
+          "expected_result": "Plan is listed with Status = Completed"
+        },
+        {
+          "step_no": 9,
+          "action": "Open the plan and validate supply and demand quantities against expected forecast values",
+          "navigation_path": "Plan Details > Demand & Supply tab",
+          "ui_element": "Demand Quantity column, Supply Quantity column, Export to Excel button",
+          "test_data": "Expected Demand for Item XYZ at Site ABC on 15-Mar-2025: 500 units",
+          "expected_result": "Displayed demand and supply quantities match the expected forecast data"
+        }
+      ],
+      "expected_final_outcome": "Integrated Demand and Supply Plan is created, runs successfully to completion, and displays supply and demand quantities that align with the predefined forecast data",
+      "tc_id": "GAP-013",
+      "scenario_id": "GAP-13",
+      "requirement_id": "GAP-13",
+      "l2_process": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Plans",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Plans"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

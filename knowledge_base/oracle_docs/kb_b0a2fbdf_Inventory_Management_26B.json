@@ -1,0 +1,37 @@
+{
+  "kb_id": "b0a2fbdf-022d-4839-a1e2-282769c61745",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:17.222421+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:17.222421+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Inventory Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famml",
+    "guide_title": "Using Inventory Management",
+    "chapter_title": "Inventory Management Work Area",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/inventory-management-work-area.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "access",
+    "chapter",
+    "famml",
+    "infolets",
+    "inventory management",
+    "navigation",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Inventory Management: Using Inventory Management. Chapter: Inventory Management Work Area. Sections: Access, Navigation, Infolets, Tasks. Oracle Fusion Cloud Inventory Management offers a complete materials management solution that enables companies to manage the flow of inbound and outbound material within the warehouse and stocking locations. Oracle Fusion Cloud Inventory Management is comprised of products designed for specific warehouse management business processes and tasks throughout the Inventory, Shipping, and Receiving applications. The Inventory Management work area provides a landing pad for these applications. You can use the Inventory Management work area to\nview high-level details of your warehouse operations through infolets.\nAlso, access tasks and processes to perform from the Task panel of\nthe Inventory Management work area. To use the Inventory Management work area, you must\nbe aware of these items: Access Navigation Infolets Tasks Access Your access to the Inventory Management work\narea is determined by these factors: The products that your enterprise\nhas licensed and configured The security privileges and roles\nassigned to your user account These factors determine which infolets and tasks\nyou can view and access. For more information about inventory, shipping, and receiving roles and privileges, refer to the Oracle Fusion Cloud SCM: Security Reference for Manufacturing and Supply Chain Materials Management guide. Navigation To access the Inventory Management work area,\nclick Navigator > Supply Chain Execution > Inventory Management . Infolets Infolets are visual, actionable, and personalized\ninformation cards summarizing critical data about specific objects.\nInfolet cards display in the Inventory Management work area to make\nkey performance indicators easy to view, understand, and act upon.\nUse the infolets in the Inventory Management work area to quickly\nview details about picks, cycle counts, on-hand values, shipments,\nand receipts. You can do the following with infolet cards: Flip or expand the card to view\nadditional details about the object featured in the infolet card. Drill down to more details by navigating\nto relevant manage pages from the infolet view. Hide infolet cards. Reorder infolet cards. Use the My Infolets icon in the right corner of the Inventory Management work area to\ntoggle your infolets on and off. Drag and drop infolets to rearrange\nthem in the work area. This table describes the infolets available on the\nInventory Management work area, along with the page that you can drill\ninto by clicking details in the infolet. Infolet Description Drill Down Page Picks View the number of open or confirmed picks. Toggle\nto view open picks by pick slip type. Confirm Pick Slips page Late Cycle Counts View the number of late cycle counts. Expand the\npage to view individual late counts and drill down to examine them. Record Count Sequences page Cycle Count Sequences View cycle count sequences to approve and record.\nDrill down to perform the cycle count approval and recording tasks. Manage Count Sequences page On-Hand Value Expand and drill into the Manage",
+  "chapter_title": "Inventory Management Work Area",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/inventory-management-work-area.html",
+  "guide_title": "Using Inventory Management",
+  "product": "Inventory Management",
+  "pillar": "SCM"
+}

@@ -1,0 +1,36 @@
+{
+  "kb_id": "d295b721-1629-4711-a6d0-5d2ee877e33c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:29.996059+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:29.996059+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oaprc",
+    "guide_title": "Using Procurement",
+    "chapter_title": "How You Use and Personalize Infolets in Oracle Fusion Cloud SCM and Procurement",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/how-you-use-and-personalize-infolets-in-oracle-scm-and.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "additional pages",
+    "chapter",
+    "context selector",
+    "flip and expand card",
+    "oaprc",
+    "oracle_docs",
+    "procurement"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Using Procurement. Chapter: How You Use and Personalize Infolets in Oracle Fusion Cloud SCM and Procurement. Sections: Flip and Expand Card, Additional Pages, Context Selector, Hide Card, Rearrange Cards. Oracle Fusion Cloud Supply Chain & Manufacturing (SCM) and Oracle Fusion Cloud Procurement infolets are visual, actionable, and personalized information cards summarizing critical data about specific objects. These infolet cards are combined in a SCM or Procurement home experience or work area home page to make key performance indicators easy to view, understand, and act upon. You can do these with infolet cards: Flip or expand the card to view\nadditional details about the object featured in the infolet card. Drill down to more details by navigating\nto relevant manage pages from the infolet view. Change the context of the card\neither at page level or at view level. Hide infolet cards. Reorder infolet cards. Flip and Expand Card Some infolet cards have a back view or an expanded\nview that provides additional information relevant to specific aspects\nof the object being featured in the infolet card. The back and expanded\nviews of the infolet card display additional levels of detail and\nexpose useful information relevant to the object. Based on how the\ninfolets have been configured, you can then navigate to either the\nback view or the expanded view. To see different views of the infolet card, do the\nfollowing: Click the Back View icon present on the infolet card to see the\nback view with additional information about the object. To return to the front view, click\nthe Front View icon present on\nthe infolet card. The expanded view is available\nfrom either the front view or the back view. Click the Expanded View icon to see useful information\nabout the objects. Click the Front View or Back View icon to return\nto the view you started with. Additional Pages Click the number or an element like a segment on the pie chart of the infolet card to navigate to relevant manage pages with additional, in-context information. Drill down to view additional relevant information on related objects that will help you to act on the latest and critical data points. For example, suppose you've an infolet card that displays draft orders with errors. Each number or the segment of the graphical element represents the different error conditions such as pricing errors, processing constraint errors, and so on. Click the segment that represents draft orders in pricing errors to see the names and additional details of all the draft orders with pricing error. Context Selector To view different perspectives of the same data,\nuse context selectors. Two types of context selectors are available:\nat the page level, and at the view level. Only some of the infolet\ncards have the view-level context selectors, while only some pages\nwith infolet cards have page-level context selectors. Context selectors\naren't present on all infolet cards and pages. If you change the context\nof the card on any view of the card, these changes may not necessarily\nreflect on the alternate views of the infolet card. Each view of the infolet card may\nhave a view-level context selector located after the title of th",
+  "chapter_title": "How You Use and Personalize Infolets in Oracle Fusion Cloud SCM and Procurement",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/how-you-use-and-personalize-infolets-in-oracle-scm-and.html",
+  "guide_title": "Using Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

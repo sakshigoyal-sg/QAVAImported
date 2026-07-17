@@ -18,9 +18,11 @@ const JOB_TYPE_LABELS = Object.freeze({
   test_generation: 'Test Generation',
   impact_analysis: 'Impact Analysis',
   video_analysis:  'Video Analysis',
+  fdd_generation:  'FDD Generator',
+  config_review:   'Config Review',
 });
 
-const MAX_FILE_SIZE_MB   = 50;
+const MAX_FILE_SIZE_MB   = 150;
 const MAX_VIDEO_SIZE_MB  = 500;
 const POLL_INTERVAL_MS   = 2000;
 const BATCH_POLL_MS      = 3000;
@@ -37,7 +39,12 @@ let _savedProviders = new Set(); // providers that have a saved key in DB
 // ── PORTAL MODE (lite / enterprise) ─────────────────
 // ════════════════════════════════════════════════════════
 
+// Feature-scoped accounts (e.g. DEMO client views) run silently in enterprise
+// mode — no API key required, no mode toggle, no "Enterprise Mode" banner chrome.
+let _scopedAccount = false;
+
 function getPortalMode() {
+  if (_scopedAccount) return 'enterprise';
   return localStorage.getItem('portal_mode') || 'lite';
 }
 
@@ -55,10 +62,11 @@ function _applyPortalMode(mode) {
   if (btnAdv) btnAdv.classList.toggle('active', mode === 'lite');
   if (btnEnt) btnEnt.classList.toggle('active', mode === 'enterprise');
 
-  // Show/hide enterprise notices
+  // Show/hide enterprise notices — scoped accounts never see this banner,
+  // even though they're silently running in enterprise mode underneath.
   ['tg', 'ia', 'vc', 'ng', 'fdd', 'cr'].forEach(prefix => {
     const notice = document.getElementById(`${prefix}-enterprise-notice`);
-    if (notice) notice.classList.toggle('hidden', mode !== 'enterprise');
+    if (notice) notice.classList.toggle('hidden', _scopedAccount || mode !== 'enterprise');
   });
 
   // Update button state (api key may no longer be required)
@@ -82,9 +90,15 @@ function _setToken(token) {
 
 /** Wrapper around fetch() that auto-attaches Bearer token and handles 401. */
 // ── Fetch timeout constants ────────────────────────────────────────────────────
-const FETCH_TIMEOUT_UPLOAD = 120_000;  // 2 min — file uploads can be large
-const FETCH_TIMEOUT_POLL   =  30_000;  // 30 s  — status polls should be instant
-const FETCH_TIMEOUT_DEFAULT=  60_000;  // 1 min — general API calls
+const FETCH_TIMEOUT_UPLOAD   = 120_000;  // 2 min — file uploads can be large
+const FETCH_TIMEOUT_POLL     =  30_000;  // 30 s  — status polls should be instant
+const FETCH_TIMEOUT_DEFAULT  =  60_000;  // 1 min — general API calls
+// test-chat/message can trigger a full JSON-schema-dense test-case
+// generation call inline (not a background job like the other features) —
+// confirmed live (2026-07-11) that a real generation request exceeded the
+// 60s default and got aborted client-side mid-response. 3 min matches the
+// slower end of the provider cascade this endpoint can fall through.
+const FETCH_TIMEOUT_TESTCHAT = 180_000;
 
 // ── Max poll cycles before auto-failing (prevents infinite polling) ────────────
 // Each module polls every 2–3 s; 150 cycles ≈ 5 minutes maximum wait
@@ -100,7 +114,11 @@ async function _apiFetch(url, options = {}) {
   // Abort if the request hangs — prevents UI getting stuck on unresponsive server
   const isUpload = /\/(upload|batch)/.test(url);
   const isPoll   = /\/status\//.test(url);
-  const timeoutMs = isUpload ? FETCH_TIMEOUT_UPLOAD : isPoll ? FETCH_TIMEOUT_POLL : FETCH_TIMEOUT_DEFAULT;
+  const isTestChatMessage = /\/test-chat\/message/.test(url);
+  const timeoutMs = isUpload ? FETCH_TIMEOUT_UPLOAD
+    : isPoll ? FETCH_TIMEOUT_POLL
+    : isTestChatMessage ? FETCH_TIMEOUT_TESTCHAT
+    : FETCH_TIMEOUT_DEFAULT;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -222,7 +240,60 @@ function _onAuthSuccess(user, savedKeys, savedProviders) {
   _savedProviders = new Set(savedProviders || Object.keys(_savedKeys));
   _updateSidebarUser(user);
   _updateSavedKeyBadges();
+  _applyFeatureScope(user);
   _hideAuthOverlay();
+  // Reset platform page caches and refresh review badge for new session
+  setTimeout(() => {
+    if (typeof _platformPostAuth === 'function') _platformPostAuth();
+  }, 200);
+}
+
+// Client-scoped demo accounts (e.g. DEMO) carry an `allowed_features` list of
+// nav data-page values. Empty/absent list = full access (every existing user).
+function _applyFeatureScope(user) {
+  const allowed = user.allowed_features || [];
+  document.querySelectorAll('.nav-item[data-page]').forEach(navEl => {
+    const page = navEl.getAttribute('data-page');
+    navEl.classList.toggle('hidden', allowed.length > 0 && !allowed.includes(page));
+  });
+
+  // Section labels ("COPILOT", "LEARN", ...) and their preceding divider aren't
+  // tied to a data-page, so hiding nav-items above doesn't hide them — a scoped
+  // account with every item in a section hidden was left with an empty group
+  // header floating in the sidebar. Walk each label's sibling run up to the next
+  // label/end and hide the label (+ its divider) when nothing under it is visible.
+  const sidebarNav = document.querySelector('.sidebar-section-label')?.closest('nav');
+  if (sidebarNav) {
+    const children = Array.from(sidebarNav.children);
+    children.forEach((el, i) => {
+      if (!el.classList.contains('sidebar-section-label')) return;
+      let anyVisible = false;
+      for (let j = i + 1; j < children.length; j++) {
+        const sib = children[j];
+        if (sib.classList.contains('sidebar-section-label')) break;
+        if (sib.classList.contains('nav-item') && !sib.classList.contains('hidden')) {
+          anyVisible = true;
+          break;
+        }
+      }
+      el.classList.toggle('hidden', !anyVisible);
+      const prevDivider = children[i - 1];
+      if (prevDivider && prevDivider.classList.contains('sidebar-divider')) {
+        prevDivider.classList.toggle('hidden', !anyVisible);
+      }
+    });
+  }
+
+  // Scoped accounts get no lite/enterprise toggle and no "managed by InfoBeans"
+  // banner — they just always run against the InfoBeans-managed provider.
+  _scopedAccount = allowed.length > 0;
+  const modeSwitcher = document.querySelector('.mode-switcher');
+  if (modeSwitcher) modeSwitcher.classList.toggle('hidden', _scopedAccount);
+  _applyPortalMode(_scopedAccount ? 'enterprise' : getPortalMode());
+
+  if (allowed.length > 0 && !allowed.includes(_currentPage)) {
+    _doNavigate(allowed[0]);
+  }
 }
 
 function _updateSidebarUser(user) {
@@ -517,8 +588,10 @@ function _setStep(id, state) {
 // ═══════════════════════════════════════════════════════════════════════
 
 let tgJobId = null;
+let _tgRetryJobId = null;  // job_id of the completed job whose failed chunks can be retried
 let tgPollInterval = null;
 let tgPollCount = 0;  // guard: auto-fail after MAX_POLL_CYCLES
+let tgLastProgressPct = -1;
 let tgElapsedInterval = null;
 let tgElapsedSecs = 0;
 let tgSelectedFiles = [];   // multi-file queue
@@ -564,8 +637,33 @@ function tgUpdateButton() {
 }
 
 // Drop zone
+// Fetch current release from backend and pre-select it in all release dropdowns
+async function _applyCurrentRelease() {
+  try {
+    const res = await fetch('/api/config/current-release');
+    if (!res.ok) return;
+    const { current_release: rel } = await res.json();
+    if (!rel) return;
+    const dropdownIds = ['ia-oracle-release', 'cr-oracle-release', 'tg-sc-release', 'ng-release'];
+    dropdownIds.forEach(id => {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      // Add option if not already present
+      if (![...sel.options].some(o => o.value === rel)) {
+        const opt = document.createElement('option');
+        opt.value = rel; opt.textContent = rel;
+        sel.insertBefore(opt, sel.options[id === 'ng-release' ? 1 : 0]);
+      }
+      // Only skip if the user has already chosen a non-AUTO value
+      if (sel.value && sel.value !== 'AUTO') return;
+      sel.value = rel;
+    });
+  } catch (_) {}
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   _checkAuth();   // validate token or show login overlay
+  _applyCurrentRelease();  // auto-set dropdowns to current Oracle release
   _applyPortalMode(getPortalMode());  // restore saved mode
   _applyProviderUI('tg', 'anthropic');
   _applyProviderUI('ia', 'anthropic');
@@ -752,6 +850,8 @@ async function tgProcessNextFile(apiKey) {
   formData.append('doc_type', document.getElementById('tg-doc-type').value);
   const tgWebhook = (document.getElementById('tg-webhook') || {}).value || '';
   if (tgWebhook.trim()) formData.append('notify_webhook', tgWebhook.trim());
+  const tgClientName = (document.getElementById('tg-client-name') || {}).value || '';
+  if (tgClientName.trim()) formData.append('client_name', tgClientName.trim());
 
   document.getElementById('tg-generate-btn').disabled = true;
   document.getElementById('tg-generate-btn-text').textContent =
@@ -778,6 +878,10 @@ function tgStartProgress(current, total, filename) {
   tgElapsedSecs = 0;
   _showCards('tg', 'progress');
   ['tg-pstep-parsing','tg-pstep-analyzing','tg-pstep-generating','tg-pstep-building'].forEach(id => _setStep(id, null));
+  const tgBar = document.getElementById('tg-progress-bar');
+  if (tgBar) tgBar.style.width = '0%';
+  const tgPctEl = document.getElementById('tg-progress-pct');
+  if (tgPctEl) tgPctEl.textContent = '0%';
 
   // Update card title to show batch info (no inline elapsed — it has its own element)
   const cardTitle = document.querySelector('#tg-progress-state .card-title');
@@ -796,12 +900,25 @@ function tgStartProgress(current, total, filename) {
   }, 1000);
 
   tgPollCount = 0;
+  tgLastProgressPct = -1;
+  _tgLastLogLen = 0;
+  _tgLastActivityAt = Date.now();
   tgPollInterval = setInterval(tgPoll, 2000);
 }
 
+let _tgLastLogLen = 0;
+let _tgLastActivityAt = 0;
+
 async function tgPoll() {
   if (!tgJobId) return;
-  if (++tgPollCount > MAX_POLL_CYCLES) {
+  tgPollCount++;
+  // Large documents can legitimately take many minutes (dozens of sequential
+  // LLM chunk calls) — a fixed poll-count cap treated "still working slowly"
+  // identically to "actually stalled". Instead: only declare a stall when the
+  // job's own log/progress hasn't moved for a long stretch of real time, and
+  // use the poll count only as an absolute upper bound far beyond that.
+  const stalledTooLong = (Date.now() - (_tgLastActivityAt || Date.now())) > 6 * 60 * 1000; // 6 min no activity
+  if (tgPollCount > MAX_POLL_CYCLES && (stalledTooLong || tgPollCount > 900)) {
     tgStopAll(); _showCards('tg', 'error');
     document.getElementById('tg-error-message').textContent = 'Job is taking too long and may have stalled. Please try again.';
     return;
@@ -813,6 +930,13 @@ async function tgPoll() {
       return;
     }
     const data = await res.json();
+    const logLen = (data.log || []).length;
+    if (logLen !== _tgLastLogLen || data.progress !== tgLastProgressPct) {
+      _tgLastActivityAt = Date.now();
+      _tgLastLogLen = logLen;
+      tgLastProgressPct = data.progress;
+    }
+    _tgRenderLog(data.log || []);
     tgUpdateProgress(data);
     if (data.status === JOB_STATUS.COMPLETE) {
       tgStopAll();
@@ -836,21 +960,70 @@ async function tgPoll() {
   }
 }
 
+let _tgLogVisible = false;
+
+async function tgRetryFailed() {
+  if (!_tgRetryJobId) return;
+  const btn = document.getElementById('tg-retry-failed-btn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Retrying...'; }
+  try {
+    const res = await _apiFetch(`/api/jobs/${_tgRetryJobId}/retry-failed`, { method: 'POST' });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `Retry failed to start (${res.status})`);
+    tgJobId = data.job_id;
+    tgIsBatchMode = false;
+    tgSelectedFiles = [];
+    tgBatchIndex = 0;
+    tgStartProgress(1, 1, 'Retry: failed requirement groups');
+  } catch (err) {
+    if (btn) { btn.disabled = false; btn.textContent = '↺ Retry Failed Requirement Groups'; }
+    alert(err.message);
+  }
+}
+
+function tgLogToggle() {
+  _tgLogVisible = !_tgLogVisible;
+  const panel = document.getElementById('tg-log-panel');
+  const btn = document.getElementById('tg-log-toggle-btn');
+  if (panel) panel.classList.toggle('hidden', !_tgLogVisible);
+  if (btn) btn.textContent = _tgLogVisible ? '\u{1F4CB} Hide Live Log' : '\u{1F4CB} Show Live Log';
+}
+
+function _tgRenderLog(log) {
+  const panel = document.getElementById('tg-log-panel');
+  if (!panel || !_tgLogVisible) return;
+  const levelColor = { info: '#9ca3af', warning: '#fbbf24', error: '#f87171' };
+  panel.innerHTML = log.map(l => {
+    const t = new Date(l.ts * 1000).toLocaleTimeString();
+    const c = levelColor[l.level] || levelColor.info;
+    return `<div style="color:${c}">[${t}] ${_esc(l.message)}</div>`;
+  }).join('');
+  panel.scrollTop = panel.scrollHeight;
+}
+
 function tgUpdateProgress(data) {
   const pct = data.progress || 0;
   const bar = document.getElementById('tg-progress-bar');
-  if (bar) bar.style.width = pct + '%';
+  if (bar) {
+    const current = parseFloat(bar.style.width) || 0;
+    if (pct > current) bar.style.width = pct + '%';
+  }
   const pctEl = document.getElementById('tg-progress-pct');
   if (pctEl) pctEl.textContent = pct + '%';
   const msgEl = document.getElementById('tg-progress-msg');
   if (msgEl) msgEl.textContent = data.message || '';
 
-  const s = data.status;
-  if (s === 'parsing') { _setStep('tg-pstep-parsing', 'active'); }
-  else if (s === 'analyzing') { _setStep('tg-pstep-parsing', 'done'); _setStep('tg-pstep-analyzing', 'active'); }
-  else if (s === 'generating') { _setStep('tg-pstep-parsing', 'done'); _setStep('tg-pstep-analyzing', 'done'); _setStep('tg-pstep-generating', 'active'); }
-  else if (s === 'building') { _setStep('tg-pstep-parsing', 'done'); _setStep('tg-pstep-analyzing', 'done'); _setStep('tg-pstep-generating', 'done'); _setStep('tg-pstep-building', 'active'); }
-  else if (s === 'complete') { ['tg-pstep-parsing','tg-pstep-analyzing','tg-pstep-generating','tg-pstep-building'].forEach(id => _setStep(id, 'done')); }
+  if (pct >= 100) {
+    ['tg-pstep-parsing','tg-pstep-analyzing','tg-pstep-generating','tg-pstep-building'].forEach(id => _setStep(id, 'done'));
+  } else if (pct >= 80) {
+    _setStep('tg-pstep-parsing', 'done'); _setStep('tg-pstep-analyzing', 'done'); _setStep('tg-pstep-generating', 'done'); _setStep('tg-pstep-building', 'active');
+  } else if (pct >= 56) {
+    _setStep('tg-pstep-parsing', 'done'); _setStep('tg-pstep-analyzing', 'done'); _setStep('tg-pstep-generating', 'active');
+  } else if (pct >= 21) {
+    _setStep('tg-pstep-parsing', 'done'); _setStep('tg-pstep-analyzing', 'active');
+  } else {
+    _setStep('tg-pstep-parsing', 'active');
+  }
 }
 
 function tgShowResults(data) {
@@ -863,11 +1036,50 @@ function tgShowResults(data) {
   const subtitle = detectedRelease ? `${detectedModule} · ${detectedRelease} · Ready for download` : `${detectedModule} · Ready for download`;
   document.getElementById('tg-results-subtitle').textContent = subtitle;
 
+  const warnEl = document.getElementById('tg-partial-warning');
+  if (warnEl) {
+    const chunksFailed = stats.chunks_failed || 0;
+    const chunksAttempted = stats.chunks_attempted || 0;
+    if (chunksFailed && chunksAttempted) {
+      document.getElementById('tg-partial-warning-text').textContent =
+        `⚠ ${chunksFailed} of ${chunksAttempted} requirement group(s) failed during generation (provider rate limits or errors) and have no test cases. Check the Traceability Matrix for gaps.`;
+      warnEl.classList.remove('hidden');
+      _tgRetryJobId = data.job_id || tgJobId;
+      const retryBtn = document.getElementById('tg-retry-failed-btn');
+      if (retryBtn) retryBtn.classList.toggle('hidden', !(stats.failed_requirements || []).length);
+    } else {
+      warnEl.classList.add('hidden');
+    }
+  }
+
+  // Knowledge-grounding badge — honest signal for whether this generation
+  // was backed by real ingested Oracle documentation vs. training knowledge
+  // alone. Backend has produced this stat since the knowledge-layer Phase 3
+  // work; this is the first UI surface for it.
+  const groundEl = document.getElementById('tg-grounding-badge');
+  if (groundEl) {
+    if (stats.knowledge_grounded) {
+      groundEl.style.background = '#f0fdf4';
+      groundEl.style.border = '1px solid #bbf7d0';
+      groundEl.style.color = '#166534';
+      groundEl.innerHTML = `&#10003; Grounded in ${stats.knowledge_chunks_used || 0} retrieved Oracle documentation excerpt(s)` +
+        (stats.knowledge_canonical_module ? ` for <strong>${escapeHtml(stats.knowledge_canonical_module)}</strong>` : '');
+      groundEl.classList.remove('hidden');
+    } else {
+      groundEl.style.background = '#fffbeb';
+      groundEl.style.border = '1px solid #fde68a';
+      groundEl.style.color = '#92400e';
+      groundEl.innerHTML = `No ingested Oracle documentation matched this module/query — generated from model training knowledge alone.`;
+      groundEl.classList.remove('hidden');
+    }
+  }
+
   const statCards = [
     { value: stats.scenarios_count || 0, label: 'Scenarios', color: '#1E3C78' },
     { value: stats.test_cases_count || 0, label: 'Test Cases', color: '#C50034' },
     { value: stats.positive_count || 0, label: 'Positive', color: '#065f46' },
     { value: stats.negative_count || 0, label: 'Negative', color: '#991b1b' },
+    { value: stats.boundary_count || 0, label: 'Boundary', color: '#b45309' },
     { value: stats.security_count || 0, label: 'Security', color: '#9d174d' },
     { value: stats.requirements_covered || 0, label: 'Req. Covered', color: '#1a7a3c' },
   ];
@@ -923,6 +1135,83 @@ function tgResetToIdle() {
   const resultsEl = document.getElementById('tg-batch-results');
   if (resultsEl) resultsEl.classList.add('hidden');
   tgClearFile();
+}
+
+// ── Test Data Catalog ────────────────────────────────────────────────────────
+
+function tgCatalogToggle() {
+  const panel = document.getElementById('tg-catalog-panel');
+  if (!panel) return;
+  panel.classList.toggle('hidden');
+  if (!panel.classList.contains('hidden') && !document.getElementById('tg-catalog-rows').children.length) {
+    tgCatalogAddRow('Supplier', '');
+    tgCatalogAddRow('Business Unit', '');
+  }
+}
+
+function tgCatalogAddRow(field = '', values = '') {
+  const container = document.getElementById('tg-catalog-rows');
+  if (!container) return;
+  const row = document.createElement('div');
+  row.className = 'tg-catalog-row';
+  row.style.cssText = 'display:flex;gap:8px;margin-bottom:8px;align-items:center';
+  row.innerHTML = `
+    <input type="text" class="field-input tg-catalog-field" placeholder="Field name (e.g. Supplier)" value="${escapeHtml(field)}" style="flex:1">
+    <input type="text" class="field-input tg-catalog-values" placeholder="Comma-separated real values" value="${escapeHtml(values)}" style="flex:2">
+    <button class="btn-outline" style="font-size:12px;padding:6px 10px" onclick="this.parentElement.remove()">&#10005;</button>
+  `;
+  container.appendChild(row);
+}
+
+async function tgCatalogAutoLoad() {
+  const clientName = document.getElementById('tg-client-name').value.trim();
+  if (!clientName) return;
+  try {
+    const res = await _apiFetch(`/api/project-config/test-data-catalog?client_name=${encodeURIComponent(clientName)}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    const catalog = data.catalog || {};
+    if (!Object.keys(catalog).length) return;
+    const container = document.getElementById('tg-catalog-rows');
+    if (container) container.innerHTML = '';
+    for (const [field, values] of Object.entries(catalog)) {
+      tgCatalogAddRow(field, (values || []).join(', '));
+    }
+    document.getElementById('tg-catalog-panel')?.classList.remove('hidden');
+    const status = document.getElementById('tg-catalog-status');
+    if (status) status.textContent = `Loaded existing catalog for ${clientName}`;
+  } catch (e) { /* non-fatal — client may not have a saved catalog yet */ }
+}
+
+function tgCatalogCollect() {
+  const catalog = {};
+  document.querySelectorAll('.tg-catalog-row').forEach(row => {
+    const field = row.querySelector('.tg-catalog-field').value.trim();
+    const values = row.querySelector('.tg-catalog-values').value.split(',').map(v => v.trim()).filter(Boolean);
+    if (field && values.length) catalog[field] = values;
+  });
+  return catalog;
+}
+
+async function tgCatalogSave() {
+  const clientName = document.getElementById('tg-client-name').value.trim();
+  const status = document.getElementById('tg-catalog-status');
+  if (!clientName) {
+    if (status) status.textContent = 'Enter a Client Name above first.';
+    return;
+  }
+  const catalog = tgCatalogCollect();
+  try {
+    const res = await _apiFetch('/api/project-config/test-data-catalog', {
+      method: 'POST',
+      body: JSON.stringify({ client_name: clientName, catalog }),
+    });
+    if (!res.ok) { if (status) status.textContent = 'Save failed.'; return; }
+    const data = await res.json();
+    if (status) status.textContent = `Saved — ${data.fields_saved} field(s) for ${clientName}`;
+  } catch (e) {
+    if (status) status.textContent = 'Save failed: ' + e.message;
+  }
 }
 
 // ── Scenario Builder ──────────────────────────────────────────────────────────
@@ -1284,8 +1573,60 @@ function iaHandleFiles(files) {
     iaUpdateButton(); return;
   }
   iaRenderFileList();
+  iaCheckConfigHandoff();
   if (errors.length) setTimeout(() => alert('Some files were skipped:\n' + errors.join('\n')), 100);
   iaUpdateButton();
+}
+
+// Extension-only heuristic (not a real workbook parse) — a spreadsheet upload
+// here could genuinely be release notes in tabular form (the existing
+// placeholder already allows that), so this offers a choice via the banner
+// rather than forcing a redirect. Config Workbook Reviewer already has the
+// real parsing/detection logic (agent/config_workbook_reviewer.py) — this
+// handoff reuses that feature instead of duplicating it here.
+function iaCheckConfigHandoff() {
+  const banner = document.getElementById('ia-config-handoff-banner');
+  if (!banner) return;
+  const xlsxFile = iaSelectedFiles.find(f => /\.(xlsx|xls)$/i.test(f.name));
+  if (xlsxFile) {
+    document.getElementById('ia-config-handoff-filename').textContent = `"${xlsxFile.name}"`;
+    banner.classList.remove('hidden');
+  } else {
+    banner.classList.add('hidden');
+  }
+}
+
+function iaDismissConfigHandoff() {
+  const banner = document.getElementById('ia-config-handoff-banner');
+  if (banner) banner.classList.add('hidden');
+}
+
+function iaHandoffToConfigReview() {
+  const xlsxFile = iaSelectedFiles.find(f => /\.(xlsx|xls)$/i.test(f.name));
+  if (!xlsxFile) return;
+  const carriedRelease = document.getElementById('ia-oracle-release')?.value;
+  const carriedModule = document.getElementById('ia-module')?.value;
+
+  // navigateTo -> _doNavigate runs crReset() synchronously, which clears the
+  // Config Review page's own fields/file — set the carried-over values AFTER
+  // this call, not before, or crReset() would wipe them.
+  navigateTo('config');
+
+  const crRelease = document.getElementById('cr-oracle-release');
+  if (crRelease && carriedRelease && [...crRelease.options].some(o => o.value === carriedRelease)) {
+    crRelease.value = carriedRelease;
+  }
+  const crModule = document.getElementById('cr-module');
+  if (crModule && carriedModule && [...crModule.options].some(o => o.value === carriedModule)) {
+    crModule.value = carriedModule;
+  }
+  // Same pattern Config Review's own drag-and-drop handler already uses
+  // (static/portal.js:3828-3831) — crOnFileSelected only reads
+  // event.target.files[0], no real DOM File input or DataTransfer needed.
+  crOnFileSelected({ target: { files: [xlsxFile] } });
+
+  iaRemoveFile(iaSelectedFiles.indexOf(xlsxFile));
+  iaDismissConfigHandoff();
 }
 
 function iaRenderFileList() {
@@ -1309,6 +1650,7 @@ function iaRenderFileList() {
 function iaRemoveFile(idx) {
   iaSelectedFiles.splice(idx, 1);
   iaRenderFileList();
+  iaCheckConfigHandoff();
   iaUpdateButton();
 }
 
@@ -1319,13 +1661,14 @@ function iaSetDropZone(state, text, sub) {
   if (icon) icon.innerHTML = state === 'ok' ? _ICON_OK : state === 'error' ? _ICON_ERR : _ICON_UPLOAD;
   document.getElementById('ia-drop-text').textContent = text;
   document.getElementById('ia-drop-sub').innerHTML = state === 'idle'
-    ? `PDF &middot; DOCX &middot; XLSX &mdash; up to 30 MB each &middot; or <span class="drop-link">browse files</span>`
+    ? `PDF &middot; DOCX &middot; XLSX &mdash; up to 30 MB each (config workbooks auto-detected) &middot; or <span class="drop-link">browse files</span>`
     : sub;
 }
 
 function iaClearFile() {
   iaSelectedFiles = [];
   iaSetDropZone('idle', 'Drop release notes files here', '');
+  iaDismissConfigHandoff();
   const info = document.getElementById('ia-file-info');
   info.classList.add('hidden');
   info.innerHTML = '';
@@ -1351,6 +1694,8 @@ async function iaStartAnalysis() {
   }
   formData.append('oracle_release', document.getElementById('ia-oracle-release').value);
   formData.append('module', document.getElementById('ia-module').value);
+  const iaActiveModules = (document.getElementById('ia-active-modules') || {}).value || '';
+  if (iaActiveModules.trim()) formData.append('active_modules', iaActiveModules.trim());
 
   if (iaInputMode === 'paste') {
     const text = document.getElementById('ia-release-text').value.trim();
@@ -1386,6 +1731,10 @@ function iaStartProgress() {
   iaElapsedSecs = 0;
   _showCards('ia', 'progress');
   ['ia-pstep-analyzing','ia-pstep-generating','ia-pstep-building'].forEach(id => _setStep(id, null));
+  const iaBar = document.getElementById('ia-progress-bar');
+  if (iaBar) iaBar.style.width = '0%';
+  const iaPctEl = document.getElementById('ia-progress-pct');
+  if (iaPctEl) iaPctEl.textContent = '0%';
 
   iaElapsedInterval = setInterval(() => {
     iaElapsedSecs++;
@@ -1424,17 +1773,24 @@ async function iaPoll() {
 function iaUpdateProgress(data) {
   const pct = data.progress || 0;
   const bar = document.getElementById('ia-progress-bar');
-  if (bar) bar.style.width = pct + '%';
+  if (bar) {
+    const current = parseFloat(bar.style.width) || 0;
+    if (pct > current) bar.style.width = pct + '%';
+  }
   const pctEl = document.getElementById('ia-progress-pct');
   if (pctEl) pctEl.textContent = pct + '%';
   const msgEl = document.getElementById('ia-progress-msg');
   if (msgEl) msgEl.textContent = data.message || '';
 
-  const s = data.status;
-  if (s === 'analyzing' || s === 'queued') { _setStep('ia-pstep-analyzing', 'active'); }
-  else if (s === 'generating') { _setStep('ia-pstep-analyzing', 'done'); _setStep('ia-pstep-generating', 'active'); }
-  else if (s === 'building') { _setStep('ia-pstep-analyzing', 'done'); _setStep('ia-pstep-generating', 'done'); _setStep('ia-pstep-building', 'active'); }
-  else if (s === 'complete') { ['ia-pstep-analyzing','ia-pstep-generating','ia-pstep-building'].forEach(id => _setStep(id, 'done')); }
+  if (pct >= 100) {
+    ['ia-pstep-analyzing','ia-pstep-generating','ia-pstep-building'].forEach(id => _setStep(id, 'done'));
+  } else if (pct >= 67) {
+    _setStep('ia-pstep-analyzing', 'done'); _setStep('ia-pstep-generating', 'done'); _setStep('ia-pstep-building', 'active');
+  } else if (pct >= 34) {
+    _setStep('ia-pstep-analyzing', 'done'); _setStep('ia-pstep-generating', 'active');
+  } else {
+    _setStep('ia-pstep-analyzing', 'active');
+  }
 }
 
 async function iaShowResults(data) {
@@ -1454,12 +1810,16 @@ async function iaShowResults(data) {
   }
 
   const statCards = [
-    { value: stats.total_impacted_modules || 0, label: 'Modules Impacted', color: '#ea1b3d' },
-    { value: stats.high_severity_count || 0,    label: 'High Severity',    color: '#b91c1c' },
-    { value: stats.breaking_changes || 0,        label: 'Breaking Changes', color: '#92400e' },
-    { value: stats.total_regression_areas || 0,  label: 'Regression Areas', color: '#15803d' },
-    { value: stats.total_actions || 0,            label: 'Actions Required', color: '#7c1fa8' },
-    { value: stats.deprecated_items || 0,         label: 'Deprecated',      color: '#b45309' },
+    { value: stats.total_impacted_modules  || 0, label: 'Modules Impacted',  color: '#ea1b3d' },
+    { value: stats.critical_count          || 0, label: 'Critical',          color: '#7f1d1d' },
+    { value: stats.high_severity_count     || 0, label: 'High Severity',     color: '#b91c1c' },
+    { value: stats.breaking_changes        || 0, label: 'Breaking Changes',  color: '#92400e' },
+    { value: stats.total_regression_areas  || 0, label: 'Regression Areas',  color: '#15803d' },
+    { value: stats.total_actions           || 0, label: 'Actions Required',  color: '#7c1fa8' },
+    { value: stats.deprecated_items        || 0, label: 'Deprecated',        color: '#b45309' },
+    { value: stats.ai_capabilities_count   || 0, label: 'AI Capabilities',   color: '#6d28d9' },
+    { value: stats.opt_in_required_count   || 0, label: 'Opt-In Required',   color: '#0369a1' },
+    { value: stats.redwood_changes_count   || 0, label: 'Redwood Changes',   color: '#1e40af' },
   ];
   document.getElementById('ia-stats-grid').innerHTML = statCards.map(s =>
     `<div class="stat-card" style="--color:${s.color}"><div class="stat-value">${s.value}</div><div class="stat-label">${s.label}</div></div>`
@@ -1491,19 +1851,48 @@ function iaRenderDetailedView(analysis) {
   const container = document.getElementById('ia-detail-view');
   if (!container) return;
 
-  const SCOLOR = { High: '#b91c1c', Medium: '#b45309', Low: '#15803d' };
+  const SCOLOR = { High: '#b91c1c', Medium: '#b45309', Low: '#15803d', Critical: '#7f1d1d' };
   const PCOLOR = { P1: '#b91c1c', P2: '#b45309', P3: '#15803d' };
-  const CTAG   = { Breaking: '#b91c1c', Removed: '#7f1d1d', Deprecated: '#b45309', Enhanced: '#1d4ed8', New: '#15803d' };
+  const CTAG   = { Breaking: '#b91c1c', Removed: '#7f1d1d', Deprecated: '#b45309',
+                   Enhanced: '#1d4ed8', New: '#15803d', Replaced: '#b45309' };
+  const RLEVEL = { Critical: '#7f1d1d', High: '#b91c1c', Medium: '#b45309', Low: '#15803d' };
 
   const badge = (text, color) =>
-    `<span style="display:inline-block;padding:2px 8px;border-radius:2px;font-size:10px;font-weight:700;background:${color}20;color:${color};border:1px solid ${color}40;letter-spacing:0.04em;">${escapeHtml(text)}</span>`;
+    `<span style="display:inline-block;padding:2px 8px;border-radius:2px;font-size:10px;font-weight:700;background:${color}20;color:${color};border:1px solid ${color}40;letter-spacing:0.04em;white-space:nowrap;">${escapeHtml(String(text || ''))}</span>`;
 
-  const section = (title, html) =>
-    `<div class="ia-detail-section"><div class="ia-detail-section-title">${escapeHtml(title)}</div>${html}</div>`;
+  const citation = (url) => url
+    ? `<div class="ia-detail-citation">&#128279; <a href="${url.startsWith('http') ? escapeHtml(url) : '#'}" target="_blank" style="color:var(--ib-text-2);font-size:10px;">${escapeHtml(url)}</a></div>`
+    : '';
+
+  const section = (title, html, icon) =>
+    `<div class="ia-detail-section"><div class="ia-detail-section-title">${icon ? icon + ' ' : ''}${escapeHtml(title)}</div>${html}</div>`;
+
+  const riskScore = (score, level) => score
+    ? `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:2px;font-size:10px;font-weight:700;background:${(RLEVEL[level]||'#374151')}15;color:${RLEVEL[level]||'#374151'};border:1px solid ${(RLEVEL[level]||'#374151')}30;">&#9889; ${score}/5 ${level}</span>`
+    : '';
 
   let html = '';
 
-  // Impacted Modules
+  // ── AI Capabilities (new — shown first as most strategic) ──────────────────
+  const aiCaps = analysis.ai_capabilities || [];
+  if (aiCaps.length) {
+    const rows = aiCaps.map(a => `
+      <div class="ia-detail-row" style="border-left:3px solid #7c3aed">
+        <div class="ia-detail-row-header">
+          <span class="ia-detail-name">&#129302; ${escapeHtml(a.agent_name || '')}</span>
+          ${badge(a.module || 'Platform', '#7c3aed')}
+          ${badge(a.enablement || 'Opt-in', '#0369a1')}
+          ${badge(a.risk_level || 'High', SCOLOR[a.risk_level] || '#374151')}
+        </div>
+        <p class="ia-detail-desc">${escapeHtml(a.description || '')}</p>
+        ${a.config_required ? `<div class="ia-detail-action">&#9881; ${escapeHtml(a.config_required)}</div>` : ''}
+        ${a.automation_conflict ? `<div class="ia-detail-action" style="color:#b45309;">&#9888; ${escapeHtml(a.automation_conflict)}</div>` : ''}
+        ${citation(a.source_citation)}
+      </div>`).join('');
+    html += section(`AI Capabilities Detected (${aiCaps.length})`, rows, '🤖');
+  }
+
+  // ── Impacted Modules ────────────────────────────────────────────────────────
   const modules = analysis.impacted_modules || [];
   if (modules.length) {
     const rows = modules.map(m => `
@@ -1511,16 +1900,27 @@ function iaRenderDetailedView(analysis) {
         <div class="ia-detail-row-header">
           <span class="ia-detail-name">${escapeHtml(m.module_name)}</span>
           ${badge(m.severity, SCOLOR[m.severity] || '#374151')}
-          ${badge('Effort: ' + m.effort_estimate, '#374151')}
+          ${m.risk_score ? riskScore(m.risk_score, m.risk_level || m.severity) : ''}
+          ${m.ai_impact ? badge('AI Impact', '#7c3aed') : ''}
+          ${m.opt_in_required ? badge('Opt-In', '#0369a1') : ''}
+          ${badge('Effort: ' + (m.effort_estimate || '?'), '#374151')}
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+          ${m.transaction_impact ? badge('Tx: ' + m.transaction_impact, '#374151') : ''}
+          ${m.financial_impact   ? badge('Fin: ' + m.financial_impact, m.financial_impact === 'High' ? '#b91c1c' : '#374151') : ''}
+          ${m.ui_impact          ? badge('UI: ' + m.ui_impact, '#1d4ed8') : ''}
+          ${m.strategic_impact   ? badge('Strategic: ' + m.strategic_impact, m.strategic_impact === 'High' ? '#7c3aed' : '#374151') : ''}
         </div>
         <p class="ia-detail-desc">${escapeHtml(m.impact_description || '')}</p>
+        ${m.regression_risk ? `<div class="ia-detail-action" style="color:#b91c1c;">&#9888; Regression Risk: ${escapeHtml(m.regression_risk_reason || 'High-risk area')}</div>` : ''}
         ${m.navigation_path ? `<div class="ia-detail-nav">&#9657; ${escapeHtml(m.navigation_path)}</div>` : ''}
         ${m.affected_features?.length ? `<div class="ia-detail-tags">${m.affected_features.map(f => `<span class="ia-tag">${escapeHtml(f)}</span>`).join('')}</div>` : ''}
+        ${citation(m.source_citation)}
       </div>`).join('');
-    html += section(`Impacted Modules (${modules.length})`, rows);
+    html += section(`Impacted Modules (${modules.length})`, rows, '📋');
   }
 
-  // Impacted Configurations
+  // ── Configuration Changes ───────────────────────────────────────────────────
   const configs = analysis.impacted_configurations || [];
   if (configs.length) {
     const rows = configs.map(c => `
@@ -1528,20 +1928,22 @@ function iaRenderDetailedView(analysis) {
         <div class="ia-detail-row-header">
           <span class="ia-detail-name">${escapeHtml(c.config_area)}</span>
           ${badge(c.severity, SCOLOR[c.severity] || '#374151')}
+          ${c.opt_in_required ? badge('Opt-In', '#0369a1') : ''}
           ${c.module ? badge(c.module, '#374151') : ''}
         </div>
         <p class="ia-detail-desc">${escapeHtml(c.description || '')}</p>
         ${c.action_required ? `<div class="ia-detail-action">&#10003; ${escapeHtml(c.action_required)}</div>` : ''}
         ${c.navigation_path ? `<div class="ia-detail-nav">&#9657; ${escapeHtml(c.navigation_path)}</div>` : ''}
+        ${citation(c.source_citation)}
       </div>`).join('');
-    html += section(`Configuration Changes (${configs.length})`, rows);
+    html += section(`Configuration Changes (${configs.length})`, rows, '⚙️');
   }
 
-  // Integrations
+  // ── Integration Changes ─────────────────────────────────────────────────────
   const ints = analysis.impacted_integrations || [];
   if (ints.length) {
     const rows = ints.map(i => `
-      <div class="ia-detail-row">
+      <div class="ia-detail-row" ${i.change_type === 'Breaking' || i.change_type === 'Removed' ? 'style="border-left:3px solid #b91c1c"' : ''}>
         <div class="ia-detail-row-header">
           <span class="ia-detail-name mono">${escapeHtml(i.integration_name)}</span>
           ${badge(i.change_type, CTAG[i.change_type] || '#374151')}
@@ -1549,11 +1951,31 @@ function iaRenderDetailedView(analysis) {
         </div>
         <p class="ia-detail-desc">${escapeHtml(i.description || '')}</p>
         ${i.recommended_action ? `<div class="ia-detail-action">&#10003; ${escapeHtml(i.recommended_action)}</div>` : ''}
+        ${i.affected_systems?.length ? `<div class="ia-detail-tags">${i.affected_systems.map(s => `<span class="ia-tag">&#128279; ${escapeHtml(s)}</span>`).join('')}</div>` : ''}
+        ${citation(i.source_citation)}
       </div>`).join('');
-    html += section(`Integration Changes (${ints.length})`, rows);
+    html += section(`Integration & API Changes (${ints.length})`, rows, '🔌');
   }
 
-  // Recommended Actions
+  // ── Deprecated Features ─────────────────────────────────────────────────────
+  const depr = analysis.deprecated_features || [];
+  if (depr.length) {
+    const rows = depr.map(d => `
+      <div class="ia-detail-row" style="border-left:3px solid #b45309">
+        <div class="ia-detail-row-header">
+          <span class="ia-detail-name">${escapeHtml(d.feature_name || '')}</span>
+          ${badge(d.deprecation_type || 'Deprecated', '#b45309')}
+          ${d.module ? badge(d.module, '#374151') : ''}
+        </div>
+        <p class="ia-detail-desc">${escapeHtml(d.description || '')}</p>
+        ${d.replacement ? `<div class="ia-detail-action">&#8594; ${escapeHtml(d.replacement)}</div>` : ''}
+        ${d.deadline ? `<div class="ia-detail-meta" style="color:#b45309;">&#8987; ${escapeHtml(d.deadline)}</div>` : ''}
+        ${citation(d.source_citation)}
+      </div>`).join('');
+    html += section(`Deprecated / Removed Features (${depr.length})`, rows, '🚫');
+  }
+
+  // ── Recommended Actions ─────────────────────────────────────────────────────
   const actions = analysis.recommended_actions || [];
   if (actions.length) {
     const rows = actions.map(a => `
@@ -1563,14 +1985,16 @@ function iaRenderDetailedView(analysis) {
           <span class="ia-detail-name">${escapeHtml(a.title)}</span>
           ${badge(a.priority, a.priority === 'Immediate' ? '#b91c1c' : a.priority === 'Short-Term' ? '#b45309' : '#15803d')}
           ${badge(a.category, '#374151')}
+          ${a.linked_finding ? `<span style="font-size:10px;color:var(--ib-text-2)">&#8594; ${escapeHtml(a.linked_finding)}</span>` : ''}
         </div>
         <p class="ia-detail-desc">${escapeHtml(a.description || '')}</p>
-        <div class="ia-detail-meta">Owner: ${escapeHtml(a.owner_role || '')} &middot; Effort: ${escapeHtml(a.effort || '')} &middot; ${a.due_before_go_live ? '&#9888; Due before go-live' : 'Can defer'}</div>
+        <div class="ia-detail-meta">&#128100; ${escapeHtml(a.owner_role || '')} &middot; Effort: ${escapeHtml(a.effort || '')} &middot; ${a.due_before_go_live ? '<strong style="color:#b91c1c">&#9888; Due before go-live</strong>' : 'Can defer'}</div>
+        ${citation(a.source_citation)}
       </div>`).join('');
-    html += section(`Recommended Actions (${actions.length})`, rows);
+    html += section(`Recommended Actions (${actions.length})`, rows, '✅');
   }
 
-  // Regression Areas
+  // ── Regression Test Areas ───────────────────────────────────────────────────
   const regs = analysis.regression_test_areas || [];
   if (regs.length) {
     const rows = regs.map(r => `
@@ -1578,15 +2002,52 @@ function iaRenderDetailedView(analysis) {
         <div class="ia-detail-row-header">
           <span class="ia-detail-name">${escapeHtml(r.area)}</span>
           ${badge(r.priority, PCOLOR[r.priority] || '#374151')}
-          ${badge(r.module, '#374151')}
+          ${r.module ? badge(r.module, '#374151') : ''}
+          ${r.linked_finding ? `<span style="font-size:10px;color:var(--ib-text-2)">&#8594; ${escapeHtml(r.linked_finding)}</span>` : ''}
         </div>
         <p class="ia-detail-desc">${escapeHtml(r.rationale || '')}</p>
-        ${r.test_scope ? `<div class="ia-detail-action">Scope: ${escapeHtml(r.test_scope)}</div>` : ''}
+        ${r.test_scope ? `<div class="ia-detail-action">&#128203; ${escapeHtml(r.test_scope)}</div>` : ''}
+        ${r.test_scenarios?.length ? `<ul style="margin:4px 0 0 16px;font-size:11px;color:var(--ib-text-2);">${r.test_scenarios.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>` : ''}
+        ${citation(r.source_citation)}
       </div>`).join('');
-    html += section(`Regression Test Areas (${regs.length})`, rows);
+    html += section(`Regression Test Areas (${regs.length})`, rows, '🧪');
   }
 
-  container.innerHTML = html;
+  // ── Coverage Gaps ───────────────────────────────────────────────────────────
+  const gaps = analysis.coverage_gaps || [];
+  const uncovered = gaps.filter(g => g.status === 'Not Analyzed');
+  if (uncovered.length) {
+    const rows = uncovered.map(g => `
+      <div class="ia-detail-row" style="border-left:3px solid #dc2626">
+        <div class="ia-detail-row-header">
+          <span class="ia-detail-name">${escapeHtml(g.pillar || '')}</span>
+          ${badge('Not Analyzed', '#b91c1c')}
+        </div>
+        <p class="ia-detail-desc">${escapeHtml(g.reason || '')}</p>
+        <div class="ia-detail-action">&#10003; ${escapeHtml(g.recommendation || '')}</div>
+      </div>`).join('');
+    html += section(`Coverage Gaps — Pillars Not Analyzed (${uncovered.length})`, rows, '⚠️');
+  }
+
+  // ── Redwood UI Impacts ──────────────────────────────────────────────────────
+  const redwood = analysis.redwood_impacts || [];
+  if (redwood.length) {
+    const rows = redwood.map(r => `
+      <div class="ia-detail-row">
+        <div class="ia-detail-row-header">
+          <span class="ia-detail-name">${escapeHtml(r.feature || '')}</span>
+          ${badge(r.ui_change_type || 'UI Change', '#1d4ed8')}
+          ${badge('Training: ' + (r.training_required || 'Yes'), r.training_required === 'Yes' ? '#b91c1c' : '#15803d')}
+          ${badge('Productivity: ' + (r.productivity_impact || 'Medium'), r.productivity_impact === 'High' ? '#b91c1c' : '#374151')}
+        </div>
+        ${r.navigation_change ? `<div class="ia-detail-nav">&#9657; ${escapeHtml(r.navigation_change)}</div>` : ''}
+        ${r.impacted_roles?.length ? `<div class="ia-detail-tags">${r.impacted_roles.map(role => `<span class="ia-tag">&#128100; ${escapeHtml(role)}</span>`).join('')}</div>` : ''}
+        ${citation(r.source_citation)}
+      </div>`).join('');
+    html += section(`Redwood UI Changes (${redwood.length})`, rows, '🎨');
+  }
+
+  container.innerHTML = html || '<div style="padding:20px;text-align:center;color:var(--ib-text-2)">No detailed analysis available.</div>';
   container.style.display = 'block';
 }
 
@@ -1673,7 +2134,7 @@ async function loadHistory() {
       const isRealFail  = isFailed && !isNoCases;
       const isRunning   = !isComplete && !isFailed;
       const typeLabel   = JOB_TYPE_LABELS[job.job_type] || job.job_type;
-      const typeBadge   = job.job_type === 'impact_analysis' ? 'badge-impact' : job.job_type === 'video_analysis' ? 'badge-video' : 'badge-testgen';
+      const typeBadge   = job.job_type === 'impact_analysis' ? 'badge-impact' : job.job_type === 'video_analysis' ? 'badge-video' : job.job_type === 'fdd_generation' ? 'badge-fdd' : 'badge-testgen';
       const statusClass = isComplete ? 'status-complete' : isNoCases ? 'status-nocases' : isFailed ? 'status-failed' : 'status-running';
       const statusText  = isComplete ? 'Complete' : isNoCases ? '0 Cases' : isFailed ? 'Failed' : job.status;
 
@@ -1687,7 +2148,9 @@ async function loadHistory() {
           statsHtml = `<div class="history-stats"><span>${s.test_cases_count || 0} test cases</span><span>${s.scenarios_count || 0} scenarios</span><span>${s.requirements_covered || 0} req. covered</span></div>`;
         } else if (job.job_type === 'video_analysis') {
           statsHtml = `<div class="history-stats"><span>${s.steps_count || 0} steps</span><span>${s.frames_analyzed || 0} frames</span><span>${s.oracle_module || ''}</span></div>`;
-        } else {
+        } else if (job.job_type === 'fdd_generation') {
+          statsHtml = `<div class="history-stats"><span>${s.functional_requirements_count || 0} requirements</span><span>${s.business_processes_count || 0} processes</span><span>${s.test_cases_count || 0} test cases</span></div>`;
+        } else if (job.job_type === 'impact_analysis') {
           statsHtml = `<div class="history-stats"><span>${s.total_impacted_modules || 0} modules</span><span>${s.high_severity_count || 0} high severity</span><span>Risk: ${s.overall_risk || '?'}</span></div>`;
         }
       }
@@ -1696,7 +2159,10 @@ async function loadHistory() {
       const dlHtml = isComplete ? `
         <div class="history-downloads">
           ${job.has_excel ? `<a href="/download/${job.job_id}?format=excel&token=${_authToken || ''}" class="dl-link">&#128229; Excel</a>` : ''}
+          ${job.has_word  ? `<a href="/download/${job.job_id}?format=word&token=${_authToken || ''}"  class="dl-link">&#128196; Word</a>` : ''}
+          ${job.has_pdf   ? `<a href="/download/${job.job_id}?format=pdf&token=${_authToken || ''}"   class="dl-link">&#128462; PDF</a>` : ''}
           ${job.has_json  ? `<a href="/download/${job.job_id}?format=json&token=${_authToken || ''}"  class="dl-link">{ } JSON</a>` : ''}
+          ${job.job_type === 'test_generation' ? `<button class="btn-ghost" onclick="tcModalOpen('${job.job_id}', 0)">View Test Cases</button>` : ''}
         </div>` : '';
 
       const cardClass   = isNoCases ? 'history-card-nocases' : isRealFail ? 'history-card-failed' : '';
@@ -1734,6 +2200,188 @@ async function loadHistory() {
   }
 }
 
+
+// ═══════════════════════════════════════════════════════════════════════
+// TEST CASE DETAIL MODAL
+// ═══════════════════════════════════════════════════════════════════════
+let _tcModalData = [];
+let _tcModalIndex = 0;
+let _tcJobId = '';
+let _tcStepStatus = {};  // key: "jobId:tcIdx:stepIdx" → "pass"|"fail"|""
+
+async function tcModalOpen(jobId, tcIndex) {
+  tcIndex = tcIndex || 0;
+  _tcJobId = jobId;
+  const modal = document.getElementById('tc-detail-modal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+
+  // Show loading state
+  const titleEl = document.getElementById('tc-modal-title');
+  if (titleEl) titleEl.textContent = 'Loading\u2026';
+  const tbody = document.getElementById('tc-steps-tbody');
+  if (tbody) tbody.innerHTML = '<tr><td colspan="5" class="tc-loading-cell">Loading test cases\u2026</td></tr>';
+
+  try {
+    const res = await _apiFetch('/download/' + jobId + '?format=json');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const text = await (await res.blob()).text();
+    const data = JSON.parse(text);
+    const cases = Array.isArray(data) ? data : (data.test_cases || data.scenarios || []);
+    if (!cases.length) throw new Error('No test cases found in this job output.');
+    _tcModalData = cases;
+    _tcRender(tcIndex);
+  } catch(err) {
+    if (titleEl) titleEl.textContent = 'Error';
+    if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--ib-red);padding:24px">' + escapeHtml(err.message) + '</td></tr>';
+  }
+}
+
+function _tcRender(idx) {
+  _tcModalIndex = Math.max(0, Math.min(idx, _tcModalData.length - 1));
+  const tc = _tcModalData[_tcModalIndex];
+  if (!tc) return;
+
+  const tcId   = tc.tc_id || tc.id || ('TC-' + (_tcModalIndex + 1));
+  const tcName = tc.tc_name || tc.name || tc.scenario || tc.test_case_name || 'Test Case';
+  const module = tc.module || tc.oracle_module || '';
+  const release = tc.oracle_release || tc.release || '';
+  const role   = tc.user_role || '';
+  const testType = tc.test_type || tc.type || '';
+  const priority = tc.priority || '';
+  const precondition = tc.precondition || tc.preconditions || '';
+
+  const eyebrow = document.getElementById('tc-modal-eyebrow');
+  if (eyebrow) eyebrow.textContent = tcId + (module ? ' \u00b7 ' + module : '');
+  const titleEl = document.getElementById('tc-modal-title');
+  if (titleEl) titleEl.textContent = tcName;
+  const metaEl = document.getElementById('tc-modal-meta');
+  if (metaEl) metaEl.textContent = [module, release, role].filter(Boolean).join(' \u00b7 ');
+
+  // Badges
+  const typeColors = { Positive:'#15803d', Negative:'#ea1b3d', Boundary:'#b45309', Security:'#7c1fa8', Integration:'#1e40af' };
+  const prioColors = { P1:'#ea1b3d', P2:'#b45309', P3:'#15803d', High:'#ea1b3d', Medium:'#b45309', Low:'#15803d' };
+  let badges = '';
+  if (testType) {
+    const c = typeColors[testType] || 'var(--ib-text)';
+    badges += '<span class="tc-badge" style="background:' + c + '20;color:' + c + ';border-color:' + c + '40">' + escapeHtml(testType) + '</span>';
+  }
+  if (priority) {
+    const c = prioColors[priority] || 'var(--ib-text)';
+    badges += '<span class="tc-badge" style="background:' + c + '20;color:' + c + ';border-color:' + c + '40">' + escapeHtml(priority) + '</span>';
+  }
+  if (precondition) badges += '<span class="tc-badge tc-badge-pre" title="' + escapeHtml(precondition) + '">Pre-condition</span>';
+  const badgesEl = document.getElementById('tc-modal-badges');
+  if (badgesEl) badgesEl.innerHTML = badges;
+
+  // Steps
+  const steps = tc.steps || tc.test_steps || [];
+  const tbody = document.getElementById('tc-steps-tbody');
+  if (tbody) {
+    if (!steps.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--ib-text-2);padding:20px">No steps defined for this test case.</td></tr>';
+    } else {
+      tbody.innerHTML = steps.map(function(step, si) {
+        const key = _tcJobId + ':' + _tcModalIndex + ':' + si;
+        const status = _tcStepStatus[key] || '';
+        const action   = escapeHtml(step.action || step.step || step.description || '');
+        const expected = escapeHtml(step.expected_result || step.expected || step.expected_outcome || '');
+        const actual   = escapeHtml(step._actual_result || '');
+        const stepNum  = step.step_number || step.step_num || (si + 1);
+        const rowClass = status === 'fail' ? ' tc-step-failed' : '';
+        const passClass = status === 'pass' ? ' active' : '';
+        const failClass = status === 'fail' ? ' active' : '';
+        return '<tr class="tc-step-row' + rowClass + '">' +
+          '<td class="tc-col-num">' + stepNum + '</td>' +
+          '<td class="tc-col-action">' + action + '</td>' +
+          '<td class="tc-col-expected">' + expected + '</td>' +
+          '<td class="tc-col-actual"><input type="text" class="tc-actual-input" placeholder="Actual result\u2026" value="' + actual + '" oninput="tcActualInput(this,\'' + key + '\',' + si + ')" /></td>' +
+          '<td class="tc-col-status"><div class="tc-toggle-group">' +
+            '<button class="tc-toggle-btn tc-pass' + passClass + '" onclick="tcToggleStep(\'' + key + '\',\'pass\',this)" title="Pass">&#10003;</button>' +
+            '<button class="tc-toggle-btn tc-fail' + failClass + '" onclick="tcToggleStep(\'' + key + '\',\'fail\',this)" title="Fail">&#10005;</button>' +
+          '</div></td>' +
+        '</tr>';
+      }).join('');
+    }
+  }
+
+  // Test data
+  const td = tc.test_data || tc.data_setup || '';
+  const tdSection = document.getElementById('tc-test-data-section');
+  const tdContent = document.getElementById('tc-test-data-content');
+  if (tdSection && tdContent) {
+    if (td) {
+      tdContent.textContent = typeof td === 'object' ? JSON.stringify(td, null, 2) : String(td);
+      tdSection.classList.remove('hidden');
+    } else {
+      tdSection.classList.add('hidden');
+    }
+  }
+
+  // Expected result summary
+  const erSection = document.getElementById('tc-expected-result-section');
+  const erContent = document.getElementById('tc-expected-result-content');
+  if (erSection && erContent) {
+    const er = tc.expected_result || tc.overall_expected || '';
+    if (er) {
+      erContent.textContent = er;
+      erSection.classList.remove('hidden');
+    } else {
+      erSection.classList.add('hidden');
+    }
+  }
+
+  // Screenshot section - show if any failed step
+  _tcUpdateScreenshotSection();
+
+  // Nav
+  const counter = document.getElementById('tc-modal-counter');
+  if (counter) counter.textContent = (_tcModalIndex + 1) + ' / ' + _tcModalData.length;
+  const prevBtn = document.getElementById('tc-prev-btn');
+  const nextBtn = document.getElementById('tc-next-btn');
+  if (prevBtn) prevBtn.disabled = _tcModalIndex === 0;
+  if (nextBtn) nextBtn.disabled = _tcModalIndex === _tcModalData.length - 1;
+}
+
+function tcModalClose() {
+  const modal = document.getElementById('tc-detail-modal');
+  if (modal) modal.classList.add('hidden');
+  document.body.style.overflow = '';
+  _tcModalData = [];
+  _tcModalIndex = 0;
+  _tcJobId = '';
+}
+
+function tcModalNav(delta) {
+  _tcRender(_tcModalIndex + delta);
+}
+
+function tcToggleStep(key, state, btn) {
+  const current = _tcStepStatus[key] || '';
+  _tcStepStatus[key] = (current === state) ? '' : state;
+  const row = btn.closest('tr');
+  if (row) {
+    row.querySelectorAll('.tc-toggle-btn').forEach(function(b){ b.classList.remove('active'); });
+    if (_tcStepStatus[key]) btn.classList.add('active');
+    row.classList.toggle('tc-step-failed', _tcStepStatus[key] === 'fail');
+  }
+  _tcUpdateScreenshotSection();
+}
+
+function tcActualInput(input, key, stepIdx) {
+  if (_tcModalData[_tcModalIndex]) {
+    const steps = _tcModalData[_tcModalIndex].steps || _tcModalData[_tcModalIndex].test_steps || [];
+    if (steps[stepIdx]) steps[stepIdx]._actual_result = input.value;
+  }
+}
+
+function _tcUpdateScreenshotSection() {
+  const prefix = _tcJobId + ':' + _tcModalIndex + ':';
+  const hasFailed = Object.keys(_tcStepStatus).some(function(k){ return k.startsWith(prefix) && _tcStepStatus[k] === 'fail'; });
+  const section = document.getElementById('tc-screenshot-section');
+  if (section) section.classList.toggle('hidden', !hasFailed);
+}
 
 // ═══════════════════════════════════════════════════════════════════════
 // VIDEO TEST CAPTURE
@@ -1885,6 +2533,10 @@ function vcStartProgress() {
   vcElapsedSecs = 0;
   _showCards('vc', 'progress');
   ['vc-pstep-extracting','vc-pstep-analyzing','vc-pstep-consolidating','vc-pstep-building'].forEach(id => _setStep(id, null));
+  const vcBar = document.getElementById('vc-progress-bar');
+  if (vcBar) vcBar.style.width = '0%';
+  const vcPctEl = document.getElementById('vc-progress-pct');
+  if (vcPctEl) vcPctEl.textContent = '0%';
   vcElapsedInterval = setInterval(() => {
     vcElapsedSecs++;
     const el = document.getElementById('vc-elapsed');
@@ -1920,18 +2572,26 @@ async function vcPoll() {
 function vcUpdateProgress(data) {
   const pct = data.progress || 0;
   const bar = document.getElementById('vc-progress-bar');
-  if (bar) bar.style.width = pct + '%';
+  if (bar) {
+    const current = parseFloat(bar.style.width) || 0;
+    if (pct > current) bar.style.width = pct + '%';
+  }
   const pctEl = document.getElementById('vc-progress-pct');
   if (pctEl) pctEl.textContent = pct + '%';
   const msgEl = document.getElementById('vc-progress-msg');
   if (msgEl) msgEl.textContent = data.message || '';
 
-  const s = data.status;
-  if (s === 'parsing') { _setStep('vc-pstep-extracting', 'active'); }
-  else if (s === 'analyzing') { _setStep('vc-pstep-extracting', 'done'); _setStep('vc-pstep-analyzing', 'active'); }
-  else if (s === 'generating') { _setStep('vc-pstep-extracting', 'done'); _setStep('vc-pstep-analyzing', 'done'); _setStep('vc-pstep-consolidating', 'active'); }
-  else if (s === 'building') { _setStep('vc-pstep-extracting', 'done'); _setStep('vc-pstep-analyzing', 'done'); _setStep('vc-pstep-consolidating', 'done'); _setStep('vc-pstep-building', 'active'); }
-  else if (s === 'complete') { ['vc-pstep-extracting','vc-pstep-analyzing','vc-pstep-consolidating','vc-pstep-building'].forEach(id => _setStep(id, 'done')); }
+  if (pct >= 100) {
+    ['vc-pstep-extracting','vc-pstep-analyzing','vc-pstep-consolidating','vc-pstep-building'].forEach(id => _setStep(id, 'done'));
+  } else if (pct >= 80) {
+    _setStep('vc-pstep-extracting', 'done'); _setStep('vc-pstep-analyzing', 'done'); _setStep('vc-pstep-consolidating', 'done'); _setStep('vc-pstep-building', 'active');
+  } else if (pct >= 56) {
+    _setStep('vc-pstep-extracting', 'done'); _setStep('vc-pstep-analyzing', 'done'); _setStep('vc-pstep-consolidating', 'active');
+  } else if (pct >= 21) {
+    _setStep('vc-pstep-extracting', 'done'); _setStep('vc-pstep-analyzing', 'active');
+  } else {
+    _setStep('vc-pstep-extracting', 'active');
+  }
 }
 
 async function vcShowResults(data) {
@@ -2094,6 +2754,201 @@ async function kbLoad() {
   } catch (e) {
     // KB load failure is non-fatal — silently ignore to avoid leaking error details
   }
+  kbReviewLoad();  // refresh pending-approval badge alongside entries
+}
+
+// ── Release-over-Release Diff ────────────────────────────────────────────────
+
+function releaseDiffToggle() {
+  const panel = document.getElementById('release-diff-panel');
+  if (!panel) return;
+  panel.classList.toggle('hidden');
+}
+
+async function releaseDiffRun() {
+  const from = document.getElementById('rd-from').value;
+  const to = document.getElementById('rd-to').value;
+  const out = document.getElementById('release-diff-results');
+  if (!out) return;
+  if (from === to) { out.innerHTML = '<div style="color:#dc2626;font-size:13px">Pick two different releases.</div>'; return; }
+  out.innerHTML = '<div style="color:#6b7280;font-size:13px">Comparing…</div>';
+  try {
+    const res = await _apiFetch(`/api/impact/release-diff?from_release=${from}&to_release=${to}`);
+    if (!res.ok) { out.innerHTML = '<div style="color:#dc2626;font-size:13px">Comparison failed.</div>'; return; }
+    const d = await res.json();
+    releaseDiffRender(d, out);
+  } catch (e) {
+    out.innerHTML = `<div style="color:#dc2626;font-size:13px">Comparison failed: ${escapeHtml(e.message)}</div>`;
+  }
+}
+
+function releaseDiffRender(d, out) {
+  const notes = (d.notes || []).map(n => `<div class="field-hint" style="color:#b45309;background:#fffbeb;padding:8px;border-radius:4px;margin-bottom:8px">&#9888; ${escapeHtml(n)}</div>`).join('');
+  const vol = d.ingestion_volume || {};
+  const volRows = Object.keys(vol).map(rel => `
+    <tr><td>${escapeHtml(rel)}</td><td>${vol[rel].pages_fetched}</td><td>${vol[rel].chunks_created}</td><td>${vol[rel].kb_entries_saved}</td></tr>
+  `).join('');
+  const mc = d.module_coverage || {};
+  const newDocs = (mc.modules_with_new_documentation || []);
+  const droppedDocs = (mc.modules_no_longer_documented || []);
+  const ai = d.ai_agents || {};
+  const newAgents = ai[`new_agents_in_${d.release_b}`] || [];
+  const removedAgents = ai[`agents_removed_from_${d.release_a}`] || [];
+  const disc = d.discovered_agent_mentions || {};
+  const dep = d.deprecation_signal || {};
+
+  out.innerHTML = `
+    ${notes}
+    <div style="font-weight:600;font-size:14px;margin-bottom:6px">${escapeHtml(d.release_a)} &rarr; ${escapeHtml(d.release_b)}</div>
+    <div style="font-size:13px;color:#374151;margin-bottom:14px">${escapeHtml(d.summary || '')}</div>
+
+    <div class="field-label">Ingestion Volume</div>
+    <table class="data-table" style="margin-bottom:14px"><thead><tr><th>Release</th><th>Pages</th><th>Chunks</th><th>KB Entries</th></tr></thead><tbody>${volRows}</tbody></table>
+
+    <div class="field-label">Module Documentation Changes</div>
+    <div style="font-size:12px;margin-bottom:14px">
+      <div><strong>New in ${escapeHtml(d.release_b)}:</strong> ${newDocs.length ? escapeHtml(newDocs.join(', ')) : 'None'}</div>
+      ${droppedDocs.length ? `<div style="margin-top:4px"><strong>No longer documented:</strong> ${escapeHtml(droppedDocs.join(', '))}</div>` : ''}
+    </div>
+
+    <div class="field-label">AI Agents (curated registry)</div>
+    <div style="font-size:12px;margin-bottom:6px">
+      <div><strong>New in ${escapeHtml(d.release_b)}:</strong> ${newAgents.length ? escapeHtml(newAgents.map(a => a.agent_name).join(', ')) : 'None'}</div>
+      ${removedAgents.length ? `<div style="margin-top:4px"><strong>Removed from ${escapeHtml(d.release_a)}:</strong> ${escapeHtml(removedAgents.join(', '))}</div>` : ''}
+      ${ai.curated_registry_note ? `<div style="margin-top:4px;color:#9ca3af">${escapeHtml(ai.curated_registry_note)}</div>` : ''}
+    </div>
+
+    <div class="field-label">Discovered Agent Mentions (rough signal)</div>
+    <div style="font-size:12px;margin-bottom:6px">
+      ${escapeHtml(d.release_a)}: ${disc[d.release_a] ?? 0} &nbsp;&middot;&nbsp; ${escapeHtml(d.release_b)}: ${disc[d.release_b] ?? 0}
+      <div style="color:#9ca3af;margin-top:2px">${escapeHtml(disc.caveat || '')}</div>
+    </div>
+
+    <div class="field-label">Deprecation Signal</div>
+    <div style="font-size:12px">
+      ${escapeHtml(d.release_a)}: ${dep[d.release_a] ?? 0} flagged chunks &nbsp;&middot;&nbsp; ${escapeHtml(d.release_b)}: ${dep[d.release_b] ?? 0} flagged chunks
+      <div style="margin-top:2px">${escapeHtml(dep.interpretation || '')}</div>
+    </div>
+  `;
+}
+
+// ── SME Review Queue ─────────────────────────────────────────────────────────
+
+let kbReviewEntries = [];
+
+function kbReviewToggle() {
+  const panel = document.getElementById('kb-review-panel');
+  if (!panel) return;
+  panel.classList.toggle('hidden');
+  if (!panel.classList.contains('hidden')) kbReviewLoad();
+}
+
+async function kbReviewLoad() {
+  try {
+    const res = await _apiFetch('/api/kb/review-queue?include_cases=true');
+    if (!res.ok) {
+      // 403 = viewer role without approve permission — hide the button entirely
+      if (res.status === 403) {
+        const btn = document.getElementById('kb-review-toggle-btn');
+        if (btn) btn.style.display = 'none';
+      }
+      return;
+    }
+    kbReviewEntries = await res.json();
+    kbReviewRender();
+  } catch (e) { /* non-fatal */ }
+}
+
+function kbReviewRender() {
+  const badge = document.getElementById('kb-review-badge');
+  if (badge) {
+    badge.textContent = kbReviewEntries.length;
+    badge.style.display = kbReviewEntries.length ? 'inline-block' : 'none';
+  }
+  const list = document.getElementById('kb-review-list');
+  const empty = document.getElementById('kb-review-empty');
+  if (!list) return;
+  if (!kbReviewEntries.length) {
+    list.innerHTML = '';
+    if (empty) empty.classList.remove('hidden');
+    return;
+  }
+  if (empty) empty.classList.add('hidden');
+  list.innerHTML = kbReviewEntries.map((e, idx) => {
+    const cases = e.test_cases || [];
+    const caseRows = cases.map((tc, ci) => `
+      <label style="display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-bottom:1px solid #f1f1f4;cursor:pointer;font-size:12px">
+        <input type="checkbox" checked data-rq="${idx}" data-ci="${ci}" style="margin-top:2px">
+        <span>
+          <span style="font-weight:600;color:#2f2f39">${escapeHtml(tc.tc_name || '')}</span>
+          <span style="color:#6b7280"> &middot; ${escapeHtml(tc.test_type || '')} &middot; ${(tc.steps || []).length} steps</span>
+        </span>
+      </label>`).join('');
+    return `
+    <div class="card" style="margin-bottom:10px;border:1px solid #e5e5ea" id="kb-review-entry-${idx}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <span style="font-weight:600;font-size:13px;color:#2f2f39">${escapeHtml(e.module || 'Unknown module')}</span>
+          <span style="font-size:12px;color:#6b7280"> &middot; ${escapeHtml(e.release || '')} &middot; ${e.tc_count} cases
+          ${e.duplicates_skipped ? ` &middot; ${e.duplicates_skipped} duplicates auto-skipped` : ''}
+          ${e.source_filename ? ` &middot; ${escapeHtml(e.source_filename)}` : ''}</span>
+          <div style="font-size:11px;color:#9ca3af">${escapeHtml((e.created_at || '').slice(0, 16).replace('T', ' '))}</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-outline" style="font-size:12px" onclick="kbReviewExpand(${idx})">&#9662; Cases</button>
+          <button class="btn-primary" style="font-size:12px" onclick="kbReviewApprove(${idx})">&#10003; Approve Selected</button>
+          <button class="btn-outline" style="font-size:12px;color:#dc2626;border-color:#dc2626" onclick="kbReviewReject(${idx})">&#10005; Reject</button>
+        </div>
+      </div>
+      <div id="kb-review-cases-${idx}" class="hidden" style="margin-top:10px;max-height:320px;overflow-y:auto;border:1px solid #f1f1f4;border-radius:4px">
+        ${caseRows}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function kbReviewExpand(idx) {
+  const el = document.getElementById(`kb-review-cases-${idx}`);
+  if (el) el.classList.toggle('hidden');
+}
+
+async function kbReviewApprove(idx) {
+  const entry = kbReviewEntries[idx];
+  if (!entry) return;
+  const boxes = document.querySelectorAll(`input[data-rq="${idx}"]`);
+  const selected = [];
+  boxes.forEach(b => {
+    if (b.checked) {
+      const tc = (entry.test_cases || [])[parseInt(b.dataset.ci, 10)];
+      if (tc && tc.tc_name) selected.push(tc.tc_name);
+    }
+  });
+  if (!selected.length) { alert('Select at least one test case to approve.'); return; }
+  const notes = prompt(`Approving ${selected.length} of ${entry.tc_count} cases into the knowledge base.\nOptional review notes:`) ;
+  if (notes === null) return; // cancelled
+  try {
+    const res = await _apiFetch(`/api/kb/${entry.kb_id}/approve`, {
+      method: 'POST',
+      body: JSON.stringify({ notes: notes || '', approved_tc_names: selected }),
+    });
+    if (res.ok) { kbReviewLoad(); kbLoad(); }
+    else alert('Approval failed — check your permissions.');
+  } catch (e) { alert('Approval failed: ' + e.message); }
+}
+
+async function kbReviewReject(idx) {
+  const entry = kbReviewEntries[idx];
+  if (!entry) return;
+  const reason = prompt('Reject this batch? It will never enter the knowledge base.\nReason (optional):');
+  if (reason === null) return; // cancelled
+  try {
+    const res = await _apiFetch(`/api/kb/${entry.kb_id}/reject`, {
+      method: 'POST',
+      body: JSON.stringify({ reason: reason || '' }),
+    });
+    if (res.ok) kbReviewLoad();
+    else alert('Rejection failed — check your permissions.');
+  } catch (e) { alert('Rejection failed: ' + e.message); }
 }
 
 function kbRenderStats(stats, entries = []) {
@@ -2169,11 +3024,13 @@ function kbRenderList(entries) {
 
     let statsHtml = '';
     if (isTG) {
+      const usageCount = e.usage_count || 0;
       statsHtml = `<div class="history-stats">
         <span><strong>${summary.test_cases_count || 0}</strong> test cases</span>
         <span>${summary.requirements_count || 0} requirements</span>
         <span>${summary.positive_count || 0} pos / ${summary.negative_count || 0} neg / ${summary.boundary_count || 0} boundary</span>
         <span>${summary.elapsed_seconds ? summary.elapsed_seconds + 's' : ''}</span>
+        <span title="Number of times the match engine reused or adapted this entry for a later job">${usageCount > 0 ? `&#9851; Reused ${usageCount}x` : 'Not yet reused'}</span>
       </div>`;
     } else if (isVA) {
       statsHtml = `<div class="history-stats">
@@ -2272,6 +3129,7 @@ async function kbDelete(kbId) {
 }
 
 const KB_TYPE_CONFIG = {
+  smart_extract:    { accept: '.pdf,.docx,.doc,.xlsx,.xls,.csv,.txt', hint: 'AI reads any format — extracts test cases, best practices, and navigator paths automatically', label: 'Any Document (PDF / Word / Excel / CSV)', smart: true },
   test_cases:       { accept: '.xlsx,.xls,.csv', hint: 'Excel/CSV columns: TC ID, Test Case Name, Test Type, Priority, Steps, Expected Result, Test Data', label: 'Excel / CSV File' },
   business_process: { accept: '.pdf,.docx,.doc,.txt', hint: 'Upload FDD, TDD, SOP, or any process document (PDF, Word, Text)', label: 'Process Document' },
   test_generation:  { accept: '.json', hint: 'Export from a previous test generation job (JSON format)', label: 'JSON Export File' },
@@ -2307,21 +3165,45 @@ function kbOnFile(event) {
 async function kbUpload() {
   if (!kbUploadFile) return;
   const statusEl = document.getElementById('kb-upload-status');
-  if (statusEl) { statusEl.style.display = ''; statusEl.style.color = '#6b7280'; statusEl.textContent = 'Uploading and processing...'; }
+  const uploadType = document.getElementById('kb-upload-type').value;
+  const module = document.getElementById('kb-upload-module').value;
+  const isSmartExtract = uploadType === 'smart_extract';
+
+  if (statusEl) {
+    statusEl.style.display = '';
+    statusEl.style.color = '#6b7280';
+    statusEl.textContent = isSmartExtract
+      ? 'AI is reading and extracting knowledge from your document… (may take 20–40s)'
+      : 'Uploading and processing...';
+  }
   const btn = document.getElementById('kb-upload-btn');
   if (btn) btn.disabled = true;
 
   const formData = new FormData();
   formData.append('file', kbUploadFile);
-  formData.append('entry_type', document.getElementById('kb-upload-type').value);
-  formData.append('module', document.getElementById('kb-upload-module').value);
+  formData.append('module', module);
 
   try {
-    const res = await _apiFetch('/kb/upload', { method: 'POST', body: formData });
-    const data = await res.json();
+    let res, data;
+    if (isSmartExtract) {
+      res = await _apiFetch('/api/kb/smart-ingest', { method: 'POST', body: formData });
+    } else {
+      formData.append('entry_type', uploadType);
+      res = await _apiFetch('/kb/upload', { method: 'POST', body: formData });
+    }
+    data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Upload failed');
-    const msg = data.test_case_count ? `Imported ${data.test_case_count} test cases — model will use these for future generation.`
-              : data.message || 'Added to Knowledge Base.';
+
+    let msg;
+    if (isSmartExtract) {
+      const tcs = data.test_case_count || 0;
+      const bps = data.best_practices_count || 0;
+      msg = `AI extracted ${tcs} test case(s) and ${bps} best practice(s) from '${kbUploadFile.name}' [${data.module || module}].`;
+    } else {
+      msg = data.test_case_count
+        ? `Imported ${data.test_case_count} test cases — model will use these for future generation.`
+        : data.message || 'Added to Knowledge Base.';
+    }
     if (statusEl) { statusEl.style.color = '#065f46'; statusEl.textContent = msg; }
     kbUploadFile = null;
     const fileInput = document.getElementById('kb-file-input');
@@ -2617,351 +3499,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// ═══════════════════════════════════════════════════════
-// ENTERPRISE SECTION
-// ═══════════════════════════════════════════════════════
-
-let _entTgFile = null;
-let _entVcFile = null;
-let _entTgJobId = null;
-let _entIaJobId = null;
-let _entVcJobId = null;
-let _entTgPoll = null;
-let _entIaPoll = null;
-let _entVcPoll = null;
-let _entPollCounts = { tg: 0, ia: 0, vc: 0 };
-
-/** Helper: fetch + parse JSON, throw on non-ok response */
-async function _entApiFetch(url, options = {}) {
-  const res = await _apiFetch(url, options);
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.detail || `Request failed (${res.status})`);
-  return data;
-}
-
-// ── Tab switching ──────────────────────────────────────
-
-function entSwitchTab(tab) {
-  document.querySelectorAll('.ent-tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.ent-section').forEach(s => s.classList.add('hidden'));
-  document.getElementById(`ent-tab-${tab}`).classList.add('active');
-  document.getElementById(`ent-section-${tab}`).classList.remove('hidden');
-}
-
-// ── Provider status check ──────────────────────────────
-
-async function entCheckProviders() {
-  try {
-    const res = await _entApiFetch('/enterprise/status');
-    const dot = document.querySelector('.ent-provider-dot');
-    const txt = document.getElementById('ent-provider-text');
-    if (res.available) {
-      dot.className = 'ent-provider-dot online';
-      const names = res.providers.map(p => p.charAt(0).toUpperCase() + p.slice(1));
-      txt.textContent = `AI Ready \u00b7 ${names.join(' \u203a ')}`;
-    } else {
-      dot.className = 'ent-provider-dot offline';
-      txt.textContent = 'No AI providers configured';
-    }
-  } catch (e) {
-    const txt = document.getElementById('ent-provider-text');
-    if (txt) txt.textContent = 'Status check failed';
-  }
-}
-
-// ── Test Generation ────────────────────────────────────
-
-function entTgFileSelected(input) {
-  if (input.files && input.files[0]) {
-    _entTgFile = input.files[0];
-    document.getElementById('ent-tg-file-name').textContent = _entTgFile.name;
-    document.getElementById('ent-tg-file-chip').classList.remove('hidden');
-    document.getElementById('ent-tg-drop-zone').classList.add('has-file');
-    document.getElementById('ent-tg-submit').disabled = false;
-  }
-}
-
-function entTgHandleDrop(e) {
-  e.preventDefault();
-  document.getElementById('ent-tg-drop-zone').classList.remove('drag-over');
-  const f = e.dataTransfer.files[0];
-  if (f) {
-    const input = document.getElementById('ent-tg-file');
-    const dt = new DataTransfer();
-    dt.items.add(f);
-    input.files = dt.files;
-    entTgFileSelected(input);
-  }
-}
-
-function entTgClearFile() {
-  _entTgFile = null;
-  document.getElementById('ent-tg-file').value = '';
-  document.getElementById('ent-tg-file-chip').classList.add('hidden');
-  document.getElementById('ent-tg-drop-zone').classList.remove('has-file');
-  document.getElementById('ent-tg-submit').disabled = true;
-}
-
-async function entTgSubmit() {
-  if (!_entTgFile) return;
-  const btn = document.getElementById('ent-tg-submit');
-  btn.disabled = true;
-  btn.textContent = 'Submitting...';
-
-  const fd = new FormData();
-  fd.append('file', _entTgFile);
-  fd.append('oracle_release', document.getElementById('ent-tg-release').value);
-  fd.append('module', document.getElementById('ent-tg-module').value);
-  fd.append('client_name', document.getElementById('ent-tg-client').value);
-
-  try {
-    const res = await _entApiFetch('/enterprise/generate', { method: 'POST', body: fd });
-    _entTgJobId = res.job_id;
-    entShowProgress('tg', 'Generating test cases...');
-    if (_entTgPoll) clearInterval(_entTgPoll);
-    _entPollCounts.tg = 0;
-    _entTgPoll = setInterval(() => entPollJob('tg', _entTgJobId), 2000);
-  } catch (e) {
-    entShowError('tg', e.message || 'Submission failed');
-    btn.disabled = false;
-    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Generate Test Cases';
-  }
-}
-
-// ── Impact Analysis ────────────────────────────────────
-
-function entIaFileSelected(input) {
-  if (input.files && input.files[0]) {
-    input.title = input.files[0].name;
-  }
-}
-
-async function entIaSubmit() {
-  const btn = document.getElementById('ent-ia-submit');
-  btn.disabled = true;
-  btn.textContent = 'Submitting...';
-
-  const fd = new FormData();
-  fd.append('oracle_release', document.getElementById('ent-ia-release').value);
-  fd.append('module', document.getElementById('ent-ia-module').value);
-  fd.append('release_text', document.getElementById('ent-ia-text').value);
-  const fileInput = document.getElementById('ent-ia-file');
-  if (fileInput.files && fileInput.files[0]) {
-    fd.append('file', fileInput.files[0]);
-  }
-
-  try {
-    const res = await _entApiFetch('/enterprise/impact', { method: 'POST', body: fd });
-    _entIaJobId = res.job_id;
-    entShowProgress('ia', 'Analysing release impact...');
-    if (_entIaPoll) clearInterval(_entIaPoll);
-    _entPollCounts.ia = 0;
-    _entIaPoll = setInterval(() => entPollJob('ia', _entIaJobId), 2000);
-  } catch (e) {
-    entShowError('ia', e.message || 'Submission failed');
-    btn.disabled = false;
-    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Analyse Release Impact';
-  }
-}
-
-// ── Video Capture ──────────────────────────────────────
-
-function entVcFileSelected(input) {
-  if (input.files && input.files[0]) {
-    _entVcFile = input.files[0];
-    document.getElementById('ent-vc-file-name').textContent = _entVcFile.name;
-    document.getElementById('ent-vc-file-chip').classList.remove('hidden');
-    document.getElementById('ent-vc-drop-zone').classList.add('has-file');
-    document.getElementById('ent-vc-submit').disabled = false;
-  }
-}
-
-function entVcHandleDrop(e) {
-  e.preventDefault();
-  document.getElementById('ent-vc-drop-zone').classList.remove('drag-over');
-  const f = e.dataTransfer.files[0];
-  if (f) {
-    const input = document.getElementById('ent-vc-file');
-    const dt = new DataTransfer();
-    dt.items.add(f);
-    input.files = dt.files;
-    entVcFileSelected(input);
-  }
-}
-
-function entVcClearFile() {
-  _entVcFile = null;
-  document.getElementById('ent-vc-file').value = '';
-  document.getElementById('ent-vc-file-chip').classList.add('hidden');
-  document.getElementById('ent-vc-drop-zone').classList.remove('has-file');
-  document.getElementById('ent-vc-submit').disabled = true;
-}
-
-async function entVcSubmit() {
-  if (!_entVcFile) return;
-  const btn = document.getElementById('ent-vc-submit');
-  btn.disabled = true;
-  btn.textContent = 'Uploading...';
-
-  const fd = new FormData();
-  fd.append('file', _entVcFile);
-  fd.append('frame_interval', document.getElementById('ent-vc-interval').value);
-  fd.append('max_frames', document.getElementById('ent-vc-maxframes').value);
-
-  try {
-    const res = await _entApiFetch('/enterprise/video', { method: 'POST', body: fd });
-    _entVcJobId = res.job_id;
-    entShowProgress('vc', 'Extracting test steps from video...');
-    if (_entVcPoll) clearInterval(_entVcPoll);
-    _entPollCounts.vc = 0;
-    _entVcPoll = setInterval(() => entPollJob('vc', _entVcJobId), 3000);
-  } catch (e) {
-    entShowError('vc', e.message || 'Submission failed');
-    btn.disabled = false;
-    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg> Capture Test Steps';
-  }
-}
-
-// ── Polling & Results ──────────────────────────────────
-
-async function entPollJob(section, jobId) {
-  _entPollCounts[section] = (_entPollCounts[section] || 0) + 1;
-  if (_entPollCounts[section] > MAX_POLL_CYCLES) {
-    if (section === 'tg' && _entTgPoll) { clearInterval(_entTgPoll); _entTgPoll = null; }
-    if (section === 'ia' && _entIaPoll) { clearInterval(_entIaPoll); _entIaPoll = null; }
-    if (section === 'vc' && _entVcPoll) { clearInterval(_entVcPoll); _entVcPoll = null; }
-    entShowError(section, 'Job is taking too long and may have stalled. Please try again.');
-    entResetBtn(section);
-    return;
-  }
-  try {
-    const data = await _entApiFetch(`/status/${jobId}`);
-    const isComplete = data.status === 'complete';
-    const isFailed = data.status === 'failed';
-
-    if (!isComplete && !isFailed) {
-      entUpdateProgress(section, data.progress || 0, data.message || 'Working...');
-      return;
-    }
-
-    // Stop polling
-    if (section === 'tg' && _entTgPoll) { clearInterval(_entTgPoll); _entTgPoll = null; }
-    if (section === 'ia' && _entIaPoll) { clearInterval(_entIaPoll); _entIaPoll = null; }
-    if (section === 'vc' && _entVcPoll) { clearInterval(_entVcPoll); _entVcPoll = null; }
-
-    if (isFailed) {
-      const isNoCases = data.error === 'no_cases';
-      entShowError(section, isNoCases
-        ? '0 test cases generated. Try a document with clearer requirements.'
-        : (data.message || 'Job failed'));
-      entResetBtn(section);
-      return;
-    }
-
-    // Success
-    entShowResult(section, data);
-    entResetBtn(section);
-  } catch (e) {
-    // polling error — ignore, will retry
-  }
-}
-
-function entShowProgress(section, msg) {
-  const el = document.getElementById(`ent-${section}-result`);
-  el.innerHTML = `
-    <div class="ent-progress-wrap">
-      <div class="ent-spinner"></div>
-      <div class="ent-progress-msg" id="ent-${section}-prog-msg">${escapeHtml(msg)}</div>
-      <div class="ent-progress-bar-track"><div class="ent-progress-bar" id="ent-${section}-prog-bar" style="width:5%"></div></div>
-      <div class="ent-ai-working">Enterprise AI is working \u2022 Provider auto-selected \u2022 KB-enhanced</div>
-    </div>`;
-}
-
-function entUpdateProgress(section, pct, msg) {
-  const msgEl = document.getElementById(`ent-${section}-prog-msg`);
-  const barEl = document.getElementById(`ent-${section}-prog-bar`);
-  if (msgEl) msgEl.textContent = msg;
-  if (barEl) barEl.style.width = Math.max(5, pct) + '%';
-}
-
-function entShowError(section, msg) {
-  const el = document.getElementById(`ent-${section}-result`);
-  el.innerHTML = `<div class="ent-result-error"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><p>${escapeHtml(msg)}</p></div>`;
-}
-
-function entResetBtn(section) {
-  const labels = {
-    tg: ['<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Generate Test Cases', !!_entTgFile],
-    ia: ['<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Analyse Release Impact', true],
-    vc: ['<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg> Capture Test Steps', !!_entVcFile],
-  };
-  const [html, enabled] = labels[section] || ['Submit', true];
-  const btn = document.getElementById(`ent-${section}-submit`);
-  if (btn) { btn.innerHTML = html; btn.disabled = !enabled; }
-}
-
-function entShowResult(section, data) {
-  const el = document.getElementById(`ent-${section}-result`);
-  const stats = data.stats || {};
-  const jobId = data.job_id;
-  const providerUsed = (data.params && data.params.enterprise_provider) || stats.enterprise_provider || 'AI';
-  const providerLabel = providerUsed.charAt(0).toUpperCase() + providerUsed.slice(1);
-
-  let statsHtml = '';
-  let downloadsHtml = '';
-
-  if (section === 'tg') {
-    statsHtml = `
-      <div class="ent-stat-grid">
-        <div class="ent-stat"><div class="ent-stat-val">${stats.test_cases_count || 0}</div><div class="ent-stat-lbl">Test Cases</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${stats.scenarios_count || 0}</div><div class="ent-stat-lbl">Scenarios</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${stats.elapsed_seconds || 0}s</div><div class="ent-stat-lbl">Time</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${providerLabel}</div><div class="ent-stat-lbl">AI Used</div></div>
-      </div>`;
-    downloadsHtml = `
-      <div class="ent-downloads">
-        <a class="ent-dl-btn" href="/download/${jobId}?format=excel">&#8203;<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</a>
-        <a class="ent-dl-btn" href="/download/${jobId}?format=word">&#8203;<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg> Word</a>
-        <a class="ent-dl-btn secondary" href="/download/${jobId}?format=json">JSON</a>
-      </div>`;
-  } else if (section === 'ia') {
-    statsHtml = `
-      <div class="ent-stat-grid">
-        <div class="ent-stat"><div class="ent-stat-val">${stats.total_impacted_modules || 0}</div><div class="ent-stat-lbl">Modules</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${stats.high_severity_count || 0}</div><div class="ent-stat-lbl">High Risk</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${stats.elapsed_seconds || 0}s</div><div class="ent-stat-lbl">Time</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${providerLabel}</div><div class="ent-stat-lbl">AI Used</div></div>
-      </div>`;
-    downloadsHtml = `
-      <div class="ent-downloads">
-        <a class="ent-dl-btn" href="/download/${jobId}?format=excel">&#8203;<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</a>
-        <a class="ent-dl-btn" href="/download/${jobId}?format=word">&#8203;<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg> Word</a>
-        <a class="ent-dl-btn secondary" href="/download/${jobId}?format=json">JSON</a>
-      </div>`;
-  } else if (section === 'vc') {
-    statsHtml = `
-      <div class="ent-stat-grid">
-        <div class="ent-stat"><div class="ent-stat-val">${stats.steps_count || 0}</div><div class="ent-stat-lbl">Steps</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${stats.frames_analyzed || 0}</div><div class="ent-stat-lbl">Frames</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${stats.elapsed_seconds || 0}s</div><div class="ent-stat-lbl">Time</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${providerLabel}</div><div class="ent-stat-lbl">AI Used</div></div>
-      </div>`;
-    downloadsHtml = `
-      <div class="ent-downloads">
-        <a class="ent-dl-btn" href="/download/${jobId}?format=excel">&#8203;<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</a>
-        <a class="ent-dl-btn secondary" href="/download/${jobId}?format=json">JSON</a>
-      </div>`;
-  }
-
-  el.innerHTML = `
-    <div class="ent-result-success">
-      <div class="ent-result-check">&#10003; Complete</div>
-      ${statsHtml}
-      ${stats.executive_summary ? `<div class="ent-summary">${escapeHtml(stats.executive_summary)}</div>` : ''}
-      ${downloadsHtml}
-    </div>`;
-}
-
 // ═══════════════════════════════════════════════════════════════════════
 // NEXT GEN ANALYSIS
 // ═══════════════════════════════════════════════════════════════════════
@@ -3177,9 +3714,9 @@ async function ngPollImpact(isEnterprise, apiKey) {
 function ngShowImpactResult(data) {
   const card = document.getElementById('ng-impact-result-card');
   if (card) card.classList.remove('hidden');
-  const stats = (data.result && data.result.params) ? data.result.params : (data.result || {});
+  const stats = (data.result && data.result.params) ? data.result.params : (data.stats || data.result || {});
   const elapsed = Math.round((Date.now() - ngPhase1Time) / 1000);
-  const impactCount = stats.impact_count || stats.total_impacts || '—';
+  const impactCount = stats.impact_count || stats.total_impacts || stats.total_impacted_modules || '—';
   const riskLevel = stats.risk_level || stats.overall_risk || '—';
   const dlLink = data.job_id ? `<a class="ng-dl-inline" href="/download/${data.job_id}?format=excel" target="_blank">&#8659; Download</a>` : '';
   const statsEl = document.getElementById('ng-impact-stats');
@@ -3280,9 +3817,9 @@ async function ngPollTestGen() {
 function ngShowTestResult(data) {
   const card = document.getElementById('ng-tests-result-card');
   if (card) card.classList.remove('hidden');
-  const stats = (data.result && data.result.params) ? data.result.params : (data.result || {});
+  const stats = (data.result && data.result.params) ? data.result.params : (data.stats || data.result || {});
   const elapsed = Math.round((Date.now() - ngPhase2Time) / 1000);
-  ngTestCaseCount = stats.test_case_count || stats.total_test_cases || 0;
+  ngTestCaseCount = stats.test_cases_count || stats.test_case_count || stats.total_test_cases || 0;
   const module = stats.module || stats.detected_module || '—';
   const dlLink = data.job_id ? `<a class="ng-dl-inline" href="/download/${data.job_id}?format=excel" target="_blank">&#8659; Download</a>` : '';
   const statsEl = document.getElementById('ng-tests-stats');
@@ -3457,7 +3994,7 @@ function _crShowResults(data, elapsedSecs) {
   // Header meta
   document.getElementById('cr-results-title').textContent = data.filename || 'Config Workbook Report';
   document.getElementById('cr-results-subtitle').textContent =
-    `Module: ${data.module || 'General'} · Release ${data.oracle_release || '26A'} · ${data.config_items_count || 0} config items · ${(data.sheet_names || []).slice(0,4).join(', ')}`;
+    `Module: ${data.module || 'General'} · Release ${data.oracle_release || '26B'} · ${data.config_items_count || 0} config items · ${(data.sheet_names || []).slice(0,4).join(', ')}`;
   document.getElementById('cr-results-time').textContent = elapsedSecs + 's';
 
   // Score badge in page header
@@ -3492,6 +4029,29 @@ function _crShowResults(data, elapsedSecs) {
     issuesBox.classList.add('hidden');
   }
 
+  // Field-check coverage honesty flag (knowledge-layer Phase 2) — makes the
+  // difference between "verified clean" and "never checked" visible instead
+  // of both looking identical, which was the whole point of adding the flag.
+  const covEl = document.getElementById('cr-coverage-badge');
+  if (covEl) {
+    const cov = v.field_check_coverage;
+    if (cov === 'verified') {
+      covEl.style.cssText = 'background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:4px;padding:6px 12px;margin-bottom:10px;font-size:11px';
+      covEl.innerHTML = '&#10003; Every module in this workbook was checked against a verified mandatory-field catalog.';
+      covEl.classList.remove('hidden');
+    } else if (cov === 'partial') {
+      covEl.style.cssText = 'background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:4px;padding:6px 12px;margin-bottom:10px;font-size:11px';
+      covEl.innerHTML = `&#9888; Not fully verified — no field catalog entry for: ${escapeHtml((v.field_catalog_unmatched_modules || []).join(', '))}. Those sheets were NOT checked for completeness.`;
+      covEl.classList.remove('hidden');
+    } else if (cov === 'unverified') {
+      covEl.style.cssText = 'background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:4px;padding:6px 12px;margin-bottom:10px;font-size:11px';
+      covEl.innerHTML = '&#10007; No module in this workbook matched a verified field catalog — completeness score above is not a reliable signal.';
+      covEl.classList.remove('hidden');
+    } else {
+      covEl.classList.add('hidden');
+    }
+  }
+
   // High-risk TBD items
   const hrItems = v.high_risk_tbd_items || [];
   const hrBox = document.getElementById('cr-highrisk-box');
@@ -3513,7 +4073,7 @@ function _crShowResults(data, elapsedSecs) {
     const riskColor = risk === 'HIGH' ? '#b91c1c' : risk === 'MEDIUM' ? '#b45309' : '#15803d';
     const rn        = impact.release_notes_provided;
 
-    const releaseTag = impact.oracle_release || data.oracle_release || '26A';
+    const releaseTag = impact.oracle_release || data.oracle_release || '26B';
     let html = `<div style="font-weight:700;font-size:13px;color:${riskColor};margin-bottom:10px">
       ${riskEmoji} Overall Impact Risk: ${risk} &nbsp;·&nbsp;
       Release <span style="background:#1e3c78;color:#fff;border-radius:4px;padding:1px 6px;font-size:11px">${escapeHtml(releaseTag)}</span> &nbsp;·&nbsp;
@@ -3521,6 +4081,16 @@ function _crShowResults(data, elapsedSecs) {
       ${impact.high_risk_count||0} high-priority areas
       ${rn ? ' &nbsp;·&nbsp; <span style="color:#0ea5e9">📋 Release notes applied</span>' : ''}
     </div>`;
+
+    // Cross-feature signal (knowledge-layer Phase 4b) — surfaces a real
+    // Release Impact Analyzer finding for this module, if one was saved.
+    // Backend has produced impact.cross_feature_banner since that phase;
+    // this is the first UI surface for it.
+    if (impact.cross_feature_banner) {
+      html += `<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px 12px;margin-bottom:12px;font-size:11px;color:#1e40af">
+        &#128225; ${escapeHtml(impact.cross_feature_banner)}
+      </div>`;
+    }
 
     // Impacted areas grouped cards
     const areas = impact.impacted_areas || [];
@@ -3649,7 +4219,7 @@ function crReset() {
   document.getElementById('cr-btn-note').textContent = 'Upload a config workbook to begin';
   const badge = document.getElementById('cr-score-badge');
   if (badge) badge.style.display = 'none';
-  document.getElementById('cr-oracle-release').value = '26A';
+  document.getElementById('cr-oracle-release').value = '26B';
   document.getElementById('cr-release-notes').value = '';
   document.getElementById('cr-gen-tests').checked = true;
   // Reset download bar
@@ -4005,8 +4575,65 @@ function _fddShowResult(result, elapsedSecs) {
     if (el) el.textContent = formatElapsed(elapsedSecs);
   }
 
+  _fddRenderApprovalGate(result);
   fddSwitchTab('preview');
   fddUpdateButton();
+}
+
+// ── SME Approval Gate ────────────────────────────────────────────────────────
+
+function _fddRenderApprovalGate(result) {
+  let el = document.getElementById('fdd-approval-gate');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'fdd-approval-gate';
+    const banner = document.getElementById('fdd-result-banner');
+    banner?.parentNode?.insertBefore(el, banner.nextSibling);
+  }
+  const lowConf = result.low_confidence_sections || [];
+  const approved = !!result.sme_approved;
+
+  if (approved) {
+    el.innerHTML = `<div style="background:#dcfce7;color:#166534;padding:10px 14px;border-radius:4px;font-size:13px;margin:12px 0">
+      &#10003; Approved by ${escapeHtml(result.approved_by || 'SME')} on ${escapeHtml((result.approved_at || '').slice(0,10))}
+      ${result.approval_notes ? ' — ' + escapeHtml(result.approval_notes) : ''}
+    </div>`;
+    return;
+  }
+
+  const warn = lowConf.length ? `
+    <div style="color:#b45309;font-size:12px;margin-bottom:8px">
+      &#9888; ${lowConf.length} section(s) had sparse source material and need review before this goes to a client:
+      <strong>${escapeHtml(lowConf.join(', '))}</strong>
+    </div>` : `<div style="color:#6b7280;font-size:12px;margin-bottom:8px">All sections had sufficient source material. Still review before delivering to a client.</div>`;
+
+  el.innerHTML = `<div style="background:#fffbeb;border:1px solid #fde68a;padding:12px 14px;border-radius:4px;margin:12px 0">
+    ${warn}
+    <button class="btn-primary" style="font-size:12px" onclick="fddApprove()">&#10003; Mark Reviewed &amp; Approved</button>
+  </div>`;
+}
+
+async function fddApprove() {
+  if (!fddJobId) return;
+  const notes = prompt('Approving this FDD for delivery. Optional notes:');
+  if (notes === null) return;
+  try {
+    const res = await _apiFetch(`/api/fdd/${fddJobId}/approve`, {
+      method: 'POST',
+      body: JSON.stringify({ notes: notes || '' }),
+    });
+    if (!res.ok) { alert('Approval failed — check your permissions.'); return; }
+    const data = await res.json();
+    if (fddCurrentData) {
+      fddCurrentData.sme_approved = true;
+      fddCurrentData.approved_by = data.approved_by;
+      fddCurrentData.approved_at = new Date().toISOString();
+      fddCurrentData.approval_notes = notes || '';
+      _fddRenderApprovalGate(fddCurrentData);
+    }
+  } catch (e) {
+    alert('Approval failed: ' + e.message);
+  }
 }
 
 function fddSwitchTab(name) {
@@ -4576,3 +5203,2478 @@ function _estShowState(state) {
 function estResetToIdle() { _estLastResult = null; _estShowState('idle'); }
 
 function _estSetText(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; }
+
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ORACLE FUSION IMPLEMENTATION COPILOT
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+/** HTML-escape a string (used throughout copilot rendering). */
+function _cpEsc(s) {
+  if (!s) return '';
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/** Set textContent of an element by id (safe no-op if missing). */
+function _cpSet(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val ?? '—';
+}
+
+/** Fetch + parse JSON, throw a readable error on non-ok responses. */
+async function _cpFetch(url, options = {}) {
+  const res  = await _apiFetch(url, options);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data?.detail || `Request failed (${res.status})`);
+  return data;
+}
+
+/** Show a non-blocking status message. Falls back to console if no toast. */
+function _cpAlert(msg, type) {
+  console.warn('[Copilot]', msg);
+}
+
+// ── State ─────────────────────────────────────────────────────────────────────
+let _cpSessionId = null;   // active session id (null = no session yet)
+let _cpSending   = false;  // prevent double-sends
+let _cpMsgIdx    = 0;      // unique message counter for DOM ids
+
+// ── Initialisation ────────────────────────────────────────────────────────────
+
+async function copilotInit() {
+  _cpMsgIdx = 0;
+  await copilotLoadSessions();
+}
+
+async function copilotAdminInit() {
+  await Promise.all([
+    copilotAdminRefreshStats(),
+    copilotAdminLoadLogs(),
+    copilotAdminLoadSources(),
+  ]);
+}
+
+// ── Session management ────────────────────────────────────────────────────────
+
+async function copilotLoadSessions() {
+  try {
+    const sessions = await _cpFetch('/api/copilot/sessions');
+    _cpRenderSessionsList(sessions || []);
+  } catch (e) {
+    console.warn('[Copilot] Failed to load sessions:', e);
+  }
+}
+
+function _cpRenderSessionsList(sessions) {
+  const el = document.getElementById('cp-sessions-list');
+  if (!el) return;
+  if (!sessions.length) {
+    el.innerHTML = '<div class="copilot-empty-hint">No conversations yet.</div>';
+    return;
+  }
+  el.innerHTML = sessions.map(s => `
+    <div class="copilot-session-item ${s.id === _cpSessionId ? 'active' : ''}"
+         onclick="copilotLoadSession(${s.id})"
+         data-sid="${s.id}">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <span class="session-title" title="${_cpEsc(s.title)}">${_cpEsc(s.title)}</span>
+      <span class="session-del" onclick="event.stopPropagation();copilotDeleteSession(${s.id})" title="Delete">&#10005;</span>
+    </div>`).join('');
+}
+
+async function copilotNewSession() {
+  _cpSessionId = null;
+  _cpMsgIdx    = 0;
+  _cpSetAllSessionsInactive();
+  _cpSet('cp-session-badge', '');
+  _cpSet('cp-status-hint', 'Ready — press Enter to send, Shift+Enter for new line');
+  _cpShowWelcome();
+}
+
+function _cpShowWelcome() {
+  const el = document.getElementById('cp-messages');
+  if (!el) return;
+  el.innerHTML = `
+    <div class="copilot-welcome">
+      <div class="copilot-welcome-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div class="copilot-welcome-title">Oracle Fusion AI Copilot</div>
+      <p class="copilot-welcome-sub">Ask anything about Oracle Fusion — navigation, setup, configuration, best practices, or troubleshooting.</p>
+      <div class="copilot-starter-prompts">
+        <button class="copilot-starter" onclick="copilotSendStarter('How do I navigate to Payables in Redwood UI?')">How do I navigate to Payables in Redwood UI?</button>
+        <button class="copilot-starter" onclick="copilotSendStarter('What are the steps to close a GL period?')">What are the steps to close a GL period?</button>
+        <button class="copilot-starter" onclick="copilotSendStarter('Best practices for Oracle HCM implementation?')">Best practices for Oracle HCM implementation?</button>
+        <button class="copilot-starter" onclick="copilotSendStarter('How to configure payment terms in AP?')">How to configure payment terms in AP?</button>
+      </div>
+    </div>`;
+}
+
+async function copilotLoadSession(sessionId) {
+  _cpSessionId = sessionId;
+  _cpMsgIdx    = 0;
+  try {
+    const msgs = await _cpFetch(`/api/copilot/sessions/${sessionId}/messages`);
+    const container = document.getElementById('cp-messages');
+    if (container) container.innerHTML = '';
+    (msgs || []).forEach(m => {
+      if (m.role === 'user') {
+        _cpAppendUserMsg(m.content);
+      } else if (m.role === 'assistant') {
+        _cpAppendAssistantMsg(m.content, m.sources || [], m.id, {}, []);
+      }
+    });
+    if (container) container.scrollTop = container.scrollHeight;
+    _cpMarkSessionActive(sessionId);
+    _cpSet('cp-session-badge', `Session #${sessionId}`);
+  } catch (e) {
+    _cpAlert('Failed to load session messages.', 'error');
+  }
+}
+
+async function copilotDeleteSession(sessionId) {
+  if (!confirm('Delete this conversation? This cannot be undone.')) return;
+  try {
+    await _cpFetch(`/api/copilot/sessions/${sessionId}`, { method: 'DELETE' });
+    if (_cpSessionId === sessionId) copilotNewSession();
+    await copilotLoadSessions();
+  } catch (e) {
+    _cpAlert('Failed to delete session.', 'error');
+  }
+}
+
+function _cpSetAllSessionsInactive() {
+  document.querySelectorAll('.copilot-session-item').forEach(el => el.classList.remove('active'));
+}
+function _cpMarkSessionActive(sessionId) {
+  _cpSetAllSessionsInactive();
+  const el = document.querySelector(`.copilot-session-item[data-sid="${sessionId}"]`);
+  if (el) el.classList.add('active');
+}
+
+// ── Sending messages ──────────────────────────────────────────────────────────
+
+function copilotSendStarter(text) {
+  const inp = document.getElementById('cp-input');
+  if (inp) inp.value = text;
+  copilotSend();
+}
+
+function copilotHandleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    copilotSend();
+  }
+}
+
+function copilotAutoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 160) + 'px';
+}
+
+async function copilotSend() {
+  if (_cpSending) return;
+
+  const input   = document.getElementById('cp-input');
+  const message = (input?.value || '').trim();
+  if (!message) return;
+
+  const role     = document.getElementById('cp-role-select')?.value    || 'functional_consultant';
+  const provider = document.getElementById('cp-provider-select')?.value || 'openai';
+  const modelMap = { openai: 'gpt-4o', anthropic: 'claude-sonnet-4-5', oci: 'cohere.command-r-plus' };
+  const model    = modelMap[provider] || 'gpt-4o';
+
+  // Clear welcome screen on first message
+  const msgEl = document.getElementById('cp-messages');
+  if (msgEl?.querySelector('.copilot-welcome')) msgEl.innerHTML = '';
+
+  // Clear input
+  input.value = '';
+  input.style.height = 'auto';
+
+  // Append user bubble
+  _cpAppendUserMsg(message);
+
+  // Show typing indicator
+  const typingId = _cpShowTyping();
+
+  _cpSending = true;
+  const sendBtn = document.getElementById('cp-send-btn');
+  if (sendBtn) sendBtn.disabled = true;
+  _cpSet('cp-status-hint', 'Thinking…');
+
+  try {
+    const resp = await _cpFetch('/api/copilot/chat', {
+      method: 'POST',
+      body: JSON.stringify({
+        message,
+        role,
+        provider,
+        model,
+        session_id: _cpSessionId || null,
+      }),
+    });
+
+    if (resp.session_id) {
+      _cpSessionId = resp.session_id;
+      _cpSet('cp-session-badge', `Session #${_cpSessionId}`);
+    }
+
+    _cpRemoveTyping(typingId);
+    _cpAppendAssistantMsg(resp.answer, resp.sources || [], resp.message_id, {
+      intent:     resp.intent,
+      module:     resp.module,
+      rag_active: resp.rag_active,
+    }, resp.suggested_questions || []);
+
+    // Refresh session list + mark active
+    await copilotLoadSessions();
+    _cpMarkSessionActive(_cpSessionId);
+
+    const ragNote = resp.rag_active === false
+      ? '⚠ LLM-only mode (add OPENAI_API_KEY for knowledge-base search) · '
+      : `${resp.chunks_used ?? 0} sources · `;
+    _cpSet('cp-status-hint', `${ragNote}${resp.latency_ms ?? 0}ms — Enter to send`);
+
+  } catch (e) {
+    _cpRemoveTyping(typingId);
+    _cpAppendErrorMsg(e?.message || 'Request failed. Please try again.');
+    _cpSet('cp-status-hint', 'Error — please try again');
+  } finally {
+    _cpSending = false;
+    if (sendBtn) sendBtn.disabled = false;
+    input?.focus();
+  }
+}
+
+// ── Message rendering ─────────────────────────────────────────────────────────
+
+function _cpAppendUserMsg(text) {
+  const container = document.getElementById('cp-messages');
+  if (!container) return;
+  const div = document.createElement('div');
+  div.className = 'cp-msg user';
+  div.innerHTML = `
+    <div class="cp-msg-body">
+      <div class="cp-msg-bubble">${_cpEsc(text).replace(/\n/g, '<br>')}</div>
+    </div>
+    <div class="cp-msg-avatar">U</div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function _cpAppendAssistantMsg(text, sources, messageId, meta, suggestions) {
+  const container = document.getElementById('cp-messages');
+  if (!container) return;
+
+  const msgId = `cpmsg-${++_cpMsgIdx}`;
+  const div   = document.createElement('div');
+  div.className = 'cp-msg assistant';
+  div.id = msgId;
+
+  // Intent / module / mode badges
+  const intentBadge = meta.intent
+    ? `<span class="cp-intent-badge">${_cpEsc(meta.intent)}</span>` : '';
+  const moduleBadge = (meta.module && meta.module !== 'GENERAL')
+    ? `<span class="cp-intent-badge mod">${_cpEsc(meta.module)}</span>` : '';
+  const llmOnlyBadge = meta.rag_active === false
+    ? `<span class="cp-intent-badge" style="background:var(--amber-soft);border-color:#fde68a;color:var(--amber)" title="No OPENAI_API_KEY set — answering from model training knowledge only">LLM-only mode</span>`
+    : '';
+
+  // Sources
+  const srcCount = sources?.length || 0;
+  const srcLink  = srcCount
+    ? `<span class="cp-sources-link" onclick="document.getElementById('${msgId}-src').style.display=document.getElementById('${msgId}-src').style.display==='none'?'block':'none'">${srcCount} source${srcCount > 1 ? 's' : ''}</span>`
+    : '';
+  const srcPanel = srcCount ? `
+    <div id="${msgId}-src" class="cp-sources-panel" style="display:none">
+      ${sources.map(s => `
+        <div class="src-item">
+          <div style="font-weight:600;color:var(--ib-text);font-size:12px">${_cpEsc(s.title || s.url)}</div>
+          ${s.url ? `<div style="margin-top:2px"><a href="${_cpEsc(s.url)}" target="_blank" rel="noopener">${_cpEsc(s.url)}</a></div>` : ''}
+          <div style="margin-top:4px;display:flex;gap:4px">
+            ${s.module ? `<span class="cp-intent-badge">${_cpEsc(s.module)}</span>` : ''}
+            ${s.ui_type === 'redwood' ? '<span class="cp-intent-badge rw">Redwood UI</span>' : ''}
+          </div>
+        </div>`).join('')}
+    </div>` : '';
+
+  const fbId = messageId ? `fb-${messageId}` : `fb-local-${_cpMsgIdx}`;
+
+  // Inline source chips (always shown — backend guarantees ≥1 entry)
+  const srcChips = srcCount
+    ? `<div class="cp-sources">
+        <span class="cp-source-label">Sources:</span>
+        ${sources.map(s => s.url
+          ? `<a class="cp-source-chip" href="${_cpEsc(s.url)}" target="_blank" rel="noopener">${_cpEsc(s.title || s.url)}</a>`
+          : `<span class="cp-source-chip no-link">${_cpEsc(s.title || 'Oracle Fusion Knowledge Base')}</span>`
+        ).join('')}
+      </div>`
+    : '';
+
+  // Suggested follow-up question pills
+  const pills = (suggestions && suggestions.length)
+    ? `<div class="cp-suggestions">
+        <span class="cp-suggestions-label">Ask next:</span>
+        ${suggestions.map(q =>
+          `<button class="cp-suggestion-pill" onclick="_cpSendSuggestion(${JSON.stringify(_cpEsc(q))})">${_cpEsc(q)}</button>`
+        ).join('')}
+      </div>`
+    : '';
+
+  div.innerHTML = `
+    <div class="cp-msg-avatar">AI</div>
+    <div class="cp-msg-body">
+      <div class="cp-msg-bubble">${_cpRenderMarkdown(text)}</div>
+      ${srcChips}
+      ${pills}
+      ${srcPanel}
+      <div class="cp-msg-meta">
+        ${intentBadge}${moduleBadge}${llmOnlyBadge}${srcLink}
+        <div class="cp-feedback-btns">
+          <button id="${fbId}-up"   onclick="_cpFeedback(${messageId},'up','${fbId}')"   title="Helpful">&#128077;</button>
+          <button id="${fbId}-down" onclick="_cpFeedback(${messageId},'down','${fbId}')" title="Not helpful">&#128078;</button>
+        </div>
+      </div>
+    </div>`;
+
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function _cpSendSuggestion(escapedText) {
+  // Unescape HTML entities injected by _cpEsc, fill input, and send
+  const txt = escapedText
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#039;/g, "'");
+  const input = document.getElementById('cp-input');
+  if (input) {
+    input.value = txt;
+    input.dispatchEvent(new Event('input'));
+  }
+  copilotSend();
+}
+
+function _cpAppendErrorMsg(text) {
+  const container = document.getElementById('cp-messages');
+  if (!container) return;
+  const div = document.createElement('div');
+  div.className = 'cp-msg assistant';
+  div.innerHTML = `
+    <div class="cp-msg-avatar" style="background:var(--ib-red-bg);color:var(--ib-red)">!</div>
+    <div class="cp-msg-body">
+      <div class="cp-msg-bubble" style="border-color:var(--ib-red-soft);background:var(--ib-red-bg);color:var(--ib-red)">${_cpEsc(text)}</div>
+    </div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function _cpShowTyping() {
+  const container = document.getElementById('cp-messages');
+  if (!container) return null;
+  const id  = `typing-${Date.now()}`;
+  const div = document.createElement('div');
+  div.className = 'cp-msg assistant';
+  div.id = id;
+  div.innerHTML = `
+    <div class="cp-msg-avatar">AI</div>
+    <div class="cp-msg-body"><div class="cp-typing"><span></span><span></span><span></span></div></div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+  return id;
+}
+
+function _cpRemoveTyping(id) {
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (el) el.remove();
+}
+
+async function _cpFeedback(messageId, type, fbId) {
+  if (!messageId) return;
+  try {
+    await _cpFetch(`/api/copilot/messages/${messageId}/feedback`, {
+      method: 'POST',
+      body: JSON.stringify({ feedback: type }),
+    });
+    const upEl   = document.getElementById(`${fbId}-up`);
+    const downEl = document.getElementById(`${fbId}-down`);
+    if (upEl)   upEl.classList.toggle('active',  type === 'up');
+    if (downEl) downEl.classList.toggle('active', type === 'down');
+  } catch (e) {
+    // Non-critical — silent fail
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// Conversational Test-Case Generation Chat — mirrors the copilot* / _cp*
+// functions above (same DOM/CSS classes reused verbatim for the chat shell),
+// but talks to /api/test-chat/* instead of /api/copilot/chat, and adds
+// structured rendering for inventory/test-case payloads the copilot RAG
+// chat never produces.
+// ════════════════════════════════════════════════════════════════════════════
+
+let _tcSessionId = null;
+let _tcSending    = false;
+let _tcMsgIdx     = 0;
+
+async function testChatInit() {
+  _tcMsgIdx = 0;
+  await testChatLoadSessions();
+}
+
+async function testChatLoadSessions() {
+  try {
+    const sessions = await _cpFetch('/api/copilot/sessions?type=test_gen');
+    _tcRenderSessionsList(sessions || []);
+  } catch (e) {
+    console.warn('[TestChat] Failed to load sessions:', e);
+  }
+}
+
+function _tcRenderSessionsList(sessions) {
+  const el = document.getElementById('tc-sessions-list');
+  if (!el) return;
+  if (!sessions.length) {
+    el.innerHTML = '<div class="copilot-empty-hint">No conversations yet.</div>';
+    return;
+  }
+  el.innerHTML = sessions.map(s => `
+    <div class="copilot-session-item ${s.id === _tcSessionId ? 'active' : ''}"
+         onclick="testChatLoadSession(${s.id})"
+         data-sid="${s.id}">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <span class="session-title" title="${_cpEsc(s.title)}">${_cpEsc(s.title)}</span>
+      <span class="session-del" onclick="event.stopPropagation();testChatDeleteSession(${s.id})" title="Delete">&#10005;</span>
+    </div>`).join('');
+}
+
+async function testChatNewSession() {
+  _tcSessionId = null;
+  _tcMsgIdx    = 0;
+  _tcSetAllSessionsInactive();
+  _cpSet('tc-session-badge', '');
+  _cpSet('tc-status-hint', 'Ready — upload a document or paste requirements to begin');
+  _tcShowWelcome();
+}
+
+function _tcShowWelcome() {
+  const el = document.getElementById('tc-messages');
+  if (!el) return;
+  el.innerHTML = `
+    <div class="copilot-welcome">
+      <div class="copilot-welcome-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div class="copilot-welcome-title">Test Case Chat</div>
+      <p class="copilot-welcome-sub">Upload a document or paste requirements to get started — then ask for exactly what you need, one conversation at a time.</p>
+      <div class="copilot-starter-prompts">
+        <button class="copilot-starter" onclick="document.getElementById('tc-file-input').click()">📄 Upload an FDD/TDD/BRD</button>
+      </div>
+    </div>`;
+}
+
+async function testChatLoadSession(sessionId) {
+  _tcSessionId = sessionId;
+  _tcMsgIdx    = 0;
+  try {
+    const msgs = await _cpFetch(`/api/copilot/sessions/${sessionId}/messages`);
+    const container = document.getElementById('tc-messages');
+    if (container) container.innerHTML = '';
+    (msgs || []).forEach(m => {
+      if (m.role === 'user') {
+        _tcAppendUserMsg(m.content);
+      } else if (m.role === 'assistant') {
+        _tcAppendAssistantMsg(m.content, m.payload || null, m.id);
+      }
+    });
+    if (container) container.scrollTop = container.scrollHeight;
+    _tcMarkSessionActive(sessionId);
+    _cpSet('tc-session-badge', `Session #${sessionId}`);
+  } catch (e) {
+    _tcAppendErrorMsg('Failed to load session messages.');
+  }
+}
+
+async function testChatDeleteSession(sessionId) {
+  if (!confirm('Delete this conversation? This cannot be undone.')) return;
+  try {
+    await _cpFetch(`/api/copilot/sessions/${sessionId}`, { method: 'DELETE' });
+    if (_tcSessionId === sessionId) testChatNewSession();
+    await testChatLoadSessions();
+  } catch (e) {
+    _tcAppendErrorMsg('Failed to delete session.');
+  }
+}
+
+function _tcSetAllSessionsInactive() {
+  document.querySelectorAll('#tc-sessions-list .copilot-session-item').forEach(el => el.classList.remove('active'));
+}
+function _tcMarkSessionActive(sessionId) {
+  _tcSetAllSessionsInactive();
+  const el = document.querySelector(`#tc-sessions-list .copilot-session-item[data-sid="${sessionId}"]`);
+  if (el) el.classList.add('active');
+}
+
+function testChatHandleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    testChatSend();
+  }
+}
+
+const _TC_ACTION_LABELS = {
+  generate_all:      'Generated',
+  generate_scoped:   'Generated',
+  generate_more:     'Generated',
+  regenerate:        'Regenerated',
+  export:            'Exported',
+  list_inventory:    'Listed',
+  chat:              'Replied',
+  extract_from_text: 'Extracted',
+};
+function _tcActionLabel(action) {
+  return _TC_ACTION_LABELS[action] || 'Done';
+}
+
+// ── File upload ────────────────────────────────────────────────────────────
+
+async function testChatFileSelected(event) {
+  const file = event.target.files?.[0];
+  event.target.value = ''; // allow re-selecting the same file later
+  if (!file) return;
+
+  const msgEl = document.getElementById('tc-messages');
+  if (msgEl?.querySelector('.copilot-welcome')) msgEl.innerHTML = '';
+  _tcAppendUserMsg(`Uploaded: ${file.name}`);
+  const typingId = _tcShowTyping();
+  _cpSet('tc-status-hint', `Reading ${file.name}…`);
+
+  const form = new FormData();
+  form.append('file', file);
+  if (_tcSessionId) form.append('session_id', _tcSessionId);
+
+  try {
+    const res = await _apiFetch('/api/test-chat/upload', { method: 'POST', body: form });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data?.detail || `Upload failed (${res.status})`);
+
+    _tcSessionId = data.session_id;
+    _cpSet('tc-session-badge', `Session #${_tcSessionId}`);
+    _tcRemoveTyping(typingId);
+    _tcAppendAssistantMsg(data.answer, data.inventory || null, data.message_id);
+    await testChatLoadSessions();
+    _tcMarkSessionActive(_tcSessionId);
+    _cpSet('tc-status-hint', 'Ready — ask for what you need, or upload another file');
+  } catch (e) {
+    _tcRemoveTyping(typingId);
+    _tcAppendErrorMsg(e?.message || 'Upload failed. Please try again.');
+    _cpSet('tc-status-hint', 'Error — please try again');
+  }
+}
+
+// ── Sending messages ──────────────────────────────────────────────────────────
+
+async function testChatSend() {
+  if (_tcSending) return;
+
+  const input   = document.getElementById('tc-input');
+  const message = (input?.value || '').trim();
+  if (!message) return;
+
+  const msgEl = document.getElementById('tc-messages');
+  if (msgEl?.querySelector('.copilot-welcome')) msgEl.innerHTML = '';
+
+  input.value = '';
+  input.style.height = 'auto';
+  _tcAppendUserMsg(message);
+
+  const typingId = _tcShowTyping();
+  _tcSending = true;
+  const sendBtn = document.getElementById('tc-send-btn');
+  if (sendBtn) sendBtn.disabled = true;
+  _cpSet('tc-status-hint', 'Thinking…');
+
+  try {
+    const resp = await _cpFetch('/api/test-chat/message', {
+      method: 'POST',
+      body: JSON.stringify({ message, session_id: _tcSessionId || null }),
+    });
+
+    if (resp.session_id) {
+      _tcSessionId = resp.session_id;
+      _cpSet('tc-session-badge', `Session #${_tcSessionId}`);
+    }
+
+    _tcRemoveTyping(typingId);
+    _tcAppendAssistantMsg(resp.answer, resp.payload || null, resp.message_id);
+
+    await testChatLoadSessions();
+    _tcMarkSessionActive(_tcSessionId);
+    _cpSet('tc-status-hint', `${_tcActionLabel(resp.action)} — Enter to send`);
+
+  } catch (e) {
+    _tcRemoveTyping(typingId);
+    _tcAppendErrorMsg(e?.message || 'Request failed. Please try again.');
+    _cpSet('tc-status-hint', 'Error — please try again');
+  } finally {
+    _tcSending = false;
+    if (sendBtn) sendBtn.disabled = false;
+    input?.focus();
+  }
+}
+
+async function testChatExport(format) {
+  if (!_tcSessionId) return;
+  format = format || 'xlsx';
+  _cpSet('tc-status-hint', 'Preparing export…');
+  try {
+    // window.open() bypasses _apiFetch's Authorization header entirely — a
+    // plain browser navigation carries no auth token, which is exactly why
+    // this route came back "Not authenticated" (confirmed live). Same
+    // authenticated-blob-download pattern already used by fddDownload etc.
+    const res = await _apiFetch(`/api/test-chat/sessions/${_tcSessionId}/export?format=${format}`);
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || `Export failed (${res.status})`);
+    }
+    const blob = await res.blob();
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    const cd   = res.headers.get('content-disposition') || '';
+    const fnMatch = cd.match(/filename[^;=\n]*=["']?([^"'\n;]+)/i);
+    a.href     = url;
+    a.download = fnMatch ? fnMatch[1] : `TestChat_${_tcSessionId}.${format === 'docx' || format === 'word' ? 'docx' : format === 'json' ? 'json' : 'xlsx'}`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    _cpSet('tc-status-hint', 'Ready — ask for what you need, or upload another file');
+  } catch (e) {
+    _tcAppendErrorMsg(e?.message || 'Export failed. Please try again.');
+    _cpSet('tc-status-hint', 'Error — please try again');
+  }
+}
+
+// ── Message rendering ─────────────────────────────────────────────────────────
+
+function _tcAppendUserMsg(text) {
+  const container = document.getElementById('tc-messages');
+  if (!container) return;
+  const div = document.createElement('div');
+  div.className = 'cp-msg user';
+  div.innerHTML = `
+    <div class="cp-msg-body">
+      <div class="cp-msg-bubble">${_cpEsc(text).replace(/\n/g, '<br>')}</div>
+    </div>
+    <div class="cp-msg-avatar">U</div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function _tcAppendAssistantMsg(text, payload, messageId) {
+  const container = document.getElementById('tc-messages');
+  if (!container) return;
+
+  const msgId = `tcmsg-${++_tcMsgIdx}`;
+  const div   = document.createElement('div');
+  div.className = 'cp-msg assistant';
+  div.id = msgId;
+
+  let extra = '';
+  if (payload?.kind === 'inventory') {
+    extra = _tcRenderInventoryCard(payload);
+  } else if (payload?.kind === 'test_cases') {
+    extra = _tcRenderTestCaseTable(payload);
+  }
+
+  div.innerHTML = `
+    <div class="cp-msg-avatar">AI</div>
+    <div class="cp-msg-body">
+      <div class="cp-msg-bubble">${_cpRenderMarkdown(text)}</div>
+      ${extra}
+    </div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function _tcRenderInventoryCard(payload) {
+  const bps = payload.business_processes || [];
+  const frs = payload.functional_requirements || [];
+  const rows = bps.map(bp => {
+    const count = frs.filter(fr => fr.process_id === bp.id).length;
+    return `<div class="tc-inv-row"><span class="tc-inv-id">${_cpEsc(bp.id)}</span><span class="tc-inv-name">${_cpEsc(bp.name)}</span><span class="tc-inv-count">${count} FR${count === 1 ? '' : 's'}</span></div>`;
+  }).join('');
+  return `<div class="tc-inventory-card">${rows || '<div class="tc-inv-row">No business processes found.</div>'}</div>`;
+}
+
+function _tcRenderTestCaseTable(payload) {
+  const tcs = payload.test_cases || [];
+  if (!tcs.length) return '';
+  const rows = tcs.map(tc => `
+    <div class="tc-case-row">
+      <span class="tc-case-name">${_cpEsc(tc.tc_name || '')}</span>
+      <span class="tc-case-type tc-type-${_cpEsc((tc.test_type || '').toLowerCase())}">${_cpEsc(tc.test_type || '')}</span>
+      <span class="tc-case-req">${_cpEsc(tc.requirement_id || '')}</span>
+    </div>`).join('');
+  return `<div class="tc-case-table">
+    <div class="tc-case-table-head">${tcs.length} test case${tcs.length === 1 ? '' : 's'} generated
+      <span class="tc-export-link" onclick="testChatExport('xlsx')">Export as Excel →</span>
+    </div>
+    ${rows}
+  </div>`;
+}
+
+function _tcAppendErrorMsg(text) {
+  const container = document.getElementById('tc-messages');
+  if (!container) return;
+  const div = document.createElement('div');
+  div.className = 'cp-msg assistant';
+  div.innerHTML = `
+    <div class="cp-msg-avatar" style="background:var(--ib-red-bg);color:var(--ib-red)">!</div>
+    <div class="cp-msg-body">
+      <div class="cp-msg-bubble" style="border-color:var(--ib-red-soft);background:var(--ib-red-bg);color:var(--ib-red)">${_cpEsc(text)}</div>
+    </div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function _tcShowTyping() {
+  const container = document.getElementById('tc-messages');
+  if (!container) return null;
+  const id  = `tc-typing-${Date.now()}`;
+  const div = document.createElement('div');
+  div.className = 'cp-msg assistant';
+  div.id = id;
+  div.innerHTML = `
+    <div class="cp-msg-avatar">AI</div>
+    <div class="cp-msg-body"><div class="cp-typing"><span></span><span></span><span></span></div></div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+  return id;
+}
+
+function _tcRemoveTyping(id) {
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (el) el.remove();
+}
+
+// ── Simple Markdown renderer ──────────────────────────────────────────────────
+// Handles **bold**, `code`, ```blocks```, # headings, - lists, numbered lists
+
+function _cpRenderMarkdown(text) {
+  if (!text) return '';
+
+  // Extract and protect fenced code blocks before any escaping
+  const codeBlocks = [];
+  text = text.replace(/```[\w]*\n?([\s\S]*?)```/g, (_, c) => {
+    const idx = codeBlocks.length;
+    codeBlocks.push(`<pre><code>${_cpEsc(c.trim())}</code></pre>`);
+    return `\x00CODE${idx}\x00`;
+  });
+
+  let t = _cpEsc(text);
+
+  // Restore code blocks (already escaped inside)
+  t = t.replace(/\x00CODE(\d+)\x00/g, (_, i) => codeBlocks[+i]);
+
+  // Inline code
+  t = t.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  // Horizontal rule (---, ***, ___)
+  t = t.replace(/^(---|\*\*\*|___)\s*$/gm, '<hr>');
+  // Headings
+  t = t.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+  t = t.replace(/^## (.+)$/gm,  '<h2>$1</h2>');
+  t = t.replace(/^# (.+)$/gm,   '<h1>$1</h1>');
+  // Bold + italic combined ***text***
+  t = t.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
+  // Bold
+  t = t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  // Italic
+  t = t.replace(/\*([^*\n]+?)\*/g, '<em>$1</em>');
+  // Markdown links [text](url)  — rendered after _cpEsc so brackets are literal chars
+  t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,
+    (_, label, url) => `<a href="${url}" target="_blank" rel="noopener">${label}</a>`);
+  // Plain URLs auto-link
+  t = t.replace(/(^|[\s(])((https?:\/\/)[^\s<)"]+)/g,
+    (_, pre, url) => `${pre}<a href="${url}" target="_blank" rel="noopener">${url}</a>`);
+  // Bullet lists (-, •, *)
+  t = t.replace(/^[-•*]\s+(.+)$/gm, '<li>$1</li>');
+  // Numbered lists
+  t = t.replace(/^\d+\.\s+(.+)$/gm, '<li>$1</li>');
+  // Wrap consecutive <li> in <ul>
+  t = t.replace(/(<li>.*?<\/li>(\s*<li>.*?<\/li>)*)/gs, '<ul>$1</ul>');
+  // Paragraphs and line breaks
+  t = t.replace(/\n\n+/g, '</p><p>');
+  t = t.replace(/\n/g, '<br>');
+  if (!['<h','<ul','<ol','<pre','<li','<hr'].some(tag => t.startsWith(tag))) {
+    t = `<p>${t}</p>`;
+  }
+  return t;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// COPILOT ADMIN
+// ═══════════════════════════════════════════════════════════════════════════
+
+async function copilotAdminRefreshStats() {
+  try {
+    const stats = await _cpFetch('/api/copilot/admin/stats');
+    _cpSet('cp-stat-sources',  stats.sources_ingested ?? '—');
+    _cpSet('cp-stat-chunks',   stats.total_chunks     ?? '—');
+    _cpSet('cp-stat-sessions', stats.total_sessions   ?? '—');
+    _cpSet('cp-stat-messages', stats.total_messages   ?? '—');
+    _cpSet('cp-stat-running',  stats.ingestion_running ? '🔄 Running' : '✅ Idle');
+    if (stats.last_ingestion) {
+      const d = new Date(stats.last_ingestion * 1000);
+      _cpSet('cp-stat-last-run', d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}));
+    } else {
+      _cpSet('cp-stat-last-run', 'Never');
+    }
+  } catch (e) {
+    console.warn('[Copilot Admin] Stats error:', e);
+  }
+}
+
+async function copilotAdminLoadLogs() {
+  const el = document.getElementById('cp-ingest-logs');
+  if (!el) return;
+  try {
+    const logs = await _cpFetch('/api/copilot/admin/ingest/logs?limit=15');
+    if (!logs || !logs.length) {
+      el.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px;padding:8px 0">No ingestion runs yet.</p>';
+      return;
+    }
+    el.innerHTML = `<table class="cp-logs-table">
+      <thead><tr>
+        <th>Run Type</th><th>Found</th><th>Ingested</th>
+        <th>Chunks</th><th>Redwood</th><th>Errors</th>
+        <th>Duration</th><th>Started</th>
+      </tr></thead>
+      <tbody>${logs.map(r => `<tr>
+        <td><span class="cp-badge-ok">${_cpEsc(r.run_type)}</span></td>
+        <td>${r.sources_found ?? '—'}</td>
+        <td>${r.sources_ingested ?? '—'}</td>
+        <td>${r.chunks_created ?? '—'}</td>
+        <td>${r.redwood_items ?? '—'}</td>
+        <td>${r.errors > 0 ? `<span class="cp-badge-fail">${r.errors}</span>` : (r.errors ?? '—')}</td>
+        <td>${r.duration_seconds ? Math.round(r.duration_seconds) + 's' : '—'}</td>
+        <td>${r.started_at ? new Date(r.started_at * 1000).toLocaleString() : '—'}</td>
+      </tr>`).join('')}</tbody>
+    </table>`;
+  } catch (e) {
+    el.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px">Failed to load logs.</p>';
+  }
+}
+
+async function copilotAdminLoadSources() {
+  const el = document.getElementById('cp-sources-table');
+  if (!el) return;
+  try {
+    const sources = await _cpFetch('/api/copilot/admin/sources?limit=100');
+    if (!sources || !sources.length) {
+      el.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px;padding:8px 0">No sources ingested yet. Run a full ingestion to populate the knowledge base.</p>';
+      return;
+    }
+    el.innerHTML = `<table class="cp-logs-table">
+      <thead><tr>
+        <th>Title / URL</th><th>Type</th><th>Module</th>
+        <th>UI</th><th>Chunks</th><th>Status</th><th>Date</th>
+      </tr></thead>
+      <tbody>${sources.map(s => `<tr>
+        <td style="max-width:300px;white-space:normal;line-height:1.4">
+          ${s.url
+            ? `<a href="${_cpEsc(s.url)}" target="_blank" rel="noopener" style="color:var(--ib-red)">${_cpEsc(s.title || s.url)}</a>`
+            : _cpEsc(s.title || '—')}
+        </td>
+        <td>${_cpEsc(s.source_type || '—')}</td>
+        <td>${_cpEsc(s.module_tag || '—')}</td>
+        <td>${s.ui_type === 'redwood' ? '<span class="cp-badge-ok">Redwood</span>' : _cpEsc(s.ui_type || '—')}</td>
+        <td>${s.chunk_count ?? '—'}</td>
+        <td>${s.status === 'ingested'
+          ? '<span class="cp-badge-ok">Ingested</span>'
+          : `<span class="cp-badge-fail">${_cpEsc(s.status || '—')}</span>`}</td>
+        <td>${s.ingested_at ? new Date(s.ingested_at * 1000).toLocaleDateString() : '—'}</td>
+      </tr>`).join('')}</tbody>
+    </table>`;
+  } catch (e) {
+    el.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px">Failed to load sources.</p>';
+  }
+}
+
+async function copilotAdminTrigger(runType) {
+  const msgEl = document.getElementById('cp-ingest-status-msg');
+  if (msgEl) msgEl.textContent = 'Triggering ingestion run…';
+  try {
+    const result = await _cpFetch(`/api/copilot/admin/ingest/trigger?run_type=${runType}`, { method: 'POST' });
+    if (msgEl) {
+      msgEl.textContent = result.status === 'already_running'
+        ? '⚠️ Ingestion already in progress — check back later.'
+        : `✅ ${runType === 'full' ? 'Full' : 'Incremental'} ingestion started. This may take several minutes.`;
+    }
+    await copilotAdminRefreshStats();
+  } catch (e) {
+    if (msgEl) msgEl.textContent = `❌ Error: ${e?.message || 'Unknown error'}`;
+  }
+}
+
+
+// ════════════════════════════════════════════════════════════════════════════
+// ── PLATFORM PAGES ───────────────────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── Shared helpers ───────────────────────────────────────────────────────────
+
+function _sevClass(sev) {
+  const s = (sev || '').toLowerCase();
+  if (s === 'critical') return 'sev-critical';
+  if (s === 'high')     return 'sev-high';
+  if (s === 'medium')   return 'sev-medium';
+  return 'sev-low';
+}
+
+function _esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+const _ENTITY_LABELS = {
+  test_case:    'Test Cases',
+  kb_entry:     'KB Entries',
+  module:       'Modules',
+  release:      'Releases',
+  change:       'Changes',
+  e2e_scenario: 'E2E Scenarios',
+  ai_agent:     'AI Agents',
+  integration:  'Integrations',
+  process:      'Processes',
+};
+
+const _ENTITY_COLORS = {
+  test_case:    '#ea1b3d',
+  kb_entry:     '#7c3aed',
+  module:       '#2563eb',
+  release:      '#0891b2',
+  e2e_scenario: '#16a34a',
+  change:       '#d97706',
+  ai_agent:     '#db2777',
+  integration:  '#0d9488',
+  process:      '#6b7280',
+};
+
+function _titleCase(s) {
+  return s.replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function _entityLabel(type) {
+  return _ENTITY_LABELS[type] || _titleCase(String(type).replace(/_/g, ' '));
+}
+
+function _humanCap(cap) {
+  return _titleCase(String(cap).replace(/_/g, ' '));
+}
+
+function _humanAgentName(name) {
+  return _titleCase(String(name).replace(/_agent$/, '').replace(/_/g, ' '));
+}
+
+function _hmClass(level) {
+  if (level === 'strong') return 'hm-strong';
+  if (level === 'partial') return 'hm-partial';
+  return 'hm-gap';
+}
+
+const _HM_SKIP = new Set(['_meta', 'oracle_release_notes']);
+
+function _renderHeatmap(containerEl, modules) {
+  const filtered = (modules || []).filter(m => m.module && !m.module.startsWith('_') && !_HM_SKIP.has(m.module));
+  if (!filtered.length) {
+    containerEl.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px">No coverage data yet. Run impact analysis or test generation jobs to populate module coverage.</p>';
+    return;
+  }
+  containerEl.innerHTML = filtered.map(m => `
+    <div class="platform-heatmap-cell ${_hmClass(m.coverage_level)}" title="${_esc(m.module)}: ${m.tc_count} test cases">
+      <div class="hm-name">${_esc(m.module)}</div>
+      <div class="hm-count">${m.tc_count} TC${m.tc_count !== 1 ? 's' : ''}</div>
+    </div>`).join('');
+}
+
+// ── Shared nav badge refresh ──────────────────────────────────────────────────
+
+async function _refreshReviewBadge() {
+  const badge = document.getElementById('sidebar-review-badge');
+  if (!badge || !_authToken) return;
+  try {
+    const res = await _apiFetch('/api/kb/review-queue');
+    if (!res.ok) { badge.classList.add('hidden'); return; }
+    const data = await res.json();
+    const count = Array.isArray(data) ? data.length : 0;
+    badge.textContent = count;
+    badge.classList.toggle('hidden', count === 0);
+  } catch (_) {
+    badge.classList.add('hidden');
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// ── PLATFORM DASHBOARD ───────────────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════════════════════
+
+let _dashLoaded = false;
+
+async function platformDashInit() {
+  if (_dashLoaded) return;
+  await platformDashRefresh();
+}
+
+async function platformDashRefresh() {
+  _dashLoaded = true;
+  try {
+    const [statsRes, heatmapRes, telRes] = await Promise.all([
+      _apiFetch('/api/knowledge-graph/stats'),
+      _apiFetch('/api/coverage/heatmap'),
+      _apiFetch('/api/telemetry/dashboard?days=7'),
+    ]);
+
+    // KG stats
+    if (statsRes.ok) {
+      const stats = await statsRes.json();
+      // API returns {entities, edges, by_type}
+      const totalEntities = stats.entities ?? Object.values(stats.entities_by_type || stats.by_type || {}).reduce((a, b) => a + b, 0);
+      const totalEdges    = stats.edges    ?? Object.values(stats.edges_by_relation || {}).reduce((a, b) => a + b, 0);
+
+      const el = v => document.getElementById(v);
+      el('dash-stat-entities').textContent = totalEntities.toLocaleString();
+      el('dash-stat-edges').textContent    = totalEdges.toLocaleString();
+
+      // Entity type breakdown — bar rows
+      // Separate leaf nodes (test_case) from structural graph nodes so the bar
+      // chart shows meaningful relative proportions instead of test_case at 92%
+      const breakdown = document.getElementById('dash-entity-breakdown');
+      const noteEl    = document.getElementById('dash-kg-note');
+      if (breakdown) {
+        const types      = stats.by_type || stats.entities_by_type || {};
+        const LEAF_TYPES = new Set(['test_case']);
+        const structural = Object.entries(types).filter(([t]) => !LEAF_TYPES.has(t)).sort((a, b) => b[1] - a[1]);
+        const leafCount  = Object.entries(types).filter(([t]) => LEAF_TYPES.has(t)).reduce((s, [, c]) => s + c, 0);
+        if (structural.length || leafCount) {
+          if (noteEl) noteEl.style.display = '';
+          const maxCount = structural[0]?.[1] || 1;
+          const leafRow  = leafCount ? `<div class="kg-breakdown-row" style="margin-top:6px;padding-top:6px;border-top:1px solid var(--ib-border)">
+            <span class="kg-breakdown-dot" style="background:${_ENTITY_COLORS.test_case}"></span>
+            <span class="kg-breakdown-label" style="font-style:italic">Test Cases (linked)</span>
+            <div class="kg-breakdown-bar-track"><div class="kg-breakdown-bar" style="width:100%;background:${_ENTITY_COLORS.test_case};opacity:0.35"></div></div>
+            <span class="kg-breakdown-count">${leafCount.toLocaleString()}</span>
+          </div>` : '';
+          breakdown.innerHTML = `<div class="kg-breakdown-list">${
+            structural.map(([type, count]) => {
+              const barPct = Math.round((count / maxCount) * 100);
+              const color  = _ENTITY_COLORS[type] || '#6b7280';
+              return `<div class="kg-breakdown-row">
+                <span class="kg-breakdown-dot" style="background:${color}"></span>
+                <span class="kg-breakdown-label">${_esc(_entityLabel(type))}</span>
+                <div class="kg-breakdown-bar-track">
+                  <div class="kg-breakdown-bar" style="width:${barPct}%;background:${color}"></div>
+                </div>
+                <span class="kg-breakdown-count">${count.toLocaleString()}</span>
+              </div>`;
+            }).join('')
+          }${leafRow}</div>`;
+        } else {
+          breakdown.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px;margin:0">No entities yet. Run impact analysis or test generation jobs to populate the knowledge graph.</p>';
+        }
+      }
+    }
+
+    // Heatmap
+    if (heatmapRes.ok) {
+      const hdata = await heatmapRes.json();
+      const sum = hdata.summary || {};
+      document.getElementById('dash-stat-modules-strong').textContent = sum.strong ?? '—';
+      // partial + gap both need coverage attention — show combined count
+      const needCount = (sum.partial ?? 0) + (sum.gap ?? 0);
+      document.getElementById('dash-stat-modules-gap').textContent = needCount || '—';
+      _renderHeatmap(document.getElementById('dash-heatmap'), hdata.modules || []);
+    }
+
+    // Telemetry
+    if (telRes && telRes.ok) {
+      const tel = await telRes.json();
+      const fmt$ = v => v != null ? `$${Number(v).toFixed(2)}` : '—';
+      const fmtPct = v => v != null ? `${Math.round(v * 100)}%` : '—';
+      const fmtScore = v => v != null ? Math.round(v) : '—';
+
+      document.getElementById('dash-stat-jobs').textContent    = tel.total_jobs ?? tel.job_count ?? '—';
+      document.getElementById('dash-stat-cost').textContent    = fmt$(tel.total_cost_usd ?? tel.cost_usd);
+      document.getElementById('dash-stat-quality').textContent = fmtScore(tel.avg_quality_score ?? tel.quality_score);
+
+      const body = document.getElementById('dash-telemetry-body');
+      if (body) {
+        const byFeature = tel.by_feature || tel.by_job_type || {};
+        const rows = Object.entries(byFeature).sort((a, b) => (b[1].cost_usd || 0) - (a[1].cost_usd || 0));
+        if (rows.length) {
+          body.innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead><tr style="border-bottom:1px solid var(--ib-border)">
+              <th style="text-align:left;padding:4px 6px;font-weight:600;color:var(--ib-text-2)">Feature</th>
+              <th style="text-align:right;padding:4px 6px;font-weight:600;color:var(--ib-text-2)">Jobs</th>
+              <th style="text-align:right;padding:4px 6px;font-weight:600;color:var(--ib-text-2)">Cost</th>
+              <th style="text-align:right;padding:4px 6px;font-weight:600;color:var(--ib-text-2)">Quality</th>
+            </tr></thead>
+            <tbody>${rows.map(([feat, d]) => `<tr style="border-bottom:1px solid var(--ib-border)">
+              <td style="padding:5px 6px;text-transform:capitalize">${_esc(feat.replace(/_/g,' '))}</td>
+              <td style="padding:5px 6px;text-align:right">${d.count ?? '—'}</td>
+              <td style="padding:5px 6px;text-align:right">${fmt$(d.cost_usd)}</td>
+              <td style="padding:5px 6px;text-align:right">${fmtScore(d.avg_quality)}</td>
+            </tr>`).join('')}</tbody>
+          </table>`;
+        } else {
+          body.innerHTML = '<p style="color:var(--ib-text-2);font-size:12px;margin:0">No job data yet for this period. Run impact analysis or test generation to see usage metrics.</p>';
+        }
+      }
+    }
+  } catch (e) {
+    console.error('[platform-dash]', e);
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// ── KNOWLEDGE GRAPH PAGE ─────────────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════════════════════
+
+let _kgPageLoaded = false;
+
+async function platformKgInit() {
+  if (_kgPageLoaded) return;
+  await platformKgRefresh();
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// TAXONOMY COVERAGE PAGE
+// ════════════════════════════════════════════════════════════════════════════
+
+let _taxCovPageLoaded = false;
+let _taxCovData = null;
+
+async function platformTaxonomyCoverageInit() {
+  if (_taxCovPageLoaded) return;
+  await platformTaxonomyCoverageRefresh();
+}
+
+async function platformTaxonomyCoverageRefresh() {
+  _taxCovPageLoaded = true;
+  try {
+    const res = await _apiFetch('/api/taxonomy/coverage');
+    if (!res.ok) return;
+    const data = await res.json();
+    _taxCovData = data;
+
+    const bar = document.getElementById('tax-cov-stats-bar');
+    if (bar) {
+      const covColor = data.coverage_pct >= 80 ? '#16a34a' : data.coverage_pct >= 30 ? '#d97706' : '#dc2626';
+      const _pct = (c, t) => t ? Math.round(100 * c / t) : 0;
+      const _lvlColor = (c, t) => { const p = _pct(c, t); return p >= 80 ? '#16a34a' : p >= 30 ? '#d97706' : '#dc2626'; };
+      bar.innerHTML = [
+        { val: `${data.covered_l0}/${data.total_l0}`, lbl: 'L0 Pillars Covered',   color: _lvlColor(data.covered_l0, data.total_l0) },
+        { val: `${data.covered_l1}/${data.total_l1}`, lbl: 'L1 Processes Covered', color: _lvlColor(data.covered_l1, data.total_l1) },
+        { val: `${data.covered_l2}/${data.total_l2}`, lbl: 'L2 Processes Covered', color: _lvlColor(data.covered_l2, data.total_l2) },
+        { val: `${data.covered_l3}/${data.total_l3}`, lbl: 'L3 Processes Covered', color: covColor },
+        { val: `${data.coverage_pct}%`,                lbl: 'Overall Coverage (L3)', color: covColor },
+      ].map(s => `<div class="stat-card">
+        <div class="stat-value" style="color:${s.color}">${s.val}</div>
+        <div class="stat-label">${_esc(s.lbl)}</div>
+      </div>`).join('');
+    }
+
+    _renderTaxCovTree(data.pillars || {});
+  } catch (e) {
+    console.error('[taxonomy-coverage]', e);
+  }
+}
+
+function _renderTaxCovTree(pillars) {
+  const el = document.getElementById('tax-cov-tree');
+  if (!el) return;
+  const names = Object.keys(pillars);
+  if (!names.length) {
+    el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">No taxonomy data found.</div>';
+    return;
+  }
+  el.innerHTML = names.map((pillarName, pi) => {
+    const p = pillars[pillarName];
+    const pct = p.total_l3 ? Math.round(100 * p.covered_l3 / p.total_l3) : 0;
+    const color = pct >= 80 ? '#16a34a' : pct >= 30 ? '#d97706' : '#dc2626';
+    return `<div style="border:1px solid #e5e7eb;border-radius:4px;margin-bottom:8px">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;cursor:pointer"
+           onclick="_taxCovToggle('p${pi}')">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span id="p${pi}-arrow" style="font-size:10px;color:#9ca3af">&#9656;</span>
+          <span style="font-weight:600;font-size:13px">${_esc(pillarName)}</span>
+          ${p.code ? `<span style="font-size:10px;color:#9ca3af">(${_esc(p.code)})</span>` : ''}
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:11px;color:#6b7280">${p.covered_l3}/${p.total_l3} L3 covered</span>
+          <div style="width:80px;height:5px;background:#e5e7eb;border-radius:3px">
+            <div style="width:${pct}%;height:5px;background:${color};border-radius:3px"></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;padding:0 14px 10px 30px;flex-wrap:wrap">
+        <button class="btn-outline" style="font-size:11px;padding:4px 10px" data-pillar="${_esc(pillarName)}" data-mode="l3_gaps" onclick="_taxCovStartJob(this)">Close Coverage Gaps</button>
+        <button class="btn-outline" style="font-size:11px;padding:4px 10px" data-pillar="${_esc(pillarName)}" data-mode="e2e_flows" onclick="_taxCovStartJob(this)">Generate E2E Flows</button>
+        <span id="p${pi}-jobstatus" style="font-size:11px;color:#6b7280"></span>
+      </div>
+      <div id="p${pi}-body" class="hidden" style="padding:0 14px 10px 30px">
+        ${_renderTaxCovL1s(p.l1s || {}, pi)}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function _renderTaxCovL1s(l1s, pi) {
+  return Object.keys(l1s).map((l1Name, li) => {
+    const l1 = l1s[l1Name];
+    const id = `p${pi}l${li}`;
+    return `<div style="border-top:1px solid #f1f1f4;padding:8px 0">
+      <div style="display:flex;align-items:center;justify-content:space-between;cursor:pointer" onclick="_taxCovToggle('${id}')">
+        <div style="display:flex;align-items:center;gap:6px">
+          <span id="${id}-arrow" style="font-size:9px;color:#9ca3af">&#9656;</span>
+          <span style="font-size:12px;font-weight:500">${_esc(l1Name)}</span>
+        </div>
+        <span style="font-size:11px;color:#6b7280">${l1.covered_l3}/${l1.total_l3}</span>
+      </div>
+      <div id="${id}-body" class="hidden" style="padding:6px 0 0 18px">
+        ${_renderTaxCovL2s(l1.l2s || {})}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function _renderTaxCovL2s(l2s) {
+  return Object.keys(l2s).map(l2Name => {
+    const l2 = l2s[l2Name];
+    const l3s = l2.l3s || [];
+    return `<div style="margin-bottom:8px">
+      <div style="font-size:11px;font-weight:600;color:#4b5563;margin-bottom:3px">${_esc(l2Name)}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px">
+        ${l3s.map(l3 => `<span title="${l3.covered ? 'Covered' : 'Not yet covered'}"
+              style="font-size:10px;padding:2px 8px;border-radius:10px;
+              background:${l3.covered ? '#dcfce7' : '#fee2e2'};
+              color:${l3.covered ? '#166534' : '#991b1b'}">${_esc(l3.name)}</span>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function _taxCovToggle(id) {
+  const body = document.getElementById(`${id}-body`);
+  const arrow = document.getElementById(`${id}-arrow`);
+  if (!body) return;
+  const collapsed = body.classList.toggle('hidden');
+  if (arrow) arrow.innerHTML = collapsed ? '&#9656;' : '&#9662;';
+}
+
+// Generates real, Redwood-navigation-detailed test cases via the same job
+// pipeline (and the same downloadable Excel/Word/JSON) as any SCM/HCM
+// module job — queued into SME review, same governance path as everything
+// else. Each pillar row gets its own status span so multiple pillars can run
+// concurrently without stepping on each other.
+async function _taxCovStartJob(btn) {
+  const pillar = btn.dataset.pillar;
+  const mode = btn.dataset.mode;
+  const statusEl = btn.parentElement.querySelector('[id$="-jobstatus"]');
+  const siblingBtns = btn.parentElement.querySelectorAll('button');
+  siblingBtns.forEach(b => b.disabled = true);
+  if (statusEl) statusEl.textContent = 'Starting…';
+
+  try {
+    const res = await _apiFetch('/api/taxonomy/coverage/close-gaps', {
+      method: 'POST',
+      body: JSON.stringify({ l0: pillar, mode, count: 5 }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      if (statusEl) statusEl.textContent = `Failed to start: ${err.detail || res.status}`;
+      siblingBtns.forEach(b => b.disabled = false);
+      return;
+    }
+    const { job_id } = await res.json();
+    _taxCovPollJob(job_id, statusEl, siblingBtns);
+  } catch (e) {
+    if (statusEl) statusEl.textContent = `Failed to start: ${e.message}`;
+    siblingBtns.forEach(b => b.disabled = false);
+  }
+}
+
+async function _taxCovPollJob(jobId, statusEl, siblingBtns) {
+  try {
+    const res = await _apiFetch(`/status/${jobId}`);
+    if (!res.ok) throw new Error(`status ${res.status}`);
+    const job = await res.json();
+
+    if (job.status === 'complete') {
+      const n = (job.stats && job.stats.test_cases_count) || 0;
+      const reviewNote = (job.stats && job.stats.review_queued)
+        ? ` — ${job.stats.review_queued} queued for SME review` : '';
+      if (statusEl) {
+        statusEl.innerHTML = `&#10003; ${n} generated${reviewNote} &middot; ` +
+          `<a href="/download/${jobId}?format=excel&token=${_authToken || ''}" class="dl-link" style="font-size:11px">&#128229; Download Excel</a>`;
+      }
+      siblingBtns.forEach(b => b.disabled = false);
+      return;
+    }
+    if (job.status === 'failed') {
+      if (statusEl) statusEl.textContent = `Failed: ${job.message || job.error || 'unknown error'}`;
+      siblingBtns.forEach(b => b.disabled = false);
+      return;
+    }
+    if (statusEl) statusEl.textContent = `${job.message || job.status}… (${job.progress || 0}%)`;
+    setTimeout(() => _taxCovPollJob(jobId, statusEl, siblingBtns), 3000);
+  } catch (e) {
+    if (statusEl) statusEl.textContent = `Polling error: ${e.message}`;
+    siblingBtns.forEach(b => b.disabled = false);
+  }
+}
+
+function _renderKgComposition(stats) {
+  const el = document.getElementById('kg-composition');
+  if (!el) return;
+  const types = stats.by_type || {};
+  const cov   = stats.coverage_summary || {};
+  const covPct = cov.coverage_pct || 0;
+
+  // Node types with descriptions
+  const nodes = [
+    { type: 'module',       icon: '⬡', color: '#2563eb', label: 'Oracle Modules',    count: types.module||0,       desc: '107 canonical Oracle Cloud modules across 8 pillars' },
+    { type: 'test_case',    icon: '✓',  color: '#ea1b3d', label: 'Test Cases',         count: types.test_case||0,    desc: 'Seeded from KB and Oracle readiness data' },
+    { type: 'kb_entry',     icon: '◈',  color: '#7c3aed', label: 'KB Entries',         count: types.kb_entry||0,     desc: 'Knowledge base: test gen, impact analysis, docs' },
+    { type: 'e2e_scenario', icon: '↻',  color: '#0891b2', label: 'E2E Scenarios',      count: types.e2e_scenario||0, desc: 'End-to-end business process chains (P2P, H2R, O2C…)' },
+    { type: 'release',      icon: '◎',  color: '#0d9488', label: 'Oracle Releases',    count: types.release||0,      desc: 'Release versions with impacted module links' },
+    { type: 'pillar',       icon: '▣',  color: '#6b7280', label: 'Product Pillars',    count: types.pillar||0,       desc: 'Finance, HCM, SCM, Procurement, Projects, CX…' },
+  ];
+
+  // Edge relations
+  const edges = [
+    { rel: 'TESTS',            color: '#ea1b3d', label: 'TESTS',             desc: 'Test Case → Module' },
+    { rel: 'INCLUDES_CHANGES', color: '#0d9488', label: 'INCLUDES_CHANGES',  desc: 'Release → Module' },
+    { rel: 'INTRODUCED_IN',    color: '#7c3aed', label: 'INTRODUCED_IN',     desc: 'Test Case → Release' },
+    { rel: 'SPANS',            color: '#0891b2', label: 'SPANS',             desc: 'E2E Scenario → Module' },
+    { rel: 'BELONGS_TO',       color: '#2563eb', label: 'BELONGS_TO',        desc: 'Module → Pillar' },
+  ];
+
+  el.innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Graph Nodes (Entities)</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          ${nodes.map(n => `
+            <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;
+                border:1px solid ${n.color}22;border-radius:4px;background:${n.color}06;cursor:pointer"
+              onclick="kgTabSelect(document.querySelector('#kg-type-tabs .platform-type-tab[data-type=\\'${n.type}\\']'))">
+              <span style="color:${n.color};font-size:14px;width:16px;text-align:center">${n.icon}</span>
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;align-items:center;gap:6px">
+                  <span style="font-size:12px;font-weight:600;color:${n.color}">${_esc(n.label)}</span>
+                  <span style="font-size:12px;font-weight:700;color:var(--ib-text);margin-left:auto">${n.count.toLocaleString()}</span>
+                </div>
+                <div style="font-size:10px;color:#9ca3af;margin-top:1px">${_esc(n.desc)}</div>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Graph Edges (Relationships)</div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px">
+          ${edges.map(e => `
+            <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;
+                border:1px solid ${e.color}22;border-radius:4px;background:${e.color}06">
+              <span style="font-size:10px;font-weight:700;color:${e.color};font-family:monospace;
+                  background:${e.color}18;padding:2px 6px;border-radius:3px;white-space:nowrap">${_esc(e.rel)}</span>
+              <span style="font-size:11px;color:#6b7280">${_esc(e.desc)}</span>
+            </div>`).join('')}
+        </div>
+        <div style="padding:10px;border:2px solid ${covPct>=80?'#16a34a':covPct>=50?'#d97706':'#dc2626'}33;
+            border-radius:4px;background:${covPct>=80?'#f0fdf4':covPct>=50?'#fffbeb':'#fef2f2'}">
+          <div style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Coverage Summary</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <span style="font-size:28px;font-weight:800;color:${covPct>=80?'#16a34a':covPct>=50?'#d97706':'#dc2626'}">${covPct}%</span>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--ib-text)">${cov.covered_modules||0} of ${cov.total_modules||0} modules have test cases</div>
+              <div style="font-size:11px;color:#9ca3af">${cov.gap_modules||0} modules still need coverage</div>
+            </div>
+          </div>
+          <div style="height:6px;background:#e5e7eb;border-radius:3px">
+            <div style="height:6px;background:${covPct>=80?'#16a34a':covPct>=50?'#d97706':'#dc2626'};border-radius:3px;width:${covPct}%;transition:width 0.5s"></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+async function platformKgRefresh() {
+  _kgPageLoaded = true;
+  // Store full stats for use in module rendering
+  window._kgStats = null;
+  window._kgHeatmap = null;
+  try {
+    const [statsRes, heatmapRes] = await Promise.all([
+      _apiFetch('/api/knowledge-graph/stats'),
+      _apiFetch('/api/coverage/heatmap'),
+    ]);
+
+    if (statsRes.ok) {
+      const stats = await statsRes.json();
+      window._kgStats = stats;
+      const types = stats.by_type || {};
+      const cov   = stats.coverage_summary || {};
+      const covPct = cov.coverage_pct || 0;
+      const covColor = covPct >= 80 ? '#16a34a' : covPct >= 50 ? '#d97706' : '#dc2626';
+
+      // ── Top stats bar ──
+      const ai = stats.ai_intelligence || {};
+      const bar = document.getElementById('kg-stats-bar');
+      if (bar) {
+        bar.innerHTML = [
+          { val: (types.test_case || 0).toLocaleString(), lbl: 'Test Cases',     color: '#ea1b3d' },
+          { val: (types.module    || 0).toLocaleString(), lbl: 'Modules',         color: '#2563eb' },
+          { val: (ai.ai_based_test_cases || 0).toLocaleString(), lbl: `Oracle AI Feature TCs${ai.ai_tc_pct ? ' ('+ai.ai_tc_pct+'%)' : ''}`, color: '#9333ea', ai: true },
+          { val: (ai.ai_agents_registered || 0).toLocaleString(), lbl: 'Oracle AI Agents', color: '#c026d3', ai: true },
+          { val: (types.e2e_scenario || 0).toLocaleString(), lbl: 'E2E Scenarios', color: '#0891b2' },
+          { val: `${covPct}%`,                             lbl: 'Module Coverage', color: covColor  },
+        ].map(s => `<div class="stat-card"${s.ai ? ' style="cursor:pointer" onclick="kgShowAITestCases()" title="Test cases that exercise Oracle Fusion AI capabilities (Ledger Agent, Payments Agent, etc.)"' : ''}>
+          <div class="stat-value" style="color:${s.color}">${s.ai ? '✨ ' : ''}${s.val}</div>
+          <div class="stat-label">${_esc(s.lbl)}</div>
+        </div>`).join('');
+      }
+
+      // ── Pillar coverage strip ──
+      const pillarStrip = document.getElementById('kg-pillar-strip');
+      if (pillarStrip) {
+        const modsByPillar = stats.modules_by_pillar || {};
+        const covByPillar  = stats.coverage_by_pillar || {};
+        const pillarOrder  = ['Finance','HCM','SCM','Procurement','Projects','Manufacturing','CX','Platform'];
+        pillarStrip.innerHTML = pillarOrder.filter(p => modsByPillar[p]).map(p => {
+          const color = _PILLAR_COLORS[p] || '#6b7280';
+          const c     = covByPillar[p] || {};
+          const pct   = c.modules ? Math.round(c.covered / c.modules * 100) : 0;
+          const tcs   = c.tcs || 0;
+          return `<div style="display:flex;flex-direction:column;gap:2px;padding:6px 10px;
+              border:1px solid ${color}44;border-radius:4px;cursor:pointer;min-width:100px;
+              background:${color}08;transition:background 0.15s"
+            onmouseover="this.style.background='${color}18'"
+            onmouseout="this.style.background='${color}08'"
+            onclick="kgFilterByPillar(this,'${p}')">
+            <div style="display:flex;align-items:center;gap:5px">
+              <span style="width:8px;height:8px;border-radius:2px;background:${color};flex-shrink:0"></span>
+              <span style="font-size:11px;font-weight:700;color:${color}">${_esc(p)}</span>
+            </div>
+            <div style="font-size:10px;color:#6b7280">${c.covered||0}/${modsByPillar[p]} covered</div>
+            <div style="font-size:10px;color:#9ca3af">${tcs.toLocaleString()} TCs</div>
+            <div style="height:3px;background:#e5e7eb;border-radius:2px;margin-top:2px">
+              <div style="height:3px;background:${color};border-radius:2px;width:${pct}%"></div>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      // ── KG Composition panel ──
+      _renderKgComposition(stats);
+    }
+
+    if (heatmapRes.ok) {
+      const hdata = await heatmapRes.json();
+      window._kgHeatmap = hdata.modules || [];
+      _renderHeatmap(document.getElementById('kg-heatmap'), hdata.modules || []);
+    }
+
+    kgSearch();
+    _loadCoverageModuleFilter();
+  } catch (e) {
+    console.error('[platform-kg]', e);
+  }
+}
+
+function kgTabSelect(btn) {
+  document.querySelectorAll('#kg-type-tabs .platform-type-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  if (document.getElementById('kg-search-input')) document.getElementById('kg-search-input').value = '';
+  kgSearch();
+}
+
+function kgFilterByPillar(btn, pillar) {
+  // Switch to modules tab and filter by pillar
+  const moduleTab = document.querySelector('#kg-type-tabs .platform-type-tab[data-type="module"]');
+  if (moduleTab) kgTabSelect(moduleTab);
+  const inp = document.getElementById('kg-search-input');
+  if (inp) inp.value = '';
+  // Store pillar filter and re-search
+  window._kgPillarFilter = pillar;
+  kgSearch();
+}
+
+async function kgShowAITestCases() {
+  // Switch to Test Cases tab and load only AI-based test cases
+  const tcTab = document.querySelector('#kg-type-tabs .platform-type-tab[data-type="test_case"]');
+  if (tcTab) {
+    document.querySelectorAll('#kg-type-tabs .platform-type-tab').forEach(t => t.classList.remove('active'));
+    tcTab.classList.add('active');
+  }
+  const inp = document.getElementById('kg-search-input');
+  if (inp) inp.value = '';
+  window._kgPillarFilter = '';
+  window._kgAiOnly = true;
+  const el = document.getElementById('kg-entity-results');
+  const countEl = document.getElementById('kg-result-count');
+  if (el) el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:12px 0">Loading Oracle AI feature test cases…</div>';
+  try {
+    const res = await _apiFetch('/api/knowledge-graph/entities?entity_type=test_case&ai_only=true&limit=500');
+    if (!res.ok) { el.innerHTML = '<div style="color:var(--ib-text-2)">No Oracle AI feature test cases found.</div>'; return; }
+    const entities = await res.json();
+    if (countEl) countEl.innerHTML = `<span style="color:#9333ea;font-weight:600">✨ ${entities.length} Oracle AI feature TCs</span>`;
+    el.innerHTML = `
+      <div style="margin-bottom:10px;font-size:12px;color:var(--ib-text-2)">
+        Test cases that exercise Oracle Fusion AI capabilities — Ledger Agent, Payments Agent, Expenses Policy Agent, and other agentic features.
+        <button class="btn-secondary" style="font-size:11px;padding:3px 10px;margin-left:8px" onclick="window._kgAiOnly=false;kgSearch()">← Show all</button>
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:12px">
+        <thead><tr style="background:var(--ib-charcoal);color:#fff">
+          <th style="padding:7px;text-align:left">Test Case</th>
+          <th style="padding:7px;text-align:left;width:120px">Module</th>
+          <th style="padding:7px;text-align:left;width:70px">Release</th>
+        </tr></thead>
+        <tbody>${entities.map(e => {
+          const rel = (e.props && (e.props.release || e.props.oracle_release)) || (e.name.match(/\[(\d{2}[A-D])\]/)?.[1] || '');
+          const mod = (e.props && e.props.module) || '';
+          return `<tr style="border-bottom:1px solid #eee">
+            <td style="padding:7px">${_esc(e.name)}</td>
+            <td style="padding:7px;color:var(--ib-text-2)">${_esc(mod)}</td>
+            <td style="padding:7px"><span style="background:#f3e8ff;color:#7c3aed;border-radius:3px;padding:1px 6px;font-size:10px">${_esc(rel)}</span></td>
+          </tr>`;
+        }).join('')}</tbody>
+      </table>`;
+  } catch (e) {
+    el.innerHTML = '<div style="color:#dc2626">Failed to load AI test cases.</div>';
+  }
+}
+
+async function kgDownloadModuleTCs(moduleName, tcCount) {
+  const btn = event.target;
+  const origText = btn.textContent;
+  btn.textContent = '…';
+  btn.disabled = true;
+  try {
+    const url = `/api/knowledge-graph/modules/${encodeURIComponent(moduleName)}/test-cases/download?fmt=xlsx`;
+    const res = await _apiFetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const bytes = await res.arrayBuffer();
+    const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${moduleName.replace(/\s+/g, '_')}_test_cases_26B.xlsx`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+  } catch (err) {
+    alert(`Download failed: ${err.message}`);
+  } finally {
+    btn.textContent = origText;
+    btn.disabled = false;
+  }
+}
+
+async function kgDownloadE2EFlow(scenarioType) {
+  const btn = event.target;
+  const orig = btn.textContent;
+  btn.textContent = '…';
+  btn.disabled = true;
+  try {
+    const res = await _apiFetch(`/api/scenarios/${scenarioType}/download?fmt=xlsx`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const bytes = await res.arrayBuffer();
+    const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `Oracle_26B_${scenarioType}_E2E_Flow.xlsx`;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+  } catch (err) {
+    alert(`Download failed: ${err.message}`);
+  } finally {
+    btn.textContent = orig;
+    btn.disabled = false;
+  }
+}
+
+const _PILLAR_COLORS = {
+  'Finance':       '#1d4ed8',
+  'HCM':           '#7c3aed',
+  'SCM':           '#0891b2',
+  'Procurement':   '#d97706',
+  'Projects':      '#16a34a',
+  'Manufacturing': '#dc2626',
+  'CX':            '#db2777',
+  'Platform':      '#6b7280',
+};
+
+async function kgSearch() {
+  const activeTab = document.querySelector('#kg-type-tabs .platform-type-tab.active');
+  const type  = activeTab?.dataset.type || 'test_case';
+  const name  = document.getElementById('kg-search-input')?.value || '';
+  const el    = document.getElementById('kg-entity-results');
+  const countEl = document.getElementById('kg-result-count');
+  if (!el) return;
+  // Clear pillar filter when name search is used
+  if (name) window._kgPillarFilter = '';
+  const pillarFilter = (type === 'module') ? (window._kgPillarFilter || '') : '';
+  el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:12px 0">Loading…</div>';
+  if (countEl) countEl.textContent = '';
+  try {
+    let url = `/api/knowledge-graph/entities?entity_type=${encodeURIComponent(type)}&name=${encodeURIComponent(name)}&limit=200`;
+    if (pillarFilter) url += `&pillar=${encodeURIComponent(pillarFilter)}`;
+    const res = await _apiFetch(url);
+    if (!res.ok) { el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:12px 0">No results found.</div>'; return; }
+    const entities = await res.json();
+    if (countEl) countEl.textContent = entities.length ? `${entities.length} found` : '';
+    if (!entities.length) {
+      el.innerHTML = `<div style="color:var(--ib-text-2);font-size:13px;padding:16px 0;text-align:center">
+        No ${_entityLabel(type).toLowerCase()} in the Knowledge Graph yet.<br>
+        <span style="font-size:12px">Run jobs to populate this entity type.</span>
+      </div>`;
+      return;
+    }
+
+    // Modules: render grouped by pillar with TC coverage bars
+    if (type === 'module') {
+      // Build TC count lookup from heatmap data
+      const tcLookup = {};
+      (window._kgHeatmap || []).forEach(m => { tcLookup[m.module || m.name] = m.tc_count || 0; });
+
+      const byPillar = {};
+      entities.forEach(e => {
+        const pillar = (e.props || {}).pillar || 'Other';
+        (byPillar[pillar] = byPillar[pillar] || []).push(e);
+      });
+      const pillarOrder = ['Finance','HCM','SCM','Procurement','Projects','Manufacturing','CX','Platform','Other'];
+      const maxTcs = Math.max(1, ...Object.values(tcLookup));
+
+      el.innerHTML = pillarOrder.filter(p => byPillar[p]).map(pillar => {
+        const mods  = byPillar[pillar];
+        const color = _PILLAR_COLORS[pillar] || '#6b7280';
+        const covByPillar = (window._kgStats || {}).coverage_by_pillar || {};
+        const pc = covByPillar[pillar] || {};
+        const pct = pc.modules ? Math.round(pc.covered / pc.modules * 100) : 0;
+        return `<div style="margin-bottom:20px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid ${color}33">
+            <span style="width:10px;height:10px;border-radius:2px;background:${color};display:inline-block"></span>
+            <span style="font-weight:700;font-size:13px;color:${color}">${_esc(pillar)}</span>
+            <span style="font-size:11px;color:#9ca3af">${mods.length} modules</span>
+            <span style="margin-left:auto;font-size:11px;font-weight:600;color:${pct>=80?'#16a34a':pct>=50?'#d97706':'#dc2626'}">${pct}% covered</span>
+            <span style="font-size:11px;color:#9ca3af">${(pc.tcs||0).toLocaleString()} TCs</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px">
+            ${mods.map(e => {
+              const tc = tcLookup[e.name] || 0;
+              const level = tc >= 10 ? 'strong' : tc >= 3 ? 'partial' : 'gap';
+              const lvlColor = level==='strong' ? '#16a34a' : level==='partial' ? '#d97706' : '#dc2626';
+              const lvlBg   = level==='strong' ? '#f0fdf4'  : level==='partial' ? '#fffbeb'  : '#fef2f2';
+              return `<div style="display:flex;align-items:center;gap:6px;padding:6px 8px;
+                  border:1px solid ${lvlColor}33;border-radius:3px;background:${lvlBg}">
+                <span style="width:7px;height:7px;border-radius:50%;background:${lvlColor};flex-shrink:0"></span>
+                <span style="font-size:12px;color:var(--ib-text);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+                      title="${_esc(e.name)}">${_esc(e.name)}</span>
+                <span style="font-size:11px;font-weight:600;color:${lvlColor};flex-shrink:0;margin-right:4px">${tc} TCs</span>
+                ${tc > 0 ? `<button title="Download ${tc} test cases as CSV"
+                    style="flex-shrink:0;color:#6b7280;font-size:13px;
+                           padding:1px 6px;border:1px solid #d1d5db;border-radius:3px;
+                           background:#fff;line-height:1.4;cursor:pointer"
+                    onclick="event.stopPropagation();kgDownloadModuleTCs('${_esc(e.name).replace(/'/g,"\\'")}',${tc})">↓</button>` : ''}
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }).join('');
+      return;
+    }
+
+    // E2E Scenarios: rich flow cards
+    if (type === 'e2e_scenario') {
+      // Known scenario types — try to load flow data for each
+      const knownTypes = ['P2P','H2R','O2C','R2R','S2P'];
+      el.innerHTML = '<div style="color:var(--ib-text-2);font-size:12px;padding:8px 0">Loading E2E flows…</div>';
+      const flows = await Promise.all(knownTypes.map(async st => {
+        try {
+          const r = await _apiFetch(`/api/scenarios/${st}/flow`);
+          return r.ok ? await r.json() : null;
+        } catch { return null; }
+      }));
+      el.innerHTML = flows.filter(Boolean).map(f => `
+        <div style="border:1px solid #e5e7eb;border-radius:4px;margin-bottom:16px;overflow:hidden">
+          <div style="background:var(--ib-charcoal);padding:12px 16px;display:flex;align-items:center;gap:12px">
+            <div style="flex:1">
+              <div style="font-size:14px;font-weight:700;color:#fff">${_esc(f.name)}</div>
+              <div style="font-size:11px;color:#9ca3af;margin-top:2px">${_esc(f.description)}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0">
+              <span style="background:#ea1b3d22;color:#ea1b3d;border:1px solid #ea1b3d44;border-radius:3px;font-size:10px;font-weight:700;padding:2px 8px">${f.scenario_type}</span>
+              <span style="background:#065f4622;color:#065f46;border:1px solid #065f4644;border-radius:3px;font-size:10px;padding:2px 8px">${f.total_steps} steps</span>
+              <span style="background:#1e3a8a22;color:#1e3a8a;border:1px solid #1e3a8a44;border-radius:3px;font-size:10px;padding:2px 8px">${f.phases.length} phases</span>
+            </div>
+            <button onclick="kgDownloadE2EFlow('${f.scenario_type}')"
+              style="background:#ea1b3d;color:#fff;border:none;border-radius:3px;padding:5px 12px;font-size:11px;font-weight:600;cursor:pointer;flex-shrink:0">
+              ↓ Download Excel
+            </button>
+          </div>
+          <div style="padding:12px 16px">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+              ${f.modules.map((m,i) => `
+                <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:3px;padding:2px 8px;color:#374151">
+                  ${i > 0 ? '<span style="color:#9ca3af;font-size:10px">→</span>' : ''}${_esc(m)}
+                </span>`).join('')}
+            </div>
+            <div style="display:grid;gap:6px">
+              ${f.phases.map(p => `
+                <div style="display:flex;gap:0;border:1px solid #e5e7eb;border-radius:3px;overflow:hidden">
+                  <div style="background:#2f2f39;color:#fff;font-size:10px;font-weight:700;padding:6px 10px;min-width:72px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center">
+                    <div>Phase ${p.phase_no}</div>
+                    <div style="font-size:9px;color:#9ca3af;margin-top:2px">${p.steps.length} steps</div>
+                  </div>
+                  <div style="padding:6px 12px;flex:1;background:#fafafa">
+                    <div style="font-size:12px;font-weight:600;color:#111827">${_esc(p.phase_name)}</div>
+                    <div style="font-size:10px;color:#6b7280;margin-top:2px">${_esc(p.module)} · ${_esc(p.business_purpose)}</div>
+                    <div style="margin-top:6px;display:grid;gap:3px">
+                      ${p.steps.slice(0,3).map(s => `
+                        <div style="font-size:10px;color:#374151;display:flex;gap:6px">
+                          <span style="background:#ea1b3d;color:#fff;border-radius:2px;padding:0 4px;font-size:9px;font-weight:700;flex-shrink:0">S${s.step_no}</span>
+                          <span>${_esc(s.action.substring(0,100))}${s.action.length>100?'…':''}</span>
+                        </div>`).join('')}
+                      ${p.steps.length > 3 ? `<div style="font-size:10px;color:#9ca3af">+ ${p.steps.length-3} more steps…</div>` : ''}
+                    </div>
+                    <div style="margin-top:6px;font-size:10px;color:#065f46;background:#d1fae5;border-radius:2px;padding:2px 6px;display:inline-block">✓ ${_esc(p.expected_outcome.substring(0,90))}</div>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>`).join('') || '<div style="color:var(--ib-text-2);padding:16px">No E2E flows found.</div>';
+      return;
+    }
+
+    // All other entity types: clean table
+    const color = _ENTITY_COLORS[type] || '#6b7280';
+    el.innerHTML = `<table class="platform-entity-table">
+      <thead><tr>
+        <th style="padding-left:12px">Name</th>
+        <th>Details</th>
+      </tr></thead>
+      <tbody>${entities.map(e => {
+        const props = e.props || {};
+        const skip = new Set(['id','type','created_at','updated_at','entity_id','canonical']);
+        const propPairs = Object.entries(props)
+          .filter(([k]) => !skip.has(k))
+          .slice(0, 4)
+          .map(([k, v]) => `<span class="kg-prop-key">${_esc(k.replace(/_/g,' '))}:</span> ${_esc(String(v).substring(0, 70))}`);
+        return `<tr>
+          <td style="padding-left:12px">
+            <div style="display:flex;align-items:center;gap:7px">
+              <span style="width:8px;height:8px;border-radius:2px;background:${color};display:inline-block;flex-shrink:0"></span>
+              <strong style="font-size:13px">${_esc(e.name)}</strong>
+            </div>
+          </td>
+          <td style="font-size:11px;color:#6b7280;max-width:400px">
+            ${propPairs.length ? propPairs.join(' &nbsp;&middot;&nbsp; ') : '<span style="color:#d1d5db">—</span>'}
+          </td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>`;
+  } catch (e_) {
+    el.innerHTML = '<div style="color:#dc2626;font-size:13px;padding:12px 0">Failed to load entities.</div>';
+  }
+}
+
+// ── SCENARIO COVERAGE ANALYSIS ───────────────────────────────────────────────
+
+async function _loadCoverageModuleFilter() {
+  const sel = document.getElementById('cov-module-filter');
+  if (!sel || sel.options.length > 1) return;
+  try {
+    const r = await _apiFetch('/api/knowledge-graph/entities?entity_type=module&limit=200');
+    if (!r.ok) return;
+    const mods = await r.json();
+    mods.sort((a,b) => (a.name||'').localeCompare(b.name||''));
+    mods.forEach(m => {
+      const o = document.createElement('option');
+      o.value = m.name; o.textContent = m.name;
+      sel.appendChild(o);
+    });
+  } catch {}
+}
+
+async function runCoverageAnalysis() {
+  const textarea = document.getElementById('cov-scenarios-input');
+  const raw = textarea?.value?.trim();
+  if (!raw) { alert('Please enter at least one scenario.'); return; }
+
+  // Parse scenarios: newlines or semicolons
+  const scenarios = raw.split(/[\n;]+/)
+    .map(s => s.replace(/^[\d.\-\)]+\s*/, '').trim())
+    .filter(s => s.length > 5);
+  if (!scenarios.length) { alert('No valid scenarios found. Each line should be at least 6 characters.'); return; }
+
+  const module_filter = document.getElementById('cov-module-filter')?.value || '';
+  const threshold = parseInt(document.getElementById('cov-threshold')?.value || '3', 10);
+  const resEl = document.getElementById('cov-results');
+  const dlBtn = document.getElementById('cov-download-btn');
+
+  resEl.innerHTML = `<div style="color:var(--ib-text-2);font-size:13px;padding:20px 0;text-align:center">
+    <div class="spinner" style="display:inline-block;width:20px;height:20px;border:2px solid #eee;border-top-color:var(--ib-red);border-radius:50%;animation:spin 0.8s linear infinite;vertical-align:middle;margin-right:8px"></div>
+    Analyzing ${scenarios.length} scenarios against KG (${module_filter || 'all modules'})…</div>`;
+  if (dlBtn) dlBtn.style.display = 'none';
+
+  try {
+    const r = await _apiFetch('/api/scenarios/coverage-analysis', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ scenarios, module_filter, threshold }),
+    });
+    if (!r.ok) { const e = await r.json(); resEl.innerHTML = `<div style="color:#dc2626">${e.detail || 'Analysis failed'}</div>`; return; }
+    const data = await r.json();
+    window._lastCoverageData = { scenarios, module_filter, threshold };
+    _renderCoverageResults(data, resEl);
+    if (dlBtn) dlBtn.style.display = '';
+  } catch (e) {
+    resEl.innerHTML = `<div style="color:#dc2626;font-size:13px">Error: ${e.message}</div>`;
+  }
+}
+
+function _renderCoverageResults(data, el) {
+  const s = data.summary;
+  const results = data.results || [];
+  const STATUS_COLOR = { covered: '#D1FAE5', partial: '#FEF3C7', not_covered: '#FEE2E2', skipped: '#F3F4F6' };
+  const STATUS_LABEL = { covered: '✅ Covered', partial: '⚠️ Partial', not_covered: '❌ Not Covered', skipped: '— Skipped' };
+
+  const pct = s.coverage_pct;
+  const barColor = pct >= 70 ? '#10b981' : pct >= 40 ? '#f59e0b' : '#ef4444';
+
+  let html = `
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:18px">
+    <div class="stat-card"><div class="stat-value">${s.total_scenarios}</div><div class="stat-label">Scenarios</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:#10b981">${s.covered}</div><div class="stat-label">Covered</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:#f59e0b">${s.partial}</div><div class="stat-label">Partial</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:#ef4444">${s.not_covered}</div><div class="stat-label">Not Covered</div></div>
+    <div class="stat-card"><div class="stat-value">${s.total_tcs_in_kg.toLocaleString()}</div><div class="stat-label">TCs in KG</div></div>
+  </div>
+  <div style="margin-bottom:18px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+      <span style="font-weight:600;font-size:13px;color:var(--ib-charcoal)">Overall Coverage</span>
+      <span style="font-weight:700;font-size:18px;color:${barColor}">${pct}%</span>
+    </div>
+    <div style="height:10px;background:#eee;border-radius:5px;overflow:hidden">
+      <div style="width:${pct}%;height:100%;background:${barColor};transition:width 0.6s ease"></div>
+    </div>
+    <div style="font-size:11px;color:var(--ib-text-2);margin-top:4px">
+      Threshold: ${s.threshold} TCs per scenario | Filter: ${s.module_filter}
+      | Match: <span style="color:${s.match_method === 'semantic_vector' ? '#9333ea' : '#6b7280'};font-weight:600">${s.match_method === 'semantic_vector' ? '🧠 Semantic (vector)' : 'Keyword'}</span>
+      ${s.ai_based_matches ? ` | <span style="color:#9333ea">✨ ${s.ai_based_matches} AI-based TC matches</span>` : ''}
+    </div>
+  </div>
+  <div style="overflow-x:auto">
+  <table style="width:100%;border-collapse:collapse;font-size:12px">
+    <thead>
+      <tr style="background:var(--ib-charcoal);color:#fff">
+        <th style="padding:8px;text-align:left;width:40px">#</th>
+        <th style="padding:8px;text-align:left">Scenario</th>
+        <th style="padding:8px;text-align:center;width:110px">Status</th>
+        <th style="padding:8px;text-align:center;width:70px">TCs Found</th>
+        <th style="padding:8px;text-align:left">Top Matching Test Cases</th>
+      </tr>
+    </thead>
+    <tbody>`;
+
+  results.forEach((r, i) => {
+    const bg = STATUS_COLOR[r.status] || '#fff';
+    const topTCs = (r.matched_tcs || []).slice(0,3).map(t =>
+      `<span style="display:inline-block;background:#e0e7ff;color:#3730a3;border-radius:3px;padding:1px 5px;font-size:10px;margin:1px">${t.tc_name.length > 50 ? t.tc_name.slice(0,47)+'…' : t.tc_name}</span>`
+    ).join(' ');
+    html += `
+    <tr style="border-bottom:1px solid #e5e7eb">
+      <td style="padding:8px;color:var(--ib-text-2)">${i+1}</td>
+      <td style="padding:8px;font-weight:500;color:var(--ib-charcoal)">${r.scenario}</td>
+      <td style="padding:8px;text-align:center">
+        <span style="display:inline-block;background:${bg};border-radius:4px;padding:3px 8px;font-size:11px;font-weight:600;white-space:nowrap">
+          ${STATUS_LABEL[r.status] || r.status}
+        </span>
+      </td>
+      <td style="padding:8px;text-align:center;font-weight:700;color:${r.tc_count > 0 ? '#2f2f39' : '#ef4444'}">${r.tc_count}</td>
+      <td style="padding:8px">${topTCs || '<span style="color:var(--ib-text-2);font-size:11px">No matches found</span>'}</td>
+    </tr>`;
+  });
+
+  html += `</tbody></table></div>`;
+  el.innerHTML = html;
+}
+
+async function downloadCoverageReport() {
+  const d = window._lastCoverageData;
+  if (!d) return;
+  const btn = document.getElementById('cov-download-btn');
+  if (btn) { btn.textContent = '…Generating'; btn.disabled = true; }
+  try {
+    const r = await _apiFetch('/api/scenarios/coverage-analysis?fmt=xlsx', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(d),
+    });
+    if (!r.ok) { alert('Export failed'); return; }
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url;
+    a.download = 'Oracle_Scenario_Coverage_Analysis.xlsx';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  } finally {
+    if (btn) { btn.textContent = '↓ Export Excel'; btn.disabled = false; }
+  }
+}
+
+
+// ════════════════════════════════════════════════════════════════════════════
+// ── RELEASE INTELLIGENCE PAGE ────────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════════════════════
+
+let _intelLoaded = false;
+
+async function platformIntelInit() {
+  if (_intelLoaded) return;
+  _intelLoaded = true;
+  await _intelLoadReleases();
+}
+
+async function _intelLoadReleases() {
+  try {
+    const res = await _apiFetch('/api/intelligence/releases');
+    const raw = res.ok ? await res.json() : [];
+
+    // API returns [{release:'26A', entity_id:'...', props:{...}}, ...] or plain strings
+    const fromApi = Array.isArray(raw)
+      ? raw.map(r => (typeof r === 'string' ? r : r.release || r.name || r.id || '')).filter(Boolean)
+      : [];
+
+    // Merge with canonical list so even sparse KGs show all options
+    const knownReleases = ['26B', '26A', '25D', '25C', '25B', '25A', '24D', '24C', '24B', '24A', '23D'];
+    const merged = [...new Set([...knownReleases, ...fromApi])].filter(r => !['AUTO'].includes(r));
+
+    ['intel-from-release', 'intel-to-release'].forEach((id, idx) => {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      // from defaults to index 1 (26A), to defaults to index 0 (26B)
+      sel.innerHTML = merged.map((r, i) =>
+        `<option value="${_esc(r)}" ${i === (idx === 0 ? 1 : 0) ? 'selected' : ''}>${_esc(r)}</option>`
+      ).join('');
+    });
+  } catch (e) {
+    console.error('[intel-releases]', e);
+  }
+}
+
+async function intelCompare() {
+  const fromR = document.getElementById('intel-from-release')?.value;
+  const toR   = document.getElementById('intel-to-release')?.value;
+  const msgEl = document.getElementById('intel-compare-msg');
+  const btn   = document.getElementById('intel-compare-btn');
+
+  if (!fromR || !toR) { if (msgEl) { msgEl.textContent = 'Select both releases.'; msgEl.style.display = ''; } return; }
+  if (fromR === toR)  { if (msgEl) { msgEl.textContent = 'From and To releases must differ.'; msgEl.style.display = ''; } return; }
+
+  if (btn) { btn.disabled = true; btn.textContent = 'Comparing…'; }
+  if (msgEl) msgEl.style.display = 'none';
+
+  try {
+    const res = await _apiFetch(`/api/intelligence/compare?from_release=${encodeURIComponent(fromR)}&to_release=${encodeURIComponent(toR)}`);
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || `Server error ${res.status}`);
+    }
+    const delta = await res.json();
+    _renderIntelResults(fromR, toR, delta);
+    document.getElementById('intel-results')?.classList.remove('hidden');
+  } catch (e) {
+    if (msgEl) { msgEl.textContent = `Error: ${e.message}`; msgEl.style.display = ''; }
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Compare Releases'; }
+  }
+}
+
+let _intelModules = []; // cached for filter re-render
+
+function intelSetFilter(btn) {
+  document.querySelectorAll('#intel-filter-tabs .platform-type-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const sev = btn.dataset.sev || 'all';
+  _renderIntelModuleList(sev);
+}
+
+function _renderIntelModuleList(sevFilter) {
+  const moduleList = document.getElementById('intel-module-list');
+  const countEl    = document.getElementById('intel-module-count');
+  if (!moduleList) return;
+
+  const isBreaking = sevFilter === 'breaking';
+  const filtered = _intelModules.filter(m => {
+    if (sevFilter === 'all') return true;
+    if (isBreaking) return (m.changes || []).some(c => /breaking/i.test(c));
+    return (m.severity || '').toLowerCase() === sevFilter;
+  });
+
+  if (countEl) countEl.textContent = `${filtered.length} of ${_intelModules.length}`;
+
+  if (!filtered.length) {
+    moduleList.innerHTML = `<p style="color:var(--ib-text-2);font-size:13px;padding:12px 0">No modules match this filter.</p>`;
+    return;
+  }
+
+  const sevOrd = {critical:0, high:1, medium:2, low:3};
+  const sevColor = {critical:'#dc2626', high:'#ea580c', medium:'#d97706', low:'#16a34a'};
+  const sevBg    = {critical:'#fef2f2', high:'#fff7ed', medium:'#fffbeb', low:'#f0fdf4'};
+
+  moduleList.innerHTML = [...filtered]
+    .sort((a,b) => (sevOrd[(a.severity||'').toLowerCase()]??4) - (sevOrd[(b.severity||'').toLowerCase()]??4))
+    .map(m => {
+      const sev       = (m.severity || 'Low').toLowerCase();
+      const sc        = sevColor[sev] || '#6b7280';
+      const sb        = sevBg[sev]   || '#f9fafb';
+      const allChanges  = m.changes || [];
+      const newFeatures = m.new_features || [];
+      const deprs       = m.deprecations || [];
+      const hasBreak    = allChanges.some(c => /breaking/i.test(c));
+      const impactText  = m.impact_description || m.impact || m.description || '';
+      const testingNote = m.testing_recommendation || m.testing_notes || '';
+      const optIn       = m.opt_in_required || false;
+      const existingTests = m.existing_tests_affected || [];
+      const hasFeatureIds = (m.feature_ids || []).length > 0;
+      const testGap       = m.test_gap && hasFeatureIds;
+
+      const changeItems = allChanges.map(c =>
+        `<li style="margin-bottom:3px;color:${/breaking/i.test(c)?'#dc2626':'#374151'}">${_esc(c)}${/breaking/i.test(c)?' <span style="background:#fee2e2;color:#dc2626;border-radius:2px;font-size:9px;padding:0 4px;font-weight:700">BREAKING</span>':''}</li>`
+      ).join('');
+
+      const featureItems = newFeatures.map(f =>
+        `<li style="margin-bottom:3px;color:#1d4ed8">${_esc(f)}</li>`
+      ).join('');
+
+      const deprItems = deprs.map(d =>
+        `<li style="margin-bottom:3px;color:#9ca3af;text-decoration:line-through">${_esc(d)}</li>`
+      ).join('');
+
+      return `<div style="border:1px solid ${sc}44;border-radius:4px;margin-bottom:10px;overflow:hidden;background:#fff">
+        <div style="background:${sb};border-bottom:1px solid ${sc}22;padding:10px 14px;display:flex;align-items:center;gap:8px">
+          <span style="width:10px;height:10px;border-radius:50%;background:${sc};flex-shrink:0"></span>
+          <strong style="font-size:13px;color:#111827;flex:1">${_esc(m.module)}</strong>
+          ${hasBreak ? '<span style="background:#fee2e2;color:#dc2626;border:1px solid #fca5a5;border-radius:3px;font-size:9px;font-weight:700;padding:1px 6px">BREAKING</span>' : ''}
+          ${optIn ? '<span style="background:#fff3cd;color:#856404;border:1px solid #ffc107;border-radius:3px;font-size:9px;font-weight:600;padding:1px 6px">OPT-IN</span>' : ''}
+          ${deprs.length ? `<span style="background:#f3f4f6;color:#6b7280;border-radius:3px;font-size:9px;padding:1px 6px">${deprs.length} deprecated</span>` : ''}
+          <span style="background:${sc}22;color:${sc};border:1px solid ${sc}44;border-radius:3px;font-size:10px;font-weight:700;padding:2px 8px;flex-shrink:0">${_esc(m.severity || 'Low')}</span>
+        </div>
+        <div style="padding:10px 14px">
+          ${impactText ? `<div style="font-size:12px;color:#374151;margin-bottom:8px;line-height:1.5">${_esc(impactText)}</div>` : ''}
+          ${allChanges.length ? `
+            <div style="margin-bottom:8px">
+              <div style="font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Changes (${allChanges.length})</div>
+              <ul style="margin:0;padding-left:16px;font-size:12px;line-height:1.6">${changeItems}</ul>
+            </div>` : ''}
+          ${newFeatures.length ? `
+            <div style="margin-bottom:8px">
+              <div style="font-size:10px;font-weight:700;color:#1d4ed8;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">New Features (${newFeatures.length})</div>
+              <ul style="margin:0;padding-left:16px;font-size:12px;line-height:1.6;color:#1d4ed8">${featureItems}</ul>
+            </div>` : ''}
+          ${deprs.length ? `
+            <div style="margin-bottom:8px">
+              <div style="font-size:10px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Deprecations (${deprs.length})</div>
+              <ul style="margin:0;padding-left:16px;font-size:12px;line-height:1.6">${deprItems}</ul>
+            </div>` : ''}
+          ${testingNote ? `<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:3px;padding:6px 10px;font-size:11px;color:#0c4a6e;margin-top:4px">
+            <strong>Testing Recommendation:</strong> ${_esc(testingNote)}</div>` : ''}
+          ${existingTests.length ? `<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:3px;padding:6px 10px;font-size:11px;color:#166534;margin-top:6px">
+            <strong>Existing Tests Affected (${existingTests.length}):</strong>
+            <ul style="margin:4px 0 0;padding-left:16px">${existingTests.map(t => `<li>${_esc(t.tc_name || '')}</li>`).join('')}</ul>
+          </div>` : (testGap ? `<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:3px;padding:6px 10px;font-size:11px;color:#991b1b;margin-top:6px">
+            <strong>Test Gap:</strong> No existing test case is tagged to this feature — new coverage needed.
+          </div>` : '')}
+        </div>
+      </div>`;
+    }).join('');
+}
+
+function _renderIntelResults(fromR, toR, delta) {
+  // API returns modules as an array: [{module, severity, changes, new_features, ...}, ...]
+  const modulesArr   = Array.isArray(delta.modules) ? delta.modules : [];
+  const aiAgents     = delta.new_ai_agents || [];
+  const breaking     = delta.breaking_changes || [];
+  const complexity   = delta.upgrade_complexity || '';
+  const summary      = delta.summary || '';
+  const highSev      = modulesArr.filter(m => ['critical','high'].includes((m.severity||'').toLowerCase()));
+
+  // Cache for filter
+  _intelModules = modulesArr;
+
+  // Summary stats (numeric only — complexity shown as badge)
+  const statsEl = document.getElementById('intel-summary-stats');
+  if (statsEl) {
+    const complexBadge = complexity
+      ? `<div class="stat-card" style="display:flex;flex-direction:column;justify-content:center">
+           <div style="font-size:11px;color:var(--ib-text-2);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px">Upgrade Complexity</div>
+           <span class="intel-sev-badge ${_sevClass(complexity)}" style="align-self:flex-start;font-size:13px">${_esc(complexity)}</span>
+         </div>`
+      : '';
+    statsEl.innerHTML = complexBadge + [
+      { val: `${fromR} → ${toR}`, lbl: 'Comparison' },
+      { val: modulesArr.length,   lbl: 'Modules Changed' },
+      { val: highSev.length,      lbl: 'High / Critical' },
+      { val: breaking.length,     lbl: 'Breaking Changes' },
+    ].map(s => `<div class="stat-card"><div class="stat-value" style="font-size:${typeof s.val==='string'?'16px':'28px'}">${_esc(String(s.val))}</div><div class="stat-label">${_esc(s.lbl)}</div></div>`).join('');
+  }
+
+  // Summary text (if provided)
+  const msgEl = document.getElementById('intel-compare-msg');
+  if (msgEl && summary) { msgEl.textContent = summary; msgEl.style.display = ''; }
+
+  // Reset filter to "All"
+  document.querySelectorAll('#intel-filter-tabs .platform-type-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('#intel-filter-tabs [data-sev="all"]')?.classList.add('active');
+
+  // Render module list
+  if (!modulesArr.length) {
+    const moduleList = document.getElementById('intel-module-list');
+    if (moduleList) moduleList.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px;padding:12px 0">No module-level changes found between these releases in the Knowledge Base. Run impact analysis jobs for both releases to populate this view.</p>';
+    const countEl = document.getElementById('intel-module-count');
+    if (countEl) countEl.textContent = '0 modules';
+  } else {
+    _renderIntelModuleList('all');
+  }
+
+  // High-severity section (right column)
+  const highCard = document.getElementById('intel-high-sev-card');
+  const highList = document.getElementById('intel-high-sev-list');
+  if (highCard && highList) {
+    if (highSev.length) {
+      highCard.style.display = '';
+      highList.innerHTML = highSev.slice(0, 8).map(m => {
+        const topChange = [...(m.changes||[]), ...(m.new_features||[])][0] || '—';
+        return `<div class="intel-module-row" style="padding:8px 0;gap:8px">
+          <div style="flex:1;min-width:0">
+            <div class="intel-module-name" style="margin-bottom:2px">${_esc(m.module)}</div>
+            <div class="intel-module-detail">${_esc(topChange.substring(0,80))}${topChange.length>80?'…':''}</div>
+          </div>
+          <span class="intel-sev-badge ${_sevClass(m.severity)}">${_esc(m.severity)}</span>
+        </div>`;
+      }).join('') + (highSev.length > 8 ? `<p style="font-size:12px;color:var(--ib-text-2);margin-top:8px">+${highSev.length-8} more — use filter above</p>` : '');
+    } else {
+      highCard.style.display = 'none';
+    }
+  }
+
+  // AI agents
+  const aiCard = document.getElementById('intel-ai-card');
+  const aiList = document.getElementById('intel-ai-list');
+  if (aiCard && aiList) {
+    if (aiAgents.length) {
+      aiCard.style.display = '';
+      aiList.innerHTML = aiAgents.map(a => `
+        <div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:13px">
+          <strong>${_esc(a.name || a)}</strong>
+          ${a.module ? `<span style="color:var(--ib-text-2)"> · ${_esc(a.module)}</span>` : ''}
+          ${a.description ? `<div style="font-size:12px;color:var(--ib-text-2);margin-top:2px">${_esc(a.description)}</div>` : ''}
+        </div>`).join('');
+    } else {
+      aiCard.style.display = 'none';
+    }
+  }
+
+  // Show/hide right-column empty state
+  const rightEmpty = document.getElementById('intel-right-empty');
+  if (rightEmpty) rightEmpty.style.display = (highSev.length || aiAgents.length) ? 'none' : '';
+
+  // Show download button
+  const dlBtn = document.getElementById('intel-download-btn');
+  if (dlBtn) {
+    dlBtn.style.display = '';
+    dlBtn.onclick = () => intelDownload(fromR, toR);
+  }
+}
+
+async function intelDownload(fromR, toR) {
+  const btn = document.getElementById('intel-download-btn');
+  const orig = btn?.textContent;
+  if (btn) { btn.disabled = true; btn.textContent = '…'; }
+  try {
+    const res = await _apiFetch(`/api/intelligence/download?from_release=${encodeURIComponent(fromR)}&to_release=${encodeURIComponent(toR)}&fmt=xlsx`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const bytes = await res.arrayBuffer();
+    const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `Oracle_Release_Intelligence_${fromR}_to_${toR}.xlsx`;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+  } catch (err) {
+    alert(`Download failed: ${err.message}`);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = orig; }
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// ── SME REVIEW QUEUE PAGE ────────────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════════════════════
+
+let _reviewPendingReject = null; // kb_id pending rejection confirmation
+
+async function platformReviewInit() {
+  await platformReviewRefresh();
+}
+
+async function platformReviewRefresh() {
+  const listEl    = document.getElementById('review-queue-list');
+  const cardEl    = document.getElementById('review-queue-card');
+  const deniedEl  = document.getElementById('review-access-denied');
+  if (!listEl) return;
+
+  listEl.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">Loading…</div>';
+
+  try {
+    const res = await _apiFetch('/api/kb/review-queue');
+    if (res.status === 403) {
+      if (cardEl)   cardEl.classList.add('hidden');
+      if (deniedEl) deniedEl.classList.remove('hidden');
+      return;
+    }
+    if (!res.ok) throw new Error(`Server error ${res.status}`);
+
+    if (deniedEl) deniedEl.classList.add('hidden');
+    if (cardEl)   cardEl.classList.remove('hidden');
+
+    const entries = await res.json();
+    const badge = document.getElementById('review-count-badge');
+    if (badge) badge.textContent = entries.length;
+
+    // Also update sidebar badge
+    const sideBadge = document.getElementById('sidebar-review-badge');
+    if (sideBadge) {
+      sideBadge.textContent = entries.length;
+      sideBadge.classList.toggle('hidden', entries.length === 0);
+    }
+
+    if (!entries.length) {
+      listEl.innerHTML = `
+        <div style="text-align:center;padding:32px 0;color:var(--ib-text-2)">
+          <div style="font-size:32px;margin-bottom:8px">&#10003;</div>
+          <div style="font-weight:600">Review queue is empty</div>
+          <div style="font-size:13px;margin-top:4px">All KB entries have been reviewed.</div>
+        </div>`;
+      return;
+    }
+
+    listEl.innerHTML = entries.map(e => {
+      const conf = Math.round((e.confidence || 0) * 100);
+      const confColor = conf >= 80 ? '#16a34a' : conf >= 60 ? '#ca8a04' : '#dc2626';
+      const module = e.meta?.module || e.module_name || e.module || '—';
+      const release = e.oracle_version || e.oracle_release || '—';
+      const type = _titleCase((e.entry_type || '').replace(/_/g, ' '));
+      const entryTitle = [type, module].filter(s => s && s !== '—').join(' — ') || e.kb_id;
+      return `
+        <div class="review-entry" id="review-entry-${_esc(e.kb_id)}">
+          <div class="review-entry-info">
+            <div class="review-entry-title" title="${_esc(e.kb_id)}">${_esc(entryTitle)}</div>
+            <div class="review-entry-meta">
+              <span>Release: ${_esc(release)}</span>
+              <span class="review-conf-bar">
+                Confidence:
+                <span class="review-conf-track"><span class="review-conf-fill" style="width:${conf}%;background:${confColor}"></span></span>
+                <span style="color:${confColor};font-weight:600">${conf}%</span>
+              </span>
+            </div>
+          </div>
+          <div class="review-entry-actions">
+            <button class="btn-outline" style="font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a" onclick="reviewApprove('${_esc(e.kb_id)}')">&#10003; Approve</button>
+            <button class="btn-outline" style="font-size:12px;padding:5px 12px;color:#dc2626;border-color:#dc2626" onclick="reviewRejectOpen('${_esc(e.kb_id)}')">&#10007; Reject</button>
+          </div>
+        </div>`;
+    }).join('');
+  } catch (err) {
+    listEl.innerHTML = `<div style="color:#dc2626;font-size:13px">Failed to load review queue: ${_esc(err.message)}</div>`;
+  }
+}
+
+async function reviewApprove(kb_id) {
+  const entryEl = document.getElementById(`review-entry-${kb_id}`);
+  if (entryEl) {
+    entryEl.style.opacity = '0.5';
+    entryEl.querySelector('button').disabled = true;
+  }
+  try {
+    const res = await _apiFetch(`/api/kb/${encodeURIComponent(kb_id)}/approve`, { method: 'POST', body: JSON.stringify({ notes: '' }) });
+    if (!res.ok) { const d = await res.json().catch(()=>({})); throw new Error(d.detail || 'Failed'); }
+    if (entryEl) entryEl.remove();
+    const badge = document.getElementById('review-count-badge');
+    if (badge) badge.textContent = parseInt(badge.textContent || '0') - 1;
+    _refreshReviewBadge();
+    // Check if list is now empty
+    const list = document.getElementById('review-queue-list');
+    if (list && !list.querySelector('.review-entry')) {
+      list.innerHTML = '<div style="text-align:center;padding:32px 0;color:var(--ib-text-2)"><div style="font-size:32px;margin-bottom:8px">&#10003;</div><div style="font-weight:600">All entries reviewed!</div></div>';
+    }
+  } catch (e) {
+    if (entryEl) { entryEl.style.opacity = ''; entryEl.querySelector('button').disabled = false; }
+    alert(`Approve failed: ${e.message}`);
+  }
+}
+
+function reviewRejectOpen(kb_id) {
+  _reviewPendingReject = kb_id;
+  const modal = document.getElementById('review-reject-modal');
+  if (modal) modal.classList.remove('hidden');
+  const ta = document.getElementById('review-reject-reason');
+  if (ta) { ta.value = ''; ta.focus(); }
+}
+
+function reviewRejectClose() {
+  _reviewPendingReject = null;
+  document.getElementById('review-reject-modal')?.classList.add('hidden');
+}
+
+async function reviewRejectConfirm() {
+  const kb_id  = _reviewPendingReject;
+  const reason = document.getElementById('review-reject-reason')?.value?.trim();
+  if (!kb_id) return;
+  if (!reason) { alert('Please enter a rejection reason.'); return; }
+
+  reviewRejectClose();
+  const entryEl = document.getElementById(`review-entry-${kb_id}`);
+  if (entryEl) entryEl.style.opacity = '0.5';
+
+  try {
+    const res = await _apiFetch(`/api/kb/${encodeURIComponent(kb_id)}/reject`, { method: 'POST', body: JSON.stringify({ reason }) });
+    if (!res.ok) { const d = await res.json().catch(()=>({})); throw new Error(d.detail || 'Failed'); }
+    if (entryEl) entryEl.remove();
+    const badge = document.getElementById('review-count-badge');
+    if (badge) badge.textContent = parseInt(badge.textContent || '0') - 1;
+    _refreshReviewBadge();
+  } catch (e) {
+    if (entryEl) entryEl.style.opacity = '';
+    alert(`Reject failed: ${e.message}`);
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// ── AGENT MESH PAGE ──────────────────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════════════════════
+
+let _meshLoaded = false;
+
+async function platformMeshInit() {
+  if (_meshLoaded) return;
+  await platformMeshRefresh();
+}
+
+async function platformMeshRefresh() {
+  _meshLoaded = true;
+  const gridEl = document.getElementById('mesh-agents-grid');
+  const capSel = document.getElementById('mesh-dispatch-cap');
+  if (!gridEl) return;
+
+  gridEl.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">Loading agents…</div>';
+
+  try {
+    const res = await _apiFetch('/api/agents/mesh');
+    if (!res.ok) throw new Error(`Server error ${res.status}`);
+    const data = await res.json();
+    const agents = data.agents || [];
+    const allCaps = data.capabilities || [];
+
+    // Render agent cards
+    if (!agents.length) {
+      gridEl.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">No agents registered. Start the server with the agent mesh enabled.</div>';
+    } else {
+      gridEl.innerHTML = agents.map(a => `
+        <div class="mesh-agent-card">
+          <div class="mesh-agent-name">
+            <span class="mesh-agent-dot"></span>
+            ${_esc(_humanAgentName(a.name || a))}
+          </div>
+          <div style="font-size:11px;color:var(--ib-text-2);margin-bottom:6px">Status: <span style="color:#22c55e;font-weight:600">Active</span></div>
+          <div class="mesh-cap-list">
+            ${(a.capabilities || []).map(c => `<span class="mesh-cap-tag">${_esc(_humanCap(c))}</span>`).join('')}
+          </div>
+        </div>`).join('');
+    }
+
+    // Populate capabilities dropdown
+    if (capSel) {
+      const caps = allCaps.length ? allCaps : agents.flatMap(a => a.capabilities || []);
+      const unique = [...new Set(caps)].sort();
+      capSel.innerHTML = '<option value="">Select capability…</option>' +
+        unique.map(c => `<option value="${_esc(c)}">${_esc(_humanCap(c))}</option>`).join('');
+    }
+  } catch (e) {
+    gridEl.innerHTML = `<div style="color:#dc2626;font-size:13px">Failed to load agent mesh: ${_esc(e.message)}</div>`;
+  }
+}
+
+async function meshDispatch() {
+  const cap     = document.getElementById('mesh-dispatch-cap')?.value;
+  const payStr  = document.getElementById('mesh-dispatch-payload')?.value?.trim() || '{}';
+  const resultEl = document.getElementById('mesh-dispatch-result');
+  if (!resultEl) return;
+
+  if (!cap) { resultEl.className = 'mesh-dispatch-result-err'; resultEl.textContent = 'Select a capability first.'; resultEl.classList.remove('hidden'); return; }
+
+  let payload = {};
+  try { payload = JSON.parse(payStr); } catch (_) {
+    resultEl.className = 'mesh-dispatch-result-err';
+    resultEl.textContent = 'Invalid JSON payload.';
+    resultEl.classList.remove('hidden');
+    return;
+  }
+
+  resultEl.className = '';
+  resultEl.textContent = 'Dispatching…';
+  resultEl.classList.remove('hidden');
+
+  try {
+    const res = await _apiFetch('/api/agents/mesh/dispatch', {
+      method: 'POST',
+      body: JSON.stringify({ capability: cap, payload }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `Error ${res.status}`);
+
+    resultEl.className = data.error ? 'mesh-dispatch-result-err' : 'mesh-dispatch-result-ok';
+    resultEl.textContent = JSON.stringify(data, null, 2);
+  } catch (e) {
+    resultEl.className = 'mesh-dispatch-result-err';
+    resultEl.textContent = `Dispatch failed: ${e.message}`;
+  }
+}
+
+// ── Platform auth integration ─────────────────────────────────────────────────
+
+function _platformPostAuth() {
+  _refreshReviewBadge();
+  _dashLoaded = false;
+  _kgPageLoaded = false;
+  _intelLoaded = false;
+  _meshLoaded = false;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(_refreshReviewBadge, 1500);
+});
+

@@ -1,0 +1,2306 @@
+{
+  "kb_id": "893b3ab0-e701-4d00-8e1e-0b0dd45c9da5",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-09T12:47:11.756100+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-07T12:47:11.756108+00:00",
+  "usage_count": 9,
+  "meta": {
+    "module": "Inventory Management",
+    "oracle_release": "AUTO",
+    "doc_type": "TDD",
+    "provider": "anthropic",
+    "model": "claude-opus-4-5",
+    "source_filename": "059927ef-da81-4d2a-ac90-4db0f0629eab_SE Inventory Management Foundation Design V3.2.pdf",
+    "process_name": ""
+  },
+  "keywords": [
+    "activities",
+    "agent",
+    "analyses",
+    "auto",
+    "inventory",
+    "inventory management",
+    "management",
+    "manager",
+    "manages",
+    "operator",
+    "performs",
+    "receiving",
+    "resends",
+    "selected",
+    "tdd",
+    "warehouse"
+  ],
+  "summary": {
+    "scenarios_count": 3,
+    "test_cases_count": 14,
+    "requirements_count": 5,
+    "elapsed_seconds": 525.0,
+    "positive_count": 3,
+    "negative_count": 6,
+    "boundary_count": 3,
+    "security_count": 2
+  },
+  "requirements": {
+    "process_name": "",
+    "module": "Inventory Management",
+    "business_processes": [
+      {
+        "id": "BP-001",
+        "name": "Communicate Receiving Messages and Updates with Trading Partners",
+        "description": "Suppliers enter and manage Advance Shipment Notices either by sending electronic messages in a standardized format or by using Oracle Supplier Portal. In a distributed warehouse configuration, communicate electronic receipt information with a Logistics Service Provider (3PL) or an external Warehouse Management System. When Inventory Management operates as hub system for external 3PL/WMS, Advanced Shipment Notifications will be received and processed in Inventory and from there distributed to the appropriate execution system.",
+        "roles": [
+          "Receiving Agent",
+          "Warehouse Operator",
+          "Warehouse Manager",
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Purchase Order exists",
+          "Transfer Order exists",
+          "Trading partner configuration complete",
+          "Incoterms agreed with supplier"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Inbound Logistics > Receiving",
+        "workflow_steps": [
+          "Receive ASN through electronic messages, EDI messages, Supplier Portal upload or manual upload",
+          "Process ASN in Inventory Management",
+          "Distribute ASN to appropriate execution system (3PL/WMS)",
+          "Extract data based on incoterm and send to SE TMS application via integration",
+          "For CM supply requests, create Transfer Order to transfer RM from front warehouse to CM warehouse"
+        ],
+        "business_rules": [
+          "ASNs are used to account for stock traveling to SolarEdge locations",
+          "Based on Incoterms agreed for a shipment, ownership of goods in transit may be included in SolarEdge inventory value",
+          "Upon creating an ASN, data will be extracted based on the incoterm and sent to SE TMS application via integration",
+          "For CM, supply request triggers Transfer Order creation to transfer RM from front warehouse to CM warehouse",
+          "For PO created by SE for CM, PO receipt is done in an asset sub-inventory where it is in SE accounts"
+        ],
+        "complexity": "High",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-002",
+        "name": "Receive Load",
+        "description": "Receive inventory items using one screen and monitor inbound receiving activities. Receive inventory items to expense or asset sub inventories and receive and record expense items to the requester. Record receipt of predefined substitute items if allowed, match unordered receipts and correct discrepancies on receipts. Receipts of Return Material Authorization capturing associated serial numbers and receipt of internal material transfer.",
+        "roles": [
+          "Receiving Agent",
+          "Warehouse Operator"
+        ],
+        "preconditions": [
+          "Purchase Order or Transfer Order exists",
+          "ASN received (for RMA with serial numbers)",
+          "Inventory Organization configured"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Inbound Logistics > Receive",
+        "workflow_steps": [
+          "Access receiving screen",
+          "Identify expected shipment (PO, TO, or RMA)",
+          "Scan or enter receipt details",
+          "For RMA, scan expected serial number",
+          "Confirm receipt quantities",
+          "Complete receipt transaction"
+        ],
+        "business_rules": [
+          "For RMA in facilities managed by Oracle WMS Cloud, receive by scanning the expected serial number only",
+          "RMAs are generated in CREdge by logging a case referring to serial numbers that need to be returned",
+          "One line created for each expected serial number in Order Management",
+          "Expected serial number stored in extensible flexfield (EFF)",
+          "If 3PL communicates only Pallet/Box level information, serial number derived from PaaS table",
+          "For partial LPN receipt, partial LPN data with serial numbers need to be created manually by SE in Oracle Fusion"
+        ],
+        "complexity": "High",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-003",
+        "name": "Manage and Disposition Inventory Returns",
+        "description": "Process items returned by customers (Return Material Authorizations, RMAs) and execution of a refurbishment process if appropriate. The creation of RMAs is described in the Order Management Foundation Design Document.",
+        "roles": [
+          "Warehouse Operator",
+          "Warehouse Manager"
+        ],
+        "preconditions": [
+          "RMA created in Order Management",
+          "Serial numbers identified for return",
+          "Receiving location configured"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Inbound Logistics > Returns",
+        "workflow_steps": [
+          "Receive RMA notification from Order Management",
+          "Receive returned items at warehouse",
+          "Capture serial numbers",
+          "Inspect returned items",
+          "Disposition items for refurbishment or disposal"
+        ],
+        "business_rules": [
+          "RMA lines generated in CREdge by logging a case",
+          "Case always refers to one or multiple serial numbers that need to be returned (usually for refurbishment)",
+          "CREdge shares expected serial number to Oracle Order Management"
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-004",
+        "name": "Inspect Material",
+        "description": "Inspect material received from a supplier. Accept or reject items and provide detailed information about the inspection for quality purposes. Whenever transactions are interfaced from external execution systems (3PL/WMS), inspection details will be captured through the execution systems. A material reject may translate as a receipt of a locked (unavailable) lot of materials or goods.",
+        "roles": [
+          "Warehouse Operator",
+          "Quality Inspector"
+        ],
+        "preconditions": [
+          "Material received in receiving area",
+          "Inspection criteria defined",
+          "Quality Management configured"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Quality > Inspections",
+        "workflow_steps": [
+          "3PL/WMS performs initial quality check",
+          "Determine if material is conformant or not",
+          "Assign lock code if quality control failed",
+          "For WMS facilities, route materials with default status 'Awaiting Quality Control' to quarantine area",
+          "Perform deeper quality inspection using SCM Cloud Quality Management",
+          "Auto-assign material status based on inspection results"
+        ],
+        "business_rules": [
+          "3PL/WMS expected to do quality check to determine if material is conformant",
+          "Material delivered with or without lock code based on quality check",
+          "If quality control failed, material will be locked and cannot be used",
+          "Receipt to allocatable or non-allocatable subinventory depending on lock code presence",
+          "Materials may have default material status 'Awaiting Quality Control' at item-organization level",
+          "Materials with default quarantine status put-away to quarantine area",
+          "Lots not passing inspection automatically assigned unavailable material status",
+          "Lots passing all inspections automatically get 'Active' status"
+        ],
+        "complexity": "High",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-005",
+        "name": "Put Away Loads",
+        "description": "Put away material either to an expense or inventory destination followed by a receiving transaction. For inventory items, provide the sub inventory and locator. For expense items, provide the deliver-to location. During put away transactions the inventory stock balances are updated.",
+        "roles": [
+          "Warehouse Operator"
+        ],
+        "preconditions": [
+          "Receipt transaction completed",
+          "Subinventory and locator configured",
+          "Lot/Serial information captured"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Inbound Logistics > Put Away",
+        "workflow_steps": [
+          "Identify received material for put away",
+          "Capture lot and serial number information",
+          "Determine inventory or expense destination",
+          "Record packing units when available",
+          "Split lines if necessary",
+          "Complete put away to update inventory balances"
+        ],
+        "business_rules": [
+          "Most materials purchased by SolarEdge will be lot controlled",
+          "All finished products will be serial number controlled",
+          "Packing units communicated by external execution system when available",
+          "For organizations supported by 3PL/WMS, stock locators will not be configured in Inventory Management",
+          "Lot, Serial Numbers and Packing Units reported to Inventory Management"
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      }
+    ],
+    "functional_requirements": [
+      {
+        "id": "FR-001",
+        "description": "Inventory Management resends the selected shipping request lines to your third-party logistics or warehouse management system",
+        "process_id": "BP-009",
+        "acceptance_criteria": "Selected shipping request lines are successfully resent to 3PL/WMS system",
+        "validation_rules": [
+          "Shipping request lines must exist",
+          "Lines must be in a state that allows resending"
+        ],
+        "business_rules": [
+          "Data may be incorrect and may cause shipping requests from Inventory Management to be rejected",
+          "Only selected lines are resent, not entire shipping request"
+        ],
+        "field_definitions": [
+          {
+            "field": "Shipping Request Line",
+            "type": "lookup",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Shipping request line not found: Line does not exist in system",
+          "Integration failure: 3PL/WMS system unavailable"
+        ],
+        "data_elements": [
+          "Shipping Request Line",
+          "3PL/WMS System Endpoint"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Integration"
+        ]
+      },
+      {
+        "id": "FR-002",
+        "description": "Receiving Agent performs receiving activities such as receiving expected shipment lines, inspecting received lines, correcting received lines, and managing returns",
+        "process_id": "BP-001",
+        "acceptance_criteria": "Receiving Agent can successfully receive, inspect, correct, and return shipment lines",
+        "validation_rules": [
+          "Expected shipment line must exist",
+          "Quantity received cannot exceed expected quantity without override"
+        ],
+        "business_rules": [
+          "All received items must be inspected",
+          "Corrections must be documented",
+          "Returns must follow return authorization process"
+        ],
+        "field_definitions": [
+          {
+            "field": "Expected Shipment Line",
+            "type": "lookup",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Received Quantity",
+            "type": "number",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Inspection Status",
+            "type": "lookup",
+            "mandatory": false,
+            "max_length": null,
+            "valid_values": [
+              "Accepted",
+              "Rejected",
+              "Pending Inspection"
+            ],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Expected shipment not found",
+          "Quantity exceeds expected"
+        ],
+        "data_elements": [
+          "Expected Shipment Line",
+          "Received Quantity",
+          "Inspection Status",
+          "Return Authorization"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Boundary",
+          "Security"
+        ]
+      },
+      {
+        "id": "FR-003",
+        "description": "Warehouse Operator performs warehouse activities such as creating inventory transactions, processing movement requests, recording cycle and physical inventory counts, performing material put away, and confirming pick slips",
+        "process_id": "BP-002",
+        "acceptance_criteria": "Warehouse Operator can execute all warehouse activities successfully",
+        "validation_rules": [
+          "Inventory transactions must balance",
+          "Movement requests must have valid source and destination",
+          "Cycle counts must have assigned items"
+        ],
+        "business_rules": [
+          "All inventory movements must be recorded as transactions",
+          "Pick slips must be confirmed before shipment"
+        ],
+        "field_definitions": [
+          {
+            "field": "Transaction Type",
+            "type": "lookup",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Item",
+            "type": "lookup",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Quantity",
+            "type": "number",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Subinventory",
+            "type": "lookup",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Locator",
+            "type": "lookup",
+            "mandatory": false,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Invalid transaction type",
+          "Insufficient on-hand quantity",
+          "Invalid subinventory"
+        ],
+        "data_elements": [
+          "Transaction Type",
+          "Item",
+          "Quantity",
+          "Subinventory",
+          "Locator",
+          "Movement Request",
+          "Pick Slip",
+          "Cycle Count",
+          "Physical Inventory Count"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Boundary",
+          "Security"
+        ]
+      },
+      {
+        "id": "FR-004",
+        "description": "Warehouse Manager manages and analyses all warehouse activities including analysing materials management and logistics performance, managing inventory transactions, managing cycle and physical counts, configuring warehouse setup, and reviewing inventory balances",
+        "process_id": "BP-003",
+        "acceptance_criteria": "Warehouse Manager has full visibility and control over warehouse activities and configuration",
+        "validation_rules": [
+          "Warehouse configuration must be complete before operations",
+          "Inventory balances must reconcile"
+        ],
+        "business_rules": [
+          "Performance must be monitored against KPIs",
+          "Warehouse setup changes must be authorized"
+        ],
+        "field_definitions": [
+          {
+            "field": "Warehouse",
+            "type": "lookup",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Performance Metric",
+            "type": "lookup",
+            "mandatory": false,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Unauthorized warehouse configuration change",
+          "Inventory balance discrepancy"
+        ],
+        "data_elements": [
+          "Warehouse",
+          "Performance Metrics",
+          "Inventory Transactions",
+          "Cycle Counts",
+          "Physical Counts",
+          "Inventory Balances"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Security"
+        ]
+      },
+      {
+        "id": "FR-005",
+        "description": "Inventory Manager manages activities in the warehouse such as managing inventory transactions, planning inventory replenishment and managing cycle and physical inventory counts",
+        "process_id": "BP-004",
+        "acceptance_criteria": "Inventory Manager can plan replenishment and manage all inventory counts",
+        "validation_rules": [
+          "Replenishment planning requires min-max values defined",
+          "Count schedules must not overlap"
+        ],
+        "business_rules": [
+          "Replenishment is triggered when inventory falls below minimum level",
+          "Cycle counts follow ABC classification"
+        ],
+        "field_definitions": [
+          {
+            "field": "Item",
+            "type": "lookup",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Minimum Quantity",
+            "type": "number",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Maximum Quantity",
+            "type": "number",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Min-max values not defined for item",
+          "Replenishment exceeds maximum quantity"
+        ],
+        "data_elements": [
+          "Item",
+          "Minimum Quantity",
+          "Maximum Quantity",
+          "On-Hand Quantity",
+          "Demand",
+          "Supply"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Boundary"
+        ]
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "s_no": 134,
+      "tc_id": "INV-134",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Receiving",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "summary": "Verify that Receiving Agent can successfully receive expected shipment line with valid quantity and complete inspection",
+      "tc_name": "Receive Expected Shipment Line with Valid Quantity and Complete Inspection Successfully",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "User has Receiving Agent role assigned",
+        "Purchase Order PO-2024-INV-001 exists with status Open",
+        "Expected shipment ASN-2024-001 is created for PO-2024-INV-001",
+        "Trading partner configuration is complete for supplier ACME Electronics"
+      ],
+      "test_data": {
+        "Expected Shipment Line": "ASN-2024-001-LN001",
+        "Item Number": "AS54888",
+        "Item Description": "Solar Panel Module 400W",
+        "Expected Quantity": "100",
+        "Received Quantity": "100",
+        "Unit of Measure": "Each",
+        "Inspection Status": "Accepted",
+        "Receipt Date": "15-Jan-2025",
+        "Subinventory": "FG-STORES",
+        "Locator": "A-01-001",
+        "Purchase Order": "PO-2024-INV-001",
+        "Supplier": "ACME Electronics"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Receiving Agent at https://solaredge.oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data_value": "receiving.agent@solaredge.com",
+          "expected_result": "Oracle Fusion Cloud home page loads successfully with Navigator icon visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands showing all available modules"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Supply Chain Execution in Navigator",
+          "navigation_path": "Navigator panel",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution submenu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Inventory Management",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management work area loads with Tasks panel visible"
+        },
+        {
+          "step_no": 5,
+          "action": "Click Receive Expected Shipments in Tasks panel",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Receive Expected Shipments task link",
+          "test_data_value": null,
+          "expected_result": "Receive Expected Shipments search page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Expected Shipment' field and enter 'ASN-2024-001'",
+          "navigation_path": "Receive Expected Shipments > Search",
+          "ui_element": "Expected Shipment field",
+          "test_data_value": "ASN-2024-001",
+          "expected_result": "Field displays 'ASN-2024-001'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click Search button",
+          "navigation_path": "Receive Expected Shipments > Search",
+          "ui_element": "Search button",
+          "test_data_value": null,
+          "expected_result": "Search results display Expected Shipment ASN-2024-001 with line ASN-2024-001-LN001"
+        },
+        {
+          "step_no": 8,
+          "action": "Click checkbox to select line ASN-2024-001-LN001",
+          "navigation_path": "Receive Expected Shipments > Search Results",
+          "ui_element": "Row selection checkbox",
+          "test_data_value": "ASN-2024-001-LN001",
+          "expected_result": "Line ASN-2024-001-LN001 is selected and highlighted"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Received Quantity' field and enter '100'",
+          "navigation_path": "Receive Expected Shipments > Line Details",
+          "ui_element": "Received Quantity field",
+          "test_data_value": "100",
+          "expected_result": "Received Quantity field displays '100'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Subinventory' field and select 'FG-STORES'",
+          "navigation_path": "Receive Expected Shipments > Line Details",
+          "ui_element": "Subinventory dropdown",
+          "test_data_value": "FG-STORES",
+          "expected_result": "Subinventory field displays 'FG-STORES'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Locator' field and select 'A-01-001'",
+          "navigation_path": "Receive Expected Shipments > Line Details",
+          "ui_element": "Locator dropdown",
+          "test_data_value": "A-01-001",
+          "expected_result": "Locator field displays 'A-01-001'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Inspection Status' dropdown and select 'Accepted'",
+          "navigation_path": "Receive Expected Shipments > Line Details",
+          "ui_element": "Inspection Status dropdown",
+          "test_data_value": "Accepted",
+          "expected_result": "Inspection Status field displays 'Accepted'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Receive Expected Shipments",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message displays: 'Receipt RCV-2025-00001 created successfully.' Receiving page closes and returns to Inventory Management work area"
+        }
+      ],
+      "expected_final_outcome": "Receipt RCV-2025-00001 is created successfully with 100 units received for item AS54888, inspection status set to Accepted, and inventory updated in subinventory FG-STORES locator A-01-001",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Create Purchase Order PO-2024-INV-001 for item AS54888 with quantity 100. Generate ASN ASN-2024-001 from supplier ACME Electronics. Ensure subinventory FG-STORES and locator A-01-001 are active in the inventory organization.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard Oracle page flow with predictable UI elements. All fields have consistent labels and the workflow follows standard Oracle receiving pattern.",
+      "oracle_notes": "Oracle Fusion Inventory Management uses standard receiving workflow. Inspection Status field is optional but recommended for quality control tracking.",
+      "created_date": "2026-07-09",
+      "feature_tags": []
+    },
+    {
+      "s_no": 135,
+      "tc_id": "INV-135",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Receiving",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "summary": "Verify system displays error when Received Quantity field is left blank during receiving",
+      "tc_name": "Block Receipt Submission When Received Quantity Field Is Left Blank",
+      "test_type": "Negative",
+      "priority": "P1",
+      "preconditions": [
+        "User has Receiving Agent role assigned",
+        "Purchase Order PO-2024-INV-002 exists with status Open",
+        "Expected shipment ASN-2024-002 is created for PO-2024-INV-002"
+      ],
+      "test_data": {
+        "Expected Shipment Line": "ASN-2024-002-LN001",
+        "Item Number": "AS54889",
+        "Item Description": "Solar Inverter 5kW",
+        "Expected Quantity": "50",
+        "Received Quantity": "",
+        "Unit of Measure": "Each",
+        "Subinventory": "FG-STORES",
+        "Locator": "A-02-001"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Receiving Agent at https://solaredge.oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data_value": "receiving.agent@solaredge.com",
+          "expected_result": "Oracle Fusion Cloud home page loads successfully with Navigator icon visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands showing all available modules"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Supply Chain Execution in Navigator",
+          "navigation_path": "Navigator panel",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution submenu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Inventory Management",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management work area loads with Tasks panel visible"
+        },
+        {
+          "step_no": 5,
+          "action": "Click Receive Expected Shipments in Tasks panel",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Receive Expected Shipments task link",
+          "test_data_value": null,
+          "expected_result": "Receive Expected Shipments search page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Expected Shipment' field and enter 'ASN-2024-002'",
+          "navigation_path": "Receive Expected Shipments > Search",
+          "ui_element": "Expected Shipment field",
+          "test_data_value": "ASN-2024-002",
+          "expected_result": "Field displays 'ASN-2024-002'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click Search button",
+          "navigation_path": "Receive Expected Shipments > Search",
+          "ui_element": "Search button",
+          "test_data_value": null,
+          "expected_result": "Search results display Expected Shipment ASN-2024-002 with line ASN-2024-002-LN001"
+        },
+        {
+          "step_no": 8,
+          "action": "Click checkbox to select line ASN-2024-002-LN001",
+          "navigation_path": "Receive Expected Shipments > Search Results",
+          "ui_element": "Row selection checkbox",
+          "test_data_value": "ASN-2024-002-LN001",
+          "expected_result": "Line ASN-2024-002-LN001 is selected and highlighted"
+        },
+        {
+          "step_no": 9,
+          "action": "Clear 'Received Quantity' field leaving it blank",
+          "navigation_path": "Receive Expected Shipments > Line Details",
+          "ui_element": "Received Quantity field",
+          "test_data_value": "",
+          "expected_result": "Received Quantity field is empty"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Subinventory' field and select 'FG-STORES'",
+          "navigation_path": "Receive Expected Shipments > Line Details",
+          "ui_element": "Subinventory dropdown",
+          "test_data_value": "FG-STORES",
+          "expected_result": "Subinventory field displays 'FG-STORES'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Locator' field and select 'A-02-001'",
+          "navigation_path": "Receive Expected Shipments > Line Details",
+          "ui_element": "Locator dropdown",
+          "test_data_value": "A-02-001",
+          "expected_result": "Locator field displays 'A-02-001'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Receive Expected Shipments",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message displays: 'You must enter a value for Received Quantity.' Receipt is not saved and user remains on Receive Expected Shipments page"
+        }
+      ],
+      "expected_final_outcome": "System prevents receipt creation and displays validation error requiring Received Quantity to be entered. No receipt record is created in the system.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You must enter a value for Received Quantity.",
+      "test_data_setup": "Create Purchase Order PO-2024-INV-002 for item AS54889 with quantity 50. Generate ASN ASN-2024-002 from supplier. Ensure subinventory FG-STORES and locator A-02-001 are active.",
+      "automation_feasibility": "High",
+      "automation_notes": "Simple negative test with predictable validation error message. Clear error handling makes automation straightforward.",
+      "oracle_notes": "Oracle Fusion validates mandatory fields on Save. Received Quantity is marked as mandatory in field definitions per FR-002.",
+      "created_date": "2026-07-09",
+      "feature_tags": []
+    },
+    {
+      "s_no": 136,
+      "tc_id": "INV-136",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Receiving",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "summary": "Verify system blocks receipt when received quantity exceeds expected quantity without override authorization",
+      "tc_name": "Prevent Receipt When Received Quantity Exceeds Expected Quantity Without Override",
+      "test_type": "Negative",
+      "priority": "P1",
+      "preconditions": [
+        "User has Receiving Agent role assigned",
+        "Purchase Order PO-2024-INV-003 exists with status Open",
+        "Expected shipment ASN-2024-003 is created with expected quantity 75",
+        "Over-receipt tolerance is set to 0% for the organization"
+      ],
+      "test_data": {
+        "Expected Shipment Line": "ASN-2024-003-LN001",
+        "Item Number": "AS54890",
+        "Item Description": "Battery Storage Unit 10kWh",
+        "Expected Quantity": "75",
+        "Received Quantity": "85",
+        "Unit of Measure": "Each",
+        "Subinventory": "FG-STORES",
+        "Locator": "B-01-001",
+        "Over-Receipt Tolerance": "0%"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Receiving Agent at https://solaredge.oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data_value": "receiving.agent@solaredge.com",
+          "expected_result": "Oracle Fusion Cloud home page loads successfully with Navigator icon visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands showing all available modules"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Supply Chain Execution in Navigator",
+          "navigation_path": "Navigator panel",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution submenu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Inventory Management",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management work area loads with Tasks panel visible"
+        },
+        {
+          "step_no": 5,
+          "action": "Click Receive Expected Shipments in Tasks panel",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Receive Expected Shipments task link",
+          "test_data_value": null,
+          "expected_result": "Receive Expected Shipments search page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Expected Shipment' field and enter 'ASN-2024-003'",
+          "navigation_path": "Receive Expected Shipments > Search",
+          "ui_element": "Expected Shipment field",
+          "test_data_value": "ASN-2024-003",
+          "expected_result": "Field displays 'ASN-2024-003'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click Search button",
+          "navigation_path": "Receive Expected Shipments > Search",
+          "ui_element": "Search button",
+          "test_data_value": null,
+          "expected_result": "Search results display Expected Shipment ASN-2024-003 with line ASN-2024-003-LN001 showing Expected Quantity 75"
+        },
+        {
+          "step_no": 8,
+          "action": "Click checkbox to select line ASN-2024-003-LN001",
+          "navigation_path": "Receive Expected Shipments > Search Results",
+          "ui_element": "Row selection checkbox",
+          "test_data_value": "ASN-2024-003-LN001",
+          "expected_result": "Line ASN-2024-003-LN001 is selected and highlighted"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Received Quantity' field and enter '85'",
+          "navigation_path": "Receive Expected Shipments > Line Details",
+          "ui_element": "Received Quantity field",
+          "test_data_value": "85",
+          "expected_result": "Received Quantity field displays '85'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Subinventory' field and select 'FG-STORES'",
+          "navigation_path": "Receive Expected Shipments > Line Details",
+          "ui_element": "Subinventory dropdown",
+          "test_data_value": "FG-STORES",
+          "expected_result": "Subinventory field displays 'FG-STORES'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Locator' field and select 'B-01-001'",
+          "navigation_path": "Receive Expected Shipments > Line Details",
+          "ui_element": "Locator dropdown",
+          "test_data_value": "B-01-001",
+          "expected_result": "Locator field displays 'B-01-001'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Receive Expected Shipments",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message displays: 'The received quantity 85 exceeds the expected quantity 75. Over-receipt is not allowed without authorization.' Receipt is not saved"
+        }
+      ],
+      "expected_final_outcome": "System blocks the receipt due to over-receipt tolerance violation. Error message indicates quantity exceeds expected and no receipt record is created.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The received quantity 85 exceeds the expected quantity 75. Over-receipt is not allowed without authorization.",
+      "test_data_setup": "Create Purchase Order PO-2024-INV-003 for item AS54890 with quantity 75. Generate ASN ASN-2024-003. Configure organization receiving parameters with 0% over-receipt tolerance.",
+      "automation_feasibility": "High",
+      "automation_notes": "Business rule validation test with clear error message. Tolerance settings can be configured in test setup.",
+      "oracle_notes": "Over-receipt tolerance is controlled at organization and supplier level. Validation rule per FR-002 states quantity received cannot exceed expected quantity without override.",
+      "created_date": "2026-07-09",
+      "feature_tags": []
+    },
+    {
+      "s_no": 137,
+      "tc_id": "INV-137",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Receiving",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "summary": "Verify system behavior when Received Quantity is entered as zero for an expected shipment line",
+      "tc_name": "Validate System Response When Receiving Zero Quantity Against Expected Shipment Line",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "User has Receiving Agent role assigned",
+        "Purchase Order PO-2024-INV-004 exists with status Open",
+        "Expected shipment ASN-2024-004 is created with expected quantity 200"
+      ],
+      "test_data": {
+        "Expected Shipment Line": "ASN-2024-004-LN001",
+        "Item Number": "AS54891",
+        "Item Description": "Mounting Rail System",
+        "Expected Quantity": "200",
+        "Received Quantity": "0",
+        "Unit of Measure": "Each",
+        "Subinventory": "RM-STORES",
+        "Locator": "C-01-001"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Receiving Agent at https://solaredge.oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data_value": "receiving.agent@solaredge.com",
+          "expected_result": "Oracle Fusion Cloud home page loads successfully with Navigator icon visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands showing all available modules"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Supply Chain Execution in Navigator",
+          "navigation_path": "Navigator panel",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution submenu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Inventory Management",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management work area loads with Tasks panel visible"
+        },
+        {
+          "step_no": 5,
+          "action": "Click Receive Expected Shipments in Tasks panel",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Receive Expected Shipments task link",
+          "test_data_value": null,
+          "expected_result": "Receive Expected Shipments search page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Expected Shipment' field and enter 'ASN-2024-004'",
+          "navigation_path": "Receive Expected Shipments > Search",
+          "ui_element": "Expected Shipment field",
+          "test_data_value": "ASN-2024-004",
+          "expected_result": "Field displays 'ASN-2024-004'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click Search button",
+          "navigation_path": "Receive Expected Shipments > Search",
+          "ui_element": "Search button",
+          "test_data_value": null,
+          "expected_result": "Search results display Expected Shipment ASN-2024-004 with line ASN-2024-004-LN001 showing Expected Quantity 200"
+        },
+        {
+          "step_no": 8,
+          "action": "Click checkbox to select line ASN-2024-004-LN001",
+          "navigation_path": "Receive Expected Shipments > Search Results",
+          "ui_element": "Row selection checkbox",
+          "test_data_value": "ASN-2024-004-LN001",
+          "expected_result": "Line ASN-2024-004-LN001 is selected and highlighted"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Received Quantity' field and enter '0'",
+          "navigation_path": "Receive Expected Shipments > Line Details",
+          "ui_element": "Received Quantity field",
+          "test_data_value": "0",
+          "expected_result": "Received Quantity field displays '0'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Subinventory' field and select 'RM-STORES'",
+          "navigation_path": "Receive Expected Shipments > Line Details",
+          "ui_element": "Subinventory dropdown",
+          "test_data_value": "RM-STORES",
+          "expected_result": "Subinventory field displays 'RM-STORES'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Locator' field and select 'C-01-001'",
+          "navigation_path": "Receive Expected Shipments > Line Details",
+          "ui_element": "Locator dropdown",
+          "test_data_value": "C-01-001",
+          "expected_result": "Locator field displays 'C-01-001'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Receive Expected Shipments",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message displays: 'Received Quantity must be greater than zero.' Receipt is not saved and user remains on Receive Expected Shipments page"
+        }
+      ],
+      "expected_final_outcome": "System validates that received quantity cannot be zero and displays appropriate boundary validation error. No receipt record is created.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Received Quantity must be greater than zero.",
+      "test_data_setup": "Create Purchase Order PO-2024-INV-004 for item AS54891 with quantity 200. Generate ASN ASN-2024-004. Ensure subinventory RM-STORES and locator C-01-001 are active.",
+      "automation_feasibility": "High",
+      "automation_notes": "Boundary test with zero value. Clear validation message expected. Simple to automate with consistent behavior.",
+      "oracle_notes": "Oracle Fusion validates quantity fields to ensure positive values for receiving transactions. Zero quantity receipts are not allowed in standard receiving flow.",
+      "created_date": "2026-07-09",
+      "feature_tags": []
+    },
+    {
+      "s_no": 138,
+      "tc_id": "INV-138",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Receiving",
+      "summary": "Validates successful receiving of expected shipment line with inspection and quantity confirmation",
+      "tc_name": "Successfully Receive Expected Shipment Line with Full Quantity and Accepted Inspection Status",
+      "test_type": "Positive",
+      "priority": "P1",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "preconditions": [
+        "User has Receiving Agent role assigned",
+        "Purchase Order PO-2024-001234 exists with expected shipment line SHP-001234",
+        "Trading partner configuration complete for supplier ACME Electronics",
+        "Incoterms FOB Destination agreed with supplier"
+      ],
+      "test_data": {
+        "Expected Shipment Line": "SHP-001234",
+        "Purchase Order": "PO-2024-001234",
+        "Item Number": "AS54888-RM-CIRCUIT",
+        "Expected Quantity": "100",
+        "Received Quantity": "100",
+        "Unit of Measure": "Each",
+        "Inspection Status": "Accepted",
+        "Receipt Date": "2024-01-15",
+        "Receiving Organization": "V1 Seattle Warehouse",
+        "Subinventory": "Receiving Dock A",
+        "Supplier": "ACME Electronics"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Receiving Agent",
+          "navigation_path": "https://scm-instance.oraclecloud.com",
+          "ui_element": "Username and Password fields",
+          "test_data_value": "receiving.agent@company.com",
+          "expected_result": "Oracle Fusion Cloud home page loads with Receiving Agent dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon in top-left corner",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator hamburger menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands displaying available modules"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Supply Chain Execution in Navigator panel",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution submenu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Inventory Management",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management work area loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click Receive Expected Shipments in Tasks panel",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Receive Expected Shipments task link",
+          "test_data_value": null,
+          "expected_result": "Receive Expected Shipments search page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Shipment' field and enter shipment number",
+          "navigation_path": "Receive Expected Shipments",
+          "ui_element": "Shipment search field",
+          "test_data_value": "SHP-001234",
+          "expected_result": "Field displays 'SHP-001234'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click Search button",
+          "navigation_path": "Receive Expected Shipments",
+          "ui_element": "Search button",
+          "test_data_value": null,
+          "expected_result": "Search results display expected shipment SHP-001234 with item AS54888-RM-CIRCUIT"
+        },
+        {
+          "step_no": 8,
+          "action": "Select row for shipment line SHP-001234",
+          "navigation_path": "Receive Expected Shipments > Search Results",
+          "ui_element": "Shipment line row checkbox",
+          "test_data_value": "SHP-001234",
+          "expected_result": "Shipment line row is highlighted and selected"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Received Quantity' field and enter quantity",
+          "navigation_path": "Receive Expected Shipments > Shipment Details",
+          "ui_element": "Received Quantity field",
+          "test_data_value": "100",
+          "expected_result": "Field displays '100'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Inspection Status' dropdown and select status",
+          "navigation_path": "Receive Expected Shipments > Shipment Details",
+          "ui_element": "Inspection Status dropdown",
+          "test_data_value": "Accepted",
+          "expected_result": "Dropdown displays 'Accepted'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Subinventory' field and select receiving location",
+          "navigation_path": "Receive Expected Shipments > Shipment Details",
+          "ui_element": "Subinventory dropdown",
+          "test_data_value": "Receiving Dock A",
+          "expected_result": "Field displays 'Receiving Dock A'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Receive Expected Shipments",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message 'Receipt RCV-2024-005678 created successfully.' displays. Receipt record created with status Complete"
+        }
+      ],
+      "expected_final_outcome": "Receipt RCV-2024-005678 is created for shipment SHP-001234 with 100 units received, inspection status Accepted, and inventory updated in Receiving Dock A subinventory",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Create Purchase Order PO-2024-001234 for supplier ACME Electronics with item AS54888-RM-CIRCUIT quantity 100. Generate ASN with shipment SHP-001234. Configure trading partner and Incoterms FOB Destination.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard form-based workflow with predictable UI elements. Search and select pattern is automatable. Receipt confirmation message can be validated via API.",
+      "oracle_notes": "Oracle Fusion SCM Inventory Management module. Receipt numbers are auto-generated. Inspection status updates trigger quality management integration if configured.",
+      "created_date": "2026-07-09",
+      "feature_tags": []
+    },
+    {
+      "s_no": 139,
+      "tc_id": "INV-139",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Receiving",
+      "summary": "Validates error when mandatory Expected Shipment Line field is left blank during receiving",
+      "tc_name": "Block Receipt Submission When Expected Shipment Line Field Is Blank and Display Validation Error",
+      "test_type": "Negative",
+      "priority": "P1",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "preconditions": [
+        "User has Receiving Agent role assigned",
+        "Receiving organization V1 Seattle Warehouse is active",
+        "At least one open expected shipment exists in the system"
+      ],
+      "test_data": {
+        "Expected Shipment Line": "",
+        "Received Quantity": "50",
+        "Unit of Measure": "Each",
+        "Inspection Status": "Pending Inspection",
+        "Receiving Organization": "V1 Seattle Warehouse",
+        "Subinventory": "Receiving Dock A"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Receiving Agent",
+          "navigation_path": "https://scm-instance.oraclecloud.com",
+          "ui_element": "Username and Password fields",
+          "test_data_value": "receiving.agent@company.com",
+          "expected_result": "Oracle Fusion Cloud home page loads with Receiving Agent dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon in top-left corner",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator hamburger menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands displaying available modules"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Supply Chain Execution in Navigator panel",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution submenu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Inventory Management",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management work area loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click Create Receipt in Tasks panel",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Create Receipt task link",
+          "test_data_value": null,
+          "expected_result": "Create Receipt page loads with empty form"
+        },
+        {
+          "step_no": 6,
+          "action": "Leave 'Expected Shipment Line' field blank",
+          "navigation_path": "Create Receipt",
+          "ui_element": "Expected Shipment Line field",
+          "test_data_value": "",
+          "expected_result": "Field remains empty"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Received Quantity' field and enter quantity",
+          "navigation_path": "Create Receipt",
+          "ui_element": "Received Quantity field",
+          "test_data_value": "50",
+          "expected_result": "Field displays '50'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Inspection Status' dropdown and select status",
+          "navigation_path": "Create Receipt",
+          "ui_element": "Inspection Status dropdown",
+          "test_data_value": "Pending Inspection",
+          "expected_result": "Dropdown displays 'Pending Inspection'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Subinventory' field and select receiving location",
+          "navigation_path": "Create Receipt",
+          "ui_element": "Subinventory dropdown",
+          "test_data_value": "Receiving Dock A",
+          "expected_result": "Field displays 'Receiving Dock A'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Receipt",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message displays: 'You must enter a value for Expected Shipment Line.' Receipt is not created and form remains open"
+        }
+      ],
+      "expected_final_outcome": "System prevents receipt creation and displays validation error requiring Expected Shipment Line. Form remains open for correction.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You must enter a value for Expected Shipment Line.",
+      "test_data_setup": "No specific data setup required. Ensure receiving organization V1 Seattle Warehouse is active.",
+      "automation_feasibility": "High",
+      "automation_notes": "Negative validation test with predictable error message. Error message text can be captured and validated against expected string.",
+      "oracle_notes": "Oracle Fusion Cloud displays inline validation errors for mandatory fields. Error appears as red text below the field and in the error dialog.",
+      "created_date": "2026-07-09",
+      "feature_tags": []
+    },
+    {
+      "s_no": 140,
+      "tc_id": "INV-140",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Receiving",
+      "summary": "Validates system blocks receipt when received quantity exceeds expected quantity without override authorization",
+      "tc_name": "Reject Receipt When Received Quantity of 150 Units Exceeds Expected Quantity of 100 Units",
+      "test_type": "Negative",
+      "priority": "P1",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "preconditions": [
+        "User has Receiving Agent role assigned without over-receipt override privilege",
+        "Purchase Order PO-2024-001235 exists with expected shipment line SHP-001235",
+        "Expected quantity on shipment line is 100 units",
+        "Over-receipt tolerance is set to 0% in receiving parameters"
+      ],
+      "test_data": {
+        "Expected Shipment Line": "SHP-001235",
+        "Purchase Order": "PO-2024-001235",
+        "Item Number": "AS54889-PCB-BOARD",
+        "Expected Quantity": "100",
+        "Received Quantity": "150",
+        "Unit of Measure": "Each",
+        "Inspection Status": "Accepted",
+        "Receiving Organization": "V1 Seattle Warehouse",
+        "Subinventory": "Receiving Dock B"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Receiving Agent",
+          "navigation_path": "https://scm-instance.oraclecloud.com",
+          "ui_element": "Username and Password fields",
+          "test_data_value": "receiving.agent@company.com",
+          "expected_result": "Oracle Fusion Cloud home page loads with Receiving Agent dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon in top-left corner",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator hamburger menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands displaying available modules"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Supply Chain Execution in Navigator panel",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution submenu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Inventory Management",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management work area loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click Receive Expected Shipments in Tasks panel",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Receive Expected Shipments task link",
+          "test_data_value": null,
+          "expected_result": "Receive Expected Shipments search page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Shipment' field and enter shipment number",
+          "navigation_path": "Receive Expected Shipments",
+          "ui_element": "Shipment search field",
+          "test_data_value": "SHP-001235",
+          "expected_result": "Field displays 'SHP-001235'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click Search button",
+          "navigation_path": "Receive Expected Shipments",
+          "ui_element": "Search button",
+          "test_data_value": null,
+          "expected_result": "Search results display expected shipment SHP-001235 with item AS54889-PCB-BOARD and expected quantity 100"
+        },
+        {
+          "step_no": 8,
+          "action": "Select row for shipment line SHP-001235",
+          "navigation_path": "Receive Expected Shipments > Search Results",
+          "ui_element": "Shipment line row checkbox",
+          "test_data_value": "SHP-001235",
+          "expected_result": "Shipment line row is highlighted and selected"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Received Quantity' field and enter quantity exceeding expected",
+          "navigation_path": "Receive Expected Shipments > Shipment Details",
+          "ui_element": "Received Quantity field",
+          "test_data_value": "150",
+          "expected_result": "Field displays '150'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Inspection Status' dropdown and select status",
+          "navigation_path": "Receive Expected Shipments > Shipment Details",
+          "ui_element": "Inspection Status dropdown",
+          "test_data_value": "Accepted",
+          "expected_result": "Dropdown displays 'Accepted'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Receive Expected Shipments",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message displays: 'Quantity received cannot exceed expected quantity. The expected quantity is 100, but you entered 150. Please correct the quantity or request an override.' Receipt is not created"
+        }
+      ],
+      "expected_final_outcome": "System blocks receipt creation due to over-receipt business rule violation. Error message clearly states the expected vs entered quantities.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Quantity received cannot exceed expected quantity. The expected quantity is 100, but you entered 150. Please correct the quantity or request an override.",
+      "test_data_setup": "Create Purchase Order PO-2024-001235 for item AS54889-PCB-BOARD with quantity 100. Generate ASN with shipment SHP-001235. Set over-receipt tolerance to 0% in Manage Receiving Parameters.",
+      "automation_feasibility": "High",
+      "automation_notes": "Business rule validation test with specific quantity comparison. Error message includes dynamic values that need parameterized validation.",
+      "oracle_notes": "Over-receipt tolerance is configured in Setup and Maintenance > Manage Receiving Parameters. Different tolerances can be set at item, supplier, or organization level.",
+      "created_date": "2026-07-09",
+      "feature_tags": []
+    },
+    {
+      "s_no": 141,
+      "tc_id": "INV-141",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Receiving",
+      "summary": "Validates system behavior when receiving zero quantity at the boundary edge of valid quantity range",
+      "tc_name": "Attempt Receipt with Zero Received Quantity and Verify System Validation Blocks Submission",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "preconditions": [
+        "User has Receiving Agent role assigned",
+        "Purchase Order PO-2024-001236 exists with expected shipment line SHP-001236",
+        "Expected quantity on shipment line is 100 units"
+      ],
+      "test_data": {
+        "Expected Shipment Line": "SHP-001236",
+        "Purchase Order": "PO-2024-001236",
+        "Item Number": "AS54890-CAPACITOR",
+        "Expected Quantity": "100",
+        "Received Quantity": "0",
+        "Unit of Measure": "Each",
+        "Inspection Status": "Pending Inspection",
+        "Receiving Organization": "V1 Seattle Warehouse",
+        "Subinventory": "Receiving Dock A"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Receiving Agent",
+          "navigation_path": "https://scm-instance.oraclecloud.com",
+          "ui_element": "Username and Password fields",
+          "test_data_value": "receiving.agent@company.com",
+          "expected_result": "Oracle Fusion Cloud home page loads with Receiving Agent dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon in top-left corner",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator hamburger menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands displaying available modules"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Supply Chain Execution in Navigator panel",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution submenu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Inventory Management",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management work area loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click Receive Expected Shipments in Tasks panel",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Receive Expected Shipments task link",
+          "test_data_value": null,
+          "expected_result": "Receive Expected Shipments search page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Shipment' field and enter shipment number",
+          "navigation_path": "Receive Expected Shipments",
+          "ui_element": "Shipment search field",
+          "test_data_value": "SHP-001236",
+          "expected_result": "Field displays 'SHP-001236'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click Search button",
+          "navigation_path": "Receive Expected Shipments",
+          "ui_element": "Search button",
+          "test_data_value": null,
+          "expected_result": "Search results display expected shipment SHP-001236 with item AS54890-CAPACITOR"
+        },
+        {
+          "step_no": 8,
+          "action": "Select row for shipment line SHP-001236",
+          "navigation_path": "Receive Expected Shipments > Search Results",
+          "ui_element": "Shipment line row checkbox",
+          "test_data_value": "SHP-001236",
+          "expected_result": "Shipment line row is highlighted and selected"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Received Quantity' field and enter zero",
+          "navigation_path": "Receive Expected Shipments > Shipment Details",
+          "ui_element": "Received Quantity field",
+          "test_data_value": "0",
+          "expected_result": "Field displays '0'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Inspection Status' dropdown and select status",
+          "navigation_path": "Receive Expected Shipments > Shipment Details",
+          "ui_element": "Inspection Status dropdown",
+          "test_data_value": "Pending Inspection",
+          "expected_result": "Dropdown displays 'Pending Inspection'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Receive Expected Shipments",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message displays: 'Received Quantity must be greater than zero. Enter a valid quantity.' Receipt is not created"
+        }
+      ],
+      "expected_final_outcome": "System validates that received quantity must be greater than zero and prevents receipt creation with boundary value of zero.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Received Quantity must be greater than zero. Enter a valid quantity.",
+      "test_data_setup": "Create Purchase Order PO-2024-001236 for item AS54890-CAPACITOR with quantity 100. Generate ASN with shipment SHP-001236.",
+      "automation_feasibility": "High",
+      "automation_notes": "Boundary value test with zero quantity input. Validation error is predictable and can be captured via UI automation.",
+      "oracle_notes": "Oracle Fusion validates numeric fields for boundary conditions. Zero quantity is typically rejected at the application level before database insert.",
+      "created_date": "2026-07-09",
+      "feature_tags": []
+    },
+    {
+      "s_no": 142,
+      "tc_id": "INV-142",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-002",
+      "pillar": "Security",
+      "module": "Inventory Management",
+      "sub_module": "Receiving",
+      "summary": "Validates that user without Receiving Agent role cannot access receiving activities",
+      "tc_name": "Block Shipping Clerk Role from Accessing Receive Expected Shipments Task in Inventory Management",
+      "test_type": "Security",
+      "priority": "P1",
+      "l2_process": "Communicate Receiving Messages and Updates with Trading Partners",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "preconditions": [
+        "User has Shipping Clerk role assigned only",
+        "User does NOT have Receiving Agent role assigned",
+        "Expected shipment SHP-001237 exists in the system"
+      ],
+      "test_data": {
+        "Username": "shipping.clerk@company.com",
+        "Role": "Shipping Clerk",
+        "Expected Shipment Line": "SHP-001237",
+        "Receiving Organization": "V1 Seattle Warehouse"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Shipping Clerk",
+          "navigation_path": "https://scm-instance.oraclecloud.com",
+          "ui_element": "Username and Password fields",
+          "test_data_value": "shipping.clerk@company.com",
+          "expected_result": "Oracle Fusion Cloud home page loads with Shipping Clerk dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon in top-left corner",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator hamburger menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands displaying available modules based on Shipping Clerk role"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Supply Chain Execution in Navigator panel",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution submenu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Inventory Management",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management work area loads with limited tasks visible"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify Tasks panel for Receive Expected Shipments task",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Tasks panel",
+          "test_data_value": null,
+          "expected_result": "Receive Expected Shipments task is NOT displayed in the Tasks panel for Shipping Clerk role"
+        },
+        {
+          "step_no": 6,
+          "action": "Attempt to navigate directly to Receive Expected Shipments URL",
+          "navigation_path": "https://scm-instance.oraclecloud.com/fscmUI/faces/ReceiveExpectedShipments",
+          "ui_element": "Browser address bar",
+          "test_data_value": "https://scm-instance.oraclecloud.com/fscmUI/faces/ReceiveExpectedShipments",
+          "expected_result": "Error message displays: 'You are not authorized to access this page. Contact your administrator if you need access.' User is redirected to home page"
+        }
+      ],
+      "expected_final_outcome": "System enforces role-based security and prevents Shipping Clerk from accessing Receiving Agent activities. Access is denied both through navigation and direct URL.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You are not authorized to access this page. Contact your administrator if you need access.",
+      "test_data_setup": "Create user with Shipping Clerk role only. Ensure no Receiving Agent duties or privileges are assigned. Verify role configuration in Security Console.",
+      "automation_feasibility": "Medium",
+      "automation_notes": "Security test requires role switching between test executions. Direct URL access test requires browser URL manipulation. Error message validation is straightforward.",
+      "oracle_notes": "Oracle Fusion implements function security through duty roles and privileges. Receiving Agent role includes ORA_INV_RECEIVE_EXPECTED_SHIPMENTS_PRIV privilege. Unauthorized access attempts are logged in Security Audit.",
+      "created_date": "2026-07-09",
+      "feature_tags": []
+    },
+    {
+      "s_no": 143,
+      "tc_id": "INV-143",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-003",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Inventory Transactions",
+      "summary": "Validates that Warehouse Operator can successfully create an inventory transaction with all mandatory fields completed",
+      "tc_name": "Create Inventory Issue Transaction with Valid Item Quantity and Subinventory",
+      "test_type": "Positive",
+      "priority": "P1",
+      "l2_process": "Receive Load",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "preconditions": [
+        "User logged in with Warehouse Operator role",
+        "Item AS54888 exists with sufficient on-hand quantity of 100 units",
+        "Subinventory MAIN_STORES configured and active in Inventory Organization M1",
+        "Locator A-01-001 exists in MAIN_STORES subinventory"
+      ],
+      "test_data": {
+        "Transaction Type": "Issue",
+        "Item": "AS54888",
+        "Quantity": "25",
+        "UOM": "Each",
+        "Subinventory": "MAIN_STORES",
+        "Locator": "A-01-001",
+        "Transaction Date": "15-Jan-2025",
+        "Reason": "Production Use"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+          "navigation_path": "https://scm-instance.oraclecloud.com",
+          "ui_element": "Username and Password fields",
+          "test_data_value": "WAREHOUSE_OP_USER",
+          "expected_result": "Oracle Fusion Cloud home page loads with Warehouse Operator dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon in top-left corner",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator hamburger menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands showing all available modules"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Supply Chain Execution in Navigator panel",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution submenu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Inventory Management",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management work area page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click Create Inventory Transaction in Tasks panel",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Create Inventory Transaction task link",
+          "test_data_value": null,
+          "expected_result": "Create Inventory Transaction page opens with empty form"
+        },
+        {
+          "step_no": 6,
+          "action": "Click Transaction Type dropdown and select Issue",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Transaction Type dropdown",
+          "test_data_value": "Issue",
+          "expected_result": "Transaction Type field displays 'Issue'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click Item field and enter AS54888",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Item field",
+          "test_data_value": "AS54888",
+          "expected_result": "Item field displays 'AS54888' with item description"
+        },
+        {
+          "step_no": 8,
+          "action": "Click Quantity field and enter 25",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Quantity field",
+          "test_data_value": "25",
+          "expected_result": "Quantity field displays '25'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click Subinventory dropdown and select MAIN_STORES",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Subinventory dropdown",
+          "test_data_value": "MAIN_STORES",
+          "expected_result": "Subinventory field displays 'MAIN_STORES'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click Locator dropdown and select A-01-001",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Locator dropdown",
+          "test_data_value": "A-01-001",
+          "expected_result": "Locator field displays 'A-01-001'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click Save and Close button",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message 'Transaction was created successfully. Transaction ID: INV-TXN-00001' displays and page closes"
+        }
+      ],
+      "expected_final_outcome": "Inventory issue transaction created successfully with Transaction ID INV-TXN-00001, on-hand quantity for item AS54888 reduced by 25 units in MAIN_STORES subinventory",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Ensure item AS54888 has minimum 100 units on-hand in MAIN_STORES subinventory at locator A-01-001 in organization M1",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard form entry with predictable field sequence; LOV selections can be automated via Selenium or Oracle VBCS testing",
+      "oracle_notes": "Transaction balancing is validated automatically by Oracle Fusion; ensure inventory period is open for transaction date",
+      "created_date": "2026-07-09",
+      "feature_tags": []
+    },
+    {
+      "s_no": 144,
+      "tc_id": "INV-144",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-003",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Inventory Transactions",
+      "summary": "Validates that system prevents inventory transaction submission when mandatory Item field is left blank",
+      "tc_name": "Attempt Inventory Transaction Submission with Blank Item Field Triggers Validation Error",
+      "test_type": "Negative",
+      "priority": "P1",
+      "l2_process": "Receive Load",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "preconditions": [
+        "User logged in with Warehouse Operator role",
+        "Subinventory MAIN_STORES configured and active in Inventory Organization M1"
+      ],
+      "test_data": {
+        "Transaction Type": "Issue",
+        "Item": "",
+        "Quantity": "10",
+        "UOM": "Each",
+        "Subinventory": "MAIN_STORES",
+        "Locator": "A-01-001"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+          "navigation_path": "https://scm-instance.oraclecloud.com",
+          "ui_element": "Username and Password fields",
+          "test_data_value": "WAREHOUSE_OP_USER",
+          "expected_result": "Oracle Fusion Cloud home page loads with Warehouse Operator dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon in top-left corner",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator hamburger menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands showing all available modules"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Supply Chain Execution in Navigator panel",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution submenu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Inventory Management",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management work area page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click Create Inventory Transaction in Tasks panel",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Create Inventory Transaction task link",
+          "test_data_value": null,
+          "expected_result": "Create Inventory Transaction page opens with empty form"
+        },
+        {
+          "step_no": 6,
+          "action": "Click Transaction Type dropdown and select Issue",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Transaction Type dropdown",
+          "test_data_value": "Issue",
+          "expected_result": "Transaction Type field displays 'Issue'"
+        },
+        {
+          "step_no": 7,
+          "action": "Leave Item field blank",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Item field",
+          "test_data_value": "",
+          "expected_result": "Item field remains empty"
+        },
+        {
+          "step_no": 8,
+          "action": "Click Quantity field and enter 10",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Quantity field",
+          "test_data_value": "10",
+          "expected_result": "Quantity field displays '10'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click Subinventory dropdown and select MAIN_STORES",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Subinventory dropdown",
+          "test_data_value": "MAIN_STORES",
+          "expected_result": "Subinventory field displays 'MAIN_STORES'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click Save and Close button",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Validation error popup displays 'You must enter a value for Item.'"
+        }
+      ],
+      "expected_final_outcome": "System blocks transaction creation and displays mandatory field validation error for Item field",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You must enter a value for Item.",
+      "test_data_setup": "No specific test data setup required; test validates field-level mandatory validation",
+      "automation_feasibility": "High",
+      "automation_notes": "Error message validation straightforward with standard UI automation; capture exact error text from popup",
+      "oracle_notes": "Oracle Fusion validates mandatory fields client-side before server submission",
+      "created_date": "2026-07-09",
+      "feature_tags": []
+    },
+    {
+      "s_no": 145,
+      "tc_id": "INV-145",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-003",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Inventory Transactions",
+      "summary": "Validates that system rejects inventory issue transaction when requested quantity exceeds available on-hand quantity",
+      "tc_name": "Block Inventory Issue Transaction When Quantity Exceeds Available On-Hand Balance",
+      "test_type": "Negative",
+      "priority": "P1",
+      "l2_process": "Receive Load",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "preconditions": [
+        "User logged in with Warehouse Operator role",
+        "Item AS54888 exists with on-hand quantity of 50 units in MAIN_STORES subinventory",
+        "Subinventory MAIN_STORES configured and active in Inventory Organization M1"
+      ],
+      "test_data": {
+        "Transaction Type": "Issue",
+        "Item": "AS54888",
+        "Quantity": "100",
+        "UOM": "Each",
+        "Subinventory": "MAIN_STORES",
+        "Locator": "A-01-001",
+        "Available On-Hand": "50"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+          "navigation_path": "https://scm-instance.oraclecloud.com",
+          "ui_element": "Username and Password fields",
+          "test_data_value": "WAREHOUSE_OP_USER",
+          "expected_result": "Oracle Fusion Cloud home page loads with Warehouse Operator dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon in top-left corner",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator hamburger menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands showing all available modules"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Supply Chain Execution in Navigator panel",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution submenu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Inventory Management",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management work area page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click Create Inventory Transaction in Tasks panel",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Create Inventory Transaction task link",
+          "test_data_value": null,
+          "expected_result": "Create Inventory Transaction page opens with empty form"
+        },
+        {
+          "step_no": 6,
+          "action": "Click Transaction Type dropdown and select Issue",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Transaction Type dropdown",
+          "test_data_value": "Issue",
+          "expected_result": "Transaction Type field displays 'Issue'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click Item field and enter AS54888",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Item field",
+          "test_data_value": "AS54888",
+          "expected_result": "Item field displays 'AS54888' with item description"
+        },
+        {
+          "step_no": 8,
+          "action": "Click Quantity field and enter 100",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Quantity field",
+          "test_data_value": "100",
+          "expected_result": "Quantity field displays '100'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click Subinventory dropdown and select MAIN_STORES",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Subinventory dropdown",
+          "test_data_value": "MAIN_STORES",
+          "expected_result": "Subinventory field displays 'MAIN_STORES'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click Locator dropdown and select A-01-001",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Locator dropdown",
+          "test_data_value": "A-01-001",
+          "expected_result": "Locator field displays 'A-01-001'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click Save and Close button",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message displays 'Insufficient on-hand quantity. The available quantity is 50 Each. Reduce the transaction quantity and try again.'"
+        }
+      ],
+      "expected_final_outcome": "System blocks transaction creation due to insufficient on-hand quantity business rule violation",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Insufficient on-hand quantity. The available quantity is 50 Each. Reduce the transaction quantity and try again.",
+      "test_data_setup": "Set on-hand quantity for item AS54888 to exactly 50 units in MAIN_STORES subinventory at locator A-01-001",
+      "automation_feasibility": "High",
+      "automation_notes": "Requires setup script to ensure specific on-hand quantity before test execution; error message validation standard",
+      "oracle_notes": "Oracle Fusion enforces inventory balance rules at transaction time; all inventory movements must balance per business rule",
+      "created_date": "2026-07-09",
+      "feature_tags": []
+    },
+    {
+      "s_no": 146,
+      "tc_id": "INV-146",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-003",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Inventory Transactions",
+      "summary": "Validates system behavior when entering zero quantity in mandatory Quantity field for inventory transaction",
+      "tc_name": "Reject Inventory Transaction When Zero Quantity Entered in Mandatory Quantity Field",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "l2_process": "Receive Load",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "preconditions": [
+        "User logged in with Warehouse Operator role",
+        "Item AS54888 exists with on-hand quantity in MAIN_STORES subinventory",
+        "Subinventory MAIN_STORES configured and active in Inventory Organization M1"
+      ],
+      "test_data": {
+        "Transaction Type": "Issue",
+        "Item": "AS54888",
+        "Quantity": "0",
+        "UOM": "Each",
+        "Subinventory": "MAIN_STORES",
+        "Locator": "A-01-001"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Operator",
+          "navigation_path": "https://scm-instance.oraclecloud.com",
+          "ui_element": "Username and Password fields",
+          "test_data_value": "WAREHOUSE_OP_USER",
+          "expected_result": "Oracle Fusion Cloud home page loads with Warehouse Operator dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon in top-left corner",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator hamburger menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands showing all available modules"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Supply Chain Execution in Navigator panel",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution submenu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Inventory Management",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management work area page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click Create Inventory Transaction in Tasks panel",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Create Inventory Transaction task link",
+          "test_data_value": null,
+          "expected_result": "Create Inventory Transaction page opens with empty form"
+        },
+        {
+          "step_no": 6,
+          "action": "Click Transaction Type dropdown and select Issue",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Transaction Type dropdown",
+          "test_data_value": "Issue",
+          "expected_result": "Transaction Type field displays 'Issue'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click Item field and enter AS54888",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Item field",
+          "test_data_value": "AS54888",
+          "expected_result": "Item field displays 'AS54888' with item description"
+        },
+        {
+          "step_no": 8,
+          "action": "Click Quantity field and enter 0",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Quantity field",
+          "test_data_value": "0",
+          "expected_result": "Quantity field displays '0'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click Subinventory dropdown and select MAIN_STORES",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Subinventory dropdown",
+          "test_data_value": "MAIN_STORES",
+          "expected_result": "Subinventory field displays 'MAIN_STORES'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click Locator dropdown and select A-01-001",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Locator dropdown",
+          "test_data_value": "A-01-001",
+          "expected_result": "Locator field displays 'A-01-001'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click Save and Close button",
+          "navigation_path": "Create Inventory Transaction page",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Validation error displays 'Quantity must be greater than zero.'"
+        }
+      ],
+      "expected_final_outcome": "System rejects transaction with zero quantity and displays appropriate validation message",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Quantity must be greater than zero.",
+      "test_data_setup": "No specific data setup required; test validates boundary condition for quantity field",
+      "automation_feasibility": "High",
+      "automation_notes": "Simple boundary test with predictable validation; automate with standard field entry and error capture",
+      "oracle_notes": "Oracle Fusion inventory transactions require positive quantity values; zero is not valid for any transaction type",
+      "created_date": "2026-07-09",
+      "feature_tags": []
+    },
+    {
+      "s_no": 147,
+      "tc_id": "INV-147",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-003",
+      "pillar": "Security",
+      "module": "Inventory Management",
+      "sub_module": "Inventory Transactions",
+      "summary": "Validates that user with Inventory Analyst role (read-only) cannot create inventory transactions",
+      "tc_name": "Block Inventory Transaction Creation When Logged in as Inventory Analyst Without Create Privilege",
+      "test_type": "Security",
+      "priority": "P1",
+      "l2_process": "Receive Load",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "preconditions": [
+        "User logged in with Inventory Analyst role (read-only access)",
+        "Inventory Analyst role does not have Create Inventory Transaction privilege",
+        "Inventory Organization M1 is active"
+      ],
+      "test_data": {
+        "User Role": "Inventory Analyst",
+        "Expected Access": "Read-Only",
+        "Target Function": "Create Inventory Transaction"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Analyst",
+          "navigation_path": "https://scm-instance.oraclecloud.com",
+          "ui_element": "Username and Password fields",
+          "test_data_value": "INV_ANALYST_USER",
+          "expected_result": "Oracle Fusion Cloud home page loads with Inventory Analyst dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon in top-left corner",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator hamburger menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands showing available modules based on role"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Supply Chain Execution in Navigator panel",
+          "navigation_path": "Navigator",
+          "ui_element": "Supply Chain Execution link",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution submenu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click Inventory Management",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Inventory Management link",
+          "test_data_value": null,
+          "expected_result": "Inventory Management work area page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Review Tasks panel for Create Inventory Transaction link",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Tasks panel",
+          "test_data_value": null,
+          "expected_result": "Create Inventory Transaction task link is not visible in Tasks panel"
+        },
+        {
+          "step_no": 6,
+          "action": "Attempt direct URL navigation to Create Inventory Transaction page",
+          "navigation_path": "https://scm-instance.oraclecloud.com/fscmUI/faces/deeplink?objType=INVENTORY_TRANSACTION&action=CREATE",
+          "ui_element": "Browser URL bar",
+          "test_data_value": "Direct URL to Create Inventory Transaction",
+          "expected_result": "Access denied message displays 'You are not authorized to access this page. Contact your administrator if you need access.'"
+        }
+      ],
+      "expected_final_outcome": "Inventory Analyst role is blocked from creating inventory transactions through both UI navigation and direct URL access",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You are not authorized to access this page. Contact your administrator if you need access.",
+      "test_data_setup": "Ensure Inventory Analyst role is configured without Create Inventory Transaction privilege in Security Console",
+      "automation_feasibility": "Medium",
+      "automation_notes": "Requires role switching capability; direct URL test straightforward but UI visibility check needs element absence verification",
+      "oracle_notes": "Oracle Fusion security controls both UI visibility and function access; always test both navigation and direct URL access for security validation",
+      "created_date": "2026-07-09",
+      "feature_tags": []
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 101,
+  "review_notes": "",
+  "reviewed_by": 1,
+  "reviewed_at": "2026-07-15T03:00:59.350885+00:00"
+}

@@ -1,0 +1,1384 @@
+{
+  "[25C] Performance Management — AI Enhancements For Manager Evaluations in Redwood Performance Documents": {
+    "tc_name": "[25C] Performance Management — AI Enhancements For Manager Evaluations in Redwood Performance Documents",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Enhancements For Manager Evaluations in Redwood Performance Documents are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Performance Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Enhancements For Manager Evaluations in Redwood Performance Documents settings as per 26B specifications",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The AI Enhancements For Manager Evaluations in Redwood Performance Documents configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Enhancements For Manager Evaluations in Redwood Performance Documents details are saved correctly",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All entered data is displayed accurately; AI Enhancements For Manager Evaluations in Redwood Performance Documents is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Enhancements For Manager Evaluations in Redwood Performance Documents' workflow in Performance Management as per specification."
+  },
+  "[25C] Performance Management — Enhancements In All-in-One Evaluations": {
+    "tc_name": "[25C] Performance Management — Enhancements In All-in-One Evaluations",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhancements In All-in-One Evaluations are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Performance Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhancements In All-in-One Evaluations settings as per 26B specifications",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Enhancements In All-in-One Evaluations configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhancements In All-in-One Evaluations details are saved correctly",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All entered data is displayed accurately; Enhancements In All-in-One Evaluations is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhancements In All-in-One Evaluations' workflow in Performance Management as per specification."
+  },
+  "[25C] Performance Management — Redwood: Control Participant Types Order And Default In Manage Participant Feedback Page": {
+    "tc_name": "[25C] Performance Management — Redwood: Control Participant Types Order And Default In Manage Participant Feedback Page",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Control Participant Types Order And Default In Manage Participant Feedback Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Performance Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Control Participant Types Order And Default In Manage Participant Feedback Page settings as per 26B specifications",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Redwood: Control Participant Types Order And Default In Manage Participant Feedback Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Control Participant Types Order And Default In Manage Participant Feedback Page details are saved correctly",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Control Participant Types Order And Default In Manage Participant Feedback Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Control Participant Types Order And Default In Manage Participant Feedback Page' workflow in Performance Management as per specification."
+  },
+  "[25C] Performance Management — Redwood: Edit Submitted Manager Evaluation Available to Substitute Performance Document Evaluators": {
+    "tc_name": "[25C] Performance Management — Redwood: Edit Submitted Manager Evaluation Available to Substitute Performance Document Evaluators",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Edit Submitted Manager Evaluation Available to Substitute Performance Document Evaluators are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Performance Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Edit Submitted Manager Evaluation Available to Substitute Performance Document Evaluators settings as per 26B specifications",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Redwood: Edit Submitted Manager Evaluation Available to Substitute Performance Document Evaluators configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Edit Submitted Manager Evaluation Available to Substitute Performance Document Evaluators details are saved correctly",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Edit Submitted Manager Evaluation Available to Substitute Performance Document Evaluators is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Edit Submitted Manager Evaluation Available to Substitute Performance Document Evaluators' workflow in Performance Management as per specification."
+  },
+  "[25C] Performance Management — Use LRU Cache for Shipment Allocation": {
+    "tc_name": "[25C] Performance Management — Use LRU Cache for Shipment Allocation",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Use LRU Cache for Shipment Allocation are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Performance Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the source document (PO/Order) to Ship",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Source document is found with eligible lines"
+      },
+      {
+        "step_no": 4,
+        "action": "Select the lines and click 'Ship'",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Ship page opens showing the eligible lines"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required details: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All details are entered without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Review the Use LRU Cache for Shipment Allocation settings and click 'Confirm' or 'Submit'",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Success message: 'Ship completed successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify inventory/fulfillment balances are updated",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Quantities and statuses are updated correctly; Use LRU Cache for Shipment Allocation is reflected"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use LRU Cache for Shipment Allocation' workflow in Performance Management as per specification."
+  },
+  "[25D] Performance Management — Define the Minimum Number of Characters Required to Generate Additional Anytime Feedback Comments Using Generative AI": {
+    "tc_name": "[25D] Performance Management — Define the Minimum Number of Characters Required to Generate Additional Anytime Feedback Comments Using Generative AI",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "boundary",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Boundary values for Define the Minimum Number of Characters Required to Generate Additional Anytime Feedback Comments Using Generative AI are documented from Oracle 26B specification",
+      "A test record or environment is available for boundary testing"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Login successful; home page loads"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Navigator > Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Performance Management page opens"
+      },
+      {
+        "step_no": 3,
+        "action": "Open the record form to test boundary conditions for Define the Minimum Number of Characters Required to Generate Additional Anytime Feedback Comments Using Generative AI",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Record form is open"
+      },
+      {
+        "step_no": 4,
+        "action": "Test with MINIMUM boundary value (e.g., 0, 1, empty string at minimum length)",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "System either accepts the minimum value or shows an appropriate message"
+      },
+      {
+        "step_no": 5,
+        "action": "Test with MAXIMUM boundary value (e.g., 999999999, maximum character length)",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "System either accepts the maximum value or shows a limit-exceeded message"
+      },
+      {
+        "step_no": 6,
+        "action": "Test with a value exactly at the boundary limit",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "System handles the boundary value correctly per Oracle Fusion 26B specification"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Define the Minimum Number of Characters Required to Generate Additional Anytime Feedback Comments Using Generative AI behavior at each boundary point and document results",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All boundary conditions are handled correctly; no system errors or unexpected behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026",
+      "Boundary Type": "Min/Max",
+      "Test Note": "Test at exact boundary limits for Define the Minimum Number of Characters Required to Generate Additional Anytime Feedback Comments Using Generative AI"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Define the Minimum Number of Characters Required to Generate Additional Anytime Feedback Comments Using Generative AI' boundary condition in Performance Management as per specification."
+  },
+  "[25D] Performance Management — Enhancements In All-in-One Evaluations": {
+    "tc_name": "[25D] Performance Management — Enhancements In All-in-One Evaluations",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhancements In All-in-One Evaluations are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Performance Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhancements In All-in-One Evaluations settings as per 26B specifications",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Enhancements In All-in-One Evaluations configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhancements In All-in-One Evaluations details are saved correctly",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All entered data is displayed accurately; Enhancements In All-in-One Evaluations is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhancements In All-in-One Evaluations' workflow in Performance Management as per specification."
+  },
+  "[25D] Performance Management — Performance Document Rating Calculations Use Review Points Decimals Configured In Rating Models": {
+    "tc_name": "[25D] Performance Management — Performance Document Rating Calculations Use Review Points Decimals Configured In Rating Models",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Performance Document Rating Calculations Use Review Points Decimals Configured In Rating Models are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Performance Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Performance Document Rating Calculations Use Review Points Decimals Configured In Rating Models",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Performance Document Rating Calculations Use Review Points Decimals Configured In Rating Models information is complete and accurate",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All Performance Document Rating Calculations Use Review Points Decimals Configured In Rating Models data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Performance Document Rating Calculations Use Review Points Decimals Configured In Rating Models' workflow in Performance Management as per specification."
+  },
+  "[25D] Performance Management — Redwood: HR Read-Only Access to Feedback Templates Setup Page": {
+    "tc_name": "[25D] Performance Management — Redwood: HR Read-Only Access to Feedback Templates Setup Page",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: HR Read-Only Access to Feedback Templates Setup Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Performance Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: HR Read-Only Access to Feedback Templates Setup Page settings as per 26B specifications",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Redwood: HR Read-Only Access to Feedback Templates Setup Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: HR Read-Only Access to Feedback Templates Setup Page details are saved correctly",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: HR Read-Only Access to Feedback Templates Setup Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: HR Read-Only Access to Feedback Templates Setup Page' workflow in Performance Management as per specification."
+  },
+  "[26A] Performance Management — Redwood: Competency Check-In Notes As Contextual Feedback": {
+    "tc_name": "[26A] Performance Management — Redwood: Competency Check-In Notes As Contextual Feedback",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Competency Check-In Notes As Contextual Feedback are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Performance Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Competency Check-In Notes As Contextual Feedback settings as per 26B specifications",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Redwood: Competency Check-In Notes As Contextual Feedback configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Competency Check-In Notes As Contextual Feedback details are saved correctly",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Competency Check-In Notes As Contextual Feedback is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Competency Check-In Notes As Contextual Feedback' workflow in Performance Management as per specification."
+  },
+  "[26A] Performance Management — Redwood: Dynamic Skills In Performance Documents": {
+    "tc_name": "[26A] Performance Management — Redwood: Dynamic Skills In Performance Documents",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Dynamic Skills In Performance Documents are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Performance Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Dynamic Skills In Performance Documents settings as per 26B specifications",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Redwood: Dynamic Skills In Performance Documents configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Dynamic Skills In Performance Documents details are saved correctly",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Dynamic Skills In Performance Documents is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Dynamic Skills In Performance Documents' workflow in Performance Management as per specification."
+  },
+  "[26A] Performance Management — Redwood: Enhancements In Manage Participant Feedback": {
+    "tc_name": "[26A] Performance Management — Redwood: Enhancements In Manage Participant Feedback",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Enhancements In Manage Participant Feedback are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Performance Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Enhancements In Manage Participant Feedback settings as per 26B specifications",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Redwood: Enhancements In Manage Participant Feedback configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Enhancements In Manage Participant Feedback details are saved correctly",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Enhancements In Manage Participant Feedback is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Enhancements In Manage Participant Feedback' workflow in Performance Management as per specification."
+  },
+  "[26A] Performance Management — Redwood: Manager Performance Evaluation Assistant Agent": {
+    "tc_name": "[26A] Performance Management — Redwood: Manager Performance Evaluation Assistant Agent",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Manager Performance Evaluation Assistant Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Performance Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manager Performance Evaluation Assistant Agent settings as per 26B specifications",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Redwood: Manager Performance Evaluation Assistant Agent configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Manager Performance Evaluation Assistant Agent details are saved correctly",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manager Performance Evaluation Assistant Agent is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manager Performance Evaluation Assistant Agent' workflow in Performance Management as per specification."
+  },
+  "[26B] Performance Management — Enhancements In All-in-One Evaluations": {
+    "tc_name": "[26B] Performance Management — Enhancements In All-in-One Evaluations",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhancements In All-in-One Evaluations are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Performance Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhancements In All-in-One Evaluations settings as per 26B specifications",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Enhancements In All-in-One Evaluations configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhancements In All-in-One Evaluations details are saved correctly",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All entered data is displayed accurately; Enhancements In All-in-One Evaluations is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhancements In All-in-One Evaluations' workflow in Performance Management as per specification."
+  },
+  "[26B] Performance Management — Redwood: Additional Enhancements in Performance Documents": {
+    "tc_name": "[26B] Performance Management — Redwood: Additional Enhancements in Performance Documents",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Additional Enhancements in Performance Documents are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Performance Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Additional Enhancements in Performance Documents settings as per 26B specifications",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Redwood: Additional Enhancements in Performance Documents configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Additional Enhancements in Performance Documents details are saved correctly",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Additional Enhancements in Performance Documents is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Additional Enhancements in Performance Documents' workflow in Performance Management as per specification."
+  },
+  "[26B] Performance Management — Redwood: Display AI-Generated Feedback And Check-In Summaries in Performance Documents": {
+    "tc_name": "[26B] Performance Management — Redwood: Display AI-Generated Feedback And Check-In Summaries in Performance Documents",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Display AI-Generated Feedback And Check-In Summaries in Performance Documents are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Performance Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: Display AI-Generated Feedback And Check-In Summaries in Performance Documents",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: Display AI-Generated Feedback And Check-In Summaries in Performance Documents information is complete and accurate",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All Redwood: Display AI-Generated Feedback And Check-In Summaries in Performance Documents data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Display AI-Generated Feedback And Check-In Summaries in Performance Documents' workflow in Performance Management as per specification."
+  },
+  "[26B] Performance Management — Redwood: FSM Performance Management Setup Tasks Displayed in Redwood if Enabled": {
+    "tc_name": "[26B] Performance Management — Redwood: FSM Performance Management Setup Tasks Displayed in Redwood if Enabled",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: FSM Performance Management Setup Tasks Displayed in Redwood if Enabled are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Performance Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: FSM Performance Management Setup Tasks Displayed in Redwood if Enabled",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: FSM Performance Management Setup Tasks Displayed in Redwood if Enabled information is complete and accurate",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All Redwood: FSM Performance Management Setup Tasks Displayed in Redwood if Enabled data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: FSM Performance Management Setup Tasks Displayed in Redwood if Enabled' workflow in Performance Management as per specification."
+  },
+  "[26C] Performance Management — Conversion of Performance Document Evaluation Generative AI Assist Prompts to Workflow Agents": {
+    "tc_name": "[26C] Performance Management — Conversion of Performance Document Evaluation Generative AI Assist Prompts to Workflow Agents",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Conversion of Performance Document Evaluation Generative AI Assist Prompts to Workflow Agents are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Performance Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Conversion of Performance Document Evaluation Generative AI Assist Prompts to Workflow Agents",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Conversion of Performance Document Evaluation Generative AI Assist Prompts to Workflow Agents process/flow",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Conversion of Performance Document Evaluation Generative AI Assist Prompts to Workflow Agents process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Performance Management > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Conversion of Performance Document Evaluation Generative AI Assist Prompts to Workflow Agents output and downstream data",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Conversion of Performance Document Evaluation Generative AI Assist Prompts to Workflow Agents has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Conversion of Performance Document Evaluation Generative AI Assist Prompts to Workflow Agents' workflow in Performance Management as per specification."
+  },
+  "[26C] Performance Management — Enhancements in All-in-One Evaluations": {
+    "tc_name": "[26C] Performance Management — Enhancements in All-in-One Evaluations",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhancements in All-in-One Evaluations are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Performance Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhancements in All-in-One Evaluations settings as per 26B specifications",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Enhancements in All-in-One Evaluations configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhancements in All-in-One Evaluations details are saved correctly",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All entered data is displayed accurately; Enhancements in All-in-One Evaluations is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhancements in All-in-One Evaluations' workflow in Performance Management as per specification."
+  },
+  "[26C] Performance Management — Redwood: Evaluation Preparation Task in the Performance Document": {
+    "tc_name": "[26C] Performance Management — Redwood: Evaluation Preparation Task in the Performance Document",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Evaluation Preparation Task in the Performance Document are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Performance Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Evaluation Preparation Task in the Performance Document settings as per 26B specifications",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Redwood: Evaluation Preparation Task in the Performance Document configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Evaluation Preparation Task in the Performance Document details are saved correctly",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Evaluation Preparation Task in the Performance Document is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Evaluation Preparation Task in the Performance Document' workflow in Performance Management as per specification."
+  },
+  "[26C] Performance Management — Redwood: Hide Participant Types in Manage Participant Feedback Page": {
+    "tc_name": "[26C] Performance Management — Redwood: Hide Participant Types in Manage Participant Feedback Page",
+    "module": "Performance Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Hide Participant Types in Manage Participant Feedback Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Performance Management",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Performance Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Hide Participant Types in Manage Participant Feedback Page settings as per 26B specifications",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The Redwood: Hide Participant Types in Manage Participant Feedback Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Hide Participant Types in Manage Participant Feedback Page details are saved correctly",
+        "navigation": "Navigator > Performance Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Hide Participant Types in Manage Participant Feedback Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Hide Participant Types in Manage Participant Feedback Page' workflow in Performance Management as per specification."
+  }
+}

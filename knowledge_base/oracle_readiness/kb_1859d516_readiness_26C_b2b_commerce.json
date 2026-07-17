@@ -1,0 +1,56 @@
+{
+  "kb_id": "1859d516",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:46:54.968142+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "B2B Commerce",
+    "area": "sales",
+    "feature_count": 2,
+    "module_count": 1
+  },
+  "summary": "B2B Commerce 26C What's New: 2 features across 1 modules. 2 require opt-in/setup.",
+  "keywords": [
+    "B2B Commerce",
+    "CX",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Self-Service"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Self-Service",
+      "module": "Self-Service",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Self-Service.",
+      "affected_features": [
+        "Add new subscription products to an existing subscription with end date alignment",
+        "Merge multiple subscriptions"
+      ],
+      "key_changes": [
+        "Add new subscription products to an existing subscription with end date alignment",
+        "Merge multiple subscriptions"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Self-Service"
+  ],
+  "recommended_actions": [
+    "Review Self-Service changes and run regression tests."
+  ],
+  "executive_summary": "Oracle B2B Commerce 26C delivers 2 new features and enhancements across 1 functional areas. Features requiring opt-in or setup: 2.",
+  "ai_capabilities": []
+}

@@ -1,0 +1,192 @@
+{
+  "kb_id": "9be1f71a-d24a-44a5-8c53-af28454bb9a1",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:29:33.893067+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:29:33.893111+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Record to Report",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Record to Report \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Record to Report \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "accounting",
+    "auto",
+    "close",
+    "consolidation",
+    "control",
+    "financial",
+    "l3_gap_closure",
+    "record to report",
+    "reporting"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Record to Report \u2014 Coverage Gap Closure",
+    "module": "Record to Report",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Financial Control > Close Accounting Period > Revalue Account Balances"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Financial Control > Close Accounting Period > Translate Multiple Currency Balances"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Financial Control > Close Accounting Period > Reconcile Accounts"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Financial Control > Close Accounting Period > Close Ledgers"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Financial Consolidation and Reporting > Financial Close Orchestration > Prepare Close Tasks"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Financial Consolidation and Reporting > Financial Close Orchestration > Monitor Close Process"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Financial Consolidation and Reporting > Financial Close Orchestration > End\u00a0Close Process"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Financial Consolidation and Reporting > Consolidate Financial Information > Pre-Consolidation Close Preparations"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Financial Consolidation and Reporting > Consolidate Financial Information > Manage Financial Data Collection"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Financial Consolidation and Reporting > Consolidate Financial Information > Manage Eliminations"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Financial Data Collection for Consolidation",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Fusion Cloud role 'Consolidation Manager'",
+        "Legal entities and fiscal periods are defined in General Ledger",
+        "Consolidation rule set is activated and assigned to the legal entities"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid Consolidation Manager credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Login Form (Username, Password, Sign In button)",
+          "test_data": "Username: consolidation_mgr; Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Financial Data Collections page",
+          "navigation_path": "Navigator > Financial Consolidation and Reporting > Consolidations > Manage Financial Data Collections",
+          "ui_element": "Navigator search and menu items",
+          "test_data": "",
+          "expected_result": "Manage Financial Data Collections landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new data collection",
+          "navigation_path": "Navigator > Financial Consolidation and Reporting > Consolidations > Manage Financial Data Collections",
+          "ui_element": "\"Create\" primary button",
+          "test_data": "",
+          "expected_result": "Create Financial Data Collection dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter header information for the data collection",
+          "navigation_path": "Create Financial Data Collection dialog",
+          "ui_element": "Fields: Data Collection Name, Legal Entity, Reporting Period, Consolidation Rule Set, Data Collection Type",
+          "test_data": "Data Collection Name: Q2_2024_Consolidation; Legal Entity: US_Parent_Corp; Reporting Period: FY2024 Q2; Consolidation Rule Set: Standard_Rules; Data Collection Type: Actuals",
+          "expected_result": "All mandatory fields accept the input and no validation errors appear"
+        },
+        {
+          "step_no": 5,
+          "action": "Add source entities to the collection",
+          "navigation_path": "Create Financial Data Collection dialog > Lines tab",
+          "ui_element": "\"Add Line\" button and line fields (Source Legal Entity, Target Legal Entity, Fiscal Period)",
+          "test_data": "Line 1 \u2013 Source Legal Entity: US_Sub_1; Target Legal Entity: US_Parent_Corp; Fiscal Period: FY2024 Q2",
+          "expected_result": "Line is added to the grid and displays the entered values"
+        },
+        {
+          "step_no": 6,
+          "action": "Save the data collection",
+          "navigation_path": "Create Financial Data Collection dialog",
+          "ui_element": "\"Save\" primary button",
+          "test_data": "",
+          "expected_result": "A confirmation toast appears stating 'Financial Data Collection saved successfully' and the dialog closes"
+        },
+        {
+          "step_no": 7,
+          "action": "Select the newly created data collection from the list and click 'Submit'",
+          "navigation_path": "Navigator > Financial Consolidation and Reporting > Consolidations > Manage Financial Data Collections",
+          "ui_element": "List row for Q2_2024_Consolidation and \"Submit\" action button in the Action column",
+          "test_data": "",
+          "expected_result": "Status of the collection changes to 'Submitted' and a toast confirms 'Financial Data Collection submitted for processing'"
+        },
+        {
+          "step_no": 8,
+          "action": "Refresh the page and verify the collection status",
+          "navigation_path": "Navigator > Financial Consolidation and Reporting > Consolidations > Manage Financial Data Collections",
+          "ui_element": "Status column for the selected collection",
+          "test_data": "",
+          "expected_result": "Status shows 'Submitted'"
+        },
+        {
+          "step_no": 9,
+          "action": "Run the submitted data collection by clicking the 'Run' button",
+          "navigation_path": "Navigator > Financial Consolidation and Reporting > Consolidations > Manage Financial Data Collections",
+          "ui_element": "\"Run\" action button located in the Action column for the submitted collection",
+          "test_data": "",
+          "expected_result": "A processing dialog appears and after processing a toast states 'Financial Data Collection completed successfully'"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify final status is 'Completed' and that the collection appears in the Consolidation run",
+          "navigation_path": "Navigator > Financial Consolidation and Reporting > Consolidations > Manage Financial Data Collections",
+          "ui_element": "Status column and Consolidation Run view",
+          "test_data": "",
+          "expected_result": "Status column shows 'Completed' and the collection is listed as available for the next consolidation run"
+        }
+      ],
+      "expected_final_outcome": "Financial data collection is created, submitted, processed, and marked as Completed, making the data ready for consolidation without errors",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Financial Consolidation and Reporting > Consolidate Financial Information > Manage Financial Data Collection",
+      "taxonomy_l3": [
+        "Record to Report > Financial Consolidation and Reporting > Consolidate Financial Information > Manage Financial Data Collection"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

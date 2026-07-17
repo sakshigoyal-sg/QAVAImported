@@ -1,0 +1,237 @@
+{
+  "kb_id": "715360e9-8d88-4483-9d74-7042912220d4",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:24:39.430967+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:24:39.430995+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Plan to Produce",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Plan to Produce \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "chain",
+    "l3_gap_closure",
+    "manage",
+    "plan to produce",
+    "planning",
+    "supply"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure",
+    "module": "Plan to Produce",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Supply Chain Planning > Manage Demand Planning > Manage Demand Plans"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Supply Chain Planning > Manage Demand Planning > Analyze Demand Plan"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Supply Chain Planning > Manage Demand Planning > Simulate Demand Plan Changes"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Supply Chain Planning > Manage Supply Planning > Manage Supply Plans"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Supply Chain Planning > Manage Supply Planning > Simulate Supply Plan Changes"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Supply Chain Planning > Manage Supply Planning > Analyze Supply Plan"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Supply Chain Planning > Manage Supply Planning > Implement Planning Recommendations"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Simulate Integrated Demand and Supply Plan Changes"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Verify Supply Planning Input for an Item",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Supply Chain Planning role and is logged into Oracle Fusion Cloud",
+        "Default Planning Calendar is active",
+        "Item ABC123 and location WH01 are set up in the inventory module",
+        "Organization US Manufacturing is defined"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username=planner_user, password=Password123",
+          "expected_result": "Home page loads and user is authenticated"
+        },
+        {
+          "step_no": 2,
+          "action": "Select the Manage Supply Planning Inputs work area",
+          "navigation_path": "Navigator > Supply Chain Planning > Supply Planning > Manage Supply Planning Inputs",
+          "ui_element": "Menu item \"Manage Supply Planning Inputs\"",
+          "test_data": "",
+          "expected_result": "Manage Supply Planning Inputs page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button",
+          "navigation_path": "Navigator > Supply Chain Planning > Supply Planning > Manage Supply Planning Inputs",
+          "ui_element": "Create button (plus icon) on the toolbar",
+          "test_data": "",
+          "expected_result": "Create Supply Planning Input dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required input details",
+          "navigation_path": "Create Supply Planning Input dialog",
+          "ui_element": "Planning Calendar dropdown, Supply Planning Horizon field, Item field, Organization field, Location field, Quantity field, Effective Date picker",
+          "test_data": "Planning Calendar=Default Planning Calendar; Horizon=6 months; Item=ABC123; Organization=US Manufacturing; Location=WH01; Quantity=100; Effective Date=2026-08-01",
+          "expected_result": "All fields accept the data and no validation errors are shown"
+        },
+        {
+          "step_no": 5,
+          "action": "Click Save and Close",
+          "navigation_path": "Create Supply Planning Input dialog",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Supply planning input is saved, dialog closes, and a success message is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created input to verify its presence",
+          "navigation_path": "Navigator > Supply Chain Planning > Supply Planning > Manage Supply Planning Inputs",
+          "ui_element": "Supply Planning Inputs grid, Search bar",
+          "test_data": "Item=ABC123; Effective Date=2026-08-01",
+          "expected_result": "The newly created input appears in the grid with correct details"
+        }
+      ],
+      "expected_final_outcome": "Supply planning input is successfully created and visible in the Manage Supply Planning Inputs work area, ready for subsequent planning runs.",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Analyze Collaboration Information - Verify Display of Collaboration Summary",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Supply Chain Planner' role assigned",
+        "At least one active Planning Collaboration (e.g., \"Q3-2024 Forecast Collaboration\") exists with known forecast data",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: planner_user, password: ********",
+          "expected_result": "Successful login and landing on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Analyze Collaboration Information page",
+          "navigation_path": "Navigator > Planning > Supply Chain Planning > Manage Planning Collaboration > Analyze Collaboration Information",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Analyze Collaboration Information' page is displayed with the Collaboration list grid"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific collaboration using the Search box",
+          "navigation_path": "Navigator > Planning > Supply Chain Planning > Manage Planning Collaboration > Analyze Collaboration Information",
+          "ui_element": "Search box on Collaboration list",
+          "test_data": "Collaboration Name = Q3-2024 Forecast Collaboration",
+          "expected_result": "The grid shows a single row matching the specified collaboration"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the collaboration row and click the 'Analyze' button",
+          "navigation_path": "Navigator > Planning > Supply Chain Planning > Manage Planning Collaboration > Analyze Collaboration Information",
+          "ui_element": "Collaboration grid row, Analyze button",
+          "test_data": "",
+          "expected_result": "The 'Collaboration Summary' tab opens showing summary charts and key metrics for the selected collaboration"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify that the summary details (e.g., Total Forecast Quantity, Variance %, Last Updated) match the expected data",
+          "navigation_path": "Navigator > Planning > Supply Chain Planning > Manage Planning Collaboration > Analyze Collaboration Information > Collaboration Summary",
+          "ui_element": "Summary fields: Total Forecast Quantity, Variance %, Last Updated",
+          "test_data": "Expected Total Forecast Quantity = 1,250,000 units; Expected Variance % \u2264 5%; Expected Last Updated = 2024-07-10",
+          "expected_result": "All displayed values match the expected data within tolerance"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Export' icon to download the collaboration analysis as an Excel file",
+          "navigation_path": "Navigator > Planning > Supply Chain Planning > Manage Planning Collaboration > Analyze Collaboration Information > Collaboration Summary",
+          "ui_element": "Export (Excel) icon",
+          "test_data": "",
+          "expected_result": "An Excel file named 'Collaboration_Summary_Q3-2024_Forecast_Collaboration.xlsx' is downloaded"
+        },
+        {
+          "step_no": 7,
+          "action": "Open the downloaded Excel file and verify that the sheet contains the same summary data displayed in the UI",
+          "navigation_path": "Local file system",
+          "ui_element": "Excel workbook, Summary sheet",
+          "test_data": "",
+          "expected_result": "Excel sheet shows Total Forecast Quantity, Variance %, and Last Updated values identical to those shown in the UI"
+        }
+      ],
+      "expected_final_outcome": "User can successfully analyze a planning collaboration, view accurate summary information, and export the data, confirming that the Analyze Collaboration Information process functions correctly",
+      "tc_id": "GAP-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "l2_process": "Supply Chain Planning > Manage Planning Collaboration > Analyze Collaboration Information",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Analyze Collaboration Information"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

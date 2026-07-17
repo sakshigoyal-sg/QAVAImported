@@ -1,0 +1,192 @@
+{
+  "kb_id": "d76a81c0-0479-4e12-93d6-9ec8c9b83ce3",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:36:30.452265+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:36:30.452295+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Acquire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Acquire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Acquire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "acquire to retire",
+    "asset",
+    "auto",
+    "l3_gap_closure",
+    "lifecycle",
+    "maintain",
+    "management",
+    "prepare",
+    "utilize"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Acquire to Retire \u2014 Coverage Gap Closure",
+    "module": "Acquire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Asset Lifecycle Management > Prepare and Deploy Assets > Test and Accept Asset"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Asset Lifecycle Management > Prepare and Deploy Assets > Determine Maintenance Requirements"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Asset Lifecycle Management > Prepare and Deploy Assets > Manage Asset Deployment"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Asset Lifecycle Management > Utilize Assets > Manage Asset Records"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Asset Lifecycle Management > Utilize Assets > Depreciate Assets"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Asset Lifecycle Management > Utilize Assets > Impair Assets"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Asset Lifecycle Management > Utilize Assets > Revalue Assets"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Asset Lifecycle Management > Utilize Assets > Manage IT Assets"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Asset Lifecycle Management > Maintain Assets > Forecast Maintenance Requirements"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Revalue Asset - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged into Oracle Fusion Cloud with Role: Asset Management and Revaluation permissions",
+        "Asset record exists in Fixed Assets with status 'In Use' and original cost of $10,000",
+        "Revaluation accounting period is open"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test.user, Password: ********",
+          "expected_result": "User successfully logged in and lands on Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select Revalue Assets",
+          "navigation_path": "Navigator > Fixed Assets > Assets > Revalue Assets",
+          "ui_element": "Navigator menu, Revalue Assets link",
+          "test_data": "N/A",
+          "expected_result": "Revalue Assets landing page displayed with search panel"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the asset to revalue",
+          "navigation_path": "Revalue Assets > Search",
+          "ui_element": "Asset Number field, Search button",
+          "test_data": "Asset Number: 100001",
+          "expected_result": "Asset record appears in the result list"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the asset and open Revaluation form",
+          "navigation_path": "Search Results > Asset Row > Actions > Revalue",
+          "ui_element": "Actions dropdown, Revalue option",
+          "test_data": "N/A",
+          "expected_result": "Revaluation entry form opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter revaluation details",
+          "navigation_path": "Revalue Asset Form",
+          "ui_element": "Revaluation Date field, New Fair Value field, Reason field",
+          "test_data": "Revaluation Date: 2026-07-31, New Fair Value: 12000, Reason: Market price increase",
+          "expected_result": "Fields accept data and display entered values"
+        },
+        {
+          "step_no": 6,
+          "action": "Click Calculate Adjustments",
+          "navigation_path": "Revalue Asset Form",
+          "ui_element": "Calculate Adjustments button",
+          "test_data": "N/A",
+          "expected_result": "System calculates depreciation adjustment and displays Proposed Journal Lines"
+        },
+        {
+          "step_no": 7,
+          "action": "Review and confirm journal lines",
+          "navigation_path": "Revalue Asset Form > Journal Preview",
+          "ui_element": "Journal Lines grid",
+          "test_data": "N/A",
+          "expected_result": "Journal lines show Debit $2,000 to Asset Account and Credit $2,000 to Revaluation Reserve"
+        },
+        {
+          "step_no": 8,
+          "action": "Submit the revaluation",
+          "navigation_path": "Revalue Asset Form",
+          "ui_element": "Submit button",
+          "test_data": "N/A",
+          "expected_result": "Revaluation is processed, confirmation toast 'Revaluation submitted successfully' appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify updated asset book value",
+          "navigation_path": "Navigator > Fixed Assets > Assets > Manage Assets > Asset 100001",
+          "ui_element": "Asset Detail page, Book Value field",
+          "test_data": "N/A",
+          "expected_result": "Book Value shows $12,000"
+        },
+        {
+          "step_no": 10,
+          "action": "Validate journal entry in General Ledger",
+          "navigation_path": "Navigator > General Ledger > Journals > Search",
+          "ui_element": "Journal Number field, Search button",
+          "test_data": "Journal Number from confirmation toast",
+          "expected_result": "Journal entry exists with correct debit and credit amounts"
+        }
+      ],
+      "expected_final_outcome": "Asset is successfully revalued to the new fair value, book value updated, and corresponding journal entry posted correctly",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Asset Lifecycle Management > Utilize Assets > Revalue Assets",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Revalue Assets"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

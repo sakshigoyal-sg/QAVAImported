@@ -1,0 +1,18 @@
+{
+  "id": "fdd_section12_procurement_after",
+  "type": "fdd_section_grounding",
+  "provider": "knowledge_service",
+  "model": "catalog-lookup",
+  "tokens": 0,
+  "reference": "FDD Section 12 (Reporting) fallback note for a module with no verified role/report catalog entry.",
+  "hypothesis": "No verified standard-report catalog entry for module 'Procurement' yet \u2014 see data/fdd_role_report_catalog.json to add one from a verified source. Related Oracle documentation found for this module (NOT verified as this module's canonical role/report catalog \u2014 for reviewer reference only): https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/implement-procurement.html; https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/user-and-role-synchronization-explained.html; https://docs.oracle.com/en/cloud/saas/financials/26b/facsf/other-financials-security-considerations.html",
+  "output_dict": {
+    "catalog_matched": false,
+    "note": "No verified standard-report catalog entry for module 'Procurement' yet \u2014 see data/fdd_role_report_catalog.json to add one from a verified source. Related Oracle documentation found for this module (NOT verified as this module's canonical role/report catalog \u2014 for reviewer reference only): https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/implement-procurement.html; https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/user-and-role-synchronization-explained.html; https://docs.oracle.com/en/cloud/saas/financials/26b/facsf/other-financials-security-considerations.html",
+    "reference_urls_count": 5
+  },
+  "meta": {
+    "phase": "phase3-after",
+    "module": "Procurement"
+  }
+}

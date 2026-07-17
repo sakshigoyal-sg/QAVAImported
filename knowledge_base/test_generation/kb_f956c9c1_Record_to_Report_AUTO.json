@@ -1,0 +1,961 @@
+{
+  "kb_id": "f956c9c1-66ad-4c34-908b-3fdf3eae7bc6",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:04:33.511324+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:04:33.511363+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Record to Report",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Record to Report \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Record to Report \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "accounting",
+    "auto",
+    "budgets",
+    "control",
+    "financial",
+    "l3_gap_closure",
+    "maintain",
+    "manage",
+    "record to report",
+    "revenue"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Record to Report \u2014 Coverage Gap Closure",
+    "module": "Record to Report",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Financial Control > Manage Revenue > Receive Revenue and Adjustment Information"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Financial Control > Manage Revenue > Process Revenue and Adjustments"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Financial Control > Manage Revenue > Record Accounting for Revenue Transactions"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Financial Control > Manage Revenue > Manage Revenue Compliance"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Financial Control > Manage Revenue > Manage Customer Revenue Lifecycle"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Financial Control > Maintain Accounting Master Data > Maintain Legal Entity Data"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Financial Control > Maintain Accounting Master Data > Maintain Cost Organization Data"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Financial Control > Manage Budgets > Define Budget Components"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Receive Revenue and Adjustment Information - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with role 'Revenue Manager' and has access to Financials > Receivables",
+        "Revenue Source record (e.g., 'Online Sales') is active",
+        "Customer record exists (e.g., Customer ID 100001)",
+        "Fiscal period is open for posting"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: revenue_user; Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Receive Revenue and Adjustment Information page",
+          "navigation_path": "Navigator > Financials > Receivables > Manage Revenue > Receive Revenue and Adjustment Information",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Receive Revenue and Adjustment Information' landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new revenue receipt",
+          "navigation_path": "Navigator > Financials > Receivables > Manage Revenue > Receive Revenue and Adjustment Information",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "The 'Create Revenue Receipt' page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required header information",
+          "navigation_path": "Create Revenue Receipt Page",
+          "ui_element": "Revenue Source dropdown, Transaction Date field, Currency field",
+          "test_data": "Revenue Source: Online Sales; Transaction Date: 2026-07-10; Currency: USD",
+          "expected_result": "Header fields accept the input and display the selected values"
+        },
+        {
+          "step_no": 5,
+          "action": "Add a revenue line",
+          "navigation_path": "Create Revenue Receipt Page > Revenue Lines section",
+          "ui_element": "Add Line button, Customer field, Amount field, Description field",
+          "test_data": "Customer: 100001; Amount: 5000.00; Description: 'July sales revenue'",
+          "expected_result": "Revenue line appears in the grid with the entered values"
+        },
+        {
+          "step_no": 6,
+          "action": "Add an adjustment line (negative adjustment)",
+          "navigation_path": "Create Revenue Receipt Page > Revenue Adjustments section",
+          "ui_element": "Add Adjustment button, Adjustment Type dropdown, Amount field, Reason field",
+          "test_data": "Adjustment Type: Discount; Amount: -250.00; Reason: 'Early payment discount'",
+          "expected_result": "Adjustment line appears in the grid with the entered values"
+        },
+        {
+          "step_no": 7,
+          "action": "Validate the receipt total",
+          "navigation_path": "Create Revenue Receipt Page",
+          "ui_element": "Total Amount field (read\u2011only)",
+          "test_data": "",
+          "expected_result": "Total Amount shows 4750.00 (5000.00 - 250.00)"
+        },
+        {
+          "step_no": 8,
+          "action": "Click the 'Submit' button to post the revenue receipt",
+          "navigation_path": "Create Revenue Receipt Page",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears; after confirming, the status changes to 'Posted'"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the receipt appears in the receipt list with correct status",
+          "navigation_path": "Navigator > Financials > Receivables > Manage Revenue > Receive Revenue and Adjustment Information",
+          "ui_element": "Receipt List grid",
+          "test_data": "",
+          "expected_result": "The newly created receipt is listed with Status = 'Posted', Total = 4750.00"
+        },
+        {
+          "step_no": 10,
+          "action": "Run the 'Revenue Journal' report for the transaction date",
+          "navigation_path": "Navigator > Financials > General Ledger > Reports and Analytics > Revenue Journal",
+          "ui_element": "Run Report button, Date filter field",
+          "test_data": "Date: 2026-07-10",
+          "expected_result": "Report shows a debit of 5,000.00 to Revenue and a credit of 250.00 to Revenue Adjustments, netting to 4,750.00"
+        }
+      ],
+      "expected_final_outcome": "Revenue receipt with adjustment is successfully created, posted, and reflected correctly in the revenue journal, confirming end\u2011to\u2011end functionality of 'Receive Revenue and Adjustment Information'",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Financial Control > Manage Revenue > Receive Revenue and Adjustment Information",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Revenue > Receive Revenue and Adjustment Information"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Process Revenue and Adjustments - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the 'Revenue Manager' role and has access to Financial Control functions",
+        "Revenue schedule for Customer XYZ with open revenue lines exists",
+        "Fiscal period is open for posting",
+        "All required master data (Customer, Product, Revenue Templates) is already maintained"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username & Password fields, Sign In button",
+          "test_data": "Username: revenue_mgr, Password: ******",
+          "expected_result": "User is authenticated and lands on the Home page with Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Process Revenue and Adjustments task",
+          "navigation_path": "Navigator > Financial Control > Manage Revenue > Process Revenue and Adjustments",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Process Revenue and Adjustments' landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Create' to start a new revenue processing batch",
+          "navigation_path": "Process Revenue and Adjustments > Create",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "A new 'Process Revenue' page opens with blank entry fields"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the revenue schedule to process",
+          "navigation_path": "Process Revenue page > Revenue Schedule Lookup",
+          "ui_element": "Revenue Schedule field (lookup icon)",
+          "test_data": "Revenue Schedule ID: RS-100045",
+          "expected_result": "The chosen revenue schedule is displayed with its open revenue lines"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter revenue amount for the selected line",
+          "navigation_path": "Process Revenue page > Revenue Line Details",
+          "ui_element": "Revenue Amount field",
+          "test_data": "Revenue Amount: 15000.00",
+          "expected_result": "Revenue amount is accepted and displayed in the line"
+        },
+        {
+          "step_no": 6,
+          "action": "Add a revenue adjustment for the same line",
+          "navigation_path": "Process Revenue page > Adjustments Tab > Add Adjustment",
+          "ui_element": "Add button, Adjustment Type dropdown, Adjustment Reason field, Adjustment Amount field",
+          "test_data": "Adjustment Type: Credit, Reason: Promotional Discount, Amount: -2000.00",
+          "expected_result": "Adjustment record appears under the line with the negative amount"
+        },
+        {
+          "step_no": 7,
+          "action": "Validate the total net revenue after adjustment",
+          "navigation_path": "Process Revenue page > Summary Section",
+          "ui_element": "Net Revenue field (read\u2011only)",
+          "test_data": "",
+          "expected_result": "Net Revenue shows 13000.00 (15000.00 \u2013 2000.00)"
+        },
+        {
+          "step_no": 8,
+          "action": "Save the revenue processing batch",
+          "navigation_path": "Process Revenue page > Save",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "A confirmation message 'Revenue processing batch saved successfully' appears and the batch receives a generated Batch ID"
+        },
+        {
+          "step_no": 9,
+          "action": "Submit the batch for posting",
+          "navigation_path": "Process Revenue page > Submit",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Batch status changes to 'Submitted', and a background job creates the appropriate journal entries"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify that accounting entries were generated",
+          "navigation_path": "Navigator > Financial Control > Journals > Manage Journals",
+          "ui_element": "Search bar, Journal ID column",
+          "test_data": "Journal ID: automatically linked to the Batch ID from step 8",
+          "expected_result": "Journal with debit and credit lines matching the net revenue (13000.00) is displayed and its status is 'Posted'"
+        }
+      ],
+      "expected_final_outcome": "Revenue is processed and the adjustment is applied successfully, resulting in correct net revenue and posted accounting entries in the journal",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Financial Control > Manage Revenue > Process Revenue and Adjustments",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Revenue > Process Revenue and Adjustments"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Record Accounting for Revenue Transaction - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Revenue Accountant role and access to Manage Revenue functions",
+        "Revenue transaction REV12345 exists with status 'Ready to Account'",
+        "Accounting period July 2024 is open",
+        "All prerequisite revenue schedules are approved"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: rev_user; Password: ********",
+          "expected_result": "User successfully logs in and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Record Accounting for Revenue Transactions",
+          "navigation_path": "Navigator > Financial Management > Manage Revenue > Record Accounting for Revenue Transactions",
+          "ui_element": "Navigator menu items",
+          "test_data": "N/A",
+          "expected_result": "Revenue Transactions page opens showing list of pending revenue transactions"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific revenue transaction",
+          "navigation_path": "Navigator > Financial Management > Manage Revenue > Record Accounting for Revenue Transactions",
+          "ui_element": "Search field, Filter dropdown",
+          "test_data": "Transaction ID: REV12345",
+          "expected_result": "Transaction REV12345 appears in the results with status 'Ready to Account'"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the transaction",
+          "navigation_path": "Navigator > Financial Management > Manage Revenue > Record Accounting for Revenue Transactions",
+          "ui_element": "Checkbox beside transaction row",
+          "test_data": "Select checkbox",
+          "expected_result": "Transaction row is highlighted/selected"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Record Accounting' button",
+          "navigation_path": "Navigator > Financial Management > Manage Revenue > Record Accounting for Revenue Transactions",
+          "ui_element": "Record Accounting button (Action bar)",
+          "test_data": "N/A",
+          "expected_result": "Accounting entry form opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter accounting details",
+          "navigation_path": "Navigator > Financial Management > Manage Revenue > Record Accounting for Revenue Transactions > Accounting Entry",
+          "ui_element": "Accounting Date field, Accounting Period dropdown, Debit Account field, Credit Account field, Amount field",
+          "test_data": "Accounting Date: 2024-07-01; Period: July 2024; Debit Account: Revenue (4000); Credit Account: Accounts Receivable (1200); Amount: 10000",
+          "expected_result": "All fields accept input and display entered values without validation errors"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Validate' button",
+          "navigation_path": "Navigator > Financial Management > Manage Revenue > Record Accounting for Revenue Transactions > Accounting Entry",
+          "ui_element": "Validate button",
+          "test_data": "N/A",
+          "expected_result": "System validates the entries and shows a 'Validation successful' message"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Post' button",
+          "navigation_path": "Navigator > Financial Management > Manage Revenue > Record Accounting for Revenue Transactions > Accounting Entry",
+          "ui_element": "Post button",
+          "test_data": "N/A",
+          "expected_result": "Transaction is posted, journal entries are generated, status of transaction changes to 'Accounted'"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the generated journal entry in General Ledger",
+          "navigation_path": "Navigator > General Ledger > Journals > Journal Entries",
+          "ui_element": "Search field, Filter panel",
+          "test_data": "Journal ID: auto-generated; Filter by Transaction ID: REV12345",
+          "expected_result": "Journal entry appears with correct debit (Revenue 4000) and credit (Accounts Receivable 1200) amounts matching the entered data"
+        }
+      ],
+      "expected_final_outcome": "Revenue transaction REV12345 is successfully accounted, corresponding journal entries are posted to General Ledger, and the transaction status is updated to 'Accounted'",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Financial Control > Manage Revenue > Record Accounting for Revenue Transactions",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Revenue > Record Accounting for Revenue Transactions"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Validate Revenue Compliance for a New Revenue Transaction",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Revenue Analyst role assigned",
+        "Revenue transaction REV-2023-00123 exists in the system with status 'Pending'",
+        "All required master data (Revenue Schedule, Revenue Account) is set up"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: revenue_user; Password: Password123!",
+          "expected_result": "User is authenticated and the Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Revenue Compliance work area",
+          "navigation_path": "Navigator > Financials > Revenue Management > Manage Revenue Compliance",
+          "ui_element": "Work Area link for Manage Revenue Compliance",
+          "test_data": "",
+          "expected_result": "Manage Revenue Compliance landing page loads showing the list of revenue transactions"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific revenue transaction",
+          "navigation_path": "Navigator > Financials > Revenue Management > Manage Revenue Compliance > Search",
+          "ui_element": "Search field, Transaction ID input, Search button",
+          "test_data": "Transaction ID: REV-2023-00123",
+          "expected_result": "The transaction REV-2023-00123 appears in the search results grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the transaction details",
+          "navigation_path": "Navigator > Financials > Revenue Management > Manage Revenue Compliance > Transaction Details",
+          "ui_element": "Transaction ID hyperlink, Details tab",
+          "test_data": "",
+          "expected_result": "Transaction Details page opens displaying revenue amount, recognition schedule, and compliance status 'Pending'"
+        },
+        {
+          "step_no": 5,
+          "action": "Run compliance validation",
+          "navigation_path": "Navigator > Financials > Revenue Management > Manage Revenue Compliance > Transaction Details > Compliance Validation",
+          "ui_element": "Validate Compliance button, Confirmation dialog",
+          "test_data": "",
+          "expected_result": "System executes compliance checks and shows a success message 'Compliance validated successfully'"
+        },
+        {
+          "step_no": 6,
+          "action": "Approve the compliance result",
+          "navigation_path": "Navigator > Financials > Revenue Management > Manage Revenue Compliance > Transaction Details > Approve",
+          "ui_element": "Approve button, Approve Confirmation dialog",
+          "test_data": "Approver comments: All checks passed.",
+          "expected_result": "Transaction status changes to 'Compliant' and an audit record for the approval is created"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify audit trail for the transaction",
+          "navigation_path": "Navigator > Financials > Revenue Management > Manage Revenue Compliance > Transaction Details > Audit",
+          "ui_element": "Audit History tab",
+          "test_data": "",
+          "expected_result": "Audit history shows entries for validation and approval with correct user IDs and timestamps"
+        }
+      ],
+      "expected_final_outcome": "Revenue transaction REV-2023-00123 is validated, approved as compliant, and recorded in the audit history with appropriate status and timestamps",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Financial Control > Manage Revenue > Manage Revenue Compliance",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Revenue > Manage Revenue Compliance"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create, Approve and Post Customer Revenue Record",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Security Role: Revenue Manager and Revenue Approver",
+        "Customer (Customer Number: CUST001) and associated Contract (Contract Number: CNT12345) are active in the system",
+        "Oracle Fusion Cloud environment is accessible and test data for revenue amounts is prepared"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: revenue_manager, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Customer Revenue page",
+          "navigation_path": "Navigator > Revenue Management > Manage Revenue > Manage Customer Revenue",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Customer Revenue list page is displayed with search and action toolbar"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new revenue record",
+          "navigation_path": "Navigator > Revenue Management > Manage Revenue > Manage Customer Revenue",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "The 'Create Customer Revenue' entry page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required revenue information and save the draft",
+          "navigation_path": "Navigator > Revenue Management > Manage Revenue > Create Customer Revenue",
+          "ui_element": "Customer field, Contract field, Revenue Start Date, Revenue End Date, Revenue Amount, Revenue Type dropdown, Save button",
+          "test_data": "Customer: CUST001, Contract: CNT12345, Start Date: 01-Jul-2026, End Date: 31-Dec-2026, Amount: 15000, Revenue Type: Subscription",
+          "expected_result": "Revenue draft is saved and appears in the Manage Customer Revenue list with status 'Draft'"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit the draft revenue record for review",
+          "navigation_path": "Navigator > Revenue Management > Manage Revenue > Manage Customer Revenue",
+          "ui_element": "Select the newly created draft row, then click \"Submit for Review\" button",
+          "test_data": "",
+          "expected_result": "The record status changes to 'Pending Review' and a system notification confirms submission"
+        },
+        {
+          "step_no": 6,
+          "action": "Log out and log in as Revenue Approver, then approve the pending revenue record",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: revenue_approver, Password: ********",
+          "expected_result": "Approver lands on Home page"
+        },
+        {
+          "step_no": 7,
+          "action": "Navigate to Manage Customer Revenue, locate the pending record, and click 'Approve'",
+          "navigation_path": "Navigator > Revenue Management > Manage Revenue > Manage Customer Revenue",
+          "ui_element": "Search box (enter \"CUST001\"), select the row with status 'Pending Review', \"Approve\" button",
+          "test_data": "",
+          "expected_result": "Record status changes to 'Approved' and an approval confirmation message is displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "Post the approved revenue to the ledger",
+          "navigation_path": "Navigator > Revenue Management > Manage Revenue > Manage Customer Revenue",
+          "ui_element": "Select the approved row, click \"Post Revenue\" button, confirm in the dialog",
+          "test_data": "",
+          "expected_result": "Record status updates to 'Posted', posting date is populated, and General Ledger entries are created"
+        }
+      ],
+      "expected_final_outcome": "Customer revenue record is successfully created, approved, and posted, with correct status transitions and corresponding GL entries generated",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Financial Control > Manage Revenue > Manage Customer Revenue Lifecycle",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Revenue > Manage Customer Revenue Lifecycle"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Verify New Business Unit",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged into Oracle Fusion Cloud with Financial Administrator role",
+        "Legal Entity 'US_Entity' already defined in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter username and password and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Login fields and Sign In button",
+          "test_data": "Username: qa_user, Password: ********",
+          "expected_result": "User is authenticated and lands on Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select Manage Business Units",
+          "navigation_path": "Navigator > General Ledger > Business Units > Manage Business Units",
+          "ui_element": "Manage Business Units link",
+          "test_data": "",
+          "expected_result": "Manage Business Units page is displayed with list of existing units"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to start a new Business Unit",
+          "navigation_path": "Navigator > General Ledger > Business Units > Manage Business Units",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "Create Business Unit page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Populate required fields and save",
+          "navigation_path": "Navigator > General Ledger > Business Units > Manage Business Units > Create Business Unit",
+          "ui_element": "Business Unit Name field, Business Unit Code field, Legal Entity lookup, Primary Currency dropdown, Save and Close button",
+          "test_data": "Business Unit Name: QA_Business_Unit, Business Unit Code: QA_BU_001, Legal Entity: US_Entity, Primary Currency: USD",
+          "expected_result": "Success message 'Business Unit saved successfully' appears and user returns to list page"
+        },
+        {
+          "step_no": 5,
+          "action": "Search for the newly created Business Unit and verify its details",
+          "navigation_path": "Navigator > General Ledger > Business Units > Manage Business Units",
+          "ui_element": "Search bar and result grid",
+          "test_data": "Search criteria: Business Unit Name = QA_Business_Unit",
+          "expected_result": "The newly created Business Unit appears in the results with correct Legal Entity and Currency"
+        }
+      ],
+      "expected_final_outcome": "Business Unit QA_Business_Unit is successfully created and visible in the Manage Business Units list with accurate master data",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Legal Entity - Positive",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has 'Legal Entity Administrator' role assigned",
+        "User is logged out of Oracle Fusion Cloud",
+        "No existing legal entity with name 'TestLegalEntity' and number '9999' exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid administrator credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: admin_user, Password: ********",
+          "expected_result": "User successfully logged in and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon (hamburger menu)",
+          "test_data": "N/A",
+          "expected_result": "Navigator pane expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Select 'Setup and Maintenance' from the Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Setup and Maintenance tile",
+          "test_data": "N/A",
+          "expected_result": "Setup and Maintenance landing page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "In the 'Task Catalog' search box, enter 'Manage Legal Entities' and press Enter",
+          "navigation_path": "Setup and Maintenance > Task Catalog",
+          "ui_element": "Search box",
+          "test_data": "'Manage Legal Entities'",
+          "expected_result": "Task 'Manage Legal Entities' appears in results"
+        },
+        {
+          "step_no": 5,
+          "action": "Click on the 'Manage Legal Entities' task link",
+          "navigation_path": "Setup and Maintenance > Task Catalog",
+          "ui_element": "Manage Legal Entities link",
+          "test_data": "N/A",
+          "expected_result": "Manage Legal Entities page loads with list of existing legal entities"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Create' button to add a new legal entity",
+          "navigation_path": "Setup and Maintenance > Manage Legal Entities",
+          "ui_element": "'Create' button",
+          "test_data": "N/A",
+          "expected_result": "Create Legal Entity page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter required legal entity details",
+          "navigation_path": "Create Legal Entity page",
+          "ui_element": "Legal Entity Name, Legal Entity Number, Primary Currency, Country, VAT Registration Number fields",
+          "test_data": "Legal Entity Name: TestLegalEntity; Legal Entity Number: 9999; Primary Currency: USD; Country: United States; VAT Registration Number: US123456789",
+          "expected_result": "All fields accept the input without validation errors"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Create Legal Entity page",
+          "ui_element": "'Save and Close' button",
+          "test_data": "N/A",
+          "expected_result": "Record is saved, confirmation toast 'Legal Entity saved successfully' appears, and user is returned to Manage Legal Entities page"
+        },
+        {
+          "step_no": 9,
+          "action": "Search for the newly created legal entity using its Legal Entity Number",
+          "navigation_path": "Setup and Maintenance > Manage Legal Entities",
+          "ui_element": "Search field at top of list",
+          "test_data": "Legal Entity Number: 9999",
+          "expected_result": "The newly created legal entity 'TestLegalEntity' appears in the search results"
+        },
+        {
+          "step_no": 10,
+          "action": "Open the record to verify details",
+          "navigation_path": "Setup and Maintenance > Manage Legal Entities",
+          "ui_element": "Legal Entity row link",
+          "test_data": "Click on 'TestLegalEntity' row",
+          "expected_result": "Legal Entity details page displays the entered information correctly"
+        }
+      ],
+      "expected_final_outcome": "A new legal entity 'TestLegalEntity' is created successfully, visible in the legal entity list with correct data, confirming that the Maintain Legal Entity process works as expected.",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Financial Control > Maintain Accounting Master Data > Maintain Legal Entity Data",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Legal Entity Data"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Data Access Set in Financial Control",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Financial Management Super User role",
+        "User has permission to maintain Data Access Set data",
+        "No existing Data Access Set with name TEST_DAS_01"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and log in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: finance_admin, Password: ********",
+          "expected_result": "User is authenticated and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Maintain Data Access Set Data task flow",
+          "navigation_path": "Navigator > Financial Management > Setup and Maintenance > Manage Accounting Master Data > Maintain Data Access Set Data",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Maintain Data Access Set Data page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to start a new Data Access Set",
+          "navigation_path": "Navigator > Financial Management > Setup and Maintenance > Manage Accounting Master Data > Maintain Data Access Set Data",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "New Data Access Set entry form is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter a unique name for the Data Access Set",
+          "navigation_path": "Maintain Data Access Set Data > Create",
+          "ui_element": "Data Access Set Name field",
+          "test_data": "TEST_DAS_01",
+          "expected_result": "Name is entered and accepted"
+        },
+        {
+          "step_no": 5,
+          "action": "Provide a description for the Data Access Set",
+          "navigation_path": "Maintain Data Access Set Data > Create",
+          "ui_element": "Description field",
+          "test_data": "Test Data Access Set for automation",
+          "expected_result": "Description is entered"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the Data Access Set Type as User",
+          "navigation_path": "Maintain Data Access Set Data > Create",
+          "ui_element": "Data Access Set Type dropdown",
+          "test_data": "User",
+          "expected_result": "User type is selected"
+        },
+        {
+          "step_no": 7,
+          "action": "Add allowed members: GL account range 5000-5999",
+          "navigation_path": "Maintain Data Access Set Data > Create > Allowed Data Access Set Members",
+          "ui_element": "Add button and Member Details dialog",
+          "test_data": "GL_ACCOUNT: 5000-5999",
+          "expected_result": "Member range is added to the Allowed Data Access Set Members list"
+        },
+        {
+          "step_no": 8,
+          "action": "Save the Data Access Set and close the entry form",
+          "navigation_path": "Maintain Data Access Set Data > Create",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Data Access Set is saved without errors and the list view returns"
+        },
+        {
+          "step_no": 9,
+          "action": "Search for the newly created Data Access Set to verify its existence",
+          "navigation_path": "Navigator > Financial Management > Setup and Maintenance > Manage Accounting Master Data > Maintain Data Access Set Data",
+          "ui_element": "Search bar and result grid",
+          "test_data": "TEST_DAS_01",
+          "expected_result": "Record with name TEST_DAS_01 appears with correct details"
+        }
+      ],
+      "expected_final_outcome": "A new Data Access Set named TEST_DAS_01 is successfully created, saved, and visible in the Data Access Set list for further assignment.",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Cost Organization Record",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Role: Cost Management Super User",
+        "User is logged out of Oracle Fusion Cloud",
+        "No existing Cost Organization with Code 'TEST_COST_ORG' in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test.user@company.com; Password: ******",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Cost Management work area",
+          "navigation_path": "Navigator > Cost Management > Cost Organizations > Cost Organizations",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Cost Organizations page is displayed showing a list of existing cost organizations"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new Cost Organization",
+          "navigation_path": "Navigator > Cost Management > Cost Organizations > Cost Organizations",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "A 'Create Cost Organization' dialog/form appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required cost organization details",
+          "navigation_path": "Create Cost Organization dialog",
+          "ui_element": "Cost Organization field, Description field, Effective Date field, Status field",
+          "test_data": "Cost Organization: TEST_COST_ORG; Description: Test Cost Organization for QA; Effective Date: 01-01-2025; Status: Active",
+          "expected_result": "All mandatory fields accept the input without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new cost organization record",
+          "navigation_path": "Create Cost Organization dialog",
+          "ui_element": "\"Save and Close\" button",
+          "test_data": "",
+          "expected_result": "Record is saved, dialog closes, and a success toast message 'Cost Organization created successfully' appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the newly created cost organization appears in the list",
+          "navigation_path": "Navigator > Cost Management > Cost Organizations > Cost Organizations",
+          "ui_element": "Search bar, results table",
+          "test_data": "Search for Cost Organization Code: TEST_COST_ORG",
+          "expected_result": "The list displays the new cost organization with correct details (Code, Description, Status) and no error messages"
+        }
+      ],
+      "expected_final_outcome": "The new Cost Organization 'TEST_COST_ORG' is successfully created, saved, and visible in the Cost Organizations list with all entered attributes correctly stored.",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Financial Control > Maintain Accounting Master Data > Maintain Cost Organization Data",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Cost Organization Data"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Define New Budget Component for Existing Budget",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Budget Manager role",
+        "Existing budget (e.g., FY2025 Budget) is already defined and approved",
+        "Budget Management security privileges are granted"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Username: budget_mgr_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select Manage Budgets",
+          "navigation_path": "Navigator > Financial Management > Budgets > Manage Budgets",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The Manage Budgets page is displayed with a list of budgets"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the existing budget and open it",
+          "navigation_path": "Manage Budgets > Search",
+          "ui_element": "Search bar and 'Open' link",
+          "test_data": "Budget Name: FY2025 Budget",
+          "expected_result": "Budget Summary page for FY2025 Budget is opened"
+        },
+        {
+          "step_no": 4,
+          "action": "Navigate to the Budget Components tab",
+          "navigation_path": "Budget Summary > Budget Components",
+          "ui_element": "Tabs ribbon",
+          "test_data": "",
+          "expected_result": "Budget Components page is displayed showing current components"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Create' button to add a new component",
+          "navigation_path": "Budget Components > Create",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "The 'Create Budget Component' entry page appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter required component details and save",
+          "navigation_path": "Create Budget Component page",
+          "ui_element": "Component Name, Description, Component Type dropdown, Amount fields, Save and Close button",
+          "test_data": "Component Name: Marketing Expense, Description: Q1 Marketing spend, Component Type: Expense, Amount: 150,000",
+          "expected_result": "Component is saved without errors and the page returns to the Budget Components list"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the newly created component appears in the list with correct details",
+          "navigation_path": "Budget Components list",
+          "ui_element": "Grid rows",
+          "test_data": "",
+          "expected_result": "A row shows Component Name 'Marketing Expense', Type 'Expense', Amount '150,000' and Status 'Active'"
+        }
+      ],
+      "expected_final_outcome": "The new budget component is successfully created, stored, and displayed under the selected budget, confirming that the Define Budget Components process works as intended.",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Financial Control > Manage Budgets > Define Budget Components",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Budgets > Define Budget Components"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

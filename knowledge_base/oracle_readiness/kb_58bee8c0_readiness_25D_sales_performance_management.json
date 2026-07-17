@@ -1,0 +1,93 @@
+{
+  "kb_id": "58bee8c0",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:46:49.898866+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Sales Performance Management",
+    "area": "sales",
+    "feature_count": 11,
+    "module_count": 2
+  },
+  "summary": "Sales Performance Management 25D What's New: 11 features across 2 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Sales Performance Management",
+    "CX",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Incentive Compensation"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Incentive Compensation",
+      "module": "Incentive Compensation",
+      "severity": "Low",
+      "severity_justification": "10 features, 0 require opt-in.",
+      "impact_description": "10 new features in Incentive Compensation.",
+      "affected_features": [
+        "Create Rate Tables using Generative AI",
+        "Incentive Payee Advisor",
+        "Create Compensation Plans Using Redwood Compensation Administration",
+        "Incentive Administration Assistant",
+        "Lock Transactions to Prevent Updates",
+        "Schedule Calculation for Specific Participants",
+        "Use Deep Links for Credits and Earnings in Reporting Dashboards",
+        "Use More Calculation Phases",
+        "Use participant details in enhanced Incentive Compensation payment subject areas",
+        "View Total Payment Plan Earnings in Paysheet"
+      ],
+      "key_changes": [
+        "Create Rate Tables using Generative AI",
+        "Incentive Payee Advisor",
+        "Create Compensation Plans Using Redwood Compensation Administration",
+        "Incentive Administration Assistant",
+        "Lock Transactions to Prevent Updates",
+        "Schedule Calculation for Specific Participants",
+        "Use Deep Links for Credits and Earnings in Reporting Dashboards",
+        "Use More Calculation Phases",
+        "Use participant details in enhanced Incentive Compensation payment subject areas",
+        "View Total Payment Plan Earnings in Paysheet"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Incentive Compensation"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Incentive Compensation changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Sales Performance Management 25D delivers 11 new features and enhancements across 2 functional areas. AI-driven features: 2. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": [
+    "Create Rate Tables using Generative AI",
+    "Use participant details in enhanced Incentive Compensation payment subject areas"
+  ]
+}

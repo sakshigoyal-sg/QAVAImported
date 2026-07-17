@@ -1,0 +1,269 @@
+{
+  "kb_id": "9c5012c5",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:42:58.226477+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Talent Management",
+    "area": "hcm",
+    "feature_count": 39,
+    "module_count": 10
+  },
+  "summary": "Talent Management 26A What's New: 39 features across 10 modules. 30 require opt-in/setup.",
+  "keywords": [
+    "Talent Management",
+    "HCM",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Anytime Feedback",
+    "Career Development",
+    "Check-Ins",
+    "Goal Management",
+    "Performance Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Anytime Feedback",
+      "module": "Anytime Feedback",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Anytime Feedback.",
+      "affected_features": [
+        "Redwood: Control The Default Date Range And Order When Viewing Anytime Feedback",
+        "Redwood: HR Can View Anytime Feedback Not Shared With Manager",
+        "Redwood: Anytime Feedback Visibility Defaulted If Only One Value"
+      ],
+      "key_changes": [
+        "Redwood: Control The Default Date Range And Order When Viewing Anytime Feedback",
+        "Redwood: HR Can View Anytime Feedback Not Shared With Manager",
+        "Redwood: Anytime Feedback Visibility Defaulted If Only One Value"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Career Development",
+      "module": "Career Development",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Career Development.",
+      "affected_features": [
+        "View Popular Careers Preferred by Others",
+        "View Skill Suggestions for Career Roles, Job Requisitions, Gigs, and Role Guides Using Generative AI",
+        "Define and Manage Career Paths"
+      ],
+      "key_changes": [
+        "View Popular Careers Preferred by Others",
+        "View Skill Suggestions for Career Roles, Job Requisitions, Gigs, and Role Guides Using Generative AI",
+        "Define and Manage Career Paths"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Check-Ins",
+      "module": "Check-Ins",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Check-Ins.",
+      "affected_features": [
+        "Questionnaire Visibility Rules in Check-Ins",
+        "AI Assist in Check-In Pages",
+        "Manager Creates Mass Touchpoints Check-Ins for Team Members"
+      ],
+      "key_changes": [
+        "Questionnaire Visibility Rules in Check-Ins",
+        "AI Assist in Check-In Pages",
+        "Manager Creates Mass Touchpoints Check-Ins for Team Members"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Goal Management",
+      "module": "Goal Management",
+      "severity": "Low",
+      "severity_justification": "10 features, 10 require opt-in.",
+      "impact_description": "10 new features in Goal Management.",
+      "affected_features": [
+        "Redwood: Business Title List of Values Configuration",
+        "Redwood: Employee Goals Assistant Agent",
+        "Redwood: Enhancement for Goal Assignment to Indirect Reports",
+        "Redwood: Goal Nudges Enhancements",
+        "Redwood: Identify Dotted Line Reports When Sharing Goal",
+        "Redwood: Person Number Search in Performance Goals and Development Goals Pages",
+        "Redwood: User Experience Enhancements",
+        "Redwood: View Additional Alignment Information",
+        "Redwood: View Goal Source Information",
+        "Selection of Goals and Employees Enhancement"
+      ],
+      "key_changes": [
+        "Redwood: Business Title List of Values Configuration",
+        "Redwood: Employee Goals Assistant Agent",
+        "Redwood: Enhancement for Goal Assignment to Indirect Reports",
+        "Redwood: Goal Nudges Enhancements",
+        "Redwood: Identify Dotted Line Reports When Sharing Goal",
+        "Redwood: Person Number Search in Performance Goals and Development Goals Pages",
+        "Redwood: User Experience Enhancements",
+        "Redwood: View Additional Alignment Information",
+        "Redwood: View Goal Source Information",
+        "Selection of Goals and Employees Enhancement"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 10
+    },
+    {
+      "module_name": "Performance Management",
+      "module": "Performance Management",
+      "severity": "Low",
+      "severity_justification": "7 features, 6 require opt-in.",
+      "impact_description": "7 new features in Performance Management.",
+      "affected_features": [
+        "Redwood: Enhancements In Manage Participant Feedback",
+        "Redwood: Competency Check-In Notes As Contextual Feedback",
+        "Redwood: Dynamic Skills In Performance Documents",
+        "Redwood: Manager Performance Evaluation Assistant Agent",
+        "Redwood: Prevent Goal Evaluation If The Goal Setting Period Isn't Finished",
+        "Redwood: Process Mass Actions For All Records Of A Selected Performance Document",
+        "Enhancements In All-in-One Evaluations"
+      ],
+      "key_changes": [
+        "Redwood: Enhancements In Manage Participant Feedback",
+        "Redwood: Competency Check-In Notes As Contextual Feedback",
+        "Redwood: Dynamic Skills In Performance Documents",
+        "Redwood: Manager Performance Evaluation Assistant Agent",
+        "Redwood: Prevent Goal Evaluation If The Goal Setting Period Isn't Finished",
+        "Redwood: Process Mass Actions For All Records Of A Selected Performance Document",
+        "Enhancements In All-in-One Evaluations"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Profile Management",
+      "module": "Profile Management",
+      "severity": "Low",
+      "severity_justification": "4 features, 1 require opt-in.",
+      "impact_description": "4 new features in Profile Management.",
+      "affected_features": [
+        "Redwood: Ability to Hide Print Button using VB Express on Skills and Qualification Page",
+        "Redwood: Add Succession Management as a Subscriber to Content Section",
+        "Redwood: Improved Skill Search Results",
+        "Redwood: Where-used List for Content Items"
+      ],
+      "key_changes": [
+        "Redwood: Ability to Hide Print Button using VB Express on Skills and Qualification Page",
+        "Redwood: Add Succession Management as a Subscriber to Content Section",
+        "Redwood: Improved Skill Search Results",
+        "Redwood: Where-used List for Content Items"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Requested Feedback and Feedback Center",
+      "module": "Requested Feedback and Feedback Center",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Requested Feedback and Feedback Center.",
+      "affected_features": [
+        "Redwood: Control The Feedback Template Used for Requesting Feedback On An Employees Goals",
+        "Redwood: Summary of Employee's Anytime And Requested Feedback Using Generative AI",
+        "Redwood: Defaulting Fields When Requesting Feedback"
+      ],
+      "key_changes": [
+        "Redwood: Control The Feedback Template Used for Requesting Feedback On An Employees Goals",
+        "Redwood: Summary of Employee's Anytime And Requested Feedback Using Generative AI",
+        "Redwood: Defaulting Fields When Requesting Feedback"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Succession Management",
+      "module": "Succession Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Succession Management.",
+      "affected_features": [
+        "Redwood: Readiness-Based Succession Organization Chart"
+      ],
+      "key_changes": [
+        "Redwood: Readiness-Based Succession Organization Chart"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Talent Review",
+      "module": "Talent Review",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Talent Review.",
+      "affected_features": [
+        "Redwood: Talent Review Meeting Dashboard - View Succession Plans and Talent Pools in Panels"
+      ],
+      "key_changes": [
+        "Redwood: Talent Review Meeting Dashboard - View Succession Plans and Talent Pools in Panels"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Transactional Business Intelligence for Talent Management",
+      "module": "Transactional Business Intelligence for Talent Management",
+      "severity": "Low",
+      "severity_justification": "4 features, 4 require opt-in.",
+      "impact_description": "4 new features in Transactional Business Intelligence for Talent Management.",
+      "affected_features": [
+        "New Attributes added in Worker Performance - Performance Check-In Real Time Subject Area",
+        "New Goal Plan Attributes in Workforce Goals - Goal Plan Assignments Real Time",
+        "New Job to Job Model Profile Association Effective Date Attributes in Workforce Profiles - Model Profile Real Time Subject Area",
+        "New Measurement Attributes in Workforce Goals - Goal Tasks Real Time subject area"
+      ],
+      "key_changes": [
+        "New Attributes added in Worker Performance - Performance Check-In Real Time Subject Area",
+        "New Goal Plan Attributes in Workforce Goals - Goal Plan Assignments Real Time",
+        "New Job to Job Model Profile Association Effective Date Attributes in Workforce Profiles - Model Profile Real Time Subject Area",
+        "New Measurement Attributes in Workforce Goals - Goal Tasks Real Time subject area"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Anytime Feedback",
+    "Career Development",
+    "Check-Ins",
+    "Goal Management",
+    "Performance Management",
+    "Profile Management",
+    "Requested Feedback and Feedback Center",
+    "Succession Management",
+    "Talent Review",
+    "Transactional Business Intelligence for Talent Management"
+  ],
+  "recommended_actions": [
+    "Review Anytime Feedback changes and run regression tests.",
+    "Review Career Development changes and run regression tests.",
+    "Review Check-Ins changes and run regression tests.",
+    "Review Goal Management changes and run regression tests.",
+    "Review Performance Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Talent Management 26A delivers 39 new features and enhancements across 10 functional areas. AI-driven features: 4. Features requiring opt-in or setup: 30.",
+  "ai_capabilities": [
+    "View Skill Suggestions for Career Roles, Job Requisitions, Gigs, and Role Guides Using Generative AI",
+    "Questionnaire Visibility Rules in Check-Ins",
+    "AI Assist in Check-In Pages",
+    "Redwood: Summary of Employee's Anytime And Requested Feedback Using Generative AI"
+  ]
+}

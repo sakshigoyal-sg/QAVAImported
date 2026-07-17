@@ -1,0 +1,201 @@
+{
+  "kb_id": "8f210a2d",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:46:51.192653+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Configure Price Quote",
+    "area": "sales",
+    "feature_count": 25,
+    "module_count": 7
+  },
+  "summary": "Configure Price Quote 25C What's New: 25 features across 7 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Configure Price Quote",
+    "CX",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Administration",
+    "Commerce",
+    "Configuration",
+    "Integration"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Administration",
+      "module": "Administration",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Administration.",
+      "affected_features": [
+        "Custom Domains List",
+        "Lookups Available Across Application"
+      ],
+      "key_changes": [
+        "Custom Domains List",
+        "Lookups Available Across Application"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Commerce",
+      "module": "Commerce",
+      "severity": "Low",
+      "severity_justification": "4 features, 0 require opt-in.",
+      "impact_description": "4 new features in Commerce.",
+      "affected_features": [
+        "AI-Powered Quote Assistance Agent",
+        "CPQ Implementation Report",
+        "Redwood Quote UI Preview Price Waterfall for Charges and Product Pricing",
+        "Redwood Quoting Enhancements"
+      ],
+      "key_changes": [
+        "AI-Powered Quote Assistance Agent",
+        "CPQ Implementation Report",
+        "Redwood Quote UI Preview Price Waterfall for Charges and Product Pricing",
+        "Redwood Quoting Enhancements"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Configuration",
+      "module": "Configuration",
+      "severity": "Low",
+      "severity_justification": "5 features, 0 require opt-in.",
+      "impact_description": "5 new features in Configuration.",
+      "affected_features": [
+        "AI-Generated Product Recommendations",
+        "BOM Synchronization Options",
+        "Intelligence Portal",
+        "Configuration Auto-Generation Enhancements",
+        "Support Linked Quantity Attributes"
+      ],
+      "key_changes": [
+        "AI-Generated Product Recommendations",
+        "BOM Synchronization Options",
+        "Intelligence Portal",
+        "Configuration Auto-Generation Enhancements",
+        "Support Linked Quantity Attributes"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Integration",
+      "module": "Integration",
+      "severity": "Low",
+      "severity_justification": "5 features, 0 require opt-in.",
+      "impact_description": "5 new features in Integration.",
+      "affected_features": [
+        "Automated Cancel Request for Oracle Commerce Cloud Rejected Renewals",
+        "ESignature Enhancements for Oracle Commerce Cloud Self-Service Integrations",
+        "Support Generative AI Quote Summaries for Non-Oracle CRM-Integrated Sites",
+        "Support Oracle CPQ \u00e2\u0080\u0093 Salesforce Product Synchronization via Integration Center",
+        "Support Order Creation for Inflight Subscriptions for Oracle CPQ - Oracle Order Management Integrations"
+      ],
+      "key_changes": [
+        "Automated Cancel Request for Oracle Commerce Cloud Rejected Renewals",
+        "ESignature Enhancements for Oracle Commerce Cloud Self-Service Integrations",
+        "Support Generative AI Quote Summaries for Non-Oracle CRM-Integrated Sites",
+        "Support Oracle CPQ \u00e2\u0080\u0093 Salesforce Product Synchronization via Integration Center",
+        "Support Order Creation for Inflight Subscriptions for Oracle CPQ - Oracle Order Management Integrations"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Pricing",
+      "module": "Pricing",
+      "severity": "Low",
+      "severity_justification": "4 features, 0 require opt-in.",
+      "impact_description": "4 new features in Pricing.",
+      "affected_features": [
+        "Admin Access Controls for Pricing Objects",
+        "Import Fusion Charge Definitions and Lookups into CPQ",
+        "Collapsible Price Model Basic Details and Conditions",
+        "Search & Filter In Price Models and Matrices"
+      ],
+      "key_changes": [
+        "Admin Access Controls for Pricing Objects",
+        "Import Fusion Charge Definitions and Lookups into CPQ",
+        "Collapsible Price Model Basic Details and Conditions",
+        "Search & Filter In Price Models and Matrices"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Web Services",
+      "module": "Web Services",
+      "severity": "Low",
+      "severity_justification": "4 features, 0 require opt-in.",
+      "impact_description": "4 new features in Web Services.",
+      "affected_features": [
+        "Charge Support for Update Pricing Data REST APIs",
+        "Configuration Metadata REST API Updates",
+        "Intelligence REST API",
+        "Intelligence Setup REST API"
+      ],
+      "key_changes": [
+        "Charge Support for Update Pricing Data REST APIs",
+        "Configuration Metadata REST API Updates",
+        "Intelligence REST API",
+        "Intelligence Setup REST API"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Administration",
+    "Commerce",
+    "Configuration",
+    "Integration",
+    "Pricing",
+    "Web Services"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Administration changes and run regression tests.",
+    "Review Commerce changes and run regression tests.",
+    "Review Configuration changes and run regression tests.",
+    "Review Integration changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Configure Price Quote 25C delivers 25 new features and enhancements across 7 functional areas. AI-driven features: 6. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": [
+    "Custom Domains List",
+    "Lookups Available Across Application",
+    "AI-Powered Quote Assistance Agent",
+    "AI-Generated Product Recommendations",
+    "Support Generative AI Quote Summaries for Non-Oracle CRM-Integrated Sites",
+    "Collapsible Price Model Basic Details and Conditions"
+  ]
+}

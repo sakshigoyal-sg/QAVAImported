@@ -1,0 +1,216 @@
+{
+  "kb_id": "9c68c93e",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:46:52.144602+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Configure Price Quote",
+    "area": "sales",
+    "feature_count": 21,
+    "module_count": 9
+  },
+  "summary": "Configure Price Quote 26B What's New: 21 features across 9 modules. 15 require opt-in/setup.",
+  "keywords": [
+    "Configure Price Quote",
+    "CX",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "Asset-Based Ordering",
+    "Configuration",
+    "Developer Tools",
+    "Integration",
+    "Logs and Utilities"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Asset-Based Ordering",
+      "module": "Asset-Based Ordering",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Asset-Based Ordering.",
+      "affected_features": [
+        "Standard ABO: ABO Workbench",
+        "Standard ABO: Bulk Upload and Bulk Download Assets",
+        "Standard ABO: Commerce Action Co-Term"
+      ],
+      "key_changes": [
+        "Standard ABO: ABO Workbench",
+        "Standard ABO: Bulk Upload and Bulk Download Assets",
+        "Standard ABO: Commerce Action Co-Term"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Configuration",
+      "module": "Configuration",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Configuration.",
+      "affected_features": [
+        "Top-Selling Configurations Recommendations"
+      ],
+      "key_changes": [
+        "Top-Selling Configurations Recommendations"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Developer Tools",
+      "module": "Developer Tools",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Developer Tools.",
+      "affected_features": [
+        "CPQ Developer Toolkit Support for Oracle CPQ Running in Fusion"
+      ],
+      "key_changes": [
+        "CPQ Developer Toolkit Support for Oracle CPQ Running in Fusion"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Integration",
+      "module": "Integration",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Integration.",
+      "affected_features": [
+        "Direct Quote to Order Integration for Oracle CPQ Running in Fusion",
+        "Support for Integration Users in Oracle CPQ Running in Fusion"
+      ],
+      "key_changes": [
+        "Direct Quote to Order Integration for Oracle CPQ Running in Fusion",
+        "Support for Integration Users in Oracle CPQ Running in Fusion"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Logs and Utilities",
+      "module": "Logs and Utilities",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Logs and Utilities.",
+      "affected_features": [
+        "Non Compliance Report"
+      ],
+      "key_changes": [
+        "Non Compliance Report"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Migration Center",
+      "module": "Migration Center",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Migration Center.",
+      "affected_features": [
+        "Site to Site Migration Support for Oracle CPQ Running in Fusion"
+      ],
+      "key_changes": [
+        "Site to Site Migration Support for Oracle CPQ Running in Fusion"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Pricing",
+      "module": "Pricing",
+      "severity": "Low",
+      "severity_justification": "5 features, 4 require opt-in.",
+      "impact_description": "5 new features in Pricing.",
+      "affected_features": [
+        "Enable Price Optimization on All Quote Attributes",
+        "Log Pricing Matrix Changes",
+        "Option for Multicurrency by Row (vs. Column) in Pricing Matrices",
+        "Oracle Fusion Pricing Runtime Integration",
+        "Tier Validation in Pricing Matrices"
+      ],
+      "key_changes": [
+        "Enable Price Optimization on All Quote Attributes",
+        "Log Pricing Matrix Changes",
+        "Option for Multicurrency by Row (vs. Column) in Pricing Matrices",
+        "Oracle Fusion Pricing Runtime Integration",
+        "Tier Validation in Pricing Matrices"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Quoting",
+      "module": "Quoting",
+      "severity": "Low",
+      "severity_justification": "4 features, 2 require opt-in.",
+      "impact_description": "4 new features in Quoting.",
+      "affected_features": [
+        "AI Agent for Product Extraction",
+        "Multiple Quoting Layouts",
+        "Selector Experience on Quote for Sales and Billing Account",
+        "Sell Subscription Associated to a Product"
+      ],
+      "key_changes": [
+        "AI Agent for Product Extraction",
+        "Multiple Quoting Layouts",
+        "Selector Experience on Quote for Sales and Billing Account",
+        "Sell Subscription Associated to a Product"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Web Services",
+      "module": "Web Services",
+      "severity": "Low",
+      "severity_justification": "3 features, 0 require opt-in.",
+      "impact_description": "3 new features in Web Services.",
+      "affected_features": [
+        "Commerce REST API Updates",
+        "Oracle CPQ Running in Fusion: Integration Users REST APIs",
+        "Standard ABO: Assets REST APIs"
+      ],
+      "key_changes": [
+        "Commerce REST API Updates",
+        "Oracle CPQ Running in Fusion: Integration Users REST APIs",
+        "Standard ABO: Assets REST APIs"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Asset-Based Ordering",
+    "Configuration",
+    "Developer Tools",
+    "Integration",
+    "Logs and Utilities",
+    "Migration Center",
+    "Pricing",
+    "Quoting",
+    "Web Services"
+  ],
+  "recommended_actions": [
+    "Review Asset-Based Ordering changes and run regression tests.",
+    "Review Configuration changes and run regression tests.",
+    "Review Developer Tools changes and run regression tests.",
+    "Review Integration changes and run regression tests.",
+    "Review Logs and Utilities changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Configure Price Quote 26B delivers 21 new features and enhancements across 9 functional areas. AI-driven features: 1. Features requiring opt-in or setup: 15.",
+  "ai_capabilities": [
+    "AI Agent for Product Extraction"
+  ]
+}

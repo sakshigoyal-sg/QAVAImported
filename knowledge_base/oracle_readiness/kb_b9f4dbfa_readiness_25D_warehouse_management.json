@@ -1,0 +1,230 @@
+{
+  "kb_id": "b9f4dbfa",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:46:42.485457+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Warehouse Management",
+    "area": "logistics",
+    "feature_count": 41,
+    "module_count": 7
+  },
+  "summary": "Warehouse Management 25D What's New: 41 features across 7 modules. 15 require opt-in/setup.",
+  "keywords": [
+    "Warehouse Management",
+    "SCM",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Cloud SCM Integration",
+    "Inbound Logistics",
+    "Inventory Operations",
+    "Outbound Logistics",
+    "Redwood Mobile WMS"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Cloud SCM Integration",
+      "module": "Cloud SCM Integration",
+      "severity": "Low",
+      "severity_justification": "4 features, 1 require opt-in.",
+      "impact_description": "4 new features in Cloud SCM Integration.",
+      "affected_features": [
+        "Redwood: Enhancements to SCM Reconciliation Workbench for Work Order Movement Request",
+        "Predefined Integration Mappings for Expensed Destination Transfer Orders and Purchase Orders",
+        "Predefined Integration Mappings for Over Receipt Tolerance in Purchase Order",
+        "Predefined Integration Mappings for Return to Vendor Flow"
+      ],
+      "key_changes": [
+        "Redwood: Enhancements to SCM Reconciliation Workbench for Work Order Movement Request",
+        "Predefined Integration Mappings for Expensed Destination Transfer Orders and Purchase Orders",
+        "Predefined Integration Mappings for Over Receipt Tolerance in Purchase Order",
+        "Predefined Integration Mappings for Return to Vendor Flow"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Inbound Logistics",
+      "module": "Inbound Logistics",
+      "severity": "Low",
+      "severity_justification": "8 features, 2 require opt-in.",
+      "impact_description": "8 new features in Inbound Logistics.",
+      "affected_features": [
+        "Enhancement to Inbound Shipment UI to Support Default Lock Code",
+        "Facilitate Putaway to Work Center Location for Direct Item Procurement",
+        "Display Additional Item Property during Receive Single SKU and Sort and Receive Mobile Transactions",
+        "Optimize the Cart-Based Putaway Flow",
+        "Split Container - Required validations when splitting to inbound LPNs with inventory",
+        "Support Lock Code for Receive API",
+        "Support Serial Number during Receive Single SKU Mobile Transaction",
+        "Verify Inbound Shipment using an API"
+      ],
+      "key_changes": [
+        "Enhancement to Inbound Shipment UI to Support Default Lock Code",
+        "Facilitate Putaway to Work Center Location for Direct Item Procurement",
+        "Display Additional Item Property during Receive Single SKU and Sort and Receive Mobile Transactions",
+        "Optimize the Cart-Based Putaway Flow",
+        "Split Container - Required validations when splitting to inbound LPNs with inventory",
+        "Support Lock Code for Receive API",
+        "Support Serial Number during Receive Single SKU Mobile Transaction",
+        "Verify Inbound Shipment using an API"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Inventory Operations",
+      "module": "Inventory Operations",
+      "severity": "Low",
+      "severity_justification": "8 features, 6 require opt-in.",
+      "impact_description": "8 new features in Inventory Operations.",
+      "affected_features": [
+        "Facilitate Recovery of Consumed IBLPNs through Cycle Count Location",
+        "Redwood: Optimize Pick Locations with Reslotting Workbench",
+        "Restrict Split/Combine of LPNs with Unlock on Locate to Reserve Lock Code",
+        "Support Pallet Handling in Full LPN Replenishment",
+        "Trigger Item-Driven Cycle Count during Active Location Short Picks",
+        "Trigger Item-Driven Cycle Count for Rejected Counts from CC Adjustment UI",
+        "Automate Cycle Count Task Creation via External Systems Using API",
+        "Enhance Print Label Prompt When Releasing a Task"
+      ],
+      "key_changes": [
+        "Facilitate Recovery of Consumed IBLPNs through Cycle Count Location",
+        "Redwood: Optimize Pick Locations with Reslotting Workbench",
+        "Restrict Split/Combine of LPNs with Unlock on Locate to Reserve Lock Code",
+        "Support Pallet Handling in Full LPN Replenishment",
+        "Trigger Item-Driven Cycle Count during Active Location Short Picks",
+        "Trigger Item-Driven Cycle Count for Rejected Counts from CC Adjustment UI",
+        "Automate Cycle Count Task Creation via External Systems Using API",
+        "Enhance Print Label Prompt When Releasing a Task"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Outbound Logistics",
+      "module": "Outbound Logistics",
+      "severity": "Low",
+      "severity_justification": "6 features, 3 require opt-in.",
+      "impact_description": "6 new features in Outbound Logistics.",
+      "affected_features": [
+        "Extend Removal of Personal Information from Orders",
+        "GenAI: Intelligent Wave Summary",
+        "Support Ship OBLPN Action Type in OBLPN Putaway Type Action UI",
+        "Enhance Modify Cancel OBLPN Transaction to Transfer Inventory Lock Codes to IBLPN",
+        "Enhance Pick and Allocate Transaction to Transfer Inventory Lock Codes to OBLPN",
+        "Support Direct Allocation of Pallets"
+      ],
+      "key_changes": [
+        "Extend Removal of Personal Information from Orders",
+        "GenAI: Intelligent Wave Summary",
+        "Support Ship OBLPN Action Type in OBLPN Putaway Type Action UI",
+        "Enhance Modify Cancel OBLPN Transaction to Transfer Inventory Lock Codes to IBLPN",
+        "Enhance Pick and Allocate Transaction to Transfer Inventory Lock Codes to OBLPN",
+        "Support Direct Allocation of Pallets"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Redwood Mobile WMS",
+      "module": "Redwood Mobile WMS",
+      "severity": "Low",
+      "severity_justification": "6 features, 2 require opt-in.",
+      "impact_description": "6 new features in Redwood Mobile WMS.",
+      "affected_features": [
+        "Redwood: Capture Images of Inbound LPN as part of Mobile Receiving",
+        "Redwood: Capture Images of Outbound LPN as part of Mobile Loading",
+        "Redwood: Empower Customer and Partner Customizations for Redwood Mobile",
+        "Disable Virtual Keyboard for Barcode Scanning",
+        "Redwood: Display Item Images in WMS Mobile",
+        "Redwood: Capture Shipment Level Images as part of Mobile Receiving"
+      ],
+      "key_changes": [
+        "Redwood: Capture Images of Inbound LPN as part of Mobile Receiving",
+        "Redwood: Capture Images of Outbound LPN as part of Mobile Loading",
+        "Redwood: Empower Customer and Partner Customizations for Redwood Mobile",
+        "Disable Virtual Keyboard for Barcode Scanning",
+        "Redwood: Display Item Images in WMS Mobile",
+        "Redwood: Capture Shipment Level Images as part of Mobile Receiving"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "WMS Common",
+      "module": "WMS Common",
+      "severity": "Low",
+      "severity_justification": "7 features, 1 require opt-in.",
+      "impact_description": "7 new features in WMS Common.",
+      "affected_features": [
+        "Redwood: Migrate Additional UI Screens",
+        "Additional File Group Number field in Stage Item Barcode Interface",
+        "Additional Support for Object Store",
+        "Enhance Extract Order Schedule Job with Order Detail Status",
+        "Enhance OBLPN Visibility in Load OBLPN Mobile Transaction",
+        "GET Support for Endpoint",
+        "Introduce Custom Fields to Appointment Input Interface"
+      ],
+      "key_changes": [
+        "Redwood: Migrate Additional UI Screens",
+        "Additional File Group Number field in Stage Item Barcode Interface",
+        "Additional Support for Object Store",
+        "Enhance Extract Order Schedule Job with Order Detail Status",
+        "Enhance OBLPN Visibility in Load OBLPN Mobile Transaction",
+        "GET Support for Endpoint",
+        "Introduce Custom Fields to Appointment Input Interface"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Warehouse Workforce Management",
+      "module": "Warehouse Workforce Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Warehouse Workforce Management.",
+      "affected_features": [
+        "Enhanced Edit Functionality in Employee Track Records View",
+        "Visualize Warehouse Employee Break Metrics with Redwood WFM Dashboard"
+      ],
+      "key_changes": [
+        "Enhanced Edit Functionality in Employee Track Records View",
+        "Visualize Warehouse Employee Break Metrics with Redwood WFM Dashboard"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Cloud SCM Integration",
+    "Inbound Logistics",
+    "Inventory Operations",
+    "Outbound Logistics",
+    "Redwood Mobile WMS",
+    "WMS Common",
+    "Warehouse Workforce Management"
+  ],
+  "recommended_actions": [
+    "Review Cloud SCM Integration changes and run regression tests.",
+    "Review Inbound Logistics changes and run regression tests.",
+    "Review Inventory Operations changes and run regression tests.",
+    "Review Outbound Logistics changes and run regression tests.",
+    "Review Redwood Mobile WMS changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Warehouse Management 25D delivers 41 new features and enhancements across 7 functional areas. AI-driven features: 3. Features requiring opt-in or setup: 15.",
+  "ai_capabilities": [
+    "Split Container - Required validations when splitting to inbound LPNs with inventory",
+    "GenAI: Intelligent Wave Summary",
+    "Enhance Extract Order Schedule Job with Order Detail Status"
+  ]
+}

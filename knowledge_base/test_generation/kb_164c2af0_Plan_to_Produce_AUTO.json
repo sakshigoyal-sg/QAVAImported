@@ -1,0 +1,250 @@
+{
+  "kb_id": "164c2af0-a22b-4594-a37c-80437844fb1c",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:13:49.786755+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:13:49.786787+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Plan to Produce",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Plan to Produce \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "analyze",
+    "auto",
+    "chain",
+    "define",
+    "environment",
+    "l3_gap_closure",
+    "manage",
+    "manufacturing",
+    "plan to produce",
+    "planning",
+    "production",
+    "supply"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure",
+    "module": "Plan to Produce",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Supply Chain Planning > Manage Order Promising > Manage Order Promising Inputs"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Supply Chain Planning > Manage Order Promising > Manage Order Promising Rules"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Supply Chain Planning > Manage Order Promising > Generate Available to Promise Plan"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Supply Chain Planning > Manage Order Promising > Promise Orders"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Supply Chain Planning > Manage Enterprise Quality > Manage Quality Events"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Production > Define Manufacturing Environment > Define Manufacturing Setups"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Production > Define Manufacturing Environment > Define Manufacturing Processes"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Order Promising Input for Planning Item",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Supply Chain Planning Manager role assigned",
+        "Planning Area 'NorthAmerica' is active",
+        "Forecast data for planning item 'ITEM001' exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "Username: SCMUser, Password: ********",
+          "expected_result": "User is authenticated and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Order Promising Inputs page",
+          "navigation_path": "Navigator > Supply Chain Planning > Management > Manage Order Promising > Manage Order Promising Inputs",
+          "ui_element": "Task Flow link \"Manage Order Promising Inputs\"",
+          "test_data": "",
+          "expected_result": "Manage Order Promising Inputs page is displayed with list of existing inputs"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the Create Order Promising Input form",
+          "navigation_path": "Navigator > Supply Chain Planning > Management > Manage Order Promising > Manage Order Promising Inputs",
+          "ui_element": "Create button (plus icon) on the toolbar",
+          "test_data": "",
+          "expected_result": "Create Order Promising Input dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required input details",
+          "navigation_path": "Navigator > Supply Chain Planning > Management > Manage Order Promising > Manage Order Promising Inputs > Create Order Promising Input",
+          "ui_element": "Fields: Planning Item, Forecast Category, Quantity, Effective Date, End Date",
+          "test_data": "Planning Item: ITEM001; Forecast Category: FRC001; Quantity: 500; Effective Date: 2024-08-01; End Date: 2024-08-31",
+          "expected_result": "All fields accept the data and no validation errors appear"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new Order Promising Input",
+          "navigation_path": "Navigator > Supply Chain Planning > Management > Manage Order Promising > Manage Order Promising Inputs > Create Order Promising Input",
+          "ui_element": "Save button at bottom of the dialog",
+          "test_data": "",
+          "expected_result": "Input is saved, confirmation toast 'Order Promising Input created successfully' appears, and the new record is listed"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the newly created input appears in the list",
+          "navigation_path": "Navigator > Supply Chain Planning > Management > Manage Order Promising > Manage Order Promising Inputs",
+          "ui_element": "Search bar and result grid",
+          "test_data": "Search for Planning Item: ITEM001",
+          "expected_result": "Record with Planning Item ITEM001, Forecast Category FRC001, Quantity 500, Effective Date 2024-08-01 is displayed"
+        }
+      ],
+      "expected_final_outcome": "Order Promising Input is successfully created and visible in the Manage Order Promising Inputs list, ready for use in order promising calculations",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Supply Chain Planning > Manage Order Promising > Manage Order Promising Inputs",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Order Promising > Manage Order Promising Inputs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Define ETO Environment - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has role 'Manufacturing Production Supervisor' assigned",
+        "Logistics and Production organizations are active",
+        "At least one product definition exists in the system",
+        "Oracle Fusion Cloud instance is accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: prod_supervisor, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Define Manufacturing Environment page",
+          "navigation_path": "Navigator > Production > Manufacturing Environment > Define Manufacturing Environments",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Define Manufacturing Environments landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new environment definition",
+          "navigation_path": "Navigator > Production > Manufacturing Environment > Define Manufacturing Environments",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "Create Manufacturing Environment page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Select 'ETO' as the Environment Type",
+          "navigation_path": "Navigator > Production > Manufacturing Environment > Define Manufacturing Environments > Create Manufacturing Environment",
+          "ui_element": "\"Environment Type\" dropdown",
+          "test_data": "ETO",
+          "expected_result": "ETO option is selected"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter mandatory details for the new ETO environment",
+          "navigation_path": "Navigator > Production > Manufacturing Environment > Define Manufacturing Environments > Create Manufacturing Environment",
+          "ui_element": "Fields: Environment Name, Description, Effective Date, Organization",
+          "test_data": "Environment Name: ETO_Env_001, Description: Test ETO environment, Effective Date: 2026-08-01, Organization: ManufacturingOrg1",
+          "expected_result": "All entered values are accepted and displayed in the corresponding fields"
+        },
+        {
+          "step_no": 6,
+          "action": "Add associated manufacturing processes to the ETO environment",
+          "navigation_path": "Navigator > Production > Manufacturing Environment > Define Manufacturing Environments > Create Manufacturing Environment > Process Associations",
+          "ui_element": "\"Add Process\" button and process selection list",
+          "test_data": "Select processes: Configure Machine, Install Fixture",
+          "expected_result": "Selected processes appear in the 'Associated Processes' grid"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Save and Close' button to persist the new environment",
+          "navigation_path": "Navigator > Production > Manufacturing Environment > Define Manufacturing Environments > Create Manufacturing Environment",
+          "ui_element": "\"Save and Close\" button",
+          "test_data": "",
+          "expected_result": "A confirmation message 'Manufacturing environment successfully created' is displayed and the user returns to the Define Manufacturing Environments list page"
+        },
+        {
+          "step_no": 8,
+          "action": "Search for the newly created ETO environment and verify its details",
+          "navigation_path": "Navigator > Production > Manufacturing Environment > Define Manufacturing Environments",
+          "ui_element": "Search bar, Results grid, Details panel",
+          "test_data": "Search term: ETO_Env_001",
+          "expected_result": "The environment appears in the results; opening it shows the same Name, Description, Effective Date, Organization, Type (ETO), and associated processes as entered"
+        }
+      ],
+      "expected_final_outcome": "ETO manufacturing environment is successfully defined, saved, and visible in the system with all entered data correctly stored",
+      "tc_id": "GAP-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "l2_process": "Production > Define Manufacturing Environment > Define ETO Environment",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Define Manufacturing Environment > Define ETO Environment"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

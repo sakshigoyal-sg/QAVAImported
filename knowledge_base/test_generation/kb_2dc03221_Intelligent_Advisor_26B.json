@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_2dc03221_Intelligent_Advisor_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.647900",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.647900",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "Intelligent Advisor",
+    "pillar": "CX",
+    "oracle_release": "26B",
+    "process_name": "Intelligent Advisor Core Workflows",
+    "source_filename": "kb_2dc03221_Intelligent_Advisor_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "Intelligent Advisor",
+    "pillar": "CX"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Policy Model with Valid Data — Intelligent Advisor",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Intelligent Advisor access role",
+        "Required configuration for Policy Model is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Intelligent Advisor",
+          "navigation_path": "Navigator > Service > Oracle Policy Automation",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Intelligent Advisor landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create Policy Model or equivalent action",
+          "navigation_path": "Navigator > Service > Oracle Policy Automation > Create Policy Model",
+          "ui_element": "Create Policy Model button / Add icon",
+          "test_data": "",
+          "expected_result": "Create Policy Model form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including Policy Name and save",
+          "navigation_path": "Navigator > Service > Oracle Policy Automation > Create Policy Model",
+          "ui_element": "Policy Name field, required fields, Save button",
+          "test_data": "Policy Name: BENEFITS_ELIGIBILITY_2026, Policy Type: Rules Engine, Business Domain: HR Benefits, Version: 1.0, Deployment: Embedded in HR Help Desk",
+          "expected_result": "Policy Model is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm Policy Model and verify success status",
+          "navigation_path": "Navigator > Service > Oracle Policy Automation",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "Policy Model status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "Policy Model is successfully created and submitted in Intelligent Advisor. Status reflects successful processing and record is visible in the Intelligent Advisor list view."
+    },
+    {
+      "tc_name": "Submit Policy Model Without Required Policy Name — Intelligent Advisor",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has Intelligent Advisor access role",
+        "Intelligent Advisor is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Intelligent Advisor",
+          "navigation_path": "Navigator > Service > Oracle Policy Automation",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Intelligent Advisor landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Policy Model form",
+          "navigation_path": "Navigator > Service > Oracle Policy Automation > Create Policy Model",
+          "ui_element": "Create Policy Model button",
+          "test_data": "",
+          "expected_result": "Create Policy Model form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave Policy Name field blank and attempt to save",
+          "navigation_path": "Navigator > Service > Oracle Policy Automation > Create Policy Model",
+          "ui_element": "Policy Name field (left empty), Save button",
+          "test_data": "Policy Name: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > Service > Oracle Policy Automation > Create Policy Model",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'Policy Name is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of Policy Model without the required Policy Name. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Run Policy Interview Where Multiple Contradictory Rules Apply — Intelligent Advisor",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has Intelligent Advisor access role",
+        "Intelligent Advisor is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Intelligent Advisor",
+          "navigation_path": "Navigator > Service > Oracle Policy Automation",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Intelligent Advisor landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Policy Model form",
+          "navigation_path": "Navigator > Service > Oracle Policy Automation > Create Policy Model",
+          "ui_element": "Create Policy Model button",
+          "test_data": "",
+          "expected_result": "Create Policy Model form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > Service > Oracle Policy Automation > Create Policy Model",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "Policy: COMPLEX_ELIGIBILITY_RULE, Input: Employee Age: 65, Tenure: 1 year, Two rules: Age>=65 = eligible, Tenure<2yr = ineligible, Expected: Conflict resolution logic",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > Service > Oracle Policy Automation > Create Policy Model",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Policy Model gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}

@@ -1,0 +1,1060 @@
+{
+  "[25C] Supply Chain Orchestration — Notify Users About Supply Disruptions": {
+    "tc_name": "[25C] Supply Chain Orchestration — Notify Users About Supply Disruptions",
+    "module": "Supply Chain Orchestration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Notify Users About Supply Disruptions are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Orchestration",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Supply Chain Orchestration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Notify Users About Supply Disruptions settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Notify Users About Supply Disruptions configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Notify Users About Supply Disruptions details are saved correctly",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All entered data is displayed accurately; Notify Users About Supply Disruptions is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Notify Users About Supply Disruptions' workflow in Supply Chain Orchestration as per specification."
+  },
+  "[25C] Supply Chain Orchestration — Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning": {
+    "tc_name": "[25C] Supply Chain Orchestration — Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning",
+    "module": "Supply Chain Orchestration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Orchestration",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Supply Chain Orchestration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning details are saved correctly",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning' workflow in Supply Chain Orchestration as per specification."
+  },
+  "[25C] Supply Chain Orchestration — Redwood: Include Item Details from Product Information Management When You Search": {
+    "tc_name": "[25C] Supply Chain Orchestration — Redwood: Include Item Details from Product Information Management When You Search",
+    "module": "Supply Chain Orchestration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Include Item Details from Product Information Management When You Search are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Orchestration",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Supply Chain Orchestration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: Include Item Details from Product Information Management When You Search",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: Include Item Details from Product Information Management When You Search information is complete and accurate",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All Redwood: Include Item Details from Product Information Management When You Search data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Include Item Details from Product Information Management When You Search' workflow in Supply Chain Orchestration as per specification."
+  },
+  "[25C] Supply Chain Orchestration — Use Direct Integrations Between Supply Chain Orchestration and Procurement": {
+    "tc_name": "[25C] Supply Chain Orchestration — Use Direct Integrations Between Supply Chain Orchestration and Procurement",
+    "module": "Supply Chain Orchestration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Use Direct Integrations Between Supply Chain Orchestration and Procurement are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Orchestration",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Supply Chain Orchestration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Use Direct Integrations Between Supply Chain Orchestration and Procurement test",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Use Direct Integrations Between Supply Chain Orchestration and Procurement action",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Use Direct Integrations Between Supply Chain Orchestration and Procurement process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Use Direct Integrations Between Supply Chain Orchestration and Procurement result in the system",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "System reflects the Use Direct Integrations Between Supply Chain Orchestration and Procurement changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use Direct Integrations Between Supply Chain Orchestration and Procurement' workflow in Supply Chain Orchestration as per specification."
+  },
+  "[25D] Supply Chain Orchestration — Add Lines to Existing Transfer Orders Using a REST Resource": {
+    "tc_name": "[25D] Supply Chain Orchestration — Add Lines to Existing Transfer Orders Using a REST Resource",
+    "module": "Supply Chain Orchestration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Add Lines to Existing Transfer Orders Using a REST Resource are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Orchestration",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Supply Chain Orchestration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Add Lines to Existing Transfer Orders Using a REST Resource settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Add Lines to Existing Transfer Orders Using a REST Resource configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Add Lines to Existing Transfer Orders Using a REST Resource details are saved correctly",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All entered data is displayed accurately; Add Lines to Existing Transfer Orders Using a REST Resource is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Add Lines to Existing Transfer Orders Using a REST Resource' workflow in Supply Chain Orchestration as per specification."
+  },
+  "[25D] Supply Chain Orchestration — Create Purchase Orders in Alternative UOMs": {
+    "tc_name": "[25D] Supply Chain Orchestration — Create Purchase Orders in Alternative UOMs",
+    "module": "Supply Chain Orchestration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create Purchase Orders in Alternative UOMs are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Orchestration",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Supply Chain Orchestration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create Purchase Orders in Alternative UOMs settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Create Purchase Orders in Alternative UOMs configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create Purchase Orders in Alternative UOMs details are saved correctly",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All entered data is displayed accurately; Create Purchase Orders in Alternative UOMs is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create Purchase Orders in Alternative UOMs' workflow in Supply Chain Orchestration as per specification."
+  },
+  "[25D] Supply Chain Orchestration — Create Work Orders Using the Supply Requests REST Resource": {
+    "tc_name": "[25D] Supply Chain Orchestration — Create Work Orders Using the Supply Requests REST Resource",
+    "module": "Supply Chain Orchestration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create Work Orders Using the Supply Requests REST Resource are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Orchestration",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Supply Chain Orchestration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create Work Orders Using the Supply Requests REST Resource settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Create Work Orders Using the Supply Requests REST Resource configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create Work Orders Using the Supply Requests REST Resource details are saved correctly",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All entered data is displayed accurately; Create Work Orders Using the Supply Requests REST Resource is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create Work Orders Using the Supply Requests REST Resource' workflow in Supply Chain Orchestration as per specification."
+  },
+  "[25D] Supply Chain Orchestration — Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration": {
+    "tc_name": "[25D] Supply Chain Orchestration — Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration",
+    "module": "Supply Chain Orchestration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Orchestration",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Supply Chain Orchestration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration details are saved correctly",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration' workflow in Supply Chain Orchestration as per specification."
+  },
+  "[26A] Supply Chain Orchestration — Create Intraorganization Transfer Requests Without Selecting Source Subinventory": {
+    "tc_name": "[26A] Supply Chain Orchestration — Create Intraorganization Transfer Requests Without Selecting Source Subinventory",
+    "module": "Supply Chain Orchestration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create Intraorganization Transfer Requests Without Selecting Source Subinventory are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Orchestration",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Supply Chain Orchestration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create Intraorganization Transfer Requests Without Selecting Source Subinventory settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Create Intraorganization Transfer Requests Without Selecting Source Subinventory configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create Intraorganization Transfer Requests Without Selecting Source Subinventory details are saved correctly",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All entered data is displayed accurately; Create Intraorganization Transfer Requests Without Selecting Source Subinventory is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create Intraorganization Transfer Requests Without Selecting Source Subinventory' workflow in Supply Chain Orchestration as per specification."
+  },
+  "[26A] Supply Chain Orchestration — Delete Temporary Data Created When Exploding Configured Items": {
+    "tc_name": "[26A] Supply Chain Orchestration — Delete Temporary Data Created When Exploding Configured Items",
+    "module": "Supply Chain Orchestration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Delete Temporary Data Created When Exploding Configured Items are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Orchestration",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Supply Chain Orchestration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Delete Temporary Data Created When Exploding Configured Items settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Delete Temporary Data Created When Exploding Configured Items configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Delete Temporary Data Created When Exploding Configured Items details are saved correctly",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All entered data is displayed accurately; Delete Temporary Data Created When Exploding Configured Items is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Delete Temporary Data Created When Exploding Configured Items' workflow in Supply Chain Orchestration as per specification."
+  },
+  "[26A] Supply Chain Orchestration — Use Direct Integrations Between Supply Chain Orchestration and Inventory": {
+    "tc_name": "[26A] Supply Chain Orchestration — Use Direct Integrations Between Supply Chain Orchestration and Inventory",
+    "module": "Supply Chain Orchestration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Use Direct Integrations Between Supply Chain Orchestration and Inventory are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Orchestration",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Supply Chain Orchestration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Use Direct Integrations Between Supply Chain Orchestration and Inventory test",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Use Direct Integrations Between Supply Chain Orchestration and Inventory action",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Use Direct Integrations Between Supply Chain Orchestration and Inventory process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Use Direct Integrations Between Supply Chain Orchestration and Inventory result in the system",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "System reflects the Use Direct Integrations Between Supply Chain Orchestration and Inventory changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use Direct Integrations Between Supply Chain Orchestration and Inventory' workflow in Supply Chain Orchestration as per specification."
+  },
+  "[26A] Supply Chain Orchestration — Use Direct Integrations Between Supply Chain Orchestration and Manufacturing": {
+    "tc_name": "[26A] Supply Chain Orchestration — Use Direct Integrations Between Supply Chain Orchestration and Manufacturing",
+    "module": "Supply Chain Orchestration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Use Direct Integrations Between Supply Chain Orchestration and Manufacturing are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Orchestration",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Supply Chain Orchestration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Use Direct Integrations Between Supply Chain Orchestration and Manufacturing test",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Use Direct Integrations Between Supply Chain Orchestration and Manufacturing action",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Use Direct Integrations Between Supply Chain Orchestration and Manufacturing process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Use Direct Integrations Between Supply Chain Orchestration and Manufacturing result in the system",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "System reflects the Use Direct Integrations Between Supply Chain Orchestration and Manufacturing changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use Direct Integrations Between Supply Chain Orchestration and Manufacturing' workflow in Supply Chain Orchestration as per specification."
+  },
+  "[26B] Supply Chain Orchestration — Redwood: Enable Supply Chain Orchestration's Redesigned Landing Page": {
+    "tc_name": "[26B] Supply Chain Orchestration — Redwood: Enable Supply Chain Orchestration's Redesigned Landing Page",
+    "module": "Supply Chain Orchestration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Enable Supply Chain Orchestration's Redesigned Landing Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Orchestration",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Supply Chain Orchestration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Enable Supply Chain Orchestration's Redesigned Landing Page settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Redwood: Enable Supply Chain Orchestration's Redesigned Landing Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Enable Supply Chain Orchestration's Redesigned Landing Page details are saved correctly",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All entered data is displayed accurately; Redwood: Enable Supply Chain Orchestration's Redesigned Landing Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Enable Supply Chain Orchestration's Redesigned Landing Page' workflow in Supply Chain Orchestration as per specification."
+  },
+  "[26B] Supply Chain Orchestration — Use Supply Chain Orchestration to Support Contract Manufacturing for Process Manufacturing In Your Plan-to-Produce Flows": {
+    "tc_name": "[26B] Supply Chain Orchestration — Use Supply Chain Orchestration to Support Contract Manufacturing for Process Manufacturing In Your Plan-to-Produce Flows",
+    "module": "Supply Chain Orchestration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Use Supply Chain Orchestration to Support Contract Manufacturing for Process Manufacturing In Your Plan-to-Produce Flows are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Orchestration",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Supply Chain Orchestration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Use Supply Chain Orchestration to Support Contract Manufacturing for Process Manufacturing In Your Plan-to-Produce Flows",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Use Supply Chain Orchestration to Support Contract Manufacturing for Process Manufacturing In Your Plan-to-Produce Flows process/flow",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Use Supply Chain Orchestration to Support Contract Manufacturing for Process Manufacturing In Your Plan-to-Produce Flows process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Supply Chain Orchestration > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Use Supply Chain Orchestration to Support Contract Manufacturing for Process Manufacturing In Your Plan-to-Produce Flows output and downstream data",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Use Supply Chain Orchestration to Support Contract Manufacturing for Process Manufacturing In Your Plan-to-Produce Flows has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Use Supply Chain Orchestration to Support Contract Manufacturing for Process Manufacturing In Your Plan-to-Produce Flows' workflow in Supply Chain Orchestration as per specification."
+  },
+  "[26C] Supply Chain Orchestration — Create Transfer Orders with Header Level Descriptive Flexfields": {
+    "tc_name": "[26C] Supply Chain Orchestration — Create Transfer Orders with Header Level Descriptive Flexfields",
+    "module": "Supply Chain Orchestration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create Transfer Orders with Header Level Descriptive Flexfields are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Orchestration",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Supply Chain Orchestration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create Transfer Orders with Header Level Descriptive Flexfields settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Create Transfer Orders with Header Level Descriptive Flexfields configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create Transfer Orders with Header Level Descriptive Flexfields details are saved correctly",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All entered data is displayed accurately; Create Transfer Orders with Header Level Descriptive Flexfields is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create Transfer Orders with Header Level Descriptive Flexfields' workflow in Supply Chain Orchestration as per specification."
+  },
+  "[26C] Supply Chain Orchestration — Create Work Orders with Find Numbers for Substituted Components": {
+    "tc_name": "[26C] Supply Chain Orchestration — Create Work Orders with Find Numbers for Substituted Components",
+    "module": "Supply Chain Orchestration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create Work Orders with Find Numbers for Substituted Components are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Chain Orchestration",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Supply Chain Orchestration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create Work Orders with Find Numbers for Substituted Components settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The Create Work Orders with Find Numbers for Substituted Components configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create Work Orders with Find Numbers for Substituted Components details are saved correctly",
+        "navigation": "Navigator > Supply Chain Orchestration",
+        "expected_result": "All entered data is displayed accurately; Create Work Orders with Find Numbers for Substituted Components is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create Work Orders with Find Numbers for Substituted Components' workflow in Supply Chain Orchestration as per specification."
+  }
+}

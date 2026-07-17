@@ -1,0 +1,290 @@
+{
+  "kb_id": "5b5e5092-7e53-4f32-bce0-67958391d03b",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:33:01.856678+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:33:01.856691+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Plan to Produce",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Plan to Produce \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "analyze",
+    "auto",
+    "chain",
+    "define",
+    "environment",
+    "l3_gap_closure",
+    "manage",
+    "manufacturing",
+    "plan to produce",
+    "planning",
+    "production",
+    "supply"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure",
+    "module": "Plan to Produce",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Supply Chain Planning > Manage Order Promising > Promise Orders"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Supply Chain Planning > Manage Enterprise Quality > Manage Quality Events"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Production > Define Manufacturing Environment > Define Manufacturing Setups"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Production > Define Manufacturing Environment > Define Manufacturing Processes"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Production > Define Manufacturing Environment > Define Manufacturing Materials"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Production > Manage Production > Manage Discrete Production"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Production > Manage Production > Manage Lot Based Production"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Production > Manage Production > Optimize and Manage Process Based Production"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Verify Analyze Supply Chain Planning Performance Run",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has role 'Supply Chain Planner' and login credentials",
+        "At least one planning version with completed supply/demand data exists",
+        "Oracle Fusion Cloud environment is up and Navigator is accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "username: planner_user, password: ********",
+          "expected_result": "User is authenticated and lands on Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator",
+          "navigation_path": "Home > Navigator",
+          "ui_element": "Navigator icon (grid) in the global header",
+          "test_data": "",
+          "expected_result": "Navigator pane expands displaying list of functional areas"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Analyze Supply Chain Planning Performance page",
+          "navigation_path": "Navigator > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance",
+          "ui_element": "Analyze Supply Chain Planning Performance link",
+          "test_data": "",
+          "expected_result": "Analyze Supply Chain Planning Performance page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Select Planning Version",
+          "navigation_path": "Analyze Supply Chain Planning Performance > Planning Version dropdown",
+          "ui_element": "Planning Version dropdown list",
+          "test_data": "Planning Version: 'FY2025_Q1'",
+          "expected_result": "Selected planning version is reflected in the UI"
+        },
+        {
+          "step_no": 5,
+          "action": "Select Scenario",
+          "navigation_path": "Analyze Supply Chain Planning Performance > Scenario dropdown",
+          "ui_element": "Scenario dropdown list",
+          "test_data": "Scenario: 'Baseline'",
+          "expected_result": "Selected scenario is reflected in the UI"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter Date Range for analysis",
+          "navigation_path": "Analyze Supply Chain Planning Performance > From Date field / To Date field",
+          "ui_element": "From Date picker, To Date picker",
+          "test_data": "From Date: 2025-01-01, To Date: 2025-03-31",
+          "expected_result": "Date range is accepted without validation errors"
+        },
+        {
+          "step_no": 7,
+          "action": "Select Performance Metric",
+          "navigation_path": "Analyze Supply Chain Planning Performance > Performance Metric dropdown",
+          "ui_element": "Performance Metric dropdown list",
+          "test_data": "Metric: 'Service Level'",
+          "expected_result": "Metric 'Service Level' is selected"
+        },
+        {
+          "step_no": 8,
+          "action": "Click the 'Run' button",
+          "navigation_path": "Analyze Supply Chain Planning Performance > Run button",
+          "ui_element": "Run button",
+          "test_data": "",
+          "expected_result": "Analysis job is submitted and progress indicator appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify analysis results are displayed",
+          "navigation_path": "Analyze Supply Chain Planning Performance > Results grid",
+          "ui_element": "Results data grid showing period, service level, variance",
+          "test_data": "",
+          "expected_result": "Results grid populates with data for each period within the selected date range, displaying correct service level percentages"
+        },
+        {
+          "step_no": 10,
+          "action": "Export results to Excel",
+          "navigation_path": "Analyze Supply Chain Planning Performance > Export icon",
+          "ui_element": "Export to Excel icon/button",
+          "test_data": "",
+          "expected_result": "Excel file is downloaded containing the same data shown in the results grid"
+        }
+      ],
+      "expected_final_outcome": "User successfully runs the Analyze Supply Chain Planning Performance analysis with selected parameters and views accurate results, confirming that the performance analysis functionality works as expected",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Issue and Dispense Materials for Production Order - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Production Manager role",
+        "Production order exists in 'Released' status with required materials stocked",
+        "Material inventory levels are sufficient",
+        "User logged into Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: prod_manager, Password: ********",
+          "expected_result": "User is authenticated and lands on home page with Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Issue and Dispense Materials page",
+          "navigation_path": "Navigator > Production > Production Execution > Issue and Dispense Materials",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Issue and Dispense Materials landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the production order to be executed",
+          "navigation_path": "Issue and Dispense Materials > Search",
+          "ui_element": "Search field, Search button",
+          "test_data": "Production Order Number: PO12345",
+          "expected_result": "Production order PO12345 appears in the result list with status 'Released'"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the production order and click 'Start Issue'",
+          "navigation_path": "Issue and Dispense Materials > Results Grid",
+          "ui_element": "Checkbox next to PO12345, 'Start Issue' button",
+          "test_data": "",
+          "expected_result": "Issue and Dispense Materials wizard opens showing required material lines"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify material availability for each line item",
+          "navigation_path": "Start Issue Wizard > Material Lines",
+          "ui_element": "Material line grid showing 'On Hand Qty' and 'Required Qty'",
+          "test_data": "",
+          "expected_result": "On Hand Qty >= Required Qty for all lines"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter quantity to issue for each material (full required quantity)",
+          "navigation_path": "Start Issue Wizard > Material Lines",
+          "ui_element": "Issue Qty column editable cells",
+          "test_data": "Issue Qty = Required Qty for each line",
+          "expected_result": "Quantity fields accept the values without error"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Issue' to dispense materials",
+          "navigation_path": "Start Issue Wizard > Action Bar",
+          "ui_element": "'Issue' button",
+          "test_data": "",
+          "expected_result": "System processes the issue, displays confirmation message 'Materials issued successfully'"
+        },
+        {
+          "step_no": 8,
+          "action": "Validate inventory updates",
+          "navigation_path": "Navigator > Inventory Management > Inventory Balances",
+          "ui_element": "Search field",
+          "test_data": "Material IDs from order",
+          "expected_result": "On Hand Qty for each material decreased by the issued amount"
+        },
+        {
+          "step_no": 9,
+          "action": "Close the Issue and Dispense Materials screen",
+          "navigation_path": "Issue and Dispense Materials > Action Bar",
+          "ui_element": "'Done' button",
+          "test_data": "",
+          "expected_result": "Screen returns to the home page; production order status changes to 'In Execution'"
+        }
+      ],
+      "expected_final_outcome": "Materials are successfully issued and dispensed for the production order, inventory quantities are reduced accordingly, and the production order moves to 'In Execution' status without errors",
+      "tc_id": "GAP-013",
+      "scenario_id": "GAP-13",
+      "requirement_id": "GAP-13",
+      "l2_process": "Production > Execute Production > Issue and Dispense Materials",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Execute Production > Issue and Dispense Materials"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

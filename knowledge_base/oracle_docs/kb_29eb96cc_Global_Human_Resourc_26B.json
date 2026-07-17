@@ -1,0 +1,37 @@
+{
+  "kb_id": "29eb96cc-d38e-46c4-b719-38bfc92681b9",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:40.724487+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:40.724487+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Human Resources",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigh",
+    "guide_title": "Implementing Global Human Resources",
+    "chapter_title": "Model Legal Entities",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/model-legal-entities.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigh",
+    "global human resources",
+    "hcm",
+    "legal entity and its relationship to business units",
+    "legal entity and its relationship to divisions",
+    "oracle_docs",
+    "the importance of using legal entities on transactions"
+  ],
+  "content": "Oracle HCM \u2014 Global Human Resources: Implementing Global Human Resources. Chapter: Model Legal Entities. Sections: The Importance of Using Legal Entities on Transactions, Legal Entity and Its Relationship to Business Units, Legal Entity and Its Relationship to Divisions, Legal Entity and Its Relationship to Ledgers, Legal Entity and Its Relationship to Balancing Segments. Oracle Fusion Cloud Applications support the modeling of your legal entities. If you make purchases from or sell to other legal entities, define these other legal entities in your customer and supplier registers. These registers are part of the Oracle Trading Community Architecture. When your legal entities are trading with each other,\nrepresent them as legal entities and as customers and suppliers in\nyour customer and supplier registers. Use legal entity relationships\nto determine which transactions are intercompany and require intercompany\naccounting. Your legal entities can be identified as legal employers\nand therefore, are available for use in Human Capital Management (HCM)\napplications. Several decisions you should consider when you create\nlegal entities. The importance of using legal entity\non transactions Legal entity and its relationship to\nbusiness units Legal entity and its relationship to\ndivisions Legal entity and its relationship to\nledgers Legal entity and its relationship to\nbalancing segments Legal entity and its relationship to\nconsolidation rules Legal entity and its relationship to\nintercompany transactions Legal entity and its relationship to\nworker assignments and legal employer Legal entity and payroll reporting Legal reporting units The Importance of Using Legal Entities on Transactions All of the assets of the enterprise are owned by individual legal entities. Oracle Fusion Cloud Financials allow your users to enter legal entities on transactions that represent a movement in value or obligation. For example, a sales order creates an obligation\non the legal entity that books the order and promises to deliver the\ngoods on the acknowledged date. The creation also creates an obligation\non the purchaser to receive and pay for those goods. Contract law\nin most countries contains statutes that state damages can be sought\nfor both: Actual losses, putting the injured\nparty in the same state as if they had not entered into the contract. What is called loss of bargain,\nor the profit that would have made on a transaction. In another example, if you revalued your inventory in a warehouse to account for raw material price increases, the revaluation and revaluation reserves must be reflected in your legal entity's accounts. In Oracle Fusion Cloud Applications, your inventory within an inventory organization is managed by a single business unit and belongs to one legal entity. Legal Entity and Its Relationship to Business Units A business unit can process transactions on behalf of many\nlegal entities. Frequently, a business unit is part of a single legal\nentity. In most cases, the legal entity is explicit on your transactions.\nFor example, a payables invoice has an explicit legal entity field.\nYour accounts payables department can process supplier invoices on\nbehalf of one or many business units. In some cases, your legal entity is inferred from your business unit that's processing the transaction. For example, Business Unit ACM UK has a",
+  "chapter_title": "Model Legal Entities",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/model-legal-entities.html",
+  "guide_title": "Implementing Global Human Resources",
+  "product": "Global Human Resources",
+  "pillar": "HCM"
+}

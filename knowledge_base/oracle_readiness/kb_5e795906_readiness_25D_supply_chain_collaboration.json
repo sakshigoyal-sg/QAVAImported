@@ -1,0 +1,129 @@
+{
+  "kb_id": "5e795906",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:46:33.106953+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Supply Chain Collaboration",
+    "area": "scm",
+    "feature_count": 13,
+    "module_count": 4
+  },
+  "summary": "Supply Chain Collaboration 25D What's New: 13 features across 4 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Supply Chain Collaboration",
+    "SCM",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Collaboration Messaging Framework",
+    "Supply Chain Collaboration",
+    "Supply Chain Orchestration"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Collaboration Messaging Framework",
+      "module": "Collaboration Messaging Framework",
+      "severity": "Low",
+      "severity_justification": "5 features, 0 require opt-in.",
+      "impact_description": "5 new features in Collaboration Messaging Framework.",
+      "affected_features": [
+        "AI Agent: B2B Message Converter",
+        "Include User-Defined Shipment Attributes in Outbound Shipment Notification Messages Using a REST Resource",
+        "Redwood: Manage B2B Message History Using a Redwood Page",
+        "Redwood: Set Up Brazil Tax Authority Messaging Using a Redwood Page",
+        "Send B2B Messages to Your Partners Using OAuth 2.0 Authorization"
+      ],
+      "key_changes": [
+        "AI Agent: B2B Message Converter",
+        "Include User-Defined Shipment Attributes in Outbound Shipment Notification Messages Using a REST Resource",
+        "Redwood: Manage B2B Message History Using a Redwood Page",
+        "Redwood: Set Up Brazil Tax Authority Messaging Using a Redwood Page",
+        "Send B2B Messages to Your Partners Using OAuth 2.0 Authorization"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Supply Chain Collaboration",
+      "module": "Supply Chain Collaboration",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Supply Chain Collaboration.",
+      "affected_features": [
+        "Redwood: Publish Data for Demand Collaboration Using a New User Experience"
+      ],
+      "key_changes": [
+        "Redwood: Publish Data for Demand Collaboration Using a New User Experience"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "6 features, 0 require opt-in.",
+      "impact_description": "6 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration",
+        "Add Lines to Existing Transfer Orders Using a REST Resource",
+        "Create Purchase Orders in Alternative UOMs",
+        "Create Work Orders Using the Supply Requests REST Resource",
+        "Notify Order Management When Back-to-Back Supply Arrives Early",
+        "Redwood: Add Lines to Existing Transfer Orders Using a Redwood Page"
+      ],
+      "key_changes": [
+        "Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration",
+        "Add Lines to Existing Transfer Orders Using a REST Resource",
+        "Create Purchase Orders in Alternative UOMs",
+        "Create Work Orders Using the Supply Requests REST Resource",
+        "Notify Order Management When Back-to-Back Supply Arrives Early",
+        "Redwood: Add Lines to Existing Transfer Orders Using a Redwood Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Collaboration Messaging Framework",
+    "Supply Chain Collaboration",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Collaboration Messaging Framework changes and run regression tests.",
+    "Review Supply Chain Collaboration changes and run regression tests.",
+    "Review Supply Chain Orchestration changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Supply Chain Collaboration 25D delivers 13 new features and enhancements across 4 functional areas. AI-driven features: 2. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": [
+    "AI Agent: B2B Message Converter",
+    "Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration"
+  ]
+}

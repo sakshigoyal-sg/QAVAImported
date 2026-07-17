@@ -1,0 +1,193 @@
+{
+  "kb_id": "824d3f58-0b04-4961-8d64-ed5f45fc96ab",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:33:20.768936+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:33:20.768965+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Record to Report",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Record to Report \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Record to Report \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "capture",
+    "control",
+    "direct",
+    "financial",
+    "l3_gap_closure",
+    "manage",
+    "record to report",
+    "transactions"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Record to Report \u2014 Coverage Gap Closure",
+    "module": "Record to Report",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Financial Control > Capture Transactions > Record and Edit Standard Journal Entries"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Financial Control > Capture Transactions > Record Allocations and Periodic Entries"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Financial Control > Capture Transactions > Approve Journals"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Financial Control > Manage Direct Taxes > Update Return to Accrual Amounts"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Financial Control > Manage Direct Taxes > Book to Tax Adjustments"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Financial Control > Manage Direct Taxes > Calculate Deferred Tax"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Financial Control > Manage Direct Taxes > Calculate and Reconcile Effective Tax Rate (ETR)"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Financial Control > Manage Direct Taxes > Manage Consolidated Tax Provision"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Financial Control > Manage Direct Taxes > Manage CBCR Filings (Country by Country)"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Financial Control > Manage Direct Taxes > Calculate and Manage Pillar 2 Filings"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Calculate and Reconcile Effective Tax Rate - Positive Scenario",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the 'Tax Manager' role and has login credentials",
+        "Direct tax configurations (tax codes, tax jurisdictions, and tax rates) are already set up",
+        "Fiscal period FY2025 Period 3 is open and posted",
+        "Tax ledger balances are up to date for the selected period"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: tax_manager_user, Password: ********",
+          "expected_result": "User successfully logged in and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Calculate Effective Tax Rate screen",
+          "navigation_path": "Navigator > Financial Management > General Ledger > Tax Management > Direct Taxes > Calculate Effective Tax Rate",
+          "ui_element": "Menu items leading to 'Calculate Effective Tax Rate' page",
+          "test_data": "",
+          "expected_result": "The 'Calculate Effective Tax Rate' page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the tax period for calculation",
+          "navigation_path": "Calculate Effective Tax Rate page",
+          "ui_element": "Tax Period dropdown",
+          "test_data": "Fiscal Year 2025, Period 3",
+          "expected_result": "Tax period FY2025 Period 3 is selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the 'Run Calculation' button",
+          "navigation_path": "Calculate Effective Tax Rate page",
+          "ui_element": "Run Calculation button",
+          "test_data": "",
+          "expected_result": "Calculation job is submitted and a confirmation message 'Job submitted successfully' appears"
+        },
+        {
+          "step_no": 5,
+          "action": "Monitor the calculation job status",
+          "navigation_path": "Navigator > Tools > Job Scheduler > View Job History",
+          "ui_element": "Job History grid, filter for 'Calculate Effective Tax Rate' job",
+          "test_data": "",
+          "expected_result": "Job status changes to 'Completed' within acceptable time frame and no errors are reported"
+        },
+        {
+          "step_no": 6,
+          "action": "Open the Effective Tax Rate results page",
+          "navigation_path": "Navigator > Financial Management > General Ledger > Tax Management > Direct Taxes > Effective Tax Rate",
+          "ui_element": "Effective Tax Rate grid",
+          "test_data": "",
+          "expected_result": "The grid displays the calculated ETR values for each tax code for FY2025 Period 3"
+        },
+        {
+          "step_no": 7,
+          "action": "Validate a sample ETR value against expected calculation",
+          "navigation_path": "Effective Tax Rate grid",
+          "ui_element": "ETR value cell for tax code 'TX001'",
+          "test_data": "Expected ETR: 22.5%",
+          "expected_result": "Displayed ETR matches the expected value of 22.5%"
+        },
+        {
+          "step_no": 8,
+          "action": "Click the 'Reconcile' button to finalize the ETR",
+          "navigation_path": "Effective Tax Rate page",
+          "ui_element": "Reconcile button",
+          "test_data": "",
+          "expected_result": "Reconciliation process completes and a message 'Reconciliation successful' appears; status changes to 'Reconciled'"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify that the tax ledger entries reflect the reconciled ETR",
+          "navigation_path": "Navigator > Financial Management > General Ledger > Tax Management > Direct Taxes > Tax Ledger",
+          "ui_element": "Tax Ledger grid filtered by period FY2025 Period 3",
+          "test_data": "",
+          "expected_result": "Tax ledger shows updated entries corresponding to the reconciled ETR values"
+        },
+        {
+          "step_no": 10,
+          "action": "Log out of the application",
+          "navigation_path": "User Menu > Sign Out",
+          "ui_element": "Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and redirected to the login page"
+        }
+      ],
+      "expected_final_outcome": "Effective Tax Rate for FY2025 Period 3 is calculated accurately, reconciled without errors, and tax ledger entries are updated accordingly.",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Financial Control > Manage Direct Taxes > Calculate and Reconcile Effective Tax Rate (ETR)",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Direct Taxes > Calculate and Reconcile Effective Tax Rate (ETR)"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

@@ -1,0 +1,1024 @@
+{
+  "kb_id": "dc5bbb2d-d9b2-441c-a329-2d8c68efb5bb",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T02:27:06.488766+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T02:27:06.488784+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "analyze",
+    "auto",
+    "corporate",
+    "employee",
+    "environment,",
+    "hire to retire",
+    "l3_gap_closure",
+    "lifecycle",
+    "manage",
+    "workforce"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Employee Lifecycle > Manage Corporate Social Responsibilities > Manage Volunteering"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Employee Lifecycle > Manage Corporate Social Responsibilities > Participate in Volunteering"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Employee Lifecycle > Analyze Workforce Deployment > Model Workforce Changes"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Employee Lifecycle > Analyze Workforce Deployment > Analyze Workforce Modeling Changes"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Employee Lifecycle > Manage Environment, Health and Safety > Create Environment, Health and Safety Incident"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Investigation"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Actions"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Employee Lifecycle > Manage Environment, Health and Safety > Close Environment, Health and Safety Incident"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Verify Volunteering Record",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged into Oracle Fusion Cloud with CSR Manager role",
+        "Employee record (e.g., John Doe) is active in the system",
+        "Volunteering category (e.g., Community Service) is configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: csr_manager, Password: ********",
+          "expected_result": "Dashboard loads and user is authenticated"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select Manage Volunteering",
+          "navigation_path": "Navigator > Workforce Management > Workforce Structures > Corporate Social Responsibility > Manage Volunteering",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Volunteering landing page is displayed with list of existing records"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to add a new volunteering record",
+          "navigation_path": "Navigator > Workforce Management > Workforce Structures > Corporate Social Responsibility > Manage Volunteering",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "Create Volunteering page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter volunteering details",
+          "navigation_path": "Navigator > Workforce Management > Workforce Structures > Corporate Social Responsibility > Manage Volunteering > Create Volunteering",
+          "ui_element": "Fields: Employee, Volunteering Type, Start Date, End Date, Hours, Description",
+          "test_data": "Employee: John Doe; Volunteering Type: Community Service; Start Date: 2024-08-01; End Date: 2024-08-01; Hours: 5; Description: Tree planting event",
+          "expected_result": "All fields accept the input without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Navigator > Workforce Management > Workforce Structures > Corporate Social Responsibility > Manage Volunteering > Create Volunteering",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Record is saved and the user returns to the Manage Volunteering list page"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created volunteering record",
+          "navigation_path": "Navigator > Workforce Management > Workforce Structures > Corporate Social Responsibility > Manage Volunteering",
+          "ui_element": "Search bar and filter fields",
+          "test_data": "Employee: John Doe; Volunteering Type: Community Service; Date: 2024-08-01",
+          "expected_result": "The newly created record appears in the result set with correct details"
+        }
+      ],
+      "expected_final_outcome": "Volunteering record is successfully created, saved, and visible in the Manage Volunteering list with accurate information",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Employee Lifecycle > Manage Corporate Social Responsibilities > Manage Volunteering",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Corporate Social Responsibilities > Manage Volunteering"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Register for Volunteering Event - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee user account with valid credentials exists and is active",
+        "Corporate Social Responsibility (CSR) module is enabled in Oracle Fusion Cloud",
+        "At least one volunteer opportunity is configured and published",
+        "Employee has necessary role permissions to view and register for volunteer events"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid username and password, then click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: jdoe@example.com; Password: CorrectPassword123",
+          "expected_result": "User is logged in and lands on the Home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Volunteer Opportunities page",
+          "navigation_path": "Navigator > Workforce Management > Corporate Social Responsibility > Volunteering > Volunteer Opportunities",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Volunteer Opportunities page is displayed showing a list of active volunteer events"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for a specific volunteer event using the keyword filter",
+          "navigation_path": "Navigator > Workforce Management > Corporate Social Responsibility > Volunteering > Volunteer Opportunities",
+          "ui_element": "Search box",
+          "test_data": "Keyword: \"Community Clean\u2011Up\"",
+          "expected_result": "The list filters to show the \"Community Clean\u2011Up\" event"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the \"Community Clean\u2011Up\" event from the results",
+          "navigation_path": "Navigator > Workforce Management > Corporate Social Responsibility > Volunteering > Volunteer Opportunities",
+          "ui_element": "Event row hyperlink",
+          "test_data": "",
+          "expected_result": "Event details page opens, displaying date, location, capacity, and a \"Register\" button"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the \"Register\" button to enroll in the event",
+          "navigation_path": "Navigator > Workforce Management > Corporate Social Responsibility > Volunteering > Volunteer Opportunities > Event Details",
+          "ui_element": "Register button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears asking to confirm registration"
+        },
+        {
+          "step_no": 6,
+          "action": "Confirm registration by clicking \"Yes\" in the dialog",
+          "navigation_path": "Navigator > Workforce Management > Corporate Social Responsibility > Volunteering > Volunteer Opportunities > Event Details",
+          "ui_element": "Confirmation dialog \u2013 Yes button",
+          "test_data": "",
+          "expected_result": "System processes the registration and displays a success message \u201cYou have successfully registered for Community Clean\u2011Up.\u201d"
+        },
+        {
+          "step_no": 7,
+          "action": "Navigate to My Volunteering History to verify the registration",
+          "navigation_path": "Navigator > Workforce Management > Corporate Social Responsibility > Volunteering > My Volunteering History",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The newly registered \"Community Clean\u2011Up\" event appears in the list with status \u201cRegistered\u201d and correct date"
+        }
+      ],
+      "expected_final_outcome": "Employee is successfully registered for the selected volunteering event and the participation record is visible in My Volunteering History with correct details",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Employee Lifecycle > Manage Corporate Social Responsibilities > Participate in Volunteering",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Corporate Social Responsibilities > Participate in Volunteering"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Run Workforce Change Model - Add Positions",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Analyst role with access to Workforce Modeling",
+        "Employee master data and position master data are loaded in the system",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: HRUser, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Workforce Modeling Dashboard",
+          "navigation_path": "Navigator > Workforce Modeling > Workforce Modeling Dashboard",
+          "ui_element": "Workforce Modeling tile",
+          "test_data": "",
+          "expected_result": "Workforce Modeling Dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Model Workforce Changes' link",
+          "navigation_path": "Navigator > Workforce Modeling > Workforce Modeling Dashboard",
+          "ui_element": "Model Workforce Changes link",
+          "test_data": "",
+          "expected_result": "Model Workforce Changes page opens with list of existing models"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the 'Create Model' button",
+          "navigation_path": "Navigator > Workforce Modeling > Model Workforce Changes",
+          "ui_element": "Create Model button",
+          "test_data": "",
+          "expected_result": "Create Model dialog appears"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter model details and save",
+          "navigation_path": "Navigator > Workforce Modeling > Model Workforce Changes > Create Model dialog",
+          "ui_element": "Model Name field, Description field, Save button",
+          "test_data": "Model Name: TestModel_2024Q3, Description: Automated test model for adding positions",
+          "expected_result": "Model 'TestModel_2024Q3' appears in the model list"
+        },
+        {
+          "step_no": 6,
+          "action": "Open the newly created model",
+          "navigation_path": "Navigator > Workforce Modeling > Model Workforce Changes",
+          "ui_element": "Model name link 'TestModel_2024Q3'",
+          "test_data": "",
+          "expected_result": "Model detail page opens showing tabs: Overview, Scenarios, Results"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Add Scenario' button",
+          "navigation_path": "Navigator > Workforce Modeling > Model Workforce Changes > Model Detail page",
+          "ui_element": "Add Scenario button",
+          "test_data": "",
+          "expected_result": "Add Scenario dialog appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Define a scenario to add new positions and save",
+          "navigation_path": "Navigator > Workforce Modeling > Model Workforce Changes > Add Scenario dialog",
+          "ui_element": "Scenario Name field, Scenario Type dropdown, Save button",
+          "test_data": "Scenario Name: Add New Positions, Scenario Type: Add Positions",
+          "expected_result": "Scenario 'Add New Positions' appears under the Scenarios tab"
+        },
+        {
+          "step_no": 9,
+          "action": "Within the scenario, click 'Add Position'",
+          "navigation_path": "Navigator > Workforce Modeling > Model Workforce Changes > Scenario Detail page",
+          "ui_element": "Add Position button",
+          "test_data": "",
+          "expected_result": "Add Position dialog appears"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter position details and save",
+          "navigation_path": "Navigator > Workforce Modeling > Model Workforce Changes > Add Position dialog",
+          "ui_element": "Position Title field, Grade field, Grade Step field, Location field, Save button",
+          "test_data": "Position Title: Software Engineer I, Grade: G4, Grade Step: 1, Location: New York, Quantity: 5",
+          "expected_result": "Five new positions are listed under the scenario"
+        },
+        {
+          "step_no": 11,
+          "action": "Assign existing employee(s) to the new positions",
+          "navigation_path": "Navigator > Workforce Modeling > Model Workforce Changes > Scenario Detail page",
+          "ui_element": "Assign Employees button, Employee selector, Assign button",
+          "test_data": "Select employee: John Doe (Employee ID 12345)",
+          "expected_result": "Employee John Doe is linked to one of the new positions"
+        },
+        {
+          "step_no": 12,
+          "action": "Save the scenario",
+          "navigation_path": "Navigator > Workforce Modeling > Model Workforce Changes > Scenario Detail page",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Scenario status changes to 'Ready to Run'"
+        },
+        {
+          "step_no": 13,
+          "action": "Run the workforce model",
+          "navigation_path": "Navigator > Workforce Modeling > Model Workforce Changes > Model Detail page",
+          "ui_element": "Run Model button",
+          "test_data": "",
+          "expected_result": "Model execution starts and status changes to 'Running'"
+        },
+        {
+          "step_no": 14,
+          "action": "Verify model completion and view results",
+          "navigation_path": "Navigator > Workforce Modeling > Model Workforce Changes > Model Detail page > Results tab",
+          "ui_element": "Results grid, Headcount forecast chart",
+          "test_data": "",
+          "expected_result": "Model status changes to 'Completed' and the forecast shows an increase of 5 headcount for New York location"
+        }
+      ],
+      "expected_final_outcome": "The workforce change model 'TestModel_2024Q3' is successfully created, the 'Add New Positions' scenario is defined with five new Software Engineer I positions, the model runs to completion, and the resulting headcount forecast reflects the added positions.",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Employee Lifecycle > Analyze Workforce Deployment > Model Workforce Changes",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Analyze Workforce Deployment > Model Workforce Changes"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Analyze Workforce Modeling Changes - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Workforce Modeling Analyst' security role assigned",
+        "At least one Workforce Model is defined and active",
+        "Relevant employee transaction data (hire, termination, transfer) is loaded for the selected period"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: wm_analyst, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Analyze Workforce Modeling Changes page",
+          "navigation_path": "Navigator > Workforce Modeling > Workforce Modeling > Analyze Workforce Modeling Changes",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Analyze Workforce Modeling Changes landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the Workforce Model to analyze",
+          "navigation_path": "Navigator > Workforce Modeling > Analyze Workforce Modeling Changes",
+          "ui_element": "Workforce Model dropdown",
+          "test_data": "Workforce Model: '2024 Global Model'",
+          "expected_result": "The selected model is populated in the form"
+        },
+        {
+          "step_no": 4,
+          "action": "Specify the analysis period",
+          "navigation_path": "Navigator > Workforce Modeling > Analyze Workforce Modeling Changes",
+          "ui_element": "From Date field, To Date field",
+          "test_data": "From Date: 2024-01-01, To Date: 2024-06-30",
+          "expected_result": "Date range is accepted and shown in the fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Select change types to include in the analysis",
+          "navigation_path": "Navigator > Workforce Modeling > Analyze Workforce Modeling Changes",
+          "ui_element": "Change Types multi\u2011select list",
+          "test_data": "Hire, Termination, Transfer",
+          "expected_result": "Selected change types are highlighted"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Run Analysis' button",
+          "navigation_path": "Navigator > Workforce Modeling > Analyze Workforce Modeling Changes",
+          "ui_element": "Run Analysis button",
+          "test_data": "",
+          "expected_result": "The system processes the request and displays a loading indicator"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify that the results grid appears with correct change records",
+          "navigation_path": "Navigator > Workforce Modeling > Analyze Workforce Modeling Changes",
+          "ui_element": "Results grid",
+          "test_data": "",
+          "expected_result": "Grid shows rows for hires, terminations, and transfers within the date range, each row includes Employee ID, Change Type, Effective Date, and Position"
+        },
+        {
+          "step_no": 8,
+          "action": "Validate a sample record's details against source data",
+          "navigation_path": "Navigator > Workforce Modeling > Analyze Workforce Modeling Changes",
+          "ui_element": "Grid row details pane",
+          "test_data": "Select first row",
+          "expected_result": "Details pane displays correct employee name, change type, and effective date matching source system"
+        },
+        {
+          "step_no": 9,
+          "action": "Export the analysis results to Excel",
+          "navigation_path": "Navigator > Workforce Modeling > Analyze Workforce Modeling Changes",
+          "ui_element": "Export button",
+          "test_data": "",
+          "expected_result": "A file named 'Workforce_Model_Changes_2024_Q2.xlsx' is downloaded"
+        },
+        {
+          "step_no": 10,
+          "action": "Open the exported Excel file and verify content",
+          "navigation_path": "Local file system",
+          "ui_element": "Excel application",
+          "test_data": "",
+          "expected_result": "Excel file contains the same rows and columns as displayed in the results grid"
+        }
+      ],
+      "expected_final_outcome": "The system successfully analyzes workforce modeling changes for the selected model and period, displays accurate results, and allows export of the data without errors",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Employee Lifecycle > Analyze Workforce Deployment > Analyze Workforce Modeling Changes",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Analyze Workforce Deployment > Analyze Workforce Modeling Changes"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create EHS Incident - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Manager role and appropriate security privileges",
+        "Employee record exists for John Doe (Employee ID: 12345)",
+        "User is logged out of the application"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hr.manager@company.com, Password: ******",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the EHS Incident work area",
+          "navigation_path": "Navigator > Employee Management > Environment, Health & Safety > Manage Incidents",
+          "ui_element": "Navigator menu links",
+          "test_data": "",
+          "expected_result": "Manage Incidents page is displayed with the incident list"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new incident",
+          "navigation_path": "Navigator > Employee Management > Environment, Health & Safety > Manage Incidents",
+          "ui_element": "\"Create\" button on the incident list toolbar",
+          "test_data": "",
+          "expected_result": "A new incident entry form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Select an Incident Type",
+          "navigation_path": "Navigator > Employee Management > Environment, Health & Safety > Manage Incidents > Create Incident",
+          "ui_element": "\"Incident Type\" drop\u2011down list",
+          "test_data": "Slip, Trip, Fall",
+          "expected_result": "\"Slip, Trip, Fall\" is displayed as the selected value"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter the Incident Date",
+          "navigation_path": "Navigator > Employee Management > Environment, Health & Safety > Manage Incidents > Create Incident",
+          "ui_element": "\"Incident Date\" calendar field",
+          "test_data": "Today's date (2026\u201107\u201115)",
+          "expected_result": "Date field shows 2026\u201107\u201115"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter the Location of the incident",
+          "navigation_path": "Navigator > Employee Management > Environment, Health & Safety > Manage Incidents > Create Incident",
+          "ui_element": "\"Location\" text box",
+          "test_data": "Warehouse A",
+          "expected_result": "Location field contains \"Warehouse A\""
+        },
+        {
+          "step_no": 7,
+          "action": "Enter a detailed Description",
+          "navigation_path": "Navigator > Employee Management > Environment, Health & Safety > Manage Incidents > Create Incident",
+          "ui_element": "\"Description\" text area",
+          "test_data": "Employee slipped on a wet floor near loading dock, no injury reported.",
+          "expected_result": "Description text area shows the entered narrative"
+        },
+        {
+          "step_no": 8,
+          "action": "Attach a supporting document",
+          "navigation_path": "Navigator > Employee Management > Environment, Health & Safety > Manage Incidents > Create Incident",
+          "ui_element": "\"Attachments\" upload widget",
+          "test_data": "incident_photo.jpg",
+          "expected_result": "File \"incident_photo.jpg\" appears in the attachment list"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Save and Submit' to finalize the incident",
+          "navigation_path": "Navigator > Employee Management > Environment, Health & Safety > Manage Incidents > Create Incident",
+          "ui_element": "\"Save and Submit\" button",
+          "test_data": "",
+          "expected_result": "Confirmation toast 'Incident successfully submitted' appears"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify the new incident appears in the incident list with status 'Submitted'",
+          "navigation_path": "Navigator > Employee Management > Environment, Health & Safety > Manage Incidents",
+          "ui_element": "Incident list grid",
+          "test_data": "",
+          "expected_result": "A row with Incident Type 'Slip, Trip, Fall', Date '2026\u201107\u201115', Location 'Warehouse A', and Status 'Submitted' is displayed"
+        }
+      ],
+      "expected_final_outcome": "The EHS incident is created, saved, and submitted successfully, and is visible in the Manage Incidents list with the correct details and a status of 'Submitted'.",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Environment, Health and Safety Incident - Positive",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged into Oracle Fusion Cloud with HR Manager role",
+        "Employee record exists for the reporting employee (Employee ID: 100123)",
+        "User has Create permission for Environment, Health and Safety incidents"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: hr_manager_user, password: ********",
+          "expected_result": "User successfully logged in and Home page is displayed."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Create Incident page.",
+          "navigation_path": "Navigator > Employee Management > Employee Lifecycle > Manage Environment, Health and Safety > Create Incident",
+          "ui_element": "Create Incident link",
+          "test_data": "",
+          "expected_result": "Create Incident page is displayed with incident entry form."
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new incident record.",
+          "navigation_path": "Navigator > Employee Management > Employee Lifecycle > Manage Environment, Health and Safety > Create Incident",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "New incident entry form is opened."
+        },
+        {
+          "step_no": 4,
+          "action": "Enter incident details and save.",
+          "navigation_path": "Navigator > Employee Management > Employee Lifecycle > Manage Environment, Health and Safety > Create Incident > Incident Entry Form",
+          "ui_element": "Incident Type dropdown, Incident Date field, Location field, Description text area, Reporting Employee lookup",
+          "test_data": "Incident Type: 'Slip, Trip, Fall', Incident Date: '2026-07-10', Location: 'Warehouse A', Description: 'Employee slipped on wet floor near loading dock.', Reporting Employee: '100123 - John Doe'",
+          "expected_result": "All mandatory fields accept the input and no validation errors are shown."
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Save and Close' to submit the incident.",
+          "navigation_path": "Navigator > Employee Management > Employee Lifecycle > Manage Environment, Health and Safety > Create Incident > Incident Entry Form",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Incident is saved, a confirmation toast 'Incident saved successfully' appears, and the user is returned to the Incident list page."
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created incident to verify its existence.",
+          "navigation_path": "Navigator > Employee Management > Employee Lifecycle > Manage Environment, Health and Safety > Incident List",
+          "ui_element": "Search bar, Incident ID column",
+          "test_data": "Incident ID: (capture from confirmation message) or filter by Reporting Employee: '100123'",
+          "expected_result": "The newly created incident appears in the list with Status = 'Submitted' and the entered details are correct."
+        }
+      ],
+      "expected_final_outcome": "Environment, Health and Safety incident is created successfully, saved with status 'Submitted', and is visible in the Incident List for reporting and further processing.",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Employee Lifecycle > Manage Environment, Health and Safety > Create Environment, Health and Safety Incident",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Create Environment, Health and Safety Incident"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Submit New EHS Incident Investigation Record",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the role 'HR Manager' with access to Employee Lifecycle > Environment, Health & Safety",
+        "Employee record exists for the incident reporter",
+        "All mandatory security policies are active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as HR Manager",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "Username: hr_manager_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Incident Investigation work area",
+          "navigation_path": "Navigator > Employee Lifecycle > Environment, Health & Safety > Incident Investigation > Create Incident Investigation",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Create Incident Investigation page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter required incident header information",
+          "navigation_path": "Create Incident Investigation > Incident Header",
+          "ui_element": "Incident Type dropdown, Incident Date field, Reporting Person lookup, Location field",
+          "test_data": "Incident Type: 'Injury', Incident Date: '2026-07-10', Reporting Person: 'John Doe', Location: 'Plant 1 - Assembly Line A'",
+          "expected_result": "All header fields accept the input and display the selected values"
+        },
+        {
+          "step_no": 4,
+          "action": "Add incident description and initial investigation details",
+          "navigation_path": "Create Incident Investigation > Incident Details",
+          "ui_element": "Description text area, Immediate Cause dropdown, Contributing Factors multi\u2011select",
+          "test_data": "Description: 'Employee slipped on wet floor resulting in a sprained ankle.', Immediate Cause: 'Slippery surface', Contributing Factors: ['Inadequate floor cleaning schedule', 'Lack of signage']",
+          "expected_result": "Text is entered and selections are highlighted; no validation errors appear"
+        },
+        {
+          "step_no": 5,
+          "action": "Attach supporting documents (photos, witness statements)",
+          "navigation_path": "Create Incident Investigation > Attachments",
+          "ui_element": "Add Attachment button, File chooser dialog",
+          "test_data": "File: 'injury_photo.jpg', 'witness_statement.pdf'",
+          "expected_result": "Files are uploaded and listed under Attachments with status 'Uploaded'"
+        },
+        {
+          "step_no": 6,
+          "action": "Assign investigation owner and set due date",
+          "navigation_path": "Create Incident Investigation > Assignment",
+          "ui_element": "Investigation Owner lookup, Due Date picker",
+          "test_data": "Investigation Owner: 'Emily Smith', Due Date: '2026-07-20'",
+          "expected_result": "Owner is assigned and due date is set; validation passes"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the incident investigation record as Draft",
+          "navigation_path": "Create Incident Investigation page toolbar",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Record is saved with status 'Draft' and a system\u2011generated Incident ID is displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "Submit the incident investigation for approval",
+          "navigation_path": "Create Incident Investigation page toolbar",
+          "ui_element": "Submit for Approval button",
+          "test_data": "",
+          "expected_result": "Record status changes to 'Submitted', a submission confirmation message appears, and the record appears in the 'My Work' queue for the assigned approver"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify that the incident investigation appears in the Incident Investigation List with correct status",
+          "navigation_path": "Navigator > Employee Lifecycle > Environment, Health & Safety > Incident Investigation > Manage Incident Investigations",
+          "ui_element": "Search field, Result grid columns (Incident ID, Status, Owner)",
+          "test_data": "Search by Incident ID obtained in step 7",
+          "expected_result": "The newly created incident is listed with Status = 'Submitted' and Owner = 'Emily Smith'"
+        }
+      ],
+      "expected_final_outcome": "A new Environment, Health & Safety Incident Investigation record is successfully created, saved as Draft, submitted for approval, and appears in the incident list with the correct status and assigned owner.",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Investigation",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Investigation"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Incident Action for Existing EHS Incident",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Safety Manager' role assigned",
+        "An active Environment, Health & Safety incident with Incident Number 'EHS-00123' exists in the system",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "username: ehsmgr_user, password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the EHS incident management page",
+          "navigation_path": "Navigator > Safety > Environment, Health & Safety > Manage Incidents",
+          "ui_element": "Navigator menu item 'Manage Incidents'",
+          "test_data": "",
+          "expected_result": "The 'Manage Incidents' page is displayed with the incident search panel"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific incident record",
+          "navigation_path": "Navigator > Safety > Environment, Health & Safety > Manage Incidents",
+          "ui_element": "Incident Number search field, Search button",
+          "test_data": "Incident Number: EHS-00123",
+          "expected_result": "The incident with number EHS-00123 appears in the result list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the incident record by clicking its link",
+          "navigation_path": "Navigator > Safety > Environment, Health & Safety > Manage Incidents",
+          "ui_element": "Incident Number link in result row",
+          "test_data": "",
+          "expected_result": "Incident Detail page is displayed showing the incident summary"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Create Incident Action' button",
+          "navigation_path": "Navigator > Safety > Environment, Health & Safety > Manage Incidents > Incident Detail",
+          "ui_element": "Create Incident Action button",
+          "test_data": "",
+          "expected_result": "A New Incident Action dialog opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter required action information",
+          "navigation_path": "Navigator > Safety > Environment, Health & Safety > Manage Incidents > Incident Detail > New Incident Action",
+          "ui_element": "Action Type dropdown, Assigned To lookup, Due Date picker, Description textarea",
+          "test_data": "Action Type: Corrective Action; Assigned To: john.doe (Employee ID 12345); Due Date: 2026-08-15; Description: 'Replace faulty safety valve'",
+          "expected_result": "All fields accept the input without validation errors"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the incident action",
+          "navigation_path": "Navigator > Safety > Environment, Health & Safety > Manage Incidents > Incident Detail > New Incident Action",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "The action is saved and the dialog closes"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the newly created action appears in the Incident Actions list",
+          "navigation_path": "Navigator > Safety > Environment, Health & Safety > Manage Incidents > Incident Detail",
+          "ui_element": "Incident Actions subgrid",
+          "test_data": "",
+          "expected_result": "A row with Action Type 'Corrective Action', Assigned To 'john.doe', Status 'Open' is listed"
+        }
+      ],
+      "expected_final_outcome": "The Incident Action is successfully created, saved, and displayed under the selected incident with status 'Open'",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Actions",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Actions"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Submit Environment Health & Safety Incident Event",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "HR Specialist role assigned to test user",
+        "Environment, Health and Safety Manager role assigned to test user",
+        "Employee record for John Doe (Employee ID: 12345) exists",
+        "Incident Type 'Injury' is active in EHS configuration"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log into Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test.user@company.com, Password: ********",
+          "expected_result": "User successfully logged in and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Incident Events work area",
+          "navigation_path": "Navigator > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events",
+          "ui_element": "Work area tile \"Incident Events\"",
+          "test_data": "",
+          "expected_result": "Incident Events page loads displaying list of existing incidents"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the \"Create\" button to open a new incident entry",
+          "navigation_path": "Navigator > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events",
+          "ui_element": "\"Create\" button (plus icon)",
+          "test_data": "",
+          "expected_result": "New Incident form appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the Employee for the incident",
+          "navigation_path": "Navigator > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events",
+          "ui_element": "Employee field (lookup)",
+          "test_data": "John Doe (Employee ID: 12345)",
+          "expected_result": "Employee field populated with John Doe"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter the Incident Date",
+          "navigation_path": "Navigator > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events",
+          "ui_element": "Incident Date field (calendar)",
+          "test_data": "2026-07-10",
+          "expected_result": "Date set to July 10, 2026"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the Incident Type",
+          "navigation_path": "Navigator > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events",
+          "ui_element": "Incident Type dropdown",
+          "test_data": "Injury",
+          "expected_result": "Incident Type set to Injury"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter a Description of the incident",
+          "navigation_path": "Navigator > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events",
+          "ui_element": "Description text area",
+          "test_data": "Worker slipped on wet floor and sustained minor injury.",
+          "expected_result": "Description entered"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter the Location of the incident",
+          "navigation_path": "Navigator > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events",
+          "ui_element": "Location field",
+          "test_data": "Warehouse A - Aisle 3",
+          "expected_result": "Location saved"
+        },
+        {
+          "step_no": 9,
+          "action": "Attach a supporting document",
+          "navigation_path": "Navigator > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events",
+          "ui_element": "Attachments section > Add button",
+          "test_data": "injury_photo.jpg",
+          "expected_result": "File uploaded and listed as an attachment"
+        },
+        {
+          "step_no": 10,
+          "action": "Click \"Submit\" to save the incident",
+          "navigation_path": "Navigator > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events",
+          "ui_element": "\"Submit\" button",
+          "test_data": "",
+          "expected_result": "Incident saved, status changes to \"Submitted\", and a confirmation toast appears"
+        },
+        {
+          "step_no": 11,
+          "action": "Search for the newly created incident to verify it was recorded",
+          "navigation_path": "Navigator > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events",
+          "ui_element": "Search bar",
+          "test_data": "John Doe",
+          "expected_result": "Incident appears in the list with status Submitted and correct details"
+        }
+      ],
+      "expected_final_outcome": "Incident event is created, submitted, and visible in the Incident Events list with accurate data and a status of Submitted",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Close Environment, Health and Safety Incident - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Manager role",
+        "An open Environment, Health and Safety incident exists for employee John Doe (Employee ID: 12345)"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log into Oracle Fusion Cloud using valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: hr_manager, Password: *****",
+          "expected_result": "User is authenticated and landing page (Home) is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Close Incident page",
+          "navigation_path": "Navigator > Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Close Incident",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "\"Close Incident\" work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the open incident",
+          "navigation_path": "Close Incident > Search",
+          "ui_element": "Search bar, Incident Status dropdown, Employee ID field",
+          "test_data": "Employee ID: 12345; Incident Status: Open",
+          "expected_result": "Incident record for John Doe with status 'Open' appears in results"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the incident record",
+          "navigation_path": "Close Incident > Search Results",
+          "ui_element": "Incident ID link",
+          "test_data": "Click on Incident ID (e.g., INC001234)",
+          "expected_result": "Incident detail page opens showing incident information"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Close Incident' button",
+          "navigation_path": "Incident Detail Page",
+          "ui_element": "Close Incident button",
+          "test_data": "",
+          "expected_result": "Close Incident dialog/modal appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter closure details and confirm",
+          "navigation_path": "Close Incident Dialog",
+          "ui_element": "Closure Date field, Resolution dropdown, Comments textarea, Confirm button",
+          "test_data": "Closure Date: today's date; Resolution: Resolved; Comments: 'Root cause addressed and preventive actions implemented.'",
+          "expected_result": "All mandatory fields are accepted and the Confirm button becomes enabled"
+        },
+        {
+          "step_no": 7,
+          "action": "Submit the closure",
+          "navigation_path": "Close Incident Dialog",
+          "ui_element": "Confirm button",
+          "test_data": "Click Confirm",
+          "expected_result": "Incident status changes to 'Closed' and a success toast message 'Incident closed successfully' appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify incident is closed",
+          "navigation_path": "Close Incident > Search",
+          "ui_element": "Search bar, Incident Status dropdown",
+          "test_data": "Employee ID: 12345; Incident Status: Closed",
+          "expected_result": "The same incident appears with status 'Closed' and no further actions are available"
+        }
+      ],
+      "expected_final_outcome": "The selected Environment, Health and Safety incident is successfully closed, status updates to Closed, and a confirmation message is displayed.",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Employee Lifecycle > Manage Environment, Health and Safety > Close Environment, Health and Safety Incident",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Close Environment, Health and Safety Incident"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "kb_id": "42866e31",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:46:50.665565+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Sales Performance Management",
+    "area": "sales",
+    "feature_count": 4,
+    "module_count": 1
+  },
+  "summary": "Sales Performance Management 26C What's New: 4 features across 1 modules. 3 require opt-in/setup.",
+  "keywords": [
+    "Sales Performance Management",
+    "CX",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Incentive Compensation"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Incentive Compensation",
+      "module": "Incentive Compensation",
+      "severity": "Low",
+      "severity_justification": "4 features, 3 require opt-in.",
+      "impact_description": "4 new features in Incentive Compensation.",
+      "affected_features": [
+        "An AI Agent for Multiplan Migration",
+        "Estimate Compensation Conversationally using AI Agent",
+        "Maintain Credit and Rollup Rule Assignments using AI Agent",
+        "Summarize Earnings Tables"
+      ],
+      "key_changes": [
+        "An AI Agent for Multiplan Migration",
+        "Estimate Compensation Conversationally using AI Agent",
+        "Maintain Credit and Rollup Rule Assignments using AI Agent",
+        "Summarize Earnings Tables"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Incentive Compensation"
+  ],
+  "recommended_actions": [
+    "Review Incentive Compensation changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Sales Performance Management 26C delivers 4 new features and enhancements across 1 functional areas. AI-driven features: 3. Features requiring opt-in or setup: 3.",
+  "ai_capabilities": [
+    "An AI Agent for Multiplan Migration",
+    "Estimate Compensation Conversationally using AI Agent",
+    "Maintain Credit and Rollup Rule Assignments using AI Agent"
+  ]
+}

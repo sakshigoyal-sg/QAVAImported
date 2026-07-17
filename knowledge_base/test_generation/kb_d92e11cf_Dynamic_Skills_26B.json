@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_d92e11cf_Dynamic_Skills_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.609716",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.609716",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "Dynamic Skills",
+    "pillar": "HCM",
+    "oracle_release": "26B",
+    "process_name": "Dynamic Skills Core Workflows",
+    "source_filename": "kb_d92e11cf_Dynamic_Skills_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "Dynamic Skills",
+    "pillar": "HCM"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Skill Profile with Valid Data — Dynamic Skills",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Dynamic Skills access role",
+        "Required configuration for Skill Profile is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Dynamic Skills",
+          "navigation_path": "Navigator > My Workforce > Skills Center",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Dynamic Skills landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create Skill Profile or equivalent action",
+          "navigation_path": "Navigator > My Workforce > Skills Center > Create Skill Profile",
+          "ui_element": "Create Skill Profile button / Add icon",
+          "test_data": "",
+          "expected_result": "Create Skill Profile form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including Skill Name and save",
+          "navigation_path": "Navigator > My Workforce > Skills Center > Create Skill Profile",
+          "ui_element": "Skill Name field, required fields, Save button",
+          "test_data": "Worker: Sarah Johnson (EMP-10456), Skill Name: Oracle Fusion HCM, Skill Level: Expert, Years of Experience: 5, Endorsements: 3",
+          "expected_result": "Skill Profile is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm Skill Profile and verify success status",
+          "navigation_path": "Navigator > My Workforce > Skills Center",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "Skill Profile status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "Skill Profile is successfully created and submitted in Dynamic Skills. Status reflects successful processing and record is visible in the Dynamic Skills list view."
+    },
+    {
+      "tc_name": "Submit Skill Profile Without Required Skill Name — Dynamic Skills",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has Dynamic Skills access role",
+        "Dynamic Skills is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Dynamic Skills",
+          "navigation_path": "Navigator > My Workforce > Skills Center",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Dynamic Skills landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Skill Profile form",
+          "navigation_path": "Navigator > My Workforce > Skills Center > Create Skill Profile",
+          "ui_element": "Create Skill Profile button",
+          "test_data": "",
+          "expected_result": "Create Skill Profile form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave Skill Name field blank and attempt to save",
+          "navigation_path": "Navigator > My Workforce > Skills Center > Create Skill Profile",
+          "ui_element": "Skill Name field (left empty), Save button",
+          "test_data": "Skill Name: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > My Workforce > Skills Center > Create Skill Profile",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'Skill Name is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of Skill Profile without the required Skill Name. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Add 50 Skills to Single Worker Skill Profile — Dynamic Skills",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has Dynamic Skills access role",
+        "Dynamic Skills is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Dynamic Skills",
+          "navigation_path": "Navigator > My Workforce > Skills Center",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Dynamic Skills landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Skill Profile form",
+          "navigation_path": "Navigator > My Workforce > Skills Center > Create Skill Profile",
+          "ui_element": "Create Skill Profile button",
+          "test_data": "",
+          "expected_result": "Create Skill Profile form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > My Workforce > Skills Center > Create Skill Profile",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "Worker: EMP-10456, Skills Added: 50 distinct skills across multiple categories, Skill Levels: Beginner to Expert",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > My Workforce > Skills Center > Create Skill Profile",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Skill Profile gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}

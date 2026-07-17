@@ -1,0 +1,34 @@
+{
+  "kb_id": "09c64202-8431-4b12-9609-b5d433ac732d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:08.719621+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:08.719621+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Billing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjb",
+    "guide_title": "Using Project Revenue and Billing",
+    "chapter_title": "What's a billing currency type?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjb/what-s-a-billing-currency-type.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapjb",
+    "oracle_docs",
+    "project billing",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Billing: Using Project Revenue and Billing. Chapter: What's a billing currency type?. Sections: . The type of currency in which you issue invoices to the Bill-to Account on a contract bill plan, generate revenue, and transfer revenue to Oracle Fusion General Ledger as entered currency. Valid values are Bill Transaction, Contract, and User. For rate-based bill plans, bill transaction currency is either currency of the bill rate schedule or cost transaction currency of the expenditure item, depending on whether bill rates or markups are used. For fixed price bill plans, billing currency type must be either Contract or User. A user-defined billing currency type indicates that\nyou, as a user can specify the particular single currency in which\ninvoices are issued and revenue is generated.",
+  "chapter_title": "What's a billing currency type?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjb/what-s-a-billing-currency-type.html",
+  "guide_title": "Using Project Revenue and Billing",
+  "product": "Project Billing",
+  "pillar": "Projects"
+}

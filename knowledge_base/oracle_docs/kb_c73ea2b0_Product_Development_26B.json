@@ -1,0 +1,36 @@
+{
+  "kb_id": "c73ea2b0-0129-4a8e-b16f-899653e56349",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:42:46.658048+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:42:46.658048+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Development",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faupd",
+    "guide_title": "Using Product Development",
+    "chapter_title": "View Data Presence Indicators",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/viewing-data-presence-indicators.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "controlling display of attributes with one to many values",
+    "controlling drill down to other pages",
+    "faupd",
+    "oracle_docs",
+    "product development",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Product Development: Using Product Development. Chapter: View Data Presence Indicators. Sections: Controlling Drill Down to Other Pages, Controlling Display of Attributes with One to Many Values. The presence indicator indicates that the objects in the row on the search page have additional content. For example, the Has Structures presence indicator displays a structure icon in the column to indicate that the item in this row has a primary structure and you can view the (component) details. Other data presence indicators for components appear only if your administrator has configured them for the selected view. You can add the presence indicators to filters and as columns in the search results. Also, see the related links topic. The supported presence indicators are: Is used in structures Has structures Has attachments Has Product Development Relationships Has AML Has quality issues Has pending changes Has GTIN relationship Has customer item relationships Has category assignments Has cross-reference relationships Has competitor item relationships Has supplier item relationships Has source system relationships Has related item relationships Has supplier associations Note: Data presence indicators are accessible for structures and AMLs on both child and reference organization items, attachments, quality issues, and quality actions on reference organization items. To address performance problems related to data presence indicators for reference organization AMLs, create the profile option EGP_SKIP_DPI_PROPAGATION and set its value to Y. This will stop the application from generating data presence indicators for reference organization items. To update the data presence indicators on the existing reference organization items, run the Add Data Presence Indicator to Index scheduled process. To update the correct data presence indicator values, run the Upgrade Product Management Data scheduled process with the following parameters: Upgrade Process : Execution Functional Area : Item Child Entity Presence Indicator Feature : All You must wait till the scheduled process completed successfully and then submit the index rebuild job. Clicking the presence indicator icon in the workflow search results takes you to the Affected Objects tab, only if you have permission to access any of the affected items within the workflow. Notes on the drawer view: On the Attachments tab, you must select only a single row to download the attachment. The Pending Changes tab display change orders and change requests that are pending; it doesn\u2019t include released changes. The Product Development Relationships tab will display the relationships you added through the Product Development work area. When you click the concept component or the requirement specification that's been added as a related object, the parent concept or requirement is opened. The Quality drawer only displays the open quality objects. Controlling Drill Down to Other Pages You can control the behavior of drill down when using the link for the object number in the search results or the Has Structures presence indicator through a profile option. The Drill Down in Place (ORA_EGP_PAGE_LAUNCH_CTRL) profile opt",
+  "chapter_title": "View Data Presence Indicators",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/viewing-data-presence-indicators.html",
+  "guide_title": "Using Product Development",
+  "product": "Product Development",
+  "pillar": "SCM"
+}

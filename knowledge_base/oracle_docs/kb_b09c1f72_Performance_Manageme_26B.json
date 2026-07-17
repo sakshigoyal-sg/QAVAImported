@@ -1,0 +1,34 @@
+{
+  "kb_id": "b09c1f72-5578-4f06-b9c8-1167eb71050c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:45:19.135750+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:45:19.135750+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faupm",
+    "guide_title": "Using Performance Management",
+    "chapter_title": "Evaluate Performance Goals and Development Goals",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/evaluate-performance-goals-and-development-goals.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faupm",
+    "hcm",
+    "oracle_docs",
+    "performance management"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Using Performance Management. Chapter: Evaluate Performance Goals and Development Goals. Sections: . Performance and development goals are usually individual to an employee; therefore, goals aren't displayed directly in the All-in-One Evaluations page. You can select the count of each employee's goals to navigate to their individual performance documents to provide ratings and comments and see more details. You can enter section ratings and comments directly in All-in-One Evaluations or in the individual performance documents. If a Performance goal plan or Development goal plan is pending approval, manager's can't rate and comment in those plans until the approval process completes. You can perform these actions on the All-in-One Evaluations table during the manager evaluation task: Provide a section performance rating Provide a section performance comment View the employee self-section rating View the employee self-section comment",
+  "chapter_title": "Evaluate Performance Goals and Development Goals",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/evaluate-performance-goals-and-development-goals.html",
+  "guide_title": "Using Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

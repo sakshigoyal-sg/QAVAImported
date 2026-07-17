@@ -1,0 +1,507 @@
+"""
+KnowledgeGraph — entity-relationship traversal layer for the Oracle AI Platform.
+
+Entities (nodes) and edges are stored in kg_entities / kg_edges tables
+(created in Phase 0 DB migration). ChromaDB remains the semantic search
+layer — the graph adds structural traversal on top.
+
+Usage:
+    from core.knowledge_graph.graph import KnowledgeGraph
+    from core.knowledge_graph.entity_types import EntityType
+    from core.knowledge_graph.relations import Relation
+
+    kg = KnowledgeGraph()
+
+    # Add a module entity
+    mod_id = kg.add_entity(EntityType.MODULE, "General Ledger", {"pillar": "Financials"})
+
+    # Add a change entity and link it to the module
+    chg_id = kg.add_entity(EntityType.CHANGE, "Journal Line Approval Enhancement",
+                            {"severity": "High", "release": "26B"})
+    kg.add_edge(chg_id, mod_id, Relation.BELONGS_TO)
+
+    # Traverse: find all entities affected by a change
+    affected = kg.traverse(chg_id, Relation.AFFECTED_BY, direction="incoming", depth=2)
+
+    # Impact propagation: what's affected if GL changes?
+    at_risk = kg.impact_propagation("26B", "General Ledger")
+"""
+import json
+import logging
+import sqlite3
+import time
+import uuid
+from typing import List, Optional
+
+from core.knowledge_graph.entity_types import EntityType
+from core.knowledge_graph.relations import Relation
+
+logger = logging.getLogger(__name__)
+
+
+def _conn():
+    from core.database import DB_PATH
+    c = sqlite3.connect(str(DB_PATH))
+    c.row_factory = sqlite3.Row
+    return c
+
+
+class KnowledgeGraph:
+
+    # ── Entity CRUD ────────────────────────────────────────────────────────────
+
+    def add_entity(
+        self,
+        entity_type: EntityType,
+        name: str,
+        props: Optional[dict] = None,
+        project_id: str = "",
+        entity_id: Optional[str] = None,
+    ) -> str:
+        """
+        Upsert an entity node. Returns the entity id.
+        If entity_id is provided, uses it (for deterministic ids from KB ingestion).
+        """
+        eid = entity_id or str(uuid.uuid4())[:16]
+        props_json = json.dumps(props or {}, default=str)
+        now = time.time()
+        conn = _conn()
+        try:
+            conn.execute("""
+                INSERT INTO kg_entities (id, type, name, props_json, project_id, created_at)
+                VALUES (?,?,?,?,?,?)
+                ON CONFLICT(id) DO UPDATE SET
+                    name=excluded.name, props_json=excluded.props_json
+            """, (eid, entity_type.value, name, props_json, project_id, now))
+            conn.commit()
+        except Exception as e:
+            logger.warning("KG add_entity failed: %s", e)
+        finally:
+            conn.close()
+        return eid
+
+    def get_entity(self, entity_id: str) -> Optional[dict]:
+        conn = _conn()
+        try:
+            row = conn.execute(
+                "SELECT * FROM kg_entities WHERE id=?", (entity_id,)
+            ).fetchone()
+            if not row:
+                return None
+            d = dict(row)
+            d["props"] = json.loads(d.get("props_json") or "{}")
+            return d
+        finally:
+            conn.close()
+
+    def find_entities(self, entity_type: EntityType, name_contains: str = "",
+                      project_id: str = "", limit: int = 100,
+                      pillar: str = "") -> List[dict]:
+        conn = _conn()
+        try:
+            q = "SELECT * FROM kg_entities WHERE type=?"
+            params: list = [entity_type.value]
+            if name_contains:
+                q += " AND name LIKE ?"
+                params.append(f"%{name_contains}%")
+            if project_id:
+                q += " AND (project_id=? OR project_id='')"
+                params.append(project_id)
+            if pillar:
+                q += " AND props_json LIKE ?"
+                params.append(f'%"pillar": "{pillar}"%')
+            order = "name" if entity_type.value == "module" else "created_at DESC"
+            q += f" ORDER BY {order} LIMIT ?"
+            params.append(limit)
+            rows = conn.execute(q, params).fetchall()
+            result = []
+            for r in rows:
+                d = dict(r)
+                d["props"] = json.loads(d.get("props_json") or "{}")
+                result.append(d)
+            return result
+        finally:
+            conn.close()
+
+    def find_or_create(self, entity_type: EntityType, name: str,
+                       props: Optional[dict] = None, project_id: str = "") -> str:
+        """Find an entity by type+name, creating it if it doesn't exist."""
+        conn = _conn()
+        try:
+            row = conn.execute(
+                "SELECT id FROM kg_entities WHERE type=? AND name=? LIMIT 1",
+                (entity_type.value, name)
+            ).fetchone()
+            if row:
+                return row["id"]
+        finally:
+            conn.close()
+        return self.add_entity(entity_type, name, props, project_id)
+
+    # ── Edge CRUD ─────────────────────────────────────────────────────────────
+
+    def add_edge(self, from_id: str, to_id: str, relation: Relation,
+                 weight: float = 1.0) -> None:
+        conn = _conn()
+        try:
+            conn.execute("""
+                INSERT INTO kg_edges (from_id, to_id, relation, weight, created_at)
+                VALUES (?,?,?,?,?)
+                ON CONFLICT(from_id, to_id, relation) DO UPDATE SET weight=excluded.weight
+            """, (from_id, to_id, relation.value, weight, time.time()))
+            conn.commit()
+        except Exception as e:
+            logger.warning("KG add_edge failed: %s", e)
+        finally:
+            conn.close()
+
+    def has_edge(self, from_id: str, to_id: str, relation: Relation) -> bool:
+        conn = _conn()
+        try:
+            row = conn.execute(
+                "SELECT 1 FROM kg_edges WHERE from_id=? AND to_id=? AND relation=?",
+                (from_id, to_id, relation.value)
+            ).fetchone()
+            return row is not None
+        finally:
+            conn.close()
+
+    # ── Graph Traversal ────────────────────────────────────────────────────────
+
+    def traverse(
+        self,
+        start_id: str,
+        relation: Relation,
+        direction: str = "outgoing",   # "outgoing" | "incoming" | "both"
+        depth: int = 2,
+        entity_type_filter: Optional[EntityType] = None,
+    ) -> List[dict]:
+        """
+        BFS traversal from start_id following the given relation type.
+        Returns list of entity dicts (deduplicated).
+        """
+        visited = {start_id}
+        queue = [start_id]
+        result = []
+
+        conn = _conn()
+        try:
+            for _ in range(depth):
+                next_queue = []
+                for node_id in queue:
+                    neighbors = self._get_neighbors(conn, node_id, relation, direction)
+                    for nb in neighbors:
+                        if nb["id"] not in visited:
+                            visited.add(nb["id"])
+                            if entity_type_filter is None or nb["type"] == entity_type_filter.value:
+                                nb["props"] = json.loads(nb.get("props_json") or "{}")
+                                result.append(nb)
+                            next_queue.append(nb["id"])
+                queue = next_queue
+                if not queue:
+                    break
+        finally:
+            conn.close()
+
+        return result
+
+    def _get_neighbors(self, conn, node_id: str, relation: Relation,
+                       direction: str) -> list:
+        rel = relation.value
+        if direction == "outgoing":
+            q = "SELECT e.* FROM kg_entities e JOIN kg_edges g ON e.id=g.to_id WHERE g.from_id=? AND g.relation=?"
+        elif direction == "incoming":
+            q = "SELECT e.* FROM kg_entities e JOIN kg_edges g ON e.id=g.from_id WHERE g.to_id=? AND g.relation=?"
+        else:  # both
+            q = """
+                SELECT e.* FROM kg_entities e JOIN kg_edges g ON e.id=g.to_id WHERE g.from_id=? AND g.relation=?
+                UNION
+                SELECT e.* FROM kg_entities e JOIN kg_edges g ON e.id=g.from_id WHERE g.to_id=? AND g.relation=?
+            """
+            return [dict(r) for r in conn.execute(q, (node_id, rel, node_id, rel)).fetchall()]
+        return [dict(r) for r in conn.execute(q, (node_id, rel)).fetchall()]
+
+    # ── High-Level Queries ─────────────────────────────────────────────────────
+
+    def impact_propagation(self, release: str, module_name: str) -> List[dict]:
+        """
+        Find all test cases and processes at risk from changes in a given
+        release for a given module. Uses graph traversal from CHANGE entities.
+        """
+        conn = _conn()
+        at_risk = []
+        try:
+            # Find change entities for this release + module
+            rows = conn.execute("""
+                SELECT e.id FROM kg_entities e
+                WHERE e.type='change'
+                  AND json_extract(e.props_json, '$.release') = ?
+                  AND (e.name LIKE ? OR json_extract(e.props_json, '$.module') = ?)
+            """, (release, f"%{module_name}%", module_name)).fetchall()
+
+            change_ids = [r["id"] for r in rows]
+
+            for cid in change_ids:
+                # Find test cases affected by this change
+                tcs = self.traverse(cid, Relation.AFFECTED_BY, direction="incoming",
+                                    depth=2, entity_type_filter=EntityType.TEST_CASE)
+                at_risk.extend(tcs)
+        finally:
+            conn.close()
+
+        # Deduplicate by entity id
+        seen = set()
+        unique = []
+        for e in at_risk:
+            if e["id"] not in seen:
+                seen.add(e["id"])
+                unique.append(e)
+        return unique
+
+    def get_module_coverage(self, project_id: str = "") -> List[dict]:
+        """
+        Return test case count per module — powers the Coverage Heatmap.
+        """
+        conn = _conn()
+        try:
+            filter_clause = "AND m.project_id=?" if project_id else ""
+            params = [project_id] if project_id else []
+            # Exclude pillar-level entities stored as module type (pillar="Other" is the
+            # signature — real modules always have a named pillar from _module_pillar())
+            rows = conn.execute(f"""
+                SELECT m.id, m.name, m.props_json,
+                       COUNT(DISTINCT e.from_id) as tc_count
+                FROM kg_entities m
+                LEFT JOIN kg_edges e ON e.to_id=m.id AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
+                LEFT JOIN kg_entities tc ON tc.id=e.from_id AND tc.type='test_case'
+                WHERE m.type='module'
+                  AND json_extract(m.props_json, '$.pillar') != 'Other'
+                  {filter_clause}
+                GROUP BY m.id
+                ORDER BY m.name
+            """, params).fetchall()
+
+            result = []
+            for r in rows:
+                d = dict(r)
+                d["props"] = json.loads(d.get("props_json") or "{}")
+                tc_count = d["tc_count"]
+                d["coverage_level"] = "strong" if tc_count >= 10 else "partial" if tc_count >= 3 else "gap"
+                result.append(d)
+            return result
+        finally:
+            conn.close()
+
+    def get_stats(self, project_id: str = "") -> dict:
+        conn = _conn()
+        try:
+            total_entities = conn.execute("SELECT COUNT(*) FROM kg_entities").fetchone()[0]
+            total_edges    = conn.execute("SELECT COUNT(*) FROM kg_edges").fetchone()[0]
+            by_type = {
+                r["type"]: r["cnt"]
+                for r in conn.execute(
+                    "SELECT type, COUNT(*) as cnt FROM kg_entities GROUP BY type"
+                ).fetchall()
+            }
+            # Exclude pillar-level entities stored as module type from the module count
+            by_type["module"] = conn.execute(
+                "SELECT COUNT(*) FROM kg_entities "
+                "WHERE type='module' AND json_extract(props_json,'$.pillar')!='Other'"
+            ).fetchone()[0]
+            total_entities -= (conn.execute(
+                "SELECT COUNT(*) FROM kg_entities "
+                "WHERE type='module' AND json_extract(props_json,'$.pillar')='Other'"
+            ).fetchone()[0])
+            # Module breakdown by pillar with TC counts
+            modules_by_pillar: dict = {}
+            coverage_by_pillar: dict = {}
+            for r in conn.execute("""
+                SELECT m.props_json,
+                       COUNT(DISTINCT e.from_id) as tc_count
+                FROM kg_entities m
+                LEFT JOIN kg_edges e ON e.to_id=m.id
+                    AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
+                LEFT JOIN kg_entities tc ON tc.id=e.from_id AND tc.type='test_case'
+                WHERE m.type='module'
+                  AND json_extract(m.props_json, '$.pillar') != 'Other'
+                GROUP BY m.id
+            """).fetchall():
+                try:
+                    p = json.loads(r["props_json"] or "{}").get("pillar", "Other")
+                    modules_by_pillar[p] = modules_by_pillar.get(p, 0) + 1
+                    tc_count = r["tc_count"] or 0
+                    if p not in coverage_by_pillar:
+                        coverage_by_pillar[p] = {"modules": 0, "covered": 0, "tcs": 0}
+                    coverage_by_pillar[p]["modules"] += 1
+                    coverage_by_pillar[p]["tcs"] += tc_count
+                    if tc_count > 0:
+                        coverage_by_pillar[p]["covered"] += 1
+                except Exception:
+                    pass
+
+            total_modules = conn.execute(
+                "SELECT COUNT(*) FROM kg_entities "
+                "WHERE type='module' AND json_extract(props_json,'$.pillar')!='Other'"
+            ).fetchone()[0]
+            covered_modules = conn.execute("""
+                SELECT COUNT(DISTINCT m.id) FROM kg_entities m
+                JOIN kg_edges e ON e.to_id=m.id
+                    AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
+                JOIN kg_entities tc ON tc.id=e.from_id AND tc.type='test_case'
+                WHERE m.type='module'
+                  AND json_extract(m.props_json,'$.pillar')!='Other'
+            """).fetchone()[0]
+
+            # ── AI-based test case count (TCs referencing AI agents / capabilities) ──
+            ai_based_tcs = 0
+            try:
+                from core.tc_semantic_index import is_ai_based
+                for r in conn.execute(
+                    "SELECT name FROM kg_entities WHERE type='test_case'"
+                ).fetchall():
+                    if is_ai_based(r["name"] or ""):
+                        ai_based_tcs += 1
+            except Exception:
+                pass
+
+            # ── Registered AI agents (authoritative release registry) ──────────────
+            ai_agents_registered = 0
+            try:
+                from core.impact_analyzer import KNOWN_AI_AGENTS_BY_RELEASE
+                ai_agents_registered = sum(len(v) for v in KNOWN_AI_AGENTS_BY_RELEASE.values())
+            except Exception:
+                pass
+
+            total_tcs = by_type.get("test_case", 0)
+
+            return {
+                "entities": total_entities,
+                "edges": total_edges,
+                "by_type": by_type,
+                "modules_by_pillar": modules_by_pillar,
+                "coverage_by_pillar": coverage_by_pillar,
+                "ai_intelligence": {
+                    "ai_based_test_cases": ai_based_tcs,
+                    "ai_agents_registered": ai_agents_registered,
+                    "ai_tc_pct": round(ai_based_tcs / total_tcs * 100, 1) if total_tcs else 0,
+                },
+                "coverage_summary": {
+                    "total_modules": total_modules,
+                    "covered_modules": covered_modules,
+                    "gap_modules": total_modules - covered_modules,
+                    "coverage_pct": round(covered_modules / total_modules * 100) if total_modules else 0,
+                },
+            }
+        finally:
+            conn.close()
+
+
+# ── KB → Graph seeding helper ──────────────────────────────────────────────────
+
+def seed_from_kb_entry(kg: KnowledgeGraph, entry: dict) -> int:
+    """
+    Build graph entities and edges from one KB entry.
+    Called during KB save and migration script.
+    Returns count of new edges created.
+    """
+    kb_id     = entry.get("kb_id", "")
+    meta      = entry.get("meta", {})
+    module    = meta.get("module") or entry.get("oracle_version") or ""
+    release   = meta.get("oracle_release") or ""
+    entry_type = entry.get("entry_type", "")
+    project_id = entry.get("project_id", "")
+
+    if not kb_id:
+        return 0
+
+    edge_count = 0
+
+    # KB entry entity
+    kb_eid = kg.add_entity(EntityType.KB_ENTRY, f"KB:{kb_id[:8]}",
+                            {"entry_type": entry_type, "module": module, "release": release},
+                            project_id=project_id, entity_id=f"kb_{kb_id[:12]}")
+
+    # Module entity (find or create)
+    mod_eid = None
+    if module and module not in ("", "All", "Other"):
+        mod_eid = kg.find_or_create(EntityType.MODULE, module, {"pillar": _module_pillar(module)})
+        kg.add_edge(kb_eid, mod_eid, Relation.BELONGS_TO)
+        edge_count += 1
+
+    # Release entity
+    if release:
+        rel_eid = kg.find_or_create(EntityType.RELEASE, release, {"version": release})
+        kg.add_edge(kb_eid, rel_eid, Relation.INTRODUCED_IN)
+        edge_count += 1
+
+    # Test case entities from KB entry
+    test_cases = entry.get("test_cases", [])
+    for tc in test_cases[:20]:   # cap to avoid huge entries
+        tc_name = tc.get("tc_name", "")
+        if not tc_name or len(tc_name) < 5:
+            continue
+        tc_id_val = tc.get("tc_id", tc.get("id", ""))
+        tc_eid = kg.add_entity(
+            EntityType.TEST_CASE, tc_name,
+            {
+                "tc_type": tc.get("test_type", ""),
+                "priority": tc.get("priority", ""),
+                "module": module,
+                "kb_entry_id": kb_id,
+                "tc_id": tc_id_val,
+            },
+            project_id=project_id,
+            entity_id=f"tc_{kb_id[:8]}_{tc_id_val[:8]}" if tc_id_val else None,
+        )
+        kg.add_edge(tc_eid, kb_eid, Relation.TRAINED_FROM)
+        if mod_eid:
+            kg.add_edge(tc_eid, mod_eid, Relation.BELONGS_TO)
+        edge_count += 1
+
+    return edge_count
+
+
+_PILLAR_MAP = {
+    # Financials — canonical names from oracle_modules.json
+    "general ledger": "Financials",
+    "accounts payable": "Financials", "payables": "Financials",
+    "accounts receivable": "Financials", "receivables": "Financials",
+    "fixed assets": "Financials",
+    "cash management": "Financials", "treasury": "Financials",
+    "expenses": "Financials", "tax": "Financials",
+    "intercompany processing": "Financials", "intercompany": "Financials",
+    "financial reporting": "Financials",
+    "lease accounting": "Financials", "revenue management": "Financials",
+    "collections": "Financials", "joint ventures": "Financials",
+    # Procurement
+    "purchasing": "Procurement", "sourcing": "Procurement",
+    "supplier management": "Procurement",
+    "procurement contracts": "Procurement",
+    "self-service procurement": "Procurement", "contracts": "Procurement",
+    "receiving": "Procurement",
+    # HCM — canonical names from oracle_modules.json
+    "global human resources": "HCM", "core hr": "HCM",
+    "payroll": "HCM", "benefits": "HCM", "absence management": "HCM",
+    "talent management": "HCM", "recruiting": "HCM", "learning": "HCM",
+    "workforce management": "HCM", "compensation": "HCM",
+    # SCM
+    "inventory management": "SCM", "order management": "SCM",
+    "manufacturing": "SCM", "cost management": "SCM",
+    "warehouse management": "SCM", "shipping": "SCM",
+    # Projects
+    "project management": "Projects", "project billing": "Projects",
+    "project costing": "Projects", "grants management": "Projects",
+    # EPM
+    "planning": "EPM", "financial consolidation": "EPM",
+    "account reconciliation": "EPM",
+    # CX
+    "sales": "CX", "service": "CX", "marketing": "CX",
+    # Platform
+    "security console": "Platform", "otbi": "Platform", "bi publisher": "Platform",
+    "rest apis": "Platform", "fbdi": "Platform", "oic": "Platform",
+    "redwood ui": "Platform", "scheduled processes": "Platform",
+}
+
+
+def _module_pillar(module: str) -> str:
+    return _PILLAR_MAP.get(module.lower(), "Other")

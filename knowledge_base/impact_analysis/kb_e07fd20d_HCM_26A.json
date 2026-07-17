@@ -370,5 +370,10 @@
       "dependencies": []
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant changes across various modules, including Human Capital Management, Financials, Supply Chain Management, Procurement, Projects, and Platform/Integration. The overall risk of this release is High, with top concerns including updates to approval management engine rules, purchase orders API, and employee data management. Immediate actions are required to review and update approval management engine rules, test purchase orders API, and update profile options. The estimated total testing effort is Medium to High, and a go/no-go recommendation is pending completion of testing and validation. The release includes breaking changes, deprecated features, and mandatory configuration updates that require careful review and testing."
+  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant changes across various modules, including Human Capital Management, Financials, Supply Chain Management, Procurement, Projects, and Platform/Integration. The overall risk of this release is High, with top concerns including updates to approval management engine rules, purchase orders API, and employee data management. Immediate actions are required to review and update approval management engine rules, test purchase orders API, and update profile options. The estimated total testing effort is Medium to High, and a go/no-go recommendation is pending completion of testing and validation. The release includes breaking changes, deprecated features, and mandatory configuration updates that require careful review and testing.",
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-22T19:01:36.299473+00:00",
+  "usage_count": 0
 }

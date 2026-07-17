@@ -1,0 +1,621 @@
+{
+  "kb_id": "678340a5-160b-44a7-ad64-a8a60b1f17f9",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T00:55:42.631715+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T00:55:42.631724+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Acquire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Acquire to Retire \u2014 Coverage Gap Closure",
+    "process_name": "Acquire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "acquire",
+    "acquire to retire",
+    "asset",
+    "auto",
+    "l3_gap_closure",
+    "lifecycle",
+    "management",
+    "plan",
+    "prepare"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 5,
+    "requirements_count": 5,
+    "elapsed_seconds": 34.4,
+    "positive_count": 5,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Acquire to Retire \u2014 Coverage Gap Closure",
+    "module": "Acquire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Asset Lifecycle Management > Plan Capital Assets > Assess Risks"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Asset Lifecycle Management > Plan Capital Assets > Establish Capital Plan"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Asset Lifecycle Management > Acquire Assets > Determine Method of Asset Acquisition"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Verify Capital Asset Risk Assessment and Mitigation Entry",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has 'Asset Management' and 'Capital Planning Manager' roles.",
+        "A capital project or asset proposal exists and is in a status allowing risk assessment."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields",
+          "test_data": "Valid credentials for a Capital Planning Manager",
+          "expected_result": "User is logged in and lands on the Springboard/Home page."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Capital Projects work area.",
+          "navigation_path": "Navigator > Projects > Project Financial Management",
+          "ui_element": "Projects link",
+          "test_data": "N/A",
+          "expected_result": "The Project Financial Management dashboard is displayed."
+        },
+        {
+          "step_no": 3,
+          "action": "Search for and select an existing capital project or asset proposal.",
+          "navigation_path": "Project Financial Management > Manage Projects",
+          "ui_element": "Search field, Project Name column",
+          "test_data": "Project Name: 'New Data Center Expansion'",
+          "expected_result": "The selected capital project details page is displayed."
+        },
+        {
+          "step_no": 4,
+          "action": "Navigate to the Risks tab or section within the project details.",
+          "navigation_path": "Project Financial Management > Manage Projects > Project Details (e.g., 'New Data Center Expansion') > Risks tab",
+          "ui_element": "Risks tab/section header",
+          "test_data": "N/A",
+          "expected_result": "The Risks section of the project details is displayed, showing any existing risks or an empty table."
+        },
+        {
+          "step_no": 5,
+          "action": "Add a new risk to the capital asset/project.",
+          "navigation_path": "Project Financial Management > Manage Projects > Project Details > Risks tab",
+          "ui_element": "Add Risk button/icon",
+          "test_data": "N/A",
+          "expected_result": "A 'Create Risk' or 'Add Risk' dialog/page appears."
+        },
+        {
+          "step_no": 6,
+          "action": "Enter details for a new capital asset risk.",
+          "navigation_path": "Project Financial Management > Manage Projects > Project Details > Risks tab > Create Risk",
+          "ui_element": "Risk Name, Description, Category, Probability, Impact, Status, Owner, Mitigation Plan fields",
+          "test_data": "Risk Name: 'Supplier Delay for Key Equipment'\nDescription: 'Potential 4-week delay in delivery of core networking equipment due to global supply chain issues.'\nCategory: 'Supply Chain'\nProbability: 'Medium (50%)'\nImpact: 'High'\nStatus: 'Open'\nOwner: 'John Doe'\nMitigation Plan: 'Identify secondary suppliers, explore air freight options for critical components, build buffer into project schedule.'",
+          "expected_result": "All risk fields are populated with the provided data."
+        },
+        {
+          "step_no": 7,
+          "action": "Save the new risk entry.",
+          "navigation_path": "Project Financial Management > Manage Projects > Project Details > Risks tab > Create Risk",
+          "ui_element": "Save and Close button",
+          "test_data": "N/A",
+          "expected_result": "The new risk 'Supplier Delay for Key Equipment' is added to the Risks table for the capital project."
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the presence and correctness of the added risk details.",
+          "navigation_path": "Project Financial Management > Manage Projects > Project Details > Risks tab",
+          "ui_element": "Risks table, Risk Name, Probability, Impact, Mitigation Plan columns",
+          "test_data": "N/A",
+          "expected_result": "The 'Supplier Delay for Key Equipment' risk is visible in the table with correct details for Probability, Impact, and Mitigation Plan as entered in step 6."
+        }
+      ],
+      "expected_final_outcome": "A new capital asset risk, including its assessment (probability, impact) and mitigation plan, is successfully created and associated with the selected capital project.",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Asset Lifecycle Management > Plan Capital Assets > Assess Risks",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Assess Risks"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Verify Capital Plan Creation and Submission",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Capital Planning Manager' job role assigned.",
+        "Required setup data for capital planning (e.g., calendars, categories) is configured."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields",
+          "test_data": "Valid 'Capital Planning Manager' credentials",
+          "expected_result": "User is successfully logged in and lands on the Springboard/Home page."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Capital Plans work area.",
+          "navigation_path": "Navigator > Projects > Capital Projects > Capital Plans",
+          "ui_element": "Capital Plans link",
+          "test_data": "N/A",
+          "expected_result": "The 'Capital Plans' page is displayed, showing existing capital plans."
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to initiate a new capital plan.",
+          "navigation_path": "N/A",
+          "ui_element": "Create button",
+          "test_data": "N/A",
+          "expected_result": "The 'Create Capital Plan' dialog box appears."
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required details for the new capital plan.",
+          "navigation_path": "N/A",
+          "ui_element": "Plan Name, Description, Plan Type, Start Period, End Period fields",
+          "test_data": "{'Plan Name': 'FY2025 IT Infrastructure Upgrade', 'Description': 'Capital plan for IT infrastructure upgrades in FY2025', 'Plan Type': 'Standard', 'Start Period': 'JAN-2025', 'End Period': 'DEC-2025'}",
+          "expected_result": "All mandatory fields are populated."
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Save and Close' to create the capital plan header.",
+          "navigation_path": "N/A",
+          "ui_element": "Save and Close button",
+          "test_data": "N/A",
+          "expected_result": "The new capital plan 'FY2025 IT Infrastructure Upgrade' is listed in the 'Capital Plans' table with a 'Draft' status."
+        },
+        {
+          "step_no": 6,
+          "action": "Search for and select the newly created capital plan.",
+          "navigation_path": "N/A",
+          "ui_element": "Search field, Capital Plans table",
+          "test_data": "FY2025 IT Infrastructure Upgrade",
+          "expected_result": "The 'FY2025 IT Infrastructure Upgrade' plan is highlighted or visible in the table."
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Manage Plan' to open the capital plan for detailed input.",
+          "navigation_path": "N/A",
+          "ui_element": "Manage Plan button",
+          "test_data": "N/A",
+          "expected_result": "The 'Manage Capital Plan: FY2025 IT Infrastructure Upgrade' page is displayed, showing various tabs like 'Plan Lines', 'Summary', 'Attachments'."
+        },
+        {
+          "step_no": 8,
+          "action": "Navigate to the 'Plan Lines' tab and add a new capital asset line.",
+          "navigation_path": "N/A",
+          "ui_element": "Plan Lines tab, Add Row icon (+)",
+          "test_data": "{'Asset Description': 'New Server Rack', 'Category': 'Information Technology', 'Quantity': '5', 'Unit Cost': '10000', 'Start Date': '01-MAR-2025', 'End Date': '31-MAR-2025'}",
+          "expected_result": "A new line is added to the plan, and the entered details are displayed."
+        },
+        {
+          "step_no": 9,
+          "action": "Add another capital asset line.",
+          "navigation_path": "N/A",
+          "ui_element": "Add Row icon (+)",
+          "test_data": "{'Asset Description': 'Network Switches', 'Category': 'Information Technology', 'Quantity': '10', 'Unit Cost': '2500', 'Start Date': '01-MAY-2025', 'End Date': '31-MAY-2025'}",
+          "expected_result": "A second line is added to the plan, and the entered details are displayed."
+        },
+        {
+          "step_no": 10,
+          "action": "Save the changes to the capital plan lines.",
+          "navigation_path": "N/A",
+          "ui_element": "Save button",
+          "test_data": "N/A",
+          "expected_result": "A confirmation message indicates that the changes have been saved successfully."
+        },
+        {
+          "step_no": 11,
+          "action": "Submit the capital plan for approval.",
+          "navigation_path": "N/A",
+          "ui_element": "Actions menu > Submit",
+          "test_data": "N/A",
+          "expected_result": "A confirmation dialog appears for submission, and after confirmation, the plan status changes from 'Draft' to 'Submitted' or 'In Progress' (depending on workflow configuration)."
+        },
+        {
+          "step_no": 12,
+          "action": "Verify the status of the submitted capital plan.",
+          "navigation_path": "Navigator > Projects > Capital Projects > Capital Plans",
+          "ui_element": "Status column in Capital Plans table",
+          "test_data": "FY2025 IT Infrastructure Upgrade",
+          "expected_result": "The 'FY2025 IT Infrastructure Upgrade' capital plan displays a 'Submitted' or 'In Progress' status."
+        }
+      ],
+      "expected_final_outcome": "A new capital plan is successfully created with multiple asset lines, saved, and submitted for approval, with its status updated accordingly.",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Asset Lifecycle Management > Plan Capital Assets > Establish Capital Plan",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Capital Plan"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Verify Manual Asset Creation and Capitalization",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Fixed Asset Manager' job role assigned.",
+        "Required asset categories, books, and locations are configured in Fixed Assets."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid 'Fixed Asset Manager' credentials",
+          "expected_result": "User is logged in and the Home Page is displayed."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Assets page.",
+          "navigation_path": "Navigator > Fixed Assets > Assets",
+          "ui_element": "Assets link",
+          "test_data": "N/A",
+          "expected_result": "The 'Assets' work area is displayed."
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Add Asset'.",
+          "navigation_path": "Navigator > Fixed Assets > Assets",
+          "ui_element": "Add Asset button",
+          "test_data": "N/A",
+          "expected_result": "The 'Add Asset' page is displayed."
+        },
+        {
+          "step_no": 4,
+          "action": "Select the Corporate Book.",
+          "navigation_path": "Add Asset page",
+          "ui_element": "Book dropdown",
+          "test_data": "CORP",
+          "expected_result": "The asset addition form refreshes based on the selected book's configurations."
+        },
+        {
+          "step_no": 5,
+          "action": "Enter Asset Description.",
+          "navigation_path": "Add Asset page",
+          "ui_element": "Description field",
+          "test_data": "Manual Asset - Laptop_XYZ",
+          "expected_result": "Description is populated."
+        },
+        {
+          "step_no": 6,
+          "action": "Select Asset Category.",
+          "navigation_path": "Add Asset page",
+          "ui_element": "Category search and select",
+          "test_data": "IT.LAPTOP",
+          "expected_result": "Asset category 'IT.LAPTOP' is selected, and associated default values for depreciation method, life, etc., are populated."
+        },
+        {
+          "step_no": 7,
+          "action": "Enter Capitalization Date.",
+          "navigation_path": "Add Asset page",
+          "ui_element": "Date Placed In Service field",
+          "test_data": "Current Date (DD-MMM-YYYY)",
+          "expected_result": "The capitalization date is set."
+        },
+        {
+          "step_no": 8,
+          "action": "Enter Cost.",
+          "navigation_path": "Add Asset page",
+          "ui_element": "Cost field",
+          "test_data": "1200",
+          "expected_result": "Asset cost is entered."
+        },
+        {
+          "step_no": 9,
+          "action": "Select Location.",
+          "navigation_path": "Add Asset page",
+          "ui_element": "Location search and select",
+          "test_data": "SF-HQ",
+          "expected_result": "Asset location 'SF-HQ' is selected."
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Save and Close'.",
+          "navigation_path": "Add Asset page",
+          "ui_element": "Save and Close button",
+          "test_data": "N/A",
+          "expected_result": "A confirmation message for asset addition is displayed, and the Assets work area is shown with the newly created asset in 'New' status."
+        },
+        {
+          "step_no": 11,
+          "action": "Search for the newly created asset.",
+          "navigation_path": "Navigator > Fixed Assets > Assets",
+          "ui_element": "Search field (Asset Description or Asset Number)",
+          "test_data": "Manual Asset - Laptop_XYZ",
+          "expected_result": "The newly created asset is displayed in the search results."
+        },
+        {
+          "step_no": 12,
+          "action": "Select the asset and click 'Edit'.",
+          "navigation_path": "Navigator > Fixed Assets > Assets",
+          "ui_element": "Edit button",
+          "test_data": "N/A",
+          "expected_result": "The 'Edit Asset' page is displayed, showing the details of the created asset."
+        },
+        {
+          "step_no": 13,
+          "action": "Verify asset details.",
+          "navigation_path": "Edit Asset page",
+          "ui_element": "Various fields (Description, Category, Cost, DPIS, Location)",
+          "test_data": "N/A",
+          "expected_result": "All entered details (Description, Category, Capitalization Date, Cost, Location) are correctly displayed."
+        },
+        {
+          "step_no": 14,
+          "action": "Navigate back to the Assets work area.",
+          "navigation_path": "Edit Asset page",
+          "ui_element": "Cancel button",
+          "test_data": "N/A",
+          "expected_result": "The Assets work area is displayed."
+        },
+        {
+          "step_no": 15,
+          "action": "Run the 'Post Assets' process.",
+          "navigation_path": "Navigator > Fixed Assets > Assets > Task Panel > Run Depreciation",
+          "ui_element": "Run Depreciation link, then 'Post Assets' process name",
+          "test_data": "Book: CORP, Process: Post Assets",
+          "expected_result": "The 'Post Assets' process is submitted. After completion, the asset status should change from 'New' to 'Capitalized'."
+        },
+        {
+          "step_no": 16,
+          "action": "Verify the asset status after posting.",
+          "navigation_path": "Navigator > Fixed Assets > Assets",
+          "ui_element": "Asset details in search results",
+          "test_data": "Search for 'Manual Asset - Laptop_XYZ'",
+          "expected_result": "The asset 'Manual Asset - Laptop_XYZ' should have a status of 'Capitalized'."
+        }
+      ],
+      "expected_final_outcome": "A new asset is successfully manually created, its details are verified, and it is capitalized in the selected corporate book, transitioning its status from 'New' to 'Capitalized'.",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Asset Lifecycle Management > Acquire Assets > Determine Method of Asset Acquisition",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Determine Method of Asset Acquisition"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Verify Manual Asset Creation and Acquisition",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Asset Accountant' job role or equivalent privileges to create assets.",
+        "Required asset categories, locations, and depreciation books are configured.",
+        "An active ledger and business unit are set up."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid Username, Valid Password",
+          "expected_result": "User is successfully logged into the Oracle Fusion Cloud homepage."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Assets workbench.",
+          "navigation_path": "Navigator > Assets > Assets",
+          "ui_element": "Assets link under Navigator",
+          "test_data": "N/A",
+          "expected_result": "The 'Assets' page is displayed, showing a summary of assets or a search interface."
+        },
+        {
+          "step_no": 3,
+          "action": "Initiate the creation of a new asset.",
+          "navigation_path": "Navigator > Assets > Assets",
+          "ui_element": "Actions menu (gear icon) or 'Create Asset' button/icon",
+          "test_data": "Click 'Create Asset'",
+          "expected_result": "The 'Create Asset' dialog or page is displayed."
+        },
+        {
+          "step_no": 4,
+          "action": "Enter essential asset details on the 'General Information' tab.",
+          "navigation_path": "Create Asset page > General Information tab",
+          "ui_element": "Asset Number, Description, Category, Asset Key, Location, Depreciation Book fields",
+          "test_data": "Asset Number: TEST_ASSET_001, Description: Laptop for New Employee, Category: COMPUTERS.LAPTOP, Asset Key: IT_LAPTOPS, Location: HQ-BUILDING-1, Depreciation Book: CORPORATE_BOOK",
+          "expected_result": "All mandatory fields are populated, and the 'General Information' tab is complete."
+        },
+        {
+          "step_no": 5,
+          "action": "Provide financial details on the 'Financial Details' tab.",
+          "navigation_path": "Create Asset page > Financial Details tab",
+          "ui_element": "Cost, Date Placed in Service, Amortize checkbox, Depreciation Method, Life (Years), Salvage Value fields",
+          "test_data": "Cost: 1500.00, Date Placed in Service: Current Date, Amortize: Unchecked, Depreciation Method: STL, Life (Years): 5, Salvage Value: 0.00",
+          "expected_result": "Financial details are accurately entered, aligning with the asset's acquisition cost and depreciation policy."
+        },
+        {
+          "step_no": 6,
+          "action": "Review and submit the new asset.",
+          "navigation_path": "Create Asset page",
+          "ui_element": "Review section (if applicable) and 'Save and Close' or 'Submit' button",
+          "test_data": "Click 'Save and Close' or 'Submit'",
+          "expected_result": "The asset is successfully created and its status is 'Additions' or similar, pending posting. A confirmation message or return to the Assets workbench is displayed."
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the newly created asset.",
+          "navigation_path": "Navigator > Assets > Assets",
+          "ui_element": "Search field (e.g., Asset Number) or 'Manage Assets' table",
+          "test_data": "Search by Asset Number: TEST_ASSET_001",
+          "expected_result": "The newly created asset (TEST_ASSET_001) appears in the search results with its entered details and current status."
+        }
+      ],
+      "expected_final_outcome": "A new asset is manually created and successfully recorded in the system with all specified acquisition details, awaiting depreciation and accounting processes.",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Verify Asset Book Setup for Corporate Assets",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Oracle Fusion Cloud instance is accessible.",
+        "User has 'Fixed Asset Manager' and 'Application Implementation Consultant' roles."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields",
+          "test_data": "Valid 'Fixed Asset Manager' credentials",
+          "expected_result": "User is successfully logged in and lands on the Welcome page or Springboard."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Setup and Maintenance work area.",
+          "navigation_path": "Navigator > Tools > Setup and Maintenance",
+          "ui_element": "Setup and Maintenance link",
+          "test_data": null,
+          "expected_result": "The Setup and Maintenance page is displayed."
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the 'Fixed Assets' offering.",
+          "navigation_path": null,
+          "ui_element": "Search field (in Setup and Maintenance), Offerings section",
+          "test_data": "Fixed Assets",
+          "expected_result": "The 'Fixed Assets' offering is displayed in the search results."
+        },
+        {
+          "step_no": 4,
+          "action": "Select the 'Fixed Assets' offering and navigate to its Functional Areas.",
+          "navigation_path": null,
+          "ui_element": "Fixed Assets offering link",
+          "test_data": null,
+          "expected_result": "The Functional Areas for Fixed Assets are displayed."
+        },
+        {
+          "step_no": 5,
+          "action": "Locate and click on the 'Asset Books' functional area.",
+          "navigation_path": null,
+          "ui_element": "Asset Books link",
+          "test_data": null,
+          "expected_result": "Tasks related to Asset Books are displayed."
+        },
+        {
+          "step_no": 6,
+          "action": "Click on the 'Manage Asset Books' task.",
+          "navigation_path": null,
+          "ui_element": "Manage Asset Books task link",
+          "test_data": null,
+          "expected_result": "The 'Manage Asset Books' page is displayed, showing a list of existing asset books."
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Create' icon to add a new asset book.",
+          "navigation_path": null,
+          "ui_element": "Create icon (plus sign)",
+          "test_data": null,
+          "expected_result": "A new row or 'Create Asset Book' dialog/page appears, allowing input for a new asset book."
+        },
+        {
+          "step_no": 8,
+          "action": "Enter details for a new Corporate Asset Book.",
+          "navigation_path": null,
+          "ui_element": "Book Type, Name, Description, Chart of Accounts, Calendar, Current Open Period, Allow Asset Additions",
+          "test_data": "Book Type: Corporate\nName: CORP_BOOK_US\nDescription: US Corporate Asset Book\nChart of Accounts: <Select your enterprise's Chart of Accounts>\nCalendar: <Select an appropriate Accounting Calendar>\nCurrent Open Period: <Select an appropriate open period, e.g., JAN-24>\nAllow Asset Additions: Yes",
+          "expected_result": "The fields are populated with the provided data."
+        },
+        {
+          "step_no": 9,
+          "action": "Configure the 'Default Rules and Accounts' for the asset book.",
+          "navigation_path": null,
+          "ui_element": "Default Rules and Accounts tab/section, various account fields (e.g., Asset Cost, Accumulated Depreciation)",
+          "test_data": "Set appropriate default accounts for:\nAsset Cost Account\nAccumulated Depreciation Account\nDepreciation Expense Account\nRetirement Gain Account\nRetirement Loss Account\n(Ensure these accounts exist in the Chart of Accounts selected)",
+          "expected_result": "The default accounts are set up correctly for the asset book."
+        },
+        {
+          "step_no": 10,
+          "action": "Save the new Asset Book configuration.",
+          "navigation_path": null,
+          "ui_element": "Save and Close button or Save button",
+          "test_data": null,
+          "expected_result": "The new asset book 'CORP_BOOK_US' is successfully created and appears in the list of asset books. A confirmation message may be displayed."
+        },
+        {
+          "step_no": 11,
+          "action": "Select the newly created 'CORP_BOOK_US' and click 'Edit'.",
+          "navigation_path": null,
+          "ui_element": "CORP_BOOK_US row, Edit button/icon",
+          "test_data": null,
+          "expected_result": "The 'Edit Asset Book' page is displayed, showing the configured details for 'CORP_BOOK_US'."
+        },
+        {
+          "step_no": 12,
+          "action": "Verify the configured details match the input from steps 8 and 9.",
+          "navigation_path": null,
+          "ui_element": "Book Type, Name, Description, Chart of Accounts, Calendar, Current Open Period, Allow Asset Additions, Default Rules and Accounts",
+          "test_data": null,
+          "expected_result": "All details including Book Type, Name, Description, Chart of Accounts, Calendar, Current Open Period, Allow Asset Additions and the configured Default Rules and Accounts are accurately displayed as entered."
+        }
+      ],
+      "expected_final_outcome": "A new Corporate Asset Book 'CORP_BOOK_US' is successfully created, configured with default rules and accounts, and its setup can be verified in Oracle Fusion Assets.",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 1,
+  "reviewed_at": "2026-07-15T01:51:03.659228+00:00"
+}

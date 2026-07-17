@@ -1,0 +1,34 @@
+{
+  "kb_id": "63d558ca-783f-4c59-a435-c2b7f47d8e04",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:09.752617+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:09.752617+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Tax",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fautx",
+    "guide_title": "Using Tax",
+    "chapter_title": "Tax Point Basis Hierarchy",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/tax-point-basis-hierarchy.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautx",
+    "financials",
+    "oracle_docs",
+    "tax"
+  ],
+  "content": "Oracle Financials \u2014 Tax: Using Tax. Chapter: Tax Point Basis Hierarchy. Sections: . The tax point basis is used to identify the\nappropriate date to account and report your transaction taxes to the\ntax authorities. During tax calculation, the application determines\nthe tax point basis based on what level you defined the tax point\noptions. The following table describes the order used for\nprocessing the tax point basis on a tax line. The application considers\nthe tax point basis at the first level and if the tax point basis\nis blank, the process moves to the next level in the hierarchy. Level Action Tax registration rule The rule conditions based on various transaction\nattributes are considered in determining the required tax point basis\nvalue for the tax. Tax rate The tax rate period processed for a tax from the\ntax rate rule is considered in determining the tax point basis value\nfor the tax. The tax point basis is driven by the legal requirements\nspecified for different tax rate types. Tax registration The tax registration of the registration party is\nconsidered in determining the required tax point basis value for the\ntax. The registration party is derived from the tax registration rules.\nHowever, first the application determines: The corresponding tax registration\nbased on the registration number on the transaction header. If no registration number exists,\nthen uses the available registration records for that party. The tax point basis is dependent on specific requirements\ndriven by the registration number provided by the tax authorities. Tax The tax point basis value specified for the tax is\nconsidered. All tax rate codes you define for this tax use this tax\npoint basis value. To apply a tax point basis across all transactions\nwithin an event class and for a specific business unit or legal entity,\ndefine the tax point basis as part of the configuration owner tax\noptions.",
+  "chapter_title": "Tax Point Basis Hierarchy",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/tax-point-basis-hierarchy.html",
+  "guide_title": "Using Tax",
+  "product": "Tax",
+  "pillar": "Financials"
+}

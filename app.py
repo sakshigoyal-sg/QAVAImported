@@ -39,10 +39,11 @@ from typing import Literal
 
 import core.database as _db
 from core.auth import get_current_user, hash_password, verify_password, create_access_token
+from core.rbac import Permission, require_permission
 from core.settings import settings
 
 from core.document_parser import parse_document
-from core.output_builder import build_excel, build_json, build_word
+from core.output_builder import build_excel, build_excel_chat, build_json, build_word
 from core.impact_analyzer import analyze_release_impact
 from core.impact_output_builder import build_impact_excel, build_impact_json, build_impact_word
 from core.test_generator import (
@@ -87,6 +88,7 @@ _AllowedProvider = Literal[
 ]
 _AllowedDocType = Literal["FDD", "TDD", "EXISTING_TC", "AUTO"]
 _AllowedFormat  = Literal["excel", "json", "word", "pdf"]
+CURRENT_RELEASE = "26B"   # update this each Oracle release cycle
 
 
 class LoginRequest(BaseModel):
@@ -105,7 +107,7 @@ class ImpactAnalysisBody(BaseModel):
     provider:       _AllowedProvider = "anthropic"
     api_key:        str               = Field(default="", max_length=512)
     model:          str               = Field(default="", max_length=128)
-    oracle_release: str               = Field(default="26A", max_length=10)
+    oracle_release: str               = Field(default=CURRENT_RELEASE, max_length=10)
     pillar:         str               = Field(default="All",  max_length=50)
     release_text:   str               = Field(default="",     max_length=500_000)
 
@@ -161,6 +163,7 @@ class Job:
     stats: dict = field(default_factory=dict)
     params: dict = field(default_factory=dict)
     result: Optional[dict] = None
+    log: list = field(default_factory=list)  # timestamped step log — polled live by the UI
 
 
 JOB_STORE: dict[str, Job] = {}
@@ -188,10 +191,24 @@ class BatchJob:
 BATCH_JOB_STORE: dict[str, BatchJob] = {}
 
 
+_JOB_LOG_CAP = 200  # bounded so a stalled/looping job can't grow this unbounded
+
+
+def _job_log(job: Job, message: str, level: str = "info"):
+    """Append a timestamped line to the job's live log, polled by the UI
+    alongside progress — lets the user watch what's actually happening
+    (which provider, which chunk, what error) instead of guessing at a
+    stalled progress bar."""
+    job.log.append({"ts": time.time(), "level": level, "message": message})
+    if len(job.log) > _JOB_LOG_CAP:
+        del job.log[: len(job.log) - _JOB_LOG_CAP]
+
+
 def _update_job(job: Job, status: JobStatus, progress: int, message: str):
     job.status = status
     job.progress = progress
     job.message = message
+    _job_log(job, message)
     logger.info(f"[Job {job.job_id[:8]}] {progress}% — {message}")
 
 
@@ -344,8 +361,36 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
 
         # ── Step 4: Extract requirements ──
         _update_job(job, JobStatus.ANALYZING, 30, f"Analyzing document with {model}...")
+
+        def _progress_cb(msg, frac=None):
+            # Perf finding (2026-07-13): this used to only append to the log
+            # (list.append is GIL-safe from a worker thread) — job.progress
+            # itself stayed frozen at whatever _update_job last set for the
+            # entire extraction/generation phase (often the majority of real
+            # wall-clock time on a multi-section/multi-chunk document), so
+            # the numeric bar had no relationship to real completion. `frac`
+            # (0.0-1.0 completion within the CURRENT phase, passed by
+            # extract_requirements/generate_test_cases's per-section/
+            # per-chunk completion loops) is now mapped into that phase's
+            # percentage band based on job.status, which _update_job already
+            # set correctly before each of these calls (ANALYZING before
+            # extract_requirements, GENERATING before generate_test_cases).
+            _job_log(job, msg)
+            if frac is None:
+                return
+            if job.status == JobStatus.ANALYZING:
+                pct = 20 + int(35 * frac)  # extraction section-loop band
+            elif job.status == JobStatus.GENERATING:
+                pct = 62 + int(18 * frac)  # chunk/section generation band
+            else:
+                return
+            if pct > job.progress:
+                job.progress = pct
+                job.message = msg
+
         requirements = await asyncio.to_thread(
-            extract_requirements, client, provider, model, parsed, params, project_config=project_cfg
+            extract_requirements, client, provider, model, parsed, params,
+            project_config=project_cfg, progress_cb=_progress_cb
         )
 
         req_count = len(requirements.get("functional_requirements", []))
@@ -358,19 +403,78 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
         )
         _update_job(job, JobStatus.ANALYZING, 55, msg)
 
-        # ── Step 5: Generate test cases ──
-        _update_job(job, JobStatus.GENERATING, 60, "Generating test cases...")
+        # ── Step 5: Generate test cases (KB-first approach) ──
+        _update_job(job, JobStatus.GENERATING, 58, "Checking internal knowledge base for existing test cases...")
         kb_examples = []
         similar_tcs = []
+        kb_sourced_tcs = []  # TCs pulled directly from KB with full steps
+
+        detected_module = requirements.get("module", params.get("module", "AUTO"))
+        detected_release = requirements.get("release", params.get("oracle_release", "AUTO"))
         try:
-            detected_module = requirements.get("module", params.get("module", "AUTO"))
-            detected_release = requirements.get("release", params.get("oracle_release", "AUTO"))
             kb_examples = await asyncio.to_thread(
                 kb.retrieve_test_examples, detected_module, detected_release, params.get("doc_type", "")
             )
             if kb_examples:
                 logger.info(f"[Job {job_id[:8]}] Injecting {len(kb_examples)} KB examples into prompt")
-            # Per-TC retrieval: build query from FR descriptions
+        except Exception as _kbe_ex:
+            logger.warning(f"[Job {job_id[:8]}] KB examples retrieval skipped: {_kbe_ex}")
+
+        # ── KB-FIRST: Load pre-generated steps for detected module ────────
+        import json as _json
+        from pathlib import Path as _Path
+        _steps_dir = _Path(__file__).parent / "knowledge_base" / "test_steps"
+        from core.knowledge_base import resolve_test_steps_file
+        _steps_file = resolve_test_steps_file(detected_module, _steps_dir)
+        if _steps_file:
+            try:
+                _steps_data = _json.loads(_steps_file.read_text())
+                for _tc_name, _step_info in _steps_data.items():
+                    if not isinstance(_step_info, dict): continue
+                    _steps_raw = _step_info.get("steps", [])
+                    _preconds  = _step_info.get("preconditions", [])
+                    _expected  = _step_info.get("expected_final_outcome", "")
+                    _test_data_raw = _step_info.get("test_data", {})
+                    # Keep steps as list of dicts for output_builder compatibility
+                    if isinstance(_steps_raw, list):
+                        _steps_out = [
+                            {"step_no": s.get("step_no", i+1),
+                             "action": s.get("action", ""),
+                             "navigation_path": s.get("navigation", s.get("navigation_path", "")),
+                             "expected_result": s.get("expected_result", "")}
+                            if isinstance(s, dict)
+                            else {"step_no": i+1, "action": str(s), "expected_result": ""}
+                            for i, s in enumerate(_steps_raw)
+                        ]
+                    else:
+                        _steps_out = [{"step_no": 1, "action": str(_steps_raw), "expected_result": ""}]
+                    _precond_str = "; ".join(_preconds) if isinstance(_preconds, list) else str(_preconds)
+                    _test_data_str = "\n".join(f"{k}: {v}" for k,v in _test_data_raw.items() if v) if isinstance(_test_data_raw, dict) else str(_test_data_raw)
+                    kb_sourced_tcs.append({
+                        "tc_name":              _tc_name,
+                        "steps":                _steps_out,
+                        "preconditions":        _precond_str,
+                        "expected_result":      _expected,
+                        "test_data":            _test_data_str,
+                        "module":               detected_module,
+                        "sub_module":           _step_info.get("sub_module", ""),
+                        "test_type":            "Positive",
+                        "priority":             "Medium",
+                        "source":               "KB",
+                        "coverage_status":      "KB_VALIDATED",
+                        "oracle_release":       detected_release,
+                        "status":               "Not Executed",
+                        "actual_result":        "",
+                        "pillar":               "Functional",
+                        "client_specific":      "NO",
+                    })
+                if kb_sourced_tcs:
+                    logger.info(f"[Job {job_id[:8]}] KB-first: loaded {len(kb_sourced_tcs)} pre-validated TCs for {detected_module} (matched {_steps_file.stem})")
+            except Exception as _kbe:
+                logger.warning(f"KB-first load failed: {_kbe}")
+
+        # Per-TC retrieval: build query from FR descriptions
+        try:
             fr_query = " ".join(
                 str(fr.get("description", ""))
                 for fr in requirements.get("functional_requirements", [])[:20]
@@ -385,10 +489,48 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
                     logger.info(f"[Job {job_id[:8]}] Found {len(similar_tcs)} similar TCs from library")
         except Exception as _kb_err:
             logger.warning(f"KB retrieval skipped: {_kb_err}")
-        test_data = await asyncio.to_thread(
-            generate_test_cases, client, provider, model, requirements, params,
-            kb_examples=kb_examples, similar_tcs=similar_tcs, project_config=project_cfg
-        )
+
+        _update_job(job, JobStatus.GENERATING, 62, f"KB-first: {len(kb_sourced_tcs)} validated TCs loaded. Generating AI test cases for gaps...")
+        try:
+            test_data = await asyncio.to_thread(
+                generate_test_cases, client, provider, model, requirements, params,
+                kb_examples=kb_examples, similar_tcs=similar_tcs, project_config=project_cfg,
+                progress_cb=_progress_cb
+            )
+            ai_degraded = False
+        except Exception as _gen_err:
+            # Graceful degradation: when all AI providers are exhausted but we have
+            # KB-validated test cases, return those rather than failing the whole job.
+            if kb_sourced_tcs:
+                logger.warning(
+                    f"[Job {job_id[:8]}] AI generation failed ({_gen_err}); "
+                    f"falling back to {len(kb_sourced_tcs)} KB-validated TCs only."
+                )
+                test_data = {"test_cases": [], "test_scenarios": [],
+                             "generation_stats": {"ai_generation_failed": True}}
+                ai_degraded = True
+            else:
+                raise
+
+        # ── Merge KB-sourced TCs at the front of the output ──────────────────
+        if kb_sourced_tcs:
+            from datetime import date as _date
+            _today = _date.today().strftime("%Y-%m-%d")
+            module_prefix = (detected_module[:3] if detected_module and detected_module != "AUTO" else "KB").upper()
+            for _i, _tc in enumerate(kb_sourced_tcs):
+                _tc["s_no"]        = _i + 1
+                _tc["tc_id"]       = f"{module_prefix}-KB-{_i+1:03d}"
+                _tc["created_date"] = _today
+                _tc.setdefault("summary", _tc.get("tc_name",""))
+                _tc.setdefault("l2_process", detected_module)
+                _tc.setdefault("tpl_applicable", "YES")
+            # Re-number AI TCs to start after KB TCs
+            ai_tcs = test_data.get("test_cases", [])
+            for _j, _tc in enumerate(ai_tcs):
+                _tc["s_no"]  = len(kb_sourced_tcs) + _j + 1
+                _tc["tc_id"] = f"{module_prefix}-{len(kb_sourced_tcs)+_j+1:03d}"
+            test_data["test_cases"] = kb_sourced_tcs + ai_tcs
+            test_data.setdefault("generation_stats", {})["kb_sourced_count"] = len(kb_sourced_tcs)
 
         tc_count = len(test_data.get("test_cases", []))
         sc_count = len(test_data.get("test_scenarios", []))
@@ -396,10 +538,22 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
         # ── Guard: no test cases generated ──
         if tc_count == 0:
             elapsed = time.time() - start_time
+            # Distinguish "every extraction/generation call errored out"
+            # (provider outage, exhausted billing, rate-limit) from "the AI
+            # ran fine and genuinely found nothing" — these used to be
+            # reported identically as "no_cases", which made the enterprise
+            # cascade give up instead of retrying with the next provider,
+            # even though the document itself was never actually analyzed.
+            provider_outage = (
+                requirements.get("_extraction_all_failed")
+                or test_data.get("generation_stats", {}).get("_generation_all_failed")
+            )
             job.status = JobStatus.FAILED
             job.progress = 0
-            job.error = "no_cases"
+            job.error = "provider_error" if provider_outage else "no_cases"
             job.message = (
+                "The AI provider failed on every call for this document (outage, rate-limit, "
+                "or billing issue) — retrying with another provider." if provider_outage else
                 "0 test cases generated. The AI may have been unable to extract requirements "
                 "from this document. Try a different provider or check the document content."
             )
@@ -416,9 +570,13 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
             logger.warning(f"[Job {job_id[:8]}] 0 test cases generated — marking as failed")
             return
 
+        if ai_degraded:
+            test_data.setdefault("generation_stats", {})["kb_only_fallback"] = True
         _update_job(
             job, JobStatus.BUILDING, 80,
-            f"Generated {sc_count} scenarios, {tc_count} test cases. Building output files..."
+            (f"AI unavailable — returning {tc_count} KB-validated test cases. Building output files..."
+             if ai_degraded else
+             f"Generated {sc_count} scenarios, {tc_count} test cases. Building output files...")
         )
 
         # ── Step 5: Build Excel + JSON + Word concurrently ──
@@ -429,9 +587,27 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
             asyncio.to_thread(build_word, requirements, test_data, params, job_id, str(OUTPUT_DIR)),
         )
 
+        gen_stats = test_data.get("generation_stats", {})
+        chunks_failed = gen_stats.get("chunks_failed", 0)
+        chunks_attempted = gen_stats.get("chunks_attempted", 0)
+
         job.status = JobStatus.COMPLETE
         job.progress = 100
-        job.message = f"Complete! {sc_count} scenarios, {tc_count} test cases generated."
+        if chunks_failed and chunks_attempted:
+            # Some requirement groups never got a successful AI call (provider
+            # rate-limit, token-size cap, transient error) — tc_count is still
+            # > 0 so this isn't the "no_cases" failure path, but reporting a
+            # plain "Complete!" here would hide that real coverage is missing.
+            job.message = (
+                f"Completed with gaps: {tc_count} test cases generated, but "
+                f"{chunks_failed}/{chunks_attempted} requirement group(s) failed during "
+                f"generation (rate limits or provider errors) and have no test cases. "
+                f"Check the Traceability Matrix for uncovered requirements — consider "
+                f"re-running to fill the gaps."
+            )
+            _job_log(job, job.message, level="warning")
+        else:
+            job.message = f"Complete! {sc_count} scenarios, {tc_count} test cases generated."
         job.completed_at = time.time()
         job.output_excel_path = excel_path
         job.output_json_path = json_path
@@ -445,27 +621,18 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
             "detected_module": requirements.get("module", ""),
             "detected_release": requirements.get("release", ""),
         }
-        kb_entry_id = None
+        # SME review gate: new cases go to the approval queue, not straight into
+        # the live KB. Dedup runs inside queue_for_review — cases matching an
+        # existing KB case are dropped. KB entry/KG/index happen on approval.
         try:
-            kb_entry_id = await asyncio.to_thread(kb.save_test_generation, requirements, test_data, params, job.stats)
+            rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats)
+            if rq.get("queued"):
+                job.stats["review_queued"] = rq["queued"]
+                job.stats["duplicates_skipped"] = rq.get("duplicates_skipped", 0)
+                logger.info(f"[Job {job_id[:8]}] {rq['queued']} cases queued for SME review "
+                            f"({rq.get('duplicates_skipped', 0)} duplicates skipped)")
         except Exception as _kb_err:
-            logger.warning(f"[Job {job_id[:8]}] KB save skipped: {_kb_err}")
-        # Agent auto-training: index ALL quality TCs (not just the 10 saved to KB JSON)
-        if kb_entry_id:
-            try:
-                all_tcs = test_data.get("test_cases", [])
-                indexed = await asyncio.to_thread(
-                    _db.index_test_cases_sync,
-                    kb_entry_id,
-                    requirements.get("module", ""),
-                    requirements.get("release", ""),
-                    requirements.get("process_name", ""),
-                    all_tcs,
-                    params.get("filename", ""),
-                )
-                logger.info(f"[Job {job_id[:8]}] Agent auto-trained {indexed} quality TCs into KB index")
-            except Exception as _idx_err:
-                logger.warning(f"[Job {job_id[:8]}] Auto-index skipped: {_idx_err}")
+            logger.warning(f"[Job {job_id[:8]}] Review queue save skipped: {_kb_err}")
         await _db.upsert_job(job, user_id)
         await _send_notifications(job, params)
         logger.info(
@@ -532,7 +699,9 @@ async def run_impact_job(job_id: str, release_text: str, params: dict, user_id: 
         job.progress = 100
         job.message = (
             f"Complete! {stats.get('total_impacted_modules', 0)} modules, "
-            f"{stats.get('high_severity_count', 0)} high-severity impacts identified."
+            f"{stats.get('high_severity_count', 0)} high-severity, "
+            f"{stats.get('ai_capabilities_count', 0)} AI capabilities, "
+            f"{stats.get('breaking_changes', 0)} breaking changes identified."
         )
         job.completed_at = time.time()
         job.output_excel_path = excel_path
@@ -544,6 +713,11 @@ async def run_impact_job(job_id: str, release_text: str, params: dict, user_id: 
             "overall_risk": impact_data.get("overall_risk", "Unknown"),
             "release_version": impact_data.get("release_version", params.get("oracle_release", "")),
             "executive_summary": impact_data.get("executive_summary", ""),
+            "ai_capabilities_count": stats.get("ai_capabilities_count", 0),
+            "critical_count": stats.get("critical_count", 0),
+            "opt_in_required_count": stats.get("opt_in_required_count", 0),
+            "redwood_changes_count": stats.get("redwood_changes_count", 0),
+            "coverage_gaps": len(impact_data.get("coverage_gaps", [])),
         }
         try:
             await asyncio.to_thread(kb.save_impact_analysis, impact_data, params, job.stats)
@@ -722,6 +896,7 @@ async def _run_enterprise_cascade(
             job.error = None
             job.progress = 0
             job.message = f"Retrying with {provider}..."
+            _job_log(job, f"Trying provider {attempt + 1}/{len(providers)}: {provider}")
             logger.info(f"[{label} {job_id[:8]}] Trying provider {attempt + 1}/{len(providers)}: {provider}")
 
         await runner(provider, api_key, model)
@@ -730,13 +905,19 @@ async def _run_enterprise_cascade(
         if not job:
             return
         if job.status == JobStatus.COMPLETE:
+            _job_log(job, f"Succeeded with provider: {provider}")
             logger.info(f"[{label} {job_id[:8]}] Success with: {provider}")
             return
         if job.error == "no_cases":
+            _job_log(job, f"{provider} found no extractable content — not retrying other providers.", level="warning")
             logger.info(f"[{label} {job_id[:8]}] 0 cases from {provider} — not retrying")
             return
+        from core.enterprise_provider import mark_provider_failure
+        mark_provider_failure(provider, job.error or "")
+        _job_log(job, f"Provider {provider} failed ({job.error}) — trying next provider...", level="warning")
         logger.warning(f"[{label} {job_id[:8]}] Provider {provider} failed (error={job.error!r}), trying next...")
 
+    _job_log(job, "All configured providers failed.", level="error")
     logger.error(f"[{label} {job_id[:8]}] All providers exhausted")
 
 
@@ -819,28 +1000,61 @@ async def run_fdd_job(job_id: str, file_entries: list, params: dict, user_id: in
         _update_job(job, JobStatus.BUILDING, 92, "Building DOCX, PDF and Excel...")
         elapsed = time.time() - start_time
 
-        word_path, pdf_path, excel_path = await asyncio.gather(
+        # Each export format is independent — a single format failing (e.g. an
+        # optional dependency like reportlab missing) must not take down an
+        # otherwise-successful job when Word/Excel generation worked fine.
+        # return_exceptions=True + per-result handling keeps the job COMPLETE
+        # with whichever formats actually built, instead of raising and
+        # discarding a real FDD/test-case result over a PDF-only failure.
+        _export_names = ["Word", "PDF", "Excel"]
+        _export_results = await asyncio.gather(
             asyncio.to_thread(build_fdd_docx,  fdd_data, str(OUTPUT_DIR), job_id),
             asyncio.to_thread(build_fdd_pdf,   fdd_data, str(OUTPUT_DIR), job_id),
             asyncio.to_thread(build_fdd_excel, fdd_data, str(OUTPUT_DIR), job_id),
+            return_exceptions=True,
         )
+        word_path, pdf_path, excel_path = _export_results
+        for _name, _result in zip(_export_names, _export_results):
+            if isinstance(_result, Exception):
+                logger.warning(f"[FDD {job_id[:8]}] {_name} export failed (continuing without it): {_result}")
+        word_path  = None if isinstance(word_path, Exception) else word_path
+        pdf_path   = None if isinstance(pdf_path, Exception) else pdf_path
+        excel_path = None if isinstance(excel_path, Exception) else excel_path
 
         stats = fdd_data.get("stats", {})
+
+        # SME approval gate: surface which sections the model itself flagged
+        # low-confidence (sparse/absent source material) so a reviewer knows
+        # exactly what to check before the document goes to a client, rather
+        # than treating a synthetic FDD as finished the moment it downloads.
+        low_conf_sections = [
+            f"{sec_id}. {sec.get('title', '')}"
+            for sec_id, sec in fdd_data.get("sections", {}).items()
+            if isinstance(sec, dict) and sec.get("confidence") == "LOW"
+        ]
+        fdd_data["sme_approved"] = False
+        fdd_data["low_confidence_sections"] = low_conf_sections
+
         job.status             = JobStatus.COMPLETE
         job.progress           = 100
         job.message            = (
             f"Complete! {stats.get('functional_requirements_count', 0)} FRs, "
             f"{stats.get('test_cases_count', 0)} test cases, "
             f"{stats.get('source_files_count', 0)} source files."
+            + (f" — {len(low_conf_sections)} section(s) need SME review before finalizing."
+               if low_conf_sections else "")
         )
         job.completed_at       = time.time()
         job.output_word_path   = word_path
         job.output_pdf_path    = pdf_path
         job.output_excel_path  = excel_path
-        job.stats              = {**stats, "elapsed_seconds": round(elapsed, 1)}
+        job.stats              = {**stats, "elapsed_seconds": round(elapsed, 1),
+                                  "low_confidence_sections": low_conf_sections,
+                                  "sme_approved": False}
         job.result             = fdd_data
         await _db.upsert_job(job, user_id)
-        logger.info(f"[FDD {job_id[:8]}] Complete in {elapsed:.1f}s")
+        logger.info(f"[FDD {job_id[:8]}] Complete in {elapsed:.1f}s — "
+                    f"{len(low_conf_sections)} low-confidence section(s)")
 
     except Exception as exc:
         job.status  = JobStatus.FAILED
@@ -979,7 +1193,56 @@ async def lifespan(app: FastAPI):
     asyncio.create_task(_daily_retrain_loop())
     logger.info("Oracle Fusion AI Portal started.")
     kb.ensure_dirs()
+    # Seed default prompts into the prompt store (idempotent)
+    try:
+        from core.prompt_store.store import seed_default_prompts
+        await asyncio.to_thread(seed_default_prompts)
+    except Exception as _ps_err:
+        logger.warning("Prompt store seed failed (non-fatal): %s", _ps_err)
+    # Load built-in plugins (Jira, Slack, etc.)
+    try:
+        from plugins.registry import load_builtin_plugins
+        load_builtin_plugins()
+    except Exception as _plug_err:
+        logger.warning("Plugin loader failed (non-fatal): %s", _plug_err)
+    # Phase 4: Initialize Agent Mesh
+    try:
+        from agent.mesh.mesh import get_default_mesh
+        get_default_mesh()
+        logger.info("Agent Mesh initialized with built-in agents.")
+    except Exception as _mesh_err:
+        logger.warning("Agent Mesh initialization failed (non-fatal): %s", _mesh_err)
+    # Start copilot ingestion scheduler (auto-runs YouTube + Oracle docs on cron)
+    try:
+        from core.copilot.ingestion.scheduler import start_scheduler as _start_copilot_scheduler
+        _start_copilot_scheduler()
+        logger.info("Copilot ingestion scheduler started.")
+    except Exception as _sched_err:
+        logger.warning("Copilot scheduler failed to start (non-fatal): %s", _sched_err)
+    # Build semantic test-case index if empty (RAG over KG test cases)
+    try:
+        from core.tc_semantic_index import get_index_stats, reindex_kg_test_cases
+        from core.database import DB_PATH
+        if get_index_stats().get("indexed_test_cases", 0) == 0:
+            import asyncio as _asyncio
+            async def _bg_index():
+                try:
+                    n = await _asyncio.to_thread(reindex_kg_test_cases, str(DB_PATH))
+                    logger.info("Semantic TC index built: %d test cases", n)
+                except Exception as _e:
+                    logger.warning("Semantic TC index build failed (non-fatal): %s", _e)
+            _asyncio.create_task(_bg_index())
+        else:
+            logger.info("Semantic TC index already present.")
+    except Exception as _idx_err:
+        logger.warning("Semantic TC index init skipped (non-fatal): %s", _idx_err)
     yield
+    # Shutdown copilot scheduler on app stop
+    try:
+        from core.copilot.ingestion.scheduler import stop_scheduler as _stop_copilot_scheduler
+        _stop_copilot_scheduler()
+    except Exception:
+        pass
 
 
 app = FastAPI(
@@ -1011,6 +1274,20 @@ async def add_security_headers(request: Request, call_next):
     return response
 
 
+# P0: Rate-limit + cost-gate middleware (only for /api/jobs/* routes)
+@app.middleware("http")
+async def cost_and_rate_gate(request: Request, call_next):
+    if request.url.path.startswith("/api/jobs/") and request.method == "POST":
+        try:
+            from core.cost_tracker import cost_tracker, CostLimitError
+            # Estimate tokens conservatively (actual count unknown at middleware level)
+            cost_tracker.pre_flight(provider="anthropic", estimated_tokens=4000)
+        except Exception as _ce:  # CostLimitError or any import error
+            if "CostLimitError" in type(_ce).__name__ or "limit" in str(_ce).lower():
+                return JSONResponse(status_code=429, content={"detail": str(_ce)})
+    return await call_next(request)
+
+
 # ─── Health ───────────────────────────────────────────────────────────────────
 
 @app.get("/health")
@@ -1018,9 +1295,75 @@ async def health():
     return {
         "status": "ok",
         "version": "1.3.0",
+        "current_release": CURRENT_RELEASE,
         "supported_providers": list(ALLOWED_PROVIDERS),
         "supported_formats": list(ALLOWED_EXTENSIONS),
     }
+
+
+@app.get("/api/config/current-release")
+async def get_current_release():
+    """Return the current Oracle release so the UI can auto-set dropdowns."""
+    return {"current_release": CURRENT_RELEASE}
+
+
+@app.get("/api/impact/release-diff")
+async def get_release_diff(
+    from_release: str = "26B",
+    to_release: str = "26C",
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Compare two Oracle releases using only ingested data — module documentation
+    coverage, curated + discovered AI agents, and deprecation-keyword signal.
+    Never fabricates a comparison for a release with no ingested content.
+    """
+    from core.release_diff import compare_releases
+    return await asyncio.to_thread(compare_releases, from_release, to_release)
+
+
+# P0: Cost & rate telemetry endpoint
+@app.get("/api/cost-stats")
+async def cost_stats(_user=Depends(get_current_user)):
+    """Return live cost tracker stats (daily spend, tokens, RPM). Auth required."""
+    from core.cost_tracker import cost_tracker
+    from agent.redis_memory import redis_layer
+    return {
+        **cost_tracker.stats(),
+        "redis_available": redis_layer.is_available,
+        "limits": {
+            "max_tokens_per_request": settings.max_tokens_per_request,
+            "max_daily_cost_usd":     settings.max_daily_cost_usd,
+            "rate_limit_rpm":         settings.rate_limit_rpm,
+        },
+    }
+
+
+# P2: Workflow Engine endpoint
+class WorkflowRunRequest(BaseModel):
+    workflow: str
+    context: dict = Field(default_factory=dict)
+
+@app.post("/api/v1/workflows/run")
+async def run_workflow(req: WorkflowRunRequest, _user=Depends(get_current_user)):
+    """Execute a named workflow. Existing APIs unchanged. Auth required."""
+    try:
+        from orchestration.workflow_engine import WorkflowEngine
+        from orchestration.workflow_loader import load_workflow
+        wf = load_workflow(req.workflow)
+        engine = WorkflowEngine()
+        result = await engine.run(wf, context={**req.context, "_user": _user})
+        return result
+    except KeyError as e:
+        raise HTTPException(404, str(e))
+    except Exception as e:
+        raise HTTPException(500, f"Workflow error: {e}")
+
+@app.get("/api/v1/workflows")
+async def list_workflows(_user=Depends(get_current_user)):
+    """List available workflows."""
+    from orchestration.workflow_loader import list_workflows
+    return {"workflows": list_workflows()}
 
 
 # ── Auth endpoints ─────────────────────────────────────────────────────────────
@@ -1071,7 +1414,14 @@ async def auth_login(req: LoginRequest):
     await _db.update_last_login(user["id"])
     token = create_access_token(user["id"], user["email"])
     saved_keys = await _db.get_api_keys_for_user(user["id"])
-    public_user = {"id": user["id"], "email": user["email"], "username": user["username"]}
+    public_user = {
+        "id": user["id"], "email": user["email"], "username": user["username"],
+        "role": user.get("role", "user"),
+        "client_name": user.get("client_name", ""),
+        "allowed_features": [f for f in (user.get("allowed_features") or "").split(",") if f],
+    }
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.LOGIN, user_id=user["id"], metadata={"email": user["email"]})
     return {
         "access_token": token,
         "token_type": "bearer",
@@ -1088,6 +1438,9 @@ async def auth_me(current_user: dict = Depends(get_current_user)):
         "id":              current_user["id"],
         "email":           current_user["email"],
         "username":        current_user["username"],
+        "role":            current_user.get("role", "user"),
+        "client_name":     current_user.get("client_name", ""),
+        "allowed_features": [f for f in (current_user.get("allowed_features") or "").split(",") if f],
         "saved_keys":      _mask_saved_keys(saved_keys),
         "saved_providers": list(saved_keys.keys()),
     }
@@ -1199,11 +1552,12 @@ async def analyze_impact(
     provider: str = Form(default="anthropic"),
     api_key: str = Form(default=""),
     model: str = Form(default=""),
-    oracle_release: str = Form(default="26A"),
+    oracle_release: str = Form(default=CURRENT_RELEASE),
     module: str = Form(default="All"),
     release_text: str = Form(default=""),
     file: Optional[list[UploadFile]] = File(default=None),
     notify_webhook: str = Form(default=""),
+    active_modules: str = Form(default=""),
     current_user: dict = Depends(get_current_user),
 ):
     api_key = await _resolve_api_key(api_key, provider, current_user["id"])
@@ -1250,6 +1604,7 @@ async def analyze_impact(
         "api_key": api_key.strip(),
         "model": model.strip() or None,
         "notify_webhook": notify_webhook.strip() or None,
+        "active_modules": active_modules.strip(),
         "user_id": current_user["id"],
     }
 
@@ -1388,10 +1743,11 @@ async def enterprise_generate(
 @app.post("/enterprise/impact")
 async def enterprise_impact(
     background_tasks: BackgroundTasks,
-    oracle_release: str = Form(default="26A"),
+    oracle_release: str = Form(default=CURRENT_RELEASE),
     module: str = Form(default="All"),
     release_text: str = Form(default=""),
     file: Optional[list[UploadFile]] = File(default=None),
+    active_modules: str = Form(default=""),
     current_user: dict = Depends(get_current_user),
 ):
     if not is_enterprise_available():
@@ -1427,6 +1783,7 @@ async def enterprise_impact(
         "module": module,
         "user_id": current_user["id"],
         "enterprise": True,
+        "active_modules": active_modules.strip(),
     }
 
     job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(params))
@@ -1612,6 +1969,7 @@ async def get_status(job_id: str, current_user: dict = Depends(get_current_user)
         "error": job.error,
         "elapsed_seconds": elapsed,
         "stats": job.stats if job.status == JobStatus.COMPLETE else {},
+        "log": job.log[-_JOB_LOG_CAP:],
     }
     if job.status == JobStatus.COMPLETE and job.result is not None:
         resp["result"] = job.result
@@ -1634,29 +1992,157 @@ async def cancel_job(job_id: str, current_user: dict = Depends(get_current_user)
     return JSONResponse({"cancelled": True})
 
 
+@app.post("/api/jobs/{job_id}/retry-failed")
+async def retry_failed_chunks(
+    job_id: str,
+    background_tasks: BackgroundTasks,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Re-run generation for ONLY the requirement groups that failed in a prior
+    job (provider rate-limit, token-size cap, transient error) instead of
+    re-running the whole document and re-spending quota on FRs that already
+    succeeded. Requires the original job to have recorded failed_requirements
+    (see generate_test_cases()'s chunks_failed/failed_requirements stats).
+    """
+    orig = JOB_STORE.get(job_id)
+    if not orig:
+        raise HTTPException(404, "Original job not found.")
+    _assert_job_owner(orig, current_user)
+
+    failed_frs = (orig.stats or {}).get("failed_requirements") or []
+    if not failed_frs:
+        raise HTTPException(422, "This job has no recorded failed requirement groups to retry.")
+
+    new_job_id = str(uuid.uuid4())
+    retry_params = {
+        **{k: v for k, v in (orig.params or {}).items() if k != "api_key"},
+        "module": (orig.stats or {}).get("detected_module") or orig.params.get("module", "AUTO"),
+        "oracle_release": (orig.stats or {}).get("detected_release") or orig.params.get("oracle_release", "AUTO"),
+        "retry_of": job_id,
+    }
+    job = Job(job_id=new_job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(retry_params))
+    JOB_STORE[new_job_id] = job
+
+    background_tasks.add_task(run_retry_failed_job, new_job_id, failed_frs, retry_params, current_user["id"])
+
+    logger.info(f"[Job {new_job_id[:8]}] Retry-failed started for {len(failed_frs)} requirement group(s) from job {job_id[:8]}")
+    return JSONResponse(status_code=202, content={
+        "job_id": new_job_id, "status": "queued",
+        "message": f"Retrying {len(failed_frs)} failed requirement group(s) from job {job_id[:8]}.",
+    })
+
+
+async def run_retry_failed_job(job_id: str, failed_frs: list, params: dict, user_id: int = 0):
+    """Background runner for retry-failed-chunks — generates test cases for
+    exactly the FRs that failed previously, through the same provider
+    cascade as a normal job, producing its own downloadable output rather
+    than patching the original job's files in place."""
+    job = JOB_STORE[job_id]
+    start_time = time.time()
+    try:
+        _update_job(job, JobStatus.GENERATING, 10, f"Retrying {len(failed_frs)} failed requirement group(s)...")
+
+        requirements = {
+            "module": params.get("module", "AUTO"),
+            "release": params.get("oracle_release", "AUTO"),
+            "process_name": f"Retry of failed chunks from job {params.get('retry_of', '')[:8]}",
+            "business_processes": [],
+            "functional_requirements": failed_frs,
+        }
+
+        providers = get_enterprise_providers()
+        if not providers:
+            raise RuntimeError("No enterprise AI provider keys configured on the server.")
+
+        async def _runner(provider: str, api_key: str, model: str):
+            attempt_params = {**params, "provider": provider, "api_key": api_key, "model": model}
+            client = await asyncio.to_thread(create_ai_client, provider, api_key)
+            test_data = await asyncio.to_thread(
+                generate_test_cases, client, provider, model, requirements, attempt_params
+            )
+
+            tc_count = len(test_data.get("test_cases", []))
+            if tc_count == 0:
+                job.status = JobStatus.FAILED
+                job.error = ("provider_error" if test_data.get("generation_stats", {}).get("_generation_all_failed")
+                             else "no_cases")
+                job.message = "Retry produced no test cases with this provider."
+                return
+
+            elapsed = time.time() - start_time
+            excel_path, json_path, word_path = await asyncio.gather(
+                asyncio.to_thread(build_excel, requirements, test_data, attempt_params, job_id, str(OUTPUT_DIR)),
+                asyncio.to_thread(build_json, requirements, test_data, attempt_params, str(OUTPUT_DIR), elapsed),
+                asyncio.to_thread(build_word, requirements, test_data, attempt_params, job_id, str(OUTPUT_DIR)),
+            )
+            job.status = JobStatus.COMPLETE
+            job.progress = 100
+            job.message = f"Retry complete! {tc_count} test case(s) recovered."
+            job.completed_at = time.time()
+            job.output_excel_path = excel_path
+            job.output_json_path = json_path
+            job.output_word_path = word_path
+            job.stats = {
+                **test_data.get("generation_stats", {}),
+                "elapsed_seconds": round(elapsed, 1),
+                "retry_of": params.get("retry_of", ""),
+            }
+            try:
+                rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, attempt_params, job.stats)
+                if rq.get("queued"):
+                    job.stats["review_queued"] = rq["queued"]
+            except Exception as _kb_err:
+                logger.warning(f"[Job {job_id[:8]}] Review queue save skipped: {_kb_err}")
+            await _db.upsert_job(job, user_id)
+
+        await _run_enterprise_cascade(job_id, _runner, providers, user_id, label="Retry")
+
+    except Exception as e:
+        job.status = JobStatus.FAILED
+        job.error = _sanitize_error(str(e))
+        job.message = f"Retry failed: {_sanitize_error(str(e))}"
+        await _db.upsert_job(job, user_id)
+        logger.exception(f"[Job {job_id[:8]}] Retry failed: {e}")
+
+
+_DOWNLOAD_MEDIA_TYPES = {
+    "excel": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "json":  "application/json",
+    "word":  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "pdf":   "application/pdf",
+}
+_DOWNLOAD_PATH_ATTRS = {
+    "excel": "output_excel_path", "json": "output_json_path",
+    "word": "output_word_path", "pdf": "output_pdf_path",
+}
+
+
 @app.get("/download/{job_id}")
 async def download_file(job_id: str, format: str = "excel", current_user: dict = Depends(get_current_user)):
-    job = JOB_STORE.get(job_id)
-    if not job:
-        raise HTTPException(status_code=404, detail="Job not found.")
-    _assert_job_owner(job, current_user)
-    if job.status != JobStatus.COMPLETE:
-        raise HTTPException(status_code=400, detail=f"Job is not complete (status: {job.status}).")
-
-    if format == "excel":
-        path = job.output_excel_path
-        media_type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-    elif format == "json":
-        path = job.output_json_path
-        media_type = "application/json"
-    elif format == "word":
-        path = job.output_word_path
-        media_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-    elif format == "pdf":
-        path = job.output_pdf_path
-        media_type = "application/pdf"
-    else:
+    if format not in _DOWNLOAD_MEDIA_TYPES:
         raise HTTPException(status_code=400, detail="format must be 'excel', 'json', 'word', or 'pdf'.")
+
+    job = JOB_STORE.get(job_id)
+    if job:
+        _assert_job_owner(job, current_user)
+        if job.status != JobStatus.COMPLETE:
+            raise HTTPException(status_code=400, detail=f"Job is not complete (status: {job.status}).")
+        path = getattr(job, _DOWNLOAD_PATH_ATTRS[format])
+    else:
+        # JOB_STORE is in-memory only and is wiped on every server restart —
+        # History (backed by job_history in the DB) still lists old jobs as
+        # downloadable, but this route used to only ever check JOB_STORE, so
+        # any job older than the current server process 404'd here even
+        # though its output files are still sitting on disk untouched.
+        row = await _db.get_job_by_id(job_id)
+        if not row:
+            raise HTTPException(status_code=404, detail="Job not found.")
+        if row["user_id"] != current_user["id"]:
+            raise HTTPException(status_code=403, detail="Access denied: this job belongs to another user.")
+        if row["status"] != JobStatus.COMPLETE.value:
+            raise HTTPException(status_code=400, detail=f"Job is not complete (status: {row['status']}).")
+        path = row[_DOWNLOAD_PATH_ATTRS[format]]
 
     if not path or not os.path.exists(path):
         raise HTTPException(status_code=404, detail="Output file not found. It may have expired.")
@@ -1664,10 +2150,53 @@ async def download_file(job_id: str, format: str = "excel", current_user: dict =
     filename = Path(path).name
     return FileResponse(
         path=path,
-        media_type=media_type,
+        media_type=_DOWNLOAD_MEDIA_TYPES[format],
         filename=filename,
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
+
+
+@app.post("/api/fdd/{job_id}/approve")
+async def approve_fdd(
+    job_id: str,
+    body: dict = {},
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    SME sign-off on a generated FDD. Advisory, not a download block — a
+    reviewer typically needs to open the draft before approving it — but it
+    records who reviewed the document and surfaces any sections the model
+    itself flagged LOW-confidence, so approval means something specific
+    rather than "a file exists." Written to job.result and audit-logged.
+    """
+    from core.rbac import Permission, has_permission
+    if not has_permission(current_user, Permission.APPROVE_KB):
+        raise HTTPException(status_code=403, detail="Insufficient permissions to approve an FDD")
+
+    job = JOB_STORE.get(job_id)
+    if not job:
+        raise HTTPException(status_code=404, detail="Job not found.")
+    _assert_job_owner(job, current_user)
+    if job.status != JobStatus.COMPLETE or not job.result:
+        raise HTTPException(status_code=400, detail="FDD job is not complete yet.")
+
+    job.result["sme_approved"] = True
+    job.result["approved_by"] = current_user.get("email", current_user.get("id"))
+    job.result["approved_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    job.result["approval_notes"] = (body or {}).get("notes", "")
+    job.stats = {**(job.stats or {}), "sme_approved": True}
+    await _db.upsert_job(job, current_user.get("id", 0))
+
+    try:
+        from core.audit import audit_log, AuditEvent
+        audit_log(AuditEvent.KB_APPROVE, user_id=current_user.get("id", 0),
+                  resource_id=job_id, metadata={"type": "fdd", "notes": (body or {}).get("notes", "")[:200]})
+    except Exception as e:
+        logger.debug(f"[FDD {job_id[:8]}] Audit log skipped: {e}")
+
+    logger.info(f"[FDD {job_id[:8]}] Approved by {current_user.get('email', '?')}")
+    return JSONResponse({"success": True, "job_id": job_id, "sme_approved": True,
+                         "low_confidence_sections": job.result.get("low_confidence_sections", [])})
 
 
 # ─── Job History ──────────────────────────────────────────────────────────────
@@ -1699,6 +2228,7 @@ async def get_history(
             "has_excel": bool(job.output_excel_path and os.path.exists(job.output_excel_path)),
             "has_json":  bool(job.output_json_path  and os.path.exists(job.output_json_path)),
             "has_word":  bool(job.output_word_path  and os.path.exists(job.output_word_path)),
+            "has_pdf":   bool(job.output_pdf_path    and os.path.exists(job.output_pdf_path)),
         }
         for job in JOB_STORE.values()
         if job.params.get("user_id") == user_id
@@ -1759,6 +2289,7 @@ async def agent_all_activity(
             "has_excel": bool(job.output_excel_path and os.path.exists(job.output_excel_path)),
             "has_json":  bool(job.output_json_path  and os.path.exists(job.output_json_path)),
             "has_word":  bool(job.output_word_path  and os.path.exists(job.output_word_path)),
+            "has_pdf":   bool(job.output_pdf_path    and os.path.exists(job.output_pdf_path)),
         }
 
     # Merge: DB records keyed by job_id, live overrides
@@ -1890,6 +2421,88 @@ async def kb_upload(
         })
 
     raise HTTPException(status_code=422, detail=f"Unsupported file type '{ext}' for entry type '{entry_type}'.")
+
+
+@app.post("/api/kb/smart-ingest")
+async def kb_smart_ingest(
+    file: UploadFile = File(...),
+    module: str = Form(default=""),
+    oracle_release: str = Form(default=""),
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    AI-powered document ingestion. Accepts PDF, DOCX, XLSX, CSV, TXT.
+    Uses LLM to extract test cases, best practices, navigator paths, and module context.
+    Stores the result in knowledge_base/training/ as a smart_upload entry.
+    """
+    SUPPORTED_EXT = {".pdf", ".docx", ".doc", ".xlsx", ".xls", ".csv", ".txt"}
+    ext = Path(file.filename).suffix.lower()
+    if ext not in SUPPORTED_EXT:
+        raise HTTPException(status_code=422, detail=f"Unsupported file type '{ext}'. Use: {', '.join(sorted(SUPPORTED_EXT))}")
+
+    contents = await file.read()
+    suffix = ext if ext else ".tmp"
+    tmp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+            tmp.write(contents)
+            tmp_path = tmp.name
+
+        from agent.document_memory_agent import DocumentMemoryAgent
+
+        # Resolve provider + key from settings (same as test_generator)
+        from core.enterprise_provider import get_enterprise_providers
+        providers = get_enterprise_providers()
+        provider = providers[0]["provider"] if providers else "anthropic"
+        api_key = ""
+        if provider == "anthropic":
+            api_key = settings.anthropic_api_key or ""
+        elif provider == "groq":
+            api_key = settings.groq_api_key or ""
+        elif provider == "openai":
+            api_key = settings.openai_api_key or ""
+
+        agent = DocumentMemoryAgent()
+        analysis = await asyncio.to_thread(
+            agent.analyze_document,
+            tmp_path,
+            module_hint=module,
+            provider=provider,
+            api_key=api_key,
+        )
+    except Exception as e:
+        logger.exception("smart-ingest failed for %s", file.filename)
+        raise HTTPException(status_code=500, detail=f"Analysis failed: {e}")
+    finally:
+        if tmp_path:
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
+
+    if not analysis.get("success"):
+        raise HTTPException(status_code=422, detail=analysis.get("error", "Extraction failed"))
+
+    # Override release if user supplied one
+    if oracle_release:
+        analysis["oracle_release"] = oracle_release
+    analysis["filename"] = file.filename
+
+    kb_id = await asyncio.to_thread(kb.save_smart_upload, analysis)
+
+    tc_count = analysis.get("test_case_count", 0)
+    bp_count = len(analysis.get("best_practices", []))
+    return JSONResponse({
+        "kb_id": kb_id,
+        "message": f"AI extracted {tc_count} test case(s) and {bp_count} best practice(s) from '{file.filename}'.",
+        "module": analysis.get("module"),
+        "oracle_release": analysis.get("oracle_release"),
+        "document_type": analysis.get("document_type"),
+        "test_case_count": tc_count,
+        "best_practices_count": bp_count,
+        "navigator_paths": analysis.get("navigator_paths", [])[:5],
+        "chars_extracted": analysis.get("chars_extracted", 0),
+    })
 
 
 def _parse_excel_test_cases(contents: bytes, ext: str, filename: str) -> tuple:
@@ -2193,8 +2806,8 @@ async def batch_upload(
     notify_webhook: str = Form(default=""),
     current_user: dict = Depends(get_current_user),
 ):
-    if not file.filename.lower().endswith(".zip"):
-        raise HTTPException(status_code=422, detail="Only .zip files are accepted for batch upload.")
+    if not file.filename.lower().endswith((".zip", ".apk")):
+        raise HTTPException(status_code=422, detail="Only .zip or .apk files are accepted for batch upload.")
     if not api_key or not api_key.strip():
         raise HTTPException(status_code=422, detail="API key is required.")
     if provider.lower() not in ALLOWED_PROVIDERS:
@@ -2398,13 +3011,100 @@ async def test_oci_connection(body: OCITestRequest, current_user: dict = Depends
         return JSONResponse({"success": False, "error": str(e)})
 
 
+# ─── Per-Client Test Data Catalog ─────────────────────────────────────────────
+# Lets a project define real reference values (actual suppliers, BUs, employee
+# IDs, item numbers) so generation uses them instead of inventing generic
+# placeholders like "ABC Corp". Stored per client_name, auto-loaded by
+# build_client_config() wherever test generation already resolves a project config.
+
+@app.get("/api/project-config/test-data-catalog")
+async def get_test_data_catalog(client_name: str, current_user: dict = Depends(get_current_user)):
+    from core.project_config import load_test_data_catalog
+    if not client_name.strip():
+        raise HTTPException(422, "client_name is required")
+    return {"client_name": client_name, "catalog": load_test_data_catalog(client_name)}
+
+
+@app.post("/api/project-config/test-data-catalog")
+async def set_test_data_catalog(body: dict, current_user: dict = Depends(get_current_user)):
+    """
+    body: {"client_name": str, "catalog": {"Supplier": ["Acme Corp", ...], ...}}
+    Overwrites any existing catalog for this client_name.
+    """
+    from core.project_config import save_test_data_catalog
+    client_name = (body or {}).get("client_name", "").strip()
+    catalog = (body or {}).get("catalog", {})
+    if not client_name:
+        raise HTTPException(422, "client_name is required")
+    if not isinstance(catalog, dict):
+        raise HTTPException(422, "catalog must be an object of {field_name: [values]}")
+    try:
+        save_test_data_catalog(client_name, catalog)
+    except Exception as e:
+        raise HTTPException(400, str(e))
+    return {"success": True, "client_name": client_name,
+            "fields_saved": len({k: v for k, v in catalog.items() if v})}
+
+
+@app.delete("/api/project-config/test-data-catalog")
+async def remove_test_data_catalog(client_name: str, current_user: dict = Depends(get_current_user)):
+    from core.project_config import delete_test_data_catalog
+    if not client_name.strip():
+        raise HTTPException(422, "client_name is required")
+    deleted = delete_test_data_catalog(client_name)
+    return {"success": True, "deleted": deleted}
+
+
 # ─── Config Workbook Review ───────────────────────────────────────────────────
+
+def _build_config_diff_section(version_diff: dict, test_impact: dict) -> str:
+    """Markdown section appended to the config review report when a previous
+    workbook version was supplied — what changed, and which test scripts it puts at risk."""
+    lines = [
+        "\n\n## Version Comparison — Changes Since Last Sign-Off\n",
+        f"Comparing `{version_diff.get('old_filename','previous')}` -> `{version_diff.get('new_filename','current')}` "
+        f"&middot; Overall Risk: **{version_diff.get('overall_risk','LOW')}**\n",
+        f"| Added | Removed | Modified | Total |\n|---|---|---|---|\n"
+        f"| {version_diff.get('added_count',0)} | {version_diff.get('removed_count',0)} | "
+        f"{version_diff.get('modified_count',0)} | {version_diff.get('total_changes',0)} |\n",
+    ]
+    if version_diff.get("removed"):
+        lines.append("\n**Removed config items (CRITICAL — may break existing test scripts):**\n")
+        for i in version_diff["removed"][:10]:
+            lines.append(f"- `{i.get('parameter')}` (Sheet: {i.get('sheet')}) — was `{i.get('old_value')}`\n")
+    if version_diff.get("modified"):
+        lines.append("\n**Modified config items:**\n")
+        for i in version_diff["modified"][:10]:
+            lines.append(f"- `{i.get('parameter')}` (Sheet: {i.get('sheet')}): "
+                        f"`{i.get('old_value')}` -> `{i.get('new_value')}`\n")
+    if version_diff.get("added"):
+        lines.append("\n**New config items:**\n")
+        for i in version_diff["added"][:10]:
+            lines.append(f"- `{i.get('parameter')}` (Sheet: {i.get('sheet')}) = `{i.get('new_value')}`\n")
+
+    if test_impact:
+        lines.append(f"\n### Test Script Impact\n")
+        lines.append(f"- **Must retest:** {test_impact.get('must_retest_count',0)} script(s)\n")
+        lines.append(f"- **Should review:** {test_impact.get('should_review_count',0)} script(s)\n")
+        lines.append(f"- **Low impact:** {test_impact.get('low_impact_count',0)} script(s)\n")
+        if test_impact.get("must_retest"):
+            lines.append("\n**Must retest (high-risk / removed):**\n")
+            for i in test_impact["must_retest"][:10]:
+                areas = ", ".join(i.get("affected_test_areas", []))
+                lines.append(f"- `{i.get('config_parameter')}` — {i.get('test_action')} (areas: {areas})\n")
+        if test_impact.get("recommendations"):
+            lines.append("\n**Recommendations:**\n")
+            for r in test_impact["recommendations"]:
+                lines.append(f"- {r}\n")
+    return "".join(lines)
+
 
 @app.post("/api/review-config")
 async def review_config_workbook(
     file: UploadFile = File(...),
+    previous_file: Optional[UploadFile] = File(None),
     module: str = Form(default=""),
-    oracle_release: str = Form(default="26A"),
+    oracle_release: str = Form(default=CURRENT_RELEASE),
     release_notes: str = Form(default=""),
     generate_tests: str = Form(default="true"),
     current_user: dict = Depends(get_current_user),
@@ -2413,6 +3113,10 @@ async def review_config_workbook(
     Parse and review an Oracle Fusion config workbook.
     Returns completeness score, validation issues, impact analysis, and optionally
     generated test cases — all synchronously (no job queue needed).
+
+    If previous_file is supplied (an earlier signed-off version of the same
+    workbook), also runs ConfigDiffEngine: what changed since last sign-off,
+    and which existing test scripts that change puts at risk.
     """
     ext = Path(file.filename).suffix.lower()
     if ext not in (".xlsx", ".xls"):
@@ -2431,6 +3135,16 @@ async def review_config_workbook(
         tmp.write(contents)
         tmp_path = tmp.name
 
+    prev_tmp_path = None
+    if previous_file is not None and previous_file.filename:
+        prev_ext = Path(previous_file.filename).suffix.lower()
+        if prev_ext in (".xlsx", ".xls"):
+            prev_contents = await previous_file.read()
+            if prev_contents and len(prev_contents) / (1024 * 1024) <= MAX_FILE_SIZE_MB:
+                with tempfile.NamedTemporaryFile(delete=False, suffix=prev_ext) as ptmp:
+                    ptmp.write(prev_contents)
+                    prev_tmp_path = ptmp.name
+
     try:
         from agent.config_workbook_reviewer import ConfigWorkbookReviewer
         reviewer = ConfigWorkbookReviewer()
@@ -2442,7 +3156,7 @@ async def review_config_workbook(
         # Apply overrides
         if module.strip():
             workbook_data["module_detected"] = module.strip()
-        workbook_data["oracle_release"] = oracle_release.strip() or "26A"
+        workbook_data["oracle_release"] = oracle_release.strip() or CURRENT_RELEASE
 
         # Validation
         validation = await asyncio.to_thread(reviewer.validate_completeness, workbook_data)
@@ -2458,10 +3172,34 @@ async def review_config_workbook(
         if generate_tests.lower() in ("true", "1", "yes"):
             test_cases = await asyncio.to_thread(reviewer.generate_config_test_cases, workbook_data)
 
+        # Version diff — only when a previous workbook was supplied
+        version_diff, test_impact = None, None
+        if prev_tmp_path:
+            try:
+                prev_data = await asyncio.to_thread(reviewer.parse_workbook, prev_tmp_path)
+                if prev_data.get("success"):
+                    from agent.config_diff_engine import ConfigDiffEngine
+                    diff_engine = ConfigDiffEngine()
+                    version_diff = await asyncio.to_thread(
+                        diff_engine.diff_workbook_versions, prev_data, workbook_data
+                    )
+                    test_impact = await asyncio.to_thread(
+                        diff_engine.identify_test_script_impact, version_diff
+                    )
+                else:
+                    logger.warning("[ConfigReview] Previous workbook failed to parse: %s",
+                                   prev_data.get("error"))
+            except Exception as ex:
+                logger.warning("[ConfigReview] Version diff skipped: %s", ex)
+
         # Build markdown report
         report = await asyncio.to_thread(
             reviewer.build_config_report, workbook_data, validation, impact
         )
+        if version_diff:
+            report += await asyncio.to_thread(
+                _build_config_diff_section, version_diff, test_impact
+            )
 
         # Build Excel + Word output files
         import traceback as _tb
@@ -2494,7 +3232,7 @@ async def review_config_workbook(
             "success": True,
             "filename": file.filename,
             "module": workbook_data.get("module_detected", "General"),
-            "oracle_release": workbook_data.get("oracle_release", "26A"),
+            "oracle_release": workbook_data.get("oracle_release", CURRENT_RELEASE),
             "is_config_workbook": workbook_data.get("is_config_workbook", False),
             "config_items_count": workbook_data.get("config_items_count", 0),
             "sheet_names": workbook_data.get("sheet_names", []),
@@ -2507,6 +3245,8 @@ async def review_config_workbook(
             "word_file": Path(word_path).name if word_path else None,
             "excel_error": excel_error,
             "word_error": word_error,
+            "version_diff": version_diff,
+            "test_impact": test_impact,
         })
 
     except HTTPException:
@@ -2516,6 +3256,8 @@ async def review_config_workbook(
         raise HTTPException(500, f"Config review failed: {e}")
     finally:
         _cleanup_file(tmp_path)
+        if prev_tmp_path:
+            _cleanup_file(prev_tmp_path)
 
 
 @app.get("/api/config-download")
@@ -2578,14 +3320,56 @@ async def run_scenario_job(job_id: str, params: dict, user_id: int = 0):
         job.params = _safe_params(params)
         client = await asyncio.to_thread(create_ai_client, provider, api_key)
         module = params.get("module", "").strip() or "Oracle Fusion"
-        oracle_release = params.get("oracle_release", "").strip() or "26A"
+        oracle_release = params.get("oracle_release", "").strip() or CURRENT_RELEASE
         scenario_context = _build_scenario_context(params)
+        # Expand scenario into multiple FRs so the AI generates diverse, specific test cases.
+        # A single FR-001 = 5 near-identical variations; 3-5 FRs = rich, varied coverage.
+        objective   = params.get("objective", "").strip()
+        expected    = params.get("expected_result", "").strip()
+        user_steps  = params.get("test_steps", "").strip()
+        l1_val      = params.get("l1", "").strip()
+        l2_val      = params.get("l2", "").strip()
+        l3_val      = params.get("l3", "").strip()
+
+        _scenario_frs = []
+        if objective:
+            _scenario_frs.append({"id": "FR-001", "process_id": "BP-001",
+                "description": f"Happy path: {objective}",
+                "acceptance_criteria": expected or f"{module} transaction completes successfully",
+                "test_types_needed": ["Positive"]})
+        if expected:
+            _scenario_frs.append({"id": "FR-002", "process_id": "BP-001",
+                "description": f"Data validation and mandatory field enforcement for: {objective or module}",
+                "acceptance_criteria": "System enforces mandatory fields, rejects invalid values with specific Oracle error messages",
+                "test_types_needed": ["Negative"]})
+        if l2_val or l3_val:
+            _scenario_frs.append({"id": "FR-003", "process_id": "BP-001",
+                "description": f"Business rule and approval workflow validation for {l2_val or l3_val or module}",
+                "acceptance_criteria": "Approval routing correct, business rules enforced, status transitions verified",
+                "test_types_needed": ["Positive", "Negative"]})
+        if user_steps:
+            _scenario_frs.append({"id": "FR-004", "process_id": "BP-001",
+                "description": f"User-specified test scope: {user_steps[:200]}",
+                "acceptance_criteria": expected or "Steps execute as specified",
+                "test_types_needed": ["Positive", "Negative"]})
+        # Always ensure at least one FR
+        if not _scenario_frs:
+            _scenario_frs.append({"id": "FR-001", "process_id": "BP-001",
+                "description": f"{module} core functionality verification",
+                "acceptance_criteria": "Transaction completes and data is persisted correctly",
+                "test_types_needed": ["Positive", "Negative"]})
+
         requirements = {
             "module": module, "release": oracle_release,
-            "functional_requirements": [{"id": "FR-001", "process_id": "",
-                "description": params.get("objective", ""),
-                "acceptance_criteria": params.get("expected_result", "")}],
-            "business_processes": [], "_raw_text": scenario_context,
+            "process_name": l1_val or l2_val or module,
+            "functional_requirements": _scenario_frs,
+            "business_processes": [{"id": "BP-001", "name": l2_val or l1_val or objective or module,
+                "description": objective or f"{module} test scenario",
+                "roles": [params.get("user_role", "Functional User")],
+                "navigation_path": f"Navigator > {module}",
+                "workflow_steps": user_steps.split("\n") if user_steps else [],
+                "complexity": "Medium", "priority": "P1"}],
+            "_raw_text": scenario_context,
             "_doc_sections": [], "source": "scenario_builder",
         }
         _update_job(job, JobStatus.ANALYZING, 35, f"Analyzing scenario with {model}...")
@@ -2605,10 +3389,86 @@ async def run_scenario_job(job_id: str, params: dict, user_id: int = 0):
         from core.project_config import build_client_config
         project_cfg = build_client_config(client_name="", module=module, context_block=scenario_context)
         _update_job(job, JobStatus.GENERATING, 55, "Generating test cases from scenario...")
-        test_data = await asyncio.to_thread(
-            generate_test_cases, client, provider, model, requirements, params,
-            kb_examples=kb_examples, similar_tcs=similar_tcs, project_config=project_cfg
-        )
+
+        # ── KB-first: load pre-validated steps for this module ─────────────────
+        import json as _json_sc
+        from pathlib import Path as _Path_sc
+        _sc_steps_dir = _Path_sc(__file__).parent / "knowledge_base" / "test_steps"
+        from core.knowledge_base import resolve_test_steps_file as _resolve_sc_steps_file
+        _sc_steps_file = _resolve_sc_steps_file(module, _sc_steps_dir)
+        kb_scenario_tcs = []
+        if _sc_steps_file:
+            try:
+                _sc_steps_data = _json_sc.loads(_sc_steps_file.read_text())
+                from datetime import date as _sc_date
+                _sc_today = _sc_date.today().strftime("%Y-%m-%d")
+                _sc_prefix = (module[:3]).upper()
+                for _sc_i, (_sc_name, _sc_info) in enumerate(_sc_steps_data.items()):
+                    if not isinstance(_sc_info, dict): continue
+                    _sc_raw = _sc_info.get("steps", [])
+                    _sc_steps_out = [
+                        {"step_no": s.get("step_no", i+1), "action": s.get("action", ""),
+                         "navigation_path": s.get("navigation", s.get("navigation_path", "")),
+                         "expected_result": s.get("expected_result", "")}
+                        if isinstance(s, dict) else {"step_no": i+1, "action": str(s), "expected_result": ""}
+                        for i, s in enumerate(_sc_raw)
+                    ] if isinstance(_sc_raw, list) else [{"step_no": 1, "action": str(_sc_raw), "expected_result": ""}]
+                    _sc_preconds = _sc_info.get("preconditions", [])
+                    kb_scenario_tcs.append({
+                        "s_no": _sc_i + 1, "tc_id": f"{_sc_prefix}-SC-{_sc_i+1:03d}",
+                        "tc_name": _sc_name, "summary": _sc_name,
+                        "steps": _sc_steps_out,
+                        "preconditions": "; ".join(_sc_preconds) if isinstance(_sc_preconds, list) else str(_sc_preconds),
+                        "expected_result": _sc_info.get("expected_final_outcome", ""),
+                        "test_data": "\n".join(f"{k}: {v}" for k, v in _sc_info.get("test_data", {}).items()),
+                        "module": module, "sub_module": _sc_info.get("sub_module", ""),
+                        "test_type": "Positive", "priority": "Medium",
+                        "source": "KB", "coverage_status": "KB_VALIDATED",
+                        "oracle_release": oracle_release, "status": "Not Executed",
+                        "actual_result": "", "pillar": "Functional",
+                        "client_specific": "NO", "created_date": _sc_today,
+                        "l2_process": module, "tpl_applicable": "YES",
+                    })
+                if kb_scenario_tcs:
+                    logger.info(f"[Job {job_id[:8]}] Scenario KB-first: loaded {len(kb_scenario_tcs)} steps for {module} (matched {_sc_steps_file.stem})")
+            except Exception as _sc_kbe:
+                logger.warning(f"Scenario KB-first load failed: {_sc_kbe}")
+
+        try:
+            test_data = await asyncio.to_thread(
+                generate_test_cases, client, provider, model, requirements, params,
+                kb_examples=kb_examples, similar_tcs=similar_tcs, project_config=project_cfg
+            )
+            # Prepend KB TCs to AI-generated ones
+            if kb_scenario_tcs:
+                test_data.setdefault("test_cases", [])
+                test_data["test_cases"] = kb_scenario_tcs + test_data["test_cases"]
+        except Exception as _sc_gen_err:
+            if kb_scenario_tcs or similar_tcs:
+                logger.warning(f"[Job {job_id[:8]}] AI scenario gen failed ({_sc_gen_err}); using KB TCs")
+                _fallback_tcs = kb_scenario_tcs or [
+                    {"s_no": i+1, "tc_id": f"SC-{i+1:03d}", "tc_name": tc.get("tc_name", ""),
+                     "summary": tc.get("summary", ""),
+                     "steps": [{"step_no": j+1, "action": s.strip(), "expected_result": ""}
+                               for j, s in enumerate((tc.get("steps_text") or "").split("|")) if s.strip()]
+                              or tc.get("steps", []),
+                     "preconditions": tc.get("preconditions", ""),
+                     "expected_result": tc.get("expected_result", ""),
+                     "test_data": tc.get("test_data", ""), "module": module,
+                     "test_type": "Positive", "priority": "Medium",
+                     "source": "KB", "coverage_status": "KB_VALIDATED",
+                     "oracle_release": oracle_release, "status": "Not Executed",
+                     "actual_result": "", "pillar": "Functional",
+                     "client_specific": "NO", "created_date": "",
+                     "l2_process": module, "tpl_applicable": "YES",
+                    }
+                    for i, tc in enumerate(similar_tcs[:20])
+                ]
+                test_data = {"test_cases": _fallback_tcs, "test_scenarios": [],
+                             "generation_stats": {"scenario_kb_fallback": True}}
+            else:
+                raise
+
         tc_count = len(test_data.get("test_cases", []))
         sc_count = len(test_data.get("test_scenarios", []))
         if tc_count == 0:
@@ -2631,22 +3491,16 @@ async def run_scenario_job(job_id: str, params: dict, user_id: int = 0):
         job.output_excel_path = excel_path; job.output_json_path = json_path; job.output_word_path = word_path
         job.stats = {**test_data.get("generation_stats", {}), "elapsed_seconds": round(elapsed, 1),
                      "detected_module": module, "source": "scenario_builder"}
-        kb_entry_id = None
+        # SME review gate: queue new cases for approval; dedup inside
         try:
-            kb_entry_id = await asyncio.to_thread(kb.save_test_generation, requirements, test_data, params, job.stats)
+            rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats)
+            if rq.get("queued"):
+                job.stats["review_queued"] = rq["queued"]
+                job.stats["duplicates_skipped"] = rq.get("duplicates_skipped", 0)
+                logger.info(f"[Job {job_id[:8]}] {rq['queued']} cases queued for SME review "
+                            f"({rq.get('duplicates_skipped', 0)} duplicates skipped)")
         except Exception as _kb_err:
-            logger.warning(f"KB save skipped: {_kb_err}")
-        if kb_entry_id:
-            try:
-                indexed = await asyncio.to_thread(
-                    _db.index_test_cases_sync, kb_entry_id,
-                    requirements.get("module", ""), requirements.get("release", ""),
-                    requirements.get("process_name", ""), test_data.get("test_cases", []),
-                    params.get("filename", ""),
-                )
-                logger.info(f"[Job {job_id[:8]}] Agent auto-trained {indexed} quality TCs")
-            except Exception as _idx_err:
-                logger.warning(f"Auto-index skipped: {_idx_err}")
+            logger.warning(f"Review queue save skipped: {_kb_err}")
         await _db.upsert_job(job, user_id)
         await _send_notifications(job, params)
         logger.info(f"[Job {job_id[:8]}] ✅ Scenario gen complete — {tc_count} test cases")
@@ -2715,7 +3569,7 @@ async def run_generation_from_release_job(job_id: str, params: dict, impact_cont
         provider, api_key, model = _resolve_ai_config(params)
         job.params = _safe_params(params)
         client = await asyncio.to_thread(create_ai_client, provider, api_key)
-        oracle_release = params.get("oracle_release", "26A")
+        oracle_release = params.get("oracle_release", CURRENT_RELEASE)
         module = params.get("module", "All")
         requirements = {"module": module, "release": oracle_release,
             "functional_requirements": [], "business_processes": [],
@@ -2756,22 +3610,16 @@ async def run_generation_from_release_job(job_id: str, params: dict, impact_cont
         job.output_excel_path = excel_path; job.output_json_path = json_path; job.output_word_path = word_path
         job.stats = {**test_data.get("generation_stats", {}), "elapsed_seconds": round(elapsed, 1),
                      "oracle_release": oracle_release, "detected_module": module, "source": "release_knowledge"}
-        kb_entry_id = None
+        # SME review gate: queue new cases for approval; dedup inside
         try:
-            kb_entry_id = await asyncio.to_thread(kb.save_test_generation, requirements, test_data, params, job.stats)
+            rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats)
+            if rq.get("queued"):
+                job.stats["review_queued"] = rq["queued"]
+                job.stats["duplicates_skipped"] = rq.get("duplicates_skipped", 0)
+                logger.info(f"[Job {job_id[:8]}] {rq['queued']} cases queued for SME review "
+                            f"({rq.get('duplicates_skipped', 0)} duplicates skipped)")
         except Exception as _kb_err:
-            logger.warning(f"KB save skipped: {_kb_err}")
-        if kb_entry_id:
-            try:
-                indexed = await asyncio.to_thread(
-                    _db.index_test_cases_sync, kb_entry_id,
-                    requirements.get("module", ""), requirements.get("release", ""),
-                    requirements.get("process_name", ""), test_data.get("test_cases", []),
-                    params.get("filename", ""),
-                )
-                logger.info(f"[Job {job_id[:8]}] Agent auto-trained {indexed} quality TCs")
-            except Exception as _idx_err:
-                logger.warning(f"Auto-index skipped: {_idx_err}")
+            logger.warning(f"Review queue save skipped: {_kb_err}")
         await _db.upsert_job(job, user_id)
         await _send_notifications(job, params)
         logger.info(f"[Job {job_id[:8]}] ✅ Release-knowledge gen complete — {tc_count} test cases")
@@ -2890,7 +3738,7 @@ async def enterprise_scenario_generate(
 async def nextgen_generate_from_release(
     background_tasks: BackgroundTasks,
     api_key: str = Form(default=""), provider: str = Form(default="anthropic"),
-    model: str = Form(default=""), oracle_release: str = Form(default="26A"),
+    model: str = Form(default=""), oracle_release: str = Form(default=CURRENT_RELEASE),
     module: str = Form(default="All"), impact_context: str = Form(default=""),
     notify_webhook: str = Form(default=""),
     current_user: dict = Depends(get_current_user),
@@ -2916,7 +3764,7 @@ async def nextgen_generate_from_release(
 @app.post("/enterprise/nextgen/generate-from-release")
 async def enterprise_nextgen_generate_from_release(
     background_tasks: BackgroundTasks,
-    oracle_release: str = Form(default="26A"), module: str = Form(default="All"),
+    oracle_release: str = Form(default=CURRENT_RELEASE), module: str = Form(default="All"),
     impact_context: str = Form(default=""), notify_webhook: str = Form(default=""),
     current_user: dict = Depends(get_current_user),
 ):
@@ -3016,9 +3864,3073 @@ async def estimation_export(
         raise HTTPException(500, f"Export failed: {exc}")
 
 
+# ─── Oracle Fusion Implementation Copilot ─────────────────────────────────────
+# Endpoints: projects, chat sessions, messages, RAG query, admin dashboard,
+#            knowledge ingestion triggers, client document upload.
+
+# ── Pydantic models ───────────────────────────────────────────────────────────
+
+class CopilotProjectCreate(BaseModel):
+    name:          str  = Field(..., min_length=1, max_length=200)
+    client_name:   str  = Field(..., min_length=1, max_length=200)
+    modules_scope: list[str] = Field(default_factory=list)
+    go_live_date:  Optional[str] = Field(None, max_length=20)
+
+
+class CopilotChatRequest(BaseModel):
+    message:    str = Field(..., min_length=1, max_length=10_000)
+    role:       str = Field(default="functional_consultant", max_length=50)
+    project_id: Optional[int] = None
+    session_id: Optional[int] = None   # if None, creates a new session
+    provider:   str = Field(default="openai", max_length=30)
+    model:      str = Field(default="gpt-4o",  max_length=80)
+
+
+class CopilotSessionCreate(BaseModel):
+    project_id: Optional[int] = None
+    title:      str = Field(default="New Conversation", max_length=200)
+
+
+class MessageFeedback(BaseModel):
+    feedback: str = Field(..., pattern="^(up|down)$")
+
+
+# ── Helper: verify session belongs to user ────────────────────────────────────
+
+async def _get_session_or_404(session_id: int, user_id: int) -> dict:
+    """Return session dict or raise 404 if not found / not owned by user."""
+    sessions = await _db.get_chat_sessions(user_id, limit=500)
+    for s in sessions:
+        if s["id"] == session_id:
+            return s
+    raise HTTPException(404, "Session not found")
+
+
+# ── Project endpoints ─────────────────────────────────────────────────────────
+
+@app.get("/api/copilot/projects")
+async def copilot_list_projects(current_user: dict = Depends(get_current_user)):
+    """List all copilot projects for the authenticated user."""
+    return await _db.get_projects(current_user["id"])
+
+
+@app.post("/api/copilot/projects", status_code=201)
+async def copilot_create_project(
+    body: CopilotProjectCreate,
+    current_user: dict = Depends(get_current_user),
+):
+    """Create a new copilot implementation project."""
+    project = await _db.create_project(
+        user_id=current_user["id"],
+        name=body.name,
+        client_name=body.client_name,
+        modules_scope=body.modules_scope,
+        go_live_date=body.go_live_date,
+    )
+    return project
+
+
+@app.get("/api/copilot/projects/{project_id}")
+async def copilot_get_project(
+    project_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    """Get a specific project's details."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    return project
+
+
+# ── Chat session endpoints ────────────────────────────────────────────────────
+
+@app.get("/api/copilot/sessions")
+async def copilot_list_sessions(
+    type: Optional[str] = None,
+    current_user: dict = Depends(get_current_user),
+):
+    """List recent chat sessions for the authenticated user. Optional
+    ?type=qa|test_gen filters by session_type (default: all types, preserving
+    existing behavior for callers that don't pass it)."""
+    return await _db.get_chat_sessions(current_user["id"], session_type=type)
+
+
+@app.post("/api/copilot/sessions", status_code=201)
+async def copilot_create_session(
+    body: CopilotSessionCreate,
+    current_user: dict = Depends(get_current_user),
+):
+    """Create a new chat session (optionally linked to a project)."""
+    session = await _db.create_chat_session(
+        user_id=current_user["id"],
+        project_id=body.project_id,
+        title=body.title,
+    )
+    return session
+
+
+@app.get("/api/copilot/sessions/{session_id}/messages")
+async def copilot_get_messages(
+    session_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    """Fetch all messages in a session (user must own it)."""
+    await _get_session_or_404(session_id, current_user["id"])
+    return await _db.get_chat_messages(session_id)
+
+
+@app.delete("/api/copilot/sessions/{session_id}")
+async def copilot_delete_session(
+    session_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    """Delete a chat session and its messages."""
+    await _get_session_or_404(session_id, current_user["id"])
+    async with __import__("aiosqlite").connect(str(_db.DB_PATH)) as conn:
+        await conn.execute("DELETE FROM copilot_chat_messages WHERE session_id=?", (session_id,))
+        await conn.execute("DELETE FROM copilot_chat_sessions WHERE id=?", (session_id,))
+        await conn.commit()
+    return {"deleted": True}
+
+
+# ── Chat (RAG query) endpoint ─────────────────────────────────────────────────
+
+@app.post("/api/copilot/chat")
+async def copilot_chat(
+    body: CopilotChatRequest,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Main copilot chat endpoint. Runs the full RAG pipeline:
+      embed → search ChromaDB → role prompt → LLM → return answer + sources.
+    Creates a new session automatically if session_id is not provided.
+    """
+    from core.copilot.rag.query_engine import answer_query
+
+    # Resolve / create session
+    session_id = body.session_id
+    if not session_id:
+        session = await _db.create_chat_session(
+            user_id=current_user["id"],
+            project_id=body.project_id,
+            title=body.message[:60],
+        )
+        session_id = session["id"]
+    else:
+        await _get_session_or_404(session_id, current_user["id"])
+
+    # Validate role
+    from core.copilot.rag.role_prompts import ROLES, DEFAULT_ROLE
+    role = body.role if body.role in ROLES else DEFAULT_ROLE
+
+    # Fetch recent session context (last 4 exchanges) for multi-turn awareness
+    prior_messages = await _db.get_chat_messages(session_id, limit=8)
+    session_context = [
+        {"role": m["role"], "content": m["content"]}
+        for m in prior_messages[-8:]
+    ]
+
+    # Save the user's message
+    await _db.save_chat_message(
+        session_id=session_id,
+        role="user",
+        content=body.message,
+        user_role=role,
+    )
+
+    # Run RAG pipeline in a thread (sync LLM calls)
+    try:
+        result = await asyncio.to_thread(
+            answer_query,
+            question=body.message,
+            role=role,
+            project_id=body.project_id,
+            provider=body.provider,
+            model=body.model,
+            session_context=session_context,
+        )
+    except RuntimeError as exc:
+        logger.error("[Copilot] RAG pipeline error: %s", exc)
+        raise HTTPException(500, f"Copilot error: {exc}")
+
+    # Save assistant's response
+    saved_msg = await _db.save_chat_message(
+        session_id=session_id,
+        role="assistant",
+        content=result["answer"],
+        sources=result.get("sources", []),
+        nav_steps=result.get("nav_prefix") or None,
+        user_role=role,
+    )
+
+    import re as _re
+    def _sanitize(text: str) -> str:
+        """Remove control characters that break JSON serialization."""
+        return _re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]', '', text) if text else text
+
+    return {
+        "session_id":          session_id,
+        "message_id":          saved_msg["id"],
+        "answer":              _sanitize(result["answer"]),
+        "intent":              result["intent"],
+        "module":              result["module"],
+        "ui_type":             result["ui_type"],
+        "sources":             result.get("sources", []),
+        "chunks_used":         result.get("chunks_used", 0),
+        "latency_ms":          result.get("latency_ms", 0),
+        "rag_active":          result.get("rag_active", False),
+        "role":                role,
+        "suggested_questions": result.get("suggested_questions", []),
+    }
+
+
+# ─── Conversational Test-Case Generation Chat ─────────────────────────────────
+# Entirely separate from /api/copilot/chat (RAG Q&A) — no intent conflation.
+# Primary call path is the local Claude Code CLI (billed against the
+# machine's Claude Code subscription login, not a metered API key) — user's
+# explicit choice, 2026-07-10, to move this feature off metered API calls.
+# Falls back to the metered Claude+OpenAI pool only if Claude Code itself
+# fails (CLI missing, process error, timeout) — never the full 6-provider
+# cascade the other 4 features use, and costs nothing extra when no metered
+# key is configured (same "skip cleanly" behavior every provider already has).
+
+_TEST_CHAT_PRIMARY_PROVIDER = "claude_code"
+_TEST_CHAT_PRIMARY_MODEL = "sonnet"
+_TEST_CHAT_PROVIDERS = ["anthropic", "openai"]  # metered fallback pool only
+_TEST_CHAT_ALLOWED_EXT = {".pdf", ".docx", ".doc", ".xlsx", ".xls", ".csv"}
+
+
+class TestChatMessageRequest(BaseModel):
+    session_id: Optional[int] = None
+    project_id: Optional[int] = None
+    message:    str = Field(..., min_length=1, max_length=10_000)
+
+
+def _test_chat_resolve_provider():
+    """Return (client, provider, model) — always Claude Code as the primary
+    call path. No upfront availability check the way the old metered-only
+    version had (get_enterprise_providers() can't see a CLI login) — if
+    Claude Code isn't actually usable, that surfaces as a call-time failure
+    which _call_with_provider_fallback then falls through to the metered
+    pool for, same as any other provider failure."""
+    return None, _TEST_CHAT_PRIMARY_PROVIDER, _TEST_CHAT_PRIMARY_MODEL
+
+
+async def _test_chat_extract_with_fallback(parsed) -> dict:
+    """extract_requirements() has no provider-fallback of its own (that only
+    exists in the later generation step) — confirmed live (2026-07-10): a
+    broken Anthropic key made every extraction section fail with no retry on
+    OpenAI, silently returning 0 BPs/0 FRs instead of trying the fallback
+    this feature promises.
+
+    Extraction specifically tries the metered API pool FIRST, Claude Code
+    LAST — the reverse of every other call in this feature. Measured live
+    (2026-07-11): a lightweight Claude Code call on this same document
+    returned in 5.1s, but the real, full REQUIREMENTS_SCHEMA extraction
+    prompt (what _extract_section actually sends) did not complete within
+    280s over the CLI — vs. ~76-90s/section via the direct Anthropic API
+    this morning. Claude Code stays as the no-metered-key-needed fallback
+    (slow but always available), not the default, for this one heavy call
+    specifically. Routing (classify_intent, max_tokens=300) stays
+    Claude-Code-first — that one genuinely is small and fast. Scoped
+    generation turned out to be the SAME heavy call class as extraction, not
+    the fast one — see _test_chat_generate_with_fallback below, added after
+    a real chat generation request ("test cases for Sales Order Creation to
+    Shipping") exceeded the 60s client timeout twice via Claude Code CLI
+    (2026-07-11)."""
+    candidates = get_enterprise_providers(providers=_TEST_CHAT_PROVIDERS) + \
+        [(_TEST_CHAT_PRIMARY_PROVIDER, "", _TEST_CHAT_PRIMARY_MODEL)]
+    last_exc = None
+    for provider, api_key, model in candidates:
+        try:
+            client = None if provider == _TEST_CHAT_PRIMARY_PROVIDER else create_ai_client(provider, api_key)
+            requirements = await asyncio.to_thread(extract_requirements, client, provider, model, parsed, {})
+            if requirements.get("business_processes") or requirements.get("functional_requirements"):
+                return requirements
+            logger.warning("[TestChat] %s extraction returned empty inventory, trying next provider", provider)
+        except Exception as exc:
+            logger.warning("[TestChat] %s extraction failed: %s", provider, exc)
+            last_exc = exc
+    if last_exc:
+        raise HTTPException(500, f"Could not extract requirements on any configured provider: {last_exc}")
+
+
+async def _test_chat_generate_with_fallback(gen_fn):
+    """Same metered-pool-first, Claude-Code-last ordering as
+    _test_chat_extract_with_fallback and for the same reason: scoped/
+    no-inventory test-case generation sends the same large, JSON-schema-
+    dense, multi-step-mandate prompt extraction does — not a small routing
+    call — so it hits the same Claude Code CLI slowness on heavy prompts.
+    `gen_fn` is called as gen_fn(client, provider, model) and must return
+    the generation result dict — falls through to the next candidate not
+    just on a raised exception but also when the result reports failure
+    (ok=False or an empty tcs list), mirroring
+    _test_chat_extract_with_fallback's "empty inventory, trying next
+    provider" behavior rather than only reacting to exceptions."""
+    candidates = get_enterprise_providers(providers=_TEST_CHAT_PROVIDERS) + \
+        [(_TEST_CHAT_PRIMARY_PROVIDER, "", _TEST_CHAT_PRIMARY_MODEL)]
+    logger.info("[TestChat] Generation provider order: %s", [c[0] for c in candidates])
+    last_result = None
+    last_exc = None
+    for provider, api_key, model in candidates:
+        _t0 = time.monotonic()
+        try:
+            client = None if provider == _TEST_CHAT_PRIMARY_PROVIDER else create_ai_client(provider, api_key)
+            logger.info("[TestChat] Trying %s/%s for generation...", provider, model)
+            result = await asyncio.to_thread(gen_fn, client, provider, model)
+            elapsed = time.monotonic() - _t0
+            if result.get("ok") and result.get("tcs"):
+                logger.info("[TestChat] %s generated %d test case(s) in %.1fs (source=%s)",
+                            provider, len(result["tcs"]), elapsed, result.get("source"))
+                return result
+            logger.warning("[TestChat] %s generation returned no test cases (%.1fs), trying next provider",
+                            provider, elapsed)
+            last_result = result
+        except Exception as exc:
+            logger.warning("[TestChat] %s generation failed after %.1fs: %s",
+                            provider, time.monotonic() - _t0, exc)
+            last_exc = exc
+    if last_result is not None:
+        return last_result
+    raise HTTPException(500, f"Could not generate test cases on any configured provider: {last_exc}")
+    raise HTTPException(500, "Extraction returned no business processes or requirements on any configured provider.")
+
+
+async def _test_chat_get_inventory(session_id: int) -> Optional[dict]:
+    """Walk a session's messages for the single 'inventory' payload (the
+    extracted requirements from the first upload/paste in this session)."""
+    messages = await _db.get_chat_messages(session_id)
+    for m in messages:
+        payload = m.get("payload")
+        if payload and payload.get("kind") == "inventory":
+            return payload
+    return None
+
+
+async def _test_chat_get_working_set(session_id: int) -> list:
+    """Assemble the running set of generated test cases across a session:
+    union every 'test_cases'-kind payload, deduped by (requirement_id,
+    test_type) so a 'regenerate' action supersedes an earlier case for the
+    same slot instead of duplicating it at export time."""
+    messages = await _db.get_chat_messages(session_id)
+    by_key: dict = {}
+    for m in messages:
+        payload = m.get("payload")
+        if not payload or payload.get("kind") != "test_cases":
+            continue
+        for tc in payload.get("test_cases", []):
+            key = (tc.get("requirement_id", ""), tc.get("test_type", ""), tc.get("tc_name", ""))
+            by_key[key] = tc  # later message wins — supersedes an earlier case for the same slot
+    return list(by_key.values())
+
+
+@app.post("/api/test-chat/upload")
+async def test_chat_upload(
+    file: UploadFile = File(...),
+    session_id: Optional[int] = Form(default=None),
+    project_id: Optional[int] = Form(default=None),
+    current_user: dict = Depends(get_current_user),
+):
+    """Upload a document (PDF/Word/Excel/CSV) to seed or continue a test-gen
+    chat session. Extracts requirements once, stores the inventory as the
+    session's first (or next) assistant message, and returns a natural-
+    language summary for the frontend to render as the opening chat turn."""
+    ext = Path(file.filename).suffix.lower()
+    if ext not in _TEST_CHAT_ALLOWED_EXT:
+        raise HTTPException(
+            422,
+            f"Unsupported file type '{ext}'. Allowed: {', '.join(sorted(_TEST_CHAT_ALLOWED_EXT))}",
+        )
+    contents = await file.read()
+    size_mb = len(contents) / (1024 * 1024)
+    if size_mb > MAX_FILE_SIZE_MB:
+        raise HTTPException(413, f"File too large ({size_mb:.1f}MB). Maximum allowed: {MAX_FILE_SIZE_MB}MB.")
+    if len(contents) == 0:
+        raise HTTPException(422, "File is empty.")
+
+    file_path = await _write_temp_file(file.filename, contents)
+
+    if session_id:
+        await _get_session_or_404(session_id, current_user["id"])
+    else:
+        session = await _db.create_chat_session(
+            user_id=current_user["id"], project_id=project_id,
+            title=file.filename, session_type="test_gen",
+        )
+        session_id = session["id"]
+
+    await _db.save_chat_message(
+        session_id=session_id, role="user", content=f"Uploaded: {file.filename}", user_role="user",
+    )
+
+    try:
+        parsed = await asyncio.to_thread(parse_document, file_path)
+        requirements = await _test_chat_extract_with_fallback(parsed)
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.error("[TestChat] Extraction failed: %s", exc)
+        raise HTTPException(500, f"Could not extract requirements: {exc}")
+
+    bps = requirements.get("business_processes", [])
+    frs = requirements.get("functional_requirements", [])
+    summary = (
+        f"Found **{len(bps)} business process{'es' if len(bps) != 1 else ''}** and "
+        f"**{len(frs)} functional requirement{'s' if len(frs) != 1 else ''}** in {file.filename}.\n\n"
+        + "\n".join(f"- {bp.get('name')}" for bp in bps[:15])
+        + (f"\n- …and {len(bps) - 15} more" if len(bps) > 15 else "")
+        + "\n\nWant me to generate cases for all of them, or a specific process/requirement?"
+    )
+    inventory_payload = {"kind": "inventory", **requirements}
+    saved_msg = await _db.save_chat_message(
+        session_id=session_id, role="assistant", content=summary,
+        user_role="functional_consultant", payload=inventory_payload,
+    )
+
+    return {
+        "session_id": session_id,
+        "message_id": saved_msg["id"],
+        "answer": summary,
+        "inventory": inventory_payload,
+    }
+
+
+@app.post("/api/test-chat/message")
+async def test_chat_message(
+    body: TestChatMessageRequest,
+    current_user: dict = Depends(get_current_user),
+):
+    """Main conversational turn: classify intent against the session's
+    inventory + history, dispatch to scoped generation / export / a plain
+    reply, save and return the assistant's response."""
+    if body.session_id:
+        await _get_session_or_404(body.session_id, current_user["id"])
+        session_id = body.session_id
+    else:
+        session = await _db.create_chat_session(
+            user_id=current_user["id"], project_id=body.project_id,
+            title=body.message[:60], session_type="test_gen",
+        )
+        session_id = session["id"]
+
+    await _db.save_chat_message(session_id=session_id, role="user", content=body.message, user_role="user")
+
+    _t_start = time.monotonic()
+    client, provider, model = _test_chat_resolve_provider()
+    inventory = await _test_chat_get_inventory(session_id)
+    history = await _db.get_chat_messages(session_id, limit=20)
+    logger.info("[TestChat] Session %s: received message %r (has_inventory=%s)",
+                session_id, body.message[:200], bool(inventory))
+
+    from core.chat_router import classify_intent, looks_like_pasted_document
+
+    intent = await asyncio.to_thread(
+        classify_intent, client, provider, model, body.message, inventory, history, _TEST_CHAT_PROVIDERS,
+    )
+    action = intent["action"]
+    logger.info("[TestChat] Session %s: classified action=%s process_id=%s fr_ids=%s test_type=%s (%.1fs)",
+                session_id, action, intent.get("process_id"), intent.get("fr_ids"),
+                intent.get("test_type"), time.monotonic() - _t_start)
+
+    reply_text = ""
+    payload = None
+
+    try:
+        if action == "extract_from_text" or looks_like_pasted_document(body.message):
+            from core.document_parser import ParsedDocument
+            parsed = ParsedDocument(raw_text=body.message, filename="pasted-text", doc_type_hint="AUTO")
+            requirements = await _test_chat_extract_with_fallback(parsed)
+            bps = requirements.get("business_processes", [])
+            frs = requirements.get("functional_requirements", [])
+            reply_text = (
+                f"Found **{len(bps)} business process{'es' if len(bps) != 1 else ''}** and "
+                f"**{len(frs)} functional requirement{'s' if len(frs) != 1 else ''}** in that text. "
+                "Want me to generate cases for all of them, or a specific one?"
+            )
+            payload = {"kind": "inventory", **requirements}
+
+        elif action in ("generate_all", "generate_scoped", "generate_more", "regenerate"):
+            if not inventory:
+                # No document uploaded yet, but the user named a process/
+                # requirement directly ("test cases for Order-to-Cash") —
+                # check the existing validated library first, fall back to
+                # general Oracle Fusion knowledge, only ask to upload if
+                # neither produces anything. Never claim "upload required"
+                # when the library or the model can actually just answer.
+                from core.chat_test_generator import generate_without_inventory
+                result = await _test_chat_generate_with_fallback(
+                    lambda c, p, m: generate_without_inventory(
+                        c, p, m, body.message,
+                        test_type=intent.get("test_type"),
+                        allowed_providers=_TEST_CHAT_PROVIDERS,
+                    )
+                )
+                tcs = result.get("tcs", [])
+                if result.get("ok") and tcs:
+                    source = result.get("source")
+                    if source == "kb_reuse":
+                        reply_text = (
+                            f"Found {len(tcs)} existing, SME-validated test case(s) in the library for this — "
+                            "no new generation needed:"
+                        )
+                    else:
+                        reply_text = (
+                            f"Nothing in the existing library for this yet, so here are {len(tcs)} test case(s) "
+                            "based on standard Oracle Fusion knowledge — **not verified against your own "
+                            "documentation**. Upload an FDD/TDD for cases grounded in your actual configuration."
+                        )
+                    payload = {"kind": "test_cases", "action": action, "source": source, "test_cases": tcs}
+                else:
+                    reply_text = (
+                        "I don't have anything in the existing library for that, and couldn't generate a "
+                        "confident answer from general knowledge either — upload a document or paste "
+                        "requirements so I have something concrete to work from."
+                    )
+            else:
+                from core.chat_test_generator import generate_for_scope
+                result = await _test_chat_generate_with_fallback(
+                    lambda c, p, m: generate_for_scope(
+                        c, p, m, inventory, {},
+                        process_id=intent.get("process_id"),
+                        fr_ids=intent.get("fr_ids") or None,
+                        test_type=intent.get("test_type"),
+                        count=intent.get("count"),
+                        feedback=intent.get("feedback") if action == "regenerate" else None,
+                        allowed_providers=_TEST_CHAT_PROVIDERS,
+                    )
+                )
+                tcs = result.get("tcs", [])
+                if result.get("ok") and tcs:
+                    reply_text = intent.get("reply_hint") or f"Generated {len(tcs)} test case(s)."
+                    payload = {"kind": "test_cases", "action": action, "scope": {
+                        "process_id": intent.get("process_id"), "fr_ids": intent.get("fr_ids"),
+                    }, "test_cases": tcs}
+                else:
+                    reply_text = "I couldn't generate cases for that scope — the requested process/requirement may not exist in this session's inventory."
+
+        elif action == "export":
+            reply_text = (intent.get("reply_hint") or "Exporting now.") + \
+                f" Download: /api/test-chat/sessions/{session_id}/export?format={intent.get('export_format', 'xlsx')}"
+
+        elif action == "list_inventory":
+            if not inventory:
+                reply_text = "Nothing extracted yet — upload a document or paste requirements first."
+            else:
+                bps = inventory.get("business_processes", [])
+                frs = inventory.get("functional_requirements", [])
+                reply_text = f"Current inventory: {len(bps)} business processes, {len(frs)} functional requirements.\n\n" + \
+                    "\n".join(f"- {bp.get('id')}: {bp.get('name')}" for bp in bps)
+
+        else:  # "chat"
+            reply_text = intent.get("reply_hint") or "Could you rephrase that?"
+
+    except Exception as exc:
+        logger.error("[TestChat] Action '%s' failed: %s", action, exc)
+        reply_text = f"Something went wrong handling that: {exc}"
+
+    saved_msg = await _db.save_chat_message(
+        session_id=session_id, role="assistant", content=reply_text,
+        user_role="functional_consultant", payload=payload,
+    )
+    logger.info("[TestChat] Session %s: action=%s complete in %.1fs total (payload_kind=%s)",
+                session_id, action, time.monotonic() - _t_start,
+                payload.get("kind") if payload else None)
+
+    return {
+        "session_id": session_id,
+        "message_id": saved_msg["id"],
+        "answer": reply_text,
+        "action": action,
+        "payload": payload,
+    }
+
+
+@app.get("/api/test-chat/sessions/{session_id}/export")
+async def test_chat_export(
+    session_id: int,
+    format: str = "xlsx",
+    current_user: dict = Depends(get_current_user),
+):
+    """Export a test-gen chat session's assembled working set. Excel is the
+    default/primary format, built via build_excel_chat — a simplified 2-sheet
+    workbook (Summary + Test Cases) purpose-built for this feature, not the
+    batch flow's build_excel (which assumes a document-driven job with real
+    scenario counts and a known release, neither of which chat-generated
+    cases have). Word/JSON available via ?format=. Also queues the working
+    set for SME review — generated-but-unreviewed chat cases must go through
+    the same gate as the batch flow (queue_for_review), never save_direct."""
+    await _get_session_or_404(session_id, current_user["id"])
+    working_set = await _test_chat_get_working_set(session_id)
+    if not working_set:
+        raise HTTPException(400, "No test cases generated in this session yet.")
+
+    inventory = await _test_chat_get_inventory(session_id)
+    if inventory:
+        requirements = {k: v for k, v in inventory.items() if k != "kind"}
+    else:
+        # No document was ever uploaded in this session — cases came from
+        # generate_without_inventory() (KB-reuse or general-knowledge
+        # fallback), which never produces an "inventory" payload since
+        # there's no document to extract from. Export must not hard-require
+        # one just because the batch/upload flow always has it — synthesize
+        # a minimal requirements dict from the working set itself so export
+        # (and the mandatory SME review queue call right below) still work.
+        modules = {tc.get("module") for tc in working_set if tc.get("module")}
+        module = next(iter(modules), "AUTO") if len(modules) == 1 else "AUTO"
+        req_ids = sorted({tc.get("requirement_id", "") for tc in working_set if tc.get("requirement_id")})
+        requirements = {
+            "module": module, "release": "AUTO",
+            "business_processes": [],
+            "functional_requirements": [{"id": rid, "process_id": "", "description": rid} for rid in req_ids],
+        }
+    test_data = {"test_cases": working_set}
+    params = {
+        "module": requirements.get("module", "AUTO"),
+        "oracle_release": requirements.get("release", "26B"),
+        "doc_type": "TDD",
+        "client_name": "",
+    }
+    job_id = f"testchat-{session_id}"
+    elapsed = 0
+
+    kb = KnowledgeBase()
+    stats = {"source": "test_chat", "chunks_attempted": len(working_set), "chunks_failed": 0}
+    try:
+        rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, stats)
+        logger.info("[TestChat] Session %s: %d cases queued for SME review (%d duplicates skipped)",
+                    session_id, rq.get("queued", 0), rq.get("duplicates_skipped", 0))
+    except Exception as exc:
+        logger.warning("[TestChat] queue_for_review failed (export still proceeds): %s", exc)
+
+    if format == "json":
+        path = await asyncio.to_thread(build_json, requirements, test_data, params, str(OUTPUT_DIR), elapsed)
+        media_type = "application/json"
+    elif format == "docx" or format == "word":
+        path = await asyncio.to_thread(build_word, requirements, test_data, params, job_id, str(OUTPUT_DIR))
+        media_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    else:
+        path = await asyncio.to_thread(build_excel_chat, requirements, test_data, params, job_id, str(OUTPUT_DIR))
+        media_type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+    filename = Path(path).name
+    return FileResponse(
+        path=path, media_type=media_type, filename=filename,
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@app.post("/api/copilot/messages/{message_id}/feedback")
+async def copilot_message_feedback(
+    message_id: int,
+    body: MessageFeedback,
+    current_user: dict = Depends(get_current_user),
+):
+    """Submit thumbs-up / thumbs-down feedback on a copilot message."""
+    await _db.update_message_feedback(message_id, body.feedback)
+    return {"ok": True}
+
+
+# ── Roles list ────────────────────────────────────────────────────────────────
+
+@app.get("/api/copilot/roles")
+async def copilot_list_roles():
+    """Return available copilot roles with their display labels."""
+    from core.copilot.rag.role_prompts import ROLE_LABELS
+    return [{"id": k, "label": v} for k, v in ROLE_LABELS.items()]
+
+
+# ── Client document upload ────────────────────────────────────────────────────
+
+@app.post("/api/copilot/projects/{project_id}/upload")
+async def copilot_upload_client_doc(
+    project_id: int,
+    background_tasks: BackgroundTasks,
+    file: UploadFile = File(...),
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Upload a client-specific document (FDD, config workbook, etc.).
+    The file is parsed, chunked, embedded and upserted into the
+    project-specific ChromaDB collection.
+    """
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    # Validate extension
+    allowed = {".pdf", ".docx", ".xlsx", ".txt"}
+    suffix  = Path(file.filename or "").suffix.lower()
+    if suffix not in allowed:
+        raise HTTPException(400, f"File type {suffix} not supported. Use: {allowed}")
+
+    # Save to upload dir
+    safe_name = f"cp_{project_id}_{uuid.uuid4().hex[:8]}{suffix}"
+    save_path = UPLOAD_DIR / safe_name
+    content   = await file.read()
+    if len(content) > 20 * 1024 * 1024:   # 20 MB hard cap
+        raise HTTPException(413, "File too large (max 20 MB)")
+    async with aiofiles.open(save_path, "wb") as fh:
+        await fh.write(content)
+
+    # Kick off background ingestion
+    background_tasks.add_task(
+        _ingest_client_doc_bg,
+        str(save_path),
+        project_id,
+        file.filename or safe_name,
+        current_user["id"],
+    )
+    return {"status": "queued", "filename": file.filename, "project_id": project_id}
+
+
+def _ingest_client_doc_bg(file_path: str, project_id: int, original_name: str, user_id: int):
+    """Background task: parse → chunk → embed → upsert to client collection."""
+    import asyncio
+    from core.document_parser import parse_document
+    from core.copilot.embeddings import chunk_text, embed_texts
+    from core.copilot.vector_store import upsert_chunks, COLLECTION_CLIENT, url_hash as make_hash
+    import time
+
+    col_name = COLLECTION_CLIENT.format(project_id=project_id)
+    try:
+        parsed   = parse_document(file_path)
+        raw_text = parsed.get("full_text", "") or "\n".join(
+            str(r) for r in parsed.get("requirements", [])
+        )
+        if not raw_text.strip():
+            logger.warning("[Copilot] Client doc parse returned empty: %s", original_name)
+            return
+
+        chunks     = chunk_text(raw_text)
+        embeddings = embed_texts(chunks)
+        file_hash  = make_hash(file_path + original_name)
+
+        docs = []
+        for i, (chunk, emb) in enumerate(zip(chunks, embeddings)):
+            docs.append({
+                "id":        f"{file_hash}_{i}",
+                "embedding": emb,
+                "text":      chunk,
+                "metadata":  {
+                    "url":          file_path,
+                    "url_hash":     file_hash,
+                    "title":        original_name[:200],
+                    "source_type":  "client_doc",
+                    "project_id":   str(project_id),
+                    "chunk_index":  str(i),
+                    "ingested_at":  str(int(time.time())),
+                }
+            })
+        upsert_chunks(col_name, docs)
+        logger.info(
+            "[Copilot] Ingested client doc '%s' → %d chunks into project %d",
+            original_name, len(docs), project_id,
+        )
+    except Exception as e:
+        logger.error("[Copilot] Client doc ingestion error (%s): %s", original_name, e)
+    finally:
+        _cleanup_file(file_path)
+
+
+# ── Admin: ingestion control + knowledge base stats ───────────────────────────
+
+@app.get("/api/copilot/admin/stats")
+async def copilot_admin_stats(current_user: dict = Depends(get_current_user)):
+    """Return copilot knowledge base + ingestion statistics."""
+    db_stats = await _db.get_copilot_stats()
+    # Add vector store chunk counts
+    try:
+        from core.copilot.vector_store import get_collection_stats
+        db_stats["vector_store"] = get_collection_stats()
+    except Exception:
+        db_stats["vector_store"] = {}
+    # Scheduler status
+    try:
+        from core.copilot.ingestion.scheduler import is_running
+        db_stats["ingestion_running"] = is_running()
+    except Exception:
+        db_stats["ingestion_running"] = False
+    return db_stats
+
+
+@app.post("/api/copilot/admin/ingest/trigger")
+async def copilot_admin_trigger_ingestion(
+    run_type: str = "full",
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+):
+    """
+    Manually trigger YouTube + Oracle docs ingestion.
+    run_type: 'full' or 'incremental'.
+    """
+    if run_type not in ("full", "incremental", "product_docs", "release"):
+        raise HTTPException(400, "run_type must be 'full', 'incremental', 'product_docs', or 'release'")
+    try:
+        from core.copilot.ingestion.scheduler import trigger_manual, is_running
+        if run_type not in ("product_docs", "release") and is_running():
+            return {"status": "already_running", "message": "Ingestion is already in progress"}
+        started = trigger_manual(run_type)
+        if started:
+            return {"status": "started", "run_type": run_type}
+        return {"status": "already_running", "message": "Ingestion is already in progress"}
+    except Exception as e:
+        logger.error("[Copilot] Ingestion trigger error: %s", e)
+        raise HTTPException(500, f"Failed to trigger ingestion: {e}")
+
+
+@app.post("/api/copilot/admin/ingest/product-docs")
+async def copilot_ingest_product_docs(
+    pillar: str = "",
+    guide: str = "",
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+):
+    """
+    Trigger Oracle product documentation ingestion in the background.
+    Crawls Using/Implementing guides for all ~75 priority guides across 7 pillars.
+    Optional filters: pillar (e.g. 'HCM', 'Financials', 'SCM') or guide code (e.g. 'faugl').
+    """
+    try:
+        import threading
+        from core.copilot.ingestion.oracle_product_docs_ingester import (
+            run_product_docs_ingestion, GUIDE_CATALOG
+        )
+
+        def _run():
+            run_product_docs_ingestion(pillar_filter=pillar, guide_filter=guide)
+
+        t = threading.Thread(target=_run, daemon=True, name="product_docs_api")
+        t.start()
+        guides_in_scope = len([g for g in GUIDE_CATALOG
+                                if (not pillar or g[2].lower() == pillar.lower())
+                                and (not guide or g[0] == guide)])
+        return {
+            "status": "started",
+            "guides_in_scope": guides_in_scope,
+            "pillar_filter": pillar or "all",
+            "guide_filter": guide or "all",
+            "message": f"Ingesting {guides_in_scope} Oracle product docs guides in background",
+        }
+    except Exception as e:
+        logger.error("[Copilot] Product docs trigger error: %s", e)
+        raise HTTPException(500, f"Failed to trigger product docs ingestion: {e}")
+
+
+@app.get("/api/copilot/admin/ingest/product-docs/catalog")
+async def copilot_product_docs_catalog(current_user: dict = Depends(get_current_user)):
+    """List all guide codes in the product docs catalog."""
+    try:
+        from core.copilot.ingestion.oracle_product_docs_ingester import GUIDE_CATALOG
+        by_pillar: dict = {}
+        for code, title, pillar, product, url in GUIDE_CATALOG:
+            if pillar not in by_pillar:
+                by_pillar[pillar] = []
+            by_pillar[pillar].append({"code": code, "title": title, "product": product})
+        return {"total": len(GUIDE_CATALOG), "by_pillar": by_pillar}
+    except Exception as e:
+        return {"error": str(e)}
+
+
+@app.get("/api/copilot/admin/ingest/status")
+async def copilot_admin_ingest_status(current_user: dict = Depends(get_current_user)):
+    """Return whether an ingestion run is currently active."""
+    try:
+        from core.copilot.ingestion.scheduler import is_running
+        return {"ingestion_running": is_running()}
+    except Exception:
+        return {"ingestion_running": False}
+
+
+@app.get("/api/copilot/admin/ingest/logs")
+async def copilot_admin_ingest_logs(
+    limit: int = 20,
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+):
+    """Return recent ingestion run logs."""
+    return await _db.get_ingestion_logs(limit=min(limit, 100))
+
+
+@app.post("/api/release-ingestion/trigger")
+async def release_ingestion_trigger(
+    oracle_release: str = Form(default="26B"),
+    force: bool = Form(default=False),
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+):
+    """
+    Trigger background ingestion of Oracle Cloud Readiness pages for a release.
+    Returns immediately — ingestion runs in a background thread.
+    """
+    try:
+        from core.copilot.ingestion.scheduler import trigger_manual
+        started = trigger_manual(run_type="release", oracle_release=oracle_release.strip().upper())
+        if not started:
+            return JSONResponse({"started": False, "message": "Ingestion already running — try again later"})
+        return JSONResponse({
+            "started": True,
+            "oracle_release": oracle_release.strip().upper(),
+            "message": f"Oracle {oracle_release.upper()} release ingestion started in background. Check /api/release-ingestion/status for progress.",
+        })
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/api/release-ingestion/status")
+async def release_ingestion_status(current_user: dict = Depends(get_current_user)):
+    """Return ingestion state for all configured releases."""
+    try:
+        from core.copilot.ingestion.release_ingester import get_ingestion_state
+        from core.copilot.ingestion.scheduler import _release_ingestion_running, AUTO_INGEST_RELEASES
+        state = get_ingestion_state()
+        releases = {}
+        for release in AUTO_INGEST_RELEASES:
+            release = release.strip().upper()
+            info = state.get("ingested_releases", {}).get(release)
+            releases[release] = {
+                "ingested": info is not None,
+                "last_ingested_at": info.get("last_ingested_at") if info else None,
+                "pages_fetched": info.get("pages_fetched", 0) if info else 0,
+                "chunks_created": info.get("chunks_created", 0) if info else 0,
+                "kb_entries_saved": info.get("kb_entries_saved", 0) if info else 0,
+                "ai_agents_found": info.get("ai_agents_found", 0) if info else 0,
+            }
+        return {
+            "ingestion_running": _release_ingestion_running,
+            "releases": releases,
+            "auto_ingest_releases": AUTO_INGEST_RELEASES,
+        }
+    except Exception as e:
+        return {"error": str(e)}
+
+
+@app.post("/api/readiness/ingest")
+async def readiness_ingest_trigger(
+    background_tasks: BackgroundTasks,
+    releases: Optional[str] = None,
+    pillars:  Optional[str] = None,
+    force:    bool = False,
+    fetch_details: bool = False,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Trigger a crawl of Oracle Cloud readiness What's New documentation.
+    Persists structured KB entries from all product guides.
+    - releases: comma-separated e.g. "26A,26B,26C" (default: all recent)
+    - pillars:  comma-separated e.g. "HCM,Finance" (default: all)
+    - force:    re-ingest even if already done
+    - fetch_details: also fetch individual feature description pages (slower)
+    """
+    try:
+        from core.copilot.ingestion.oracle_readiness_ingester import ingest_all_readiness, get_status
+        status = get_status()
+        if status.get("running"):
+            return {"status": "already_running", "current": status}
+
+        rel_list   = [r.strip().upper() for r in releases.split(",")] if releases else None
+        pillar_list = [p.strip() for p in pillars.split(",")]  if pillars  else None
+
+        def _run():
+            ingest_all_readiness(
+                releases=rel_list,
+                pillars=pillar_list,
+                force=force,
+                fetch_details=fetch_details,
+                max_workers=3,
+            )
+
+        background_tasks.add_task(_run)
+        return {
+            "status": "started",
+            "releases": rel_list or "all",
+            "pillars":  pillar_list or "all",
+            "force":    force,
+            "message":  "Readiness docs ingestion started. Poll /api/readiness/status for progress.",
+        }
+    except Exception as e:
+        logger.exception("Error starting readiness ingestion")
+        raise HTTPException(500, str(e))
+
+
+@app.get("/api/readiness/status")
+async def readiness_ingest_status(current_user: dict = Depends(get_current_user)):
+    """Return current state of Oracle readiness docs ingestion."""
+    try:
+        from core.copilot.ingestion.oracle_readiness_ingester import get_status
+        return get_status()
+    except Exception as e:
+        return {"error": str(e)}
+
+
+@app.get("/api/readiness/catalog")
+async def readiness_catalog(current_user: dict = Depends(get_current_user)):
+    """List all guides in the ingestion catalog."""
+    try:
+        from core.copilot.ingestion.oracle_readiness_ingester import _GUIDE_CATALOG
+        by_release: dict = {}
+        for area, release, dirp, pillar, prod in _GUIDE_CATALOG:
+            by_release.setdefault(release, []).append({"pillar": pillar, "product": prod, "area": area})
+        return {"total": len(_GUIDE_CATALOG), "by_release": by_release}
+    except Exception as e:
+        return {"error": str(e)}
+
+
+@app.get("/api/copilot/admin/sources")
+async def copilot_admin_sources(
+    limit: int = 100,
+    module: Optional[str] = None,
+    status: Optional[str] = None,
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+):
+    """List ingested knowledge sources with optional filters."""
+    return await _db.get_knowledge_sources(limit=min(limit, 500), module=module, status=status)
+
+
 # ─── Static Frontend ──────────────────────────────────────────────────────────
 
+# ─── Platform Services API ────────────────────────────────────────────────────
+
+@app.get("/api/platform/roles")
+async def get_rbac_roles(current_user: dict = Depends(get_current_user)):
+    """Return available RBAC roles and their permissions."""
+    from core.rbac import _ROLE_PERMISSIONS, Permission
+    return {
+        "roles": {
+            role: [p.value for p in perms]
+            for role, perms in _ROLE_PERMISSIONS.items()
+            if role != "user"  # hide legacy alias
+        },
+        "your_role": current_user.get("role", "user"),
+    }
+
+
+@app.get("/api/audit")
+async def get_audit_trail(
+    event_type: str = "",
+    limit: int = 100,
+    current_user: dict = Depends(get_current_user),
+):
+    """Query the immutable audit log (org_admin or super_admin only)."""
+    from core.rbac import require_permission, Permission, has_permission
+    from core.audit import get_audit_log
+
+    if not has_permission(current_user, Permission.VIEW_AUDIT):
+        raise HTTPException(status_code=403, detail="Insufficient permissions — VIEW_AUDIT required")
+
+    entries = await get_audit_log(
+        event_type=event_type or None,
+        limit=min(limit, 500),
+    )
+    return {"entries": entries, "count": len(entries)}
+
+
+@app.get("/api/telemetry/dashboard")
+async def get_telemetry_dashboard(
+    days: int = 7,
+    project_id: str = "",
+    current_user: dict = Depends(get_current_user),
+):
+    """Return structured telemetry: cost, latency, quality, error rate."""
+    from core.telemetry import Telemetry
+    return await Telemetry().get_dashboard(days=min(days, 90), project_id=project_id)
+
+
+@app.get("/api/prompts")
+async def list_prompts(current_user: dict = Depends(get_current_user)):
+    """List all named prompts with active version metadata."""
+    from core.prompt_store import PromptStore
+    return {"prompts": PromptStore().list_prompts()}
+
+
+@app.get("/api/prompts/{name}/versions")
+async def list_prompt_versions(name: str, current_user: dict = Depends(get_current_user)):
+    """List all versions for a named prompt."""
+    from core.prompt_store import PromptStore
+    versions = PromptStore().list_versions(name)
+    if not versions:
+        raise HTTPException(status_code=404, detail=f"No versions found for prompt '{name}'")
+    return {"name": name, "versions": versions}
+
+
+@app.post("/api/prompts/{name}/versions", status_code=201)
+async def create_prompt_version(
+    name: str,
+    body: dict,
+    current_user: dict = Depends(get_current_user),
+):
+    """Create a new version of a named prompt (does not activate it)."""
+    from core.rbac import has_permission, Permission
+    from core.audit import audit_log, AuditEvent
+    from core.prompt_store import PromptStore
+
+    if not has_permission(current_user, Permission.MANAGE_PLUGINS):
+        raise HTTPException(status_code=403, detail="project_admin or higher required")
+
+    template = body.get("template", "").strip()
+    if not template:
+        raise HTTPException(status_code=400, detail="template is required")
+
+    ps = PromptStore()
+    vid = ps.create_version(name, template, notes=body.get("notes", ""), created_by=current_user["id"])
+    audit_log(AuditEvent.PROMPT_ACTIVATE, user_id=current_user["id"],
+              resource_id=name, metadata={"version_id": vid, "action": "create"})
+    return {"name": name, "version_id": vid, "status": "created"}
+
+
+@app.post("/api/prompts/{name}/activate/{version_id}")
+async def activate_prompt_version(
+    name: str,
+    version_id: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """Activate a specific prompt version."""
+    from core.rbac import has_permission, Permission
+    from core.audit import audit_log, AuditEvent
+    from core.prompt_store import PromptStore
+
+    if not has_permission(current_user, Permission.MANAGE_PLUGINS):
+        raise HTTPException(status_code=403, detail="project_admin or higher required")
+
+    ok = PromptStore().activate(name, version_id)
+    if not ok:
+        raise HTTPException(status_code=404, detail="Version not found")
+    audit_log(AuditEvent.PROMPT_ACTIVATE, user_id=current_user["id"],
+              resource_id=name, metadata={"version_id": version_id, "action": "activate"})
+    return {"name": name, "version_id": version_id, "status": "activated"}
+
+
+@app.post("/api/prompts/{name}/rollback")
+async def rollback_prompt(name: str, current_user: dict = Depends(get_current_user)):
+    """Rollback a named prompt to its previous active version."""
+    from core.rbac import has_permission, Permission
+    from core.prompt_store import PromptStore
+
+    if not has_permission(current_user, Permission.MANAGE_PLUGINS):
+        raise HTTPException(status_code=403, detail="project_admin or higher required")
+
+    ok = PromptStore().rollback(name)
+    if not ok:
+        raise HTTPException(status_code=400, detail="No previous version to roll back to")
+    return {"name": name, "status": "rolled_back"}
+
+
+@app.get("/api/model-router/recommend")
+async def get_model_recommendations(
+    task_type: str = "test_generation",
+    current_user: dict = Depends(get_current_user),
+):
+    """Return top-3 model recommendations for a task type based on user's saved keys."""
+    from core.model_router import ModelRouter, TaskType
+    from core.database import get_api_keys_for_user, decrypt_api_key
+
+    try:
+        tt = TaskType(task_type)
+    except ValueError:
+        raise HTTPException(status_code=400, detail=f"Unknown task_type '{task_type}'")
+
+    saved_keys = await get_api_keys_for_user(current_user["id"])
+    router = ModelRouter()
+    recs = router.get_recommendations(tt, saved_keys, top_n=5)
+    return {"task_type": task_type, "recommendations": recs}
+
+
+@app.get("/api/model-router/policies")
+async def get_routing_policies(current_user: dict = Depends(get_current_user)):
+    """Return the current routing policies for all task types."""
+    from core.model_router.policy import DEFAULT_POLICIES
+    return {
+        "policies": {
+            k.value: {
+                "preferred_providers": v.preferred_providers,
+                "quality_weight": v.quality_weight,
+                "cost_weight": v.cost_weight,
+                "latency_weight": v.latency_weight,
+                "max_cost_per_call": v.max_cost_per_call,
+            }
+            for k, v in DEFAULT_POLICIES.items()
+        }
+    }
+
+
+@app.get("/api/plugins")
+async def list_plugins(current_user: dict = Depends(get_current_user)):
+    """List all registered plugins and their capabilities."""
+    from plugins.registry import plugin_registry
+    return {"plugins": plugin_registry.list_all()}
+
+
+@app.post("/api/plugins/{plugin_name}/execute")
+async def execute_plugin(
+    plugin_name: str,
+    body: dict,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Execute a plugin capability with project-scoped configuration.
+    Body: {capability, config: {...}, payload: {...}}
+    """
+    from plugins.registry import plugin_registry
+    from plugins.base import Capability
+    from core.audit import audit_log, AuditEvent
+
+    plugin = plugin_registry.get(plugin_name)
+    if not plugin:
+        raise HTTPException(status_code=404, detail=f"Plugin '{plugin_name}' not registered")
+
+    try:
+        cap = Capability(body.get("capability", ""))
+    except ValueError:
+        raise HTTPException(status_code=400, detail=f"Unknown capability '{body.get('capability')}'")
+
+    config  = body.get("config", {})
+    payload = body.get("payload", {})
+
+    scoped = plugin_registry.configure_for_project(plugin_name, config)
+    result = await scoped.execute(cap, payload)
+
+    audit_log(AuditEvent.EXPORT, user_id=current_user["id"],
+              resource_id=plugin_name, metadata={"capability": cap.value, "success": result.get("success")})
+    return result
+
+
+# ── Phase 1: Knowledge Graph routes ──────────────────────────────────────────
+
+@app.get("/api/knowledge-graph/stats")
+async def kg_stats(current_user: dict = Depends(get_current_user)):
+    """Graph entity and edge counts by type, plus AI-intelligence indicators."""
+    from core.knowledge_graph import KnowledgeGraph
+    stats = KnowledgeGraph().get_stats()
+    # Attach live semantic-index status
+    try:
+        from core.tc_semantic_index import get_index_stats
+        stats["semantic_index"] = get_index_stats()
+    except Exception:
+        stats["semantic_index"] = {"indexed_test_cases": 0}
+    return stats
+
+
+@app.post("/api/knowledge-graph/reindex")
+async def kg_reindex(current_user: dict = Depends(get_current_user)):
+    """Rebuild the semantic test-case vector index from the current KG."""
+    from core.tc_semantic_index import reindex_kg_test_cases
+    from core.database import DB_PATH
+    n = await asyncio.to_thread(reindex_kg_test_cases, str(DB_PATH))
+    return {"reindexed": n, "status": "ok"}
+
+
+@app.get("/api/knowledge-graph/entities")
+async def kg_entities(
+    entity_type: str,
+    name: str = "",
+    limit: int = 200,
+    pillar: str = "",
+    ai_only: bool = False,
+    current_user: dict = Depends(get_current_user),
+):
+    """Search entities by type and optional name substring, pillar, or AI-only filter."""
+    from core.knowledge_graph import KnowledgeGraph, EntityType
+    try:
+        et = EntityType(entity_type)
+    except ValueError:
+        raise HTTPException(status_code=400, detail=f"Unknown entity_type '{entity_type}'")
+    # When ai_only, over-fetch then filter to AI-based test cases
+    fetch_limit = limit if not ai_only else max(limit, 3000)
+    entities = KnowledgeGraph().find_entities(et, name_contains=name, limit=fetch_limit, pillar=pillar)
+    if ai_only:
+        from core.tc_semantic_index import is_ai_based
+        entities = [e for e in entities if is_ai_based(e.get("name", ""))][:limit]
+    return entities
+
+
+@app.get("/api/knowledge-graph/coverage")
+async def kg_coverage(current_user: dict = Depends(get_current_user)):
+    """Module-level test case coverage — powers the coverage heatmap."""
+    from core.knowledge_graph import KnowledgeGraph
+    return KnowledgeGraph().get_module_coverage()
+
+
+@app.get("/api/knowledge-graph/modules/{module_name}/test-cases/download")
+async def kg_module_tc_download(
+    module_name: str,
+    fmt: str = "csv",
+    current_user: dict = Depends(get_current_user),
+):
+    """Download all test cases for a module as CSV or JSON, enriched with steps from KB files."""
+    import csv, io, sqlite3 as _sq, json as _json
+    from pathlib import Path as _Path
+    from core.database import DB_PATH
+    from fastapi.responses import StreamingResponse, JSONResponse as _JR
+
+    # ── Step 1: build steps lookup ────────────────────────────────────────────
+    # Priority: (1) test_generation KB files (human-uploaded, highest quality)
+    #           (2) test_steps/ generated files (Oracle Fusion 26B templates)
+    steps_lookup: dict = {}
+
+    # Source 1: test_generation KB files (hand-crafted with full detail)
+    kb_dir = _Path(__file__).parent / "knowledge_base" / "test_generation"
+    if kb_dir.exists():
+        for kf in kb_dir.glob("*.json"):
+            try:
+                kb = _json.loads(kf.read_text())
+                for tc in kb.get("test_cases", []):
+                    if not isinstance(tc, dict) or not tc:
+                        continue
+                    name = tc.get("tc_name") or tc.get("name") or tc.get("summary") or ""
+                    if not name or name in steps_lookup:
+                        continue
+                    steps_lookup[name] = {
+                        "steps": tc.get("steps", []),
+                        "preconditions": tc.get("preconditions", []),
+                        "expected_outcome": tc.get("expected_final_outcome", ""),
+                        "test_data": tc.get("test_data", ""),
+                        "tc_id": tc.get("tc_id", ""),
+                        "sub_module": tc.get("sub_module", ""),
+                        "_source": "test_generation_kb",
+                    }
+            except Exception:
+                continue
+
+    # Source 2: generated test_steps/ files (Oracle Fusion 26B — covers all 2,603 remaining TCs)
+    gen_dir = _Path(__file__).parent / "knowledge_base" / "test_steps"
+    safe_mod = module_name.replace("/", "-").replace(" ", "_")
+    gen_file = gen_dir / f"{safe_mod}.json"
+    if gen_file.exists():
+        try:
+            gen_data = _json.loads(gen_file.read_text())
+            for name, tc in gen_data.items():
+                if name in steps_lookup:
+                    continue  # KB file takes priority
+                steps_lookup[name] = {
+                    "steps": tc.get("steps", []),
+                    "preconditions": tc.get("preconditions", []),
+                    "expected_outcome": tc.get("expected_final_outcome", ""),
+                    "test_data": tc.get("test_data", ""),
+                    "tc_id": tc.get("tc_id", ""),
+                    "sub_module": tc.get("sub_module", ""),
+                    "_source": "generated_26b",
+                }
+        except Exception:
+            pass
+
+    # ── Step 2: get TCs from KG ───────────────────────────────────────────────
+    conn = _sq.connect(str(DB_PATH))
+    conn.row_factory = _sq.Row
+    rows = conn.execute("""
+        SELECT tc.name, tc.props_json
+        FROM kg_entities tc
+        JOIN kg_edges e ON e.from_id = tc.id
+            AND e.relation IN ('TESTS', 'belongs_to', 'BELONGS_TO')
+        JOIN kg_entities m ON m.id = e.to_id
+            AND m.type = 'module' AND m.name = ?
+        WHERE tc.type = 'test_case'
+        ORDER BY tc.name
+    """, (module_name,)).fetchall()
+    conn.close()
+
+    # ── Step 3: merge KG rows with KB steps ──────────────────────────────────
+    COLS = ["TC ID", "Test Case", "Sub Module", "Module", "Pillar", "Release",
+            "Type", "Priority", "Preconditions", "Test Steps", "Expected Outcome",
+            "Test Data", "Source"]
+    records = []
+    for r in rows:
+        p = _json.loads(r["props_json"] or "{}")
+        name = r["name"]
+        kb  = steps_lookup.get(name, {})
+
+        steps_raw = kb.get("steps", [])
+        if steps_raw and isinstance(steps_raw[0], dict):
+            steps_text = "\n".join(
+                f"Step {s.get('step_no','')}: {s.get('action','')} → {s.get('expected_result','')}"
+                for s in steps_raw
+            )
+        elif steps_raw:
+            steps_text = "\n".join(str(s) for s in steps_raw)
+        else:
+            steps_text = ""
+
+        pre = kb.get("preconditions", [])
+        if isinstance(pre, list):
+            preconditions_text = "\n".join(f"• {p_}" for p_ in pre) if pre else ""
+        else:
+            preconditions_text = str(pre)
+
+        # Format test data: dict → Key: Value per line
+        td_raw = kb.get("test_data", "") or p.get("test_data", "")
+        if isinstance(td_raw, dict):
+            test_data_text = "\n".join(f"{k}: {v}" for k, v in td_raw.items() if v)
+        elif isinstance(td_raw, str) and td_raw.startswith("{"):
+            try:
+                d = _json.loads(td_raw.replace("'", '"'))
+                test_data_text = "\n".join(f"{k}: {v}" for k, v in d.items() if v)
+            except Exception:
+                test_data_text = td_raw
+        else:
+            test_data_text = str(td_raw) if td_raw else ""
+
+        # Auto-generate TC ID if missing
+        tc_id = kb.get("tc_id", "") or p.get("tc_id", "")
+        if not tc_id:
+            safe_mod_id = module_name[:3].upper().replace(" ", "")
+            tc_id = f"{safe_mod_id}-{len(records)+1:04d}"
+
+        # Derive scenario type from TC name
+        tc_lower = name.lower()
+        if "negative" in tc_lower:
+            tc_type = "Negative"
+            priority = "High"
+        elif "boundary" in tc_lower:
+            tc_type = "Boundary"
+            priority = "Medium"
+        else:
+            tc_type = "Positive"
+            priority = p.get("priority", "Medium")
+
+        records.append({
+            "TC ID":            tc_id,
+            "Test Case":        name,
+            "Sub Module":       kb.get("sub_module", ""),
+            "Module":           p.get("module", module_name),
+            "Pillar":           p.get("pillar", ""),
+            "Release":          p.get("release", "26B"),
+            "Type":             tc_type,
+            "Priority":         priority,
+            "Preconditions":    preconditions_text,
+            "Test Steps":       steps_text,
+            "Expected Outcome": kb.get("expected_outcome", "") or kb.get("expected_final_outcome", ""),
+            "Test Data":        test_data_text,
+            "Source": {
+                "test_generation_kb": "Human-Validated KB",
+                "generated_26b":      "Oracle 26B Templates",
+                "readiness_docs":     "Oracle Readiness Docs",
+            }.get(kb.get("_source", p.get("source", "")), kb.get("_source", p.get("source", "Oracle Readiness Docs"))),
+        })
+
+    safe_name = module_name.replace(" ", "_").replace("/", "-")
+
+    if fmt == "json":
+        return _JR(content={"module": module_name, "test_cases": records, "total": len(records)})
+
+    if fmt == "csv":
+        buf = io.StringIO()
+        writer = csv.DictWriter(buf, fieldnames=COLS)
+        writer.writeheader()
+        writer.writerows(records)
+        buf.seek(0)
+        return StreamingResponse(
+            iter([buf.getvalue()]),
+            media_type="text/csv",
+            headers={"Content-Disposition": f'attachment; filename="{safe_name}_test_cases.csv"'},
+        )
+
+    # ── Excel output (default) ────────────────────────────────────────────────
+    try:
+        from openpyxl import Workbook as _WB
+        from openpyxl.styles import (Font as _Fnt, PatternFill as _Fill,
+                                      Alignment as _Align, Border as _Border, Side as _Side)
+        from openpyxl.utils import get_column_letter as _gcl
+    except ImportError:
+        buf = io.StringIO()
+        writer = csv.DictWriter(buf, fieldnames=COLS)
+        writer.writeheader()
+        writer.writerows(records)
+        buf.seek(0)
+        return StreamingResponse(iter([buf.getvalue()]), media_type="text/csv",
+                                 headers={"Content-Disposition": f'attachment; filename="{safe_name}_test_cases.csv"'})
+
+    wb = _WB()
+    ws = wb.active
+    ws.title = f"{module_name[:28]} TCs"
+
+    # ── colour palette ────────────────────────────────────────────────────────
+    C_HEADER_BG   = "EA1B3D"   # InfoBeans red
+    C_HEADER_FG   = "FFFFFF"
+    C_ALT_ROW     = "FFF0F3"   # light pink
+    C_BORDER      = "D0D0D0"
+    C_STEPS_BG    = "F8F8FF"
+
+    thin = _Side(style="thin", color=C_BORDER)
+    border = _Border(left=thin, right=thin, top=thin, bottom=thin)
+
+    # ── column widths ─────────────────────────────────────────────────────────
+    COL_WIDTHS = {
+        "TC ID": 14, "Test Case": 52, "Sub Module": 22, "Module": 22,
+        "Pillar": 18, "Release": 10, "Type": 14, "Priority": 10,
+        "Preconditions": 38, "Test Steps": 80, "Expected Outcome": 42,
+        "Test Data": 38, "Source": 18,
+    }
+
+    # ── header row ────────────────────────────────────────────────────────────
+    header_fill = _Fill(fill_type="solid", fgColor=C_HEADER_BG)
+    for col_idx, col_name in enumerate(COLS, 1):
+        cell = ws.cell(row=1, column=col_idx, value=col_name)
+        cell.font      = _Fnt(bold=True, color=C_HEADER_FG, size=10)
+        cell.fill      = header_fill
+        cell.alignment = _Align(horizontal="center", vertical="center", wrap_text=True)
+        cell.border    = border
+        ws.column_dimensions[_gcl(col_idx)].width = COL_WIDTHS.get(col_name, 18)
+    ws.row_dimensions[1].height = 30
+    ws.freeze_panes = "A2"
+
+    # ── data rows ─────────────────────────────────────────────────────────────
+    alt_fill   = _Fill(fill_type="solid", fgColor=C_ALT_ROW)
+    steps_fill = _Fill(fill_type="solid", fgColor=C_STEPS_BG)
+    TYPE_COLORS = {
+        "Positive": ("065F46", "D1FAE5"),
+        "Negative": ("7F1D1D", "FEE2E2"),
+        "Boundary": ("78350F", "FEF3C7"),
+    }
+    PRIORITY_COLORS = {"High": "DC2626", "Medium": "D97706", "Low": "16A34A"}
+    for row_idx, rec in enumerate(records, 2):
+        is_alt   = (row_idx % 2 == 0)
+        row_fill = alt_fill if is_alt else None
+        for col_idx, col_name in enumerate(COLS, 1):
+            val  = rec.get(col_name, "") or ""
+            cell = ws.cell(row=row_idx, column=col_idx, value=val)
+            cell.border    = border
+            cell.alignment = _Align(vertical="top", wrap_text=True,
+                                    horizontal="left" if col_name not in ("TC ID","Release","Type","Priority","Source") else "center")
+            if col_name == "Test Steps":
+                cell.fill = steps_fill
+                cell.font = _Fnt(size=9)
+            elif col_name == "Type" and val in TYPE_COLORS:
+                fg, bg = TYPE_COLORS[val]
+                cell.fill = _Fill(fill_type="solid", fgColor=bg)
+                cell.font = _Fnt(size=9, bold=True, color=fg)
+            elif col_name == "Priority" and val in PRIORITY_COLORS:
+                cell.fill = _Fill(fill_type="solid", fgColor="F8F8F8")
+                cell.font = _Fnt(size=9, bold=True, color=PRIORITY_COLORS[val])
+            else:
+                if row_fill:
+                    cell.fill = row_fill
+                cell.font = _Fnt(size=9)
+        # row height — based on newline count in steps column
+        step_lines = rec.get("Test Steps", "").count("\n") + 1
+        ws.row_dimensions[row_idx].height = max(36, min(step_lines * 15, 240))
+
+    # ── summary sheet ─────────────────────────────────────────────────────────
+    ws2 = wb.create_sheet("Summary")
+    ws2.column_dimensions["A"].width = 32
+    ws2.column_dimensions["B"].width = 42
+
+    import datetime as _dt
+    n_positive  = sum(1 for r in records if r["Type"] == "Positive")
+    n_negative  = sum(1 for r in records if r["Type"] == "Negative")
+    n_boundary  = sum(1 for r in records if r["Type"] == "Boundary")
+    n_with_steps= sum(1 for r in records if r.get("Test Steps","").strip())
+    coverage_pct= int(n_with_steps / max(1, len(records)) * 100)
+
+    # Title banner
+    title_cell = ws2.cell(row=1, column=1,
+        value=f"Oracle Fusion 26B — Test Case Report: {module_name}")
+    title_cell.font  = _Fnt(bold=True, color="FFFFFF", size=13)
+    title_cell.fill  = _Fill(fill_type="solid", fgColor=C_HEADER_BG)
+    title_cell.alignment = _Align(horizontal="left", vertical="center")
+    ws2.merge_cells("A1:B1")
+    ws2.row_dimensions[1].height = 36
+
+    # Subtitle
+    sub_cell = ws2.cell(row=2, column=1, value="InfoBeans Oracle AI Engineering Platform")
+    sub_cell.font = _Fnt(italic=True, size=9, color="666666")
+    ws2.merge_cells("A2:B2")
+    ws2.row_dimensions[2].height = 18
+
+    def _sum_row(row, label, value, label_color="2F2F39", value_bold=False, bg="F8F8F8"):
+        lc = ws2.cell(row=row, column=1, value=label)
+        lc.font = _Fnt(bold=True, size=10, color=label_color)
+        lc.fill = _Fill(fill_type="solid", fgColor=bg)
+        lc.border = border
+        lc.alignment = _Align(vertical="center")
+        vc = ws2.cell(row=row, column=2, value=value)
+        vc.font = _Fnt(size=10, bold=value_bold, color=label_color if value_bold else "111111")
+        vc.fill = _Fill(fill_type="solid", fgColor=bg)
+        vc.border = border
+        vc.alignment = _Align(vertical="center")
+        ws2.row_dimensions[row].height = 22
+
+    _sum_row(4,  "Module",               module_name,            value_bold=True)
+    _sum_row(5,  "Oracle Release",        "26B",                  value_bold=True)
+    _sum_row(6,  "Generated On",          _dt.datetime.now().strftime("%d %b %Y %H:%M"))
+    _sum_row(7,  "Total Test Cases",      len(records),           value_bold=True)
+    _sum_row(8,  "Cases with Steps",      f"{n_with_steps} ({coverage_pct}%)",  value_bold=True,
+             label_color="065F46", bg="D1FAE5")
+    _sum_row(9,  "Positive Test Cases",   n_positive)
+    _sum_row(10, "Negative Test Cases",   n_negative)
+    _sum_row(11, "Boundary Test Cases",   n_boundary)
+
+    # Section header
+    sh = ws2.cell(row=13, column=1, value="SCENARIO TYPE BREAKDOWN")
+    sh.font = _Fnt(bold=True, size=9, color="FFFFFF")
+    sh.fill = _Fill(fill_type="solid", fgColor="2F2F39")
+    ws2.merge_cells("A13:B13")
+    ws2.row_dimensions[13].height = 20
+
+    type_colors = {"Positive": ("065F46", "D1FAE5"), "Negative": ("7F1D1D", "FEE2E2"),
+                   "Boundary": ("78350F", "FEF3C7")}
+    for ri, (t_name, count) in enumerate(
+        [("Positive", n_positive), ("Negative", n_negative), ("Boundary", n_boundary)], 14):
+        tc, bg = type_colors[t_name]
+        _sum_row(ri, t_name, f"{count} test cases", label_color=tc, bg=bg)
+
+    # Sources breakdown
+    sources = {}
+    for r in records:
+        s = r.get("Source", "unknown")
+        sources[s] = sources.get(s, 0) + 1
+    if sources:
+        sh2 = ws2.cell(row=18, column=1, value="SOURCE BREAKDOWN")
+        sh2.font = _Fnt(bold=True, size=9, color="FFFFFF")
+        sh2.fill = _Fill(fill_type="solid", fgColor="2F2F39")
+        ws2.merge_cells("A18:B18")
+        ws2.row_dimensions[18].height = 20
+        _SRC_LABEL = {
+            "test_generation_kb": "Human-Validated KB",
+            "generated_26b":      "Oracle 26B Templates",
+            "readiness_docs":     "Oracle Readiness Docs",
+        }
+        for ri, (src, cnt) in enumerate(sorted(sources.items()), 19):
+            src_label = _SRC_LABEL.get(src, src)
+            _sum_row(ri, src_label, f"{cnt} ({int(cnt/len(records)*100)}%)")
+
+    # ── move Summary sheet to first position ─────────────────────────────────
+    summary_idx = wb.sheetnames.index("Summary")
+    wb._sheets.insert(0, wb._sheets.pop(summary_idx))
+
+    # ── write bytes ──────────────────────────────────────────────────────────
+    buf_b = io.BytesIO()
+    wb.save(buf_b)
+    buf_b.seek(0)
+    return StreamingResponse(
+        iter([buf_b.getvalue()]),
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f'attachment; filename="{safe_name}_test_cases_26B.xlsx"'},
+    )
+
+
+@app.get("/api/knowledge-graph/impact")
+async def kg_impact(
+    release: str,
+    module: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """Return test cases at risk from changes in a given release and module."""
+    from core.knowledge_graph import KnowledgeGraph
+    return KnowledgeGraph().impact_propagation(release=release, module_name=module)
+
+
+# ── Phase 1: Evaluation Engine routes ─────────────────────────────────────────
+
+@app.post("/api/evaluation/score")
+async def evaluate_output(
+    body: dict,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    On-demand evaluation of any job output.
+    Body: {job_type: "test_generation"|"impact_analysis"|..., output: {...}}
+    """
+    from core.evaluation import EvaluationEngine
+    result = EvaluationEngine().evaluate(
+        job_type=body.get("job_type", ""),
+        output=body.get("output", {}),
+    )
+    return {
+        "overall": result.overall,
+        "dimensions": result.dimensions,
+        "notes": result.notes,
+        "method": result.method,
+        "elapsed_ms": result.elapsed_ms,
+    }
+
+
+@app.get("/api/evaluation/entity-types")
+async def kg_entity_types(current_user: dict = Depends(get_current_user)):
+    """List available KG entity types and relation types."""
+    from core.knowledge_graph.entity_types import EntityType
+    from core.knowledge_graph.relations import Relation
+    return {
+        "entity_types": [e.value for e in EntityType],
+        "relations": [r.value for r in Relation],
+    }
+
+
+# ── Phase 2: Oracle Release Intelligence routes ───────────────────────────────
+
+@app.get("/api/intelligence/releases")
+async def intelligence_releases(current_user: dict = Depends(get_current_user)):
+    """Ordered list of Oracle releases found in the Knowledge Graph."""
+    from core.oracle_intelligence import OracleReleaseIntelligence
+    return OracleReleaseIntelligence().get_release_timeline()
+
+
+@app.get("/api/intelligence/compare")
+async def intelligence_compare(
+    from_release: str,
+    to_release: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Diff two Oracle releases.
+    Returns per-module changes, new AI agents, deprecations, breaking changes.
+    """
+    from core.oracle_intelligence import OracleReleaseIntelligence
+    delta = OracleReleaseIntelligence().compare_releases(from_release, to_release)
+    return delta.to_dict()
+
+
+@app.get("/api/intelligence/download")
+async def intelligence_download(
+    from_release: str,
+    to_release: str,
+    fmt: str = "xlsx",
+    current_user: dict = Depends(get_current_user),
+):
+    """Download Release Intelligence comparison as Excel or JSON."""
+    import io, json as _json
+    from fastapi.responses import StreamingResponse, JSONResponse as _JR
+    from core.oracle_intelligence import OracleReleaseIntelligence
+
+    delta = OracleReleaseIntelligence().compare_releases(from_release, to_release)
+    data  = delta.to_dict()
+
+    if fmt == "json":
+        return _JR(content=data)
+
+    # ── Excel export ──────────────────────────────────────────────────────────
+    from openpyxl import Workbook as _WB
+    from openpyxl.styles import (Font as _Fnt, PatternFill as _Fill,
+                                  Alignment as _Align, Border as _Border, Side as _Side)
+    from openpyxl.utils import get_column_letter as _gcl
+
+    RED  = "EA1B3D"
+    DARK = "2F2F39"
+    SEV_CLR = {"critical": "DC2626", "high": "EA580C", "medium": "D97706", "low": "16A34A"}
+    SEV_BG  = {"critical": "FEF2F2", "high": "FFF7ED", "medium": "FFFBEB", "low": "F0FDF4"}
+    thin = _Side(style="thin", color="D0D0D0")
+    bdr  = _Border(left=thin, right=thin, top=thin, bottom=thin)
+
+    wb = _WB()
+
+    # ── Sheet 1: Executive Summary ────────────────────────────────────────────
+    ws = wb.active
+    ws.title = "Executive Summary"
+    ws.column_dimensions["A"].width = 30
+    ws.column_dimensions["B"].width = 80
+
+    modules_arr = data.get("modules", [])
+    breaking    = data.get("breaking_changes", [])
+    ai_agents   = data.get("new_ai_agents", [])
+    complexity  = data.get("upgrade_complexity", "")
+    summary_txt = data.get("summary", "")
+
+    def _hrow(row, text):
+        c = ws.cell(row=row, column=1, value=text)
+        c.font = _Fnt(bold=True, color="FFFFFF", size=11)
+        c.fill = _Fill(fill_type="solid", fgColor=RED)
+        c.alignment = _Align(horizontal="left", vertical="center")
+        ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=2)
+        ws.row_dimensions[row].height = 26
+
+    def _drow(row, label, value, bold=False):
+        a = ws.cell(row=row, column=1, value=label)
+        a.font = _Fnt(bold=True, size=10)
+        a.fill = _Fill(fill_type="solid", fgColor="F8F8F8")
+        a.border = bdr
+        a.alignment = _Align(vertical="top", wrap_text=True)
+        b = ws.cell(row=row, column=2, value=str(value or ""))
+        b.font = _Fnt(size=10, bold=bold)
+        b.border = bdr
+        b.alignment = _Align(vertical="top", wrap_text=True)
+        ws.row_dimensions[row].height = max(18, len(str(value))//80 * 13 + 18)
+
+    _hrow(1, f"Oracle Release Intelligence — {from_release} → {to_release}")
+    _drow(2, "From Release", from_release)
+    _drow(3, "To Release", to_release)
+    _drow(4, "Upgrade Complexity", complexity)
+    _drow(5, "Modules Changed", len(modules_arr))
+    _drow(6, "High / Critical", sum(1 for m in modules_arr if (m.get("severity","")).lower() in ("critical","high")))
+    _drow(7, "Breaking Changes", len(breaking))
+    _drow(8, "New AI Agents", len(ai_agents))
+    _drow(9, "Generated", __import__("datetime").datetime.now().strftime("%Y-%m-%d %H:%M"))
+    if summary_txt:
+        _drow(10, "Summary", summary_txt)
+
+    if breaking:
+        _hrow(12, "Breaking Changes")
+        for i, b_ in enumerate(breaking, 13):
+            _drow(i, f"Breaking {i-12}", b_)
+
+    if ai_agents:
+        ai_start = 14 + len(breaking)
+        _hrow(ai_start, "New AI Agents / Capabilities")
+        for j, a_ in enumerate(ai_agents, ai_start + 1):
+            name = a_.get("name", a_) if isinstance(a_, dict) else str(a_)
+            desc = a_.get("description", "") if isinstance(a_, dict) else ""
+            _drow(j, name, desc)
+
+    # ── Sheet 2: Module Changes (detail) ──────────────────────────────────────
+    ws2 = wb.create_sheet("Module Changes")
+    ws2.column_dimensions["A"].width = 26
+    ws2.column_dimensions["B"].width = 12
+    ws2.column_dimensions["C"].width = 56
+    ws2.column_dimensions["D"].width = 48
+    ws2.column_dimensions["E"].width = 36
+    ws2.column_dimensions["F"].width = 10
+    ws2.column_dimensions["G"].width = 40
+    ws2.freeze_panes = "A2"
+
+    COLS2 = ["Module", "Severity", "Changes / New Features", "Impact Description", "Testing Recommendation", "Opt-In", "Existing Tests / Gap"]
+    for ci, col in enumerate(COLS2, 1):
+        c = ws2.cell(row=1, column=ci, value=col)
+        c.font = _Fnt(bold=True, color="FFFFFF", size=10)
+        c.fill = _Fill(fill_type="solid", fgColor=RED)
+        c.alignment = _Align(horizontal="center", vertical="center")
+        c.border = bdr
+    ws2.row_dimensions[1].height = 28
+
+    sev_ord = {"critical": 0, "high": 1, "medium": 2, "low": 3}
+    sorted_mods = sorted(modules_arr, key=lambda m: sev_ord.get((m.get("severity","")).lower(), 4))
+
+    for ri, m in enumerate(sorted_mods, 2):
+        sev = (m.get("severity", "low")).lower()
+        bg  = SEV_BG.get(sev, "FFFFFF")
+        fill = _Fill(fill_type="solid", fgColor=bg)
+
+        all_changes = m.get("changes", []) + [f"[NEW] {f}" for f in m.get("new_features", [])]
+        changes_text = "\n".join(f"• {c}" for c in all_changes) if all_changes else "—"
+        deprs = m.get("deprecations", [])
+        if deprs:
+            changes_text += "\n" + "\n".join(f"[DEPRECATED] {d}" for d in deprs)
+
+        existing_tests = m.get("existing_tests_affected", [])
+        if existing_tests:
+            tests_text = "\n".join(f"• {t.get('tc_name', '')}" for t in existing_tests[:8])
+        elif m.get("feature_ids"):
+            tests_text = "GAP — no existing test tagged to this feature"
+        else:
+            tests_text = "—"
+
+        vals = [
+            m.get("module", ""),
+            m.get("severity", "Low"),
+            changes_text,
+            m.get("impact_description", m.get("impact", m.get("description", ""))),
+            m.get("testing_recommendation", m.get("testing_notes", "")),
+            "Yes" if m.get("opt_in_required") else "No",
+            tests_text,
+        ]
+        max_lines = max(1, len(all_changes) + len(deprs))
+        for ci, val in enumerate(vals, 1):
+            c = ws2.cell(row=ri, column=ci, value=val)
+            c.font = _Fnt(size=9)
+            c.fill = fill
+            c.border = bdr
+            c.alignment = _Align(vertical="top", wrap_text=True,
+                                  horizontal="center" if ci in (2, 6) else "left")
+        ws2.row_dimensions[ri].height = max(24, min(max_lines * 16, 160))
+
+    # Colour the severity column
+    for ri in range(2, len(sorted_mods) + 2):
+        cell = ws2.cell(ri, 2)
+        sev = (cell.value or "").lower()
+        sc = SEV_CLR.get(sev, "6B7280")
+        cell.font = _Fnt(bold=True, size=9, color=sc)
+
+    # ── Sheet 3: Breaking Changes detail ──────────────────────────────────────
+    if breaking:
+        ws3 = wb.create_sheet("Breaking Changes")
+        ws3.column_dimensions["A"].width = 8
+        ws3.column_dimensions["B"].width = 90
+        c = ws3.cell(row=1, column=1, value="#")
+        c.font = _Fnt(bold=True, color="FFFFFF"); c.fill = _Fill(fill_type="solid", fgColor=RED); c.border = bdr
+        c2 = ws3.cell(row=1, column=2, value="Breaking Change Description")
+        c2.font = _Fnt(bold=True, color="FFFFFF"); c2.fill = _Fill(fill_type="solid", fgColor=RED); c2.border = bdr
+        ws3.row_dimensions[1].height = 26
+        for i, b_ in enumerate(breaking, 2):
+            ws3.cell(row=i, column=1, value=i-1).border = bdr
+            cc = ws3.cell(row=i, column=2, value=b_)
+            cc.font = _Fnt(size=10, color="DC2626")
+            cc.fill = _Fill(fill_type="solid", fgColor="FEF2F2")
+            cc.border = bdr
+            cc.alignment = _Align(wrap_text=True, vertical="top")
+            ws3.row_dimensions[i].height = max(20, len(b_)//88 * 14 + 18)
+
+    # ── Write bytes ────────────────────────────────────────────────────────────
+    buf = io.BytesIO()
+    wb.save(buf)
+    buf.seek(0)
+    fname = f"Oracle_Release_Intelligence_{from_release}_to_{to_release}.xlsx"
+    return StreamingResponse(
+        iter([buf.getvalue()]),
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f'attachment; filename="{fname}"'},
+    )
+
+
+@app.get("/api/intelligence/complexity")
+async def intelligence_complexity(
+    from_release: str,
+    to_release: str,
+    modules: str = "",
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Score upgrade complexity for a set of active modules.
+    modules: comma-separated list (e.g. "General Ledger,Payables,Receivables")
+    """
+    from core.oracle_intelligence import OracleReleaseIntelligence
+    active = [m.strip() for m in modules.split(",") if m.strip()] if modules else []
+    return OracleReleaseIntelligence().score_upgrade_complexity(from_release, to_release, active)
+
+
+# ── Phase 2: Release Readiness Score routes ───────────────────────────────────
+
+@app.get("/api/readiness/{job_id}")
+async def readiness_for_job(
+    job_id: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """Compute release readiness score for a completed impact analysis job."""
+    import json as _json
+    from core.readiness_engine import compute_readiness_score
+
+    # Load job result
+    job = await get_status(job_id, current_user)
+    result_raw = job.get("result") or job.get("output") or {}
+    if isinstance(result_raw, str):
+        try:
+            result_raw = _json.loads(result_raw)
+        except Exception:
+            result_raw = {}
+
+    release = job.get("oracle_release", "")
+    report = compute_readiness_score(result_raw, project_id="", release=release)
+    return report.to_dict()
+
+
+@app.post("/api/readiness/evaluate")
+async def readiness_evaluate(
+    body: dict,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Compute readiness score from an impact analysis result dict directly.
+    Body: {impact_result: {...}, release: "26B", project_id: ""}
+    """
+    from core.readiness_engine import compute_readiness_score
+    report = compute_readiness_score(
+        body.get("impact_result", {}),
+        project_id=body.get("project_id", ""),
+        release=body.get("release", ""),
+    )
+    return report.to_dict()
+
+
+# ── Phase 2: Regression Predictor routes ─────────────────────────────────────
+
+@app.get("/api/regression/{job_id}")
+async def regression_for_job(
+    job_id: str,
+    top_n: int = 30,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Predict at-risk test cases from a completed impact analysis job.
+    Uses KG traversal + semantic matching. Zero LLM calls.
+    """
+    import json as _json
+    from core.regression_predictor import RegressionPredictor
+
+    job = await get_status(job_id, current_user)
+    result_raw = job.get("result") or job.get("output") or {}
+    if isinstance(result_raw, str):
+        try:
+            result_raw = _json.loads(result_raw)
+        except Exception:
+            result_raw = {}
+
+    return RegressionPredictor().predict(result_raw, top_n=top_n)
+
+
+@app.post("/api/regression/predict")
+async def regression_predict(
+    body: dict,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Predict at-risk TCs from an impact_result dict.
+    Body: {impact_result: {...}, project_id: "", top_n: 30}
+    """
+    from core.regression_predictor import RegressionPredictor
+    return RegressionPredictor().predict(
+        body.get("impact_result", {}),
+        project_id=body.get("project_id", ""),
+        top_n=body.get("top_n", 30),
+    )
+
+
+# ── Phase 2: E2E Scenario Builder routes ─────────────────────────────────────
+
+@app.get("/api/scenarios/types")
+async def scenario_types(current_user: dict = Depends(get_current_user)):
+    """List available E2E scenario types and their module chains."""
+    from core.scenario_builder import E2E_CHAINS
+    return {
+        k: {
+            "name": v["name"],
+            "modules": v["modules"],
+            "description": v["description"],
+        }
+        for k, v in E2E_CHAINS.items()
+    }
+
+
+@app.post("/api/scenarios/build")
+async def build_scenario(
+    body: dict,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Build an E2E scenario. KB-sourced steps are always included.
+    AI gap-filling requires provider credentials in the body.
+
+    Body: {
+        scenario_type: "P2P"|"H2R"|"O2C"|"R2R"|"S2P"|"CUSTOM",
+        modules: [...],          # optional override for CUSTOM
+        release: "26B",
+        project_id: "",
+        provider: "anthropic",   # optional — enables AI gap-filling
+        api_key: "sk-...",
+        model: "claude-haiku-4-5-20251001",
+    }
+    """
+    from core.scenario_builder import ScenarioBuilder
+
+    builder = ScenarioBuilder()
+    call_ai = None
+    client  = None
+
+    provider = body.get("provider", "")
+    api_key  = body.get("api_key", "")
+    model    = body.get("model", "")
+
+    if provider and api_key:
+        # Build a minimal call_ai wrapper using existing enterprise_provider pattern
+        try:
+            from core.enterprise_provider import create_client, call_ai as _call_ai
+            client  = create_client(provider, api_key)
+            call_ai = _call_ai
+        except Exception:
+            pass
+
+    scenario = builder.build(
+        scenario_type=body.get("scenario_type", "P2P"),
+        modules=body.get("modules"),
+        release=body.get("release", ""),
+        project_id=body.get("project_id", ""),
+        user_id=current_user.get("id", 0),
+        call_ai=call_ai,
+        client=client,
+        provider=provider,
+        api_key=api_key,
+        model=model,
+    )
+    return scenario.to_dict()
+
+
+# ── E2E Flow detail & download endpoints ─────────────────────────────────────
+
+@app.get("/api/scenarios/{scenario_type}/flow")
+async def get_e2e_flow(
+    scenario_type: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """Return the complete E2E flow JSON for a scenario type (P2P/H2R/O2C/R2R/S2P)."""
+    import json as _json
+    from pathlib import Path as _Path
+    flow_file = _Path(__file__).parent / "knowledge_base" / "e2e_flows" / f"{scenario_type.upper()}.json"
+    if not flow_file.exists():
+        raise HTTPException(status_code=404, detail=f"No flow data for scenario type '{scenario_type}'")
+    return _json.loads(flow_file.read_text())
+
+
+@app.get("/api/scenarios/{scenario_type}/download")
+async def download_e2e_flow(
+    scenario_type: str,
+    fmt: str = "xlsx",
+    current_user: dict = Depends(get_current_user),
+):
+    """Download the complete E2E scenario as Excel or JSON."""
+    import json as _json, io
+    from pathlib import Path as _Path
+    from fastapi.responses import StreamingResponse, JSONResponse as _JR
+
+    flow_file = _Path(__file__).parent / "knowledge_base" / "e2e_flows" / f"{scenario_type.upper()}.json"
+    if not flow_file.exists():
+        raise HTTPException(status_code=404, detail=f"No flow data for '{scenario_type}'")
+    flow = _json.loads(flow_file.read_text())
+
+    if fmt == "json":
+        return _JR(content=flow)
+
+    # ── Excel export ──────────────────────────────────────────────────────────
+    from openpyxl import Workbook as _WB
+    from openpyxl.styles import (Font as _Fnt, PatternFill as _Fill,
+                                  Alignment as _Align, Border as _Border, Side as _Side)
+    from openpyxl.utils import get_column_letter as _gcl
+
+    RED  = "EA1B3D"
+    DARK = "2F2F39"
+    PINK = "FFF0F3"
+    BLUE = "EEF2FF"
+    GREY = "F8F8F8"
+    thin = _Side(style="thin", color="D0D0D0")
+    bdr  = _Border(left=thin, right=thin, top=thin, bottom=thin)
+
+    wb = _WB()
+
+    # ── Sheet 1: Overview ─────────────────────────────────────────────────────
+    ws = wb.active
+    ws.title = "Overview"
+    ws.column_dimensions["A"].width = 28
+    ws.column_dimensions["B"].width = 80
+
+    def hdr_row(row, text, color=RED):
+        c = ws.cell(row=row, column=1, value=text)
+        c.font = _Fnt(bold=True, color="FFFFFF", size=11)
+        c.fill = _Fill(fill_type="solid", fgColor=color)
+        c.alignment = _Align(horizontal="left", vertical="center")
+        ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=2)
+        ws.row_dimensions[row].height = 24
+
+    def data_row(row, label, value, bold=False):
+        a = ws.cell(row=row, column=1, value=label)
+        a.font = _Fnt(bold=True, size=10, color=DARK)
+        a.fill = _Fill(fill_type="solid", fgColor=GREY)
+        a.border = bdr
+        a.alignment = _Align(vertical="top", wrap_text=True)
+        b = ws.cell(row=row, column=2, value=str(value) if value is not None else "")
+        b.font = _Fnt(size=10, bold=bold)
+        b.border = bdr
+        b.alignment = _Align(vertical="top", wrap_text=True)
+        ws.row_dimensions[row].height = max(18, len(str(value))//80 * 14 + 18)
+
+    hdr_row(1, f"Oracle Fusion 26B — {flow['name']} (E2E Scenario)", RED)
+    data_row(2, "Scenario Type", flow["scenario_type"])
+    data_row(3, "Release", flow["release"])
+    data_row(4, "Description", flow["description"])
+    data_row(5, "Business Context", flow["business_context"])
+    data_row(6, "Modules Covered", " → ".join(flow["modules"]))
+    data_row(7, "Personas", ", ".join(flow["personas"]))
+    data_row(8, "Total Steps", flow["total_steps"])
+    data_row(9, "Total Phases", len(flow["phases"]))
+    ws.row_dimensions[5].height = 60
+
+    # Test data
+    ws.cell(row=11, column=1, value="TEST DATA").font = _Fnt(bold=True, size=10, color=RED)
+    ws.merge_cells(start_row=11, start_column=1, end_row=11, end_column=2)
+    for i, (k, v) in enumerate(flow.get("test_data", {}).items(), 12):
+        data_row(i, k, v)
+
+    # Business checkpoints
+    cp_start = 13 + len(flow.get("test_data", {}))
+    ws.cell(row=cp_start, column=1, value="BUSINESS CHECKPOINTS").font = _Fnt(bold=True, size=10, color=RED)
+    ws.merge_cells(start_row=cp_start, start_column=1, end_row=cp_start, end_column=2)
+    for j, cp in enumerate(flow.get("business_checkpoints", []), cp_start + 1):
+        data_row(j, cp["module"], f"✓ {cp['checkpoint']} → Status: {cp['status_to_verify']}")
+
+    # ── Sheet 2: Full Flow (all phases + steps) ───────────────────────────────
+    ws2 = wb.create_sheet("Full Flow")
+    ws2.column_dimensions["A"].width = 8
+    ws2.column_dimensions["B"].width = 26
+    ws2.column_dimensions["C"].width = 58
+    ws2.column_dimensions["D"].width = 40
+    ws2.column_dimensions["E"].width = 46
+    ws2.freeze_panes = "A2"
+
+    # Header
+    FLOW_COLS = ["#", "Module / Phase", "Action", "Navigation Path", "Expected Result"]
+    for ci, col in enumerate(FLOW_COLS, 1):
+        c = ws2.cell(row=1, column=ci, value=col)
+        c.font = _Fnt(bold=True, color="FFFFFF", size=10)
+        c.fill = _Fill(fill_type="solid", fgColor=RED)
+        c.alignment = _Align(horizontal="center", vertical="center")
+        c.border = bdr
+    ws2.row_dimensions[1].height = 28
+
+    row = 2
+    for phase in flow["phases"]:
+        # Phase header row
+        phase_label = f"PHASE {phase['phase_no']}: {phase['phase_name']} ({phase['module']})"
+        c = ws2.cell(row=row, column=1, value=f"P{phase['phase_no']}")
+        c.font = _Fnt(bold=True, color="FFFFFF", size=10)
+        c.fill = _Fill(fill_type="solid", fgColor=DARK)
+        c.alignment = _Align(horizontal="center", vertical="center")
+        c.border = bdr
+        for ci in range(2, 6):
+            val = phase_label if ci == 2 else (phase["business_purpose"] if ci == 3 else "")
+            cell = ws2.cell(row=row, column=ci, value=val)
+            cell.font = _Fnt(bold=True, size=10, color="FFFFFF" if ci == 2 else "FFFFFF")
+            cell.fill = _Fill(fill_type="solid", fgColor=DARK)
+            cell.alignment = _Align(vertical="center", wrap_text=True)
+            cell.border = bdr
+        ws2.row_dimensions[row].height = 30
+        row += 1
+
+        # Step rows
+        for s in phase["steps"]:
+            alt = (s["step_no"] % 2 == 0)
+            fill = _Fill(fill_type="solid", fgColor=BLUE if not alt else PINK)
+            vals = [s["step_no"], phase["module"], s["action"], s.get("navigation", ""), s["expected_result"]]
+            for ci, val in enumerate(vals, 1):
+                c = ws2.cell(row=row, column=ci, value=val)
+                c.font = _Fnt(size=9)
+                c.fill = fill
+                c.border = bdr
+                c.alignment = _Align(vertical="top", wrap_text=True,
+                                     horizontal="center" if ci == 1 else "left")
+            line_h = max(24, len(str(s["action"]))//55 * 14 + 18)
+            ws2.row_dimensions[row].height = line_h
+            row += 1
+
+        # Handoff row
+        if phase.get("handoff_to_next"):
+            c = ws2.cell(row=row, column=1, value="→")
+            c.font = _Fnt(bold=True, color=RED, size=11)
+            c.alignment = _Align(horizontal="center", vertical="center")
+            c.border = bdr
+            hc = ws2.cell(row=row, column=2, value=f"Handoff: {phase['handoff_to_next']}")
+            hc.font = _Fnt(italic=True, size=9, color="555555")
+            hc.border = bdr
+            ws2.merge_cells(start_row=row, start_column=2, end_row=row, end_column=5)
+            ws2.row_dimensions[row].height = 20
+            row += 1
+
+        # Expected outcome
+        c = ws2.cell(row=row, column=1, value="✓")
+        c.font = _Fnt(bold=True, color="16a34a", size=11)
+        c.alignment = _Align(horizontal="center", vertical="center")
+        c.border = bdr
+        oc = ws2.cell(row=row, column=2, value=f"Phase Outcome: {phase['expected_outcome']}")
+        oc.font = _Fnt(bold=True, size=9, color="166534")
+        oc.fill = _Fill(fill_type="solid", fgColor="DCFCE7")
+        oc.border = bdr
+        ws2.merge_cells(start_row=row, start_column=2, end_row=row, end_column=5)
+        ws2.row_dimensions[row].height = 22
+        row += 2  # blank row between phases
+
+    # ── Write bytes ────────────────────────────────────────────────────────────
+    buf = io.BytesIO()
+    wb.save(buf)
+    buf.seek(0)
+    fname = f"Oracle_26B_{scenario_type.upper()}_{flow['name'].replace(' ','_')}_E2E_Flow.xlsx"
+    return StreamingResponse(
+        iter([buf.getvalue()]),
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f'attachment; filename="{fname}"'},
+    )
+
+
+# ── Scenario Coverage Analysis ───────────────────────────────────────────────
+
+@app.post("/api/scenarios/coverage-analysis")
+async def scenario_coverage_analysis(
+    body: dict,
+    fmt: str = "json",
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Given a list of test scenario descriptions, return how many KG test cases
+    match each scenario and whether coverage is sufficient.
+
+    Body: {
+      "scenarios": ["Scenario 1 text", "Scenario 2 text", ...],
+      "module_filter": "General Ledger",   // optional
+      "threshold": 3                       // min TCs for "covered" (default 3)
+    }
+
+    Returns per-scenario: matched TCs, coverage status, gaps.
+    Also returns aggregate coverage %, uncovered scenarios list.
+    """
+    import sqlite3 as _sq, json as _jso
+    from pathlib import Path as _Path
+
+    scenarios = body.get("scenarios", [])
+    if not scenarios:
+        raise HTTPException(400, "At least one scenario is required")
+    if len(scenarios) > 200:
+        raise HTTPException(400, "Maximum 200 scenarios per request")
+
+    module_filter = (body.get("module_filter") or "").strip().lower()
+    threshold     = max(1, int(body.get("threshold", 3)))
+
+    # ── Load all KG test cases ─────────────────────────────────────────────────
+    from core.database import DB_PATH
+    conn = _sq.connect(str(DB_PATH))
+    conn.row_factory = _sq.Row
+    sql = """
+        SELECT tc.name, tc.props_json, m.name as module
+        FROM kg_entities tc
+        LEFT JOIN kg_edges e  ON e.from_id = tc.id AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
+        LEFT JOIN kg_entities m ON m.id = e.to_id AND m.type = 'module'
+        WHERE tc.type = 'test_case'
+    """
+    rows = conn.execute(sql).fetchall()
+    conn.close()
+
+    all_tcs = []
+    for r in rows:
+        props = {}
+        try: props = _jso.loads(r["props_json"] or "{}")
+        except: pass
+        all_tcs.append({
+            "name": r["name"] or "",
+            "module": r["module"] or props.get("module",""),
+            "type": props.get("type",""),
+            "priority": props.get("priority",""),
+        })
+
+    # Apply module filter
+    if module_filter:
+        all_tcs = [t for t in all_tcs if module_filter in (t["module"] or "").lower()]
+
+    # ── Also load test_steps KB for step coverage check ───────────────────────
+    steps_dir = _Path(__file__).parent / "knowledge_base" / "test_steps"
+    steps_index = {}  # tc_name_lower → True
+    for f in steps_dir.glob("*.json"):
+        try:
+            d = _jso.loads(f.read_text())
+            for k in d.keys():
+                steps_index[k.lower()] = True
+        except: pass
+
+    # ── Match each scenario against TCs ───────────────────────────────────────
+    # Primary: semantic vector search over the KG test-case index (RAG).
+    # Fallback: keyword token-overlap when the vector index is unavailable.
+    import re as _re
+
+    def _tokenize(text):
+        return set(w for w in _re.sub(r"[^\w\s]", " ", text.lower()).split() if len(w) > 3)
+
+    # Detect whether the semantic index is built
+    use_semantic = False
+    try:
+        from core.tc_semantic_index import semantic_tc_search, get_index_stats, is_ai_based
+        use_semantic = get_index_stats().get("indexed_test_cases", 0) > 0
+    except Exception:
+        use_semantic = False
+
+    def _keyword_match(scenario):
+        s_tokens = _tokenize(scenario)
+        scored = []
+        for tc in all_tcs:
+            tc_tokens = _tokenize(tc["name"])
+            if not tc_tokens:
+                continue
+            overlap = len(s_tokens & tc_tokens) / max(1, len(s_tokens))
+            if overlap >= 0.15:
+                scored.append({"tc_name": tc["name"], "module": tc["module"],
+                               "type": tc["type"], "score": round(overlap, 3),
+                               "ai_based": is_ai_based(tc["name"]) if use_semantic else False})
+        scored.sort(key=lambda x: -x["score"])
+        return scored
+
+    # Semantic match has a relevance floor; below it we treat as no match.
+    # Tuned for all-MiniLM-L6-v2 paraphrase similarity on short TC names.
+    SEM_FLOOR = 0.34
+
+    results = []
+    total_covered = 0
+    total_partial = 0
+    ai_matched_total = 0
+
+    for scenario in scenarios:
+        if len(scenario.strip()) < 5:
+            results.append({"scenario": scenario, "status": "skipped", "tc_count": 0, "matched_tcs": [], "has_steps": False, "ai_count": 0})
+            continue
+
+        if use_semantic:
+            raw = semantic_tc_search(
+                scenario, limit=20,
+                module=module_filter if module_filter else None,
+                min_similarity=SEM_FLOOR,
+            )
+            scored = [{
+                "tc_name":  r["tc_name"],
+                "module":   r["module"],
+                "type":     r["type"],
+                "score":    r["score"],
+                "ai_based": r["ai_based"],
+                "has_steps": r["tc_name"].lower() in steps_index,
+            } for r in raw]
+        else:
+            scored = _keyword_match(scenario)
+            for s in scored:
+                s["has_steps"] = s["tc_name"].lower() in steps_index
+
+        top = scored[:20]
+        tc_count = len(top)
+        has_steps = any(t.get("has_steps") for t in top[:5])
+        ai_count = sum(1 for t in top if t.get("ai_based"))
+        ai_matched_total += ai_count
+
+        if tc_count >= threshold:
+            status = "covered"; total_covered += 1
+        elif tc_count > 0:
+            status = "partial"; total_partial += 1
+        else:
+            status = "not_covered"
+
+        results.append({
+            "scenario": scenario,
+            "status": status,
+            "tc_count": tc_count,
+            "matched_tcs": top[:10],
+            "has_steps": has_steps,
+            "ai_count": ai_count,
+        })
+
+    total = len([r for r in results if r.get("status") != "skipped"])
+    not_covered_list = [r["scenario"] for r in results if r["status"] == "not_covered"]
+    partial_list     = [r["scenario"] for r in results if r["status"] == "partial"]
+    coverage_pct     = round(total_covered / max(1, total) * 100, 1)
+
+    summary = {
+        "total_scenarios": len(scenarios),
+        "total_tcs_in_kg": len(all_tcs),
+        "covered":         total_covered,
+        "partial":         total_partial,
+        "not_covered":     len(not_covered_list),
+        "coverage_pct":    coverage_pct,
+        "threshold":       threshold,
+        "module_filter":   module_filter or "All modules",
+        "match_method":    "semantic_vector" if use_semantic else "keyword",
+        "ai_based_matches": ai_matched_total,
+    }
+
+    if fmt != "xlsx":
+        return {"summary": summary, "results": results,
+                "uncovered_scenarios": not_covered_list,
+                "partial_coverage_scenarios": partial_list}
+
+    # ── Excel export ──────────────────────────────────────────────────────────
+    import io as _io
+    from openpyxl import Workbook as _WB
+    from openpyxl.styles import Font as _Fnt, PatternFill as _Fill, Alignment as _Align, Border as _Border, Side as _Side
+    from fastapi.responses import StreamingResponse as _SR
+
+    RED  = "EA1B3D"; DARK = "2F2F39"; GRN = "D1FAE5"; AMB = "FEF3C7"; REDl = "FEE2E2"
+    GREY = "F8F8F8"
+    thin = _Side(style="thin", color="D0D0D0")
+    bdr  = _Border(left=thin, right=thin, top=thin, bottom=thin)
+
+    wb = _WB()
+
+    # ── Sheet 1: Summary ─────────────────────────────────────────────────────
+    ws = wb.active; ws.title = "Coverage Summary"
+    ws.column_dimensions["A"].width = 40
+    ws.column_dimensions["B"].width = 25
+
+    def _hdr(row, text):
+        c = ws.cell(row=row, column=1, value=text)
+        c.font = _Fnt(bold=True, color="FFFFFF", size=12)
+        c.fill = _Fill(fill_type="solid", fgColor=RED)
+        c.alignment = _Align(horizontal="left", vertical="center")
+        ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=2)
+        ws.row_dimensions[row].height = 28
+
+    def _row(row, k, v, fill=GREY):
+        a = ws.cell(row=row, column=1, value=k); a.font = _Fnt(bold=True, size=10, color=DARK)
+        a.fill = _Fill(fill_type="solid", fgColor=fill); a.border = bdr
+        a.alignment = _Align(vertical="center", wrap_text=True)
+        b = ws.cell(row=row, column=2, value=v); b.font = _Fnt(size=10)
+        b.border = bdr; b.alignment = _Align(vertical="center")
+
+    _hdr(1, "Oracle Fusion — Scenario Coverage Analysis")
+    _row(2, "Total Scenarios Analyzed", summary["total_scenarios"])
+    _row(3, "Total TCs in KG", summary["total_tcs_in_kg"])
+    _row(4, "Module Filter", summary["module_filter"])
+    _row(5, "Coverage Threshold (min TCs)", summary["threshold"])
+    _row(6, "Covered Scenarios", f"{summary['covered']} ({summary['coverage_pct']}%)", GRN)
+    _row(7, "Partial Coverage", summary["partial"], AMB)
+    _row(8, "Not Covered", summary["not_covered"], REDl)
+
+    # ── Sheet 2: Detailed Results ─────────────────────────────────────────────
+    ws2 = wb.create_sheet("Scenario Details")
+    hdrs = ["#", "Scenario", "Status", "TC Count", "Has Steps", "Top Matching TCs", "Module"]
+    widths = [5, 55, 14, 10, 10, 60, 25]
+    for i, (h, w) in enumerate(zip(hdrs, widths), 1):
+        c = ws2.cell(row=1, column=i, value=h)
+        c.font = _Fnt(bold=True, color="FFFFFF", size=10)
+        c.fill = _Fill(fill_type="solid", fgColor=DARK)
+        c.alignment = _Align(horizontal="center", vertical="center")
+        ws2.column_dimensions[chr(64+i)].width = w
+    ws2.row_dimensions[1].height = 22
+
+    STATUS_COLOR = {"covered": GRN, "partial": AMB, "not_covered": REDl, "skipped": "EEEEEE"}
+    for ri, r in enumerate(results, 2):
+        top_names = "; ".join(t["tc_name"] for t in r.get("matched_tcs", [])[:5])
+        top_mods  = ", ".join(set(t.get("module","") for t in r.get("matched_tcs",[])[:3] if t.get("module")))
+        row_data  = [ri-1, r["scenario"], r["status"].replace("_"," ").title(),
+                     r["tc_count"], "Yes" if r.get("has_steps") else "No", top_names, top_mods]
+        fill = STATUS_COLOR.get(r["status"], GREY)
+        for ci, val in enumerate(row_data, 1):
+            c = ws2.cell(row=ri, column=ci, value=val)
+            c.font = _Fnt(size=9)
+            c.fill = _Fill(fill_type="solid", fgColor=fill if ci == 3 else GREY)
+            c.border = bdr
+            c.alignment = _Align(vertical="top", wrap_text=True)
+        ws2.row_dimensions[ri].height = 32
+
+    # ── Sheet 3: Uncovered scenarios ─────────────────────────────────────────
+    ws3 = wb.create_sheet("Gaps")
+    ws3.column_dimensions["A"].width = 8
+    ws3.column_dimensions["B"].width = 80
+    ws3.column_dimensions["C"].width = 15
+    for ci, h in enumerate(["#", "Scenario", "Status"], 1):
+        c = ws3.cell(row=1, column=ci, value=h)
+        c.font = _Fnt(bold=True, color="FFFFFF"); c.fill = _Fill(fill_type="solid", fgColor=RED)
+    for i, r in enumerate([x for x in results if x["status"] != "covered"], 2):
+        ws3.cell(row=i, column=1, value=i-1).border = bdr
+        c2 = ws3.cell(row=i, column=2, value=r["scenario"])
+        c2.border = bdr; c2.alignment = _Align(wrap_text=True)
+        c3 = ws3.cell(row=i, column=3, value=r["status"].replace("_"," ").title())
+        c3.fill = _Fill(fill_type="solid", fgColor=AMB if r["status"]=="partial" else REDl)
+        c3.border = bdr
+
+    buf = _io.BytesIO(); wb.save(buf); buf.seek(0)
+    return _SR(
+        iter([buf.getvalue()]),
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": 'attachment; filename="Oracle_Scenario_Coverage_Analysis.xlsx"'},
+    )
+
+
+# ── Phase 3: SME Review Workflow routes ──────────────────────────────────────
+
+@app.get("/api/kb/review-queue")
+async def kb_review_queue(
+    project_id: str = "",
+    include_cases: bool = False,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    List generated entries awaiting SME approval (newest first). These are NOT
+    yet in the live KB — approval promotes them; rejection keeps them out.
+    include_cases=true returns the full test case list for the review UI.
+    Requires project_admin or above.
+    """
+    from core.rbac import Permission, has_permission
+    from core.knowledge_base import KnowledgeBase
+    if not has_permission(current_user, Permission.APPROVE_KB):
+        raise HTTPException(status_code=403, detail="Insufficient permissions to view review queue")
+    return KnowledgeBase().get_review_queue(project_id=project_id, role=current_user.get("role", ""),
+                                            include_cases=include_cases)
+
+
+@app.post("/api/kb/{kb_id}/approve")
+async def kb_approve(
+    kb_id: str,
+    body: dict = {},
+    current_user: dict = Depends(get_current_user),
+):
+    """Approve a queued entry — promotes it into the live KB (KG seed, index,
+    embeddings). body.approved_tc_names (list) approves a subset of cases.
+    Requires project_admin+."""
+    from core.rbac import Permission, has_permission
+    from core.knowledge_base import KnowledgeBase
+    if not has_permission(current_user, Permission.APPROVE_KB):
+        raise HTTPException(status_code=403, detail="Insufficient permissions")
+    ok = KnowledgeBase().approve_entry(
+        kb_id, reviewer_id=current_user["id"],
+        notes=body.get("notes", "") if body else "",
+        approved_tc_names=body.get("approved_tc_names") if body else None,
+    )
+    if not ok:
+        raise HTTPException(status_code=404, detail=f"KB entry '{kb_id}' not found")
+    return {"success": True, "kb_id": kb_id, "action": "approved"}
+
+
+@app.post("/api/kb/{kb_id}/reject")
+async def kb_reject(
+    kb_id: str,
+    body: dict = {},
+    current_user: dict = Depends(get_current_user),
+):
+    """Reject a KB entry. Requires project_admin+."""
+    from core.rbac import Permission, has_permission
+    from core.knowledge_base import KnowledgeBase
+    if not has_permission(current_user, Permission.APPROVE_KB):
+        raise HTTPException(status_code=403, detail="Insufficient permissions")
+    ok = KnowledgeBase().reject_entry(
+        kb_id, reviewer_id=current_user["id"],
+        reason=body.get("reason", "") if body else "",
+    )
+    if not ok:
+        raise HTTPException(status_code=404, detail=f"KB entry '{kb_id}' not found")
+    return {"success": True, "kb_id": kb_id, "action": "rejected"}
+
+
+# ── Phase 3: Test Execution Feedback Loop ─────────────────────────────────────
+
+@app.post("/api/webhooks/execution")
+async def execution_webhook(body: dict):
+    """
+    Provider-agnostic webhook for test execution results.
+    Accepts payloads from Jira Xray, Zephyr Scale, qTest, or custom runners.
+    Updates KG entity pass/fail counts and KB confidence.
+
+    Body: {
+        provider: "zephyr"|"jira"|"qtest"|"custom",
+        test_case_id: str,
+        kb_entry_id: str,       # optional — used to update KB confidence
+        status: "pass"|"fail"|"blocked",
+        run_id: str,
+        metadata: {...}
+    }
+    """
+    from core.knowledge_graph import KnowledgeGraph, EntityType
+    from core.knowledge_base import KnowledgeBase
+
+    provider       = body.get("provider", "custom")
+    tc_id          = body.get("test_case_id", "")
+    kb_entry_id    = body.get("kb_entry_id", "")
+    status         = body.get("status", "").lower()
+    run_id         = body.get("run_id", "")
+
+    if not tc_id or status not in ("pass", "fail", "blocked"):
+        raise HTTPException(status_code=400, detail="test_case_id and valid status required")
+
+    kg = KnowledgeGraph()
+
+    # Update TC execution metrics in KG props
+    tcs = kg.find_entities(EntityType.TEST_CASE, limit=500)
+    matched = next((tc for tc in tcs if tc.get("props", {}).get("tc_id") == tc_id), None)
+    if matched:
+        props = matched.get("props", {})
+        props["execution_count"] = props.get("execution_count", 0) + 1
+        if status == "pass":
+            props["pass_count"] = props.get("pass_count", 0) + 1
+        elif status == "fail":
+            props["fail_count"] = props.get("fail_count", 0) + 1
+        props["last_execution_status"] = status
+        kg.add_entity(
+            EntityType(matched["type"]),
+            matched["name"],
+            props=props,
+            project_id=matched.get("project_id", ""),
+            entity_id=matched["id"],
+        )
+
+    # Update KB confidence based on pass rate
+    if kb_entry_id:
+        kb = KnowledgeBase()
+        # Find TC execution stats for this KB entry
+        entry_tcs = [tc for tc in tcs if tc.get("props", {}).get("kb_entry_id") == kb_entry_id]
+        if entry_tcs:
+            total_runs = sum(tc.get("props", {}).get("execution_count", 0) for tc in entry_tcs)
+            total_pass = sum(tc.get("props", {}).get("pass_count", 0)      for tc in entry_tcs)
+            if total_runs > 0:
+                pass_rate = total_pass / total_runs
+                # Blend: 70% current confidence + 30% pass_rate signal
+                try:
+                    import json as _json
+                    from pathlib import Path as _Path
+                    kb_dir = _Path(__file__).parent / "knowledge_base"
+                    for sub in ["test_generation", "impact_analysis"]:
+                        for f in (kb_dir / sub).glob("*.json"):
+                            try:
+                                entry = _json.loads(f.read_text())
+                                if entry.get("kb_id") == kb_entry_id:
+                                    old_conf = entry.get("confidence", 0.8)
+                                    new_conf = round(0.7 * old_conf + 0.3 * pass_rate, 3)
+                                    kb.update_confidence(kb_entry_id, new_conf)
+                                    break
+                            except Exception:
+                                pass
+                except Exception:
+                    pass
+
+    return {
+        "success": True,
+        "provider": provider,
+        "test_case_id": tc_id,
+        "status": status,
+        "run_id": run_id,
+        "tc_matched": matched is not None,
+    }
+
+
+# ── Phase 3: Module Coverage Heatmap ─────────────────────────────────────────
+
+@app.get("/api/coverage/heatmap")
+async def coverage_heatmap(
+    project_id: str = "",
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    51-module coverage heatmap data.
+    Returns tc_count, coverage_level (strong/partial/gap) per module.
+    Merges KG data with the canonical 51-module list.
+    """
+    from core.knowledge_graph import KnowledgeGraph
+
+    kg_coverage = {m["name"]: m for m in KnowledgeGraph().get_module_coverage(project_id)}
+
+    # Load canonical module list from oracle_modules.json
+    # The file may be a list [{name, pillar, ...}] or a dict {pillar_name: {...}, ...}
+    canonical_names: list = []
+    try:
+        import json as _json
+        from pathlib import Path as _Path
+        oracle_modules_path = _Path(__file__).parent / "data" / "oracle_modules.json"
+        if oracle_modules_path.exists():
+            raw = _json.loads(oracle_modules_path.read_text())
+            # Metadata keys to skip when the file is a dict
+            _SKIP = {"_meta", "oracle_release_notes"}
+            if isinstance(raw, list):
+                canonical_names = [
+                    {"name": m.get("name",""), "pillar": m.get("pillar","")} if isinstance(m, dict)
+                    else {"name": str(m), "pillar": ""}
+                    for m in raw if (m.get("name","") if isinstance(m, dict) else m) not in _SKIP
+                ]
+            elif isinstance(raw, dict):
+                # Nested format: {PillarName: {modules: [{name, ...}, ...]}}
+                for pillar, val in raw.items():
+                    if pillar in _SKIP:
+                        continue
+                    if isinstance(val, dict) and "modules" in val:
+                        for m in val["modules"]:
+                            name = m.get("name", "") if isinstance(m, dict) else str(m)
+                            if name:
+                                canonical_names.append({"name": name, "pillar": pillar})
+                    else:
+                        # Flat dict: key is the module name
+                        canonical_names.append({"name": pillar, "pillar": pillar})
+    except Exception:
+        pass
+
+    result = []
+    if canonical_names:
+        for mod in canonical_names:
+            name = mod["name"]
+            if not name:
+                continue
+            kg_data = kg_coverage.get(name, {})
+            tc_count = kg_data.get("tc_count", 0)
+            result.append({
+                "module":         name,
+                "pillar":         mod.get("pillar", ""),
+                "tc_count":       tc_count,
+                "coverage_level": "strong" if tc_count >= 10 else "partial" if tc_count >= 3 else "gap",
+                "props":          kg_data.get("props", {}),
+            })
+    else:
+        # Fallback: return only what KG has
+        result = list(kg_coverage.values())
+
+    result.sort(key=lambda m: (-m["tc_count"], m["module"]))
+    return {
+        "modules": result,
+        "summary": {
+            "strong":  sum(1 for m in result if m["coverage_level"] == "strong"),
+            "partial": sum(1 for m in result if m["coverage_level"] == "partial"),
+            "gap":     sum(1 for m in result if m["coverage_level"] == "gap"),
+            "total":   len(result),
+        }
+    }
+
+
+@app.get("/api/taxonomy/coverage")
+async def taxonomy_coverage(current_user: dict = Depends(get_current_user)):
+    """Full L0 > L1 > L2 > L3 taxonomy coverage tree — powers the Taxonomy
+    Coverage page. Only SME-approved KB test cases count as coverage (see
+    core/taxonomy_coverage.py docstring for why)."""
+    from core.taxonomy_coverage import compute_coverage
+    return await asyncio.to_thread(compute_coverage)
+
+
+@app.get("/api/taxonomy/coverage/gaps")
+async def taxonomy_coverage_gaps(l0: str, current_user: dict = Depends(get_current_user)):
+    """Flat list of uncovered L3 leaves for one L0 pillar — the direct input
+    a gap-closing generation run needs."""
+    from core.taxonomy_coverage import uncovered_l3_for_pillar
+    gaps = await asyncio.to_thread(uncovered_l3_for_pillar, l0)
+    return {"l0": l0, "uncovered_count": len(gaps), "gaps": gaps}
+
+
+async def run_taxonomy_gap_job(job_id: str, mode: str, l0: str, count: int, params: dict, user_id: int = 0):
+    """Background task: generate gap-closing (mode='l3_gaps') or end-to-end
+    flow (mode='e2e_flows') test cases for one L0 pillar via the enterprise
+    provider cascade, then build the exact same downloadable Excel/Word/JSON
+    output core.output_builder produces for a regular document-driven job —
+    so results show up in Job History and download the same way as any
+    SCM/HCM module job — and queue into the SME review queue, same
+    governance path as everything else."""
+    providers = get_enterprise_providers()
+
+    async def _runner(provider: str, api_key: str, model: str):
+        job = JOB_STORE.get(job_id)
+        if not job:
+            return
+        start_time = time.time()
+        try:
+            _update_job(job, JobStatus.ANALYZING, 20, f"Generating with {model}...")
+            from core.l3_gap_closer import close_l3_gaps, generate_e2e_flows
+            fn = close_l3_gaps if mode == "l3_gaps" else generate_e2e_flows
+            requirements, test_data = await asyncio.to_thread(fn, l0, count, provider, api_key, model)
+
+            tc_count = len(test_data.get("test_cases", []))
+            if tc_count == 0:
+                provider_outage = test_data.get("generation_stats", {}).get("_generation_all_failed")
+                job.status = JobStatus.FAILED
+                job.error = "provider_error" if provider_outage else "no_cases"
+                job.progress = 0
+                job.message = (
+                    f"{provider} failed on every call for this pillar (outage, rate-limit, or "
+                    f"billing/auth issue) — retrying with another provider." if provider_outage else
+                    requirements.get("summary", "No test cases were generated.")
+                )
+                await _db.upsert_job(job, user_id)
+                return
+
+            _update_job(job, JobStatus.BUILDING, 80, f"Generated {tc_count} test case(s). Building output files...")
+            elapsed = time.time() - start_time
+            excel_path, json_path, word_path = await asyncio.gather(
+                asyncio.to_thread(build_excel, requirements, test_data, params, job_id, str(OUTPUT_DIR)),
+                asyncio.to_thread(build_json, requirements, test_data, params, str(OUTPUT_DIR), elapsed),
+                asyncio.to_thread(build_word, requirements, test_data, params, job_id, str(OUTPUT_DIR)),
+            )
+
+            job.status = JobStatus.COMPLETE
+            job.progress = 100
+            job.message = f"Complete! {tc_count} test case(s) generated for {l0}."
+            job.completed_at = time.time()
+            job.output_excel_path = excel_path
+            job.output_json_path = json_path
+            job.output_word_path = word_path
+            job.stats = {
+                **test_data.get("generation_stats", {}),
+                "elapsed_seconds": round(elapsed, 1),
+                "detected_module": l0, "detected_release": "AUTO", "mode": mode,
+            }
+            try:
+                rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats)
+                if rq.get("queued"):
+                    job.stats["review_queued"] = rq["queued"]
+                    job.stats["duplicates_skipped"] = rq.get("duplicates_skipped", 0)
+            except Exception as _kb_err:
+                logger.warning(f"[Job {job_id[:8]}] Review queue save skipped: {_kb_err}")
+
+            await _db.upsert_job(job, user_id)
+            logger.info(f"[Job {job_id[:8]}] ✅ Taxonomy {mode} complete in {elapsed:.1f}s — "
+                        f"{tc_count} test case(s) for {l0}")
+        except Exception as e:
+            job.status = JobStatus.FAILED
+            job.error = _sanitize_error(str(e))
+            job.progress = 0
+            job.message = f"Failed: {_sanitize_error(str(e))}"
+            await _db.upsert_job(job, user_id)
+
+    await _run_enterprise_cascade(job_id, _runner, providers, user_id, label="TaxonomyGap")
+
+
+@app.post("/api/taxonomy/coverage/close-gaps")
+async def taxonomy_coverage_close_gaps(
+    background_tasks: BackgroundTasks,
+    body: dict = {},
+    current_user: dict = Depends(get_current_user),
+):
+    """Kick off a background job that generates real, Redwood-navigation-
+    detailed test cases closing taxonomy coverage gaps for one L0 pillar
+    (body.mode='l3_gaps': one case per uncovered L3 leaf) or drafts
+    multi-step end-to-end flows (body.mode='e2e_flows'). Produces the same
+    downloadable Excel/Word/JSON as any other Test Case Generator job."""
+    l0 = (body.get("l0") or "").strip()
+    mode = body.get("mode", "l3_gaps")
+    count = body.get("count", 5)
+    if not l0:
+        raise HTTPException(422, "l0 (pillar name) is required")
+    if mode not in ("l3_gaps", "e2e_flows"):
+        raise HTTPException(422, "mode must be 'l3_gaps' or 'e2e_flows'")
+    if not is_enterprise_available():
+        raise HTTPException(503, "No enterprise AI providers are configured on this server.")
+    try:
+        count = max(1, min(int(count), 10))  # bounded — triggers real, sequential LLM calls
+    except (TypeError, ValueError):
+        count = 5
+
+    job_id = str(uuid.uuid4())
+    params = {
+        "module": l0, "oracle_release": "AUTO",
+        "doc_type": "l3_gap_closure" if mode == "l3_gaps" else "e2e_flow_closure",
+        "filename": f"{l0} — {'Coverage Gap Closure' if mode == 'l3_gaps' else 'End-to-End Flows'}",
+        "user_id": current_user["id"], "enterprise": True,
+    }
+    job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
+    JOB_STORE[job_id] = job
+
+    background_tasks.add_task(run_taxonomy_gap_job, job_id, mode, l0, count, params, current_user["id"])
+
+    logger.info(f"[TaxonomyGap {job_id[:8]}] started — l0={l0}, mode={mode}, count={count}")
+    return {"job_id": job_id, "status": "queued"}
+
+
+# ── Phase 3: Batch Document Processing ───────────────────────────────────────
+
+@app.post("/api/batch/upload")
+async def batch_upload(
+    request: Request,
+    job_type: str = "test_generation",
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Accept multiple documents for batch processing.
+    Files can be sent as multipart form data (up to 20 files).
+    Returns batch_id for status polling.
+    """
+    from core.batch_processor import BatchProcessor
+
+    form   = await request.form()
+    files  = []
+    params = {}
+
+    for key, value in form.items():
+        if hasattr(value, "filename"):          # UploadFile
+            content = await value.read()
+            files.append({"filename": value.filename, "content_bytes": content})
+        else:
+            params[key] = value
+
+    if not files:
+        raise HTTPException(status_code=400, detail="No files provided")
+    if len(files) > 20:
+        raise HTTPException(status_code=400, detail="Maximum 20 files per batch")
+
+    params["user_id"]  = current_user["id"]
+    params["provider"] = params.get("provider", "")
+    params["api_key"]  = params.get("api_key", "")
+
+    processor = BatchProcessor()
+    batch_id  = processor.create_batch(
+        files=files,
+        job_type=job_type,
+        params=params,
+        user_id=current_user["id"],
+        project_id=params.get("project_id", ""),
+    )
+    return {"batch_id": batch_id, "file_count": len(files), "job_type": job_type}
+
+
+@app.get("/api/batch/{batch_id}/status")
+async def batch_status(
+    batch_id: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """Poll batch processing status and per-job results."""
+    from core.batch_processor import BatchProcessor
+    status = BatchProcessor.get_status(batch_id)
+    if not status:
+        raise HTTPException(status_code=404, detail=f"Batch '{batch_id}' not found")
+    return status
+
+
+# ── Phase 4: Agent Mesh routes ────────────────────────────────────────────────
+
+@app.get("/api/agents/mesh")
+async def mesh_status(current_user: dict = Depends(get_current_user)):
+    """List all registered mesh agents and their capabilities."""
+    from agent.mesh.mesh import get_default_mesh
+    mesh = get_default_mesh()
+    return {
+        "agents":       mesh.list_agents(),
+        "capabilities": mesh.list_capabilities(),
+    }
+
+
+@app.post("/api/agents/mesh/dispatch")
+async def mesh_dispatch(
+    body: dict,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Dispatch a message to the agent mesh.
+    Body: {capability: str, payload: {...}, to_agent: ""}
+
+    Useful for testing inter-agent communication from the portal UI.
+    """
+    from agent.mesh.mesh import get_default_mesh
+    from agent.mesh.protocol import AgentCapability, AgentMessage
+
+    try:
+        cap = AgentCapability(body.get("capability", ""))
+    except ValueError:
+        raise HTTPException(status_code=400, detail=f"Unknown capability '{body.get('capability')}'")
+
+    mesh = get_default_mesh()
+    msg  = AgentMessage(
+        capability=cap,
+        payload=body.get("payload", {}),
+        from_agent=f"user:{current_user.get('id', 0)}",
+        to_agent=body.get("to_agent", ""),
+    )
+    reply = await asyncio.to_thread(mesh.dispatch, msg)
+    return {
+        "message_id":     reply.message_id,
+        "correlation_id": reply.correlation_id,
+        "status":         reply.status,
+        "result":         reply.result,
+        "error":          reply.error,
+    }
+
+
 static_dir = BASE_DIR / "static"
+
+# Explicit routes BEFORE the static mount so they take priority
+
+# Marketing pages get edited frequently and re-served under the same URL, unlike
+# hashed/versioned app assets — without an explicit no-cache directive, FileResponse
+# only sets Last-Modified/ETag, and browsers apply heuristic caching on top of that,
+# so a plain reload (not a hard refresh) can silently serve a stale copy after an
+# edit. Forcing revalidation on every navigation keeps this cheap (a 304 when
+# unchanged) while guaranteeing edits show up immediately.
+_NO_CACHE_HEADERS = {"Cache-Control": "no-cache"}
+
+
+@app.get("/", include_in_schema=False)
+async def serve_landing():
+    """Public marketing/landing page — no auth required."""
+    from fastapi.responses import FileResponse
+    landing = static_dir / "landing.html"
+    if landing.exists():
+        return FileResponse(str(landing), media_type="text/html", headers=_NO_CACHE_HEADERS)
+    # Fallback to app if landing not found
+    return FileResponse(str(static_dir / "index.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
+
+
+@app.get("/v2", include_in_schema=False)
+async def serve_landing_v2():
+    """V2 marketing/landing page — beantrail-inspired editorial layout."""
+    from fastapi.responses import FileResponse
+    landing_v2 = static_dir / "landing-v2.html"
+    if landing_v2.exists():
+        return FileResponse(str(landing_v2), media_type="text/html", headers=_NO_CACHE_HEADERS)
+    return FileResponse(str(static_dir / "index.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
+
+
+@app.get("/automation", include_in_schema=False)
+async def serve_automation():
+    """Test automation marketing/showcase page — no auth required."""
+    from fastapi.responses import FileResponse
+    automation = static_dir / "automation.html"
+    if automation.exists():
+        return FileResponse(str(automation), media_type="text/html", headers=_NO_CACHE_HEADERS)
+    return FileResponse(str(static_dir / "landing.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
+
+
+@app.get("/app", include_in_schema=False)
+@app.get("/app/{full_path:path}", include_in_schema=False)
+async def serve_app(full_path: str = ""):
+    """Authenticated SPA — serves index.html for all /app/* routes."""
+    from fastapi.responses import FileResponse
+    return FileResponse(str(static_dir / "index.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
+
+
 if static_dir.exists():
     app.mount("/", StaticFiles(directory=str(static_dir), html=True), name="static")
 

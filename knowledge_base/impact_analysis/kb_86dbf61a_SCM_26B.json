@@ -1,0 +1,552 @@
+{
+  "kb_id": "86dbf61a-9b41-4b4d-97d4-6a0c4b17afcb",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-01T01:58:49.763817+00:00",
+  "source": "auto_save",
+  "oracle_version": "26B",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-09-29T01:58:49.763823+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "SCM",
+    "oracle_release": "26B",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26b",
+    "bi publisher - reporting",
+    "financials - general ledger",
+    "fulfillment",
+    "inventory",
+    "item master",
+    "lot number",
+    "order management",
+    "otbi - business intelligence",
+    "platform - security console",
+    "procurement - purchasing",
+    "scm",
+    "serial number",
+    "shipping",
+    "subinventory",
+    "supply chain",
+    "supply chain management - inventory",
+    "supply chain management - order management",
+    "warehouse"
+  ],
+  "summary": {
+    "total_impacted_modules": 8,
+    "high_severity_count": 6,
+    "breaking_changes": 0,
+    "elapsed_seconds": 145.2
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Supply Chain Management - Inventory",
+      "pillar": "SCM",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Inventory optimization and automated replenishment require thorough testing to ensure correct functionality.",
+      "impact_description": "The release introduces AI demand forecasting with seasonal patterns and automated replenishment, simplifying inventory management and improving forecast accuracy.",
+      "affected_features": [
+        "Inventory Optimization",
+        "Automated Replenishment"
+      ],
+      "key_changes": [
+        "AI Demand Forecasting",
+        "Automated Replenishment"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Supply Chain Management > Inventory",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "The enhanced budgeting and forecasting capabilities require significant testing and validation.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Enhanced budgeting and forecasting capabilities require thorough testing to ensure correct functionality.",
+      "impact_description": "The release includes enhancements to budgeting and forecasting capabilities, allowing for more detailed and accurate financial planning.",
+      "affected_features": [
+        "Budgeting",
+        "Forecasting"
+      ],
+      "key_changes": [
+        "Enhanced Budgeting",
+        "Enhanced Forecasting"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Financials > General Ledger",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Supply Chain Management - Order Management",
+      "pillar": "SCM",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Automated order promising requires thorough testing to ensure correct functionality.",
+      "impact_description": "The release introduces automated order promising with ATP check, simplifying order management and improving fulfillment accuracy.",
+      "affected_features": [
+        "Order Management",
+        "Automated Order Promising"
+      ],
+      "key_changes": [
+        "Automated Order Promising",
+        "ATP Check"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Supply Chain Management > Order Management",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Procurement - Purchasing",
+      "pillar": "Procurement",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Supplier AI risk scoring requires moderate testing to ensure correct functionality.",
+      "impact_description": "The release introduces supplier AI risk scoring, simplifying supplier management and improving risk assessment.",
+      "affected_features": [
+        "Supplier Management",
+        "AI Risk Scoring"
+      ],
+      "key_changes": [
+        "Supplier AI Risk Scoring"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Procurement > Purchasing",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Shipping",
+      "pillar": "SCM",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Real-time carrier rate optimization requires moderate testing to ensure correct functionality.",
+      "impact_description": "The release introduces real-time carrier rate optimization, simplifying shipping management and improving cost optimization.",
+      "affected_features": [
+        "Shipping",
+        "Carrier Rate Optimization"
+      ],
+      "key_changes": [
+        "Real-time Carrier Rate Optimization"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Supply Chain Management > Shipping",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Platform - Security Console",
+      "pillar": "Platform",
+      "severity": "Medium",
+      "severity_justification": "Minor/low-impact change \u2014 capped at Medium by rubric",
+      "strategic_impact": "Low",
+      "transaction_impact": "Low",
+      "financial_impact": "Low",
+      "integration_impact": false,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Bug Fix",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": false,
+      "regression_risk_reason": "Minor updates to the Security Console do not require significant testing.",
+      "impact_description": "The release includes minor updates to the Security Console, improving user experience and fixing minor issues.",
+      "affected_features": [
+        "Security Console"
+      ],
+      "key_changes": [
+        "Minor Updates"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Platform > Security Console",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 3,
+      "risk_level": "Medium",
+      "risk_score_label": "3/5 \u2014 Medium"
+    },
+    {
+      "module_name": "OTBI - Business Intelligence",
+      "pillar": "Platform",
+      "severity": "Medium",
+      "severity_justification": "Minor/low-impact change \u2014 capped at Medium by rubric",
+      "strategic_impact": "Low",
+      "transaction_impact": "Low",
+      "financial_impact": "Low",
+      "integration_impact": false,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Bug Fix",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": false,
+      "regression_risk_reason": "Minor updates to OTBI do not require significant testing.",
+      "impact_description": "The release includes minor updates to OTBI, improving user experience and fixing minor issues.",
+      "affected_features": [
+        "OTBI"
+      ],
+      "key_changes": [
+        "Minor Updates"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Platform > OTBI",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 3,
+      "risk_level": "Medium",
+      "risk_score_label": "3/5 \u2014 Medium"
+    },
+    {
+      "module_name": "BI Publisher - Reporting",
+      "pillar": "Platform",
+      "severity": "Medium",
+      "severity_justification": "Minor/low-impact change \u2014 capped at Medium by rubric",
+      "strategic_impact": "Low",
+      "transaction_impact": "Low",
+      "financial_impact": "Low",
+      "integration_impact": false,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Bug Fix",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": false,
+      "regression_risk_reason": "Minor updates to BI Publisher do not require significant testing.",
+      "impact_description": "The release includes minor updates to BI Publisher, improving user experience and fixing minor issues.",
+      "affected_features": [
+        "BI Publisher"
+      ],
+      "key_changes": [
+        "Minor Updates"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Platform > BI Publisher",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 3,
+      "risk_level": "Medium",
+      "risk_score_label": "3/5 \u2014 Medium"
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Inventory Optimization Rules",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "The inventory optimization rules require review and update to ensure correct functionality.",
+      "action_required": "Review and update the inventory optimization rules to ensure they are set correctly for your organization.",
+      "module": "Supply Chain Management - Inventory",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Inventory Optimization Rules",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "config_area": "Approval Management Engine Rules",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The approval management engine rules require review and update to ensure correct functionality.",
+      "action_required": "Review and update the approval management engine rules to ensure compliance with business policies.",
+      "module": "Supply Chain Management - Order Management",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Approval Management Engine Rules",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "config_area": "Supplier AI Risk Scoring",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The supplier AI risk scoring requires review and update to ensure correct functionality.",
+      "action_required": "Review and update the supplier AI risk scoring to ensure compliance with business policies.",
+      "module": "Procurement - Purchasing",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Supplier AI Risk Scoring",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "config_area": "Carrier Rate Optimization",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The carrier rate optimization requires review and update to ensure correct functionality.",
+      "action_required": "Review and update the carrier rate optimization to ensure compliance with business policies.",
+      "module": "Shipping",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Carrier Rate Optimization",
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "REST API - Inventory Management",
+      "severity": "High",
+      "change_type": "Enhanced",
+      "strategic_impact": "High",
+      "description": "The REST API for inventory management has been enhanced to support AI demand forecasting and automated replenishment.",
+      "recommended_action": "Update the API calls to include the new fields and parameters for AI demand forecasting and automated replenishment.",
+      "module": "Supply Chain Management - Inventory",
+      "affected_systems": [
+        "OIC",
+        "External Systems"
+      ],
+      "regression_risk": true,
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "integration_name": "OIC - Order Management Integration",
+      "severity": "High",
+      "change_type": "Enhanced",
+      "strategic_impact": "High",
+      "description": "The OIC integration for order management has been enhanced to support automated order promising.",
+      "recommended_action": "Update the OIC flow to include the new fields and parameters for automated order promising.",
+      "module": "Supply Chain Management - Order Management",
+      "affected_systems": [
+        "OIC",
+        "External Systems"
+      ],
+      "regression_risk": true,
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "integration_name": "BI Publisher - Reporting Integration",
+      "severity": "Low",
+      "change_type": "Bug Fix",
+      "strategic_impact": "Low",
+      "description": "The BI Publisher integration for reporting has been updated to fix minor issues.",
+      "recommended_action": "Verify that the BI Publisher integration is working correctly and make any necessary updates.",
+      "module": "BI Publisher - Reporting",
+      "affected_systems": [
+        "BI Publisher",
+        "External Systems"
+      ],
+      "regression_risk": false,
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Inventory Management - 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "The introduction of AI demand forecasting and automated replenishment requires thorough testing of inventory management.",
+      "test_scope": "Test the 3-way match validation for inventory management with the new AI demand forecasting and automated replenishment features.",
+      "test_scenarios": [
+        "Create an inventory transaction with a 3-way match validation",
+        "Verify that the AI demand forecasting and automated replenishment features are working correctly"
+      ],
+      "estimated_cycles": 2,
+      "module": "Supply Chain Management - Inventory",
+      "linked_finding": "Supply Chain Management - Inventory",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Order Management - Automated Order Promising",
+      "priority": "P1",
+      "rationale": "The introduction of automated order promising requires thorough testing of order management.",
+      "test_scope": "Test the automated order promising feature for order management with the new AI demand forecasting and automated replenishment features.",
+      "test_scenarios": [
+        "Create an order with automated order promising",
+        "Verify that the automated order promising feature is working correctly"
+      ],
+      "estimated_cycles": 2,
+      "module": "Supply Chain Management - Order Management",
+      "linked_finding": "Supply Chain Management - Order Management",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Supplier Management - AI Risk Scoring",
+      "priority": "P2",
+      "rationale": "The introduction of supplier AI risk scoring requires moderate testing of supplier management.",
+      "test_scope": "Test the supplier AI risk scoring feature for supplier management with the new AI demand forecasting and automated replenishment features.",
+      "test_scenarios": [
+        "Create a supplier with AI risk scoring",
+        "Verify that the supplier AI risk scoring feature is working correctly"
+      ],
+      "estimated_cycles": 1,
+      "module": "Procurement - Purchasing",
+      "linked_finding": "Procurement - Purchasing",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Supply Chain Management - Inventory > End-to-End Transaction Flow",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The release introduces AI demand forecasting with seasonal patterns and automated replenishment, simplifying inventory management and improving forecast accuracy.",
+      "test_scope": "Verify End-to-End Transaction Flow in Supply Chain Management - Inventory after  upgrade. Test all scenarios identified in: The release introduces AI demand forecasting with seasonal patterns and automated replenishment, simplifying inventory management and improving forecast accuracy.. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify AI Demand Forecasting in Supply Chain Management - Inventory \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Automated Replenishment in Supply Chain Management - Inventory \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Inventory Optimization \u2014 validate all existing configurations still function correctly",
+        "Test End-to-End Transaction Flow with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Supply Chain Management - Inventory",
+      "linked_finding": "Supply Chain Management - Inventory",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Supply Chain Management - Inventory > Integration Points Validation",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The release introduces AI demand forecasting with seasonal patterns and automated replenishment, simplifying inventory management and improving forecast accuracy.",
+      "test_scope": "Verify Integration Points Validation in Supply Chain Management - Inventory after  upgrade. Test all scenarios identified in: The release introduces AI demand forecasting with seasonal patterns and automated replenishment, simplifying inventory management and improving forecast accuracy.. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify AI Demand Forecasting in Supply Chain Management - Inventory \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Automated Replenishment in Supply Chain Management - Inventory \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Inventory Optimization \u2014 validate all existing configurations still function correctly",
+        "Test Integration Points Validation with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Supply Chain Management - Inventory",
+      "linked_finding": "Supply Chain Management - Inventory",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Financials - General Ledger > Payments",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The release includes enhancements to budgeting and forecasting capabilities, allowing for more detailed and accurate financial planning.",
+      "test_scope": "Verify Payments in Financials - General Ledger after  upgrade. Test all scenarios identified in: The release includes enhancements to budgeting and forecasting capabilities, allowing for more detailed and accurate financial planning.. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Enhanced Budgeting in Financials - General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Enhanced Forecasting in Financials - General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Budgeting \u2014 validate all existing configurations still function correctly",
+        "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Financials - General Ledger",
+      "linked_finding": "Financials - General Ledger",
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Review Inventory Optimization Rules",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update the inventory optimization rules to ensure they are set correctly for your organization.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-002"
+      ],
+      "linked_finding": "Supply Chain Management - Inventory",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Update Approval Management Engine Rules",
+      "priority": "Short-Term",
+      "category": "Configuration",
+      "description": "Review and update the approval management engine rules to ensure compliance with business policies.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ],
+      "linked_finding": "Supply Chain Management - Order Management",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Verify BI Publisher Integration",
+      "priority": "Long-Term",
+      "category": "Integration",
+      "description": "Verify that the BI Publisher integration is working correctly and make any necessary updates.",
+      "owner_role": "Oracle Technical Architect",
+      "effort": "Low",
+      "due_before_go_live": false,
+      "dependencies": [],
+      "linked_finding": "BI Publisher - Reporting",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Address High Impact: Supply Chain Management - Inventory",
+      "priority": "Immediate",
+      "category": "Testing",
+      "description": "High-severity finding in Supply Chain Management - Inventory: The release introduces AI demand forecasting with seasonal patterns and automated replenishment, simplifying inventory management and improving forecast accuracy.\n\nRequired changes:\n\u2022 AI Demand Forecasting\n\u2022 Automated Replenishment",
+      "owner_role": "Oracle SCM Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Supply Chain Management - Inventory",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Address High Impact: Financials - General Ledger",
+      "priority": "Immediate",
+      "category": "Testing",
+      "description": "High-severity finding in Financials - General Ledger: The release includes enhancements to budgeting and forecasting capabilities, allowing for more detailed and accurate financial planning.\n\nRequired changes:\n\u2022 Enhanced Budgeting\n\u2022 Enhanced Forecasting",
+      "owner_role": "Oracle Financials Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Financials - General Ledger",
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant enhancements to the Supply Chain Management (SCM) pillar, including AI demand forecasting and automated order promising. The overall risk of this release is High, with a focus on regression testing and validation of the new features. The top 3 risk areas are inventory management, order management, and supplier management. Critical actions include reviewing and updating the inventory optimization rules, approval management engine rules, and verifying the BI Publisher integration. The estimated testing effort is Medium to High, with a recommended go-live date of [insert date]."
+}

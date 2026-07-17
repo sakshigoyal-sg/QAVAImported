@@ -1,0 +1,616 @@
+{
+  "kb_id": "3267e67e-32cb-495d-9eeb-ecca8e32d638",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:14:57.109876+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:14:57.109915+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Record to Report",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Record to Report \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Record to Report \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "budgets",
+    "capture",
+    "control",
+    "financial",
+    "l3_gap_closure",
+    "manage",
+    "record to report",
+    "transactions"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 6,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 6,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Record to Report \u2014 Coverage Gap Closure",
+    "module": "Record to Report",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Financial Control > Manage Budgets > Enter Budgets"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Financial Control > Manage Budgets > Monitor Budgets"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Financial Control > Manage Budgets > Close Budgets"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Financial Control > Manage Budgets > Manage Funds Reservations"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Financial Control > Capture Transactions > Define Allocations and Periodic Entries"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Financial Control > Capture Transactions > Manage Subledgers"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Financial Control > Capture Transactions > Record and Edit Standard Journal Entries"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Financial Control > Capture Transactions > Record Allocations and Periodic Entries"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Financial Control > Capture Transactions > Manage Intercompany Transactions"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Financial Control > Capture Transactions > Approve Journals"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Enter New Budget in Manage Budgets",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Financial Analyst role with Manage Budgets privilege",
+        "User is logged out of Oracle Fusion Cloud",
+        "Fiscal Year 2025 is open for budgeting",
+        "Test Budget data prepared: Budget Name = \"Q3 Marketing Budget\", Org = \"North America\", Amount = 250000"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Enter Budgets",
+          "navigation_path": "Navigator > Financials > Budgets > Manage Budgets > Enter Budgets",
+          "ui_element": "Navigator Menu, Manage Budgets tile, Enter Budgets link",
+          "test_data": "",
+          "expected_result": "Enter Budgets page is displayed with a list of existing budgets"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the New button to create a budget entry",
+          "navigation_path": "Navigator > Financials > Budgets > Manage Budgets > Enter Budgets",
+          "ui_element": "New button (plus icon)",
+          "test_data": "",
+          "expected_result": "A blank Create Budget form appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required budget details",
+          "navigation_path": "Navigator > Financials > Budgets > Manage Budgets > Enter Budgets > Create Budget",
+          "ui_element": "Budget Name field, Fiscal Year drop\u2011down, Organization field, Budget Type drop\u2011down, Amount field",
+          "test_data": "Budget Name: Q3 Marketing Budget; Fiscal Year: 2025; Organization: North America; Budget Type: Operational; Amount: 250000",
+          "expected_result": "All entered values are accepted; no validation errors are shown"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new budget",
+          "navigation_path": "Navigator > Financials > Budgets > Manage Budgets > Enter Budgets > Create Budget",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Budget is persisted and a confirmation message 'Budget successfully created' appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the newly entered budget appears in the budget list",
+          "navigation_path": "Navigator > Financials > Budgets > Manage Budgets > Enter Budgets",
+          "ui_element": "Search box, Budget list grid",
+          "test_data": "Search for 'Q3 Marketing Budget'",
+          "expected_result": "The newly created budget row is displayed with correct details (Name, Fiscal Year, Org, Amount)"
+        },
+        {
+          "step_no": 7,
+          "action": "Log out of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User icon (top right), Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and sees the login page"
+        }
+      ],
+      "expected_final_outcome": "The budget is successfully entered, saved, and visible in the Manage Budgets list without errors",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Financial Control > Manage Budgets > Enter Budgets",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Budgets > Enter Budgets"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Monitor Existing Budget - Verify Budget Details",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the 'Budget Analyst' role in Oracle Fusion Cloud",
+        "A budget named 'FY2025 Marketing Budget' with fiscal year 2025 exists and is in Approved status",
+        "User is logged out of the application"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: budget_user, Password: P@ssw0rd",
+          "expected_result": "User is authenticated and the Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Monitor Budgets page",
+          "navigation_path": "Navigator > Financial Management > Budgets > Monitor Budgets",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Monitor Budgets' page opens with default filter settings"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific budget",
+          "navigation_path": "Monitor Budgets > Search Section",
+          "ui_element": "Budget Name field, Fiscal Year dropdown, Search button",
+          "test_data": "Budget Name: FY2025 Marketing Budget, Fiscal Year: 2025",
+          "expected_result": "The results grid displays the budget record matching the search criteria"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify budget summary information in the results grid",
+          "navigation_path": "Monitor Budgets > Results Grid",
+          "ui_element": "Result row columns (Status, Total Amount, Remaining Amount)",
+          "test_data": "",
+          "expected_result": "The row shows Status = 'Approved', Total Amount = $500,000, Remaining Amount = $200,000"
+        },
+        {
+          "step_no": 5,
+          "action": "Open the budget details",
+          "navigation_path": "Monitor Budgets > Results Grid > Select Budget",
+          "ui_element": "Budget Name hyperlink",
+          "test_data": "",
+          "expected_result": "The 'Budget Details' page opens displaying line\u2011item information"
+        },
+        {
+          "step_no": 6,
+          "action": "Validate budget details on the Summary tab",
+          "navigation_path": "Budget Details > Summary Tab",
+          "ui_element": "Budget Summary fields (Budget Name, Fiscal Year, Total Approved Amount, Remaining Amount, Variance)",
+          "test_data": "",
+          "expected_result": "Summary shows Budget Name = 'FY2025 Marketing Budget', Fiscal Year = 2025, Total Approved Amount = $500,000, Remaining Amount = $200,000, Variance = $0"
+        },
+        {
+          "step_no": 7,
+          "action": "Refresh the budget details page",
+          "navigation_path": "Budget Details > Refresh Button",
+          "ui_element": "Refresh icon (circular arrow)",
+          "test_data": "",
+          "expected_result": "Page reloads and all displayed data remains consistent with the previously verified values"
+        },
+        {
+          "step_no": 8,
+          "action": "Sign out of the application",
+          "navigation_path": "Oracle Fusion Cloud Home > User Menu > Sign Out",
+          "ui_element": "User icon, Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and the login page is displayed"
+        }
+      ],
+      "expected_final_outcome": "The specified budget is successfully located, its details match the expected values, and the monitor functionality operates correctly",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Financial Control > Manage Budgets > Monitor Budgets",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Budgets > Monitor Budgets"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Close an Open Budget Successfully",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Budget Owner' role with permission to close budgets",
+        "An open budget named 'FY2025 Budget' exists in the system",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid username and password, then click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: budget_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select Manage Budgets",
+          "navigation_path": "Navigator > Planning > Budgets > Manage Budgets",
+          "ui_element": "Navigator menu, Manage Budgets link",
+          "test_data": "",
+          "expected_result": "Manage Budgets page is displayed with a list of budgets"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter 'FY2025 Budget' in the Search field and click Search",
+          "navigation_path": "Navigator > Planning > Budgets > Manage Budgets",
+          "ui_element": "Search field, Search button",
+          "test_data": "Search Keyword: FY2025 Budget",
+          "expected_result": "The budget 'FY2025 Budget' appears in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the budget name to open its details page",
+          "navigation_path": "Navigator > Planning > Budgets > Manage Budgets",
+          "ui_element": "Budget name hyperlink",
+          "test_data": "",
+          "expected_result": "Budget Details page for 'FY2025 Budget' is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "From the Actions dropdown, select 'Close Budget'",
+          "navigation_path": "Budget Details > Actions",
+          "ui_element": "Actions menu, Close Budget option",
+          "test_data": "",
+          "expected_result": "Close Budget dialog box opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter a closure reason and click OK",
+          "navigation_path": "Close Budget Dialog",
+          "ui_element": "Reason text area, OK button",
+          "test_data": "Reason: Fiscal year ended",
+          "expected_result": "System processes the closure and shows a success toast message 'Budget closed successfully'"
+        },
+        {
+          "step_no": 7,
+          "action": "Return to the Manage Budgets list and verify the budget status is 'Closed'",
+          "navigation_path": "Navigator > Planning > Budgets > Manage Budgets",
+          "ui_element": "Status column for the budget row",
+          "test_data": "",
+          "expected_result": "The status of 'FY2025 Budget' is displayed as Closed"
+        },
+        {
+          "step_no": 8,
+          "action": "Click the user icon and select Logout",
+          "navigation_path": "Home Page > User Icon",
+          "ui_element": "User icon, Logout link",
+          "test_data": "",
+          "expected_result": "User is logged out and the login page is displayed"
+        }
+      ],
+      "expected_final_outcome": "The selected open budget 'FY2025 Budget' is successfully closed, its status updates to Closed, and no error messages are shown",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Financial Control > Manage Budgets > Close Budgets",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Budgets > Close Budgets"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Verify Funds Reservation",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Financial Analyst role with access to Financial Control > Manage Budgets",
+        "A budget has been created and is active for the fiscal year",
+        "Sufficient unallocated funds are available in the budget",
+        "Test data: Budget = FY2026-01, Reservation Amount = 10,000 USD, Reservation Reason = \"Project Alpha\""
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field",
+          "test_data": "financial.analyst@company.com",
+          "expected_result": "Login page accepts credentials and redirects to Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Funds Reservations",
+          "navigation_path": "Navigator > Financial Control > Manage Budgets > Manage Funds Reservations",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "Funds Reservations landing page is displayed with list of existing reservations"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new reservation",
+          "navigation_path": "Navigator > Financial Control > Manage Budgets > Manage Funds Reservations",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create Funds Reservation dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter reservation details",
+          "navigation_path": "Create Funds Reservation Dialog",
+          "ui_element": "Reservation Details form",
+          "test_data": "Budget: FY2026-01\nReservation Amount: 10000\nReservation Reason: Project Alpha\nReservation Start Date: 2026-07-01\nReservation End Date: 2026-12-31",
+          "expected_result": "All mandatory fields accept the data and no validation errors appear"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the reservation",
+          "navigation_path": "Create Funds Reservation Dialog",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Reservation is saved, dialog closes, and the new reservation appears in the list with status 'Pending Approval'"
+        },
+        {
+          "step_no": 6,
+          "action": "Approve the reservation",
+          "navigation_path": "Navigator > Financial Control > Manage Budgets > Manage Funds Reservations",
+          "ui_element": "Select reservation row > Approve action",
+          "test_data": "",
+          "expected_result": "Reservation status changes to 'Approved' and the reserved amount is deducted from the budget's unallocated balance"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify reservation details",
+          "navigation_path": "Navigator > Financial Control > Manage Budgets > Manage Funds Reservations",
+          "ui_element": "Reservation detail view",
+          "test_data": "",
+          "expected_result": "Reservation details match the entered data and the reserved amount (10,000 USD) is reflected correctly"
+        }
+      ],
+      "expected_final_outcome": "A new funds reservation is created, approved, and correctly reflected in the budget, confirming that the Manage Funds Reservations process works as expected",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Financial Control > Manage Budgets > Manage Funds Reservations",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Budgets > Manage Funds Reservations"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Allocation and Periodic Entry for Sales Revenue",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Accounting Manager role and login credentials",
+        "Ledger and Chart of Accounts are already defined and active",
+        "No existing allocation with the same name",
+        "Period is open for posting"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: acct_mgr_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Define Allocations screen",
+          "navigation_path": "Navigator > Financial Close > Financial Control > Capture Transactions > Define Allocations and Periodic Entries > Allocation Definitions",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Allocation Definitions page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new allocation",
+          "navigation_path": "Navigator > Financial Close > Financial Control > Capture Transactions > Define Allocations and Periodic Entries > Allocation Definitions",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "New Allocation creation dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter allocation header details",
+          "navigation_path": "Navigator > Financial Close > Financial Control > Capture Transactions > Define Allocations and Periodic Entries > Allocation Definitions > Create Allocation",
+          "ui_element": "Allocation Name field, Allocation Type dropdown, Effective Date field, Currency field",
+          "test_data": "Allocation Name: SalesRevenueAlloc2024, Allocation Type: Periodic, Effective Date: 2024-01-01, Currency: USD",
+          "expected_result": "Header fields accept the provided values without error"
+        },
+        {
+          "step_no": 5,
+          "action": "Add allocation lines",
+          "navigation_path": "Create Allocation > Allocation Lines section",
+          "ui_element": "Add Line button, Source Account field, Target Account field, Percentage field",
+          "test_data": [
+            {
+              "Source Account": "4000 Sales Revenue",
+              "Target Account": "5000 Deferred Revenue",
+              "Percentage": "100"
+            }
+          ],
+          "expected_result": "Allocation line appears in the grid with correct values"
+        },
+        {
+          "step_no": 6,
+          "action": "Save the allocation definition",
+          "navigation_path": "Create Allocation page",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Allocation definition is saved and appears in the Allocation Definitions list with status 'Active'"
+        },
+        {
+          "step_no": 7,
+          "action": "Navigate to Periodic Entries screen",
+          "navigation_path": "Navigator > Financial Close > Financial Control > Capture Transactions > Define Allocations and Periodic Entries > Periodic Entries",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Periodic Entries page is displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Create' to define a new periodic entry linked to the allocation",
+          "navigation_path": "Periodic Entries page",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create Periodic Entry dialog opens"
+        },
+        {
+          "step_no": 9,
+          "action": "Enter periodic entry details",
+          "navigation_path": "Create Periodic Entry dialog",
+          "ui_element": "Entry Name field, Allocation dropdown, Frequency dropdown, Start Date field, End Date field",
+          "test_data": "Entry Name: SalesRevPeriod2024, Allocation: SalesRevenueAlloc2024, Frequency: Monthly, Start Date: 2024-01-01, End Date: 2024-12-31",
+          "expected_result": "All fields accept the input and no validation errors appear"
+        },
+        {
+          "step_no": 10,
+          "action": "Save the periodic entry",
+          "navigation_path": "Create Periodic Entry dialog",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Periodic entry is created and listed with status 'Scheduled'"
+        },
+        {
+          "step_no": 11,
+          "action": "Verify that the allocation and periodic entry are correctly linked",
+          "navigation_path": "Navigator > Financial Close > Financial Control > Capture Transactions > Define Allocations and Periodic Entries > Allocation Definitions",
+          "ui_element": "Allocation list, Allocation Details pane",
+          "test_data": "",
+          "expected_result": "Allocation details show the newly created periodic entry under 'Linked Periodic Entries'"
+        }
+      ],
+      "expected_final_outcome": "Allocation and linked periodic entry are successfully created, saved, and visible in their respective listings without errors, ready for the next posting cycle",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Financial Control > Capture Transactions > Define Allocations and Periodic Entries",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Define Allocations and Periodic Entries"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Verify New Subledger in Manage Subledger",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Financial Management - General Ledger Super User role",
+        "Ledger (e.g., US_Corp) is already configured and active",
+        "Subledger Type (e.g., 'Accounts Payable') is defined in the system",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: finance_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Subledger",
+          "navigation_path": "Navigator > General Ledger > Subledger Accounting > Manage Subledger",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Subledger landing page is displayed with list of existing subledgers"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new subledger",
+          "navigation_path": "Navigator > General Ledger > Subledger Accounting > Manage Subledger",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "Create Subledger dialog/form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required subledger details",
+          "navigation_path": "Create Subledger dialog",
+          "ui_element": "Fields: Subledger Type, Ledger, Effective Date, Description",
+          "test_data": "Subledger Type: Accounts Payable; Ledger: US_Corp; Effective Date: 2024-08-01; Description: 'Test Subledger for August 2024'",
+          "expected_result": "All fields accept the data without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new subledger",
+          "navigation_path": "Create Subledger dialog",
+          "ui_element": "\"Save and Close\" button",
+          "test_data": "",
+          "expected_result": "Subledger is created, dialog closes, and the new subledger appears in the list with Status = 'Active'"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created subledger to verify its existence",
+          "navigation_path": "Navigator > General Ledger > Subledger Accounting > Manage Subledger",
+          "ui_element": "Search bar, Result grid",
+          "test_data": "Search criteria: Description = 'Test Subledger for August 2024'",
+          "expected_result": "The subledger record is found and displayed with correct details"
+        },
+        {
+          "step_no": 7,
+          "action": "Select the subledger and validate its configuration",
+          "navigation_path": "Navigator > General Ledger > Subledger Accounting > Manage Subledger",
+          "ui_element": "Result grid row checkbox, \"Validate\" action button",
+          "test_data": "",
+          "expected_result": "Validation runs successfully and a confirmation message 'Subledger validation completed successfully' appears"
+        }
+      ],
+      "expected_final_outcome": "A new subledger is created, appears in the Manage Subledger list with Status 'Active', and passes validation without errors",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Financial Control > Capture Transactions > Manage Subledgers",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Manage Subledgers"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

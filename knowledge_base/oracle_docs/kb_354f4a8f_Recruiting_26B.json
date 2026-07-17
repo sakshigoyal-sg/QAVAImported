@@ -1,0 +1,34 @@
+{
+  "kb_id": "354f4a8f-a786-4686-89ab-46e2819c9816",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:44:23.983260+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:44:23.983260+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faush",
+    "guide_title": "Using Recruiting",
+    "chapter_title": "Create a Job Requisition Based on a Position",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/create-a-job-requisition-based-on-a-position.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faush",
+    "hcm",
+    "oracle_docs",
+    "recruiting"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Using Recruiting. Chapter: Create a Job Requisition Based on a Position. Sections: . You can create a job requisition by selecting a position to base it upon. When you create a job requisition based on a position, the template from the job is used if no template is available on the position. On the Job Requisitions page, click Add . In the Requisition Type field, select Standard . In the Use field, select Position . Select a business unit. The Business Unit field is required when you create a job requisition based on a position. Select a position available within your organization. The option Show Only Approved Positions is selected by default. This means that only positions with the Approved hiring status are available for selection. If you clear this option, the list of positions will include active positions with all hiring status values. If you select a position whose hiring status isn't Approved, a warning message is displayed so that you can decide whether to continue the process or to select another position. Note: Your administrator may have disabled this option. Click Continue . Complete fields as for a standard job requisition. Click Submit . Results: The following position field values are added to the job requisition and you can modify them. Number of Openings / Unlimited Openings: The Number of Openings is defaulted to the available headcount of the position. This is calculated by taking the headcount of the position from which we remove the number of incumbents on that position (at the time of the requisition creation). If ever this calculation gives a negative value or 0, the number of openings is defaulted to a value of 1. Regular or Temporary Full Time or Part Time Business Unit Department Primary Work Location Job Grade Requisition Title Note: The Business Unit, Department, Legal Employer, and Primary Work Location are defaulted from the work assignment of the Hiring Manager only if no such value was defaulted from the requisition template, position, job, or the requisition template associated to the position or job. The values are coming from the position. If no value was set on the position for one of these fields, the values coming from the work assignment of the Hiring Manager are used. If the position you selected has a job requisition template associated to it, you can modify recruiting-specific fields such as Recruiter, Hiring Manager, and Candidate Selection Process that are prepopulated by the template. Information from the job associated to the position is also added to the requisition. You can modify these values in the job requisition. Job Family Job Function Management Level If a profile is associated to the position, the following field values are defaulted to the requisition. If no profile is associated to the position, these field values are defaulted from the profile associated to the job that's associated to the position (if there is one). All fields from the Work Requirements section Internal Description External Description Short Description: The short description is defaulted from the Profil",
+  "chapter_title": "Create a Job Requisition Based on a Position",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/create-a-job-requisition-based-on-a-position.html",
+  "guide_title": "Using Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

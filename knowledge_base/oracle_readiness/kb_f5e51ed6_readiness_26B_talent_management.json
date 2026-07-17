@@ -1,0 +1,256 @@
+{
+  "kb_id": "f5e51ed6",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:42:59.436982+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Talent Management",
+    "area": "hcm",
+    "feature_count": 40,
+    "module_count": 9
+  },
+  "summary": "Talent Management 26B What's New: 40 features across 9 modules. 35 require opt-in/setup.",
+  "keywords": [
+    "Talent Management",
+    "HCM",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "Check-Ins",
+    "Feedback",
+    "Goal Management",
+    "Performance Management",
+    "Profile Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Check-Ins",
+      "module": "Check-Ins",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Check-Ins.",
+      "affected_features": [
+        "Check-Ins Conversation Summary",
+        "Enable Redwood Setup Profile for FSM Setup Tasks in Check-In Template",
+        "Enhancements to Redwood Check-Ins"
+      ],
+      "key_changes": [
+        "Check-Ins Conversation Summary",
+        "Enable Redwood Setup Profile for FSM Setup Tasks in Check-In Template",
+        "Enhancements to Redwood Check-Ins"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Feedback",
+      "module": "Feedback",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Feedback.",
+      "affected_features": [
+        "Redwood: Display of FSM Feedback Visibility Setup Task in Redwood when Enabled",
+        "Redwood: Hide Selected Participants Email When Requesting Feedback",
+        "Redwood: New Request Feedback Notifications"
+      ],
+      "key_changes": [
+        "Redwood: Display of FSM Feedback Visibility Setup Task in Redwood when Enabled",
+        "Redwood: Hide Selected Participants Email When Requesting Feedback",
+        "Redwood: New Request Feedback Notifications"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Goal Management",
+      "module": "Goal Management",
+      "severity": "Low",
+      "severity_justification": "13 features, 12 require opt-in.",
+      "impact_description": "13 new features in Goal Management.",
+      "affected_features": [
+        "Employee Goal Assistant Agent: Trigger Approvals for New or Updated Goals",
+        "Redwood Redesigned Goals Configuration Pages in Setup and Maintenance Work Area",
+        "Redwood Redesigned Schedules Processes for Goals Pages",
+        "Redwood: Additional Extract Attributes for Goal Plans and Goal Tasks",
+        "Redwood: Control Goal Actions Based on Role",
+        "Redwood: Enable Negative Values for Goal Measurements",
+        "Redwood: Enable Role-Based Mass Actions for Performance Goals from Goals Center",
+        "Redwood: Hide Employee's Shared and Organization Goals From Managers and HR Specialists",
+        "Redwood: Hide Shared Goals and Organization Goals Already Added to Worker\u00e2\u0080\u0099s Goal Plan or Development Plan",
+        "Redwood: New Visual Builder Studio Page Properties"
+      ],
+      "key_changes": [
+        "Employee Goal Assistant Agent: Trigger Approvals for New or Updated Goals",
+        "Redwood Redesigned Goals Configuration Pages in Setup and Maintenance Work Area",
+        "Redwood Redesigned Schedules Processes for Goals Pages",
+        "Redwood: Additional Extract Attributes for Goal Plans and Goal Tasks",
+        "Redwood: Control Goal Actions Based on Role",
+        "Redwood: Enable Negative Values for Goal Measurements",
+        "Redwood: Enable Role-Based Mass Actions for Performance Goals from Goals Center",
+        "Redwood: Hide Employee's Shared and Organization Goals From Managers and HR Specialists",
+        "Redwood: Hide Shared Goals and Organization Goals Already Added to Worker\u00e2\u0080\u0099s Goal Plan or Development Plan",
+        "Redwood: New Visual Builder Studio Page Properties",
+        "Redwood: Nudge Reminder to Enter Goals Before Goal-Setting End Date",
+        "Redwood: Read-Only Goals Administrative Tasks",
+        "HDL Support for Measurements and Tasks"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 12
+    },
+    {
+      "module_name": "Performance Management",
+      "module": "Performance Management",
+      "severity": "Low",
+      "severity_justification": "9 features, 8 require opt-in.",
+      "impact_description": "9 new features in Performance Management.",
+      "affected_features": [
+        "Enhancements In All-in-One Evaluations",
+        "Redwood: Additional Enhancements in Performance Documents",
+        "Redwood: Display AI-Generated Feedback And Check-In Summaries in Performance Documents",
+        "Redwood: FSM Performance Management Setup Tasks Displayed in Redwood if Enabled",
+        "Redwood: Multi-Select Records on Performance HR Admin Pages",
+        "Redwood: New Notifications for Mass Performance Document Creations",
+        "Redwood: New VB Studio Page Properties to Control Filter Defaults on Manager Evaluate Performance Page",
+        "Redwood: New VB Studio Page Properties to Control Information on the Performance Document Page",
+        "Redwood: Performance Document Generative AI Enhancements"
+      ],
+      "key_changes": [
+        "Enhancements In All-in-One Evaluations",
+        "Redwood: Additional Enhancements in Performance Documents",
+        "Redwood: Display AI-Generated Feedback And Check-In Summaries in Performance Documents",
+        "Redwood: FSM Performance Management Setup Tasks Displayed in Redwood if Enabled",
+        "Redwood: Multi-Select Records on Performance HR Admin Pages",
+        "Redwood: New Notifications for Mass Performance Document Creations",
+        "Redwood: New VB Studio Page Properties to Control Filter Defaults on Manager Evaluate Performance Page",
+        "Redwood: New VB Studio Page Properties to Control Information on the Performance Document Page",
+        "Redwood: Performance Document Generative AI Enhancements"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 8
+    },
+    {
+      "module_name": "Profile Management",
+      "module": "Profile Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Profile Management.",
+      "affected_features": [
+        "Support Role Context in Profiles for Use in Business Rules"
+      ],
+      "key_changes": [
+        "Support Role Context in Profiles for Use in Business Rules"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Succession Management",
+      "module": "Succession Management",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Succession Management.",
+      "affected_features": [
+        "Redwood Redesigned Talent Pool Security Profiles Page in Setup and Maintenance Work Area",
+        "Redwood: Succession Planning Advisor Agent Updates",
+        "Redwood: Team Succession Planning Dashboard"
+      ],
+      "key_changes": [
+        "Redwood Redesigned Talent Pool Security Profiles Page in Setup and Maintenance Work Area",
+        "Redwood: Succession Planning Advisor Agent Updates",
+        "Redwood: Team Succession Planning Dashboard"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Talent Review",
+      "module": "Talent Review",
+      "severity": "Low",
+      "severity_justification": "6 features, 6 require opt-in.",
+      "impact_description": "6 new features in Talent Review.",
+      "affected_features": [
+        "Redwood: Configure Ratings as Read-Only and Required in Talent Review",
+        "Redwood: Enhancements on the Redwood Redesigned Talent Review Meeting Dashboard",
+        "Redwood: Populate Talent Review Participants Automatically Based on Review Population",
+        "Redwood: Redesigned Talent Review Configuration Pages in Setup and Maintenance Work Area",
+        "Redwood: Search Candidates in an Associated Succession Plan and Members in an Associated Talent Pool of a Talent Review Meeting",
+        "Redwood: View Succession Organization Chart on Talent Review Dashboard"
+      ],
+      "key_changes": [
+        "Redwood: Configure Ratings as Read-Only and Required in Talent Review",
+        "Redwood: Enhancements on the Redwood Redesigned Talent Review Meeting Dashboard",
+        "Redwood: Populate Talent Review Participants Automatically Based on Review Population",
+        "Redwood: Redesigned Talent Review Configuration Pages in Setup and Maintenance Work Area",
+        "Redwood: Search Candidates in an Associated Succession Plan and Members in an Associated Talent Pool of a Talent Review Meeting",
+        "Redwood: View Succession Organization Chart on Talent Review Dashboard"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Touchpoints",
+      "module": "Touchpoints",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Touchpoints.",
+      "affected_features": [
+        "Manager Edge Agent"
+      ],
+      "key_changes": [
+        "Manager Edge Agent"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Transactional Business Intelligence for Talent Management",
+      "module": "Transactional Business Intelligence for Talent Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Transactional Business Intelligence for Talent Management.",
+      "affected_features": [
+        "New Attributes for Learning Outcomes and Provider Information in Learning Records Subject Area"
+      ],
+      "key_changes": [
+        "New Attributes for Learning Outcomes and Provider Information in Learning Records Subject Area"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Check-Ins",
+    "Feedback",
+    "Goal Management",
+    "Performance Management",
+    "Profile Management",
+    "Succession Management",
+    "Talent Review",
+    "Touchpoints",
+    "Transactional Business Intelligence for Talent Management"
+  ],
+  "recommended_actions": [
+    "Review Check-Ins changes and run regression tests.",
+    "Review Feedback changes and run regression tests.",
+    "Review Goal Management changes and run regression tests.",
+    "Review Performance Management changes and run regression tests.",
+    "Review Profile Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Talent Management 26B delivers 40 new features and enhancements across 9 functional areas. AI-driven features: 6. Features requiring opt-in or setup: 35.",
+  "ai_capabilities": [
+    "Redwood: Hide Selected Participants Email When Requesting Feedback",
+    "Redwood Redesigned Goals Configuration Pages in Setup and Maintenance Work Area",
+    "Redwood: Display AI-Generated Feedback And Check-In Summaries in Performance Documents",
+    "Redwood: Performance Document Generative AI Enhancements",
+    "Redwood Redesigned Talent Pool Security Profiles Page in Setup and Maintenance Work Area",
+    "Redwood: Redesigned Talent Review Configuration Pages in Setup and Maintenance Work Area"
+  ]
+}

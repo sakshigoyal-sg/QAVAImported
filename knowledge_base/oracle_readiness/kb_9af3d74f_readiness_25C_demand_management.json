@@ -1,0 +1,178 @@
+{
+  "kb_id": "9af3d74f",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:46:30.369017+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Demand Management",
+    "area": "scm",
+    "feature_count": 42,
+    "module_count": 4
+  },
+  "summary": "Demand Management 25C What's New: 42 features across 4 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Demand Management",
+    "SCM",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Demand Management",
+    "Replenishment Planning",
+    "Supply Chain Orchestration"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Demand Management",
+      "module": "Demand Management",
+      "severity": "Low",
+      "severity_justification": "20 features, 0 require opt-in.",
+      "impact_description": "20 new features in Demand Management.",
+      "affected_features": [
+        "AI Agent: Supply Chain Planning Process Advisor",
+        "Improve the Performance of Plans Containing a Large Number of Measures",
+        "Incrementally Update Historical Data Collected at Aggregate Levels for New Plan Members",
+        "Redwood: Create Demand and Supply Plans and Edit Demand and Supply Plan Options using a New User Experience",
+        "View the Usage Factor for Options in CTO Models",
+        "Minimize the Impact on the Plan Runtime After Measures Are Removed",
+        "Redwood: Analyze Planning Data Quality Issues",
+        "Redwood: Calculate Measure-Based Exceptions Using a New User Experience",
+        "Redwood: Create Demand Plans and Edit Demand Plan Options using a New User Experience",
+        "Redwood: Export Data in the Table Format Using a New User Experience"
+      ],
+      "key_changes": [
+        "AI Agent: Supply Chain Planning Process Advisor",
+        "Improve the Performance of Plans Containing a Large Number of Measures",
+        "Incrementally Update Historical Data Collected at Aggregate Levels for New Plan Members",
+        "Redwood: Create Demand and Supply Plans and Edit Demand and Supply Plan Options using a New User Experience",
+        "View the Usage Factor for Options in CTO Models",
+        "Minimize the Impact on the Plan Runtime After Measures Are Removed",
+        "Redwood: Analyze Planning Data Quality Issues",
+        "Redwood: Calculate Measure-Based Exceptions Using a New User Experience",
+        "Redwood: Create Demand Plans and Edit Demand Plan Options using a New User Experience",
+        "Redwood: Export Data in the Table Format Using a New User Experience",
+        "Redwood: Improve the Performance of Filters on Tables and Graphs",
+        "Redwood: Manage Items Using a New User Experience",
+        "Redwood: Open a Plan from the Plans Page Using a New User Experience",
+        "Redwood: Publish a Plan Using a New User Experience",
+        "Redwood: Resolve Planning Exceptions More Efficiently Using a New User Experience",
+        "Redwood: Review Plan Messages Using a New User Experience",
+        "Redwood: Search for Planning Data More Efficiently with a Streamlined Experience",
+        "Redwood: Use a Guided Journey Uptake in a Plan",
+        "Redwood: View More Data in the Supply Chain Planning Work Area",
+        "Simplify the Use of Hyperparameter Tuning for Improved Forecast Accuracy Through Additional Feedback and Control"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Replenishment Planning",
+      "module": "Replenishment Planning",
+      "severity": "Low",
+      "severity_justification": "16 features, 0 require opt-in.",
+      "impact_description": "16 new features in Replenishment Planning.",
+      "affected_features": [
+        "AI Agent: Supply Chain Planning Process Advisor",
+        "Redwood: Analyze Planning Data Quality Issues",
+        "Redwood: Calculate Measure-Based Exceptions Using a New User Experience",
+        "Redwood: Create Replenishment Plans and Edit Replenishment Plan Options Using a New User Experience",
+        "Redwood: Export Data in the Table Format Using a New User Experience",
+        "Redwood: Improve the Performance of Filters on Tables and Graphs",
+        "Redwood: Manage Rebalancing Recommendations Using a New User Experience",
+        "Redwood: Manage Supplies and Demands in Replenishment Planning Using a New User Experience",
+        "Redwood: Open a Plan from the Plans Page Using a New User Experience",
+        "Redwood: Publish a Plan Using a New User Experience"
+      ],
+      "key_changes": [
+        "AI Agent: Supply Chain Planning Process Advisor",
+        "Redwood: Analyze Planning Data Quality Issues",
+        "Redwood: Calculate Measure-Based Exceptions Using a New User Experience",
+        "Redwood: Create Replenishment Plans and Edit Replenishment Plan Options Using a New User Experience",
+        "Redwood: Export Data in the Table Format Using a New User Experience",
+        "Redwood: Improve the Performance of Filters on Tables and Graphs",
+        "Redwood: Manage Rebalancing Recommendations Using a New User Experience",
+        "Redwood: Manage Supplies and Demands in Replenishment Planning Using a New User Experience",
+        "Redwood: Open a Plan from the Plans Page Using a New User Experience",
+        "Redwood: Publish a Plan Using a New User Experience",
+        "Redwood: Resolve Planning Exceptions More Efficiently Using a New User Experience",
+        "Redwood: Review Plan Messages Using a New User Experience",
+        "Redwood: Search for Planning Data More Efficiently with a Streamlined Experience",
+        "Redwood: Set the Replan Scope Using a New User Experience",
+        "Redwood: Use a Guided Journey Uptake in a Plan",
+        "Redwood: View More Data in the Supply Chain Planning Work Area"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "5 features, 0 require opt-in.",
+      "impact_description": "5 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Notify Users About Supply Disruptions",
+        "Redwood: Include Item Details from Product Information Management When You Search",
+        "Use Direct Integrations Between Supply Chain Orchestration and Procurement",
+        "Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning",
+        "Redwood: Use Supply Chain Orchestration's Redesigned Landing Page"
+      ],
+      "key_changes": [
+        "Notify Users About Supply Disruptions",
+        "Redwood: Include Item Details from Product Information Management When You Search",
+        "Use Direct Integrations Between Supply Chain Orchestration and Procurement",
+        "Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning",
+        "Redwood: Use Supply Chain Orchestration's Redesigned Landing Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Demand Management",
+    "Replenishment Planning",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Demand Management changes and run regression tests.",
+    "Review Replenishment Planning changes and run regression tests.",
+    "Review Supply Chain Orchestration changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Demand Management 25C delivers 42 new features and enhancements across 4 functional areas. AI-driven features: 9. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": [
+    "AI Agent: Supply Chain Planning Process Advisor",
+    "Improve the Performance of Plans Containing a Large Number of Measures",
+    "Redwood: View More Data in the Supply Chain Planning Work Area",
+    "AI Agent: Supply Chain Planning Process Advisor",
+    "Redwood: View More Data in the Supply Chain Planning Work Area",
+    "Redwood: Include Item Details from Product Information Management When You Search",
+    "Use Direct Integrations Between Supply Chain Orchestration and Procurement",
+    "Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning",
+    "Redwood: Use Supply Chain Orchestration's Redesigned Landing Page"
+  ]
+}

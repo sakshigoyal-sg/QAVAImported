@@ -1,0 +1,238 @@
+{
+  "kb_id": "93a50223",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:42:03.087311+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Talent Management",
+    "area": "hcm",
+    "feature_count": 35,
+    "module_count": 8
+  },
+  "summary": "Talent Management 26C What's New: 35 features across 8 modules. 31 require opt-in/setup.",
+  "keywords": [
+    "Talent Management",
+    "HCM",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Goal Management",
+    "Performance Management",
+    "Profile Management",
+    "Succession Management",
+    "Talent Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Goal Management",
+      "module": "Goal Management",
+      "severity": "Low",
+      "severity_justification": "9 features, 8 require opt-in.",
+      "impact_description": "9 new features in Goal Management.",
+      "affected_features": [
+        "Conversion of Generative AI Prompts and Supervisor Agents to Goal Management Workflow Agents",
+        "Redwood: Configurable Library Goal List of Values",
+        "Redwood: Enable HR Administrators to Publish Organization Goals on Behalf of Executive Leaders",
+        "Redwood: Enable Mass Actions for Development Goals from Goals Center",
+        "Redwood: Notification for Worker Deleting Own Goal",
+        "Redwood: Notify Employees When HR Specialists Mass Share Performance Goals",
+        "Redwood: Restrict Matrix Manager Access to Goals",
+        "Task and Measurement Attributes Support for Goals Agents",
+        "Additional Attributes Inclusion in Fast Formula"
+      ],
+      "key_changes": [
+        "Conversion of Generative AI Prompts and Supervisor Agents to Goal Management Workflow Agents",
+        "Redwood: Configurable Library Goal List of Values",
+        "Redwood: Enable HR Administrators to Publish Organization Goals on Behalf of Executive Leaders",
+        "Redwood: Enable Mass Actions for Development Goals from Goals Center",
+        "Redwood: Notification for Worker Deleting Own Goal",
+        "Redwood: Notify Employees When HR Specialists Mass Share Performance Goals",
+        "Redwood: Restrict Matrix Manager Access to Goals",
+        "Task and Measurement Attributes Support for Goals Agents",
+        "Additional Attributes Inclusion in Fast Formula"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 8
+    },
+    {
+      "module_name": "Performance Management",
+      "module": "Performance Management",
+      "severity": "Low",
+      "severity_justification": "9 features, 9 require opt-in.",
+      "impact_description": "9 new features in Performance Management.",
+      "affected_features": [
+        "Conversion of Performance Document Evaluation Generative AI Assist Prompts to Workflow Agents",
+        "Enhancements in All-in-One Evaluations",
+        "Redwood: Evaluation Preparation Task in the Performance Document",
+        "Redwood: Hide Participant Types in Manage Participant Feedback Page",
+        "Redwood: Hide Performance Improvement Plan Performance Documents Until Shared with the Employee",
+        "Redwood: Performance Document Participant Role Displayed In Feedback Center",
+        "Redwood: Set Default Review Period for Employee and Manager Performance Landing Pages",
+        "Redwood: Time-Based Autosave in Redwood Performance Documents and All-in-One Evaluations",
+        "Redwood: VB Studio Page Properties for Granular AI Assist Enablement in Evaluation Topic Summaries"
+      ],
+      "key_changes": [
+        "Conversion of Performance Document Evaluation Generative AI Assist Prompts to Workflow Agents",
+        "Enhancements in All-in-One Evaluations",
+        "Redwood: Evaluation Preparation Task in the Performance Document",
+        "Redwood: Hide Participant Types in Manage Participant Feedback Page",
+        "Redwood: Hide Performance Improvement Plan Performance Documents Until Shared with the Employee",
+        "Redwood: Performance Document Participant Role Displayed In Feedback Center",
+        "Redwood: Set Default Review Period for Employee and Manager Performance Landing Pages",
+        "Redwood: Time-Based Autosave in Redwood Performance Documents and All-in-One Evaluations",
+        "Redwood: VB Studio Page Properties for Granular AI Assist Enablement in Evaluation Topic Summaries"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 9
+    },
+    {
+      "module_name": "Profile Management",
+      "module": "Profile Management",
+      "severity": "Low",
+      "severity_justification": "4 features, 2 require opt-in.",
+      "impact_description": "4 new features in Profile Management.",
+      "affected_features": [
+        "AI Agent: Intelligent Talent Profile Search",
+        "Redwood: Support Showing Model Profile Descriptions on Career Role and Know your Role Page",
+        "AI-Assisted Authoring and Skill Guidance for Profiles and Skills",
+        "Redwood: Support Business Rules on Profiles DFFs"
+      ],
+      "key_changes": [
+        "AI Agent: Intelligent Talent Profile Search",
+        "Redwood: Support Showing Model Profile Descriptions on Career Role and Know your Role Page",
+        "AI-Assisted Authoring and Skill Guidance for Profiles and Skills",
+        "Redwood: Support Business Rules on Profiles DFFs"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Succession Management",
+      "module": "Succession Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Succession Management.",
+      "affected_features": [
+        "Redwood: Succession Planning Guide Workflow Agent",
+        "Redwood: Support for LinkedIn URL and Attachments for External Candidates of Succession Plans"
+      ],
+      "key_changes": [
+        "Redwood: Succession Planning Guide Workflow Agent",
+        "Redwood: Support for LinkedIn URL and Attachments for External Candidates of Succession Plans"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Talent Management",
+      "module": "Talent Management",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Talent Management.",
+      "affected_features": [
+        "AI Agentic App: Team Talent Calibration and Review Workspace",
+        "Conversion of Feedback Generative AI Assist Prompts to Workflow Agents",
+        "Redwood: Talent Management Assistant AI Workflow Agent"
+      ],
+      "key_changes": [
+        "AI Agentic App: Team Talent Calibration and Review Workspace",
+        "Conversion of Feedback Generative AI Assist Prompts to Workflow Agents",
+        "Redwood: Talent Management Assistant AI Workflow Agent"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Talent Review",
+      "module": "Talent Review",
+      "severity": "Low",
+      "severity_justification": "6 features, 5 require opt-in.",
+      "impact_description": "6 new features in Talent Review.",
+      "affected_features": [
+        "Redwood: Consolidated View of Talent Review Tasks for Managers",
+        "Redwood: Enhanced Rating Display Options in Talent Review Dashboard",
+        "Redwood: Enhanced User Experience for Reviewers",
+        "Redwood: Hide Comments Column for Facilitators",
+        "Redwood: Upload and View AI-Generated Talent Review Meeting Summaries",
+        "Redwood: Timestamp Support for Talent Review Meeting Date Attributes in HCM Data Loader and HCM Extracts"
+      ],
+      "key_changes": [
+        "Redwood: Consolidated View of Talent Review Tasks for Managers",
+        "Redwood: Enhanced Rating Display Options in Talent Review Dashboard",
+        "Redwood: Enhanced User Experience for Reviewers",
+        "Redwood: Hide Comments Column for Facilitators",
+        "Redwood: Upload and View AI-Generated Talent Review Meeting Summaries",
+        "Redwood: Timestamp Support for Talent Review Meeting Date Attributes in HCM Data Loader and HCM Extracts"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Touchpoints",
+      "module": "Touchpoints",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Touchpoints.",
+      "affected_features": [
+        "Enhancements to Team Sync Agent"
+      ],
+      "key_changes": [
+        "Enhancements to Team Sync Agent"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Transactional Business Intelligence for Talent Management",
+      "module": "Transactional Business Intelligence for Talent Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Transactional Business Intelligence for Talent Management.",
+      "affected_features": [
+        "New Attributes for Talent Review Meeting Date in Multiple Subject Areas"
+      ],
+      "key_changes": [
+        "New Attributes for Talent Review Meeting Date in Multiple Subject Areas"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Goal Management",
+    "Performance Management",
+    "Profile Management",
+    "Succession Management",
+    "Talent Management",
+    "Talent Review",
+    "Touchpoints",
+    "Transactional Business Intelligence for Talent Management"
+  ],
+  "recommended_actions": [
+    "Review Goal Management changes and run regression tests.",
+    "Review Performance Management changes and run regression tests.",
+    "Review Profile Management changes and run regression tests.",
+    "Review Succession Management changes and run regression tests.",
+    "Review Talent Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Talent Management 26C delivers 35 new features and enhancements across 8 functional areas. AI-driven features: 9. Features requiring opt-in or setup: 31.",
+  "ai_capabilities": [
+    "Conversion of Generative AI Prompts and Supervisor Agents to Goal Management Workflow Agents",
+    "Conversion of Performance Document Evaluation Generative AI Assist Prompts to Workflow Agents",
+    "Redwood: VB Studio Page Properties for Granular AI Assist Enablement in Evaluation Topic Summaries",
+    "AI Agent: Intelligent Talent Profile Search",
+    "AI-Assisted Authoring and Skill Guidance for Profiles and Skills",
+    "AI Agentic App: Team Talent Calibration and Review Workspace",
+    "Conversion of Feedback Generative AI Assist Prompts to Workflow Agents",
+    "Redwood: Talent Management Assistant AI Workflow Agent",
+    "Redwood: Upload and View AI-Generated Talent Review Meeting Summaries"
+  ]
+}

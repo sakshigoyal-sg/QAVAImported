@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_4f6ced60_Service_Center_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.650333",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.650333",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "Service Center",
+    "pillar": "CX",
+    "oracle_release": "26B",
+    "process_name": "Service Center Core Workflows",
+    "source_filename": "kb_4f6ced60_Service_Center_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "Service Center",
+    "pillar": "CX"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Service Request with Valid Data — Service Center",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Service Center access role",
+        "Required configuration for Service Request is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Service Center",
+          "navigation_path": "Navigator > Service > Agent Service Center",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Service Center landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create Service Request or equivalent action",
+          "navigation_path": "Navigator > Service > Agent Service Center > Create Service Request",
+          "ui_element": "Create Service Request button / Add icon",
+          "test_data": "",
+          "expected_result": "Create Service Request form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including Problem Description and save",
+          "navigation_path": "Navigator > Service > Agent Service Center > Create Service Request",
+          "ui_element": "Problem Description field, required fields, Save button",
+          "test_data": "Customer: John Customer, Channel: Phone, Problem: Cannot log in to customer portal after password reset, Priority: High, Category: Authentication, Agent: Service Agent 1",
+          "expected_result": "Service Request is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm Service Request and verify success status",
+          "navigation_path": "Navigator > Service > Agent Service Center",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "Service Request status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "Service Request is successfully created and submitted in Service Center. Status reflects successful processing and record is visible in the Service Center list view."
+    },
+    {
+      "tc_name": "Submit Service Request Without Required Problem Description — Service Center",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has Service Center access role",
+        "Service Center is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Service Center",
+          "navigation_path": "Navigator > Service > Agent Service Center",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Service Center landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Service Request form",
+          "navigation_path": "Navigator > Service > Agent Service Center > Create Service Request",
+          "ui_element": "Create Service Request button",
+          "test_data": "",
+          "expected_result": "Create Service Request form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave Problem Description field blank and attempt to save",
+          "navigation_path": "Navigator > Service > Agent Service Center > Create Service Request",
+          "ui_element": "Problem Description field (left empty), Save button",
+          "test_data": "Problem Description: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > Service > Agent Service Center > Create Service Request",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'Problem Description is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of Service Request without the required Problem Description. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Create Service Request and Immediately Merge with Existing Duplicate Request — Service Center",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has Service Center access role",
+        "Service Center is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Service Center",
+          "navigation_path": "Navigator > Service > Agent Service Center",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Service Center landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Service Request form",
+          "navigation_path": "Navigator > Service > Agent Service Center > Create Service Request",
+          "ui_element": "Create Service Request button",
+          "test_data": "",
+          "expected_result": "Create Service Request form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > Service > Agent Service Center > Create Service Request",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "SR-NEW: Customer reports same issue as SR-2026-00123, Duplicate Detected: Yes, Action: Merge with existing SR, Expected: Merged SR retains all interactions",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > Service > Agent Service Center > Create Service Request",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Service Request gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}

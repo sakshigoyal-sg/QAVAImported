@@ -1,0 +1,221 @@
+{
+  "kb_id": "296f1770",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:46:47.211369+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Sales Force Automation",
+    "area": "sales",
+    "feature_count": 28,
+    "module_count": 8
+  },
+  "summary": "Sales Force Automation 26A What's New: 28 features across 8 modules. 10 require opt-in/setup.",
+  "keywords": [
+    "Sales Force Automation",
+    "CX",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Accounts and Contacts",
+    "CRM Common Components",
+    "CX Framework",
+    "CX Sales Mobile",
+    "Enterprise Contracts"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Accounts and Contacts",
+      "module": "Accounts and Contacts",
+      "severity": "High",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Accounts and Contacts.",
+      "affected_features": [
+        "Business Plan Summary using GenAI",
+        "AI Account Advisor for Oracle Sales Cloud"
+      ],
+      "key_changes": [
+        "Business Plan Summary using GenAI",
+        "AI Account Advisor for Oracle Sales Cloud"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "CRM Common Components",
+      "module": "CRM Common Components",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in CRM Common Components.",
+      "affected_features": [
+        "Sales machine learning enhancements",
+        "Usability improvements for LinkedIn Integration"
+      ],
+      "key_changes": [
+        "Sales machine learning enhancements",
+        "Usability improvements for LinkedIn Integration"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "CX Framework",
+      "module": "CX Framework",
+      "severity": "Low",
+      "severity_justification": "4 features, 0 require opt-in.",
+      "impact_description": "4 new features in CX Framework.",
+      "affected_features": [
+        "An Administrator can create a Global action to show the Agent Team in a drawer.",
+        "An administrator can configure the title field on the Edit page",
+        "An event is raised for REST-based actions to support post-processing",
+        "Support Global Actions for Mobile"
+      ],
+      "key_changes": [
+        "An Administrator can create a Global action to show the Agent Team in a drawer.",
+        "An administrator can configure the title field on the Edit page",
+        "An event is raised for REST-based actions to support post-processing",
+        "Support Global Actions for Mobile"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "CX Sales Mobile",
+      "module": "CX Sales Mobile",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in CX Sales Mobile.",
+      "affected_features": [
+        "Create Records Easily with Global Actions"
+      ],
+      "key_changes": [
+        "Create Records Easily with Global Actions"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Enterprise Contracts",
+      "module": "Enterprise Contracts",
+      "severity": "Low",
+      "severity_justification": "4 features, 3 require opt-in.",
+      "impact_description": "4 new features in Enterprise Contracts.",
+      "affected_features": [
+        "Control Access to Contracts Using Access Groups",
+        "Redwood: Create and Manage Procurement Contracts",
+        "Redwood: Search and Manage Contracts from List Page",
+        "Redwood: Release a Purchase Order from a Contract That Fulfills Requisition Demand"
+      ],
+      "key_changes": [
+        "Control Access to Contracts Using Access Groups",
+        "Redwood: Create and Manage Procurement Contracts",
+        "Redwood: Search and Manage Contracts from List Page",
+        "Redwood: Release a Purchase Order from a Contract That Fulfills Requisition Demand"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Redwood User Experience",
+      "module": "Redwood User Experience",
+      "severity": "Low",
+      "severity_justification": "8 features, 2 require opt-in.",
+      "impact_description": "8 new features in Redwood User Experience.",
+      "affected_features": [
+        "Express Reports Agent \u00e2\u0080\u0093 Supports many Report Types & Custom Attributes",
+        "Log Action Items from Activity Summary as Task or Appointment",
+        "Narrative Insights Agent",
+        "Sales Product Document - an AI Agent RAG Tool",
+        "Customized Drill down view for Adaptive Search based Charts",
+        "Enhance Writing Assistant Features",
+        "Sales Guidance Steps Generator (AI-Driven)",
+        "Smart Actions in Express Reports"
+      ],
+      "key_changes": [
+        "Express Reports Agent \u00e2\u0080\u0093 Supports many Report Types & Custom Attributes",
+        "Log Action Items from Activity Summary as Task or Appointment",
+        "Narrative Insights Agent",
+        "Sales Product Document - an AI Agent RAG Tool",
+        "Customized Drill down view for Adaptive Search based Charts",
+        "Enhance Writing Assistant Features",
+        "Sales Guidance Steps Generator (AI-Driven)",
+        "Smart Actions in Express Reports"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Sales Analytics",
+      "module": "Sales Analytics",
+      "severity": "Low",
+      "severity_justification": "4 features, 0 require opt-in.",
+      "impact_description": "4 new features in Sales Analytics.",
+      "affected_features": [
+        "Interaction Message Reporting in OTBI",
+        "Partner Rollups Reporting in OTBI",
+        "Reporting Enhancements for Marketing - CRM Leads and Opportunities Real Time in OTBI",
+        "Reporting on the Lead Created By Name in OTBI"
+      ],
+      "key_changes": [
+        "Interaction Message Reporting in OTBI",
+        "Partner Rollups Reporting in OTBI",
+        "Reporting Enhancements for Marketing - CRM Leads and Opportunities Real Time in OTBI",
+        "Reporting on the Lead Created By Name in OTBI"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Search",
+      "module": "Search",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Search.",
+      "affected_features": [
+        "Perform search and filtering on Descriptive Flexfields using Adaptive Search",
+        "Pick fields for partial term matching in Adaptive Search",
+        "Update Any Public or Role based Saved Search As an Administrator"
+      ],
+      "key_changes": [
+        "Perform search and filtering on Descriptive Flexfields using Adaptive Search",
+        "Pick fields for partial term matching in Adaptive Search",
+        "Update Any Public or Role based Saved Search As an Administrator"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Accounts and Contacts",
+    "CRM Common Components",
+    "CX Framework",
+    "CX Sales Mobile",
+    "Enterprise Contracts",
+    "Redwood User Experience",
+    "Sales Analytics",
+    "Search"
+  ],
+  "recommended_actions": [
+    "Review Accounts and Contacts changes and run regression tests.",
+    "Review CRM Common Components changes and run regression tests.",
+    "Review CX Framework changes and run regression tests.",
+    "Review CX Sales Mobile changes and run regression tests.",
+    "Review Enterprise Contracts changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Sales Force Automation 26A delivers 28 new features and enhancements across 8 functional areas. AI-driven features: 6. Features requiring opt-in or setup: 10.",
+  "ai_capabilities": [
+    "Business Plan Summary using GenAI",
+    "AI Account Advisor for Oracle Sales Cloud",
+    "Sales machine learning enhancements",
+    "An event is raised for REST-based actions to support post-processing",
+    "Sales Product Document - an AI Agent RAG Tool",
+    "Sales Guidance Steps Generator (AI-Driven)"
+  ]
+}

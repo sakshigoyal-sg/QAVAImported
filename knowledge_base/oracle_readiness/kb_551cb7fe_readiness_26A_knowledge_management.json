@@ -1,0 +1,78 @@
+{
+  "kb_id": "551cb7fe",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:46:59.247146+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Knowledge Management",
+    "area": "service",
+    "feature_count": 4,
+    "module_count": 2
+  },
+  "summary": "Knowledge Management 26A What's New: 4 features across 2 modules. 2 require opt-in/setup.",
+  "keywords": [
+    "Knowledge Management",
+    "CX",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Authoring",
+    "Search"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Authoring",
+      "module": "Authoring",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Authoring.",
+      "affected_features": [
+        "Dates and numbers in knowledge articles",
+        "Listen for article lifecycle events in Knowledge Authoring",
+        "Generate Articles for Custom Content Types"
+      ],
+      "key_changes": [
+        "Dates and numbers in knowledge articles",
+        "Listen for article lifecycle events in Knowledge Authoring",
+        "Generate Articles for Custom Content Types"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Search",
+      "module": "Search",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Search.",
+      "affected_features": [
+        "AI Agent: KM - Question Answering"
+      ],
+      "key_changes": [
+        "AI Agent: KM - Question Answering"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Authoring",
+    "Search"
+  ],
+  "recommended_actions": [
+    "Review Authoring changes and run regression tests.",
+    "Review Search changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Knowledge Management 26A delivers 4 new features and enhancements across 2 functional areas. AI-driven features: 1. Features requiring opt-in or setup: 2.",
+  "ai_capabilities": [
+    "AI Agent: KM - Question Answering"
+  ]
+}

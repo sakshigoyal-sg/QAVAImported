@@ -1,0 +1,183 @@
+{
+  "kb_id": "5b1f97d4-4242-40d7-9bcf-e9c77ff71b88",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:19:32.561497+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:19:32.561519+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "hire to retire",
+    "l3_gap_closure",
+    "learning",
+    "lifecycle",
+    "manage",
+    "talent",
+    "worker"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Talent Lifecycle > Manage Worker Performance > Performance Check Ins"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Talent Lifecycle > Manage Worker Development > Manage Talent Profiles"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Talent Lifecycle > Manage Worker Development > Plan Career Paths & Training Requirements"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Talent Lifecycle > Manage Worker Development > Manage Individual Development Plan"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Talent Lifecycle > Manage Learning Programs > Manage Catalog Resources"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Talent Lifecycle > Manage Learning Programs > Manage External Providers"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Talent Lifecycle > Manage Learning Programs > Manage Learning Catalog"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Talent Lifecycle > Manage Learning Programs > Manage Catalog Options"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Talent Lifecycle > Manage Learning Programs > Manage Curriculum"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Talent Lifecycle > Manage Learning Assignments > Define Target Audience"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Activate New Curriculum in Manage Curriculum",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Learning Administrator role assigned",
+        "Login credentials for a valid Fusion Cloud user",
+        "At least two active learning modules (e.g., \"Onboarding Basics\" and \"Compliance Training\") exist in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: learning.admin@example.com, Password: ********",
+          "expected_result": "User is authenticated and landing on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Manage Curriculum page",
+          "navigation_path": "Navigator > Learning > Learning Management > Manage Curriculum",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The Manage Curriculum landing page is displayed with the list of existing curricula"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new curriculum",
+          "navigation_path": "Navigator > Learning > Learning Management > Manage Curriculum",
+          "ui_element": "\"Create\" button (primary action) on the top right of the curriculum list",
+          "test_data": "",
+          "expected_result": "The 'Create Curriculum' dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter curriculum details and save",
+          "navigation_path": "Create Curriculum Dialog",
+          "ui_element": "Curriculum Name field, Description field, Curriculum Type dropdown, Save button",
+          "test_data": "Curriculum Name: \"New Hire Orientation 2024\", Description: \"Curriculum for new hires joining in 2024\", Curriculum Type: \"Standard\"",
+          "expected_result": "Curriculum is created and appears in the curriculum list with status \"Draft\""
+        },
+        {
+          "step_no": 5,
+          "action": "Open the newly created curriculum for editing",
+          "navigation_path": "Navigator > Learning > Learning Management > Manage Curriculum",
+          "ui_element": "Curriculum Name link \"New Hire Orientation 2024\"",
+          "test_data": "",
+          "expected_result": "Curriculum detail page opens showing tabs such as 'Details', 'Learning Items', 'Assignments'"
+        },
+        {
+          "step_no": 6,
+          "action": "Add learning items to the curriculum",
+          "navigation_path": "Curriculum Detail Page > Learning Items tab",
+          "ui_element": "\"Add Learning Items\" button, Search box, Checkbox next to each module, Add button",
+          "test_data": "Search for \"Onboarding Basics\" and select it; Search for \"Compliance Training\" and select it",
+          "expected_result": "Both learning modules appear under the 'Learning Items' list for the curriculum"
+        },
+        {
+          "step_no": 7,
+          "action": "Set the curriculum sequence order",
+          "navigation_path": "Curriculum Detail Page > Learning Items tab",
+          "ui_element": "Sequence Number field for each learning item, Save button",
+          "test_data": "Onboarding Basics: Sequence 1, Compliance Training: Sequence 2",
+          "expected_result": "Sequence numbers are saved and reflected in the list order"
+        },
+        {
+          "step_no": 8,
+          "action": "Activate the curriculum",
+          "navigation_path": "Curriculum Detail Page > Details tab",
+          "ui_element": "\"Activate\" button (action button) on the top bar",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears; after confirming, curriculum status changes to \"Active\""
+        },
+        {
+          "step_no": 9,
+          "action": "Verify curriculum appears as active in the curriculum list",
+          "navigation_path": "Navigator > Learning > Learning Management > Manage Curriculum",
+          "ui_element": "Curriculum list grid, Status column",
+          "test_data": "",
+          "expected_result": "The newly created curriculum \"New Hire Orientation 2024\" is listed with status \"Active\""
+        }
+      ],
+      "expected_final_outcome": "A new curriculum \"New Hire Orientation 2024\" is successfully created, populated with the selected learning modules, activated, and visible as an active curriculum in the Manage Curriculum list",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Talent Lifecycle > Manage Learning Programs > Manage Curriculum",
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Learning Programs > Manage Curriculum"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "kb_id": "0a090ad6",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:42:48.619900+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Benefits",
+    "area": "hcm",
+    "feature_count": 9,
+    "module_count": 3
+  },
+  "summary": "Benefits 25C What's New: 9 features across 3 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Benefits",
+    "HCM",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Benefits",
+    "Transactional Business Intelligence Enterprise for Benefits"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Benefits",
+      "module": "Benefits",
+      "severity": "Low",
+      "severity_justification": "5 features, 0 require opt-in.",
+      "impact_description": "5 new features in Benefits.",
+      "affected_features": [
+        "Benefits Analyst - AI Agent",
+        "Benefits Policy Advisor - AI Agent",
+        "Enable Redwood Experience for the override eligibility page within the Benefits Summary Page",
+        "Hide annual cost by plan in the Redwood Benefit Enrollment pages",
+        "Prevent accidental back-out of scheduled, unrestricted, and unrestricted open Life Events in bulk"
+      ],
+      "key_changes": [
+        "Benefits Analyst - AI Agent",
+        "Benefits Policy Advisor - AI Agent",
+        "Enable Redwood Experience for the override eligibility page within the Benefits Summary Page",
+        "Hide annual cost by plan in the Redwood Benefit Enrollment pages",
+        "Prevent accidental back-out of scheduled, unrestricted, and unrestricted open Life Events in bulk"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Transactional Business Intelligence Enterprise for Benefits",
+      "module": "Transactional Business Intelligence Enterprise for Benefits",
+      "severity": "Low",
+      "severity_justification": "3 features, 0 require opt-in.",
+      "impact_description": "3 new features in Transactional Business Intelligence Enterprise for Benefits.",
+      "affected_features": [
+        "Additional attributes to participant rate value dimension in enrollments subject area",
+        "Security related changes to Benefits subject areas",
+        "Self reported life events in potential Life Events subject area"
+      ],
+      "key_changes": [
+        "Additional attributes to participant rate value dimension in enrollments subject area",
+        "Security related changes to Benefits subject areas",
+        "Self reported life events in potential Life Events subject area"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Benefits",
+    "Transactional Business Intelligence Enterprise for Benefits"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Benefits changes and run regression tests.",
+    "Review Transactional Business Intelligence Enterprise for Benefits changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Benefits 25C delivers 9 new features and enhancements across 3 functional areas. AI-driven features: 2. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": [
+    "Benefits Analyst - AI Agent",
+    "Benefits Policy Advisor - AI Agent"
+  ]
+}

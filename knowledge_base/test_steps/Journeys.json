@@ -1,0 +1,1482 @@
+{
+  "[25C] Journeys — Additional Context Support to Preview Guided Journeys": {
+    "tc_name": "[25C] Journeys — Additional Context Support to Preview Guided Journeys",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Additional Context Support to Preview Guided Journeys are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Additional Context Support to Preview Guided Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Additional Context Support to Preview Guided Journeys information is complete and accurate",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All Additional Context Support to Preview Guided Journeys data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Additional Context Support to Preview Guided Journeys' workflow in Journeys as per specification."
+  },
+  "[25C] Journeys — Advanced Instructions Layout Configuration for Journey Task Notes": {
+    "tc_name": "[25C] Journeys — Advanced Instructions Layout Configuration for Journey Task Notes",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Advanced Instructions Layout Configuration for Journey Task Notes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Advanced Instructions Layout Configuration for Journey Task Notes settings as per 26B specifications",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Advanced Instructions Layout Configuration for Journey Task Notes configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Advanced Instructions Layout Configuration for Journey Task Notes details are saved correctly",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All entered data is displayed accurately; Advanced Instructions Layout Configuration for Journey Task Notes is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Advanced Instructions Layout Configuration for Journey Task Notes' workflow in Journeys as per specification."
+  },
+  "[25C] Journeys — Agent Workflows Supported for External Guided Journeys": {
+    "tc_name": "[25C] Journeys — Agent Workflows Supported for External Guided Journeys",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Agent Workflows Supported for External Guided Journeys are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Agent Workflows Supported for External Guided Journeys settings as per 26B specifications",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Agent Workflows Supported for External Guided Journeys configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Agent Workflows Supported for External Guided Journeys details are saved correctly",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All entered data is displayed accurately; Agent Workflows Supported for External Guided Journeys is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Agent Workflows Supported for External Guided Journeys' workflow in Journeys as per specification."
+  },
+  "[25C] Journeys — Background Image Supported for Guided Journey Tasks": {
+    "tc_name": "[25C] Journeys — Background Image Supported for Guided Journey Tasks",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Background Image Supported for Guided Journey Tasks are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Background Image Supported for Guided Journey Tasks settings as per 26B specifications",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Background Image Supported for Guided Journey Tasks configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Background Image Supported for Guided Journey Tasks details are saved correctly",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All entered data is displayed accurately; Background Image Supported for Guided Journey Tasks is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Background Image Supported for Guided Journey Tasks' workflow in Journeys as per specification."
+  },
+  "[25C] Journeys — Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages": {
+    "tc_name": "[25C] Journeys — Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages information is complete and accurate",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages' workflow in Journeys as per specification."
+  },
+  "[25D] Journeys — Agent Workflows Supported for External Guided Journeys": {
+    "tc_name": "[25D] Journeys — Agent Workflows Supported for External Guided Journeys",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Agent Workflows Supported for External Guided Journeys are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Agent Workflows Supported for External Guided Journeys settings as per 26B specifications",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Agent Workflows Supported for External Guided Journeys configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Agent Workflows Supported for External Guided Journeys details are saved correctly",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All entered data is displayed accurately; Agent Workflows Supported for External Guided Journeys is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Agent Workflows Supported for External Guided Journeys' workflow in Journeys as per specification."
+  },
+  "[25D] Journeys — Background Image Supported for Guided Journey Tasks": {
+    "tc_name": "[25D] Journeys — Background Image Supported for Guided Journey Tasks",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Background Image Supported for Guided Journey Tasks are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Background Image Supported for Guided Journey Tasks settings as per 26B specifications",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Background Image Supported for Guided Journey Tasks configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Background Image Supported for Guided Journey Tasks details are saved correctly",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All entered data is displayed accurately; Background Image Supported for Guided Journey Tasks is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Background Image Supported for Guided Journey Tasks' workflow in Journeys as per specification."
+  },
+  "[25D] Journeys — Configure Journey Task Completion Criteria Based on Developer Descriptive Flexfields": {
+    "tc_name": "[25D] Journeys — Configure Journey Task Completion Criteria Based on Developer Descriptive Flexfields",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Configure Journey Task Completion Criteria Based on Developer Descriptive Flexfields are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Configure Journey Task Completion Criteria Based on Developer Descriptive Flexfields",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Configure Journey Task Completion Criteria Based on Developer Descriptive Flexfields process/flow",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Configure Journey Task Completion Criteria Based on Developer Descriptive Flexfields process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Journeys > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Configure Journey Task Completion Criteria Based on Developer Descriptive Flexfields output and downstream data",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Configure Journey Task Completion Criteria Based on Developer Descriptive Flexfields has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configure Journey Task Completion Criteria Based on Developer Descriptive Flexfields' workflow in Journeys as per specification."
+  },
+  "[25D] Journeys — Create Journey Task Instructions Using Generative AI": {
+    "tc_name": "[25D] Journeys — Create Journey Task Instructions Using Generative AI",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create Journey Task Instructions Using Generative AI are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create Journey Task Instructions Using Generative AI settings as per 26B specifications",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Create Journey Task Instructions Using Generative AI configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create Journey Task Instructions Using Generative AI details are saved correctly",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All entered data is displayed accurately; Create Journey Task Instructions Using Generative AI is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create Journey Task Instructions Using Generative AI' workflow in Journeys as per specification."
+  },
+  "[25D] Journeys — Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages": {
+    "tc_name": "[25D] Journeys — Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages information is complete and accurate",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages' workflow in Journeys as per specification."
+  },
+  "[26A] Journeys — Business Rules and Page Properties Support in Redwood Journeys Pages": {
+    "tc_name": "[26A] Journeys — Business Rules and Page Properties Support in Redwood Journeys Pages",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Business Rules and Page Properties Support in Redwood Journeys Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Business Rules and Page Properties Support in Redwood Journeys Pages settings as per 26B specifications",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Business Rules and Page Properties Support in Redwood Journeys Pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Business Rules and Page Properties Support in Redwood Journeys Pages details are saved correctly",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All entered data is displayed accurately; Business Rules and Page Properties Support in Redwood Journeys Pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Business Rules and Page Properties Support in Redwood Journeys Pages' workflow in Journeys as per specification."
+  },
+  "[26A] Journeys — Enhanced Search Configurability for Workers LoV on Journeys Pages": {
+    "tc_name": "[26A] Journeys — Enhanced Search Configurability for Workers LoV on Journeys Pages",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced Search Configurability for Workers LoV on Journeys Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Enhanced Search Configurability for Workers LoV on Journeys Pages",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Enhanced Search Configurability for Workers LoV on Journeys Pages information is complete and accurate",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All Enhanced Search Configurability for Workers LoV on Journeys Pages data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Search Configurability for Workers LoV on Journeys Pages' workflow in Journeys as per specification."
+  },
+  "[26A] Journeys — Guided Journey Task Description Displayed in Task Panel Drawer": {
+    "tc_name": "[26A] Journeys — Guided Journey Task Description Displayed in Task Panel Drawer",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Guided Journey Task Description Displayed in Task Panel Drawer are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Guided Journey Task Description Displayed in Task Panel Drawer",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Guided Journey Task Description Displayed in Task Panel Drawer information is complete and accurate",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All Guided Journey Task Description Displayed in Task Panel Drawer data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Guided Journey Task Description Displayed in Task Panel Drawer' workflow in Journeys as per specification."
+  },
+  "[26A] Journeys — Manage Journeys with AI Assistance": {
+    "tc_name": "[26A] Journeys — Manage Journeys with AI Assistance",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Manage Journeys with AI Assistance are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Manage Journeys with AI Assistance settings as per 26B specifications",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Manage Journeys with AI Assistance configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Manage Journeys with AI Assistance details are saved correctly",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All entered data is displayed accurately; Manage Journeys with AI Assistance is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Manage Journeys with AI Assistance' workflow in Journeys as per specification."
+  },
+  "[26A] Journeys — Notifications Triggered Upon Journey Delegation": {
+    "tc_name": "[26A] Journeys — Notifications Triggered Upon Journey Delegation",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Notifications Triggered Upon Journey Delegation are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Notifications Triggered Upon Journey Delegation settings as per 26B specifications",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Notifications Triggered Upon Journey Delegation configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Notifications Triggered Upon Journey Delegation details are saved correctly",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All entered data is displayed accurately; Notifications Triggered Upon Journey Delegation is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Notifications Triggered Upon Journey Delegation' workflow in Journeys as per specification."
+  },
+  "[26B] Journeys — Configure Document Type Tag for Journey Task Attachments": {
+    "tc_name": "[26B] Journeys — Configure Document Type Tag for Journey Task Attachments",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Configure Document Type Tag for Journey Task Attachments are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Configure Document Type Tag for Journey Task Attachments settings as per 26B specifications",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Configure Document Type Tag for Journey Task Attachments configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Configure Document Type Tag for Journey Task Attachments details are saved correctly",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All entered data is displayed accurately; Configure Document Type Tag for Journey Task Attachments is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configure Document Type Tag for Journey Task Attachments' workflow in Journeys as per specification."
+  },
+  "[26B] Journeys — Diagrammer-Based Journey Templates and Task Management": {
+    "tc_name": "[26B] Journeys — Diagrammer-Based Journey Templates and Task Management",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Diagrammer-Based Journey Templates and Task Management are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Diagrammer-Based Journey Templates and Task Management settings as per 26B specifications",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Diagrammer-Based Journey Templates and Task Management configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Diagrammer-Based Journey Templates and Task Management details are saved correctly",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All entered data is displayed accurately; Diagrammer-Based Journey Templates and Task Management is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Diagrammer-Based Journey Templates and Task Management' workflow in Journeys as per specification."
+  },
+  "[26B] Journeys — Dynamic Notes Generation for Journey Tasks Using BI Reports and AI Agent": {
+    "tc_name": "[26B] Journeys — Dynamic Notes Generation for Journey Tasks Using BI Reports and AI Agent",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Dynamic Notes Generation for Journey Tasks Using BI Reports and AI Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Dynamic Notes Generation for Journey Tasks Using BI Reports and AI Agent",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Dynamic Notes Generation for Journey Tasks Using BI Reports and AI Agent process/flow",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Dynamic Notes Generation for Journey Tasks Using BI Reports and AI Agent process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Journeys > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Dynamic Notes Generation for Journey Tasks Using BI Reports and AI Agent output and downstream data",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Dynamic Notes Generation for Journey Tasks Using BI Reports and AI Agent has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Dynamic Notes Generation for Journey Tasks Using BI Reports and AI Agent' workflow in Journeys as per specification."
+  },
+  "[26B] Journeys — Making System Saved Search Available in Team Journeys": {
+    "tc_name": "[26B] Journeys — Making System Saved Search Available in Team Journeys",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Making System Saved Search Available in Team Journeys are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Making System Saved Search Available in Team Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Making System Saved Search Available in Team Journeys information is complete and accurate",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All Making System Saved Search Available in Team Journeys data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Making System Saved Search Available in Team Journeys' workflow in Journeys as per specification."
+  },
+  "[26C] Journeys — Activate Journey Tasks Based on Specified Days Before Transaction Effective Date": {
+    "tc_name": "[26C] Journeys — Activate Journey Tasks Based on Specified Days Before Transaction Effective Date",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Activate Journey Tasks Based on Specified Days Before Transaction Effective Date are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Activate Journey Tasks Based on Specified Days Before Transaction Effective Date settings as per 26B specifications",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Activate Journey Tasks Based on Specified Days Before Transaction Effective Date configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Activate Journey Tasks Based on Specified Days Before Transaction Effective Date details are saved correctly",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All entered data is displayed accurately; Activate Journey Tasks Based on Specified Days Before Transaction Effective Date is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Activate Journey Tasks Based on Specified Days Before Transaction Effective Date' workflow in Journeys as per specification."
+  },
+  "[26C] Journeys — Agent as Task Performer in Journeys": {
+    "tc_name": "[26C] Journeys — Agent as Task Performer in Journeys",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Agent as Task Performer in Journeys are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Agent as Task Performer in Journeys settings as per 26B specifications",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Agent as Task Performer in Journeys configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Agent as Task Performer in Journeys details are saved correctly",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All entered data is displayed accurately; Agent as Task Performer in Journeys is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Agent as Task Performer in Journeys' workflow in Journeys as per specification."
+  },
+  "[26C] Journeys — Allow Performers to Reopen Journey Tasks and Add Comments": {
+    "tc_name": "[26C] Journeys — Allow Performers to Reopen Journey Tasks and Add Comments",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Allow Performers to Reopen Journey Tasks and Add Comments are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Allow Performers to Reopen Journey Tasks and Add Comments settings as per 26B specifications",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Allow Performers to Reopen Journey Tasks and Add Comments configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Allow Performers to Reopen Journey Tasks and Add Comments details are saved correctly",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All entered data is displayed accurately; Allow Performers to Reopen Journey Tasks and Add Comments is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Allow Performers to Reopen Journey Tasks and Add Comments' workflow in Journeys as per specification."
+  },
+  "[26C] Journeys — Apply Task Display Settings of Delegating Line Manager to Proxies": {
+    "tc_name": "[26C] Journeys — Apply Task Display Settings of Delegating Line Manager to Proxies",
+    "module": "Journeys",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Apply Task Display Settings of Delegating Line Manager to Proxies are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Journeys",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The Journeys page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Apply Task Display Settings of Delegating Line Manager to Proxies",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Apply Task Display Settings of Delegating Line Manager to Proxies information is complete and accurate",
+        "navigation": "Navigator > Journeys",
+        "expected_result": "All Apply Task Display Settings of Delegating Line Manager to Proxies data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Apply Task Display Settings of Delegating Line Manager to Proxies' workflow in Journeys as per specification."
+  }
+}

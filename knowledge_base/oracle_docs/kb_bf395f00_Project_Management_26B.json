@@ -1,0 +1,37 @@
+{
+  "kb_id": "bf395f00-7809-40e3-abd4-6877f290ba9f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:27.554317+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:27.554317+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapfm",
+    "guide_title": "Implementing Project Financial Management and Grants Management",
+    "chapter_title": "Manage Project Unit Options",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/manage-project-unit-options.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "before you start",
+    "chapter",
+    "oapfm",
+    "oracle_docs",
+    "project management",
+    "projects",
+    "set up general properties",
+    "set up related business units"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Implementing Project Financial Management and Grants Management. Chapter: Manage Project Unit Options. Sections: Before You Start, Set Up General Properties, Set Up Related Business Units, Set Up Reporting Options. Use the Manage Project Unit Options setup task to configure general and reporting options for your project unit. In this example, you're setting up the options for the Project Operations project unit. Here's a summary of the decisions you made about setting\nup the options for the Project Operations project unit. Decisions to Make In This Example More Information What's the default reference set for projects in this\nproject unit? Enterprise Set The set for each reference data object comes from the default set that's specified in the Manage Project Units: General Properties page. Use the Manage Project Unit Set Assignments task to assign reference sets to project units. These assignments govern the application-shared reference data across different lines of business in a company. What method should I use for project numbering? Method: Manual Type: Alphanumeric The project numbering methods available are Manual or Automatic. The default value is Automatic. If you select Manual, then project managers and project administrators must enter the project number when creating the project. The project number can be either alphanumeric or numeric. If you want the application to assign numbers to projects, then select Automatic. Enter the first project number, and the application will use subsequent numbers during project creation. Which business units should I associate with this\nproject unit? Corporate Enterprise Corporate Manufacturing Internal Systems and Support Select the business units that are accountable for financial transactions for projects in this project unit. What transactions can I include in project performance\ndata summarization? Requisitions Purchase orders Supplier invoices Other commitments Select the commitment types that you want to include in the project performance data summarization. Before You Start Ensure that the following setup tasks are complete before you start setting up options for a project unit: Set up organization hierarchies, organization classifications, and organizations. Enable the Project Accounting business unit function for all project business units. Classify organizations as project units. Set Up General Properties Use the Manage Project Unit Options task to navigate to the Manage Project Units page. In the Search Results section of the Manage Project Units page, select the Project Operations project unit, and click Edit . On the Manage Project Units: General Properties page, complete the fields as follows. List of Values to be Entered in the Manage Project Units: General Properties page Field Value Default Set Enterprise Set Project Numbering - Method Manual Project Numbering - Type Alphanumeric Click Next . Set Up Related Business Units On the Manage Project Units: Related Business Units\npage, select the business units in the Available\nBusiness Units column to associate them with this project\nunit. Field Value Available Business Units Corporate Enterprise Corporate Manufacturing Internal Systems and Support Clic",
+  "chapter_title": "Manage Project Unit Options",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/manage-project-unit-options.html",
+  "guide_title": "Implementing Project Financial Management and Grants Management",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

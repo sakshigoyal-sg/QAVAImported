@@ -1,0 +1,76 @@
+{
+  "kb_id": "9631cf00",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:46:53.398960+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Subscription Management",
+    "area": "sales",
+    "feature_count": 12,
+    "module_count": 1
+  },
+  "summary": "Subscription Management 26A What's New: 12 features across 1 modules. 2 require opt-in/setup.",
+  "keywords": [
+    "Subscription Management",
+    "CX",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Subscription Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Subscription Management",
+      "module": "Subscription Management",
+      "severity": "Low",
+      "severity_justification": "12 features, 2 require opt-in.",
+      "impact_description": "12 new features in Subscription Management.",
+      "affected_features": [
+        "Invoice Subscription and Sales Order Together",
+        "Subscription Advisor AI Agent",
+        "Track Allowances for Prerated Events",
+        "Applying Time-zone of Sales Order for Subscription Dates",
+        "Billing of Coverages on ATO Model",
+        "Early Billing",
+        "Import Balance Register and Entitlement Plan",
+        "New Credit Methods for Close and Amend",
+        "New Response to Duplicate Subscription REST",
+        "Usability Enhancements in Usage Dashboard"
+      ],
+      "key_changes": [
+        "Invoice Subscription and Sales Order Together",
+        "Subscription Advisor AI Agent",
+        "Track Allowances for Prerated Events",
+        "Applying Time-zone of Sales Order for Subscription Dates",
+        "Billing of Coverages on ATO Model",
+        "Early Billing",
+        "Import Balance Register and Entitlement Plan",
+        "New Credit Methods for Close and Amend",
+        "New Response to Duplicate Subscription REST",
+        "Usability Enhancements in Usage Dashboard",
+        "Usage Events Reversal with Balance Management",
+        "Use Period Thresholds for Proration"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Subscription Management"
+  ],
+  "recommended_actions": [
+    "Review Subscription Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Subscription Management 26A delivers 12 new features and enhancements across 1 functional areas. AI-driven features: 1. Features requiring opt-in or setup: 2.",
+  "ai_capabilities": [
+    "Subscription Advisor AI Agent"
+  ]
+}

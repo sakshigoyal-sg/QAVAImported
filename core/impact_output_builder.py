@@ -278,8 +278,13 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     ws2 = wb.create_sheet("Impacted Modules")
     ws2.freeze_panes = "A2"
 
+    client_ctx = analysis.get("client_context", {})
+    has_client_context = bool(client_ctx.get("active_modules"))
     m_headers = ["Module Name", "Severity", "Impact Description", "Affected Features", "Effort", "Navigation Path"]
     m_widths = {1: 22, 2: 12, 3: 50, 4: 40, 5: 12, 6: 45}
+    if has_client_context:
+        m_headers.append("Client Relevant")
+        m_widths[7] = 16
     for col_idx, h in enumerate(m_headers, 1):
         hdr(ws2.cell(row=1, column=col_idx, value=h))
     ws2.row_dimensions[1].height = 28
@@ -298,6 +303,8 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
                 mod.get("effort_estimate", ""),
                 mod.get("navigation_path", ""),
             ]
+            if has_client_context:
+                row_data.append("✅ Yes" if mod.get("client_relevant") else "— No")
             for col_idx, val in enumerate(row_data, 1):
                 cell = ws2.cell(row=row_idx, column=col_idx, value=val)
                 if col_idx == 2:  # Severity column — color coded
@@ -479,6 +486,211 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     else:
         empty_row(ws6, len(a_headers))
 
+    # ════════════════════════════════════════════════════════
+    # SHEET 7: AI Capabilities (new — detected agentic features)
+    # ════════════════════════════════════════════════════════
+    ai_capabilities = analysis.get("ai_capabilities", [])
+    ws_ai = wb.create_sheet("🤖 AI Capabilities")
+    ws_ai.freeze_panes = "A2"
+    ws_ai.sheet_properties.tabColor = "7C3AED"  # purple tab
+
+    ai_headers = ["Agent / Feature", "Module", "Enablement", "Config Required",
+                  "Automation Conflict", "Risk Level", "Source Citation"]
+    ai_widths = {1: 30, 2: 20, 3: 18, 4: 40, 5: 45, 6: 12, 7: 50}
+    purple_fill = PatternFill("solid", fgColor="7C3AED")
+    for col_idx, h in enumerate(ai_headers, 1):
+        hdr(ws_ai.cell(row=1, column=col_idx, value=h), fill=purple_fill)
+    ws_ai.row_dimensions[1].height = 28
+    set_widths(ws_ai, ai_widths)
+
+    if ai_capabilities:
+        for row_idx, ai in enumerate(ai_capabilities, 2):
+            risk = ai.get("risk_level", "High")
+            row_fill = PatternFill("solid", fgColor="F5F0FF") if row_idx % 2 == 0 else white_fill
+            row_data = [
+                ai.get("agent_name", ""),
+                ai.get("module", ""),
+                ai.get("enablement", "Opt-in Required"),
+                ai.get("config_required", ""),
+                ai.get("automation_conflict", ""),
+                risk,
+                ai.get("source_citation", "Inferred — verify against Oracle docs"),
+            ]
+            for col_idx, val in enumerate(row_data, 1):
+                cell = ws_ai.cell(row=row_idx, column=col_idx, value=val)
+                if col_idx == 6:
+                    cell.fill = severity_fill(risk)
+                    cell.font = severity_font(risk)
+                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
+                    cell.border = thin
+                else:
+                    dat(cell, fill=row_fill)
+            ws_ai.row_dimensions[row_idx].height = 40
+    else:
+        empty_row(ws_ai, len(ai_headers), "No AI/agentic features detected in this release.")
+
+    # ════════════════════════════════════════════════════════
+    # SHEET 8: Opt-In Tracker
+    # ════════════════════════════════════════════════════════
+    opt_in_tracker = analysis.get("opt_in_tracker", [])
+    ws_oi = wb.create_sheet("⚙ Opt-In Tracker")
+    ws_oi.freeze_panes = "A2"
+    ws_oi.sheet_properties.tabColor = "E8520A"
+
+    oi_headers = ["Feature", "Module", "Opt-In Required", "Business Impact",
+                  "Action Required", "Effort", "Upgrade Dependency", "Source Citation"]
+    oi_widths = {1: 30, 2: 20, 3: 14, 4: 45, 5: 45, 6: 10, 7: 35, 8: 50}
+    for col_idx, h in enumerate(oi_headers, 1):
+        hdr(ws_oi.cell(row=1, column=col_idx, value=h), fill=orange_fill)
+    ws_oi.row_dimensions[1].height = 28
+    set_widths(ws_oi, oi_widths)
+
+    if opt_in_tracker:
+        for row_idx, oi in enumerate(opt_in_tracker, 2):
+            row_fill = PatternFill("solid", fgColor="FFF3E8") if row_idx % 2 == 0 else white_fill
+            row_data = [
+                oi.get("feature", ""),
+                oi.get("module", ""),
+                "✓ Yes" if oi.get("opt_in_required") else "No",
+                oi.get("business_impact", ""),
+                oi.get("action_required", ""),
+                oi.get("effort", "Medium"),
+                oi.get("upgrade_dependency", ""),
+                oi.get("source_citation", "Inferred — verify against Oracle docs"),
+            ]
+            for col_idx, val in enumerate(row_data, 1):
+                cell = ws_oi.cell(row=row_idx, column=col_idx, value=val)
+                if col_idx == 3:
+                    cell.fill = PatternFill("solid", fgColor="C50034") if val.startswith("✓") else PatternFill("solid", fgColor="1A7A3C")
+                    cell.font = Font(bold=True, size=9, color="FFFFFF")
+                    cell.alignment = Alignment(horizontal="center", vertical="top")
+                    cell.border = thin
+                else:
+                    dat(cell, fill=row_fill)
+            ws_oi.row_dimensions[row_idx].height = 40
+    else:
+        empty_row(ws_oi, len(oi_headers), "No opt-in required features detected.")
+
+    # ════════════════════════════════════════════════════════
+    # SHEET 9: Redwood Impact
+    # ════════════════════════════════════════════════════════
+    redwood_impacts = analysis.get("redwood_impacts", [])
+    ws_rw = wb.create_sheet("🎨 Redwood Impact")
+    ws_rw.freeze_panes = "A2"
+    ws_rw.sheet_properties.tabColor = "1E3C78"
+
+    rw_headers = ["Feature", "Module", "UI Change Type", "Navigation Change",
+                  "Impacted Roles", "Training Required", "Productivity Impact", "Source Citation"]
+    rw_widths = {1: 30, 2: 20, 3: 22, 4: 40, 5: 35, 6: 16, 7: 18, 8: 50}
+    for col_idx, h in enumerate(rw_headers, 1):
+        hdr(ws_rw.cell(row=1, column=col_idx, value=h), fill=blue_fill)
+    ws_rw.row_dimensions[1].height = 28
+    set_widths(ws_rw, rw_widths)
+
+    if redwood_impacts:
+        for row_idx, rw in enumerate(redwood_impacts, 2):
+            row_fill = blue_alt if row_idx % 2 == 0 else white_fill
+            roles = rw.get("impacted_roles", [])
+            roles_str = "\n".join(f"• {r}" for r in roles) if isinstance(roles, list) else str(roles)
+            training = rw.get("training_required", "Yes")
+            prod_impact = rw.get("productivity_impact", "Medium")
+            row_data = [
+                rw.get("feature", ""),
+                rw.get("module", ""),
+                rw.get("ui_change_type", ""),
+                rw.get("navigation_change", ""),
+                roles_str,
+                training,
+                prod_impact,
+                rw.get("source_citation", "Inferred — verify against Oracle docs"),
+            ]
+            for col_idx, val in enumerate(row_data, 1):
+                cell = ws_rw.cell(row=row_idx, column=col_idx, value=val)
+                if col_idx == 6:
+                    cell.fill = PatternFill("solid", fgColor="C50034") if training == "Yes" else PatternFill("solid", fgColor="1A7A3C")
+                    cell.font = Font(bold=True, size=9, color="FFFFFF")
+                    cell.alignment = Alignment(horizontal="center", vertical="top")
+                    cell.border = thin
+                elif col_idx == 7:
+                    color_map = {"High": "C50034", "Medium": "E8520A", "Low": "1A7A3C"}
+                    cell.fill = PatternFill("solid", fgColor=color_map.get(prod_impact, "888888"))
+                    cell.font = Font(bold=True, size=9, color="FFFFFF")
+                    cell.alignment = Alignment(horizontal="center", vertical="top")
+                    cell.border = thin
+                else:
+                    dat(cell, fill=row_fill)
+            ws_rw.row_dimensions[row_idx].height = max(40, len(roles) * 14 + 12)
+    else:
+        empty_row(ws_rw, len(rw_headers), "No Redwood UI changes detected in this release.")
+
+    # ════════════════════════════════════════════════════════
+    # SHEET 10: Coverage Gaps (pillar validation)
+    # ════════════════════════════════════════════════════════
+    coverage_gaps = analysis.get("coverage_gaps", [])
+    ws_cg = wb.create_sheet("📊 Coverage Gaps")
+    ws_cg.freeze_panes = "A2"
+
+    cg_headers = ["Pillar", "Status", "Reason", "Recommendation", "Risk Assessment"]
+    cg_widths = {1: 18, 2: 16, 3: 45, 4: 50, 5: 30}
+    slate_fill = PatternFill("solid", fgColor="374151")
+    for col_idx, h in enumerate(cg_headers, 1):
+        hdr(ws_cg.cell(row=1, column=col_idx, value=h), fill=slate_fill)
+    ws_cg.row_dimensions[1].height = 28
+    set_widths(ws_cg, cg_widths)
+
+    if coverage_gaps:
+        status_colors = {
+            "Not Analyzed": "C50034",
+            "Not In Scope": "888888",
+            "Covered": "1A7A3C",
+        }
+        for row_idx, gap in enumerate(coverage_gaps, 2):
+            status = gap.get("status", "Not In Scope")
+            s_color = status_colors.get(status, "888888")
+            row_fill = PatternFill("solid", fgColor="FFF5F5") if status == "Not Analyzed" else PatternFill("solid", fgColor="F9F9F9")
+            row_data = [gap.get("pillar", ""), status, gap.get("reason", ""),
+                        gap.get("recommendation", ""), gap.get("risk", "")]
+            for col_idx, val in enumerate(row_data, 1):
+                cell = ws_cg.cell(row=row_idx, column=col_idx, value=val)
+                if col_idx == 2:
+                    cell.fill = PatternFill("solid", fgColor=s_color)
+                    cell.font = Font(bold=True, size=9, color="FFFFFF")
+                    cell.alignment = Alignment(horizontal="center", vertical="top")
+                    cell.border = thin
+                else:
+                    dat(cell, fill=row_fill)
+            ws_cg.row_dimensions[row_idx].height = 36
+    else:
+        empty_row(ws_cg, len(cg_headers), "All pillars covered in this analysis. ✓")
+
+    # Update Executive Summary sheet with new stats
+    # Add AI/Opt-In/Redwood stats row to Sheet 1
+    ai_count = stats.get("ai_capabilities_count", 0)
+    opt_count = stats.get("opt_in_required_count", 0)
+    rw_count  = stats.get("redwood_changes_count", 0)
+    cr_count  = stats.get("critical_count", 0)
+
+    ext_stats = [
+        ("Critical Items", cr_count, "8B0000"),
+        ("AI Capabilities", ai_count, "7C3AED"),
+        ("Opt-In Required", opt_count, ORACLE_ORANGE),
+        ("Redwood Changes", rw_count, ORACLE_BLUE),
+    ]
+    ws1.row_dimensions[12].height = 18
+    ws1.row_dimensions[13].height = 38
+    for col_idx, (label, value, color) in enumerate(ext_stats, 1):
+        fill = PatternFill("solid", fgColor=color)
+        lc = ws1.cell(row=12, column=col_idx, value=label)
+        lc.fill = fill
+        lc.font = Font(bold=True, size=9, color="FFFFFF")
+        lc.alignment = Alignment(horizontal="center", vertical="center")
+        lc.border = thin
+        vc = ws1.cell(row=13, column=col_idx, value=value)
+        vc.fill = fill
+        vc.font = Font(bold=True, size=22, color="FFFFFF")
+        vc.alignment = Alignment(horizontal="center", vertical="center")
+        vc.border = thin
+
     # Save
     os.makedirs(output_dir, exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -497,8 +709,8 @@ def build_impact_json(analysis: dict, params: dict, output_dir: str, elapsed_sec
             "generated_at": _now_iso(),
             "oracle_release": params.get("oracle_release", "26A"),
             "module_focus": params.get("module", "All"),
-            "ai_provider": params.get("provider", ""),
-            "ai_model": params.get("model", ""),
+            "provider": params.get("provider", ""),
+            "model": params.get("model", ""),
             "elapsed_seconds": round(elapsed_seconds, 2),
             "version": "1.0.0",
         },

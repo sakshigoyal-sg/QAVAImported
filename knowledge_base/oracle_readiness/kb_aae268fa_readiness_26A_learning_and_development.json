@@ -1,0 +1,213 @@
+{
+  "kb_id": "aae268fa",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:42:55.264320+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Learning and Development",
+    "area": "hcm",
+    "feature_count": 25,
+    "module_count": 8
+  },
+  "summary": "Learning and Development 26A What's New: 25 features across 8 modules. 20 require opt-in/setup.",
+  "keywords": [
+    "Learning and Development",
+    "HCM",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "AI Agents",
+    "Career Development",
+    "Content Providers",
+    "Dynamic Skills",
+    "Grow for Me"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "AI Agents",
+      "module": "AI Agents",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in AI Agents.",
+      "affected_features": [
+        "Updates to the Skills Library Enrichment Agent"
+      ],
+      "key_changes": [
+        "Updates to the Skills Library Enrichment Agent"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Career Development",
+      "module": "Career Development",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Career Development.",
+      "affected_features": [
+        "View Skill Suggestions for Career Roles, Job Requisitions, Gigs, and Role Guides Using Generative AI",
+        "Define and Manage Career Paths",
+        "Recommend Career Roles Using Recommendation Profiles"
+      ],
+      "key_changes": [
+        "View Skill Suggestions for Career Roles, Job Requisitions, Gigs, and Role Guides Using Generative AI",
+        "Define and Manage Career Paths",
+        "Recommend Career Roles Using Recommendation Profiles"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Content Providers",
+      "module": "Content Providers",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Content Providers.",
+      "affected_features": [
+        "LinkedIn Learning Videos Support"
+      ],
+      "key_changes": [
+        "LinkedIn Learning Videos Support"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Dynamic Skills",
+      "module": "Dynamic Skills",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Dynamic Skills.",
+      "affected_features": [
+        "Redwood: View Enhanced Skill Suggestions in Skills Center Using Generative AI",
+        "View Skill Suggestions for Learning Items Using Generative AI"
+      ],
+      "key_changes": [
+        "Redwood: View Enhanced Skill Suggestions in Skills Center Using Generative AI",
+        "View Skill Suggestions for Learning Items Using Generative AI"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Grow for Me",
+      "module": "Grow for Me",
+      "severity": "Low",
+      "severity_justification": "4 features, 4 require opt-in.",
+      "impact_description": "4 new features in Grow for Me.",
+      "affected_features": [
+        "Display Job Profiles, Position Profiles, or Both in Career Roles",
+        "Enhanced Career Role Recommendations to Grow Your Career",
+        "Recommend Career Roles Manually",
+        "View Popular Careers Preferred by Others"
+      ],
+      "key_changes": [
+        "Display Job Profiles, Position Profiles, or Both in Career Roles",
+        "Enhanced Career Role Recommendations to Grow Your Career",
+        "Recommend Career Roles Manually",
+        "View Popular Careers Preferred by Others"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Learners",
+      "module": "Learners",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Learners.",
+      "affected_features": [
+        "Learning Catalog Smart Search Advisor",
+        "Faster Access to Relevant Learning with Enhanced Redwood Filters",
+        "Learning Communications Use Only Official Work Contact Info"
+      ],
+      "key_changes": [
+        "Learning Catalog Smart Search Advisor",
+        "Faster Access to Relevant Learning with Enhanced Redwood Filters",
+        "Learning Communications Use Only Official Work Contact Info"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Learning Administrators",
+      "module": "Learning Administrators",
+      "severity": "Low",
+      "severity_justification": "9 features, 8 require opt-in.",
+      "impact_description": "9 new features in Learning Administrators.",
+      "affected_features": [
+        "Introducing Learning Events",
+        "Introducing Redwood Assignment Management",
+        "Introducing Redwood Course Management",
+        "Redwood Rich Media Player",
+        "Self-Paced Learning Support for Cmi5 Content Type",
+        "Self-Paced Learning Support for an AICC URL",
+        "Self-Paced Learning: Enrollment Form, Evaluations, and Feedback",
+        "Skills Support for Topic and Official Communities",
+        "Self-Paced Learning Translation Editor"
+      ],
+      "key_changes": [
+        "Introducing Learning Events",
+        "Introducing Redwood Assignment Management",
+        "Introducing Redwood Course Management",
+        "Redwood Rich Media Player",
+        "Self-Paced Learning Support for Cmi5 Content Type",
+        "Self-Paced Learning Support for an AICC URL",
+        "Self-Paced Learning: Enrollment Form, Evaluations, and Feedback",
+        "Skills Support for Topic and Official Communities",
+        "Self-Paced Learning Translation Editor"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 8
+    },
+    {
+      "module_name": "Learning and Development Controlled Availability",
+      "module": "Learning and Development Controlled Availability",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Learning and Development Controlled Availability.",
+      "affected_features": [
+        "Create and Manage Skill Rating Assessments",
+        "Use Skill Rating Advisor to Rate Your Skills"
+      ],
+      "key_changes": [
+        "Create and Manage Skill Rating Assessments",
+        "Use Skill Rating Advisor to Rate Your Skills"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "AI Agents",
+    "Career Development",
+    "Content Providers",
+    "Dynamic Skills",
+    "Grow for Me",
+    "Learners",
+    "Learning Administrators",
+    "Learning and Development Controlled Availability"
+  ],
+  "recommended_actions": [
+    "Review AI Agents changes and run regression tests.",
+    "Review Career Development changes and run regression tests.",
+    "Review Content Providers changes and run regression tests.",
+    "Review Dynamic Skills changes and run regression tests.",
+    "Review Grow for Me changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Learning and Development 26A delivers 25 new features and enhancements across 8 functional areas. AI-driven features: 4. Features requiring opt-in or setup: 20.",
+  "ai_capabilities": [
+    "View Skill Suggestions for Career Roles, Job Requisitions, Gigs, and Role Guides Using Generative AI",
+    "Redwood: View Enhanced Skill Suggestions in Skills Center Using Generative AI",
+    "View Skill Suggestions for Learning Items Using Generative AI",
+    "Self-Paced Learning Support for an AICC URL"
+  ]
+}

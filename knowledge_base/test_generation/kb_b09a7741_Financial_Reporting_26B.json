@@ -1,0 +1,119 @@
+{
+  "kb_id": "b09a7741-88fd-444b-aeae-97b77f5b9480",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-02T17:50:40.193957+00:00",
+  "source": "manual",
+  "oracle_version": "26B",
+  "confidence": 0.92,
+  "verified_by_human": true,
+  "expires_at": "2027-07-02T17:50:40.193443+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Financial Reporting",
+    "oracle_release": "26B",
+    "doc_type": "SIT",
+    "provider": "manual",
+    "model": "oracle-expert",
+    "source_filename": "",
+    "process_name": "Record-to-Report"
+  },
+  "keywords": [
+    "financial reporting",
+    "income statement",
+    "balance sheet",
+    "cash flow",
+    "trial balance",
+    "otbi",
+    "frs",
+    "r2r"
+  ],
+  "summary": {
+    "test_cases_count": 2,
+    "elapsed_seconds": 0,
+    "provider": "manual"
+  },
+  "test_cases": [
+    {
+      "tc_id": "FREP-001",
+      "tc_name": "Generate Income Statement for Closed Period",
+      "test_type": "Positive",
+      "priority": "Critical",
+      "test_data": "Ledger: Vision US CORP, Period: Aug 2026, Report: P&L by Department",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Log in as Financial Reporting Manager. Navigate to Financial Reporting > Open Workspace",
+          "navigation_path": "Navigator > Financials > Financial Reporting",
+          "expected_result": "Financial Reporting Studio or workspace opens"
+        },
+        {
+          "step": 2,
+          "action": "Open Income Statement report template. Set Ledger: Vision US CORP, Period: Aug-2026",
+          "navigation_path": "Report parameters",
+          "expected_result": "Parameters set \u2014 report ready to run"
+        },
+        {
+          "step": 3,
+          "action": "Run report. Review revenue, COGS, gross margin, operating expenses, and net income",
+          "navigation_path": "Run",
+          "expected_result": "Income statement generated \u2014 Net Income: 125000 for Aug 2026"
+        },
+        {
+          "step": 4,
+          "action": "Verify report totals agree with GL trial balance balances",
+          "navigation_path": "Cross-check",
+          "expected_result": "Report totals match GL trial balance \u2014 no discrepancies"
+        },
+        {
+          "step": 5,
+          "action": "Export to PDF and distribute to management",
+          "navigation_path": "Export > PDF",
+          "expected_result": "PDF generated and emailed to CFO and Finance Director"
+        }
+      ],
+      "expected_result": "PDF generated and emailed to CFO and Finance Director",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Hire to Retire > Applicant Lifecycle > Analyze Recruiting > Generate Recruiting Intelligence"
+      ]
+    },
+    {
+      "tc_id": "FREP-002",
+      "tc_name": "Run Trial Balance and Verify Period Balances",
+      "test_type": "Positive",
+      "priority": "High",
+      "test_data": "Ledger: Vision US CORP, Period: Aug 2026",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate to General Ledger > Period Close > Trial Balance",
+          "navigation_path": "GL > Reports > Trial Balance",
+          "expected_result": "Trial Balance report page opens"
+        },
+        {
+          "step": 2,
+          "action": "Select Ledger: Vision US CORP, Period: Aug-2026, Run trial balance",
+          "navigation_path": "Parameters",
+          "expected_result": "Trial balance generated"
+        },
+        {
+          "step": 3,
+          "action": "Verify Debits equal Credits \u2014 total difference: 0",
+          "navigation_path": "Report totals",
+          "expected_result": "Trial balance balances \u2014 Debits = Credits = 2,450,000"
+        },
+        {
+          "step": 4,
+          "action": "Identify and investigate any accounts with unexpected zero or negative balances",
+          "navigation_path": "Account analysis",
+          "expected_result": "No anomalies found \u2014 all accounts as expected"
+        }
+      ],
+      "expected_result": "No anomalies found \u2014 all accounts as expected",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Create and Manage Staffing Schedules > Balance Schedule",
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Adjust Customer Balances"
+      ]
+    }
+  ]
+}

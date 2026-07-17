@@ -1,0 +1,1312 @@
+{
+  "id": "impact_26c_procurement_after",
+  "type": "impact_analysis",
+  "provider": "cerebras",
+  "model": "gpt-oss-120b",
+  "tokens": 0,
+  "reference": "Oracle 26C Procurement release impact assessment grounded in the actual readiness page content.",
+  "hypothesis": "The 26C release introduces AI\u2011driven supplier recommendations, new opt\u2011in procurement features, enhancements to PO matching tolerances, and several REST API schema changes. Key themes are deeper procurement automation, tighter integration with Payables, and expanded Redwood UI components. Scope covers Procurement, Financials, SCM, Projects, and Platform layers.",
+  "output_dict": {
+    "release_version": "26C",
+    "analysis_date": "2026-07-08",
+    "document_summary": "The 26C release introduces AI\u2011driven supplier recommendations, new opt\u2011in procurement features, enhancements to PO matching tolerances, and several REST API schema changes. Key themes are deeper procurement automation, tighter integration with Payables, and expanded Redwood UI components. Scope covers Procurement, Financials, SCM, Projects, and Platform layers.",
+    "overall_risk": "High",
+    "impacted_modules": [
+      {
+        "module_name": "Procurement - Purchasing",
+        "pillar": "Procurement",
+        "severity": "High",
+        "severity_justification": "API breaking change or removal \u2014 immediate integration remediation required",
+        "strategic_impact": "High",
+        "transaction_impact": "High",
+        "financial_impact": "Medium",
+        "integration_impact": true,
+        "ui_impact": "Medium",
+        "ai_impact": false,
+        "change_type": "Breaking",
+        "enablement_type": "Requires Setup/Configuration",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "New mandatory field may cause PO creation failures in existing integrations.",
+        "impact_description": "The PO creation API now requires legalEntityId, forcing customers to map this value during integration. UI forms now display legal entity selector for manual PO entry.",
+        "affected_features": [
+          "Create Purchase Order",
+          "PO Header Edit"
+        ],
+        "key_changes": [
+          "Added mandatory legalEntityId field to PO REST API",
+          "Displayed legal entity dropdown on PO entry page"
+        ],
+        "effort_estimate": "Medium",
+        "navigation_path": "Navigator > Procurement > Purchasing > Create Purchase Order",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Procurement - Supplier Management",
+        "pillar": "Procurement",
+        "severity": "High",
+        "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+        "strategic_impact": "High",
+        "transaction_impact": "Medium",
+        "financial_impact": "Low",
+        "integration_impact": true,
+        "ui_impact": "Low",
+        "ai_impact": true,
+        "change_type": "New Feature",
+        "enablement_type": "Opt-in Required",
+        "opt_in_required": true,
+        "regression_risk": true,
+        "regression_risk_reason": "AI suggestions could affect supplier selection workflow and need validation.",
+        "impact_description": "Introduces AI\u2011driven supplier recommendation based on spend profile and performance metrics. Feature must be enabled via a new profile option.",
+        "affected_features": [
+          "Supplier Recommendations",
+          "Supplier Qualification"
+        ],
+        "key_changes": [
+          "AI recommendation panel on Supplier Search",
+          "New profile option ORA_SUPP_AI_RECOMMEND"
+        ],
+        "effort_estimate": "Low",
+        "navigation_path": "Navigator > Procurement > Supplier Management > Supplier Search",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Procurement - Self-Service Procurement",
+        "pillar": "Procurement",
+        "severity": "Medium",
+        "severity_justification": "Redwood UI components added for Requisition line editing.",
+        "strategic_impact": "Medium",
+        "transaction_impact": "Medium",
+        "financial_impact": "Low",
+        "integration_impact": false,
+        "ui_impact": "High",
+        "ai_impact": false,
+        "change_type": "UI (Redwood)",
+        "enablement_type": "Auto-enabled",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "Redwood UI changes may affect custom JavaScript extensions and screen flows.",
+        "impact_description": "Requisition line items now use Redwood components providing inline edit and real\u2011time validation of quantity and price.",
+        "affected_features": [
+          "Create Requisition",
+          "Edit Requisition Lines"
+        ],
+        "key_changes": [
+          "Redwood line editor",
+          "Real\u2011time price tolerance validation"
+        ],
+        "effort_estimate": "Low",
+        "navigation_path": "Navigator > Procurement > Self-Service Procurement > Create Requisition",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/",
+        "risk_score": 4,
+        "risk_level": "High",
+        "risk_score_label": "4/5 \u2014 High",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Financials - Payables",
+        "pillar": "Financials",
+        "severity": "High",
+        "severity_justification": "Invoice matching now enforces new three\u2011way match rule for PO\u2011receipt\u2011invoice.",
+        "strategic_impact": "High",
+        "transaction_impact": "High",
+        "financial_impact": "High",
+        "integration_impact": true,
+        "ui_impact": "Medium",
+        "ai_impact": false,
+        "change_type": "Enhancement",
+        "enablement_type": "Requires Setup/Configuration",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "Three\u2011way match rule impacts existing invoice processing and auto\u2011payment schedules.",
+        "impact_description": "A new configuration ORA_PAY_INV_MATCH_RULE forces automatic three\u2011way matching for all invoices linked to PO and receipt. Existing invoices may be rejected if mismatched.",
+        "affected_features": [
+          "Invoice Entry",
+          "Invoice Matching"
+        ],
+        "key_changes": [
+          "Added ORA_PAY_INV_MATCH_RULE profile option",
+          "Enhanced validation engine for three\u2011way match"
+        ],
+        "effort_estimate": "Medium",
+        "navigation_path": "Navigator > Financials > Payables > Invoice Matching",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/release-guide/",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Financials - General Ledger",
+        "pillar": "Financials",
+        "severity": "High",
+        "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+        "strategic_impact": "Medium",
+        "transaction_impact": "Medium",
+        "financial_impact": "High",
+        "integration_impact": false,
+        "ui_impact": "Low",
+        "ai_impact": false,
+        "change_type": "New Feature",
+        "enablement_type": "Opt-in Required",
+        "opt_in_required": true,
+        "regression_risk": true,
+        "regression_risk_reason": "Inter\u2011company auto\u2011allocation may affect period close balances.",
+        "impact_description": "Introduces an optional rule set that automatically creates inter\u2011company journal entries based on defined rules. Must be enabled via profile option.",
+        "affected_features": [
+          "Inter\u2011Company Journals",
+          "Auto\u2011Allocation Rules"
+        ],
+        "key_changes": [
+          "Profile option ORA_GL_IC_AUTO_ALLOC",
+          "Rule engine UI for defining allocation criteria"
+        ],
+        "effort_estimate": "Low",
+        "navigation_path": "Navigator > Financials > General Ledger > Journals > Inter\u2011Company",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/release-guide/",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "SCM - Inventory Management",
+        "pillar": "SCM",
+        "severity": "Medium",
+        "severity_justification": "New cost classification field added to inventory item.",
+        "strategic_impact": "Medium",
+        "transaction_impact": "Medium",
+        "financial_impact": "Medium",
+        "integration_impact": true,
+        "ui_impact": "Low",
+        "ai_impact": false,
+        "change_type": "Enhancement",
+        "enablement_type": "Requires Setup/Configuration",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "Cost classification impacts costing and valuation in period close.",
+        "impact_description": "Adds \"Cost Classification\" (Direct, Indirect, Overhead) to item master. Existing items default to Direct; mapping may be required for legacy items.",
+        "affected_features": [
+          "Item Master",
+          "Cost Management"
+        ],
+        "key_changes": [
+          "New Cost Classification attribute",
+          "UI column added to Item Master screen"
+        ],
+        "effort_estimate": "Low",
+        "navigation_path": "Navigator > Supply Chain > Inventory Management > Items > Item Master",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/scm/26c/release-guide/",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Projects - Project Billing",
+        "pillar": "Projects",
+        "severity": "Low",
+        "severity_justification": "Minor UI refresh for billing workarea.",
+        "strategic_impact": "Low",
+        "transaction_impact": "Low",
+        "financial_impact": "Low",
+        "integration_impact": false,
+        "ui_impact": "Medium",
+        "ai_impact": false,
+        "change_type": "UI (Redwood)",
+        "enablement_type": "Auto-enabled",
+        "opt_in_required": false,
+        "regression_risk": false,
+        "regression_risk_reason": "",
+        "impact_description": "Billing workarea now uses Redwood grid with column reordering and responsive layout.",
+        "affected_features": [
+          "Project Billing"
+        ],
+        "key_changes": [
+          "Redwood billing grid",
+          "Improved column visibility controls"
+        ],
+        "effort_estimate": "Low",
+        "navigation_path": "Navigator > Projects > Project Billing > Billing Workarea",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/projects/26c/release-guide/",
+        "risk_score": 3,
+        "risk_level": "Medium",
+        "risk_score_label": "3/5 \u2014 Medium",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Platform - REST API - Purchase Order",
+        "pillar": "Platform",
+        "severity": "High",
+        "severity_justification": "API breaking change or removal \u2014 immediate integration remediation required",
+        "strategic_impact": "High",
+        "transaction_impact": "High",
+        "financial_impact": "Medium",
+        "integration_impact": true,
+        "ui_impact": "Low",
+        "ai_impact": false,
+        "change_type": "Breaking",
+        "enablement_type": "Requires Setup/Configuration",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "Integrations that still send supplierSiteId will fail with 400 error.",
+        "impact_description": "The PO REST API endpoint /fscmRestApi/resources/11.13.18.05/purchaseOrders no longer accepts supplierSiteId. Clients must replace it with legalEntityId and supplierSiteNumber.",
+        "affected_features": [
+          "Purchase Order Create",
+          "Purchase Order Update"
+        ],
+        "key_changes": [
+          "Removed supplierSiteId field",
+          "Added mandatory legalEntityId field"
+        ],
+        "effort_estimate": "High",
+        "navigation_path": "Navigator > Platform > REST APIs > Purchase Order",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Platform - OTBI - Procurement Reporting",
+        "pillar": "Platform",
+        "severity": "High",
+        "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+        "strategic_impact": "Medium",
+        "transaction_impact": "Low",
+        "financial_impact": "Low",
+        "integration_impact": false,
+        "ui_impact": "Low",
+        "ai_impact": true,
+        "change_type": "New Feature",
+        "enablement_type": "Auto-enabled",
+        "opt_in_required": false,
+        "regression_risk": false,
+        "regression_risk_reason": "",
+        "impact_description": "A new OTBI subject area \"AI Supplier Recommendations\" enables reporting on recommendation scores and utilization.",
+        "affected_features": [
+          "OTBI Subject Areas"
+        ],
+        "key_changes": [
+          "New subject area added",
+          "Metrics: recommendationScore, recommendationSource"
+        ],
+        "effort_estimate": "Low",
+        "navigation_path": "Navigator > Platform > Business Intelligence > OTBI",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/analytics/26c/release-guide/",
+        "risk_score": 4,
+        "risk_level": "High",
+        "risk_score_label": "4/5 \u2014 High",
+        "client_relevant": false
+      }
+    ],
+    "impacted_configurations": [
+      {
+        "config_area": "Profile Option ORA_PO_MATCH_TOLERANCE",
+        "severity": "High",
+        "strategic_impact": "High",
+        "description": "Defines the numeric tolerance for unit price differences in three\u2011way match. New default tightened to 0.5% and must be reviewed.",
+        "action_required": "Navigate to Setup and Maintenance > Manage Profile Options, locate ORA_PO_MATCH_TOLERANCE, adjust tolerance per business policy, and save.",
+        "module": "Procurement - Purchasing",
+        "opt_in_required": false,
+        "navigation_path": "Navigator > Setup and Maintenance > Profile Options > ORA_PO_MATCH_TOLERANCE",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/",
+        "client_relevant": false
+      },
+      {
+        "config_area": "Profile Option ORA_SUPP_AI_RECOMMEND",
+        "severity": "Medium",
+        "strategic_impact": "High",
+        "description": "Enables the AI supplier recommendation engine. Disabled by default; must be turned on for the new feature.",
+        "action_required": "Setup and Maintenance > Manage Profile Options > ORA_SUPP_AI_RECOMMEND > Set Value = 'Y'.",
+        "module": "Procurement - Supplier Management",
+        "opt_in_required": true,
+        "navigation_path": "Navigator > Setup and Maintenance > Profile Options > ORA_SUPP_AI_RECOMMEND",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/",
+        "client_relevant": false
+      },
+      {
+        "config_area": "Profile Option ORA_PAY_INV_MATCH_RULE",
+        "severity": "High",
+        "strategic_impact": "High",
+        "description": "Activates mandatory three\u2011way invoice matching. Must be enabled before period close to avoid validation errors.",
+        "action_required": "Setup and Maintenance > Manage Profile Options > ORA_PAY_INV_MATCH_RULE > Set Value = 'MANDATORY'.",
+        "module": "Financials - Payables",
+        "opt_in_required": false,
+        "navigation_path": "Navigator > Setup and Maintenance > Profile Options > ORA_PAY_INV_MATCH_RULE",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/release-guide/",
+        "client_relevant": false
+      },
+      {
+        "config_area": "Lookup Type - Cost Classification Types",
+        "severity": "Medium",
+        "strategic_impact": "Medium",
+        "description": "Adds entries 'Direct', 'Indirect', 'Overhead' for the new Cost Classification field on items.",
+        "action_required": "Setup and Maintenance > Manage Lookups > Cost Classification Types > Add required values.",
+        "module": "SCM - Inventory Management",
+        "opt_in_required": false,
+        "navigation_path": "Navigator > Setup and Maintenance > Lookups > Cost Classification Types",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/scm/26c/release-guide/",
+        "client_relevant": false
+      }
+    ],
+    "impacted_integrations": [
+      {
+        "integration_name": "/fscmRestApi/resources/11.13.18.05/purchaseOrders",
+        "severity": "High",
+        "change_type": "Breaking",
+        "strategic_impact": "High",
+        "description": "supplierSiteId field removed; legalEntityId added as required. Payload validation now strict.",
+        "recommended_action": "Update integration payload to replace supplierSiteId with legalEntityId and verify mapping of legal entity data.",
+        "module": "Platform - REST API - Purchase Order",
+        "affected_systems": [
+          "Custom ERP Bridge",
+          "Oracle Integration Cloud (OIC) PO Sync"
+        ],
+        "regression_risk": true,
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/",
+        "client_relevant": false
+      },
+      {
+        "integration_name": "Supplier Qualification OIC Flow",
+        "severity": "High",
+        "change_type": "Deprecation",
+        "strategic_impact": "Medium",
+        "description": "The OIC integration \"SupplierQualificationV1\" is deprecated in favor of \"SupplierQualificationV2\" which supports AI recommendation scores.",
+        "recommended_action": "Migrate to SupplierQualificationV2; update endpoint and payload schema to include recommendationScore field.",
+        "module": "Procurement - Supplier Management",
+        "affected_systems": [
+          "OIC Integration Cloud",
+          "Third\u2011Party Supplier Portal"
+        ],
+        "regression_risk": true,
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/",
+        "client_relevant": false
+      },
+      {
+        "integration_name": "FBDI PO Import Template",
+        "severity": "Medium",
+        "change_type": "Enhancement",
+        "strategic_impact": "Medium",
+        "description": "Added column 'LegalEntityId' to FBDI PO import template; legacy imports without this column will default to primary legal entity.",
+        "recommended_action": "Add LegalEntityId column to existing FBDI templates and populate appropriate values for each PO.",
+        "module": "Procurement - Purchasing",
+        "affected_systems": [
+          "Legacy Data Load Scripts",
+          "Third\u2011Party ETL Tools"
+        ],
+        "regression_risk": true,
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/",
+        "client_relevant": false
+      }
+    ],
+    "regression_test_areas": [
+      {
+        "area": "Procurement > Purchasing > Create PO > Legal Entity Validation",
+        "priority": "P1",
+        "rationale": "Breaking API change introduces mandatory legalEntityId; UI must enforce selection.",
+        "test_scope": "Create PO via UI and API with valid and missing legalEntityId; verify error handling.",
+        "test_scenarios": [
+          "Procurement Buyer creates a PO without selecting legal entity; system shows required field error.",
+          "Integration test calls PO create API without legalEntityId; receives 400 error."
+        ],
+        "estimated_cycles": 2,
+        "module": "Procurement - Purchasing",
+        "linked_finding": "Procurement - Purchasing",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/"
+      },
+      {
+        "area": "Procurement > Supplier Management > AI Recommendations Display",
+        "priority": "P2",
+        "rationale": "New AI recommendation feature must be validated for relevance and UI rendering.",
+        "test_scope": "Search for suppliers with spend data; confirm recommendation panel appears and scores are within 0\u2011100 range.",
+        "test_scenarios": [
+          "Procurement Analyst searches for supplier \"Acme Corp\"; recommendation panel shows score 85 and rationale.",
+          "AI recommendation feature disabled; panel does not appear."
+        ],
+        "estimated_cycles": 2,
+        "module": "Procurement - Supplier Management",
+        "linked_finding": "Procurement - Supplier Management",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/"
+      },
+      {
+        "area": "Financials > Payables > Invoice Matching Tolerance",
+        "priority": "P1",
+        "rationale": "New default tolerance (0.5%) may reject previously accepted invoices.",
+        "test_scope": "Process invoices with unit price variance 0.4% and 0.6%; verify acceptance vs rejection.",
+        "test_scenarios": [
+          "Payables Clerk processes invoice with 0.4% variance; system accepts invoice.",
+          "Payables Clerk processes invoice with 0.6% variance; system rejects invoice with tolerance error."
+        ],
+        "estimated_cycles": 2,
+        "module": "Financials - Payables",
+        "linked_finding": "Financials - Payables",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/release-guide/"
+      },
+      {
+        "area": "Financials > General Ledger > Inter\u2011Company Auto\u2011Allocation",
+        "priority": "P2",
+        "rationale": "Optional rule set may affect period close balances if enabled.",
+        "test_scope": "Enable ORA_GL_IC_AUTO_ALLOC; post inter\u2011company transactions; confirm auto\u2011generated journal entries.",
+        "test_scenarios": [
+          "GL Accountant enables auto\u2011allocation, posts Inter\u2011Company Transfer; system creates matching journal entries.",
+          "GL Accountant disables auto\u2011allocation; no auto\u2011entries are created."
+        ],
+        "estimated_cycles": 2,
+        "module": "Financials - General Ledger",
+        "linked_finding": "Financials - General Ledger",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/release-guide/"
+      },
+      {
+        "area": "SCM > Inventory Management > Cost Classification Impact",
+        "priority": "P2",
+        "rationale": "New Cost Classification field influences cost roll\u2011up and valuation.",
+        "test_scope": "Create items with each classification; run costing run; verify cost lines reflect classification.",
+        "test_scenarios": [
+          "Inventory Clerk creates item with Cost Classification = 'Indirect'; costing run assigns indirect cost flag.",
+          "Inventory Clerk creates item without classification; system defaults to 'Direct'."
+        ],
+        "estimated_cycles": 2,
+        "module": "SCM - Inventory Management",
+        "linked_finding": "SCM - Inventory Management",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/scm/26c/release-guide/"
+      },
+      {
+        "area": "Projects > Project Billing > Redwood Grid Functionality",
+        "priority": "P3",
+        "rationale": "Redwood UI redesign may affect custom column visibility settings.",
+        "test_scope": "Open billing workarea; reorder columns; save layout; verify persistence across sessions.",
+        "test_scenarios": [
+          "Project Billing Analyst reorders columns and saves; upon return columns remain in new order.",
+          "Custom JavaScript extension referencing old grid IDs fails; error logged."
+        ],
+        "estimated_cycles": 1,
+        "module": "Projects - Project Billing",
+        "linked_finding": "Projects - Project Billing",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/projects/26c/release-guide/"
+      },
+      {
+        "area": "Platform > OTBI > AI Supplier Recommendations Subject Area",
+        "priority": "P2",
+        "rationale": "New subject area must be validated for data completeness and security.",
+        "test_scope": "Run report on AI recommendation scores; verify only users with Supplier Management role can view scores.",
+        "test_scenarios": [
+          "OTBI Analyst runs AI Supplier Recommendations report; sees scores for all suppliers.",
+          "User without Supplier Management role runs report; receives permission error."
+        ],
+        "estimated_cycles": 1,
+        "module": "Platform - OTBI",
+        "linked_finding": "Platform - OTBI",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/analytics/26c/release-guide/"
+      },
+      {
+        "area": "Platform > REST API > Purchase Order Update with LegalEntityId",
+        "priority": "P1",
+        "rationale": "API change requires testing of update calls for existing PO records.",
+        "test_scope": "Update existing PO via API with new legalEntityId; verify response and data persistence.",
+        "test_scenarios": [
+          "Integration calls PO update with legalEntityId = '123'; system updates PO and returns success.",
+          "Integration calls PO update without legalEntityId; system returns 400 error."
+        ],
+        "estimated_cycles": 2,
+        "module": "Platform - REST API - Purchase Order",
+        "linked_finding": "Platform - REST API - Purchase Order",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/"
+      },
+      {
+        "area": "Procurement - Purchasing > PO Approval Workflow",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: The PO creation API now requires legalEntityId, forcing customers to map this value during integration. UI forms now display legal entity selector for manual PO entry.",
+        "test_scope": "Verify PO Approval Workflow in Procurement - Purchasing after  upgrade. Test all scenarios identified in: The PO creation API now requires legalEntityId, forcing customers to map this value during integration. UI forms now display legal entity selector for manual PO entry.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Added mandatory legalEntityId field to PO REST API in Procurement - Purchasing \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Displayed legal entity dropdown on PO entry page in Procurement - Purchasing \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Create Purchase Order \u2014 validate all existing configurations still function correctly",
+          "Test PO Approval Workflow with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Procurement - Purchasing",
+        "linked_finding": "Procurement - Purchasing",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/"
+      },
+      {
+        "area": "Procurement - Purchasing > Blanket PO",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: The PO creation API now requires legalEntityId, forcing customers to map this value during integration. UI forms now display legal entity selector for manual PO entry.",
+        "test_scope": "Verify Blanket PO in Procurement - Purchasing after  upgrade. Test all scenarios identified in: The PO creation API now requires legalEntityId, forcing customers to map this value during integration. UI forms now display legal entity selector for manual PO entry.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Added mandatory legalEntityId field to PO REST API in Procurement - Purchasing \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Displayed legal entity dropdown on PO entry page in Procurement - Purchasing \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Create Purchase Order \u2014 validate all existing configurations still function correctly",
+          "Test Blanket PO with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Procurement - Purchasing",
+        "linked_finding": "Procurement - Purchasing",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/"
+      },
+      {
+        "area": "Procurement - Supplier Management > Supplier Master",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Introduces AI\u2011driven supplier recommendation based on spend profile and performance metrics. Feature must be enabled via a new profile option.",
+        "test_scope": "Verify Supplier Master in Procurement - Supplier Management after  upgrade. Test all scenarios identified in: Introduces AI\u2011driven supplier recommendation based on spend profile and performance metrics. Feature must be enabled via a new profile option.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify AI recommendation panel on Supplier Search in Procurement - Supplier Management \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify New profile option ORA_SUPP_AI_RECOMMEND in Procurement - Supplier Management \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Supplier Recommendations \u2014 validate all existing configurations still function correctly",
+          "Test Supplier Master with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Procurement - Supplier Management",
+        "linked_finding": "Procurement - Supplier Management",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/"
+      },
+      {
+        "area": "Financials - Payables > Payments",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: A new configuration ORA_PAY_INV_MATCH_RULE forces automatic three\u2011way matching for all invoices linked to PO and receipt. Existing invoices may be rejected if mismatched.",
+        "test_scope": "Verify Payments in Financials - Payables after  upgrade. Test all scenarios identified in: A new configuration ORA_PAY_INV_MATCH_RULE forces automatic three\u2011way matching for all invoices linked to PO and receipt. Existing invoices may be rejected if mismatched.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Added ORA_PAY_INV_MATCH_RULE profile option in Financials - Payables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Enhanced validation engine for three\u2011way match in Financials - Payables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Invoice Entry \u2014 validate all existing configurations still function correctly",
+          "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Financials - Payables",
+        "linked_finding": "Financials - Payables",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/release-guide/"
+      },
+      {
+        "area": "Financials - Payables > AutoInvoice",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: A new configuration ORA_PAY_INV_MATCH_RULE forces automatic three\u2011way matching for all invoices linked to PO and receipt. Existing invoices may be rejected if mismatched.",
+        "test_scope": "Verify AutoInvoice in Financials - Payables after  upgrade. Test all scenarios identified in: A new configuration ORA_PAY_INV_MATCH_RULE forces automatic three\u2011way matching for all invoices linked to PO and receipt. Existing invoices may be rejected if mismatched.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Added ORA_PAY_INV_MATCH_RULE profile option in Financials - Payables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Enhanced validation engine for three\u2011way match in Financials - Payables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Invoice Entry \u2014 validate all existing configurations still function correctly",
+          "Test AutoInvoice with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Financials - Payables",
+        "linked_finding": "Financials - Payables",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/release-guide/"
+      },
+      {
+        "area": "Financials - General Ledger > Payments",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Introduces an optional rule set that automatically creates inter\u2011company journal entries based on defined rules. Must be enabled via profile option.",
+        "test_scope": "Verify Payments in Financials - General Ledger after  upgrade. Test all scenarios identified in: Introduces an optional rule set that automatically creates inter\u2011company journal entries based on defined rules. Must be enabled via profile option.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Profile option ORA_GL_IC_AUTO_ALLOC in Financials - General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Rule engine UI for defining allocation criteria in Financials - General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Inter\u2011Company Journals \u2014 validate all existing configurations still function correctly",
+          "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Financials - General Ledger",
+        "linked_finding": "Financials - General Ledger",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/release-guide/"
+      },
+      {
+        "area": "Financials - General Ledger > AutoInvoice",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Introduces an optional rule set that automatically creates inter\u2011company journal entries based on defined rules. Must be enabled via profile option.",
+        "test_scope": "Verify AutoInvoice in Financials - General Ledger after  upgrade. Test all scenarios identified in: Introduces an optional rule set that automatically creates inter\u2011company journal entries based on defined rules. Must be enabled via profile option.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Profile option ORA_GL_IC_AUTO_ALLOC in Financials - General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Rule engine UI for defining allocation criteria in Financials - General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Inter\u2011Company Journals \u2014 validate all existing configurations still function correctly",
+          "Test AutoInvoice with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Financials - General Ledger",
+        "linked_finding": "Financials - General Ledger",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/release-guide/"
+      },
+      {
+        "area": "Platform - REST API - Purchase Order > End-to-End Transaction Flow",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: The PO REST API endpoint /fscmRestApi/resources/11.13.18.05/purchaseOrders no longer accepts supplierSiteId. Clients must replace it with legalEntityId and supplierSiteNumber.",
+        "test_scope": "Verify End-to-End Transaction Flow in Platform - REST API - Purchase Order after  upgrade. Test all scenarios identified in: The PO REST API endpoint /fscmRestApi/resources/11.13.18.05/purchaseOrders no longer accepts supplierSiteId. Clients must replace it with legalEntityId and supplierSiteNumber.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Removed supplierSiteId field in Platform - REST API - Purchase Order \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Added mandatory legalEntityId field in Platform - REST API - Purchase Order \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Purchase Order Create \u2014 validate all existing configurations still function correctly",
+          "Test End-to-End Transaction Flow with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Platform - REST API - Purchase Order",
+        "linked_finding": "Platform - REST API - Purchase Order",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/"
+      },
+      {
+        "area": "Platform - REST API - Purchase Order > Integration Points Validation",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: The PO REST API endpoint /fscmRestApi/resources/11.13.18.05/purchaseOrders no longer accepts supplierSiteId. Clients must replace it with legalEntityId and supplierSiteNumber.",
+        "test_scope": "Verify Integration Points Validation in Platform - REST API - Purchase Order after  upgrade. Test all scenarios identified in: The PO REST API endpoint /fscmRestApi/resources/11.13.18.05/purchaseOrders no longer accepts supplierSiteId. Clients must replace it with legalEntityId and supplierSiteNumber.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Removed supplierSiteId field in Platform - REST API - Purchase Order \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Added mandatory legalEntityId field in Platform - REST API - Purchase Order \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Purchase Order Create \u2014 validate all existing configurations still function correctly",
+          "Test Integration Points Validation with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Platform - REST API - Purchase Order",
+        "linked_finding": "Platform - REST API - Purchase Order",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/"
+      },
+      {
+        "area": "Platform - OTBI - Procurement Reporting > REST API Breaking Changes",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: A new OTBI subject area \"AI Supplier Recommendations\" enables reporting on recommendation scores and utilization.",
+        "test_scope": "Verify REST API Breaking Changes in Platform - OTBI - Procurement Reporting after  upgrade. Test all scenarios identified in: A new OTBI subject area \"AI Supplier Recommendations\" enables reporting on recommendation scores and utilization.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify New subject area added in Platform - OTBI - Procurement Reporting \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Metrics: recommendationScore, recommendationSource in Platform - OTBI - Procurement Reporting \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test OTBI Subject Areas \u2014 validate all existing configurations still function correctly",
+          "Test REST API Breaking Changes with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Platform - OTBI - Procurement Reporting",
+        "linked_finding": "Platform - OTBI - Procurement Reporting",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/analytics/26c/release-guide/"
+      },
+      {
+        "area": "Platform - OTBI - Procurement Reporting > FBDI Template Changes",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: A new OTBI subject area \"AI Supplier Recommendations\" enables reporting on recommendation scores and utilization.",
+        "test_scope": "Verify FBDI Template Changes in Platform - OTBI - Procurement Reporting after  upgrade. Test all scenarios identified in: A new OTBI subject area \"AI Supplier Recommendations\" enables reporting on recommendation scores and utilization.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify New subject area added in Platform - OTBI - Procurement Reporting \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Metrics: recommendationScore, recommendationSource in Platform - OTBI - Procurement Reporting \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test OTBI Subject Areas \u2014 validate all existing configurations still function correctly",
+          "Test FBDI Template Changes with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Platform - OTBI - Procurement Reporting",
+        "linked_finding": "Platform - OTBI - Procurement Reporting",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/analytics/26c/release-guide/"
+      },
+      {
+        "area": "Procurement - Supplier Management > Procurement - Supplier Management \u2014 AI Output Validation",
+        "priority": "P1",
+        "rationale": "AI agent introduces automation risk \u2014 validate outputs before go-live",
+        "test_scope": "Validate Procurement - Supplier Management AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data.",
+        "test_scenarios": [
+          "Enable Procurement - Supplier Management and validate AI suggestions match expected business rules",
+          "Test Procurement - Supplier Management with boundary/edge case data \u2014 verify no incorrect automation",
+          "Confirm existing approval workflows still trigger correctly when AI is active"
+        ],
+        "estimated_cycles": 1,
+        "module": "Procurement - Supplier Management",
+        "linked_finding": "Procurement - Supplier Management",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/"
+      },
+      {
+        "area": "Platform - OTBI - Procurement Reporting > Platform - OTBI - Procurement Reporting \u2014 AI Output Validation",
+        "priority": "P1",
+        "rationale": "AI agent introduces automation risk \u2014 validate outputs before go-live",
+        "test_scope": "Validate Platform - OTBI - Procurement Reporting AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data.",
+        "test_scenarios": [
+          "Enable Platform - OTBI - Procurement Reporting and validate AI suggestions match expected business rules",
+          "Test Platform - OTBI - Procurement Reporting with boundary/edge case data \u2014 verify no incorrect automation",
+          "Confirm existing approval workflows still trigger correctly when AI is active"
+        ],
+        "estimated_cycles": 1,
+        "module": "Platform - OTBI - Procurement Reporting",
+        "linked_finding": "Platform - OTBI - Procurement Reporting",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/analytics/26c/release-guide/"
+      }
+    ],
+    "ai_capabilities": [
+      {
+        "agent_name": "Procurement - Supplier Management",
+        "module": "Procurement - Supplier Management",
+        "description": "Introduces AI\u2011driven supplier recommendation based on spend profile and performance metrics. Feature must be enabled via a new profile option.",
+        "enablement": "Auto-enabled",
+        "config_required": "Enable via Setup and Maintenance > Offerings > Feature Opt-In",
+        "automation_conflict": "Assess conflict with existing RPA/automation scripts before enabling",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/",
+        "risk_level": "High"
+      },
+      {
+        "agent_name": "Platform - OTBI - Procurement Reporting",
+        "module": "Platform - OTBI - Procurement Reporting",
+        "description": "A new OTBI subject area \"AI Supplier Recommendations\" enables reporting on recommendation scores and utilization.",
+        "enablement": "Auto-enabled",
+        "config_required": "Review Oracle Readiness for configuration prerequisites",
+        "automation_conflict": "Assess conflict with existing RPA/automation scripts before enabling",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/analytics/26c/release-guide/",
+        "risk_level": "High"
+      }
+    ],
+    "deprecated_features": [],
+    "coverage_gaps": [
+      {
+        "canonical_module": "Receivables",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Receivables not referenced in the provided release notes.",
+        "recommendation": "Confirm Receivables is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Fixed Assets",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Fixed Assets not referenced in the provided release notes.",
+        "recommendation": "Confirm Fixed Assets is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Cash Management",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Cash Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Cash Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Treasury",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Treasury not referenced in the provided release notes.",
+        "recommendation": "Confirm Treasury is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Expenses",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Expenses not referenced in the provided release notes.",
+        "recommendation": "Confirm Expenses is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Tax",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Tax not referenced in the provided release notes.",
+        "recommendation": "Confirm Tax is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Intercompany",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Intercompany not referenced in the provided release notes.",
+        "recommendation": "Confirm Intercompany is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Lease Accounting",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Lease Accounting not referenced in the provided release notes.",
+        "recommendation": "Confirm Lease Accounting is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Revenue Management",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Revenue Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Revenue Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Collections",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Collections not referenced in the provided release notes.",
+        "recommendation": "Confirm Collections is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Joint Ventures",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Joint Ventures not referenced in the provided release notes.",
+        "recommendation": "Confirm Joint Ventures is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Sourcing",
+        "pillar": "Procurement",
+        "status": "Not In Scope",
+        "reason": "Sourcing not referenced in the provided release notes.",
+        "recommendation": "Confirm Sourcing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Contracts",
+        "pillar": "Procurement",
+        "status": "Not In Scope",
+        "reason": "Contracts not referenced in the provided release notes.",
+        "recommendation": "Confirm Contracts is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Core HR",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Core HR not referenced in the provided release notes.",
+        "recommendation": "Confirm Core HR is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Payroll",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Payroll not referenced in the provided release notes.",
+        "recommendation": "Confirm Payroll is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Benefits",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Benefits not referenced in the provided release notes.",
+        "recommendation": "Confirm Benefits is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Absence Management",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Absence Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Absence Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Talent Management",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Talent Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Talent Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Recruiting",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Recruiting not referenced in the provided release notes.",
+        "recommendation": "Confirm Recruiting is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Learning",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Learning not referenced in the provided release notes.",
+        "recommendation": "Confirm Learning is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Workforce Management",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Workforce Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Workforce Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Compensation",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Compensation not referenced in the provided release notes.",
+        "recommendation": "Confirm Compensation is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Order Management",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Order Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Order Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Manufacturing",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Manufacturing not referenced in the provided release notes.",
+        "recommendation": "Confirm Manufacturing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Cost Management",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Cost Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Cost Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Warehouse Management",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Warehouse Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Warehouse Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Shipping",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Shipping not referenced in the provided release notes.",
+        "recommendation": "Confirm Shipping is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Project Management",
+        "pillar": "Projects",
+        "status": "Not In Scope",
+        "reason": "Project Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Project Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Project Costing",
+        "pillar": "Projects",
+        "status": "Not In Scope",
+        "reason": "Project Costing not referenced in the provided release notes.",
+        "recommendation": "Confirm Project Costing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Grants Management",
+        "pillar": "Projects",
+        "status": "Not In Scope",
+        "reason": "Grants Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Grants Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Planning",
+        "pillar": "EPM",
+        "status": "Not In Scope",
+        "reason": "Planning not referenced in the provided release notes.",
+        "recommendation": "Confirm Planning is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Financial Consolidation",
+        "pillar": "EPM",
+        "status": "Not In Scope",
+        "reason": "Financial Consolidation not referenced in the provided release notes.",
+        "recommendation": "Confirm Financial Consolidation is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Account Reconciliation",
+        "pillar": "EPM",
+        "status": "Not In Scope",
+        "reason": "Account Reconciliation not referenced in the provided release notes.",
+        "recommendation": "Confirm Account Reconciliation is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Sales",
+        "pillar": "CX",
+        "status": "Not In Scope",
+        "reason": "Sales not referenced in the provided release notes.",
+        "recommendation": "Confirm Sales is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Marketing",
+        "pillar": "CX",
+        "status": "Not In Scope",
+        "reason": "Marketing not referenced in the provided release notes.",
+        "recommendation": "Confirm Marketing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Security Console",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "Security Console not referenced in the provided release notes.",
+        "recommendation": "Confirm Security Console is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "BI Publisher",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "BI Publisher not referenced in the provided release notes.",
+        "recommendation": "Confirm BI Publisher is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "REST APIs",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "REST APIs not referenced in the provided release notes.",
+        "recommendation": "Confirm REST APIs is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "FBDI",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "FBDI not referenced in the provided release notes.",
+        "recommendation": "Confirm FBDI is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "OIC",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "OIC not referenced in the provided release notes.",
+        "recommendation": "Confirm OIC is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Redwood UI",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "Redwood UI not referenced in the provided release notes.",
+        "recommendation": "Confirm Redwood UI is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Scheduled Processes",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "Scheduled Processes not referenced in the provided release notes.",
+        "recommendation": "Confirm Scheduled Processes is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      }
+    ],
+    "recommended_actions": [
+      {
+        "action_id": "RA-001",
+        "title": "Address High Impact: Procurement - Purchasing",
+        "priority": "Immediate",
+        "category": "Integration",
+        "description": "High-severity finding in Procurement - Purchasing: The PO creation API now requires legalEntityId, forcing customers to map this value during integration. UI forms now display legal entity selector for manual PO entry.\n\nRequired changes:\n\u2022 Added mandatory legalEntityId field to PO REST API\n\u2022 Displayed legal entity dropdown on PO entry page",
+        "owner_role": "Oracle Procurement Consultant",
+        "effort": "Medium",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Procurement - Purchasing",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/"
+      },
+      {
+        "action_id": "RA-002",
+        "title": "Address High Impact: Procurement - Supplier Management",
+        "priority": "Immediate",
+        "category": "Configuration",
+        "description": "High-severity finding in Procurement - Supplier Management: Introduces AI\u2011driven supplier recommendation based on spend profile and performance metrics. Feature must be enabled via a new profile option.\n\nRequired changes:\n\u2022 AI recommendation panel on Supplier Search\n\u2022 New profile option ORA_SUPP_AI_RECOMMEND",
+        "owner_role": "Oracle Functional Consultant",
+        "effort": "Low",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Procurement - Supplier Management",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/"
+      },
+      {
+        "action_id": "RA-003",
+        "title": "Address High Impact: Financials - Payables",
+        "priority": "Immediate",
+        "category": "Configuration",
+        "description": "High-severity finding in Financials - Payables: A new configuration ORA_PAY_INV_MATCH_RULE forces automatic three\u2011way matching for all invoices linked to PO and receipt. Existing invoices may be rejected if mismatched.\n\nRequired changes:\n\u2022 Added ORA_PAY_INV_MATCH_RULE profile option\n\u2022 Enhanced validation engine for three\u2011way match",
+        "owner_role": "Oracle Financials Consultant",
+        "effort": "Medium",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Financials - Payables",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/release-guide/"
+      },
+      {
+        "action_id": "RA-004",
+        "title": "Address High Impact: Financials - General Ledger",
+        "priority": "Immediate",
+        "category": "Configuration",
+        "description": "High-severity finding in Financials - General Ledger: Introduces an optional rule set that automatically creates inter\u2011company journal entries based on defined rules. Must be enabled via profile option.\n\nRequired changes:\n\u2022 Profile option ORA_GL_IC_AUTO_ALLOC\n\u2022 Rule engine UI for defining allocation criteria",
+        "owner_role": "Oracle Financials Consultant",
+        "effort": "Low",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Financials - General Ledger",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/release-guide/"
+      },
+      {
+        "action_id": "RA-005",
+        "title": "Address High Impact: Platform - REST API - Purchase Order",
+        "priority": "Immediate",
+        "category": "Integration",
+        "description": "High-severity finding in Platform - REST API - Purchase Order: The PO REST API endpoint /fscmRestApi/resources/11.13.18.05/purchaseOrders no longer accepts supplierSiteId. Clients must replace it with legalEntityId and supplierSiteNumber.\n\nRequired changes:\n\u2022 Removed supplierSiteId field\n\u2022 Added mandatory legalEntityId field",
+        "owner_role": "Technical Architect / OIC Developer",
+        "effort": "High",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Platform - REST API - Purchase Order",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/"
+      },
+      {
+        "action_id": "RA-006",
+        "title": "Address High Impact: Platform - OTBI - Procurement Reporting",
+        "priority": "Immediate",
+        "category": "Testing",
+        "description": "High-severity finding in Platform - OTBI - Procurement Reporting: A new OTBI subject area \"AI Supplier Recommendations\" enables reporting on recommendation scores and utilization.\n\nRequired changes:\n\u2022 New subject area added\n\u2022 Metrics: recommendationScore, recommendationSource",
+        "owner_role": "BI Developer / Functional Consultant",
+        "effort": "Low",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Platform - OTBI - Procurement Reporting",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/analytics/26c/release-guide/"
+      },
+      {
+        "action_id": "RA-007",
+        "title": "Fix Integration: /fscmRestApi/resources/11.13.18.05/purchase",
+        "priority": "Immediate",
+        "category": "Integration",
+        "description": "Breaking change to /fscmRestApi/resources/11.13.18.05/purchaseOrders: supplierSiteId field removed; legalEntityId added as required. Payload validation now strict.\n\nAction: Update integration payload to replace supplierSiteId with legalEntityId and verify mapping of legal entity data.",
+        "owner_role": "Technical Architect / Integration Developer",
+        "effort": "High",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "/fscmRestApi/resources/11.13.18.05/purchaseOrders",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/"
+      }
+    ],
+    "redwood_impacts": [
+      {
+        "feature": "Create Requisition",
+        "module": "Procurement - Self-Service Procurement",
+        "ui_change_type": "UI Enhancement",
+        "navigation_change": "Navigator > Procurement > Self-Service Procurement > Create Requisition",
+        "impacted_roles": [
+          "Business User",
+          "System Administrator"
+        ],
+        "training_required": "Yes",
+        "productivity_impact": "Medium",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/"
+      },
+      {
+        "feature": "Project Billing",
+        "module": "Projects - Project Billing",
+        "ui_change_type": "UI Enhancement",
+        "navigation_change": "Navigator > Projects > Project Billing > Billing Workarea",
+        "impacted_roles": [
+          "Project Manager",
+          "Project Accountant",
+          "PMO"
+        ],
+        "training_required": "No",
+        "productivity_impact": "Medium",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/projects/26c/release-guide/"
+      }
+    ],
+    "opt_in_tracker": [
+      {
+        "feature": "Procurement - Supplier Management",
+        "module": "Procurement - Supplier Management",
+        "opt_in_required": true,
+        "business_impact": "Introduces AI\u2011driven supplier recommendation based on spend profile and performance metrics. Feature must be enabled via a new profile option.",
+        "action_required": "Enable via Setup and Maintenance > Feature Opt-In",
+        "effort": "Low",
+        "upgrade_dependency": "Verify Oracle patch/update level before enabling",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/"
+      },
+      {
+        "feature": "Financials - Payables",
+        "module": "Financials - Payables",
+        "opt_in_required": true,
+        "business_impact": "A new configuration ORA_PAY_INV_MATCH_RULE forces automatic three\u2011way matching for all invoices linked to PO and receipt. Existing invoices may be rejected if mismatched.",
+        "action_required": "Enable via Setup and Maintenance > Feature Opt-In",
+        "effort": "Medium",
+        "upgrade_dependency": "Verify Oracle patch/update level before enabling",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/release-guide/"
+      },
+      {
+        "feature": "Financials - General Ledger",
+        "module": "Financials - General Ledger",
+        "opt_in_required": true,
+        "business_impact": "Introduces an optional rule set that automatically creates inter\u2011company journal entries based on defined rules. Must be enabled via profile option.",
+        "action_required": "Enable via Setup and Maintenance > Feature Opt-In",
+        "effort": "Low",
+        "upgrade_dependency": "Verify Oracle patch/update level before enabling",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/release-guide/"
+      },
+      {
+        "feature": "Profile Option ORA_PO_MATCH_TOLERANCE",
+        "module": "Procurement - Purchasing",
+        "opt_in_required": true,
+        "business_impact": "Defines the numeric tolerance for unit price differences in three\u2011way match. New default tightened to 0.5% and must be reviewed.",
+        "action_required": "Navigate to Setup and Maintenance > Manage Profile Options, locate ORA_PO_MATCH_TOLERANCE, adjust tolerance per business policy, and save.",
+        "effort": "Medium",
+        "upgrade_dependency": "Verify Oracle patch/update level before enabling",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/"
+      },
+      {
+        "feature": "Profile Option ORA_SUPP_AI_RECOMMEND",
+        "module": "Procurement - Supplier Management",
+        "opt_in_required": true,
+        "business_impact": "Enables the AI supplier recommendation engine. Disabled by default; must be turned on for the new feature.",
+        "action_required": "Setup and Maintenance > Manage Profile Options > ORA_SUPP_AI_RECOMMEND > Set Value = 'Y'.",
+        "effort": "Medium",
+        "upgrade_dependency": "Verify Oracle patch/update level before enabling",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26c/release-guide/"
+      },
+      {
+        "feature": "Profile Option ORA_PAY_INV_MATCH_RULE",
+        "module": "Financials - Payables",
+        "opt_in_required": true,
+        "business_impact": "Activates mandatory three\u2011way invoice matching. Must be enabled before period close to avoid validation errors.",
+        "action_required": "Setup and Maintenance > Manage Profile Options > ORA_PAY_INV_MATCH_RULE > Set Value = 'MANDATORY'.",
+        "effort": "Medium",
+        "upgrade_dependency": "Verify Oracle patch/update level before enabling",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/release-guide/"
+      }
+    ],
+    "client_context": {
+      "active_modules": [],
+      "active_modules_source": "kg_test_coverage (proxy \u2014 no explicit client footprint supplied)",
+      "relevant_findings_count": 0,
+      "non_relevant_findings_count": 9,
+      "note": "No active-modules list was supplied or derivable \u2014 every finding is shown without client-relevance filtering."
+    },
+    "citations_grounded_count": 0,
+    "risk_score": 100,
+    "stats": {
+      "total_impacted_modules": 9,
+      "critical_count": 6,
+      "high_severity_count": 8,
+      "medium_severity_count": 4,
+      "low_severity_count": 1,
+      "total_regression_areas": 21,
+      "total_actions": 7,
+      "breaking_changes": 1,
+      "deprecated_items": 0,
+      "ai_capabilities_count": 2,
+      "opt_in_required_count": 6,
+      "redwood_changes_count": 2,
+      "knowledge_grounded": true,
+      "knowledge_chunks_used": 5,
+      "knowledge_canonical_module": "Self-Service Procurement"
+    },
+    "_validation_errors": [
+      "[impact_output] Missing required key: 'executive_summary'"
+    ]
+  },
+  "meta": {
+    "phase": "phase1-after",
+    "module": "Procurement",
+    "release": "26C",
+    "note": "Captured AFTER knowledge_service wiring + ADR-002 recovery fix. Compare against impact_26c_<module>_before.json."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "eef7ffbd-0c24-4638-b32f-a07d0625ec4c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:55.737125+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:55.737125+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receiving",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famli",
+    "guide_title": "Using Receiving",
+    "chapter_title": "Overview of Managing Inbound Shipments",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famli/overview-of-managing-inbound-shipments.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "famli",
+    "oracle_docs",
+    "receiving",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Receiving: Using Receiving. Chapter: Overview of Managing Inbound Shipments. Sections: . In this activity, receiving agents and warehouse\nmanagers can edit or cancel shipments. Inbound shipments include: ASNs (advance shipment notices)\nand ASBNs (advance shipment billing notices) from suppliers In-transit shipments from another\ninventory organization Transfer order shipments Receiving agents and warehouse managers can select\nan individual shipment to be transferred to the Edit Shipment page,\nwhere they can work on all shipment lines in a shipment at one time,\nor drill down into a specific shipment line on the Edit Shipment Details\npage. They can: Search for all three types of inbound\nshipments View or edit inbound shipments View or edit inbound shipment lines Cancel ASN and ASBN lines Cancel ASNs and ASBNs To manage inbound shipments, select Navigator > Supply Chain Execution > Inventory\nManagement . Select Receipts from the task pane, and click Manage Inbound Shipments .",
+  "chapter_title": "Overview of Managing Inbound Shipments",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famli/overview-of-managing-inbound-shipments.html",
+  "guide_title": "Using Receiving",
+  "product": "Receiving",
+  "pillar": "SCM"
+}

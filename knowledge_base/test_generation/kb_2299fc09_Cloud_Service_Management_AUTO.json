@@ -1,0 +1,1661 @@
+{
+  "kb_id": "2299fc09",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-16T17:37:42.302270",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.75,
+  "verified_by_human": true,
+  "expires_at": "2026-10-14T17:37:42.302270",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cloud Service Management",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "source_filename": "Cloud Service Management — Bulk Coverage Gap Closure",
+    "process_name": "Cloud Service Management — Coverage Gap Closure"
+  },
+  "keywords": [
+    "cloud service management",
+    "gap closure",
+    "taxonomy coverage"
+  ],
+  "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Cloud Service Management.",
+  "requirements": {
+    "process_name": "Cloud Service Management — Coverage Gap Closure",
+    "module": "Cloud Service Management",
+    "release": "AUTO",
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Implement Finance Policies, Procedures & Regulations"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Manage Cloud Service > Administer Cloud Services > Manage Availability"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Manage Cloud Service > Provide Cloud Service Support > Manage Incidents"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Manage Cloud Service > Plan Cloud Service Updates > Maintain 52 Week Rolling Plan"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Manage Cloud Service > Manage Environments > Manage Environment Refreshes"
+      },
+      {
+        "id": "GAP-11",
+        "description": "Manage Cloud Service > Manage Cloud Service Updates > Manage Innovation Project"
+      },
+      {
+        "id": "GAP-12",
+        "description": "Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates"
+      },
+      {
+        "id": "GAP-13",
+        "description": "Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
+      },
+      {
+        "id": "GAP-14",
+        "description": "Manage Cloud Service > Manage Cloud Service Updates > Manage PaaS Extension updates"
+      },
+      {
+        "id": "GAP-15",
+        "description": "Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture"
+      },
+      {
+        "id": "GAP-16",
+        "description": "Manage Cloud Service > Manage Cloud Service Testing > Manage Testing Tools"
+      },
+      {
+        "id": "GAP-17",
+        "description": "Manage Cloud Service > Manage Cloud Service Testing > Manage Test Scripts"
+      },
+      {
+        "id": "GAP-18",
+        "description": "Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Tools"
+      },
+      {
+        "id": "GAP-19",
+        "description": "Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Content"
+      },
+      {
+        "id": "GAP-20",
+        "description": "Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Delivery"
+      },
+      {
+        "id": "GAP-21",
+        "description": "Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network"
+      },
+      {
+        "id": "GAP-22",
+        "description": "Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Assess Usefulness/ Applicability of New Functionality"
+      },
+      {
+        "id": "GAP-23",
+        "description": "Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Review performance of In-flight OCA Services and Programmed Against KPIs/ budget"
+      },
+      {
+        "id": "GAP-24",
+        "description": "Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Update Cloud Services Roadmap"
+      },
+      {
+        "id": "GAP-25",
+        "description": "Optimise Business Adoption of Cloud Services > Confirm Impact of Adopting Cloud Services > Conduct OCA Service Impact Assessment"
+      },
+      {
+        "id": "GAP-26",
+        "description": "Optimise Business Adoption of Cloud Services > Confirm Impact of Adopting Cloud Services > Update Cloud Solution Roadmap"
+      }
+    ],
+    "business_processes": []
+  },
+  "test_cases": [
+    {
+      "tc_name": "Define New Cloud Service",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Access to Cloud Service Management"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Cloud Service Management",
+          "navigation_path": "Navigator > Service Management > Cloud Service Management",
+          "ui_element": "Cloud Service Management link",
+          "test_data": "None",
+          "expected_result": "Cloud Service Management page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new cloud service",
+          "navigation_path": "Navigator > Service Management > Cloud Service Management > Manage Cloud Services",
+          "ui_element": "Create Cloud Service button",
+          "test_data": "New cloud service details",
+          "expected_result": "New cloud service created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Define solution architecture",
+          "navigation_path": "Navigator > Service Management > Cloud Service Management > Manage Cloud Services > Solution Architecture",
+          "ui_element": "Solution Architecture tab",
+          "test_data": "Solution architecture details",
+          "expected_result": "Solution architecture defined successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify new cloud service",
+          "navigation_path": "Navigator > Service Management > Cloud Service Management > Manage Cloud Services",
+          "ui_element": "Cloud Services table",
+          "test_data": "New cloud service name",
+          "expected_result": "New cloud service displayed in the list"
+        }
+      ],
+      "expected_final_outcome": "New cloud service is defined and displayed in the cloud service list",
+      "tc_id": "GAP-2299-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "source": "l3_gap_closure",
+      "l2_process": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy",
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy"
+      ]
+    },
+    {
+      "tc_name": "Conduct Feasibility Study for New Service",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Access to Cloud Service Management"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Cloud Service Management",
+          "navigation_path": "Navigator > Service Management > Cloud Service Management",
+          "ui_element": "Cloud Service Management link",
+          "test_data": "None",
+          "expected_result": "Cloud Service Management page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new cloud service",
+          "navigation_path": "Navigator > Service Management > Cloud Service Management > Manage Cloud Services",
+          "ui_element": "Create Cloud Service button",
+          "test_data": "New cloud service details",
+          "expected_result": "New cloud service created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Conduct feasibility study",
+          "navigation_path": "Navigator > Service Management > Cloud Service Management > Manage Cloud Services > Feasibility Study",
+          "ui_element": "Feasibility Study tab",
+          "test_data": "Feasibility study details",
+          "expected_result": "Feasibility study conducted successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify feasibility study results",
+          "navigation_path": "Navigator > Service Management > Cloud Service Management > Manage Cloud Services > Feasibility Study",
+          "ui_element": "Feasibility Study results",
+          "test_data": "Feasibility study results",
+          "expected_result": "Feasibility study results displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Feasibility study is conducted and results are displayed correctly",
+      "tc_id": "GAP-2299-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "source": "l3_gap_closure",
+      "l2_process": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service",
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      ]
+    },
+    {
+      "tc_name": "Determine Cost Center and Recovery Strategy",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Access to Cloud Service Financial Management"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Cloud Service Financial Management",
+          "navigation_path": "Navigator > Financial Management > Cloud Service Financial Management",
+          "ui_element": "Cloud Service Financial Management link",
+          "test_data": "None",
+          "expected_result": "Cloud Service Financial Management page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new cost center",
+          "navigation_path": "Navigator > Financial Management > Cloud Service Financial Management > Manage Cost Centers",
+          "ui_element": "Create Cost Center button",
+          "test_data": "New cost center details",
+          "expected_result": "New cost center created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Determine cost recovery strategy",
+          "navigation_path": "Navigator > Financial Management > Cloud Service Financial Management > Manage Cost Recovery Strategies",
+          "ui_element": "Cost Recovery Strategies tab",
+          "test_data": "Cost recovery strategy details",
+          "expected_result": "Cost recovery strategy determined successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify cost center and recovery strategy",
+          "navigation_path": "Navigator > Financial Management > Cloud Service Financial Management > Manage Cost Centers",
+          "ui_element": "Cost Centers table",
+          "test_data": "New cost center name",
+          "expected_result": "New cost center and recovery strategy displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Cost center and cost recovery strategy are determined and displayed correctly",
+      "tc_id": "GAP-2299-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "source": "l3_gap_closure",
+      "l2_process": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)"
+      ]
+    },
+    {
+      "tc_name": "Implement Finance Policies and Procedures",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Access to Cloud Service Financial Management"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Cloud Service Financial Management",
+          "navigation_path": "Navigator > Financial Management > Cloud Service Financial Management",
+          "ui_element": "Cloud Service Financial Management link",
+          "test_data": "None",
+          "expected_result": "Cloud Service Financial Management page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new finance policy",
+          "navigation_path": "Navigator > Financial Management > Cloud Service Financial Management > Manage Finance Policies",
+          "ui_element": "Create Finance Policy button",
+          "test_data": "New finance policy details",
+          "expected_result": "New finance policy created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Implement finance procedures",
+          "navigation_path": "Navigator > Financial Management > Cloud Service Financial Management > Manage Finance Procedures",
+          "ui_element": "Finance Procedures tab",
+          "test_data": "Finance procedure details",
+          "expected_result": "Finance procedures implemented successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify finance policies and procedures",
+          "navigation_path": "Navigator > Financial Management > Cloud Service Financial Management > Manage Finance Policies",
+          "ui_element": "Finance Policies table",
+          "test_data": "New finance policy name",
+          "expected_result": "New finance policy and procedures displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Finance policies and procedures are implemented and displayed correctly",
+      "tc_id": "GAP-2299-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "source": "l3_gap_closure",
+      "l2_process": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Implement Finance Policies, Procedures & Regulations",
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Implement Finance Policies, Procedures & Regulations"
+      ]
+    },
+    {
+      "tc_name": "Administer Oracle Cloud Account and Services",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Access to Oracle Cloud Account"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Oracle Cloud Account",
+          "navigation_path": "Navigator > Cloud Account > Oracle Cloud Account",
+          "ui_element": "Oracle Cloud Account link",
+          "test_data": "None",
+          "expected_result": "Oracle Cloud Account page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new Oracle Cloud service",
+          "navigation_path": "Navigator > Cloud Account > Oracle Cloud Account > Manage Services",
+          "ui_element": "Create Service button",
+          "test_data": "New service details",
+          "expected_result": "New service created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Configure service settings",
+          "navigation_path": "Navigator > Cloud Account > Oracle Cloud Account > Manage Services > Service Settings",
+          "ui_element": "Service Settings tab",
+          "test_data": "Service settings details",
+          "expected_result": "Service settings configured successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify Oracle Cloud account and services",
+          "navigation_path": "Navigator > Cloud Account > Oracle Cloud Account > Manage Services",
+          "ui_element": "Services table",
+          "test_data": "New service name",
+          "expected_result": "New service displayed in the list"
+        }
+      ],
+      "expected_final_outcome": "Oracle Cloud account and services are administered and displayed correctly",
+      "tc_id": "GAP-2299-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
+      ]
+    },
+    {
+      "tc_name": "Verify Service Availability",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Cloud service is created",
+        "Service catalog is configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Service Availability page",
+          "navigation_path": "Navigator > Service Management > Administer Cloud Services > Manage Availability",
+          "ui_element": "Service Availability table",
+          "test_data": "None",
+          "expected_result": "Service availability table is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Verify service availability",
+          "navigation_path": "Navigator > Service Management > Administer Cloud Services > Manage Availability",
+          "ui_element": "Service Availability table",
+          "test_data": "Service name",
+          "expected_result": "Service availability is displayed correctly"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify service details",
+          "navigation_path": "Navigator > Service Management > Administer Cloud Services > Manage Availability",
+          "ui_element": "Service details section",
+          "test_data": "Service name",
+          "expected_result": "Service details are displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Service availability is verified successfully",
+      "tc_id": "GAP-2299-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Cloud Service > Administer Cloud Services > Manage Availability",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Manage Availability"
+      ]
+    },
+    {
+      "tc_name": "Create and Resolve Incident",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Cloud service is created",
+        "Incident management is configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Incident Management page",
+          "navigation_path": "Navigator > Service Management > Provide Cloud Service Support > Manage Incidents",
+          "ui_element": "Incident table",
+          "test_data": "None",
+          "expected_result": "Incident table is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new incident",
+          "navigation_path": "Navigator > Service Management > Provide Cloud Service Support > Manage Incidents",
+          "ui_element": "Create Incident button",
+          "test_data": "Incident details",
+          "expected_result": "Incident is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Resolve incident",
+          "navigation_path": "Navigator > Service Management > Provide Cloud Service Support > Manage Incidents",
+          "ui_element": "Resolve Incident button",
+          "test_data": "Resolution details",
+          "expected_result": "Incident is resolved successfully"
+        }
+      ],
+      "expected_final_outcome": "Incident is created and resolved successfully",
+      "tc_id": "GAP-2299-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Cloud Service > Provide Cloud Service Support > Manage Incidents",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Provide Cloud Service Support > Manage Incidents"
+      ]
+    },
+    {
+      "tc_name": "Verify Data Security",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Cloud service is created",
+        "Data security is configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Data Security page",
+          "navigation_path": "Navigator > Service Management > Secure Cloud Applications and Data > Manage Data",
+          "ui_element": "Data Security table",
+          "test_data": "None",
+          "expected_result": "Data security table is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Verify data encryption",
+          "navigation_path": "Navigator > Service Management > Secure Cloud Applications and Data > Manage Data",
+          "ui_element": "Data Encryption section",
+          "test_data": "Data name",
+          "expected_result": "Data encryption is enabled"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify access control",
+          "navigation_path": "Navigator > Service Management > Secure Cloud Applications and Data > Manage Data",
+          "ui_element": "Access Control section",
+          "test_data": "User role",
+          "expected_result": "Access control is enforced correctly"
+        }
+      ],
+      "expected_final_outcome": "Data security is verified successfully",
+      "tc_id": "GAP-2299-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
+      ]
+    },
+    {
+      "tc_name": "Update 52 Week Rolling Plan",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Cloud service is created",
+        "52 week rolling plan is configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to 52 Week Rolling Plan page",
+          "navigation_path": "Navigator > Service Management > Plan Cloud Service Updates > Maintain 52 Week Rolling Plan",
+          "ui_element": "52 Week Rolling Plan table",
+          "test_data": "None",
+          "expected_result": "52 week rolling plan table is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Update plan details",
+          "navigation_path": "Navigator > Service Management > Plan Cloud Service Updates > Maintain 52 Week Rolling Plan",
+          "ui_element": "Plan Details section",
+          "test_data": "Plan details",
+          "expected_result": "Plan details are updated successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify plan updates",
+          "navigation_path": "Navigator > Service Management > Plan Cloud Service Updates > Maintain 52 Week Rolling Plan",
+          "ui_element": "52 Week Rolling Plan table",
+          "test_data": "None",
+          "expected_result": "Plan updates are reflected correctly"
+        }
+      ],
+      "expected_final_outcome": "52 week rolling plan is updated successfully",
+      "tc_id": "GAP-2299-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Cloud Service > Plan Cloud Service Updates > Maintain 52 Week Rolling Plan",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Plan Cloud Service Updates > Maintain 52 Week Rolling Plan"
+      ]
+    },
+    {
+      "tc_name": "Refresh Environment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Cloud service is created",
+        "Environment is configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Environment Refresh page",
+          "navigation_path": "Navigator > Service Management > Manage Environments > Manage Environment Refreshes",
+          "ui_element": "Environment Refresh table",
+          "test_data": "None",
+          "expected_result": "Environment refresh table is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Initiate environment refresh",
+          "navigation_path": "Navigator > Service Management > Manage Environments > Manage Environment Refreshes",
+          "ui_element": "Refresh Environment button",
+          "test_data": "Refresh details",
+          "expected_result": "Environment refresh is initiated successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify environment refresh status",
+          "navigation_path": "Navigator > Service Management > Manage Environments > Manage Environment Refreshes",
+          "ui_element": "Environment Refresh table",
+          "test_data": "None",
+          "expected_result": "Environment refresh status is updated correctly"
+        }
+      ],
+      "expected_final_outcome": "Environment is refreshed successfully",
+      "tc_id": "GAP-2299-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Cloud Service > Manage Environments > Manage Environment Refreshes",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Environments > Manage Environment Refreshes"
+      ]
+    },
+    {
+      "tc_name": "Create Innovation Project",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Cloud Service Manager role",
+        "Existing cloud service"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Innovation Project page",
+          "navigation_path": "Navigator > Service > Innovation Projects",
+          "ui_element": "Innovation Projects link",
+          "test_data": "",
+          "expected_result": "Innovation Projects page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new innovation project",
+          "navigation_path": "Navigator > Service > Innovation Projects",
+          "ui_element": "Create button",
+          "test_data": "Project name and description",
+          "expected_result": "New innovation project created"
+        },
+        {
+          "step_no": 4,
+          "action": "Assign project team members",
+          "navigation_path": "Navigator > Service > Innovation Projects",
+          "ui_element": "Team tab",
+          "test_data": "Team member names",
+          "expected_result": "Team members assigned to project"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify project creation",
+          "navigation_path": "Navigator > Service > Innovation Projects",
+          "ui_element": "Project details page",
+          "test_data": "",
+          "expected_result": "Project details page displayed with correct information"
+        }
+      ],
+      "expected_final_outcome": "Innovation project created and team members assigned successfully",
+      "tc_id": "GAP-2299-011",
+      "scenario_id": "GAP-11",
+      "requirement_id": "GAP-11",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Cloud Service > Manage Cloud Service Updates > Manage Innovation Project",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Innovation Project"
+      ]
+    },
+    {
+      "tc_name": "Apply Configuration Update",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Cloud Service Manager role",
+        "Existing cloud service"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Configuration Updates page",
+          "navigation_path": "Navigator > Service > Configuration Updates",
+          "ui_element": "Configuration Updates link",
+          "test_data": "",
+          "expected_result": "Configuration Updates page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for available updates",
+          "navigation_path": "Navigator > Service > Configuration Updates",
+          "ui_element": "Search button",
+          "test_data": "Update name or description",
+          "expected_result": "Available updates listed"
+        },
+        {
+          "step_no": 4,
+          "action": "Apply selected update",
+          "navigation_path": "Navigator > Service > Configuration Updates",
+          "ui_element": "Apply button",
+          "test_data": "Update name",
+          "expected_result": "Update applied successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify update application",
+          "navigation_path": "Navigator > Service > Configuration Updates",
+          "ui_element": "Update details page",
+          "test_data": "",
+          "expected_result": "Update details page displayed with correct information"
+        }
+      ],
+      "expected_final_outcome": "Configuration update applied successfully",
+      "tc_id": "GAP-2299-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates"
+      ]
+    },
+    {
+      "tc_name": "Apply Integration Update",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Cloud Service Manager role",
+        "Existing cloud service"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Integration Updates page",
+          "navigation_path": "Navigator > Service > Integration Updates",
+          "ui_element": "Integration Updates link",
+          "test_data": "",
+          "expected_result": "Integration Updates page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for available updates",
+          "navigation_path": "Navigator > Service > Integration Updates",
+          "ui_element": "Search button",
+          "test_data": "Update name or description",
+          "expected_result": "Available updates listed"
+        },
+        {
+          "step_no": 4,
+          "action": "Apply selected update",
+          "navigation_path": "Navigator > Service > Integration Updates",
+          "ui_element": "Apply button",
+          "test_data": "Update name",
+          "expected_result": "Update applied successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify update application",
+          "navigation_path": "Navigator > Service > Integration Updates",
+          "ui_element": "Update details page",
+          "test_data": "",
+          "expected_result": "Update details page displayed with correct information"
+        }
+      ],
+      "expected_final_outcome": "Integration update applied successfully",
+      "tc_id": "GAP-2299-013",
+      "scenario_id": "GAP-13",
+      "requirement_id": "GAP-13",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
+      ]
+    },
+    {
+      "tc_name": "Apply PaaS Extension Update",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Cloud Service Manager role",
+        "Existing cloud service"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to PaaS Extension Updates page",
+          "navigation_path": "Navigator > Service > PaaS Extension Updates",
+          "ui_element": "PaaS Extension Updates link",
+          "test_data": "",
+          "expected_result": "PaaS Extension Updates page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for available updates",
+          "navigation_path": "Navigator > Service > PaaS Extension Updates",
+          "ui_element": "Search button",
+          "test_data": "Update name or description",
+          "expected_result": "Available updates listed"
+        },
+        {
+          "step_no": 4,
+          "action": "Apply selected update",
+          "navigation_path": "Navigator > Service > PaaS Extension Updates",
+          "ui_element": "Apply button",
+          "test_data": "Update name",
+          "expected_result": "Update applied successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify update application",
+          "navigation_path": "Navigator > Service > PaaS Extension Updates",
+          "ui_element": "Update details page",
+          "test_data": "",
+          "expected_result": "Update details page displayed with correct information"
+        }
+      ],
+      "expected_final_outcome": "PaaS Extension update applied successfully",
+      "tc_id": "GAP-2299-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Cloud Service > Manage Cloud Service Updates > Manage PaaS Extension updates",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage PaaS Extension updates"
+      ]
+    },
+    {
+      "tc_name": "Update Testing Strategy",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Cloud Service Manager role",
+        "Existing cloud service"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Testing Strategy page",
+          "navigation_path": "Navigator > Service > Testing Strategy",
+          "ui_element": "Testing Strategy link",
+          "test_data": "",
+          "expected_result": "Testing Strategy page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Update testing strategy",
+          "navigation_path": "Navigator > Service > Testing Strategy",
+          "ui_element": "Edit button",
+          "test_data": "Updated strategy details",
+          "expected_result": "Testing strategy updated successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify updated testing strategy",
+          "navigation_path": "Navigator > Service > Testing Strategy",
+          "ui_element": "Testing Strategy details page",
+          "test_data": "",
+          "expected_result": "Updated testing strategy details displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Review and approve updated testing strategy",
+          "navigation_path": "Navigator > Service > Testing Strategy",
+          "ui_element": "Approve button",
+          "test_data": "",
+          "expected_result": "Updated testing strategy approved and active"
+        }
+      ],
+      "expected_final_outcome": "Testing strategy updated and approved successfully",
+      "tc_id": "GAP-2299-015",
+      "scenario_id": "GAP-15",
+      "requirement_id": "GAP-15",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture"
+      ]
+    },
+    {
+      "tc_name": "Create Testing Tool",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions",
+        "At least one cloud service exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Cloud Service Testing",
+          "navigation_path": "Navigator > Service > Cloud Service Management > Manage Cloud Service Testing",
+          "ui_element": "Manage Testing Tools link",
+          "test_data": "None",
+          "expected_result": "Manage Testing Tools page displays"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new testing tool",
+          "navigation_path": "Navigator > Service > Cloud Service Management > Manage Cloud Service Testing > Manage Testing Tools",
+          "ui_element": "Create button",
+          "test_data": "Tool name, description",
+          "expected_result": "New testing tool created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify the new testing tool",
+          "navigation_path": "Navigator > Service > Cloud Service Management > Manage Cloud Service Testing > Manage Testing Tools",
+          "ui_element": "Tools table",
+          "test_data": "None",
+          "expected_result": "New testing tool is listed"
+        },
+        {
+          "step_no": 5,
+          "action": "Edit the new testing tool",
+          "navigation_path": "Navigator > Service > Cloud Service Management > Manage Cloud Service Testing > Manage Testing Tools",
+          "ui_element": "Edit button",
+          "test_data": "Updated tool name, description",
+          "expected_result": "Testing tool updated successfully"
+        }
+      ],
+      "expected_final_outcome": "A new testing tool is created, verified, and updated successfully",
+      "tc_id": "GAP-2299-016",
+      "scenario_id": "GAP-16",
+      "requirement_id": "GAP-16",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Cloud Service > Manage Cloud Service Testing > Manage Testing Tools",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Manage Testing Tools"
+      ]
+    },
+    {
+      "tc_name": "Create Test Script",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions",
+        "At least one cloud service exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Cloud Service Testing",
+          "navigation_path": "Navigator > Service > Cloud Service Management > Manage Cloud Service Testing",
+          "ui_element": "Manage Test Scripts link",
+          "test_data": "None",
+          "expected_result": "Manage Test Scripts page displays"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new test script",
+          "navigation_path": "Navigator > Service > Cloud Service Management > Manage Cloud Service Testing > Manage Test Scripts",
+          "ui_element": "Create button",
+          "test_data": "Script name, description",
+          "expected_result": "New test script created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify the new test script",
+          "navigation_path": "Navigator > Service > Cloud Service Management > Manage Cloud Service Testing > Manage Test Scripts",
+          "ui_element": "Scripts table",
+          "test_data": "None",
+          "expected_result": "New test script is listed"
+        },
+        {
+          "step_no": 5,
+          "action": "Assign the test script to a testing tool",
+          "navigation_path": "Navigator > Service > Cloud Service Management > Manage Cloud Service Testing > Manage Test Scripts",
+          "ui_element": "Assign to Tool button",
+          "test_data": "Testing tool name",
+          "expected_result": "Test script assigned to the testing tool successfully"
+        }
+      ],
+      "expected_final_outcome": "A new test script is created, verified, and assigned to a testing tool successfully",
+      "tc_id": "GAP-2299-017",
+      "scenario_id": "GAP-17",
+      "requirement_id": "GAP-17",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Cloud Service > Manage Cloud Service Testing > Manage Test Scripts",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Manage Test Scripts"
+      ]
+    },
+    {
+      "tc_name": "Create Training Tool",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions",
+        "At least one cloud service exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Cloud Service Skills and Knowledge",
+          "navigation_path": "Navigator > Service > Cloud Service Management > Manage Cloud Service Skills and Knowledge",
+          "ui_element": "Manage Training Tools link",
+          "test_data": "None",
+          "expected_result": "Manage Training Tools page displays"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new training tool",
+          "navigation_path": "Navigator > Service > Cloud Service Management > Manage Cloud Service Skills and Knowledge > Manage Training Tools",
+          "ui_element": "Create button",
+          "test_data": "Tool name, description",
+          "expected_result": "New training tool created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify the new training tool",
+          "navigation_path": "Navigator > Service > Cloud Service Management > Manage Cloud Service Skills and Knowledge > Manage Training Tools",
+          "ui_element": "Tools table",
+          "test_data": "None",
+          "expected_result": "New training tool is listed"
+        },
+        {
+          "step_no": 5,
+          "action": "Assign the training tool to a training content",
+          "navigation_path": "Navigator > Service > Cloud Service Management > Manage Cloud Service Skills and Knowledge > Manage Training Tools",
+          "ui_element": "Assign to Content button",
+          "test_data": "Training content name",
+          "expected_result": "Training tool assigned to the training content successfully"
+        }
+      ],
+      "expected_final_outcome": "A new training tool is created, verified, and assigned to a training content successfully",
+      "tc_id": "GAP-2299-018",
+      "scenario_id": "GAP-18",
+      "requirement_id": "GAP-18",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Tools",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Tools"
+      ]
+    },
+    {
+      "tc_name": "Create Training Content",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions",
+        "At least one cloud service exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Cloud Service Skills and Knowledge",
+          "navigation_path": "Navigator > Service > Cloud Service Management > Manage Cloud Service Skills and Knowledge",
+          "ui_element": "Manage Training Content link",
+          "test_data": "None",
+          "expected_result": "Manage Training Content page displays"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new training content",
+          "navigation_path": "Navigator > Service > Cloud Service Management > Manage Cloud Service Skills and Knowledge > Manage Training Content",
+          "ui_element": "Create button",
+          "test_data": "Content name, description",
+          "expected_result": "New training content created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify the new training content",
+          "navigation_path": "Navigator > Service > Cloud Service Management > Manage Cloud Service Skills and Knowledge > Manage Training Content",
+          "ui_element": "Content table",
+          "test_data": "None",
+          "expected_result": "New training content is listed"
+        },
+        {
+          "step_no": 5,
+          "action": "Add a training tool to the training content",
+          "navigation_path": "Navigator > Service > Cloud Service Management > Manage Cloud Service Skills and Knowledge > Manage Training Content",
+          "ui_element": "Add Tool button",
+          "test_data": "Training tool name",
+          "expected_result": "Training tool added to the training content successfully"
+        }
+      ],
+      "expected_final_outcome": "A new training content is created, verified, and a training tool is added successfully",
+      "tc_id": "GAP-2299-019",
+      "scenario_id": "GAP-19",
+      "requirement_id": "GAP-19",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Content",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Content"
+      ]
+    },
+    {
+      "tc_name": "Create Training Delivery",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions",
+        "At least one cloud service exists",
+        "At least one training content exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Cloud Service Skills and Knowledge",
+          "navigation_path": "Navigator > Service > Cloud Service Management > Manage Cloud Service Skills and Knowledge",
+          "ui_element": "Manage Training Delivery link",
+          "test_data": "None",
+          "expected_result": "Manage Training Delivery page displays"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new training delivery",
+          "navigation_path": "Navigator > Service > Cloud Service Management > Manage Cloud Service Skills and Knowledge > Manage Training Delivery",
+          "ui_element": "Create button",
+          "test_data": "Delivery name, description, start and end dates",
+          "expected_result": "New training delivery created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify the new training delivery",
+          "navigation_path": "Navigator > Service > Cloud Service Management > Manage Cloud Service Skills and Knowledge > Manage Training Delivery",
+          "ui_element": "Delivery table",
+          "test_data": "None",
+          "expected_result": "New training delivery is listed"
+        },
+        {
+          "step_no": 5,
+          "action": "Assign the training delivery to a training content",
+          "navigation_path": "Navigator > Service > Cloud Service Management > Manage Cloud Service Skills and Knowledge > Manage Training Delivery",
+          "ui_element": "Assign to Content button",
+          "test_data": "Training content name",
+          "expected_result": "Training delivery assigned to the training content successfully"
+        }
+      ],
+      "expected_final_outcome": "A new training delivery is created, verified, and assigned to a training content successfully",
+      "tc_id": "GAP-2299-020",
+      "scenario_id": "GAP-20",
+      "requirement_id": "GAP-20",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Delivery",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Delivery"
+      ]
+    },
+    {
+      "tc_name": "Manage Super User Network",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions",
+        "Super User Network is set up"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Cloud Service Skills and Knowledge",
+          "navigation_path": "Navigator > Service > Cloud Service Management",
+          "ui_element": "Manage Cloud Service Skills and Knowledge link",
+          "test_data": "",
+          "expected_result": "Manage Cloud Service Skills and Knowledge page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Manage Super User Network",
+          "navigation_path": "",
+          "ui_element": "Manage Super User Network link",
+          "test_data": "",
+          "expected_result": "Manage Super User Network page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Add a new Super User",
+          "navigation_path": "",
+          "ui_element": "Add button",
+          "test_data": "new super user details",
+          "expected_result": "New super user is added successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the new Super User is listed",
+          "navigation_path": "",
+          "ui_element": "Super User list",
+          "test_data": "",
+          "expected_result": "New super user is listed"
+        }
+      ],
+      "expected_final_outcome": "Super User Network is updated successfully",
+      "tc_id": "GAP-2299-021",
+      "scenario_id": "GAP-21",
+      "requirement_id": "GAP-21",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network"
+      ]
+    },
+    {
+      "tc_name": "Assess New Functionality",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "New functionality is proposed",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Evaluate Proposed Cloud Service Updates",
+          "navigation_path": "Navigator > Service > Cloud Service Management",
+          "ui_element": "Evaluate Proposed Cloud Service Updates link",
+          "test_data": "",
+          "expected_result": "Evaluate Proposed Cloud Service Updates page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Assess Usefulness/ Applicability of New Functionality",
+          "navigation_path": "",
+          "ui_element": "Assess Usefulness/ Applicability of New Functionality link",
+          "test_data": "",
+          "expected_result": "Assess Usefulness/ Applicability of New Functionality page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Evaluate the new functionality",
+          "navigation_path": "",
+          "ui_element": "Assessment form",
+          "test_data": "evaluation criteria",
+          "expected_result": "Evaluation is saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the evaluation is listed",
+          "navigation_path": "",
+          "ui_element": "Evaluation list",
+          "test_data": "",
+          "expected_result": "Evaluation is listed"
+        }
+      ],
+      "expected_final_outcome": "New functionality is evaluated successfully",
+      "tc_id": "GAP-2299-022",
+      "scenario_id": "GAP-22",
+      "requirement_id": "GAP-22",
+      "source": "l3_gap_closure",
+      "l2_process": "Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Assess Usefulness/ Applicability of New Functionality",
+      "taxonomy_l3": [
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Assess Usefulness/ Applicability of New Functionality"
+      ]
+    },
+    {
+      "tc_name": "Review OCA Service Performance",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "OCA services are in-flight",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Evaluate Proposed Cloud Service Updates",
+          "navigation_path": "Navigator > Service > Cloud Service Management",
+          "ui_element": "Evaluate Proposed Cloud Service Updates link",
+          "test_data": "",
+          "expected_result": "Evaluate Proposed Cloud Service Updates page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Review performance of In-flight OCA Services and Programmed Against KPIs/ budget",
+          "navigation_path": "",
+          "ui_element": "Review performance of In-flight OCA Services and Programmed Against KPIs/ budget link",
+          "test_data": "",
+          "expected_result": "Review performance of In-flight OCA Services and Programmed Against KPIs/ budget page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Review the OCA service performance",
+          "navigation_path": "",
+          "ui_element": "Performance dashboard",
+          "test_data": "",
+          "expected_result": "Performance data is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the performance is within KPIs/budget",
+          "navigation_path": "",
+          "ui_element": "Performance metrics",
+          "test_data": "",
+          "expected_result": "Performance is within KPIs/budget"
+        }
+      ],
+      "expected_final_outcome": "OCA service performance is reviewed successfully",
+      "tc_id": "GAP-2299-023",
+      "scenario_id": "GAP-23",
+      "requirement_id": "GAP-23",
+      "source": "l3_gap_closure",
+      "l2_process": "Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Review performance of In-flight OCA Services and Programmed Against KPIs/ budget",
+      "taxonomy_l3": [
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Review performance of In-flight OCA Services and Programmed Against KPIs/ budget"
+      ]
+    },
+    {
+      "tc_name": "Update Cloud Services Roadmap",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Cloud services roadmap is set up",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Evaluate Proposed Cloud Service Updates",
+          "navigation_path": "Navigator > Service > Cloud Service Management",
+          "ui_element": "Evaluate Proposed Cloud Service Updates link",
+          "test_data": "",
+          "expected_result": "Evaluate Proposed Cloud Service Updates page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Update Cloud Services Roadmap",
+          "navigation_path": "",
+          "ui_element": "Update Cloud Services Roadmap link",
+          "test_data": "",
+          "expected_result": "Update Cloud Services Roadmap page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Update the cloud services roadmap",
+          "navigation_path": "",
+          "ui_element": "Roadmap update form",
+          "test_data": "update details",
+          "expected_result": "Update is saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the update is reflected in the roadmap",
+          "navigation_path": "",
+          "ui_element": "Roadmap display",
+          "test_data": "",
+          "expected_result": "Update is reflected in the roadmap"
+        }
+      ],
+      "expected_final_outcome": "Cloud services roadmap is updated successfully",
+      "tc_id": "GAP-2299-024",
+      "scenario_id": "GAP-24",
+      "requirement_id": "GAP-24",
+      "source": "l3_gap_closure",
+      "l2_process": "Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Update Cloud Services Roadmap",
+      "taxonomy_l3": [
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Update Cloud Services Roadmap"
+      ]
+    },
+    {
+      "tc_name": "Conduct OCA Service Impact Assessment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "OCA services are set up",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Confirm Impact of Adopting Cloud Services",
+          "navigation_path": "Navigator > Service > Cloud Service Management",
+          "ui_element": "Confirm Impact of Adopting Cloud Services link",
+          "test_data": "",
+          "expected_result": "Confirm Impact of Adopting Cloud Services page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Conduct OCA Service Impact Assessment",
+          "navigation_path": "",
+          "ui_element": "Conduct OCA Service Impact Assessment link",
+          "test_data": "",
+          "expected_result": "Conduct OCA Service Impact Assessment page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Conduct the OCA service impact assessment",
+          "navigation_path": "",
+          "ui_element": "Assessment form",
+          "test_data": "assessment criteria",
+          "expected_result": "Assessment is saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the assessment is listed",
+          "navigation_path": "",
+          "ui_element": "Assessment list",
+          "test_data": "",
+          "expected_result": "Assessment is listed"
+        }
+      ],
+      "expected_final_outcome": "OCA service impact assessment is conducted successfully",
+      "tc_id": "GAP-2299-025",
+      "scenario_id": "GAP-25",
+      "requirement_id": "GAP-25",
+      "source": "l3_gap_closure",
+      "l2_process": "Optimise Business Adoption of Cloud Services > Confirm Impact of Adopting Cloud Services > Conduct OCA Service Impact Assessment",
+      "taxonomy_l3": [
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Confirm Impact of Adopting Cloud Services > Conduct OCA Service Impact Assessment"
+      ]
+    },
+    {
+      "tc_name": "Update Cloud Solution Roadmap",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Cloud services are available",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Cloud Solution Roadmap page",
+          "navigation_path": "Navigator > My Cloud > Cloud Solution Roadmap",
+          "ui_element": "Cloud Solution Roadmap link",
+          "test_data": "None",
+          "expected_result": "Cloud Solution Roadmap page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Update the Cloud Solution Roadmap",
+          "navigation_path": "Navigator > My Cloud > Cloud Solution Roadmap",
+          "ui_element": "Edit Roadmap button",
+          "test_data": "New roadmap details",
+          "expected_result": "Roadmap is updated successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Save the changes",
+          "navigation_path": "Navigator > My Cloud > Cloud Solution Roadmap",
+          "ui_element": "Save button",
+          "test_data": "None",
+          "expected_result": "Changes are saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the updated roadmap",
+          "navigation_path": "Navigator > My Cloud > Cloud Solution Roadmap",
+          "ui_element": "Roadmap details",
+          "test_data": "None",
+          "expected_result": "Updated roadmap details are displayed"
+        }
+      ],
+      "expected_final_outcome": "The Cloud Solution Roadmap is updated successfully and the changes are reflected on the page",
+      "tc_id": "GAP-2299-026",
+      "scenario_id": "GAP-26",
+      "requirement_id": "GAP-26",
+      "source": "l3_gap_closure",
+      "l2_process": "Optimise Business Adoption of Cloud Services > Confirm Impact of Adopting Cloud Services > Update Cloud Solution Roadmap",
+      "taxonomy_l3": [
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Confirm Impact of Adopting Cloud Services > Update Cloud Solution Roadmap"
+      ]
+    }
+  ]
+}

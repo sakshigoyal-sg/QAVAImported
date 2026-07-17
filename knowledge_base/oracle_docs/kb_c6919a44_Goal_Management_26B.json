@@ -1,0 +1,37 @@
+{
+  "kb_id": "c6919a44-c369-4283-a0fa-9a7b3e3e53dc",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:46:08.126738+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:46:08.126738+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Goal Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigm",
+    "guide_title": "Implementing Goal Management",
+    "chapter_title": "Structure of Implementing Goal Management Guide",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faigm/structure-of-implementing-goal-management-guide.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigm",
+    "goal management",
+    "hcm",
+    "introduction",
+    "oracle goal management implementation",
+    "oracle goal management settings",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Goal Management: Implementing Goal Management. Chapter: Structure of Implementing Goal Management Guide. Sections: Introduction, Oracle Goal Management Settings, Oracle Goal Management Implementation, Personalization Using Transaction Design Studio, Oracle Goal Management Integrations. This topic includes the structure and summary of each chapter in the Implementing Goal Management guide. This guide describes the primary features of the Workforce Development offering. For the full list of functional areas and features in this offering, use the Associated Features report that you review when you plan the implementation of your offering. This topic describes the contents of each chapter included in these sections of the guide: Introduction Oracle Goal Management Settings Oracle Goal Management Implementation Personalization Using Transaction\nDesign Studio Oracle Goal Management Integrations Introduction This table describes the chapter in the introductory\nsection. Chapter Title Contents 2 Overview Provides an overview of implementing Oracle Fusion Cloud Goal Management Oracle Goal Management Settings This table describes the chapters related to setting up Oracle Fusion Cloud Goal Management and the tasks that you need to do. Chapter Title Contents 3 Descriptive Flexfields Describes the available flexfields for Oracle Goal Management and where they're used 4 Profile Options Describes how to configure the profile options for Oracle Goal Management and the effects of the settings 5 Lookups Describes common lookups for the Goal Management and Career Development work areas that have user or extensible configuration levels 6 Notifications Lists the notifications that you can enable or disable for performance goals Oracle Goal Management Implementation This table describes the chapters related to some configurations and validations for Oracle Goal Management. Chapter Title Contents 7 Goal Approval Rules Describes how you can configure approval rules for\nperformance goals 8 Contextual Notes Explains how you can embed the Contextual Notes component\nin an employee's goals page 9 Goal Management Diagnostic and Integrity Checks Describes how to run goal diagnostics and validate the data integrity after populating the Oracle Goal Management data tables Personalization Using Transaction Design Studio Chapter Title Contents 10 Personalization Using Transaction Design Studio Explains the actions to use in Transaction Design Studio to configure Oracle Goal Management pages. Oracle Goal Management Integrations Chapter Title Contents 11 Integrations Describes how Oracle Goal Management integrates with other applications",
+  "chapter_title": "Structure of Implementing Goal Management Guide",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faigm/structure-of-implementing-goal-management-guide.html",
+  "guide_title": "Implementing Goal Management",
+  "product": "Goal Management",
+  "pillar": "HCM"
+}

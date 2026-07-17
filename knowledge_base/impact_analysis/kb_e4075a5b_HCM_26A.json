@@ -143,5 +143,10 @@
       ]
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26A release presents a high overall risk due to significant changes in HCM, Financials, and Procurement modules. The top three high-risk areas are the changes in Functional Setup Manager navigation, the expansion of business rules for person name/address attributes, and the enhancements in budgeting and forecasting capabilities. Immediate actions include reviewing approval management engine rules and updating profile options for Redwood enablement. The estimated total testing effort is high, and a thorough regression testing plan is recommended to ensure compliance and data integrity. Based on the analysis, a go recommendation is contingent upon successful completion of the recommended actions and thorough testing."
+  "executive_summary": "The Oracle Fusion Cloud 26A release presents a high overall risk due to significant changes in HCM, Financials, and Procurement modules. The top three high-risk areas are the changes in Functional Setup Manager navigation, the expansion of business rules for person name/address attributes, and the enhancements in budgeting and forecasting capabilities. Immediate actions include reviewing approval management engine rules and updating profile options for Redwood enablement. The estimated total testing effort is high, and a thorough regression testing plan is recommended to ensure compliance and data integrity. Based on the analysis, a go recommendation is contingent upon successful completion of the recommended actions and thorough testing.",
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-13T18:29:06.878186+00:00",
+  "usage_count": 0
 }

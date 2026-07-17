@@ -1,0 +1,36 @@
+{
+  "kb_id": "92a20d01-0d42-401a-8d10-2a5ef0d610fa",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:05.068854+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:05.068854+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Demand Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fasdm",
+    "guide_title": "Using Demand Management",
+    "chapter_title": "Overview of the Demand Management Work Area",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fasdm/overview-of-the-demand-management-work-area.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "configurable pane",
+    "demand management",
+    "fasdm",
+    "header",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Demand Management: Using Demand Management. Chapter: Overview of the Demand Management Work Area. Sections: Header, Configurable Pane. You use the Demand Management work area to configure, view, and analyze your real-world demand planning processes. You can use the Demand Management work area to do\nthe following: View multiple plans and plan inputs\nsimultaneously. Use predefined page layouts or\ncreate user-defined page layouts to view plan data tailored for your\nbusiness. Create multiple-pane page layouts\ntailored to your business processes. To access the Demand Management work area, and open a plan, do the following: In the Navigator, click the Demand Management work area link. On the Plans panel tab, expand Plans. Select a plan. From the Actions menu, select Open Alternatively, you can right-click a plan and select Open . Your plan by default opens in the Edit Plan page.\nThis page consists of two main areas: Header Configurable pane Header The header area contains the page layout information and actionable buttons, such as Save Layout , Change , Open , and Actions . The header displays the plans, simulation sets, and plan inputs that are currently opened. Configurable Pane You can display the content of your plan in the configurable pane area that's located below the header. You can add one to four panes on the page to display your content. The Page Layout field in the header area determines the layout for your plan content.",
+  "chapter_title": "Overview of the Demand Management Work Area",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fasdm/overview-of-the-demand-management-work-area.html",
+  "guide_title": "Using Demand Management",
+  "product": "Demand Management",
+  "pillar": "SCM"
+}

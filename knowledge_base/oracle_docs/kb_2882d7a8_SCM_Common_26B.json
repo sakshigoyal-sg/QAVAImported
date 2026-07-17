@@ -1,0 +1,36 @@
+{
+  "kb_id": "2882d7a8-99ed-489d-bbb8-5ee1f22aa2ef",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-06-30T05:45:03.831080+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:45:03.831080+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "SCM Common",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fammi",
+    "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/index.html",
+    "chapters_ingested": 14,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "fammi",
+    "oracle_docs",
+    "scm",
+    "scm common"
+  ],
+  "summary": {
+    "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+    "product": "SCM Common",
+    "pillar": "SCM",
+    "chapters_ingested": 14,
+    "topics_covered": "About the Conference Room Pilot Implementation; Scope of This Guide; References and Help; Prerequisites; Assumptions; Optional Implementation; Browse for Content; Search for Content",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/index.html"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "kb_id": "bbe4f27a",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:42:49.752364+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Benefits",
+    "area": "hcm",
+    "feature_count": 5,
+    "module_count": 1
+  },
+  "summary": "Benefits 26A What's New: 5 features across 1 modules. 4 require opt-in/setup.",
+  "keywords": [
+    "Benefits",
+    "HCM",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Benefits"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Benefits",
+      "module": "Benefits",
+      "severity": "Low",
+      "severity_justification": "5 features, 4 require opt-in.",
+      "impact_description": "5 new features in Benefits.",
+      "affected_features": [
+        "Default Enrollment Path Selection for Redwood Self-Service Benefits",
+        "Expansion of Enrollment Summary Cards on Redwood Self Service Landing Page to 12",
+        "Redwood Enhancement to Get To Know Your Benefits Journey Task",
+        "Redwood Enhancements to Benefits Enrollment Journey Tasks",
+        "Translation Editor Support on Redwood Benefit Pages"
+      ],
+      "key_changes": [
+        "Default Enrollment Path Selection for Redwood Self-Service Benefits",
+        "Expansion of Enrollment Summary Cards on Redwood Self Service Landing Page to 12",
+        "Redwood Enhancement to Get To Know Your Benefits Journey Task",
+        "Redwood Enhancements to Benefits Enrollment Journey Tasks",
+        "Translation Editor Support on Redwood Benefit Pages"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Benefits"
+  ],
+  "recommended_actions": [
+    "Review Benefits changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Benefits 26A delivers 5 new features and enhancements across 1 functional areas. Features requiring opt-in or setup: 4.",
+  "ai_capabilities": []
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "9a0d543d-fd97-4e02-948f-368ac3d5889c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:40.140441+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:40.140441+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Benefits",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "facmb",
+    "guide_title": "Using Benefits",
+    "chapter_title": "Overview of the Benefits Summary Page",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/overview-of-the-benefits-summary-page.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "benefits",
+    "chapter",
+    "facmb",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Benefits: Using Benefits. Chapter: Overview of the Benefits Summary Page. Sections: . The Benefits Summary page of a benefits participant has these key areas that let you complete benefits related tasks or answer any questions that a participant might have. Here are the details of the areas on the Benefits\nSummary page: Number Area Details 1 Side Panel This panel contains supporting tasks related to the\nparticipant. For example, you use the People\nto Cover task to see and manage the person's dependents\nand beneficiaries that you can later use during enrollment. You use\nthe Benefit Groups task to see\nwhat groups the participant is enrolled in and manage new and existing\nmemberships. 2 Effective Dates and Benefits Relationship The information in the Benefits Summary page appears\non the basis of the effective date and the benefits relationship that\nyou select. 3 Scorecard You can see the counts of various benefits aspects\nor activities. For example, you can see a count of the life events\nthat require your intervention, new life events, pending actions,\ncourt orders, and documents that you need to review. Click the count to open a page or navigate to a section\nwithin the summary page that has more details. 4 Enrollments section The current enrollments for the participant as of\nthe effective date appear here. Use the filter to see only those benefits\nwith pending actions or benefits that are suspended. The Actions menu lets you change benefit elections,\nview flex credits, and enrollment results. Depending on plan setup,\nyou can click the Actions (ellipses)\nlink to override the enrollment. 5 Evaluated Life Events section When the application processes a life event and starts\nan enrollment window, the details appear in this section. If the effective\ndate you have set is within the enrollment window, the Enroll button appears. You can then make\nelections. Depending on your configuration, you can use the Actions menu to add an open enrollment event. For each evaluated life event, depending on setup,\nyou can click Actions (ellipses)\nto back out the event, close the event, override participant eligibility\nfor that event, or view enrollment opportunities that the life event\noffers. You can also print the enrollment document so that\nyou can share the report with the participants to record their elections. 6 Potential Life Events section If life events were detected for the participant,\nthey appear here. To add a life event, click Add . The Actions menu contains tasks to process the life events. If you have configured\ncollapsing logic, click Determine Winning\nEvents . To process the life events and start an enrollment\nwindow, you click Evaluate Life Events . 7 Court Orders section This section lists existing court orders that were\ndefined for the participant. You can add or edit court orders. 8 Certification section If there are documents that you need to review and\napprove, they will appear here. Use the filter to see documents that\nare pending for approval especially when there's a large list. 9 Notes section You use the Notes section to reco",
+  "chapter_title": "Overview of the Benefits Summary Page",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/overview-of-the-benefits-summary-page.html",
+  "guide_title": "Using Benefits",
+  "product": "Benefits",
+  "pillar": "HCM"
+}

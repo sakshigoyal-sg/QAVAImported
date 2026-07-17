@@ -1,0 +1,252 @@
+{
+  "kb_id": "6f2d25fe-1415-447f-8c8f-a57afa6c9f40",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:17:50.100390+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:17:50.100427+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order to Cash",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Order to Cash \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "collections",
+    "l3_gap_closure",
+    "manage",
+    "order to cash",
+    "receivables"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure",
+    "module": "Order to Cash",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Receivables > Manage Collections > Manage Collections Policies"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Receivables > Manage Collections > Identify Delinquencies"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Receivables > Manage Collections > Determine Collector Assignments"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Receivables > Manage Collections > Manage Collections Work"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Receivables > Manage Collections > Manage Customer Data"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Receivables > Manage Collections > Process Collections Payments"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Receivables > Manage Collections > Process Collections Promises"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Receivables > Manage Collections > Process Collections Disputes"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Receivables > Manage Collections > Manage Collections Escalations"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Receivables > Manage Collections > Manage Later Stage Delinquencies"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Resolve Collection Work for Overdue Invoice",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Receivables Manager role and access to Manage Collections",
+        "Customer 'Acme Corp' has an overdue invoice (Invoice Number INV10001) in the system",
+        "No existing open collection work record for Invoice INV10001"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: receivable_mgr, Password: ********",
+          "expected_result": "User lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Collections Work",
+          "navigation_path": "Navigator > Receivables > Collections > Manage Collections > Manage Collections Work",
+          "ui_element": "Manage Collections Work link",
+          "test_data": "",
+          "expected_result": "Manage Collections Work page is displayed with a list of collection work entries"
+        },
+        {
+          "step_no": 3,
+          "action": "Filter the list for customer 'Acme Corp'",
+          "navigation_path": "Manage Collections Work page",
+          "ui_element": "Search bar, Filter dropdown",
+          "test_data": "Customer Name: Acme Corp",
+          "expected_result": "List shows only collection work records related to Acme Corp (none expected at this point)"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the Create button and fill required fields to create a new collection work record",
+          "navigation_path": "Manage Collections Work page > Create",
+          "ui_element": "Create button, Invoice Number field, Collection Reason dropdown, Due Date picker, Save button",
+          "test_data": "Invoice Number: INV10001; Collection Reason: Payment Reminder; Due Date: 2024-08-15",
+          "expected_result": "New collection work record is saved and appears in the list with status 'Open'"
+        },
+        {
+          "step_no": 5,
+          "action": "Open the newly created collection work record",
+          "navigation_path": "Manage Collections Work page > Record link",
+          "ui_element": "Record hyperlink for INV10001",
+          "test_data": "",
+          "expected_result": "Collection Work Details page opens displaying the entered information"
+        },
+        {
+          "step_no": 6,
+          "action": "Change the status to Resolved and add resolution notes",
+          "navigation_path": "Collection Work Details page > Actions",
+          "ui_element": "Status dropdown, Resolution Notes text area, Resolve button",
+          "test_data": "Status: Resolved; Resolution Notes: Customer paid full amount on 2024-07-20",
+          "expected_result": "Status updates to Resolved and the notes are saved"
+        },
+        {
+          "step_no": 7,
+          "action": "Return to Manage Collections Work page and verify the record status",
+          "navigation_path": "Navigator > Receivables > Collections > Manage Collections > Manage Collections Work",
+          "ui_element": "Status column in the list",
+          "test_data": "",
+          "expected_result": "The record for INV10001 shows status 'Resolved'"
+        },
+        {
+          "step_no": 8,
+          "action": "Sign out of the application",
+          "navigation_path": "User icon > Sign Out",
+          "ui_element": "User profile icon, Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and the login page is displayed"
+        }
+      ],
+      "expected_final_outcome": "Collection work is successfully created for the overdue invoice and resolved, confirming that the Manage Collections Work process functions correctly end\u2011to\u2011end.",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Receivables > Manage Collections > Manage Collections Work",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Manage Collections > Manage Collections Work"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Process Customer Statements - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned Receivables role with permission to Process Statements",
+        "Customer accounts with open invoices exist in the system",
+        "Statement processing schedule is active",
+        "Test environment data is refreshed to current period"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid user credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: otptest_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Statements page",
+          "navigation_path": "Navigator > Receivables > Manage Receivables > Manage Statements",
+          "ui_element": "Manage Statements link",
+          "test_data": "",
+          "expected_result": "Manage Statements page is displayed with search toolbar and results grid"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Process' button on the toolbar",
+          "navigation_path": "Navigator > Receivables > Manage Receivables > Manage Statements",
+          "ui_element": "Process button (icon) on the toolbar",
+          "test_data": "",
+          "expected_result": "Process Statements dialog box opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter statement date range and select customers",
+          "navigation_path": "Process Statements dialog",
+          "ui_element": "Statement Date From field, Statement Date To field, Customer selection list",
+          "test_data": "Statement Date From: 01-01-2024, Statement Date To: 31-01-2024, Customer: All",
+          "expected_result": "Entered criteria are accepted and displayed in the dialog"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Run' button to start processing",
+          "navigation_path": "Process Statements dialog",
+          "ui_element": "Run button",
+          "test_data": "",
+          "expected_result": "Statement processing job is submitted and a success toast message 'Statement processing completed successfully' appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for generated statements using the same date range",
+          "navigation_path": "Navigator > Receivables > Manage Receivables > Manage Statements",
+          "ui_element": "Search fields (Statement Date To), Search button, Results grid",
+          "test_data": "Statement Date To: 31-01-2024",
+          "expected_result": "Results grid lists statements with status 'Completed' for the selected period"
+        },
+        {
+          "step_no": 7,
+          "action": "Open a statement record to verify content",
+          "navigation_path": "Results grid > Statement ID link",
+          "ui_element": "Statement ID hyperlink",
+          "test_data": "",
+          "expected_result": "Statement Detail page opens showing correct customer balances, invoice line details, and total amount matching source data"
+        }
+      ],
+      "expected_final_outcome": "Customer statements are successfully processed for the specified period, statements are generated with accurate balances, and the status of each statement reflects 'Completed'.",
+      "tc_id": "GAP-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "l2_process": "Receivables > Manage Accounts Receivable Balances > Process Statements",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Process Statements"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "testgen_context_inventory_before",
+  "type": "test_generation_context",
+  "provider": "deterministic",
+  "model": "context-builder",
+  "tokens": 0,
+  "reference": "Context block injected into test-case generation prompt when no KB few-shot examples exist yet (e.g. a brand-new module/project).",
+  "hypothesis": "",
+  "output_dict": {
+    "context_length": 0,
+    "has_real_citation": false
+  },
+  "meta": {
+    "phase": "phase3-before",
+    "module": "Inventory Management"
+  }
+}

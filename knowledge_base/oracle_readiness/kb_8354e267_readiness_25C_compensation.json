@@ -1,0 +1,106 @@
+{
+  "kb_id": "8354e267",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:42:50.148130+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Compensation",
+    "area": "hcm",
+    "feature_count": 20,
+    "module_count": 2
+  },
+  "summary": "Compensation 25C What's New: 20 features across 2 modules. 9 require opt-in/setup.",
+  "keywords": [
+    "Compensation",
+    "HCM",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Compensation",
+    "Transactional Business Intelligence Enterprise for Compensation"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Compensation",
+      "module": "Compensation",
+      "severity": "High",
+      "severity_justification": "19 features, 9 require opt-in.",
+      "impact_description": "19 new features in Compensation.",
+      "affected_features": [
+        "Calculate Rate Values as on Proposed Start Date for Offer Candidates and Pending Workers",
+        "Compensation Advisor (My Team) - AI Agent",
+        "Compensation Advisor - AI Agent",
+        "Currency Switcher Introduction in Salary and Individual Compensation Sections of Redwood Global HR Flows",
+        "Market Data: Business Rule for AI Assist in Compensation Info Market Composites",
+        "Market Data: Redwood Experience for Supplier Structures",
+        "Parameters Supported for Guided Journeys on Redwood Compensation Pages",
+        "Perks and Rewards Analyst - AI Agent",
+        "Restrict Edit and Delete of Individual Compensation Allocations using Business Rules",
+        "Show Person and Assignment Details in Page Header"
+      ],
+      "key_changes": [
+        "Calculate Rate Values as on Proposed Start Date for Offer Candidates and Pending Workers",
+        "Compensation Advisor (My Team) - AI Agent",
+        "Compensation Advisor - AI Agent",
+        "Currency Switcher Introduction in Salary and Individual Compensation Sections of Redwood Global HR Flows",
+        "Market Data: Business Rule for AI Assist in Compensation Info Market Composites",
+        "Market Data: Redwood Experience for Supplier Structures",
+        "Parameters Supported for Guided Journeys on Redwood Compensation Pages",
+        "Perks and Rewards Analyst - AI Agent",
+        "Restrict Edit and Delete of Individual Compensation Allocations using Business Rules",
+        "Show Person and Assignment Details in Page Header",
+        "Analyze Salary Introduction in Other Redwood Global HR Flows",
+        "Enhancement to Redwood Experience for Review Proposed Progressions and Salary Updates",
+        "Enhancements to Adjusted FTE in Grade Step Progression",
+        "Market Data: Redwood Experience for Import Survey (Manage Survey Data)",
+        "Minor Enhancements to Redwood Download Salaries",
+        "Total Compensation Statement: Currency Display Revert to Currency Code",
+        "Total Compensation Statement: Item Details Display Option at Category Level",
+        "Total Compensation Statement: Redwood Deep Link",
+        "Total Compensation Statement: Uptake of CKEditor"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 9
+    },
+    {
+      "module_name": "Transactional Business Intelligence Enterprise for Compensation",
+      "module": "Transactional Business Intelligence Enterprise for Compensation",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Transactional Business Intelligence Enterprise for Compensation.",
+      "affected_features": [
+        "Assignment Flexfields in Compensation Workforce Assignment Salary Subject Areas"
+      ],
+      "key_changes": [
+        "Assignment Flexfields in Compensation Workforce Assignment Salary Subject Areas"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Compensation",
+    "Transactional Business Intelligence Enterprise for Compensation"
+  ],
+  "recommended_actions": [
+    "Review Compensation changes and run regression tests.",
+    "Review Transactional Business Intelligence Enterprise for Compensation changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Compensation 25C delivers 20 new features and enhancements across 2 functional areas. AI-driven features: 6. Features requiring opt-in or setup: 9.",
+  "ai_capabilities": [
+    "Compensation Advisor (My Team) - AI Agent",
+    "Compensation Advisor - AI Agent",
+    "Market Data: Business Rule for AI Assist in Compensation Info Market Composites",
+    "Perks and Rewards Analyst - AI Agent",
+    "Show Person and Assignment Details in Page Header",
+    "Total Compensation Statement: Item Details Display Option at Category Level"
+  ]
+}

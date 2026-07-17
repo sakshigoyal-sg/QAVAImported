@@ -1,0 +1,37 @@
+{
+  "kb_id": "b1159091-0964-48b6-b3a4-c984b609bc48",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:00.515225+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:00.515225+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Billing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjb",
+    "guide_title": "Using Project Revenue and Billing",
+    "chapter_title": "Create Contract for Percent Spent Invoice and Revenue Methods",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjb/create-contract-for-percent-spent-invoice-and-revenue-methods.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "creating the contract",
+    "oapjb",
+    "oracle_docs",
+    "prerequisites",
+    "project billing",
+    "projects",
+    "summary of the tasks"
+  ],
+  "content": "Oracle Projects \u2014 Project Billing: Using Project Revenue and Billing. Chapter: Create Contract for Percent Spent Invoice and Revenue Methods. Sections: Summary of the Tasks, Prerequisites, Creating the Contract, Creating the Percent Spent Contract Lines, Creating the Bill Plan. This example describes a scenario where transactions\nfor a contract line need to be invoiced and the revenue recognized\nusing the percent spent method. The following table summarizes key decisions for this\nscenario. Decisions to Consider In This Example What are the revenue and invoice method classifications? Percent Spent What is the billing extension calculation level for\nthe contract line and project association? Project level Summary of the Tasks Create a contract, create the percent spent contract\nlines, create the bill plan, create the revenue plan. Prerequisites Create a project. Create a financial project plan for the project. Specify the desired cost plan type on the percent\nspent invoice or revenue billing extension. If the class of the selected cost plan type is: Budget: create a project budget,\nset as current working, and create a baseline. Forecast: create a project forecast,\nset as current working, and approve. Enter labor and expense transactions for the project. Collect costs for the transactions. Creating the Contract On the Contract\nOverview page, expand Search and look for\nthe contract with the attributes listed in the following table. Field Value Contract Type Sell: Project Lines My Contracts If this field is checked, remove the check mark. Party Name Vision Software Install Click Search. In the Search Results region, select the row for\nthe PJB contract (VO), Version 1. Click Actions > Duplicate . On the Duplicate Contract window, enter the values\nlisted in the following table. Field Value Contract Number Your initials, PS001 (For example, TP PS001) Start Date 01/01/2010 All other fields Enable check boxes Click Yes . Creating the Percent Spent Contract Lines Select the Lines tab, and select the Amount Based Invoice,\nPercent Spent Revenue row. Confirm the amount is $250,000. Select the Billing tab, and select the row with the $250,000 soft limit. Click Resource Member , and select Labor (Expenditure Category) . Click the Create icon. Click Resource Member ,\nand select Expenses . Enter 30,000 for Soft Limit . Click Save . Select the Associated Projects tab, and the Create icon. Enter the information listed in the following table. Field Value Project Name Select the project you created in the earlier example. Funded Amount 100,000 Click Save . Creating the Bill Plan Select the Header tab, and click Billing . Select the row with the BP\nPS1 Bill Plan . Verify the information described in the following\ntable. Field Value Method Name Percent Spent Billing Cycle Last Day of the Month In the Associated Contract Lines region, select the Add icon. In the Select and Associate: Contract line window,\nclick Search . Select the row containing Contract Line Number 4. Click Submit . Click Save . Select the Billing Extensions tab. Verify the information described in the following\ntable. Field Value Name Percent Spent Invoice Status Active Calculation Level Associated Project Click Save and Close . Creating the Revenue Plan From the Header tab, ",
+  "chapter_title": "Create Contract for Percent Spent Invoice and Revenue Methods",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjb/create-contract-for-percent-spent-invoice-and-revenue-methods.html",
+  "guide_title": "Using Project Revenue and Billing",
+  "product": "Project Billing",
+  "pillar": "Projects"
+}

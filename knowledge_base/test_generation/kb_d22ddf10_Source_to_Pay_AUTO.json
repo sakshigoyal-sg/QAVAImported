@@ -1,0 +1,192 @@
+{
+  "kb_id": "d22ddf10-47cf-41bd-88c3-609c62049d10",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:28:03.804743+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:28:03.804781+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Source to Pay",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Source to Pay \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Source to Pay \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "agreements",
+    "auto",
+    "l3_gap_closure",
+    "manage",
+    "negotiations",
+    "source to pay",
+    "sourcing",
+    "supplier"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Source to Pay \u2014 Coverage Gap Closure",
+    "module": "Source to Pay",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Sourcing > Manage Supplier Negotiations > Determine Sourcing Requirements"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Sourcing > Manage Supplier Negotiations > Create Negotiation"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Sourcing > Manage Supplier Negotiations > Approve Negotiation"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Sourcing > Manage Supplier Negotiations > Capture Supplier Response"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Sourcing > Manage Supplier Negotiations > Manage Negotiation Lifecycle"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Sourcing > Manage Supplier Negotiations > Evaluate Negotiation"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Sourcing > Manage Supplier Negotiations > Amend Negotiation"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Sourcing > Manage Supplier Negotiations > Approve Award"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Sourcing > Manage Supplier Negotiations > Award Negotiation"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Sourcing > Manage Supplier Agreements > Dispatch Supplier Agreement"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Award Supplier Negotiation - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sourcing Manager role and access to Supplier Negotiations",
+        "Supplier negotiation with ID 'NEG-2023-001' is in status 'Ready for Award'",
+        "Supplier 'Acme Corp' (Supplier ID 'SUP-1001') is listed as a qualified bidder",
+        "Award amount of $50,000 and award comments are defined"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: sourcing_user; Password: *****",
+          "expected_result": "User lands on Home page with Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Supplier Negotiations",
+          "navigation_path": "Navigator > Sourcing > Supplier Negotiations > Manage Supplier Negotiations",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "Manage Supplier Negotiations landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for negotiation 'NEG-2023-001'",
+          "navigation_path": "Navigator > Sourcing > Supplier Negotiations > Manage Supplier Negotiations > Search",
+          "ui_element": "Search field, Search button",
+          "test_data": "Negotiation Number: NEG-2023-001",
+          "expected_result": "Negotiation record appears in the results list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the negotiation record",
+          "navigation_path": "Navigator > Sourcing > Supplier Negotiations > Manage Supplier Negotiations > Results > Open",
+          "ui_element": "Negotiation Number link",
+          "test_data": "",
+          "expected_result": "Negotiation details page opens in 'Overview' tab"
+        },
+        {
+          "step_no": 5,
+          "action": "Click on the 'Award' tab",
+          "navigation_path": "Negotiation Details > Tabs > Award",
+          "ui_element": "Award tab",
+          "test_data": "",
+          "expected_result": "Award screen is displayed with list of qualified suppliers"
+        },
+        {
+          "step_no": 6,
+          "action": "Select supplier 'Acme Corp' for award",
+          "navigation_path": "Award > Supplier Selection Grid",
+          "ui_element": "Checkbox next to Acme Corp",
+          "test_data": "",
+          "expected_result": "Acme Corp row is selected"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter award details",
+          "navigation_path": "Award > Award Details Section",
+          "ui_element": "Award Amount field, Award Comments field, Effective Date picker",
+          "test_data": "Award Amount: 50000; Award Comments: 'Award based on best price and delivery'; Effective Date: today",
+          "expected_result": "Award details are populated without validation errors"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Submit' to award the negotiation",
+          "navigation_path": "Award > Buttons > Submit",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Confirmation dialog appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Confirm the award submission",
+          "navigation_path": "Award > Confirmation Dialog",
+          "ui_element": "OK button",
+          "test_data": "",
+          "expected_result": "Negotiation status changes to 'Awarded' and a success message 'Negotiation awarded successfully' is displayed"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify award record in the 'Award History' subtab",
+          "navigation_path": "Negotiation Details > Tabs > Award > Award History",
+          "ui_element": "Award History grid",
+          "test_data": "",
+          "expected_result": "Record shows Acme Corp with award amount $50,000, correct comments, and status 'Awarded'"
+        }
+      ],
+      "expected_final_outcome": "Negotiation NEG-2023-001 is successfully awarded to Acme Corp with correct award details and status updated to 'Awarded'",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Sourcing > Manage Supplier Negotiations > Award Negotiation",
+      "taxonomy_l3": [
+        "Source to Pay > Sourcing > Manage Supplier Negotiations > Award Negotiation"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

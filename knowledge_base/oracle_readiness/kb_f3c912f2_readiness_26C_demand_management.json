@@ -1,0 +1,124 @@
+{
+  "kb_id": "f3c912f2",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:46:31.824252+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Demand Management",
+    "area": "scm",
+    "feature_count": 18,
+    "module_count": 3
+  },
+  "summary": "Demand Management 26C What's New: 18 features across 3 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Demand Management",
+    "SCM",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Demand Management",
+    "Replenishment Planning",
+    "Supply Chain Orchestration"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Demand Management",
+      "module": "Demand Management",
+      "severity": "Low",
+      "severity_justification": "7 features, 0 require opt-in.",
+      "impact_description": "7 new features in Demand Management.",
+      "affected_features": [
+        "Redwood: Create Link to AI Agents Using a New User Experience",
+        "Redwood: Enable Wildcard Search",
+        "Redwood: Calculate Planning Percentages for Product Families",
+        "Redwood: Compare a Plan to its Archived Versions Using a New User Experience",
+        "Redwood: Manage Analysis Sets Using a New User Experience",
+        "Redwood: Manage Stacked Visualizations Using a New User Experience",
+        "Redwood: Set Up Waterfall and Trend Analyses and Plan Comparisons Using a New User Experience"
+      ],
+      "key_changes": [
+        "Redwood: Create Link to AI Agents Using a New User Experience",
+        "Redwood: Enable Wildcard Search",
+        "Redwood: Calculate Planning Percentages for Product Families",
+        "Redwood: Compare a Plan to its Archived Versions Using a New User Experience",
+        "Redwood: Manage Analysis Sets Using a New User Experience",
+        "Redwood: Manage Stacked Visualizations Using a New User Experience",
+        "Redwood: Set Up Waterfall and Trend Analyses and Plan Comparisons Using a New User Experience"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Replenishment Planning",
+      "module": "Replenishment Planning",
+      "severity": "Low",
+      "severity_justification": "9 features, 0 require opt-in.",
+      "impact_description": "9 new features in Replenishment Planning.",
+      "affected_features": [
+        "Redwood: Create Link to AI Agents Using a New User Experience",
+        "Redwood: Enable Wildcard Search",
+        "Use Safety Stock from an Inventory Optimization Plan in Replenishment Planning",
+        "AI Agentic App: Inventory Planning Command Center",
+        "Redwood: Compare a Plan to its Archived Versions Using a New User Experience",
+        "Redwood: Deep Links to Planning Pages and Visualizations with Context",
+        "Redwood: Manage Analysis Sets Using a New User Experience",
+        "Redwood: Manage Stacked Visualizations Using a New User Experience",
+        "Redwood: Set Up Waterfall and Trend Analyses and Plan Comparisons Using a New User Experience"
+      ],
+      "key_changes": [
+        "Redwood: Create Link to AI Agents Using a New User Experience",
+        "Redwood: Enable Wildcard Search",
+        "Use Safety Stock from an Inventory Optimization Plan in Replenishment Planning",
+        "AI Agentic App: Inventory Planning Command Center",
+        "Redwood: Compare a Plan to its Archived Versions Using a New User Experience",
+        "Redwood: Deep Links to Planning Pages and Visualizations with Context",
+        "Redwood: Manage Analysis Sets Using a New User Experience",
+        "Redwood: Manage Stacked Visualizations Using a New User Experience",
+        "Redwood: Set Up Waterfall and Trend Analyses and Plan Comparisons Using a New User Experience"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Create Transfer Orders with Header Level Descriptive Flexfields",
+        "Create Work Orders with Find Numbers for Substituted Components"
+      ],
+      "key_changes": [
+        "Create Transfer Orders with Header Level Descriptive Flexfields",
+        "Create Work Orders with Find Numbers for Substituted Components"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Demand Management",
+    "Replenishment Planning",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Demand Management changes and run regression tests.",
+    "Review Replenishment Planning changes and run regression tests.",
+    "Review Supply Chain Orchestration changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Demand Management 26C delivers 18 new features and enhancements across 3 functional areas. AI-driven features: 3. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": [
+    "Redwood: Create Link to AI Agents Using a New User Experience",
+    "Redwood: Create Link to AI Agents Using a New User Experience",
+    "AI Agentic App: Inventory Planning Command Center"
+  ]
+}

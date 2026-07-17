@@ -1,0 +1,37 @@
+{
+  "kb_id": "51fe6cd1-769f-4ce8-81bc-7625186b8924",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:26.439553+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:26.439553+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Human Resources",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fawhr",
+    "guide_title": "Using Global Human Resources",
+    "chapter_title": "Role Provisioning and Deprovisioning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/role-provisioning-and-deprovisioning.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "automatic role provisioning",
+    "chapter",
+    "fawhr",
+    "global human resources",
+    "hcm",
+    "oracle_docs",
+    "role provisioning methods",
+    "role types"
+  ],
+  "content": "Oracle HCM \u2014 Global Human Resources: Using Global Human Resources. Chapter: Role Provisioning and Deprovisioning. Sections: Role Provisioning Methods, Role Types, Automatic Role Provisioning, Role Deprovisioning, Roles at Termination. You must provision roles to users. Otherwise, they have no access to data or functions and can't perform application tasks. This topic explains how role mappings control role provisioning and deprovisioning. Use the Manage Role Provisioning Rules or Manage HCM Role Provisioning Rules task to create role mappings. Role Provisioning Methods You can provision roles to users: Automatically Manually Users such as line managers can provision\nroles manually to other users. Users can request roles for themselves. For both automatic and manual role provisioning, you\ncreate a role mapping to specify when a user becomes eligible for\na role. Role Types You can provision data roles, abstract roles, and job roles to users. However, for Oracle Fusion Cloud HCM users, you typically include job roles in HCM data roles and provision those data roles. Automatic Role Provisioning Users acquire a role automatically when at least one\nof their assignments satisfies the conditions in the relevant role mapping. Provisioning\noccurs when you create or update worker assignments. For example,\nwhen you promote a worker to a management position, the worker acquires\nthe line manager role automatically if an appropriate role mapping\nexists. All changes to assignments cause review and update of a worker's\nautomatically provisioned roles. Role Deprovisioning Users lose automatically provisioned roles when they\nno longer satisfy the role-mapping conditions. For example, a line\nmanager loses an automatically provisioned line manager role when\nhe or she stops being a line manager. You can also manually deprovision\nautomatically provisioned roles at any time. Users lose manually provisioned roles automatically\nonly when all of their work relationships are terminated.\nOtherwise, users keep manually provisioned roles until you deprovision\nthem manually. Roles at Termination When you terminate a work relationship, the user automatically\nloses all automatically provisioned roles for which he or she no longer\nqualifies. The user loses manually provisioned roles only if he or\nshe has no other work relationships. Otherwise, the user keeps manually\nprovisioned roles until you remove them manually. The user who's terminating a work relationship specifies\nwhen the user loses roles. Deprovisioning can occur: On the termination date On the day after the termination\ndate If you enter a future termination date, then role\ndeprovisioning doesn't occur until that date or the day after. The\nRole Requests in the Last 30 Days section on the Manage User Account\npage is updated only when the deprovisioning request is created. Entries\nremain in that section until they're processed. Role mappings can provision roles to users automatically\nat termination. For example, a terminated worker could acquire the\ncustom role Retiree at termination based on assignment status and person type values. Reversal of Termination Reversing a termination removes any roles that the\nuser acquired automatically at termination. It",
+  "chapter_title": "Role Provisioning and Deprovisioning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/role-provisioning-and-deprovisioning.html",
+  "guide_title": "Using Global Human Resources",
+  "product": "Global Human Resources",
+  "pillar": "HCM"
+}

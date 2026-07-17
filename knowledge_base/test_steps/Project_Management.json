@@ -1,0 +1,1688 @@
+{
+  "[25C] Project Management — Budget and Forecast Notes in Project-Related OTBI Subject Areas": {
+    "tc_name": "[25C] Project Management — Budget and Forecast Notes in Project-Related OTBI Subject Areas",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Budget and Forecast Notes in Project-Related OTBI Subject Areas are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new project",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Create Project dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Project Name: Oracle 26B Upgrade, Organization: Vision Operations, Start Date: 01/01/2026, Completion Date: 06/30/2026",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Budget and Forecast Notes in Project-Related OTBI Subject Areas settings as per 26B specifications",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Budget and Forecast Notes in Project-Related OTBI Subject Areas configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success confirmation message appears: 'Project created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created project in the list",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the project and verify all Budget and Forecast Notes in Project-Related OTBI Subject Areas details are saved correctly",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All entered data is displayed accurately; Budget and Forecast Notes in Project-Related OTBI Subject Areas is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Budget and Forecast Notes in Project-Related OTBI Subject Areas' workflow in Project Management as per specification."
+  },
+  "[25C] Project Management — Change Order Automation for Project Scope Adjustments": {
+    "tc_name": "[25C] Project Management — Change Order Automation for Project Scope Adjustments",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Change Order Automation for Project Scope Adjustments are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing project using filters",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the project name to open it",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Project details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Project is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Change Order Automation for Project Scope Adjustments field with the new value: Oracle 26B Upgrade",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success message: 'Project updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the project to verify the changes",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Change Order Automation for Project Scope Adjustments is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Change Order Automation for Project Scope Adjustments' workflow in Project Management as per specification."
+  },
+  "[25C] Project Management — Change Order Budget Comparison": {
+    "tc_name": "[25C] Project Management — Change Order Budget Comparison",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Change Order Budget Comparison are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing project using filters",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the project name to open it",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Project details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Project is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Change Order Budget Comparison field with the new value: Oracle 26B Upgrade",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success message: 'Project updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the project to verify the changes",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Change Order Budget Comparison is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Change Order Budget Comparison' workflow in Project Management as per specification."
+  },
+  "[25C] Project Management — Feature": {
+    "tc_name": "[25C] Project Management — Feature",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new project",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Create Project dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Project Name: Oracle 26B Upgrade, Organization: Vision Operations, Start Date: 01/01/2026, Completion Date: 06/30/2026",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success confirmation message appears: 'Project created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created project in the list",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the project and verify all Feature details are saved correctly",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Project Management as per specification."
+  },
+  "[25C] Project Management — Real-Time Project Cost and Revenue Updates for Project Forecasts": {
+    "tc_name": "[25C] Project Management — Real-Time Project Cost and Revenue Updates for Project Forecasts",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Real-Time Project Cost and Revenue Updates for Project Forecasts are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing project using filters",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the project name to open it",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Project details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Project is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Real-Time Project Cost and Revenue Updates for Project Forecasts field with the new value: Oracle 26B Upgrade",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success message: 'Project updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the project to verify the changes",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Real-Time Project Cost and Revenue Updates for Project Forecasts is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Real-Time Project Cost and Revenue Updates for Project Forecasts' workflow in Project Management as per specification."
+  },
+  "[25D] Project Management — Enhanced Revenue Management for Financial Project Plans": {
+    "tc_name": "[25D] Project Management — Enhanced Revenue Management for Financial Project Plans",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Enhanced Revenue Management for Financial Project Plans are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new project",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Create Project dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Project Name: Oracle 26B Upgrade, Organization: Vision Operations, Start Date: 01/01/2026, Completion Date: 06/30/2026",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhanced Revenue Management for Financial Project Plans settings as per 26B specifications",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Enhanced Revenue Management for Financial Project Plans configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success confirmation message appears: 'Project created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created project in the list",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the project and verify all Enhanced Revenue Management for Financial Project Plans details are saved correctly",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All entered data is displayed accurately; Enhanced Revenue Management for Financial Project Plans is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Revenue Management for Financial Project Plans' workflow in Project Management as per specification."
+  },
+  "[25D] Project Management — Feature": {
+    "tc_name": "[25D] Project Management — Feature",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new project",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Create Project dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Project Name: Oracle 26B Upgrade, Organization: Vision Operations, Start Date: 01/01/2026, Completion Date: 06/30/2026",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success confirmation message appears: 'Project created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created project in the list",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the project and verify all Feature details are saved correctly",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Project Management as per specification."
+  },
+  "[25D] Project Management — Project Change Requests and Consolidation into Change Orders": {
+    "tc_name": "[25D] Project Management — Project Change Requests and Consolidation into Change Orders",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Project Change Requests and Consolidation into Change Orders are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing project using filters",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the project name to open it",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Project details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Project is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Project Change Requests and Consolidation into Change Orders field with the new value: Oracle 26B Upgrade",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success message: 'Project updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the project to verify the changes",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Project Change Requests and Consolidation into Change Orders is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Project Change Requests and Consolidation into Change Orders' workflow in Project Management as per specification."
+  },
+  "[26A] Project Management — Change Order Automation for Contract Updates": {
+    "tc_name": "[26A] Project Management — Change Order Automation for Contract Updates",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Change Order Automation for Contract Updates are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing project using filters",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the project name to open it",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Project details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Project is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Change Order Automation for Contract Updates field with the new value: Oracle 26B Upgrade",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success message: 'Project updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the project to verify the changes",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Change Order Automation for Contract Updates is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Change Order Automation for Contract Updates' workflow in Project Management as per specification."
+  },
+  "[26A] Project Management — Project Change Request Lifecycle Management": {
+    "tc_name": "[26A] Project Management — Project Change Request Lifecycle Management",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Project Change Request Lifecycle Management are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing project using filters",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the project name to open it",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Project details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Project is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Project Change Request Lifecycle Management field with the new value: Oracle 26B Upgrade",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success message: 'Project updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the project to verify the changes",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Project Change Request Lifecycle Management is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Project Change Request Lifecycle Management' workflow in Project Management as per specification."
+  },
+  "[26A] Project Management — Service Excellence Continuing Investments for Planning, Scheduling, and Forecasting": {
+    "tc_name": "[26A] Project Management — Service Excellence Continuing Investments for Planning, Scheduling, and Forecasting",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Service Excellence Continuing Investments for Planning, Scheduling, and Forecasting are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new project",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Create Project dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Project Name: Oracle 26B Upgrade, Organization: Vision Operations, Start Date: 01/01/2026, Completion Date: 06/30/2026",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Service Excellence Continuing Investments for Planning, Scheduling, and Forecasting settings as per 26B specifications",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Service Excellence Continuing Investments for Planning, Scheduling, and Forecasting configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success confirmation message appears: 'Project created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created project in the list",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the project and verify all Service Excellence Continuing Investments for Planning, Scheduling, and Forecasting details are saved correctly",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All entered data is displayed accurately; Service Excellence Continuing Investments for Planning, Scheduling, and Forecasting is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Service Excellence Continuing Investments for Planning, Scheduling, and Forecasting' workflow in Project Management as per specification."
+  },
+  "[26A] Project Management — Team Member Maintenance for Project Customers Using a REST API": {
+    "tc_name": "[26A] Project Management — Team Member Maintenance for Project Customers Using a REST API",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Team Member Maintenance for Project Customers Using a REST API are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new project",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Create Project dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Project Name: Oracle 26B Upgrade, Organization: Vision Operations, Start Date: 01/01/2026, Completion Date: 06/30/2026",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Team Member Maintenance for Project Customers Using a REST API settings as per 26B specifications",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Team Member Maintenance for Project Customers Using a REST API configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success confirmation message appears: 'Project created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created project in the list",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the project and verify all Team Member Maintenance for Project Customers Using a REST API details are saved correctly",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All entered data is displayed accurately; Team Member Maintenance for Project Customers Using a REST API is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Team Member Maintenance for Project Customers Using a REST API' workflow in Project Management as per specification."
+  },
+  "[26B] Project Management — Overridden Rate Retention During Financial Plan Rate Refresh": {
+    "tc_name": "[26B] Project Management — Overridden Rate Retention During Financial Plan Rate Refresh",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Overridden Rate Retention During Financial Plan Rate Refresh are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new project",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Create Project dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Project Name: Oracle 26B Upgrade, Organization: Vision Operations, Start Date: 01/01/2026, Completion Date: 06/30/2026",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Overridden Rate Retention During Financial Plan Rate Refresh settings as per 26B specifications",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Overridden Rate Retention During Financial Plan Rate Refresh configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success confirmation message appears: 'Project created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created project in the list",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the project and verify all Overridden Rate Retention During Financial Plan Rate Refresh details are saved correctly",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All entered data is displayed accurately; Overridden Rate Retention During Financial Plan Rate Refresh is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Overridden Rate Retention During Financial Plan Rate Refresh' workflow in Project Management as per specification."
+  },
+  "[26C] Project Management — Data Extraction Using Read-Only Replicated Data": {
+    "tc_name": "[26C] Project Management — Data Extraction Using Read-Only Replicated Data",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Data Extraction Using Read-Only Replicated Data are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the projects related to Data Extraction Using Read-Only Replicated Data",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Data Extraction Using Read-Only Replicated Data data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Data Extraction Using Read-Only Replicated Data' workflow in Project Management as per specification."
+  },
+  "[26C] Project Management — Milestone Approval History": {
+    "tc_name": "[26C] Project Management — Milestone Approval History",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Milestone Approval History are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the project pending approval using relevant filters",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project is listed with status 'Pending Approval'"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the project and review the Milestone Approval History details",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project details are displayed; Milestone Approval History information is complete and accurate"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Approve' button",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Approval confirmation dialog opens"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter approval comments (optional) and click 'Submit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success message: 'Project approved successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the project status is updated",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Status changes to 'Approved' or 'Active'; Milestone Approval History is now in effect"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Milestone Approval History' workflow in Project Management as per specification."
+  },
+  "[26C] Project Management — Program Performance Advisor": {
+    "tc_name": "[26C] Project Management — Program Performance Advisor",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Program Performance Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new project",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Create Project dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Project Name: Oracle 26B Upgrade, Organization: Vision Operations, Start Date: 01/01/2026, Completion Date: 06/30/2026",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Program Performance Advisor settings as per 26B specifications",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Program Performance Advisor configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success confirmation message appears: 'Project created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created project in the list",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the project and verify all Program Performance Advisor details are saved correctly",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All entered data is displayed accurately; Program Performance Advisor is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Program Performance Advisor' workflow in Project Management as per specification."
+  },
+  "[26C] Project Management — Program Progress Summary Generator": {
+    "tc_name": "[26C] Project Management — Program Progress Summary Generator",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Program Progress Summary Generator are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Program Progress Summary Generator",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Program Progress Summary Generator process/flow",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Program Progress Summary Generator process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Project Name: Oracle 26B Upgrade, Organization: Vision Operations, Start Date: 01/01/2026",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Projects > Project Management > Projects > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Program Progress Summary Generator output and downstream data",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Program Progress Summary Generator has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Program Progress Summary Generator' workflow in Project Management as per specification."
+  },
+  "[26C] Project Management — Project Billing and Revenue Event Creation Assistant": {
+    "tc_name": "[26C] Project Management — Project Billing and Revenue Event Creation Assistant",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Project Billing and Revenue Event Creation Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new project",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Create Project dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Project Name: Oracle 26B Upgrade, Organization: Vision Operations, Start Date: 01/01/2026, Completion Date: 06/30/2026",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Project Billing and Revenue Event Creation Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Project Billing and Revenue Event Creation Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success confirmation message appears: 'Project created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created project in the list",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the project and verify all Project Billing and Revenue Event Creation Assistant details are saved correctly",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All entered data is displayed accurately; Project Billing and Revenue Event Creation Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Project Billing and Revenue Event Creation Assistant' workflow in Project Management as per specification."
+  },
+  "[26C] Project Management — Project Capitalization Analyst": {
+    "tc_name": "[26C] Project Management — Project Capitalization Analyst",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Project Capitalization Analyst are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new project",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Create Project dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Project Name: Oracle 26B Upgrade, Organization: Vision Operations, Start Date: 01/01/2026, Completion Date: 06/30/2026",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Project Capitalization Analyst settings as per 26B specifications",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Project Capitalization Analyst configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success confirmation message appears: 'Project created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created project in the list",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the project and verify all Project Capitalization Analyst details are saved correctly",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All entered data is displayed accurately; Project Capitalization Analyst is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Project Capitalization Analyst' workflow in Project Management as per specification."
+  },
+  "[26C] Project Management — Project Change Order Initiation Assistant": {
+    "tc_name": "[26C] Project Management — Project Change Order Initiation Assistant",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Project Change Order Initiation Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new project",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Create Project dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Project Name: Oracle 26B Upgrade, Organization: Vision Operations, Start Date: 01/01/2026, Completion Date: 06/30/2026",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Project Change Order Initiation Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Project Change Order Initiation Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success confirmation message appears: 'Project created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created project in the list",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the project and verify all Project Change Order Initiation Assistant details are saved correctly",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All entered data is displayed accurately; Project Change Order Initiation Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Project Change Order Initiation Assistant' workflow in Project Management as per specification."
+  },
+  "[26C] Project Management — Project Change Summary Generation Assistant": {
+    "tc_name": "[26C] Project Management — Project Change Summary Generation Assistant",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Project Change Summary Generation Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing project using filters",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the project name to open it",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Project details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Project is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Project Change Summary Generation Assistant field with the new value: Oracle 26B Upgrade",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success message: 'Project updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the project to verify the changes",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Project Change Summary Generation Assistant is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Project Change Summary Generation Assistant' workflow in Project Management as per specification."
+  },
+  "[26C] Project Management — Project Contract Bill Transactions Assistant": {
+    "tc_name": "[26C] Project Management — Project Contract Bill Transactions Assistant",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Project Contract Bill Transactions Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new project",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Create Project dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Project Name: Oracle 26B Upgrade, Organization: Vision Operations, Start Date: 01/01/2026, Completion Date: 06/30/2026",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Project Contract Bill Transactions Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Project Contract Bill Transactions Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success confirmation message appears: 'Project created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created project in the list",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the project and verify all Project Contract Bill Transactions Assistant details are saved correctly",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All entered data is displayed accurately; Project Contract Bill Transactions Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Project Contract Bill Transactions Assistant' workflow in Project Management as per specification."
+  },
+  "[26C] Project Management — Project Contract Invoicing Assistant": {
+    "tc_name": "[26C] Project Management — Project Contract Invoicing Assistant",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Project Contract Invoicing Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new project",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Create Project dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Project Name: Oracle 26B Upgrade, Organization: Vision Operations, Start Date: 01/01/2026, Completion Date: 06/30/2026",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Project Contract Invoicing Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Project Contract Invoicing Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Success confirmation message appears: 'Project created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created project in the list",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The project appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the project and verify all Project Contract Invoicing Assistant details are saved correctly",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "All entered data is displayed accurately; Project Contract Invoicing Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Project Contract Invoicing Assistant' workflow in Project Management as per specification."
+  },
+  "[26C] Project Management — Project Proposal Generation Assistant": {
+    "tc_name": "[26C] Project Management — Project Proposal Generation Assistant",
+    "module": "Project Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Project Manager' role with appropriate privileges",
+      "Master data is available: Project Name, Organization",
+      "Required setups for Project Proposal Generation Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Project Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Projects",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Projects page opens with the list of projects"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Project Proposal Generation Assistant",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Project Proposal Generation Assistant process/flow",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Project Proposal Generation Assistant process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Project Name: Oracle 26B Upgrade, Organization: Vision Operations, Start Date: 01/01/2026",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Projects > Project Management > Projects > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Project Proposal Generation Assistant output and downstream data",
+        "navigation": "Navigator > Projects > Project Management > Projects",
+        "expected_result": "The Project Proposal Generation Assistant has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Project Name": "Oracle 26B Upgrade",
+      "Organization": "Vision Operations",
+      "Start Date": "01/01/2026",
+      "Completion Date": "06/30/2026",
+      "Budget": "500000.00",
+      "Project Manager": "John Smith"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Project Proposal Generation Assistant' workflow in Project Management as per specification."
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "kb_id": "6a8c9ec6-afa4-44af-b722-32f714007876",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:36:40.922032+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:36:40.922070+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Record to Report",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Record to Report \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Record to Report \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "capture",
+    "control",
+    "direct",
+    "financial",
+    "l3_gap_closure",
+    "manage",
+    "record to report",
+    "transactions"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Record to Report \u2014 Coverage Gap Closure",
+    "module": "Record to Report",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Financial Control > Capture Transactions > Record and Edit Standard Journal Entries"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Financial Control > Capture Transactions > Record Allocations and Periodic Entries"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Financial Control > Capture Transactions > Approve Journals"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Financial Control > Manage Direct Taxes > Update Return to Accrual Amounts"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Financial Control > Manage Direct Taxes > Book to Tax Adjustments"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Financial Control > Manage Direct Taxes > Calculate Deferred Tax"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Financial Control > Manage Direct Taxes > Manage Consolidated Tax Provision"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Financial Control > Manage Direct Taxes > Manage CBCR Filings (Country by Country)"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Financial Control > Manage Direct Taxes > Calculate and Manage Pillar 2 Filings"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Financial Control > Manage Direct Taxes > Manage Tax Filing"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Approve a validated journal entry",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Journal entry created and posted with status 'Validated' in Financial Control",
+        "User assigned the 'Journal Approver' role",
+        "Test data: Journal ID = 100001"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test_approver, Password: ********",
+          "expected_result": "User successfully lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Journals",
+          "navigation_path": "Navigator > Financials > Journals > Manage Journals",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Journals page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific journal",
+          "navigation_path": "Manage Journals > Search",
+          "ui_element": "Search field, Search button",
+          "test_data": "Journal ID = 100001",
+          "expected_result": "Journal 100001 appears in the result list with status 'Validated'"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the journal record",
+          "navigation_path": "Manage Journals > Results",
+          "ui_element": "Journal ID link (100001)",
+          "test_data": "",
+          "expected_result": "Journal Details page for ID 100001 is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Initiate journal approval",
+          "navigation_path": "Journal Details > Actions > Approve",
+          "ui_element": "Approve button in the Action Bar",
+          "test_data": "",
+          "expected_result": "Approve confirmation dialog appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Confirm approval",
+          "navigation_path": "Approve Dialog",
+          "ui_element": "Confirm button",
+          "test_data": "",
+          "expected_result": "Journal status changes to 'Approved' and a success toast message is displayed"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify audit trail entry",
+          "navigation_path": "Journal Details > History",
+          "ui_element": "Audit Trail tab",
+          "test_data": "",
+          "expected_result": "Audit entry shows 'Approved' by test_approver with timestamp"
+        }
+      ],
+      "expected_final_outcome": "Journal 100001 is approved, status updates to 'Approved', and an audit trail entry records the approval action",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Financial Control > Capture Transactions > Approve Journals",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Approve Journals"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Withholding Tax and Verify Presence",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is logged into Oracle Fusion Cloud with the Tax Manager role assigned",
+        "Country and tax regime master data are already set up and active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: tax_manager_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Withholding Taxes",
+          "navigation_path": "Navigator > Financials > Manage Indirect Taxes > Manage Withholding Taxes",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Withholding Taxes page is displayed with list of existing tax records"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to open a new withholding tax entry",
+          "navigation_path": "Navigator > Financials > Manage Indirect Taxes > Manage Withholding Taxes",
+          "ui_element": "Create button (green plus icon)",
+          "test_data": "",
+          "expected_result": "New Withholding Tax entry form is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required tax details and save",
+          "navigation_path": "Navigator > Financials > Manage Indirect Taxes > Manage Withholding Taxes > New Withholding Tax Form",
+          "ui_element": "Tax Name field, Tax Code field, Rate (%), Effective Date picker, Country lookup, Description field, Save button",
+          "test_data": "Tax Name: Test Withholding Tax, Tax Code: TWT001, Rate: 5.0, Effective Date: 2024-01-01, Country: United States, Description: Automated test record",
+          "expected_result": "System validates entries and displays a success toast message 'Withholding Tax created successfully'"
+        },
+        {
+          "step_no": 5,
+          "action": "Search for the newly created withholding tax using its Tax Code",
+          "navigation_path": "Navigator > Financials > Manage Indirect Taxes > Manage Withholding Taxes",
+          "ui_element": "Search bar, Filter dropdown, Search button",
+          "test_data": "Filter: Tax Code = TWT001",
+          "expected_result": "The newly created record appears in the search results grid"
+        },
+        {
+          "step_no": 6,
+          "action": "Open the record to verify that all entered values are persisted correctly",
+          "navigation_path": "Navigator > Financials > Manage Indirect Taxes > Manage Withholding Taxes > Search Results",
+          "ui_element": "Result row link (Tax Code), Details panel",
+          "test_data": "",
+          "expected_result": "Record details show Tax Name = Test Withholding Tax, Rate = 5.0%, Effective Date = 2024-01-01, Country = United States"
+        }
+      ],
+      "expected_final_outcome": "A new withholding tax (Tax Code TWT001) is successfully created, saved, and displayed correctly in the Manage Withholding Taxes list.",
+      "tc_id": "GAP-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "l2_process": "Financial Control > Manage Indirect Taxes > Manage Withholding Taxes",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Indirect Taxes > Manage Withholding Taxes"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

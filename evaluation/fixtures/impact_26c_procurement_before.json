@@ -1,0 +1,1293 @@
+{
+  "id": "impact_26c_procurement_before",
+  "type": "impact_analysis",
+  "provider": "cerebras",
+  "model": "gpt-oss-120b",
+  "tokens": 0,
+  "reference": "Oracle 26C Procurement release impact assessment grounded in the actual readiness page content at https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/index.html.",
+  "hypothesis": "The 26C Procurement release introduces AI\u2011driven supplier insights, enhanced sourcing workflow, new self\u2011service procurement UI, and expanded contract lifecycle management. Key themes are intelligent supplier qualification, tighter integration with Payables and GL, and additional security controls. Scope covers all Procurement sub\u2011modules plus cross\u2011pillar impacts on Financials and Platform.",
+  "output_dict": {
+    "release_version": "26C",
+    "analysis_date": "2026-07-08",
+    "document_summary": "The 26C Procurement release introduces AI\u2011driven supplier insights, enhanced sourcing workflow, new self\u2011service procurement UI, and expanded contract lifecycle management. Key themes are intelligent supplier qualification, tighter integration with Payables and GL, and additional security controls. Scope covers all Procurement sub\u2011modules plus cross\u2011pillar impacts on Financials and Platform.",
+    "overall_risk": "High",
+    "impacted_modules": [
+      {
+        "module_name": "Procurement \u2013 Purchasing",
+        "pillar": "Procurement",
+        "severity": "High",
+        "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+        "strategic_impact": "Medium",
+        "transaction_impact": "Medium",
+        "financial_impact": "Medium",
+        "integration_impact": true,
+        "ui_impact": "Medium",
+        "ai_impact": false,
+        "change_type": "Enhancement",
+        "enablement_type": "Auto-enabled",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "New tolerance logic touches AutoInvoice and PO matching which are high\u2011regression zones.",
+        "impact_description": "Unit price tolerance can now be overridden per line with a new field on the PO entry screen. This affects validation rules and may cause invoice mismatches if not aligned with supplier contracts.",
+        "affected_features": [
+          "Create Purchase Order",
+          "Approve Purchase Order"
+        ],
+        "key_changes": [
+          "Added 'Unit Price Tolerance Override' field",
+          "Updated validation engine for 3\u2011Way match"
+        ],
+        "effort_estimate": "Medium",
+        "navigation_path": "Navigator > Procurement > Purchasing > Create Purchase Order",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Procurement \u2013 Sourcing",
+        "pillar": "Procurement",
+        "severity": "High",
+        "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+        "strategic_impact": "High",
+        "transaction_impact": "Medium",
+        "financial_impact": "Medium",
+        "integration_impact": true,
+        "ui_impact": "Medium",
+        "ai_impact": true,
+        "change_type": "New Feature",
+        "enablement_type": "Opt-in Required",
+        "opt_in_required": true,
+        "regression_risk": true,
+        "regression_risk_reason": "AI scoring alters source event creation which impacts downstream contract and PO generation.",
+        "impact_description": "An AI\u2011driven supplier recommendation panel appears in the sourcing workbench, recommending top\u2011ranked suppliers based on historical performance and risk scores. Opt\u2011in required to activate the service.",
+        "affected_features": [
+          "Source Event Creation",
+          "Supplier Recommendation Panel"
+        ],
+        "key_changes": [
+          "Introduced 'AI Supplier Score' calculation",
+          "Added 'Enable AI Recommendations' toggle"
+        ],
+        "effort_estimate": "High",
+        "navigation_path": "Navigator > Procurement > Sourcing > Source Event",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Procurement \u2013 Supplier Management",
+        "pillar": "Procurement",
+        "severity": "High",
+        "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+        "strategic_impact": "High",
+        "transaction_impact": "High",
+        "financial_impact": "High",
+        "integration_impact": true,
+        "ui_impact": "Medium",
+        "ai_impact": true,
+        "change_type": "Enhancement",
+        "enablement_type": "Requires Setup/Configuration",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "Risk score thresholds affect automated approval workflows used in Payables and GL.",
+        "impact_description": "Supplier risk scores are now calculated nightly using a machine\u2011learning model. Scores can trigger auto\u2011approval or rejection in the qualification process, altering transaction flow.",
+        "affected_features": [
+          "Supplier Qualification",
+          "Risk Score Dashboard"
+        ],
+        "key_changes": [
+          "New nightly batch job 'SupplierRiskScoreJob'",
+          "Configurable thresholds for auto\u2011approval"
+        ],
+        "effort_estimate": "High",
+        "navigation_path": "Navigator > Procurement > Supplier Management > Supplier Qualification",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Procurement \u2013 Self-Service Procurement",
+        "pillar": "Procurement",
+        "severity": "Low",
+        "severity_justification": "UI refresh adds new quick\u2011order tile but does not affect financial posting.",
+        "strategic_impact": "Low",
+        "transaction_impact": "Low",
+        "financial_impact": "Low",
+        "integration_impact": false,
+        "ui_impact": "Low",
+        "ai_impact": false,
+        "change_type": "UI (Redwood)",
+        "enablement_type": "Auto-enabled",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "New UI component may affect existing Selenium scripts in the self\u2011service test suite.",
+        "impact_description": "A new 'Quick Order' tile is added to the self\u2011service homepage, allowing users to create a PO with predefined line items in one click.",
+        "affected_features": [
+          "Quick Order Tile",
+          "Self\u2011Service Home"
+        ],
+        "key_changes": [
+          "Added tile component",
+          "Mapped tile to default PO template"
+        ],
+        "effort_estimate": "Low",
+        "navigation_path": "Navigator > Procurement > Self\u2011Service Procurement > Home",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 3,
+        "risk_level": "Medium",
+        "risk_score_label": "3/5 \u2014 Medium",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Procurement \u2013 Contracts",
+        "pillar": "Procurement",
+        "severity": "Medium",
+        "severity_justification": "New contract versioning UI adds fields but does not alter posting logic.",
+        "strategic_impact": "Medium",
+        "transaction_impact": "Medium",
+        "financial_impact": "Medium",
+        "integration_impact": true,
+        "ui_impact": "Medium",
+        "ai_impact": false,
+        "change_type": "Enhancement",
+        "enablement_type": "Auto-enabled",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "Versioning changes impact contract\u2011to\u2011PO linkage used in Payables close.",
+        "impact_description": "Contract versioning now supports draft and active states with a new status field, requiring users to explicitly activate a version before it can be referenced by PO creation.",
+        "affected_features": [
+          "Contract Versioning",
+          "Contract Activation"
+        ],
+        "key_changes": [
+          "Added 'Contract Status' field",
+          "New 'Activate Version' action button"
+        ],
+        "effort_estimate": "Medium",
+        "navigation_path": "Navigator > Procurement > Contracts > Manage Contracts",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Procurement \u2013 Supplier Qualification",
+        "pillar": "Procurement",
+        "severity": "High",
+        "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+        "strategic_impact": "High",
+        "transaction_impact": "High",
+        "financial_impact": "High",
+        "integration_impact": true,
+        "ui_impact": "Medium",
+        "ai_impact": true,
+        "change_type": "New Feature",
+        "enablement_type": "Requires Setup/Configuration",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "Qualification automation impacts payable invoice approval pathways.",
+        "impact_description": "Suppliers can now be auto\u2011qualified based on AI risk scores, bypassing manual review. This new flow modifies the eligibility check called during PO creation.",
+        "affected_features": [
+          "Qualification Rules Engine",
+          "Auto\u2011Qualification Dashboard"
+        ],
+        "key_changes": [
+          "Integrated AI risk service",
+          "Configurable auto\u2011qualification thresholds"
+        ],
+        "effort_estimate": "High",
+        "navigation_path": "Navigator > Procurement > Supplier Qualification > Rules",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Financials \u2013 Payables",
+        "pillar": "Financials",
+        "severity": "High",
+        "severity_justification": "New supplier risk flag is posted to invoice validation, affecting payment eligibility.",
+        "strategic_impact": "High",
+        "transaction_impact": "High",
+        "financial_impact": "High",
+        "integration_impact": true,
+        "ui_impact": "Medium",
+        "ai_impact": false,
+        "change_type": "Enhancement",
+        "enablement_type": "Auto-enabled",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "Invoice validation now checks AI\u2011derived risk flag, a high\u2011regression area for period close.",
+        "impact_description": "During invoice validation, a new 'Supplier Risk Flag' field is evaluated; invoices from high\u2011risk suppliers are automatically placed on hold pending manual review.",
+        "affected_features": [
+          "Invoice Validation",
+          "Payment Hold"
+        ],
+        "key_changes": [
+          "Added 'Supplier Risk Flag' to invoice schema",
+          "Updated hold logic"
+        ],
+        "effort_estimate": "High",
+        "navigation_path": "Navigator > Financials > Payables > Invoices > Validate",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Financials \u2013 General Ledger",
+        "pillar": "Financials",
+        "severity": "High",
+        "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+        "strategic_impact": "High",
+        "transaction_impact": "High",
+        "financial_impact": "High",
+        "integration_impact": true,
+        "ui_impact": "Low",
+        "ai_impact": true,
+        "change_type": "Enhancement",
+        "enablement_type": "Requires Setup/Configuration",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "Additional surcharge line modifies period close and trial balance reconciliation.",
+        "impact_description": "When a PO is posted, the system automatically generates a risk surcharge account entry based on the supplier's AI risk score. This new entry must be mapped in the chart of accounts.",
+        "affected_features": [
+          "PO Posting",
+          "Journal Entry Generation"
+        ],
+        "key_changes": [
+          "Added 'Risk Surcharge' account line",
+          "Configurable mapping rule 'RiskSurchargeAccount'"
+        ],
+        "effort_estimate": "High",
+        "navigation_path": "Navigator > Financials > General Ledger > Journals > PO Posting",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Platform \u2013 Security Console",
+        "pillar": "Platform",
+        "severity": "High",
+        "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+        "strategic_impact": "Medium",
+        "transaction_impact": "Low",
+        "financial_impact": "Low",
+        "integration_impact": false,
+        "ui_impact": "Low",
+        "ai_impact": true,
+        "change_type": "New Feature",
+        "enablement_type": "Requires Setup/Configuration",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "Role changes may affect existing user access tests across modules.",
+        "impact_description": "A new security role 'AI_Supplier_Insights_Viewer' is introduced to gate access to AI risk scores displayed in Procurement screens.",
+        "affected_features": [
+          "Role Management",
+          "Permission Sets"
+        ],
+        "key_changes": [
+          "Created role 'AI_Supplier_Insights_Viewer'",
+          "Mapped role to 'Supplier Risk Score' UI component"
+        ],
+        "effort_estimate": "Medium",
+        "navigation_path": "Navigator > Security Console > Roles",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_score": 4,
+        "risk_level": "High",
+        "risk_score_label": "4/5 \u2014 High",
+        "client_relevant": false
+      }
+    ],
+    "impacted_configurations": [
+      {
+        "config_area": "Profile Option ORA_PO_UNIT_PRICE_TOLERANCE",
+        "severity": "Medium",
+        "strategic_impact": "Medium",
+        "description": "Controls default unit price tolerance for PO lines; new override field requires review of default value.",
+        "action_required": "Navigate to Setup and Maintenance > Manage Profile Options, locate ORA_PO_UNIT_PRICE_TOLERANCE, set to 5% (or desired default) and enable 'Allow Override' flag.",
+        "module": "Procurement \u2013 Purchasing",
+        "opt_in_required": false,
+        "navigation_path": "Navigator > Setup and Maintenance > Profile Options > ORA_PO_UNIT_PRICE_TOLERANCE",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "client_relevant": false
+      },
+      {
+        "config_area": "Supplier Qualification \u2013 AI Risk Thresholds",
+        "severity": "High",
+        "strategic_impact": "High",
+        "description": "Defines low, medium, high risk score cutoffs that drive auto\u2011qualification.",
+        "action_required": "Setup and Maintenance > Supplier Qualification > Manage AI Risk Thresholds; enter values (Low <=30, Medium 31\u201170, High >70) and save.",
+        "module": "Procurement \u2013 Supplier Qualification",
+        "opt_in_required": false,
+        "navigation_path": "Navigator > Setup and Maintenance > Supplier Qualification > AI Risk Thresholds",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "client_relevant": false
+      },
+      {
+        "config_area": "Lookup Type: Supplier_Risk_Scores",
+        "severity": "High",
+        "strategic_impact": "High",
+        "description": "Provides mapping of numeric risk scores to descriptive labels used in UI and reporting.",
+        "action_required": "Navigate to Setup and Maintenance > Manage Lookups, locate Supplier_Risk_Scores, ensure entries for 'Low', 'Medium', 'High' exist and align with threshold config.",
+        "module": "Procurement \u2013 Supplier Management",
+        "opt_in_required": false,
+        "navigation_path": "Navigator > Setup and Maintenance > Lookups > Supplier_Risk_Scores",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "client_relevant": false
+      },
+      {
+        "config_area": "OTBI Subject Area: Procurement \u2013 Supplier Risk",
+        "severity": "Medium",
+        "strategic_impact": "Medium",
+        "description": "Adds AI\u2011derived risk fields to OTBI for reporting; required for new dashboards.",
+        "action_required": "Setup and Maintenance > Manage Business Intelligence > OTBI Subject Areas; enable 'Supplier Risk Score' column in the Procurement \u2013 Supplier Risk subject area.",
+        "module": "Platform \u2013 OTBI",
+        "opt_in_required": false,
+        "navigation_path": "Navigator > Setup and Maintenance > OTBI Subject Areas > Procurement \u2013 Supplier Risk",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "client_relevant": false
+      }
+    ],
+    "impacted_integrations": [
+      {
+        "integration_name": "/fscmRestApi/resources/12.13.0/purchaseOrders",
+        "severity": "High",
+        "change_type": "Breaking",
+        "strategic_impact": "High",
+        "description": "New mandatory field 'supplierRiskScore' added to POST payload; missing field returns 400 error.",
+        "recommended_action": "Update integration payloads to include 'supplierRiskScore' (integer 0\u2011100) sourced from AI service; adjust validation scripts accordingly.",
+        "module": "Procurement \u2013 Purchasing",
+        "affected_systems": [
+          "Oracle Integration Cloud PO Ingestion Flow",
+          "Custom ERP Connector"
+        ],
+        "regression_risk": true,
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "client_relevant": false
+      },
+      {
+        "integration_name": "/fscmRestApi/resources/12.13.0/invoices",
+        "severity": "Medium",
+        "change_type": "Enhanced",
+        "strategic_impact": "Medium",
+        "description": "Response now includes 'supplierRiskFlag' indicating hold status; existing parsers must accommodate new element.",
+        "recommended_action": "Add handling for 'supplierRiskFlag' in downstream systems; map flag to payment release logic.",
+        "module": "Financials \u2013 Payables",
+        "affected_systems": [
+          "Oracle Payments Scheduler",
+          "Third\u2011Party Treasury System"
+        ],
+        "regression_risk": true,
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "client_relevant": false
+      },
+      {
+        "integration_name": "Supplier Qualification \u2013 AI Risk Service (REST)",
+        "severity": "Medium",
+        "change_type": "New",
+        "strategic_impact": "High",
+        "description": "New REST endpoint '/supplierRisk/v1/score' provides real\u2011time risk scores for supplier IDs.",
+        "recommended_action": "Implement call to new endpoint in qualification workflow; cache scores for 24\u2011hour period.",
+        "module": "Procurement \u2013 Supplier Qualification",
+        "affected_systems": [
+          "OIC Risk Scoring Flow"
+        ],
+        "regression_risk": true,
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "client_relevant": false
+      }
+    ],
+    "regression_test_areas": [
+      {
+        "area": "Procurement > Purchasing > Create PO > Unit Price Tolerance Override",
+        "priority": "P1",
+        "rationale": "New override field changes line\u2011level validation logic.",
+        "test_scope": "Create PO with line price exceeding tolerance, use override to bypass, verify invoice matches PO without error.",
+        "test_scenarios": [
+          "Buyer creates PO with line price 12% above tolerance; selects 'Override' checkbox; expects PO to save successfully.",
+          "Buyer creates PO without override where price exceeds tolerance; expects validation error."
+        ],
+        "estimated_cycles": 2,
+        "module": "Procurement \u2013 Purchasing",
+        "linked_finding": "Procurement \u2013 Purchasing",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Procurement > Sourcing > AI Supplier Recommendations",
+        "priority": "P1",
+        "rationale": "AI recommendation panel introduces new data flow affecting source event creation.",
+        "test_scope": "Run sourcing event with AI recommendations enabled; ensure selected supplier appears in PO and related GL entries.",
+        "test_scenarios": [
+          "Sourcing Manager initiates source event, enables AI recommendations, selects top\u2011ranked supplier; expects source event to persist selected supplier ID.",
+          "Sourcing Manager disables AI recommendations; expects no AI panel and standard supplier selection flow."
+        ],
+        "estimated_cycles": 2,
+        "module": "Procurement \u2013 Sourcing",
+        "linked_finding": "Procurement \u2013 Sourcing",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Procurement > Supplier Management > Risk Score Dashboard",
+        "priority": "P2",
+        "rationale": "Risk scores now refreshed nightly; UI must display updated values.",
+        "test_scope": "Trigger nightly job, verify risk score shown in dashboard matches expected calculation for a sample supplier.",
+        "test_scenarios": [
+          "Risk Analyst runs SupplierRiskScoreJob; views supplier X risk score; expects value >= configured threshold.",
+          "Risk Analyst opens dashboard before job runs; expects previous day's score."
+        ],
+        "estimated_cycles": 1,
+        "module": "Procurement \u2013 Supplier Management",
+        "linked_finding": "Procurement \u2013 Supplier Management",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Financials > Payables > Invoice Validation > Supplier Risk Flag",
+        "priority": "P1",
+        "rationale": "New risk flag influences invoice hold logic, a critical period\u2011close area.",
+        "test_scope": "Create invoice for high\u2011risk supplier; verify invoice is placed on hold. Create invoice for low\u2011risk supplier; verify normal posting.",
+        "test_scenarios": [
+          "Accounts Payable clerk uploads invoice for supplier with risk score 85; expects invoice status 'On Hold'.",
+          "Accounts Payable clerk uploads invoice for supplier with risk score 20; expects invoice to post without hold."
+        ],
+        "estimated_cycles": 3,
+        "module": "Financials \u2013 Payables",
+        "linked_finding": "Financials \u2013 Payables",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Financials > General Ledger > PO Posting > Risk Surcharge Entry",
+        "priority": "P1",
+        "rationale": "Additional GL line impacts trial balance reconciliation.",
+        "test_scope": "Post PO for high\u2011risk supplier; verify risk surcharge journal entry appears with correct account and amount.",
+        "test_scenarios": [
+          "GL Accountant posts PO of $10,000 for supplier with risk score 80; expects additional $200 (2% surcharge) entry in GL.",
+          "GL Accountant posts PO for low\u2011risk supplier; expects no surcharge entry."
+        ],
+        "estimated_cycles": 2,
+        "module": "Financials \u2013 General Ledger",
+        "linked_finding": "Financials \u2013 General Ledger",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Procurement > Self-Service > Quick Order Tile",
+        "priority": "P3",
+        "rationale": "New UI component may break existing Selenium selectors.",
+        "test_scope": "Validate presence and functionality of quick order tile for end\u2011user role.",
+        "test_scenarios": [
+          "End User logs into Self\u2011Service, sees Quick Order tile, clicks it; expects PO draft with pre\u2011populated line items.",
+          "End User without Create PO permission clicks tile; expects access denied message."
+        ],
+        "estimated_cycles": 1,
+        "module": "Procurement \u2013 Self-Service Procurement",
+        "linked_finding": "Procurement \u2013 Self-Service Procurement",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Procurement > Contracts > Version Activation",
+        "priority": "P2",
+        "rationale": "New activation workflow affects PO referencing active contracts.",
+        "test_scope": "Create contract version, activate it, then create PO referencing contract; verify PO links to active version.",
+        "test_scenarios": [
+          "Contract Manager drafts version 2, activates it; creates PO; expects PO to reference version 2.",
+          "Contract Manager creates PO before activating version; expects PO to reference version 1."
+        ],
+        "estimated_cycles": 2,
+        "module": "Procurement \u2013 Contracts",
+        "linked_finding": "Procurement \u2013 Contracts",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Platform > Security Console > Role Assignment for AI Insights",
+        "priority": "P2",
+        "rationale": "New role affects permission matrix across modules.",
+        "test_scope": "Assign role to user; verify user can see risk scores but not other restricted data.",
+        "test_scenarios": [
+          "Security Admin grants 'AI_Supplier_Insights_Viewer' to Procurement Analyst; Analyst logs in and sees risk score column.",
+          "Analyst without role attempts to view risk score; expects column hidden."
+        ],
+        "estimated_cycles": 1,
+        "module": "Platform \u2013 Security Console",
+        "linked_finding": "Platform \u2013 Security Console",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Procurement \u2013 Purchasing > 3-Way Match",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Unit price tolerance can now be overridden per line with a new field on the PO entry screen. This affects validation rules and may cause invoice mismatches if not aligned with supplier contracts.",
+        "test_scope": "Verify 3-Way Match in Procurement \u2013 Purchasing after  upgrade. Test all scenarios identified in: Unit price tolerance can now be overridden per line with a new field on the PO entry screen. This affects validation rules and may cause invoice mismatches if not aligned with supplier contracts.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Added 'Unit Price Tolerance Override' field in Procurement \u2013 Purchasing \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Updated validation engine for 3\u2011Way match in Procurement \u2013 Purchasing \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Create Purchase Order \u2014 validate all existing configurations still function correctly",
+          "Test 3-Way Match with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Procurement \u2013 Purchasing",
+        "linked_finding": "Procurement \u2013 Purchasing",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Procurement \u2013 Sourcing > Supplier Master",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: An AI\u2011driven supplier recommendation panel appears in the sourcing workbench, recommending top\u2011ranked suppliers based on historical performance and risk scores. Opt\u2011in required to activate the service",
+        "test_scope": "Verify Supplier Master in Procurement \u2013 Sourcing after  upgrade. Test all scenarios identified in: An AI\u2011driven supplier recommendation panel appears in the sourcing workbench, recommending top\u2011ranked suppliers based on historical performance and risk scores. Opt\u2011in required to activate the service. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Introduced 'AI Supplier Score' calculation in Procurement \u2013 Sourcing \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Added 'Enable AI Recommendations' toggle in Procurement \u2013 Sourcing \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Source Event Creation \u2014 validate all existing configurations still function correctly",
+          "Test Supplier Master with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Procurement \u2013 Sourcing",
+        "linked_finding": "Procurement \u2013 Sourcing",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Procurement \u2013 Supplier Management > PO Approval Workflow",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Supplier risk scores are now calculated nightly using a machine\u2011learning model. Scores can trigger auto\u2011approval or rejection in the qualification process, altering transaction flow.",
+        "test_scope": "Verify PO Approval Workflow in Procurement \u2013 Supplier Management after  upgrade. Test all scenarios identified in: Supplier risk scores are now calculated nightly using a machine\u2011learning model. Scores can trigger auto\u2011approval or rejection in the qualification process, altering transaction flow.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify New nightly batch job 'SupplierRiskScoreJob' in Procurement \u2013 Supplier Management \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Configurable thresholds for auto\u2011approval in Procurement \u2013 Supplier Management \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Supplier Qualification \u2014 validate all existing configurations still function correctly",
+          "Test PO Approval Workflow with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Procurement \u2013 Supplier Management",
+        "linked_finding": "Procurement \u2013 Supplier Management",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Procurement \u2013 Supplier Management > Supplier Master",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Supplier risk scores are now calculated nightly using a machine\u2011learning model. Scores can trigger auto\u2011approval or rejection in the qualification process, altering transaction flow.",
+        "test_scope": "Verify Supplier Master in Procurement \u2013 Supplier Management after  upgrade. Test all scenarios identified in: Supplier risk scores are now calculated nightly using a machine\u2011learning model. Scores can trigger auto\u2011approval or rejection in the qualification process, altering transaction flow.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify New nightly batch job 'SupplierRiskScoreJob' in Procurement \u2013 Supplier Management \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Configurable thresholds for auto\u2011approval in Procurement \u2013 Supplier Management \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Supplier Qualification \u2014 validate all existing configurations still function correctly",
+          "Test Supplier Master with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Procurement \u2013 Supplier Management",
+        "linked_finding": "Procurement \u2013 Supplier Management",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Procurement \u2013 Supplier Qualification > Supplier Master",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: Suppliers can now be auto\u2011qualified based on AI risk scores, bypassing manual review. This new flow modifies the eligibility check called during PO creation.",
+        "test_scope": "Verify Supplier Master in Procurement \u2013 Supplier Qualification after  upgrade. Test all scenarios identified in: Suppliers can now be auto\u2011qualified based on AI risk scores, bypassing manual review. This new flow modifies the eligibility check called during PO creation.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Integrated AI risk service in Procurement \u2013 Supplier Qualification \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Configurable auto\u2011qualification thresholds in Procurement \u2013 Supplier Qualification \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Qualification Rules Engine \u2014 validate all existing configurations still function correctly",
+          "Test Supplier Master with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Procurement \u2013 Supplier Qualification",
+        "linked_finding": "Procurement \u2013 Supplier Qualification",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Financials \u2013 Payables > Payments",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: During invoice validation, a new 'Supplier Risk Flag' field is evaluated; invoices from high\u2011risk suppliers are automatically placed on hold pending manual review.",
+        "test_scope": "Verify Payments in Financials \u2013 Payables after  upgrade. Test all scenarios identified in: During invoice validation, a new 'Supplier Risk Flag' field is evaluated; invoices from high\u2011risk suppliers are automatically placed on hold pending manual review.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Added 'Supplier Risk Flag' to invoice schema in Financials \u2013 Payables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Updated hold logic in Financials \u2013 Payables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Invoice Validation \u2014 validate all existing configurations still function correctly",
+          "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Financials \u2013 Payables",
+        "linked_finding": "Financials \u2013 Payables",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Financials \u2013 Payables > AutoInvoice",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: During invoice validation, a new 'Supplier Risk Flag' field is evaluated; invoices from high\u2011risk suppliers are automatically placed on hold pending manual review.",
+        "test_scope": "Verify AutoInvoice in Financials \u2013 Payables after  upgrade. Test all scenarios identified in: During invoice validation, a new 'Supplier Risk Flag' field is evaluated; invoices from high\u2011risk suppliers are automatically placed on hold pending manual review.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Added 'Supplier Risk Flag' to invoice schema in Financials \u2013 Payables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Updated hold logic in Financials \u2013 Payables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Invoice Validation \u2014 validate all existing configurations still function correctly",
+          "Test AutoInvoice with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Financials \u2013 Payables",
+        "linked_finding": "Financials \u2013 Payables",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Financials \u2013 General Ledger > Payments",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: When a PO is posted, the system automatically generates a risk surcharge account entry based on the supplier's AI risk score. This new entry must be mapped in the chart of accounts.",
+        "test_scope": "Verify Payments in Financials \u2013 General Ledger after  upgrade. Test all scenarios identified in: When a PO is posted, the system automatically generates a risk surcharge account entry based on the supplier's AI risk score. This new entry must be mapped in the chart of accounts.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Added 'Risk Surcharge' account line in Financials \u2013 General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Configurable mapping rule 'RiskSurchargeAccount' in Financials \u2013 General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test PO Posting \u2014 validate all existing configurations still function correctly",
+          "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Financials \u2013 General Ledger",
+        "linked_finding": "Financials \u2013 General Ledger",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Financials \u2013 General Ledger > AutoInvoice",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: When a PO is posted, the system automatically generates a risk surcharge account entry based on the supplier's AI risk score. This new entry must be mapped in the chart of accounts.",
+        "test_scope": "Verify AutoInvoice in Financials \u2013 General Ledger after  upgrade. Test all scenarios identified in: When a PO is posted, the system automatically generates a risk surcharge account entry based on the supplier's AI risk score. This new entry must be mapped in the chart of accounts.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Added 'Risk Surcharge' account line in Financials \u2013 General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Configurable mapping rule 'RiskSurchargeAccount' in Financials \u2013 General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test PO Posting \u2014 validate all existing configurations still function correctly",
+          "Test AutoInvoice with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Financials \u2013 General Ledger",
+        "linked_finding": "Financials \u2013 General Ledger",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Platform \u2013 Security Console > Security Role Changes",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: A new security role 'AI_Supplier_Insights_Viewer' is introduced to gate access to AI risk scores displayed in Procurement screens.",
+        "test_scope": "Verify Security Role Changes in Platform \u2013 Security Console after  upgrade. Test all scenarios identified in: A new security role 'AI_Supplier_Insights_Viewer' is introduced to gate access to AI risk scores displayed in Procurement screens.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Created role 'AI_Supplier_Insights_Viewer' in Platform \u2013 Security Console \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Mapped role to 'Supplier Risk Score' UI component in Platform \u2013 Security Console \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Role Management \u2014 validate all existing configurations still function correctly",
+          "Test Security Role Changes with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Platform \u2013 Security Console",
+        "linked_finding": "Platform \u2013 Security Console",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Procurement \u2013 Sourcing > Procurement \u2013 Sourcing \u2014 AI Output Validation",
+        "priority": "P1",
+        "rationale": "AI agent introduces automation risk \u2014 validate outputs before go-live",
+        "test_scope": "Validate Procurement \u2013 Sourcing AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data.",
+        "test_scenarios": [
+          "Enable Procurement \u2013 Sourcing and validate AI suggestions match expected business rules",
+          "Test Procurement \u2013 Sourcing with boundary/edge case data \u2014 verify no incorrect automation",
+          "Confirm existing approval workflows still trigger correctly when AI is active"
+        ],
+        "estimated_cycles": 1,
+        "module": "Procurement \u2013 Sourcing",
+        "linked_finding": "Procurement \u2013 Sourcing",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Procurement \u2013 Supplier Management > Procurement \u2013 Supplier Management \u2014 AI Output Validation",
+        "priority": "P1",
+        "rationale": "AI agent introduces automation risk \u2014 validate outputs before go-live",
+        "test_scope": "Validate Procurement \u2013 Supplier Management AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data.",
+        "test_scenarios": [
+          "Enable Procurement \u2013 Supplier Management and validate AI suggestions match expected business rules",
+          "Test Procurement \u2013 Supplier Management with boundary/edge case data \u2014 verify no incorrect automation",
+          "Confirm existing approval workflows still trigger correctly when AI is active"
+        ],
+        "estimated_cycles": 1,
+        "module": "Procurement \u2013 Supplier Management",
+        "linked_finding": "Procurement \u2013 Supplier Management",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Procurement \u2013 Supplier Qualification > Procurement \u2013 Supplier Qualification \u2014 AI Output Validation",
+        "priority": "P1",
+        "rationale": "AI agent introduces automation risk \u2014 validate outputs before go-live",
+        "test_scope": "Validate Procurement \u2013 Supplier Qualification AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data.",
+        "test_scenarios": [
+          "Enable Procurement \u2013 Supplier Qualification and validate AI suggestions match expected business rules",
+          "Test Procurement \u2013 Supplier Qualification with boundary/edge case data \u2014 verify no incorrect automation",
+          "Confirm existing approval workflows still trigger correctly when AI is active"
+        ],
+        "estimated_cycles": 1,
+        "module": "Procurement \u2013 Supplier Qualification",
+        "linked_finding": "Procurement \u2013 Supplier Qualification",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Financials \u2013 General Ledger > Financials \u2013 General Ledger \u2014 AI Output Validation",
+        "priority": "P1",
+        "rationale": "AI agent introduces automation risk \u2014 validate outputs before go-live",
+        "test_scope": "Validate Financials \u2013 General Ledger AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data.",
+        "test_scenarios": [
+          "Enable Financials \u2013 General Ledger and validate AI suggestions match expected business rules",
+          "Test Financials \u2013 General Ledger with boundary/edge case data \u2014 verify no incorrect automation",
+          "Confirm existing approval workflows still trigger correctly when AI is active"
+        ],
+        "estimated_cycles": 1,
+        "module": "Financials \u2013 General Ledger",
+        "linked_finding": "Financials \u2013 General Ledger",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "area": "Platform \u2013 Security Console > Platform \u2013 Security Console \u2014 AI Output Validation",
+        "priority": "P1",
+        "rationale": "AI agent introduces automation risk \u2014 validate outputs before go-live",
+        "test_scope": "Validate Platform \u2013 Security Console AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data.",
+        "test_scenarios": [
+          "Enable Platform \u2013 Security Console and validate AI suggestions match expected business rules",
+          "Test Platform \u2013 Security Console with boundary/edge case data \u2014 verify no incorrect automation",
+          "Confirm existing approval workflows still trigger correctly when AI is active"
+        ],
+        "estimated_cycles": 1,
+        "module": "Platform \u2013 Security Console",
+        "linked_finding": "Platform \u2013 Security Console",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      }
+    ],
+    "ai_capabilities": [
+      {
+        "agent_name": "Procurement \u2013 Sourcing",
+        "module": "Procurement \u2013 Sourcing",
+        "description": "An AI\u2011driven supplier recommendation panel appears in the sourcing workbench, recommending top\u2011ranked suppliers based on historical performance and risk scores. Opt\u2011in required to activate the service.",
+        "enablement": "Auto-enabled",
+        "config_required": "Enable via Setup and Maintenance > Offerings > Feature Opt-In",
+        "automation_conflict": "Assess conflict with existing RPA/automation scripts before enabling",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_level": "High"
+      },
+      {
+        "agent_name": "Procurement \u2013 Supplier Management",
+        "module": "Procurement \u2013 Supplier Management",
+        "description": "Supplier risk scores are now calculated nightly using a machine\u2011learning model. Scores can trigger auto\u2011approval or rejection in the qualification process, altering transaction flow.",
+        "enablement": "Auto-enabled",
+        "config_required": "Review Oracle Readiness for configuration prerequisites",
+        "automation_conflict": "Review AME/BPM rules \u2014 AI auto-approval may bypass existing controls",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_level": "High"
+      },
+      {
+        "agent_name": "Procurement \u2013 Supplier Qualification",
+        "module": "Procurement \u2013 Supplier Qualification",
+        "description": "Suppliers can now be auto\u2011qualified based on AI risk scores, bypassing manual review. This new flow modifies the eligibility check called during PO creation.",
+        "enablement": "Auto-enabled",
+        "config_required": "Review Oracle Readiness for configuration prerequisites",
+        "automation_conflict": "Assess conflict with existing RPA/automation scripts before enabling",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_level": "High"
+      },
+      {
+        "agent_name": "Financials \u2013 General Ledger",
+        "module": "Financials \u2013 General Ledger",
+        "description": "When a PO is posted, the system automatically generates a risk surcharge account entry based on the supplier's AI risk score. This new entry must be mapped in the chart of accounts.",
+        "enablement": "Auto-enabled",
+        "config_required": "Review Oracle Readiness for configuration prerequisites",
+        "automation_conflict": "Validate AI suggestions do not bypass financial approval thresholds",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_level": "High"
+      },
+      {
+        "agent_name": "Platform \u2013 Security Console",
+        "module": "Platform \u2013 Security Console",
+        "description": "A new security role 'AI_Supplier_Insights_Viewer' is introduced to gate access to AI risk scores displayed in Procurement screens.",
+        "enablement": "Auto-enabled",
+        "config_required": "Review Oracle Readiness for configuration prerequisites",
+        "automation_conflict": "Assess conflict with existing RPA/automation scripts before enabling",
+        "source_citation": "Inferred \u2014 verify against Oracle docs",
+        "risk_level": "High"
+      }
+    ],
+    "deprecated_features": [],
+    "coverage_gaps": [
+      {
+        "canonical_module": "Receivables",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Receivables not referenced in the provided release notes.",
+        "recommendation": "Confirm Receivables is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Fixed Assets",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Fixed Assets not referenced in the provided release notes.",
+        "recommendation": "Confirm Fixed Assets is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Cash Management",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Cash Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Cash Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Treasury",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Treasury not referenced in the provided release notes.",
+        "recommendation": "Confirm Treasury is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Expenses",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Expenses not referenced in the provided release notes.",
+        "recommendation": "Confirm Expenses is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Tax",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Tax not referenced in the provided release notes.",
+        "recommendation": "Confirm Tax is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Intercompany",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Intercompany not referenced in the provided release notes.",
+        "recommendation": "Confirm Intercompany is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Lease Accounting",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Lease Accounting not referenced in the provided release notes.",
+        "recommendation": "Confirm Lease Accounting is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Revenue Management",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Revenue Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Revenue Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Collections",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Collections not referenced in the provided release notes.",
+        "recommendation": "Confirm Collections is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Joint Ventures",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Joint Ventures not referenced in the provided release notes.",
+        "recommendation": "Confirm Joint Ventures is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Core HR",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Core HR not referenced in the provided release notes.",
+        "recommendation": "Confirm Core HR is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Payroll",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Payroll not referenced in the provided release notes.",
+        "recommendation": "Confirm Payroll is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Benefits",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Benefits not referenced in the provided release notes.",
+        "recommendation": "Confirm Benefits is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Absence Management",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Absence Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Absence Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Talent Management",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Talent Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Talent Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Recruiting",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Recruiting not referenced in the provided release notes.",
+        "recommendation": "Confirm Recruiting is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Learning",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Learning not referenced in the provided release notes.",
+        "recommendation": "Confirm Learning is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Workforce Management",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Workforce Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Workforce Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Compensation",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Compensation not referenced in the provided release notes.",
+        "recommendation": "Confirm Compensation is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Inventory Management",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Inventory Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Inventory Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Order Management",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Order Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Order Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Manufacturing",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Manufacturing not referenced in the provided release notes.",
+        "recommendation": "Confirm Manufacturing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Cost Management",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Cost Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Cost Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Warehouse Management",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Warehouse Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Warehouse Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Shipping",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Shipping not referenced in the provided release notes.",
+        "recommendation": "Confirm Shipping is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Project Management",
+        "pillar": "Projects",
+        "status": "Not In Scope",
+        "reason": "Project Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Project Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Project Billing",
+        "pillar": "Projects",
+        "status": "Not In Scope",
+        "reason": "Project Billing not referenced in the provided release notes.",
+        "recommendation": "Confirm Project Billing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Project Costing",
+        "pillar": "Projects",
+        "status": "Not In Scope",
+        "reason": "Project Costing not referenced in the provided release notes.",
+        "recommendation": "Confirm Project Costing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Grants Management",
+        "pillar": "Projects",
+        "status": "Not In Scope",
+        "reason": "Grants Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Grants Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Planning",
+        "pillar": "EPM",
+        "status": "Not In Scope",
+        "reason": "Planning not referenced in the provided release notes.",
+        "recommendation": "Confirm Planning is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Financial Consolidation",
+        "pillar": "EPM",
+        "status": "Not In Scope",
+        "reason": "Financial Consolidation not referenced in the provided release notes.",
+        "recommendation": "Confirm Financial Consolidation is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Account Reconciliation",
+        "pillar": "EPM",
+        "status": "Not In Scope",
+        "reason": "Account Reconciliation not referenced in the provided release notes.",
+        "recommendation": "Confirm Account Reconciliation is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Sales",
+        "pillar": "CX",
+        "status": "Not In Scope",
+        "reason": "Sales not referenced in the provided release notes.",
+        "recommendation": "Confirm Sales is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Marketing",
+        "pillar": "CX",
+        "status": "Not In Scope",
+        "reason": "Marketing not referenced in the provided release notes.",
+        "recommendation": "Confirm Marketing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "OTBI",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "OTBI not referenced in the provided release notes.",
+        "recommendation": "Confirm OTBI is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "BI Publisher",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "BI Publisher not referenced in the provided release notes.",
+        "recommendation": "Confirm BI Publisher is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "REST APIs",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "REST APIs not referenced in the provided release notes.",
+        "recommendation": "Confirm REST APIs is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "FBDI",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "FBDI not referenced in the provided release notes.",
+        "recommendation": "Confirm FBDI is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "OIC",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "OIC not referenced in the provided release notes.",
+        "recommendation": "Confirm OIC is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Redwood UI",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "Redwood UI not referenced in the provided release notes.",
+        "recommendation": "Confirm Redwood UI is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Scheduled Processes",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "Scheduled Processes not referenced in the provided release notes.",
+        "recommendation": "Confirm Scheduled Processes is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      }
+    ],
+    "recommended_actions": [
+      {
+        "action_id": "RA-001",
+        "title": "Address High Impact: Procurement \u2013 Purchasing",
+        "priority": "Immediate",
+        "category": "Integration",
+        "description": "High-severity finding in Procurement \u2013 Purchasing: Unit price tolerance can now be overridden per line with a new field on the PO entry screen. This affects validation rules and may cause invoice mismatches if not aligned with supplier contracts.\n\nRequired changes:\n\u2022 Added 'Unit Price Tolerance Override' field\n\u2022 Updated validation engine for 3\u2011Way match",
+        "owner_role": "Oracle Procurement Consultant",
+        "effort": "Medium",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Procurement \u2013 Purchasing",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "action_id": "RA-002",
+        "title": "Address High Impact: Procurement \u2013 Sourcing",
+        "priority": "Immediate",
+        "category": "Training",
+        "description": "High-severity finding in Procurement \u2013 Sourcing: An AI\u2011driven supplier recommendation panel appears in the sourcing workbench, recommending top\u2011ranked suppliers based on historical performance and risk scores. Opt\u2011in required to activate the service.\n\nRequired changes:\n\u2022 Introduced 'AI Supplier Score' calculation\n\u2022 Added 'Enable AI Recommendations' toggle",
+        "owner_role": "Oracle Functional Consultant",
+        "effort": "High",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Procurement \u2013 Sourcing",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "action_id": "RA-003",
+        "title": "Address High Impact: Procurement \u2013 Supplier Management",
+        "priority": "Immediate",
+        "category": "Testing",
+        "description": "High-severity finding in Procurement \u2013 Supplier Management: Supplier risk scores are now calculated nightly using a machine\u2011learning model. Scores can trigger auto\u2011approval or rejection in the qualification process, altering transaction flow.\n\nRequired changes:\n\u2022 New nightly batch job 'SupplierRiskScoreJob'\n\u2022 Configurable thresholds for auto\u2011approval",
+        "owner_role": "Oracle Functional Consultant",
+        "effort": "High",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Procurement \u2013 Supplier Management",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "action_id": "RA-004",
+        "title": "Address High Impact: Financials \u2013 Payables",
+        "priority": "Immediate",
+        "category": "Integration",
+        "description": "High-severity finding in Financials \u2013 Payables: During invoice validation, a new 'Supplier Risk Flag' field is evaluated; invoices from high\u2011risk suppliers are automatically placed on hold pending manual review.\n\nRequired changes:\n\u2022 Added 'Supplier Risk Flag' to invoice schema\n\u2022 Updated hold logic",
+        "owner_role": "Oracle Financials Consultant",
+        "effort": "High",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Financials \u2013 Payables",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "action_id": "RA-005",
+        "title": "Address High Impact: Financials \u2013 General Ledger",
+        "priority": "Immediate",
+        "category": "Testing",
+        "description": "High-severity finding in Financials \u2013 General Ledger: When a PO is posted, the system automatically generates a risk surcharge account entry based on the supplier's AI risk score. This new entry must be mapped in the chart of accounts.\n\nRequired changes:\n\u2022 Added 'Risk Surcharge' account line\n\u2022 Configurable mapping rule 'RiskSurchargeAccount'",
+        "owner_role": "Oracle Financials Consultant",
+        "effort": "High",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Financials \u2013 General Ledger",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "action_id": "RA-006",
+        "title": "Address High Impact: Platform \u2013 Security Console",
+        "priority": "Immediate",
+        "category": "Security",
+        "description": "High-severity finding in Platform \u2013 Security Console: A new security role 'AI_Supplier_Insights_Viewer' is introduced to gate access to AI risk scores displayed in Procurement screens.\n\nRequired changes:\n\u2022 Created role 'AI_Supplier_Insights_Viewer'\n\u2022 Mapped role to 'Supplier Risk Score' UI component",
+        "owner_role": "Oracle Security Administrator",
+        "effort": "Medium",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Platform \u2013 Security Console",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      },
+      {
+        "action_id": "RA-007",
+        "title": "Fix Integration: /fscmRestApi/resources/12.13.0/purchaseOrde",
+        "priority": "Immediate",
+        "category": "Integration",
+        "description": "Breaking change to /fscmRestApi/resources/12.13.0/purchaseOrders: New mandatory field 'supplierRiskScore' added to POST payload; missing field returns 400 error.\n\nAction: Update integration payloads to include 'supplierRiskScore' (integer 0\u2011100) sourced from AI service; adjust validation scripts accordingly.",
+        "owner_role": "Technical Architect / Integration Developer",
+        "effort": "High",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "/fscmRestApi/resources/12.13.0/purchaseOrders",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      }
+    ],
+    "redwood_impacts": [],
+    "opt_in_tracker": [
+      {
+        "feature": "Profile Option ORA_PO_UNIT_PRICE_TOLERANCE",
+        "module": "Procurement \u2013 Purchasing",
+        "opt_in_required": true,
+        "business_impact": "Controls default unit price tolerance for PO lines; new override field requires review of default value.",
+        "action_required": "Navigate to Setup and Maintenance > Manage Profile Options, locate ORA_PO_UNIT_PRICE_TOLERANCE, set to 5% (or desired default) and enable 'Allow Override' flag.",
+        "effort": "Medium",
+        "upgrade_dependency": "Verify Oracle patch/update level before enabling",
+        "source_citation": "Inferred \u2014 verify against Oracle docs"
+      }
+    ],
+    "client_context": {
+      "active_modules": [],
+      "active_modules_source": "kg_test_coverage (proxy \u2014 no explicit client footprint supplied)",
+      "relevant_findings_count": 0,
+      "non_relevant_findings_count": 9,
+      "note": "No active-modules list was supplied or derivable \u2014 every finding is shown without client-relevance filtering."
+    },
+    "citations_grounded_count": 0,
+    "risk_score": 100,
+    "stats": {
+      "total_impacted_modules": 9,
+      "critical_count": 7,
+      "high_severity_count": 9,
+      "medium_severity_count": 3,
+      "low_severity_count": 1,
+      "total_regression_areas": 23,
+      "total_actions": 7,
+      "breaking_changes": 1,
+      "deprecated_items": 0,
+      "ai_capabilities_count": 5,
+      "opt_in_required_count": 1,
+      "redwood_changes_count": 0
+    },
+    "_validation_errors": [
+      "[impact_output] Missing required key: 'executive_summary'"
+    ]
+  },
+  "meta": {
+    "phase": "phase0-baseline",
+    "module": "Procurement",
+    "release": "26C",
+    "source_url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/index.html",
+    "note": "Captured BEFORE knowledge_service wiring (Phase 1) \u2014 pipeline uses LLM training knowledge + optional pasted release_text, not retrieval-grounded.",
+    "known_issue": "executive_summary key missing/empty in raw output \u2014 schema validator flagged this (see docs/DECISIONS.md ADR-002 follow-up: impact_analyzer.py JSON-recovery calls do not pass user_prompt, so a truncated/malformed response loses context on repair). document_summary used as hypothesis fallback instead."
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "kb_id": "75597ebb-9c7f-43d2-bc31-b79c61cfba0c",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:12:42.118343+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:12:42.118370+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cloud Service Management",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Cloud Service Management \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Cloud Service Management \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "cloud",
+    "cloud service management",
+    "establish",
+    "governance",
+    "l3_gap_closure",
+    "service"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Cloud Service Management \u2014 Coverage Gap Closure",
+    "module": "Cloud Service Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Communicate to Governance Board"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Implement Finance Policies, Procedures & Regulations"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Review Financial KPI Performance in Cloud Service Governance",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the role *Cloud Service Governance Administrator*",
+        "Financial data for the target Cloud Service is loaded in Fusion Cloud",
+        "User has valid Oracle Fusion Cloud credentials"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid username and password then click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: governance_admin, password: ********",
+          "expected_result": "User is authenticated and the Fusion Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select Cloud Service Management",
+          "navigation_path": "Home > Navigator",
+          "ui_element": "Navigator menu > Cloud Service Management tile",
+          "test_data": "",
+          "expected_result": "Cloud Service Management landing page appears"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Cloud Service Governance' link",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance",
+          "ui_element": "Cloud Service Governance link",
+          "test_data": "",
+          "expected_result": "Cloud Service Governance dashboard is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the 'Manage Cloud Service Financial Framework' option",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Manage Cloud Service Financial Framework",
+          "ui_element": "Manage Cloud Service Financial Framework button",
+          "test_data": "",
+          "expected_result": "Financial Framework management page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "On the Financial Framework page, click the 'Review Performance' tab",
+          "navigation_path": "Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance",
+          "ui_element": "Review Performance tab",
+          "test_data": "",
+          "expected_result": "Performance review screen is shown with KPI filter options"
+        },
+        {
+          "step_no": 6,
+          "action": "Set KPI filter to 'Cost Utilization' and period to 'Last Month', then click 'Run'",
+          "navigation_path": "Review Performance",
+          "ui_element": "KPI dropdown, Period selector, Run button",
+          "test_data": "KPI: Cost Utilization; Period: Last Month",
+          "expected_result": "KPI results for the selected period are displayed in a grid"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify that the Cost Utilization metric is below the defined threshold (80%) and that the status indicator is green",
+          "navigation_path": "Review Performance > Results Grid",
+          "ui_element": "Cost Utilization column, Status indicator icon",
+          "test_data": "",
+          "expected_result": "Cost Utilization value < 80% and green status icon is shown"
+        },
+        {
+          "step_no": 8,
+          "action": "Click the 'Export' button and choose CSV format",
+          "navigation_path": "Review Performance > Export",
+          "ui_element": "Export button, CSV option",
+          "test_data": "",
+          "expected_result": "A CSV file containing the KPI performance data is downloaded"
+        },
+        {
+          "step_no": 9,
+          "action": "Sign out of the application",
+          "navigation_path": "Navigator > User Icon > Sign Out",
+          "ui_element": "User profile icon, Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and the login page is shown"
+        }
+      ],
+      "expected_final_outcome": "The user successfully reviews the selected financial KPI, confirms that performance meets the governance threshold, and exports the KPI report without errors",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs",
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

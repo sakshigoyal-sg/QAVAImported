@@ -1,0 +1,305 @@
+{
+  "kb_id": "d8d84672",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:46:45.343674+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Global Trade Management",
+    "area": "logistics",
+    "feature_count": 37,
+    "module_count": 13
+  },
+  "summary": "Global Trade Management 25C What's New: 37 features across 13 modules. 17 require opt-in/setup.",
+  "keywords": [
+    "Global Trade Management",
+    "SCM",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Customs Management",
+    "Embedded Machine Learning",
+    "Enhanced Workbench",
+    "Entry/Exit Matching Enhancements"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Customs Management",
+      "module": "Customs Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Customs Management.",
+      "affected_features": [
+        "Enhanced Duty Tax Calculation",
+        "Enhancements to Rounding of Values for Customs Filing"
+      ],
+      "key_changes": [
+        "Enhanced Duty Tax Calculation",
+        "Enhancements to Rounding of Values for Customs Filing"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Embedded Machine Learning",
+      "module": "Embedded Machine Learning",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Embedded Machine Learning.",
+      "affected_features": [
+        "Enhancements to the Propose Classification Code Action",
+        "Map Extended Item Data Set Into Learning Models for Product Classification"
+      ],
+      "key_changes": [
+        "Enhancements to the Propose Classification Code Action",
+        "Map Extended Item Data Set Into Learning Models for Product Classification"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Enhanced Workbench",
+      "module": "Enhanced Workbench",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Enhanced Workbench.",
+      "affected_features": [
+        "Support Post Action Checks",
+        "XLS Export Column Enhancement"
+      ],
+      "key_changes": [
+        "Support Post Action Checks",
+        "XLS Export Column Enhancement"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Entry/Exit Matching Enhancements",
+      "module": "Entry/Exit Matching Enhancements",
+      "severity": "High",
+      "severity_justification": "5 features, 0 require opt-in.",
+      "impact_description": "5 new features in Entry/Exit Matching Enhancements.",
+      "affected_features": [
+        "Allow Partial Reconciliation on Entry/Exit Recording Action",
+        "Deprecate Create Inventory and Reconcile Action",
+        "Manage Inventory Action Relabeled as Entry/Exit Recording Action",
+        "Match Exit and Entry Declarations When Item Structure Is Present",
+        "Perform Entry/Exit Recording Agent"
+      ],
+      "key_changes": [
+        "Allow Partial Reconciliation on Entry/Exit Recording Action",
+        "Deprecate Create Inventory and Reconcile Action",
+        "Manage Inventory Action Relabeled as Entry/Exit Recording Action",
+        "Match Exit and Entry Declarations When Item Structure Is Present",
+        "Perform Entry/Exit Recording Agent"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Master Data",
+      "module": "Master Data",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Master Data.",
+      "affected_features": [
+        "Additional Attribute Flex Fields Added to Location"
+      ],
+      "key_changes": [
+        "Additional Attribute Flex Fields Added to Location"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Other Enhancements",
+      "module": "Other Enhancements",
+      "severity": "Low",
+      "severity_justification": "6 features, 0 require opt-in.",
+      "impact_description": "6 new features in Other Enhancements.",
+      "affected_features": [
+        "Create Declaration from Inventory Record",
+        "Enable Declaration as a Template",
+        "Support for Exit Saved Condition on Trade Incentive Program Rule",
+        "Support for Inventory Records and Authorization Postings within a Workbench",
+        "Support for User Define Codes in the Entry Exit Profile",
+        "Trade Incentive Program Operations Set"
+      ],
+      "key_changes": [
+        "Create Declaration from Inventory Record",
+        "Enable Declaration as a Template",
+        "Support for Exit Saved Condition on Trade Incentive Program Rule",
+        "Support for Inventory Records and Authorization Postings within a Workbench",
+        "Support for User Define Codes in the Entry Exit Profile",
+        "Trade Incentive Program Operations Set"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Product Classification",
+      "module": "Product Classification",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Product Classification.",
+      "affected_features": [
+        "Populate Item Classification History",
+        "Remove Review User and Review Date When Item Classification is Updated"
+      ],
+      "key_changes": [
+        "Populate Item Classification History",
+        "Remove Review User and Review Date When Item Classification is Updated"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "REST Services Data Export API",
+      "module": "REST Services Data Export API",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in REST Services Data Export API.",
+      "affected_features": [
+        "Data Export API - Select List Character Limitation Removed"
+      ],
+      "key_changes": [
+        "Data Export API - Select List Character Limitation Removed"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Restricted Party Screening",
+      "module": "Restricted Party Screening",
+      "severity": "Low",
+      "severity_justification": "4 features, 3 require opt-in.",
+      "impact_description": "4 new features in Restricted Party Screening.",
+      "affected_features": [
+        "Enable Setting Sanction Status on Party",
+        "Support Multiple Service Preferences for Restricted Party Screening",
+        "Suppress RPS and Sanction Screening Events",
+        "REST API Available for Restricted Party Adhoc Screening"
+      ],
+      "key_changes": [
+        "Enable Setting Sanction Status on Party",
+        "Support Multiple Service Preferences for Restricted Party Screening",
+        "Suppress RPS and Sanction Screening Events",
+        "REST API Available for Restricted Party Adhoc Screening"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Trade Agreements",
+      "module": "Trade Agreements",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Trade Agreements.",
+      "affected_features": [
+        "Populate Trade Program During Qualification"
+      ],
+      "key_changes": [
+        "Populate Trade Program During Qualification"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Trade Compliance",
+      "module": "Trade Compliance",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Trade Compliance.",
+      "affected_features": [
+        "Send Interface Transmission Action Available on License"
+      ],
+      "key_changes": [
+        "Send Interface Transmission Action Available on License"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Usability, Performance and Stability",
+      "module": "Usability, Performance and Stability",
+      "severity": "Low",
+      "severity_justification": "9 features, 9 require opt-in.",
+      "impact_description": "9 new features in Usability, Performance and Stability.",
+      "affected_features": [
+        "Cache Access Tokens by External System",
+        "Disable HTTP Basic Authentication",
+        "Disable Publish For Staging Trans Type",
+        "Implement VPD for CSV Import Export",
+        "Minimize VPD Database Roundtrips on Read",
+        "Screen Sets - Display UOM As Entered",
+        "Select Added Language In User Preference",
+        "Support Audit of Imported Data",
+        "Support Basic Auth BatchCSVUtilServlet"
+      ],
+      "key_changes": [
+        "Cache Access Tokens by External System",
+        "Disable HTTP Basic Authentication",
+        "Disable Publish For Staging Trans Type",
+        "Implement VPD for CSV Import Export",
+        "Minimize VPD Database Roundtrips on Read",
+        "Screen Sets - Display UOM As Entered",
+        "Select Added Language In User Preference",
+        "Support Audit of Imported Data",
+        "Support Basic Auth BatchCSVUtilServlet"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 9
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Customs Management",
+    "Embedded Machine Learning",
+    "Enhanced Workbench",
+    "Entry/Exit Matching Enhancements",
+    "Master Data",
+    "Other Enhancements",
+    "Product Classification",
+    "REST Services Data Export API",
+    "Restricted Party Screening",
+    "Trade Agreements",
+    "Trade Compliance",
+    "Usability, Performance and Stability"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Customs Management changes and run regression tests.",
+    "Review Embedded Machine Learning changes and run regression tests.",
+    "Review Enhanced Workbench changes and run regression tests.",
+    "Review Entry/Exit Matching Enhancements changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Global Trade Management 25C delivers 37 new features and enhancements across 13 functional areas. AI-driven features: 2. Features requiring opt-in or setup: 17.",
+  "ai_capabilities": [
+    "REST API Available for Restricted Party Adhoc Screening",
+    "Send Interface Transmission Action Available on License"
+  ]
+}

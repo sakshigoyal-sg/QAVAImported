@@ -1,0 +1,52 @@
+{
+  "ingested_repos": {
+    "oracle-samples/cloud-asset-fusion-serverless-vbcs-sample": {
+      "ingested_at": "2026-07-08T12:05:21Z",
+      "chunks": 4
+    },
+    "oracle-samples/sample-serverless-saas-erp-dataload": {
+      "ingested_at": "2026-07-08T12:05:24Z",
+      "chunks": 7
+    },
+    "oracle-samples/cloud-asset-hcm-dataloading-using-java-samples": {
+      "ingested_at": "2026-07-08T12:05:26Z",
+      "chunks": 4
+    },
+    "oracle-samples/vbcs-oic-fs-identity-propagation-sample": {
+      "ingested_at": "2026-07-08T12:05:28Z",
+      "chunks": 3
+    },
+    "oracle/cloud-asset-integration-oic-parkinglotpattern-sample": {
+      "ingested_at": "2026-07-08T12:05:30Z",
+      "chunks": 2
+    },
+    "oracle/cloud-asset-oda-agent-handover": {
+      "ingested_at": "2026-07-08T12:05:32Z",
+      "chunks": 14
+    },
+    "oracle/cloud-asset-hcm-dataloading-using-soacs-samples": {
+      "ingested_at": "2026-07-08T12:05:34Z",
+      "chunks": 3
+    },
+    "oracle/cloud-asset-erp-dataloading-using-java": {
+      "ingested_at": "2026-07-08T12:05:36Z",
+      "chunks": 2
+    },
+    "oracle/cloud-asset-oda-recruitmentbot": {
+      "ingested_at": "2026-07-08T12:05:38Z",
+      "chunks": 2
+    },
+    "oracle/cloud-asset-digital-assistant-smalltalk-bot": {
+      "ingested_at": "2026-07-08T12:05:40Z",
+      "chunks": 4
+    },
+    "oracle-samples/fusion-cloudnative-360-sample": {
+      "ingested_at": "2026-07-08T12:05:42Z",
+      "chunks": 3
+    },
+    "oracle/cloud-asset-fusion-jcs-extension-with-idcs": {
+      "ingested_at": "2026-07-08T12:05:44Z",
+      "chunks": 2
+    }
+  }
+}

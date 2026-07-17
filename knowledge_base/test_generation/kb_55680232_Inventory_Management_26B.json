@@ -1,0 +1,150 @@
+{
+  "kb_id": "55680232-f396-49e9-906b-703618b7cf9c",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-02T17:52:23.274549+00:00",
+  "source": "manual",
+  "oracle_version": "26B",
+  "confidence": 0.92,
+  "verified_by_human": true,
+  "expires_at": "2027-07-02T17:52:23.274839+00:00",
+  "usage_count": 1,
+  "meta": {
+    "module": "Inventory Management",
+    "oracle_release": "26B",
+    "doc_type": "SIT",
+    "provider": "manual",
+    "model": "oracle-expert",
+    "source_filename": "",
+    "process_name": "Order-to-Cash"
+  },
+  "keywords": [
+    "inventory",
+    "inventory management",
+    "reservation",
+    "pick",
+    "shipping",
+    "o2c",
+    "scm"
+  ],
+  "summary": {
+    "test_cases_count": 3,
+    "elapsed_seconds": 0,
+    "provider": "manual"
+  },
+  "test_cases": [
+    {
+      "tc_id": "INV-001",
+      "tc_name": "Confirm Inventory Availability and Reserve Against Sales Order",
+      "test_type": "Positive",
+      "priority": "Critical",
+      "test_data": "Sales Order: SO-26B-0055, Item: AS54888, Qty: 10, Subinventory: FGI, Locator: M1",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Log in as Inventory Manager. Navigate to Inventory Management > On-Hand Availability",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > On-Hand Availability",
+          "expected_result": "On-hand quantities displayed \u2014 Item AS54888: 50 units available in FGI"
+        },
+        {
+          "step": 2,
+          "action": "Navigate to Order Management. Open SO-26B-0055 and check reservation status",
+          "navigation_path": "Navigator > Order Management > Sales Orders > SO-26B-0055",
+          "expected_result": "Sales order line shows Qty 10 \u2014 reservation status: Not Reserved"
+        },
+        {
+          "step": 3,
+          "action": "Reserve inventory: select order line, click Reserve, confirm subinventory FGI",
+          "navigation_path": "Order Lines > Reserve > FGI",
+          "expected_result": "Reservation created \u2014 Item AS54888, Qty 10 reserved in FGI. On-hand available reduced to 40"
+        },
+        {
+          "step": 4,
+          "action": "Verify reservation in Inventory Reservations page",
+          "navigation_path": "Inventory Management > Reservations",
+          "expected_result": "Reservation record shown \u2014 Demand Source: Sales Order SO-26B-0055, Qty: 10"
+        }
+      ],
+      "expected_result": "Reservation record shown \u2014 Demand Source: Sales Order SO-26B-0055, Qty: 10",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Reserve Inventory",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory"
+      ]
+    },
+    {
+      "tc_id": "INV-002",
+      "tc_name": "Release Pick and Confirm Shipment for Sales Order",
+      "test_type": "Positive",
+      "priority": "Critical",
+      "test_data": "Sales Order: SO-26B-0055, Reserved Qty: 10, Shipping Method: Ground, Carrier: FedEx",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate to Inventory Management > Shipping > Release Sales Orders. Select SO-26B-0055 and submit release",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Shipping > Release Sales Orders",
+          "expected_result": "Pick request generated \u2014 Pick Slip created for SO-26B-0055"
+        },
+        {
+          "step": 2,
+          "action": "Navigate to Pick Slips. Open pick slip and confirm picking \u2014 enter actual quantities picked",
+          "navigation_path": "Shipping > Pick Slips > Confirm Pick",
+          "expected_result": "Pick confirmed \u2014 Item AS54888, Qty 10 moved from FGI to Shipping dock"
+        },
+        {
+          "step": 3,
+          "action": "Open Shipping Workbench. Locate shipment for SO-26B-0055. Enter Carrier: FedEx, Tracking: FEDEX123456",
+          "navigation_path": "Shipping > Shipping Workbench",
+          "expected_result": "Shipment record created \u2014 Carrier and tracking number assigned"
+        },
+        {
+          "step": 4,
+          "action": "Click Confirm Shipment. Ship date and proof of delivery recorded",
+          "navigation_path": "Confirm Shipment",
+          "expected_result": "Shipment confirmed \u2014 SO-26B-0055 status: Shipped. Inventory on-hand updated. AutoInvoice trigger sent to AR"
+        }
+      ],
+      "expected_result": "Shipment confirmed \u2014 SO-26B-0055 status: Shipped. Inventory on-hand updated. AutoInvoice trigger sent to AR",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Manage and Release Pick Waves",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
+      ]
+    },
+    {
+      "tc_id": "INV-003",
+      "tc_name": "Attempt to Reserve Quantity Exceeding Available Stock",
+      "test_type": "Negative",
+      "priority": "High",
+      "test_data": "Item: AS54888, Available: 5, Sales Order Qty: 15",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Log in as Order Manager. Navigate to Order Management and open sales order SO-26B-0060 with a line for item AS54888, Qty 15",
+          "navigation_path": "Navigator > Order Management > Sales Orders",
+          "expected_result": "Sales order line displayed - Qty 15, item AS54888"
+        },
+        {
+          "step": 2,
+          "action": "Check on-hand availability for AS54888 in Inventory Management",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > On-Hand Availability",
+          "expected_result": "On-hand available quantity shows 5 units in FGI"
+        },
+        {
+          "step": 3,
+          "action": "Select the order line and click Reserve to attempt reserving 15 units",
+          "navigation_path": "Order Lines > Reserve",
+          "expected_result": "System blocks full reservation - error or warning: Insufficient quantity available"
+        },
+        {
+          "step": 4,
+          "action": "Review reservation result and backorder handling",
+          "navigation_path": "Inventory Management > Reservations",
+          "expected_result": "Partial reservation of 5 units created or backorder generated for remaining 10 - no over-reservation permitted"
+        }
+      ],
+      "expected_result": "Reservation limited to available quantity - system prevents over-reservation and creates backorder for the shortfall",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Manage Stock Option Plans",
+        "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Administer Stock Purchase Plans"
+      ]
+    }
+  ]
+}

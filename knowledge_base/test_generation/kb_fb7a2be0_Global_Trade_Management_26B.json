@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_fb7a2be0_Global_Trade_Management_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.623722",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.623722",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "Global Trade Management",
+    "pillar": "SCM",
+    "oracle_release": "26B",
+    "process_name": "Global Trade Management Core Workflows",
+    "source_filename": "kb_fb7a2be0_Global_Trade_Management_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "Global Trade Management",
+    "pillar": "SCM"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Trade Transaction with Valid Data — Global Trade Management",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Global Trade Management access role",
+        "Required configuration for Trade Transaction is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Global Trade Management",
+          "navigation_path": "Navigator > Supply Chain Management > Global Trade Management",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Global Trade Management landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create Trade Transaction or equivalent action",
+          "navigation_path": "Navigator > Supply Chain Management > Global Trade Management > Create Trade Transaction",
+          "ui_element": "Create Trade Transaction button / Add icon",
+          "test_data": "",
+          "expected_result": "Create Trade Transaction form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including HS Code and save",
+          "navigation_path": "Navigator > Supply Chain Management > Global Trade Management > Create Trade Transaction",
+          "ui_element": "HS Code field, required fields, Save button",
+          "test_data": "Transaction Type: Export, HS Code: 8471.30, Country of Origin: USA, Country of Destination: Germany, Product: Laptop Computer, Value: USD 50000",
+          "expected_result": "Trade Transaction is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm Trade Transaction and verify success status",
+          "navigation_path": "Navigator > Supply Chain Management > Global Trade Management",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "Trade Transaction status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "Trade Transaction is successfully created and submitted in Global Trade Management. Status reflects successful processing and record is visible in the Global Trade Management list view."
+    },
+    {
+      "tc_name": "Submit Trade Transaction Without Required HS Code — Global Trade Management",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has Global Trade Management access role",
+        "Global Trade Management is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Global Trade Management",
+          "navigation_path": "Navigator > Supply Chain Management > Global Trade Management",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Global Trade Management landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Trade Transaction form",
+          "navigation_path": "Navigator > Supply Chain Management > Global Trade Management > Create Trade Transaction",
+          "ui_element": "Create Trade Transaction button",
+          "test_data": "",
+          "expected_result": "Create Trade Transaction form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave HS Code field blank and attempt to save",
+          "navigation_path": "Navigator > Supply Chain Management > Global Trade Management > Create Trade Transaction",
+          "ui_element": "HS Code field (left empty), Save button",
+          "test_data": "HS Code: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > Supply Chain Management > Global Trade Management > Create Trade Transaction",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'HS Code is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of Trade Transaction without the required HS Code. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Process Controlled Item Requiring Export License with License at Quantity Limit — Global Trade Management",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has Global Trade Management access role",
+        "Global Trade Management is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Global Trade Management",
+          "navigation_path": "Navigator > Supply Chain Management > Global Trade Management",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Global Trade Management landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Trade Transaction form",
+          "navigation_path": "Navigator > Supply Chain Management > Global Trade Management > Create Trade Transaction",
+          "ui_element": "Create Trade Transaction button",
+          "test_data": "",
+          "expected_result": "Create Trade Transaction form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > Supply Chain Management > Global Trade Management > Create Trade Transaction",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "Item: EAR99_CONTROLLED_ITEM, License Number: EL2026-001, Licensed Qty: 100 units, Transaction Qty: 100 units (at limit)",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > Supply Chain Management > Global Trade Management > Create Trade Transaction",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Trade Transaction gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}

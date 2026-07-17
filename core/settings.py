@@ -30,22 +30,23 @@ class _Settings:
     config_dir: Path = base_dir / "config"
 
     # ── File limits ────────────────────────────────────────────────────────
-    max_file_size_mb: int = int(os.environ.get("MAX_FILE_SIZE_MB", 50))
+    max_file_size_mb: int = int(os.environ.get("MAX_FILE_SIZE_MB", 150))
     video_max_file_size_mb: int = int(os.environ.get("VIDEO_MAX_FILE_SIZE_MB", 500))
     fdd_max_file_size_mb: int = int(os.environ.get("FDD_MAX_FILE_SIZE_MB", 200))
 
     # ── Allowed file extensions ────────────────────────────────────────────
-    allowed_extensions: Set[str] = {".pdf", ".docx", ".doc", ".xlsx", ".xls"}
+    allowed_extensions: Set[str] = {".pdf", ".docx", ".doc", ".xlsx", ".xls", ".apk", ".zip"}
     video_allowed_extensions: Set[str] = {".mp4", ".mov", ".avi", ".mkv", ".webm"}
 
-    _fdd_text_ext:  Set[str] = {".pdf", ".docx", ".doc", ".txt", ".md", ".xlsx", ".xls"}
-    _fdd_image_ext: Set[str] = {".png", ".jpg", ".jpeg", ".gif", ".webp"}
-    _fdd_video_ext: Set[str] = {".mp4", ".mov", ".avi", ".webm", ".mkv"}
-    _fdd_audio_ext: Set[str] = {".mp3", ".wav", ".m4a"}
+    _fdd_text_ext:       Set[str] = {".pdf", ".docx", ".doc", ".txt", ".md", ".xlsx", ".xls"}
+    _fdd_transcript_ext: Set[str] = {".vtt", ".srt"}   # Teams/Zoom call transcripts
+    _fdd_image_ext:      Set[str] = {".png", ".jpg", ".jpeg", ".gif", ".webp"}
+    _fdd_video_ext:      Set[str] = {".mp4", ".mov", ".avi", ".webm", ".mkv"}
+    _fdd_audio_ext:      Set[str] = {".mp3", ".wav", ".m4a"}
 
     @property
     def fdd_all_extensions(self) -> Set[str]:
-        return (self._fdd_text_ext | self._fdd_image_ext
+        return (self._fdd_text_ext | self._fdd_transcript_ext | self._fdd_image_ext
                 | self._fdd_video_ext | self._fdd_audio_ext)
 
     # ── Job store ──────────────────────────────────────────────────────────
@@ -61,6 +62,25 @@ class _Settings:
         "anthropic", "openai", "groq", "openrouter",
         "gemini", "oci", "cerebras", "togetherai",
     }
+
+    # ── Cost control (P0) ─────────────────────────────────────────────────
+    max_tokens_per_request: int = int(os.environ.get("MAX_TOKENS_PER_REQUEST", 8000))
+    max_daily_cost_usd: float = float(os.environ.get("MAX_DAILY_COST_USD", 50.0))
+    rate_limit_rpm: int = int(os.environ.get("RATE_LIMIT_RPM", 60))
+
+    # ── Feature flags (P0) ─────────────────────────────────────────────────
+    # ENABLE_AI_VALIDATION: validate LLM output schema + confidence before write/return
+    # ENABLE_REDIS:         hybrid agent memory (Redis TTL cache + JSON persistence)
+    enable_ai_validation: bool = os.environ.get("ENABLE_AI_VALIDATION", "false").lower() in ("1", "true", "yes")
+    enable_redis: bool = os.environ.get("ENABLE_REDIS", "false").lower() in ("1", "true", "yes")
+    use_new_agents: bool = os.environ.get("USE_NEW_AGENTS", "false").lower() in ("1", "true", "yes")
+
+    # ── Debate mode (P1) ───────────────────────────────────────────────────
+    # ENABLE_DEBATE_MODE: call N providers in parallel, cross-critique, synthesize
+    # DEBATE_PROVIDERS:   comma-separated providers to add as debate participants
+    #                     e.g. "groq,openai"  (primary provider is always included)
+    enable_debate_mode: bool = os.environ.get("ENABLE_DEBATE_MODE", "false").lower() in ("1", "true", "yes")
+    debate_providers: str = os.environ.get("DEBATE_PROVIDERS", "groq")
 
     # ── CORS ───────────────────────────────────────────────────────────────
     @property

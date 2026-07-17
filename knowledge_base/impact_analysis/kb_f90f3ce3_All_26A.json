@@ -358,5 +358,10 @@
       ]
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant enhancements across all pillars, with a high overall risk rating due to the introduction of new features and changes to existing processes. The top 3 highest-risk areas are Human Capital Management, Financials, and Procurement. Immediate actions are required to review and update profile options, approval rules, and integration configurations. Regression testing and training are also critical to ensure a smooth upgrade. Estimated total testing effort is high, and a go-live recommendation is conditional on successful completion of all recommended actions."
+  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant enhancements across all pillars, with a high overall risk rating due to the introduction of new features and changes to existing processes. The top 3 highest-risk areas are Human Capital Management, Financials, and Procurement. Immediate actions are required to review and update profile options, approval rules, and integration configurations. Regression testing and training are also critical to ensure a smooth upgrade. Estimated total testing effort is high, and a go-live recommendation is conditional on successful completion of all recommended actions.",
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-13T18:26:47.544519+00:00",
+  "usage_count": 0
 }

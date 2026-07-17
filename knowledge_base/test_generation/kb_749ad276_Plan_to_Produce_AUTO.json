@@ -1,0 +1,166 @@
+{
+  "kb_id": "749ad276-f5f6-4069-aea3-a4fd95796eee",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:45:51.072882+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:45:51.072916+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Plan to Produce",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Plan to Produce \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "chain",
+    "l3_gap_closure",
+    "manage",
+    "plan to produce",
+    "planning",
+    "supply"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure",
+    "module": "Plan to Produce",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Supply Chain Planning > Manage Demand Planning > Simulate Demand Plan Changes"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Supply Chain Planning > Manage Supply Planning > Manage Supply Plans"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Supply Chain Planning > Manage Supply Planning > Simulate Supply Plan Changes"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Supply Chain Planning > Manage Supply Planning > Analyze Supply Plan"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Supply Chain Planning > Manage Supply Planning > Implement Planning Recommendations"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Simulate Integrated Demand and Supply Plan Changes"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Supply Chain Planning > Manage Planning Collaboration > Maintain Planning Collaboration Process"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Supply Chain Planning > Manage Planning Collaboration > Manage Planning Collaboration Inputs"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Analyze Supply Plan - Positive Scenario",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the Supply Chain Planning role",
+        "Supply plan data for Item-001 is loaded for the next 12 weeks",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: planner_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Analyze Supply Plan page",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Supply Planning > Analyze Supply Plan",
+          "ui_element": "Analyze Supply Plan tile",
+          "test_data": "",
+          "expected_result": "Analyze Supply Plan task flow opens with default filter settings"
+        },
+        {
+          "step_no": 3,
+          "action": "Set Planning Horizon to 12 weeks",
+          "navigation_path": "Analyze Supply Plan > Filters",
+          "ui_element": "Planning Horizon drop\u2011down",
+          "test_data": "12",
+          "expected_result": "Planning Horizon field displays 12 weeks"
+        },
+        {
+          "step_no": 4,
+          "action": "Select Item Number \"Item-001\"",
+          "navigation_path": "Analyze Supply Plan > Filters",
+          "ui_element": "Item Number search field",
+          "test_data": "Item-001",
+          "expected_result": "Item\u2011001 is listed in the Selected Items grid"
+        },
+        {
+          "step_no": 5,
+          "action": "Choose Demand Location \"Warehouse A\"",
+          "navigation_path": "Analyze Supply Plan > Filters",
+          "ui_element": "Demand Location drop\u2011down",
+          "test_data": "Warehouse A",
+          "expected_result": "Demand Location field shows Warehouse A"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the Run Analysis button",
+          "navigation_path": "Analyze Supply Plan > Action Bar",
+          "ui_element": "Run Analysis button",
+          "test_data": "",
+          "expected_result": "Analysis job is submitted and the system displays a progress spinner"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the Supply Plan Results page displays correct metrics",
+          "navigation_path": "Analyze Supply Plan > Results",
+          "ui_element": "Results grid columns: Supply, Forecast, Actual, Variance",
+          "test_data": "",
+          "expected_result": "For Item\u2011001 at Warehouse A, the grid shows expected supply values (e.g., Supply = 500 units, Forecast = 480 units, Actual = 470 units, Variance = +30 units) for each of the 12 weeks"
+        }
+      ],
+      "expected_final_outcome": "Supply plan analysis completes successfully and displays accurate supply, forecast, actual, and variance values for Item-001 at Warehouse A across the 12\u2011week horizon",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Supply Chain Planning > Manage Supply Planning > Analyze Supply Plan",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Analyze Supply Plan"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

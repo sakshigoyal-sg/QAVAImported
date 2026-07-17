@@ -1,0 +1,36 @@
+{
+  "kb_id": "b1737261-71d8-4538-8ef6-346ddd5618d2",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:38.193865+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:38.193865+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Quality Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauqm",
+    "guide_title": "Using Quality Management",
+    "chapter_title": "Considerations for Updating Inspection Characteristics",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauqm/considerations-for-updating-inspection-characteristics.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauqm",
+    "oracle_docs",
+    "quality management",
+    "scm",
+    "updating a non-item based inspection characteristic",
+    "updating an item based inspection characteristic"
+  ],
+  "content": "Oracle SCM \u2014 Quality Management: Using Quality Management. Chapter: Considerations for Updating Inspection Characteristics. Sections: Updating an Item Based Inspection Characteristic, Updating a Non-Item Based Inspection Characteristic. Consider these points while updating item\nbased and non-tem based inspection characteristics. Updating an Item Based Inspection Characteristic Here are some points to consider while updating an\nitem based inspection characteristic: If the item inspection characteristic\nis not included in an inspection plan or if the inspection result\nvalue is not recorded against the characteristic, you can update all\nattributes of the inspection characteristic. If the characteristic type is either\nDate or Numeric and the item inspection characteristic is included\nin an inspection plan, or if the inspection result value has been\nrecorded against the characteristic, then you can only update the\nDescription, Enabled/Disabled, and Characteristic Group Association\nfields. If the characteristic type is\nCharacter and the item inspection characteristic is included in an\ninspection plan, or if the inspection result value has been recorded\nagainst the characteristic, then you can modify the Description, Enabled/Disabled,\ncharacteristic group association to the characteristic and Value List. Updating a Non-Item Based Inspection Characteristic Here are some points to consider while updating a\nnon-item based inspection characteristic: If the non-item inspection characteristic\nis not included in an inspection plan or if the inspection result\nvalue has not been recorded against the characteristic, then you can\nupdate all attributes of the inspection characteristic. If the characteristic type is either\nDate or Numeric and the non-item inspection characteristic is included\nin an inspection plan, or if the inspection result value has been\nrecorded against the characteristic, then you can only update the\nDescription, Enabled/Disabled, and Characteristic Group Association\nfields. If the characteristic type is\nCharacter and the non-item inspection characteristic is included in\nan inspection plan, or if the inspection result value has been recorded\nagainst the characteristic, then you can modify the Description, Enabled/Disabled,\nCharacteristic Group Association, and the Value List fields.",
+  "chapter_title": "Considerations for Updating Inspection Characteristics",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauqm/considerations-for-updating-inspection-characteristics.html",
+  "guide_title": "Using Quality Management",
+  "product": "Quality Management",
+  "pillar": "SCM"
+}
