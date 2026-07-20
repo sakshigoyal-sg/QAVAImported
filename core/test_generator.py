@@ -1182,6 +1182,19 @@ def _build_similar_tc_context(similar_tcs: list) -> str:
     return "\n".join(lines)
 
 
+# Canonical 5-type mandate applied to every requirement in the standard
+# (non-project-specific) generation path. Shared with core/l3_gap_closer.py
+# so taxonomy-gap closure produces the same depth of coverage as regular
+# document-driven generation instead of a single Positive-only case.
+STANDARD_TEST_TYPE_MANDATE = [
+    {"test_type": "Positive", "instruction": "happy path: all fields valid, workflow completes, record created/approved. tc_name describes the successful business outcome."},
+    {"test_type": "Negative", "instruction": "missing mandatory field: leave one required field blank and submit. tc_name states which field is missing and what Oracle error fires."},
+    {"test_type": "Negative", "instruction": "business rule violation: duplicate record, invalid combination, or amount out of tolerance. tc_name states the exact rule violated."},
+    {"test_type": "Boundary", "instruction": "edge value: max character length, zero quantity, past/future date, or minimum/maximum amount. tc_name states the exact boundary tested."},
+    {"test_type": "Security", "instruction": "wrong role: attempt the action as a role without permission. tc_name states the unauthorized role and what access is blocked."},
+]
+
+
 def _build_chunk_prompt(
     detected_module: str,
     detected_release: str,
@@ -1257,19 +1270,12 @@ Module reference values: {td_examples}"""
             fr_desc = fr.get("description", "")[:80]  # was 120
             skip_positive = bool(fr_matches and fr_matches.get(fr_id, {}).get("match_type") == "reuse")
             fr_breakdown += f"\n  {fr_id}: {fr_desc}\n"
-            if skip_positive:
-                fr_breakdown += f"    → (Positive case already covered by an existing KB test case — do NOT generate one for {fr_id})\n"
-            else:
-                fr_breakdown += f"    → {module_prefix}-{tc_counter:03d} Positive — happy path: all fields valid, workflow completes, record created/approved. tc_name describes the successful business outcome.\n"
+            for mandate_entry in STANDARD_TEST_TYPE_MANDATE:
+                if skip_positive and mandate_entry["test_type"] == "Positive":
+                    fr_breakdown += f"    → (Positive case already covered by an existing KB test case — do NOT generate one for {fr_id})\n"
+                    continue
+                fr_breakdown += f"    → {module_prefix}-{tc_counter:03d} {mandate_entry['test_type']} — {mandate_entry['instruction']}\n"
                 tc_counter += 1; total_cases += 1
-            fr_breakdown += f"    → {module_prefix}-{tc_counter:03d} Negative — missing mandatory field: leave one required field blank and submit. tc_name states which field is missing and what Oracle error fires.\n"
-            tc_counter += 1; total_cases += 1
-            fr_breakdown += f"    → {module_prefix}-{tc_counter:03d} Negative — business rule violation: duplicate record, invalid combination, or amount out of tolerance. tc_name states the exact rule violated.\n"
-            tc_counter += 1; total_cases += 1
-            fr_breakdown += f"    → {module_prefix}-{tc_counter:03d} Boundary — edge value: max character length, zero quantity, past/future date, or minimum/maximum amount. tc_name states the exact boundary tested.\n"
-            tc_counter += 1; total_cases += 1
-            fr_breakdown += f"    → {module_prefix}-{tc_counter:03d} Security — wrong role: attempt the action as a role without permission. tc_name states the unauthorized role and what access is blocked.\n"
-            tc_counter += 1; total_cases += 1
 
         # Integrations get their own mandated cases — one per system. Without an
         # explicit slot in this breakdown the model treats them as background info.
@@ -2125,6 +2131,15 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
         "resilience_count":      sum(1 for tc in all_test_cases if tc.get("test_type") == "Resilience"),
         "custom_count":          len(custom_tcs),
         "kb_reused_count":       len(reuse_tcs),
+        # Change #4 — KB match engine promoted to a visible triage report
+        # instead of only affecting the prompt silently: how many FRs were
+        # served as-is from the KB, handed to AI as an adaptation base, or
+        # generated fresh with no match found at all.
+        "kb_match_triage": {
+            "reuse":    sum(1 for m in matches.values() if m.get("match_type") == "reuse"),
+            "modify":   sum(1 for m in matches.values() if m.get("match_type") == "modify"),
+            "generate": sum(1 for m in matches.values() if m.get("match_type") == "generate"),
+        },
         "sections_covered":      len(sections_covered),
         "requirements_covered":  len(set(tc.get("requirement_id", "") for tc in all_test_cases if tc.get("requirement_id"))),
         # All chunk/section calls raised (provider outage, billing, rate-limit)

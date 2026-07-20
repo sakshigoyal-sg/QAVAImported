@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oracle AI | InfoBeans</title>
-  <meta name="description" content="Purpose-built tools for Oracle Fusion implementation teams. Generate test cases, analyse releases, review configurations, and get instant implementation guidance. Built by InfoBeans." />
+  <meta name="robots" content="noindex, nofollow">
+  <title>Agentic AI for Oracle Fusion | InfoBeans</title>
+  <meta name="description" content="Autonomous AI agents built for Oracle Fusion implementation teams. Agentic AI that generates test cases, analyses releases, reviews configurations, and drafts implementation guidance on its own. Built by InfoBeans." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -121,8 +122,30 @@
     }
 
     /* ══════════════════════ HERO ══════════════════════ */
+    .hero-section { position: relative; overflow: hidden; }
+    .hero-section::before,
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-section::before {
+      width: 480px; height: 480px;
+      top: -220px; right: -120px;
+      background: radial-gradient(circle, rgba(234,27,61,.16) 0%, rgba(234,27,61,0) 70%);
+    }
+    .hero-section::after {
+      width: 380px; height: 380px;
+      bottom: -180px; left: -100px;
+      background: radial-gradient(circle, rgba(55,55,66,.10) 0%, rgba(55,55,66,0) 70%);
+    }
     .hero {
-      padding: 64px 40px 56px;
+      position: relative;
+      z-index: 1;
+      padding: 76px 40px 40px;
       max-width: 780px;
       margin: 0 auto;
       display: grid;
@@ -131,24 +154,26 @@
       align-items: center;
       text-align: center;
     }
-    .hero-actions { justify-content: center; }
-    .hero-trust { justify-content: center; }
-    .hero-eyebrow {
-      display: inline-flex;
+    .hero-actions { justify-content: center; margin-top: 4px; }
+    .hero-actions .btn-red { padding: 13px 32px; font-size: 14.5px; font-weight: 500; box-shadow: 0 10px 24px rgba(234,27,61,.25); }
+
+    .scroll-cue {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 8px;
-      background: var(--red-bg);
-      color: var(--red);
+      gap: 6px;
+      padding-bottom: 36px;
+      color: var(--text-2);
       font-size: 11px;
-      font-weight: 600;
-      letter-spacing: .1em;
+      font-weight: 500;
+      letter-spacing: .08em;
       text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: var(--radius);
-      margin-bottom: 20px;
     }
-    .hero-eyebrow span { width: 6px; height: 6px; background: var(--red); border-radius: 50%; display: inline-block; animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .scroll-cue svg { width: 16px; height: 16px; animation: scrollBounce 1.8s ease-in-out infinite; color: var(--red); }
+    @keyframes scrollBounce { 0%,100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(6px); opacity: 1; } }
+    .hero-trust { justify-content: center; }
     .hero-title {
       font-size: clamp(32px, 4vw, 52px);
       font-weight: 400;
@@ -158,6 +183,12 @@
       margin-bottom: 20px;
     }
     .hero-title strong { font-weight: 600; color: var(--red); }
+    .hero-title-full {
+      max-width: none;
+      width: 100%;
+      font-size: clamp(26px, 3.2vw, 44px);
+      white-space: nowrap;
+    }
     .hero-sub {
       font-size: 16px;
       font-weight: 300;
@@ -165,6 +196,100 @@
       line-height: 1.7;
       max-width: 640px;
       margin-bottom: 32px;
+    }
+
+    /* ══════════════════════ HERO GAPS + AI TURN ══════════════════════ */
+    .hero-gaps {
+      position: relative;
+      z-index: 1;
+      max-width: 1000px;
+      margin: 8px auto 0;
+      padding: 0 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .hero-gap-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--pure-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      text-align: left;
+    }
+    .hero-gap-pill svg { width: 16px; height: 16px; color: var(--red); flex-shrink: 0; margin-top: 2px; }
+    .hero-gap-pill span { font-size: 13px; font-weight: 400; color: var(--text); line-height: 1.5; }
+    .hero-turn {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 40px auto 0;
+      padding: 0 40px;
+      text-align: center;
+      font-size: clamp(26px, 3.4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -.01em;
+      color: var(--text);
+      line-height: 1.28;
+    }
+    .hero-turn strong { font-weight: 600; color: var(--red); }
+    @media (max-width: 900px) {
+      .hero-title-full { white-space: normal; }
+      .hero-gaps { grid-template-columns: 1fr; padding: 0 20px; }
+      .hero-turn { padding: 0 20px; }
+    }
+
+    /* ══════════════════════ HERO PREVIEW GRID ══════════════════════ */
+    .preview-head {
+      position: relative;
+      z-index: 1;
+      margin: 0 auto;
+      padding: 4px 40px 20px;
+      text-align: center;
+    }
+    .preview-intro {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text);
+      margin: 10px 0 0;
+    }
+    .hero-preview {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px 64px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .hero-preview-card {
+      background: var(--pure-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 38px 32px 32px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: border-color .15s, transform .15s, box-shadow .15s;
+    }
+    .hero-preview-card:hover {
+      border-color: var(--red-soft);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0,0,0,.06);
+    }
+    .hero-preview-num { font-size: clamp(56px, 6vw, 78px); font-weight: 800; color: var(--red); line-height: 1; letter-spacing: -.03em; margin-bottom: 14px; text-align: center; }
+    .hero-preview-qualifier { font-size: 12px; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--border); text-align: center; }
+    .hero-preview-title { font-size: 19.5px; font-weight: 600; color: var(--text); margin-bottom: 12px; letter-spacing: -.01em; }
+    .hero-preview-desc { font-size: 15px; font-weight: 300; color: var(--text-2); line-height: 1.7; margin-bottom: 18px; flex: 1; }
+    .hero-preview-link { display: inline-flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 500; color: var(--red); margin-top: auto; align-self: center; }
+    .hero-preview-link svg { width: 13px; height: 13px; transition: transform .15s; }
+    .hero-preview-card:hover .hero-preview-link svg { transform: translateX(3px); }
+    @media (max-width: 900px) {
+      .hero-preview { grid-template-columns: 1fr; padding: 0 20px 48px; }
     }
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
     .hero-actions .btn { padding: 11px 28px; font-size: 14px; }
@@ -416,7 +541,7 @@
     }
 
     /* ══════════════════════ OFFERING ZONES — WORKFLOW COMPONENTS ══════════════════════ */
-    .offer-zone.alt { background: var(--pure-white); }
+    .offer-zone.alt { background: var(--gray-bg); }
     .zone-head { max-width: 680px; margin-bottom: 40px; }
     .zone-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -.02em; line-height: 1.18; margin: 10px 0 14px; }
     .zone-head h2 strong { color: var(--red); }
@@ -430,11 +555,8 @@
     .rail-left h2 strong { color: var(--red); }
     .rail-left > p { font-size: 14px; font-weight: 300; color: var(--text-2); line-height: 1.65; margin-bottom: 22px; }
     .rail-stat { background: var(--charcoal); border-radius: var(--radius-md); padding: 18px 22px; margin-bottom: 18px; display: flex; align-items: baseline; gap: 16px; }
-    .rail-stat .num { font-size: 34px; font-weight: 700; color: var(--red); line-height: 1; letter-spacing: -.02em; flex-shrink: 0; }
+    .rail-stat .num { font-size: 34px; font-weight: 700; color: #fff; line-height: 1; letter-spacing: -.02em; flex-shrink: 0; }
     .rail-stat .label { font-size: 12.5px; font-weight: 300; color: rgba(255,255,255,.8); line-height: 1.45; }
-    .result-banner { display: flex; align-items: center; justify-content: center; gap: 16px; background: var(--red-bg); border: 1px solid var(--red-soft); border-radius: var(--radius-md); padding: 20px 28px; }
-    .result-banner .num { font-size: 38px; font-weight: 700; color: var(--red); line-height: 1; }
-    .result-banner .label { font-size: 13.5px; color: var(--text); font-weight: 400; }
     .rail-tags { display: flex; flex-wrap: wrap; gap: 8px; }
     .rail-tag { font-size: 11.5px; font-weight: 500; padding: 5px 11px; border-radius: 20px; border: 1px solid var(--border); color: var(--text-2); background: var(--pure-white); }
     .rail-extras { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
@@ -459,21 +581,6 @@
     .rail-step.result .rail-card .k { color: var(--red); }
     .rail-step.result .rail-card .d { font-weight: 500; }
 
-    /* ---- Full-width calculator (Implementation Testing add-on) ---- */
-    .calc-full { margin-top: 32px; background: var(--charcoal); border-radius: var(--radius-md); padding: 28px 30px; display: grid; grid-template-columns: 1fr 1fr auto; gap: 32px; align-items: center; }
-    .calc-full-title { grid-column: 1 / -1; }
-    .calc-full-title h3 { font-size: 15px; font-weight: 500; color: #fff; margin-bottom: 3px; }
-    .calc-full-title p { font-size: 12px; font-weight: 300; color: rgba(255,255,255,.5); }
-    .calc-full-field { margin-bottom: 14px; }
-    .calc-full-field:last-child { margin-bottom: 0; }
-    .calc-full-field label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 400; color: rgba(255,255,255,.85); margin-bottom: 6px; }
-    .calc-full-field label b { color: var(--red); font-weight: 600; }
-    .calc-full-field input[type=range] { width: 100%; accent-color: var(--red); }
-    .calc-full-out { text-align: right; border-left: 1px solid rgba(255,255,255,.12); padding-left: 28px; min-width: 200px; }
-    .calc-full-out .cl { font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.45); }
-    .calc-full-out .cn { font-size: 30px; font-weight: 700; color: var(--red); margin: 5px 0 12px; letter-spacing: -.02em; }
-    .calc-full-out .cr { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; padding: 6px 0; border-top: 1px solid rgba(255,255,255,.08); color: rgba(255,255,255,.75); }
-    .calc-full-out .cr b { color: #fff; font-weight: 600; }
 
     /* ---- Quarterly Cycle orbit (Quarterly Release Testing) ---- */
     .cycle-wrap { display: grid; grid-template-columns: 1fr 460px; gap: 40px; align-items: center; }
@@ -509,6 +616,9 @@
     .lane-new .lane-time { color: #fff; }
     .converge { display: flex; justify-content: center; margin: 6px 0 16px; color: var(--border); }
     .converge svg { width: 16px; height: 16px; }
+    .result-banner { display: flex; align-items: center; justify-content: center; gap: 16px; background: var(--charcoal); border-radius: var(--radius-md); padding: 20px 28px; }
+    .result-banner .num { font-size: 38px; font-weight: 700; color: #fff; line-height: 1; }
+    .result-banner .label { font-size: 13.5px; color: rgba(255,255,255,.8); font-weight: 400; }
 
     @media (max-width: 900px) {
       .rail-layout { grid-template-columns: 1fr; }
@@ -518,8 +628,6 @@
       .orbit-node { width: 140px; font-size: 11px; }
       .lane { flex-direction: column; align-items: flex-start; gap: 8px; }
       .lane-time { margin-left: 0; padding-left: 0; }
-      .calc-full { grid-template-columns: 1fr; }
-      .calc-full-out { border-left: none; padding-left: 0; border-top: 1px solid rgba(255,255,255,.12); padding-top: 16px; text-align: left; }
     }
 
     /* ══════════════════════ COPILOT HIGHLIGHT ══════════════════════ */
@@ -975,19 +1083,116 @@
 <!-- ════════════════════════════════
      HERO
 ════════════════════════════════ -->
-<section style="padding:0">
-  <div class="hero">
+<section class="hero-section" style="padding:0">
+  <div class="hero" style="max-width:none;padding-bottom:8px;">
     <div class="hero-content">
-      <div class="hero-eyebrow">
-        <span></span>
-        AI-Assisted Testing &amp; Delivery Platform
-      </div>
-      <h1 class="hero-title">
-        Built for <strong>Oracle Fusion</strong> implementation teams
+      <h1 class="hero-title hero-title-full">
+        <strong>Agentic AI</strong> for every stage of your Oracle Fusion program
       </h1>
-      <p class="hero-sub">
-        Generate full test coverage, catch release-breaking changes before they land, and turn requirements into a first-draft design document — the work that used to take a full delivery team, done in hours.
-      </p>
+    </div>
+  </div>
+
+  <div class="hero-gaps">
+    <div class="hero-gap-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/></svg>
+      <span>12&ndash;20 QA resources tied up for months, work that autonomous agents can run instead</span>
+    </div>
+    <div class="hero-gap-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/></svg>
+      <span>Weeks lost to manual release assessment with no AI agent watching the update</span>
+    </div>
+    <div class="hero-gap-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/></svg>
+      <span>Months spent manually drafting and reviewing FDDs a drafting agent could start in minutes</span>
+    </div>
+  </div>
+
+  <h2 class="hero-turn">A team of agentic AI systems does the manual work. <strong>Your team owns the decisions that matter.</strong></h2>
+
+  <div class="preview-head">
+    <div class="section-eyebrow" style="justify-content:center;display:flex;font-size:15px;letter-spacing:.14em;margin-bottom:20px;">The Agentic AI You Get</div>
+  </div>
+
+  <div class="hero-preview">
+    <a href="#features" class="hero-preview-card">
+      <div class="hero-preview-num">60%</div>
+      <div class="hero-preview-qualifier">Less Testing Effort, Every Implementation</div>
+      <div class="hero-preview-title">Agentic Implementation Testing</div>
+      <div class="hero-preview-desc">A chain of autonomous AI agents plans, executes, and adapts test coverage end to end, from FDD to go-live, backed by a 9,000+ script library.</div>
+      <span class="hero-preview-link">See how it works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a href="#release-testing" class="hero-preview-card">
+      <div class="hero-preview-num">75%</div>
+      <div class="hero-preview-qualifier">Faster Release Verification, Every Quarter</div>
+      <div class="hero-preview-title">Autonomous Quarterly Release Validation</div>
+      <div class="hero-preview-desc">A standing crew of AI agents reads, tests, and certifies every Oracle update on its own, with AI-driven decisioning at every step, before it reaches your users.</div>
+      <span class="hero-preview-link">See how it works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a href="#fdd-generation" class="hero-preview-card">
+      <div class="hero-preview-num">85%</div>
+      <div class="hero-preview-qualifier">Faster FDD Approval, Per Document</div>
+      <div class="hero-preview-title">Agentic FDD Generation</div>
+      <div class="hero-preview-desc">An agentic AI system drafts structured Functional Design Documents from requirements, checks its own work for gaps, and hands you a ready-to-review draft in a day.</div>
+      <span class="hero-preview-link">See how it works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     OFFERING 1 — IMPLEMENTATION TESTING (Vertical Rail)
+════════════════════════════════ -->
+<section id="features" class="offer-zone" style="padding:56px 40px">
+  <div class="section-inner">
+    <div class="rail-layout">
+      <div class="rail-left">
+        <div class="section-eyebrow">Agentic Implementation Testing</div>
+        <h2>A team of autonomous agents that keeps up with <strong>your go-live date</strong></h2>
+        <p>Most Oracle SIT, E2E, and UAT scripts are still written and run by hand. Implementation Testing replaces that with a chain of agentic AI systems that plan coverage, pull from a 9,000+ script library, execute unattended, and adapt when something fails &mdash; each one handing off to the next with AI-driven decisioning, not a fixed script.</p>
+        <div class="rail-stat">
+          <div class="num">60%</div>
+          <div class="label">less testing effort, every implementation</div>
+        </div>
+        <div class="rail-tags">
+          <span class="rail-tag">Coverage Agent</span>
+          <span class="rail-tag">Library Agent</span>
+          <span class="rail-tag">Automation Agent</span>
+          <span class="rail-tag">Triage Agent</span>
+          <span class="rail-tag">Regression Agent</span>
+        </div>
+        <div class="rail-extras">
+          <div class="rail-extra-row"><span class="dot"></span><span><strong>Human validation at every gate</strong> &mdash; agents propose, an SME approves scope before generation and results before sign-off.</span></div>
+          <div class="rail-extra-row"><span class="dot"></span><span><strong>Risk-based, agent-driven prioritization</strong> &mdash; high-impact flows are identified, run, and triaged first, autonomously.</span></div>
+          <div class="rail-extra-row"><span class="dot"></span><span><strong>Full traceability view</strong> &mdash; every agent action and test case linked back to its FDD requirement.</span></div>
+        </div>
+      </div>
+      <div class="rail-right">
+      <div class="rail">
+        <div class="rail-step trigger">
+          <div class="rail-card"><span class="k">Initiation</span><span class="d">Implementation reaches the testing phase &mdash; the agent chain takes over</span></div>
+        </div>
+        <div class="rail-step">
+          <div class="rail-card"><span class="k">Coverage Agent</span><span class="d">Autonomously maps FDD requirements to full test scope, then routes its plan to an SME for review</span></div>
+        </div>
+        <div class="rail-step">
+          <div class="rail-card"><span class="k">Library Agent</span><span class="d">Decides what already exists, pulls matching scripts from 9,000+ pre-built tests, and generates the rest</span></div>
+        </div>
+        <div class="rail-step">
+          <div class="rail-card"><span class="k">Automation Agent</span><span class="d">Executes the full run unattended, overnight, adjusting as it goes</span></div>
+        </div>
+        <div class="rail-step">
+          <div class="rail-card"><span class="k">Triage Agent</span><span class="d">Independently runs root-cause analysis on failures and proposes the fix</span></div>
+        </div>
+        <div class="rail-step">
+          <div class="rail-card"><span class="k">Regression Agent</span><span class="d">Re-runs affected scripts after fixes and confirms closure, no manual re-trigger needed</span></div>
+        </div>
+        <div class="rail-step">
+          <div class="rail-card"><span class="k">Business Sign-off</span><span class="d">Stakeholders review the agents' results and approve</span></div>
+        </div>
+        <div class="rail-step result">
+          <div class="rail-card"><span class="k">Go-Live</span><span class="d">Hassle-free go-live, then hypercare with agents running automated daily checks on your system</span></div>
+        </div>
+      </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1034,107 +1239,15 @@
 </div>
 
 <!-- ════════════════════════════════
-     FEATURES
-════════════════════════════════ -->
-<!-- ════════════════════════════════
-     FEATURES
-════════════════════════════════ -->
-<!-- ════════════════════════════════
-     OFFERING 1 — IMPLEMENTATION TESTING (Vertical Rail)
-════════════════════════════════ -->
-<section id="features" class="offer-zone" style="padding:56px 40px">
-  <div class="section-inner">
-    <div class="rail-layout">
-      <div class="rail-left">
-        <div class="section-eyebrow">Implementation Testing</div>
-        <h2>Testing that keeps up with <strong>your go-live date</strong></h2>
-        <p>Most Oracle SIT, E2E, and UAT scripts are still written and run by hand. Implementation Testing pairs full automation with a library of 9,000+ pre-built scripts, mapped straight from your FDD.</p>
-        <div class="rail-stat">
-          <div class="num">60%</div>
-          <div class="label">less testing effort, every implementation</div>
-        </div>
-        <div class="rail-tags">
-          <span class="rail-tag">Coverage Agent</span>
-          <span class="rail-tag">Library Agent</span>
-          <span class="rail-tag">Automation Agent</span>
-        </div>
-        <div class="rail-extras">
-          <div class="rail-extra-row"><span class="dot"></span><span><strong>Human validation at every gate</strong> &mdash; an SME reviews scope before generation, and results before sign-off.</span></div>
-          <div class="rail-extra-row"><span class="dot"></span><span><strong>Risk-based prioritization</strong> &mdash; high-impact flows run and get triaged first.</span></div>
-          <div class="rail-extra-row"><span class="dot"></span><span><strong>Full traceability view</strong> &mdash; every test case linked back to its FDD requirement.</span></div>
-        </div>
-      </div>
-      <div class="rail-right">
-      <div class="rail">
-        <div class="rail-step trigger">
-          <div class="rail-card"><span class="k">Initiation</span><span class="d">Implementation reaches the testing phase</span></div>
-        </div>
-        <div class="rail-step">
-          <div class="rail-card"><span class="k">Coverage Agent</span><span class="d">Maps FDD requirements to full test scope, then routes it to an SME for review</span></div>
-        </div>
-        <div class="rail-step">
-          <div class="rail-card"><span class="k">Library Agent</span><span class="d">Pulls matching scripts from 9,000+ pre-built tests, generates the rest</span></div>
-        </div>
-        <div class="rail-step">
-          <div class="rail-card"><span class="k">Automation Agent</span><span class="d">Runs full execution unattended, overnight</span></div>
-        </div>
-        <div class="rail-step">
-          <div class="rail-card"><span class="k">Triage Agent</span><span class="d">Runs root-cause analysis on failures and suggests the fix</span></div>
-        </div>
-        <div class="rail-step">
-          <div class="rail-card"><span class="k">Regression Agent</span><span class="d">Re-runs affected scripts after fixes, confirms closure</span></div>
-        </div>
-        <div class="rail-step">
-          <div class="rail-card"><span class="k">Business Sign-off</span><span class="d">Stakeholders review results and approve</span></div>
-        </div>
-        <div class="rail-step result">
-          <div class="rail-card"><span class="k">Go-Live</span><span class="d">Signed off and ready to launch</span></div>
-        </div>
-      </div>
-      </div>
-    </div>
-
-    <div class="calc-full">
-      <div class="calc-full-title">
-        <h3>Estimate your savings</h3>
-        <p>Move the sliders to match your project.</p>
-      </div>
-      <div>
-        <div class="calc-full-field">
-          <label>QA team size <b id="qaTeamVal">12</b></label>
-          <input type="range" id="qaTeam" min="4" max="25" value="12">
-        </div>
-        <div class="calc-full-field">
-          <label>Rate per hour ($) <b id="qaRateVal">25</b></label>
-          <input type="range" id="qaRate" min="15" max="60" step="5" value="25">
-        </div>
-      </div>
-      <div>
-        <div class="calc-full-field">
-          <label>Oracle modules in scope <b id="qaModulesVal">15</b></label>
-          <input type="range" id="qaModules" min="1" max="20" value="15">
-        </div>
-      </div>
-      <div class="calc-full-out" style="grid-column:3;grid-row:2 / span 1;">
-        <span class="cl">Estimated annual savings</span>
-        <div class="cn" id="qaSavingsOut">$0</div>
-        <div class="cr"><span>Current est. annual cost</span><b id="qaCostOut">$0</b></div>
-        <div class="cr"><span>Savings ratio</span><b>60%</b></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════════
      OFFERING 2 — QUARTERLY RELEASE TESTING (Quarterly Cycle)
 ════════════════════════════════ -->
-<section class="offer-zone alt" style="padding:56px 40px">
+<section id="release-testing" class="offer-zone alt" style="padding:56px 40px">
   <div class="section-inner">
     <div class="cycle-wrap">
       <div class="cycle-side">
-        <div class="section-eyebrow">Quarterly Release Testing</div>
-        <h2 style="font-size:clamp(24px, 3vw, 34px); font-weight:600; letter-spacing:-.02em; line-height:1.18; margin:10px 0 14px;">Built to run <strong style="color:var(--red)">every quarter</strong>, on its own</h2>
-        <p style="font-size:14.5px; font-weight:300; color:var(--text-2); line-height:1.7; margin-bottom:24px;">Oracle&rsquo;s release cadence is a cycle, not a one-off event &mdash; so the workflow that handles it is one too. Four agents rotate around every update, automatically.</p>
+        <div class="section-eyebrow">Autonomous Quarterly Release Validation</div>
+        <h2 style="font-size:clamp(24px, 3vw, 34px); font-weight:600; letter-spacing:-.02em; line-height:1.18; margin:10px 0 14px;">A standing crew of AI agents, running <strong style="color:var(--red)">every quarter</strong>, on its own</h2>
+        <p style="font-size:14.5px; font-weight:300; color:var(--text-2); line-height:1.7; margin-bottom:24px;">Oracle&rsquo;s release cadence is a cycle, not a one-off event &mdash; so the intelligence that handles it is agentic, not a checklist. Four autonomous agents plan, execute, and adapt around every update without a human kicking off the run.</p>
         <div class="rail-stat">
           <div class="num">75%</div>
           <div class="label">faster release verification and certification, every quarter</div>
@@ -1146,10 +1259,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
           <span class="t">Oracle Quarterly Release</span>
         </div>
-        <div class="orbit-node n1"><span class="k">Analysis Agent</span><span class="d">Reads &amp; maps the update</span></div>
-        <div class="orbit-node n2"><span class="k">Testing Agent</span><span class="d">Automated regression</span></div>
-        <div class="orbit-node n3"><span class="k">Findings Agent</span><span class="d">Ranks issues by risk</span></div>
-        <div class="orbit-node n4"><span class="k">Result</span><span class="d">Report, ready to review</span></div>
+        <div class="orbit-node n1"><span class="k">Analysis Agent</span><span class="d">Autonomously reads &amp; maps the update</span></div>
+        <div class="orbit-node n2"><span class="k">Testing Agent</span><span class="d">Plans and runs regression on its own</span></div>
+        <div class="orbit-node n3"><span class="k">Findings Agent</span><span class="d">Reasons through issues and ranks by risk</span></div>
+        <div class="orbit-node n4"><span class="k">Release Verified</span><span class="d">Certified by the agents, with a ready-to-review report</span></div>
       </div>
     </div>
   </div>
@@ -1158,12 +1271,12 @@
 <!-- ════════════════════════════════
      OFFERING 3 — FDD GENERATION (Before / After Lanes)
 ════════════════════════════════ -->
-<section class="offer-zone" style="padding:56px 40px">
+<section id="fdd-generation" class="offer-zone" style="padding:56px 40px">
   <div class="section-inner">
     <div class="zone-head">
-      <div class="section-eyebrow">FDD Generation</div>
-      <h2>The same FDD. <strong>A very different review cycle.</strong></h2>
-      <p>A design document either starts as a blank page or a structured first draft. Here is the same Functional Design Document, produced both ways.</p>
+      <div class="section-eyebrow">Agentic FDD Generation</div>
+      <h2>The same FDD. <strong>An agentic AI review cycle.</strong></h2>
+      <p>A design document either starts as a blank page, filled in by hand, or as a first draft an agentic AI system produces, checks, and hands off on its own. Here is the same Functional Design Document, produced both ways.</p>
     </div>
     <div class="lane lane-old">
       <div class="lane-tag">MANUAL, TODAY</div>
@@ -1176,69 +1289,31 @@
       <div class="lane-time">~2 weeks</div>
     </div>
     <div class="lane lane-new">
-      <div class="lane-tag">WITH ORACLE AI</div>
+      <div class="lane-tag">WITH AGENTIC AI</div>
       <div class="lane-steps">
-        <span class="lane-step">Drafting Agent generates first draft</span><span class="lane-sep">&rarr;</span>
-        <span class="lane-step">Coverage Agent checks for gaps</span><span class="lane-sep">&rarr;</span>
-        <span class="lane-step">Queued for sign-off</span>
+        <span class="lane-step">Drafting Agent autonomously generates first draft</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">Coverage Agent self-checks for gaps</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">SME reviews the draft</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">SME approves final version</span>
       </div>
       <div class="lane-time">~2 days</div>
     </div>
     <div class="converge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
     <div class="result-banner">
       <div class="num">85%</div>
-      <div class="label">less drafting effort, per document</div>
+      <div class="label">faster FDD approval, per document</div>
     </div>
   </div>
 </section>
-
-<script>
-  (function () {
-    var team = document.getElementById('qaTeam');
-    var rate = document.getElementById('qaRate');
-    var modules = document.getElementById('qaModules');
-    var teamVal = document.getElementById('qaTeamVal');
-    var rateVal = document.getElementById('qaRateVal');
-    var modulesVal = document.getElementById('qaModulesVal');
-    var costOut = document.getElementById('qaCostOut');
-    var savingsOut = document.getElementById('qaSavingsOut');
-
-    var SAVINGS_RATIO = 0.6;     // blended estimate: automation + reuse vs. fully manual testing
-    var HOURS_PER_YEAR = 2000;   // standard full-time annual hours
-    var BASELINE_MODULES = 15;   // module count a typical mid-size project scopes to
-
-    function fmt(n) {
-      return '$' + Math.round(n).toLocaleString('en-US');
-    }
-
-    function recalc() {
-      var t = +team.value, r = +rate.value, m = +modules.value;
-      teamVal.textContent = t;
-      rateVal.textContent = r;
-      modulesVal.textContent = m;
-
-      var moduleFactor = m / BASELINE_MODULES;
-      var annualCost = t * r * HOURS_PER_YEAR * moduleFactor;
-      var savings = annualCost * SAVINGS_RATIO;
-
-      costOut.textContent = fmt(annualCost);
-      savingsOut.textContent = fmt(savings);
-    }
-
-    [team, rate, modules].forEach(function (el) {
-      el.addEventListener('input', recalc);
-    });
-    recalc();
-  })();
-</script>
 
 <!-- ════════════════════════════════
      CTA
 ════════════════════════════════ -->
 <div class="cta-band">
-  <h2 class="cta-title">Ready to transform your<br><strong>Oracle implementation?</strong></h2>
-  <p class="cta-sub">Join Oracle implementation teams delivering faster, higher-quality projects with less manual effort.</p>
+  <h2 class="cta-title">Ready to put agentic AI to work on your<br><strong>Oracle implementation?</strong></h2>
+  <p class="cta-sub">Join Oracle implementation teams putting autonomous AI agents to work, delivering faster, higher-quality projects with less manual effort.</p>
   <div class="cta-actions">
+    <a href="https://infobeans.ai/contact" target="_blank" rel="noopener" class="btn btn-red">Book a Demo &rarr;</a>
     <a href="#features" class="btn btn-outline">View All Features</a>
   </div>
 </div>
@@ -1256,14 +1331,14 @@
              style="display:block;height:22px;width:auto;opacity:.85;margin-bottom:12px;"
              onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
         <span style="display:none;font-size:16px;font-weight:600;letter-spacing:-.02em;color:rgba(255,255,255,.85);font-family:'Lexend',sans-serif;margin-bottom:12px;">InfoBeans</span>
-        <div class="footer-brand-desc">Oracle Fusion implementation tools built by <a href="https://infobeans.ai/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.6);text-decoration:underline">InfoBeans</a>. Covering implementation testing, quarterly release testing, and FDD generation.</div>
+        <div class="footer-brand-desc">Agentic AI for Oracle Fusion implementation, built by <a href="https://infobeans.ai/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.6);text-decoration:underline">InfoBeans</a>. Autonomous AI agents covering implementation testing, quarterly release testing, and FDD generation.</div>
       </div>
       <div>
         <div class="footer-col-title">Product</div>
         <div class="footer-links">
-          <a href="#features">Implementation Testing</a>
-          <a href="#features">Quarterly Release Testing</a>
-          <a href="#features">FDD Generation</a>
+          <a href="#features">Agentic Implementation Testing</a>
+          <a href="#release-testing">Autonomous Quarterly Release Validation</a>
+          <a href="#fdd-generation">Agentic FDD Generation</a>
         </div>
       </div>
       <div>
