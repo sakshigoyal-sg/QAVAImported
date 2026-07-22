@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow">
   <title>Oracle AI | InfoBeans</title>
   <meta name="description" content="Purpose-built tools for Oracle Fusion implementation teams. Generate test cases, analyse releases, review configurations, and get instant implementation guidance. Built by InfoBeans." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -208,19 +209,22 @@
     .hero-preview {
       position: relative;
       z-index: 1;
-      max-width: 1160px;
+      max-width: 1400px;
       margin: 0 auto;
       padding: 0 40px 64px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 28px;
     }
     .hero-preview-card {
       background: var(--pure-white);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 30px 24px 26px;
+      padding: 38px 32px 32px;
       text-align: left;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
       transition: border-color .15s, transform .15s, box-shadow .15s;
     }
     .hero-preview-card:hover {
@@ -228,11 +232,11 @@
       transform: translateY(-3px);
       box-shadow: 0 12px 28px rgba(0,0,0,.06);
     }
-    .hero-preview-num { font-size: clamp(56px, 6vw, 76px); font-weight: 800; color: var(--red); line-height: 1; letter-spacing: -.03em; margin-bottom: 10px; }
-    .hero-preview-qualifier { font-size: 11px; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
-    .hero-preview-title { font-size: 15.5px; font-weight: 600; color: var(--text); margin-bottom: 8px; letter-spacing: -.01em; }
-    .hero-preview-desc { font-size: 13px; font-weight: 300; color: var(--text-2); line-height: 1.6; margin-bottom: 16px; }
-    .hero-preview-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 500; color: var(--red); }
+    .hero-preview-num { font-size: clamp(56px, 6vw, 78px); font-weight: 800; color: var(--red); line-height: 1; letter-spacing: -.03em; margin-bottom: 14px; text-align: center; }
+    .hero-preview-qualifier { font-size: 12px; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--border); text-align: center; }
+    .hero-preview-title { font-size: 19.5px; font-weight: 600; color: var(--text); margin-bottom: 12px; letter-spacing: -.01em; }
+    .hero-preview-desc { font-size: 15px; font-weight: 300; color: var(--text-2); line-height: 1.7; margin-bottom: 18px; flex: 1; }
+    .hero-preview-link { display: inline-flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 500; color: var(--red); margin-top: auto; align-self: center; }
     .hero-preview-link svg { width: 13px; height: 13px; transition: transform .15s; }
     .hero-preview-card:hover .hero-preview-link svg { transform: translateX(3px); }
     @media (max-width: 900px) {
@@ -488,7 +492,7 @@
     }
 
     /* ══════════════════════ OFFERING ZONES — WORKFLOW COMPONENTS ══════════════════════ */
-    .offer-zone.alt { background: var(--red-bg); }
+    .offer-zone.alt { background: var(--gray-bg); }
     .zone-head { max-width: 680px; margin-bottom: 40px; }
     .zone-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -.02em; line-height: 1.18; margin: 10px 0 14px; }
     .zone-head h2 strong { color: var(--red); }
@@ -502,7 +506,7 @@
     .rail-left h2 strong { color: var(--red); }
     .rail-left > p { font-size: 14px; font-weight: 300; color: var(--text-2); line-height: 1.65; margin-bottom: 22px; }
     .rail-stat { background: var(--charcoal); border-radius: var(--radius-md); padding: 18px 22px; margin-bottom: 18px; display: flex; align-items: baseline; gap: 16px; }
-    .rail-stat .num { font-size: 34px; font-weight: 700; color: var(--red); line-height: 1; letter-spacing: -.02em; flex-shrink: 0; }
+    .rail-stat .num { font-size: 34px; font-weight: 700; color: #fff; line-height: 1; letter-spacing: -.02em; flex-shrink: 0; }
     .rail-stat .label { font-size: 12.5px; font-weight: 300; color: rgba(255,255,255,.8); line-height: 1.45; }
     .rail-tags { display: flex; flex-wrap: wrap; gap: 8px; }
     .rail-tag { font-size: 11.5px; font-weight: 500; padding: 5px 11px; border-radius: 20px; border: 1px solid var(--border); color: var(--text-2); background: var(--pure-white); }
@@ -563,9 +567,9 @@
     .lane-new .lane-time { color: #fff; }
     .converge { display: flex; justify-content: center; margin: 6px 0 16px; color: var(--border); }
     .converge svg { width: 16px; height: 16px; }
-    .result-banner { display: flex; align-items: center; justify-content: center; gap: 16px; background: var(--red-bg); border: 1px solid var(--red-soft); border-radius: var(--radius-md); padding: 20px 28px; }
-    .result-banner .num { font-size: 38px; font-weight: 700; color: var(--red); line-height: 1; }
-    .result-banner .label { font-size: 13.5px; color: var(--text); font-weight: 400; }
+    .result-banner { display: flex; align-items: center; justify-content: center; gap: 16px; background: var(--charcoal); border-radius: var(--radius-md); padding: 20px 28px; }
+    .result-banner .num { font-size: 38px; font-weight: 700; color: #fff; line-height: 1; }
+    .result-banner .label { font-size: 13.5px; color: rgba(255,255,255,.8); font-weight: 400; }
 
     @media (max-width: 900px) {
       .rail-layout { grid-template-columns: 1fr; }
@@ -1034,7 +1038,7 @@
   <div class="hero">
     <div class="hero-content">
       <h1 class="hero-title">
-        Built for <strong>Oracle Fusion</strong> implementation teams
+        Everything your <strong>Oracle Fusion</strong> team needs, in one platform
       </h1>
     </div>
   </div>
@@ -1047,30 +1051,25 @@
   <div class="hero-preview">
     <a href="#features" class="hero-preview-card">
       <div class="hero-preview-num">60%</div>
-      <div class="hero-preview-qualifier">Less Testing Effort</div>
+      <div class="hero-preview-qualifier">Less Testing Effort, Every Implementation</div>
       <div class="hero-preview-title">Implementation Testing</div>
       <div class="hero-preview-desc">Full test automation, from FDD to go-live, backed by a 9,000+ script library.</div>
       <span class="hero-preview-link">See how it works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
     <a href="#release-testing" class="hero-preview-card">
       <div class="hero-preview-num">75%</div>
-      <div class="hero-preview-qualifier">Faster Release Verification</div>
+      <div class="hero-preview-qualifier">Faster Release Verification, Every Quarter</div>
       <div class="hero-preview-title">Quarterly Release Testing</div>
       <div class="hero-preview-desc">Every Oracle update analyzed, tested, and certified before it reaches your users.</div>
       <span class="hero-preview-link">See how it works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
     <a href="#fdd-generation" class="hero-preview-card">
       <div class="hero-preview-num">85%</div>
-      <div class="hero-preview-qualifier">Faster FDD Approval</div>
+      <div class="hero-preview-qualifier">Faster FDD Approval, Per Document</div>
       <div class="hero-preview-title">FDD Generation</div>
       <div class="hero-preview-desc">Structured Functional Design Documents, drafted from requirements in a day.</div>
       <span class="hero-preview-link">See how it works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
-  </div>
-
-  <div class="scroll-cue">
-    Scroll to explore
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
   </div>
 </section>
 
@@ -1092,6 +1091,8 @@
           <span class="rail-tag">Coverage Agent</span>
           <span class="rail-tag">Library Agent</span>
           <span class="rail-tag">Automation Agent</span>
+          <span class="rail-tag">Triage Agent</span>
+          <span class="rail-tag">Regression Agent</span>
         </div>
         <div class="rail-extras">
           <div class="rail-extra-row"><span class="dot"></span><span><strong>Human validation at every gate</strong> &mdash; an SME reviews scope before generation, and results before sign-off.</span></div>
@@ -1227,7 +1228,9 @@
       <div class="lane-steps">
         <span class="lane-step">Drafting Agent generates first draft</span><span class="lane-sep">&rarr;</span>
         <span class="lane-step">Coverage Agent checks for gaps</span><span class="lane-sep">&rarr;</span>
-        <span class="lane-step">Queued for sign-off</span>
+        <span class="lane-step">SME reviews the draft</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">Drafting Agent revises per feedback</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">SME approves final version</span>
       </div>
       <div class="lane-time">~2 days</div>
     </div>

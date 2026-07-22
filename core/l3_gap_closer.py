@@ -1,9 +1,16 @@
 """
 L3 Gap Closer — generates real, Redwood-navigation-detailed test cases to
-close taxonomy coverage gaps (core/taxonomy_coverage.py), either one baseline
-case per individual uncovered L3 leaf, or as multi-step end-to-end flows per
-L0 pillar considering realistic integration touchpoints
-(data/integration_catalog.json).
+close taxonomy coverage gaps (core/taxonomy_coverage.py): the same 5-type
+mandate (Positive/Negative x2/Boundary/Security — core.test_generator.
+STANDARD_TEST_TYPE_MANDATE) applied per individual uncovered L3 leaf, or as
+multi-step end-to-end flows per L0 pillar considering realistic integration
+touchpoints (data/integration_catalog.json).
+
+Before generating fresh for a leaf, checks the KB match engine
+(core.knowledge_base.KnowledgeBase.find_match_for_requirement) — a leaf can
+be "uncovered" per the taxonomy tracker while a semantically-equivalent case
+already exists in the KB under different wording; reuse/adapt it instead of
+burning an AI call to reinvent it.
 
 Deliberately reuses the exact same AI-call plumbing as the regular Test Case
 Generator job (core.test_generator.create_ai_client / call_ai — multi-provider,
@@ -20,7 +27,7 @@ import logging
 import re
 from pathlib import Path
 
-from core.test_generator import create_ai_client, call_ai
+from core.test_generator import create_ai_client, call_ai, STANDARD_TEST_TYPE_MANDATE, _parse_steps_text
 from core.taxonomy_coverage import uncovered_l3_for_pillar, _load_taxonomy
 
 logger = logging.getLogger(__name__)
@@ -31,15 +38,26 @@ _STEP_SCHEMA_NOTE = """Each step in "steps" must be an object:
 {"step_no": 1, "action": "...", "navigation_path": "Navigator > ... > ...", "ui_element": "...", "test_data": "...", "expected_result": "..."}
 Use REAL Oracle Fusion Cloud Redwood UI navigation paths (e.g. "Navigator > Order Management > Order Management > Create Order"), the same level of detail as a real manual test case — not a generic placeholder path. Include a login step as step 1 (e.g. navigation_path "Oracle Fusion Cloud Login Page")."""
 
-_L3_GAP_SYSTEM_PROMPT = f"""You are an Oracle Fusion Cloud QA expert generating a baseline test case to
-close a coverage gap — this specific business process currently has ZERO
-test case coverage in the library.
+_MANDATE_LINES = "\n".join(
+    f"  {i + 1}. {m['test_type']} — {m['instruction']}"
+    for i, m in enumerate(STANDARD_TEST_TYPE_MANDATE)
+)
 
-Return ONLY a JSON array with exactly one test case object, no prose, no markdown fences:
+_L3_GAP_SYSTEM_PROMPT = f"""You are an Oracle Fusion Cloud QA expert closing a coverage gap — this
+specific business process currently has ZERO test case coverage in the
+library. Generate the full mandated set below, not just the happy path —
+a gap-closure case that only covers Positive leaves the process just as
+exposed to real defects as having no case at all.
+
+MANDATORY TEST TYPES (generate all {len(STANDARD_TEST_TYPE_MANDATE)}, in this order):
+{_MANDATE_LINES}
+
+Return ONLY a JSON array with exactly {len(STANDARD_TEST_TYPE_MANDATE)} test case objects
+(one per mandated type above, same order), no prose, no markdown fences:
 [
   {{
     "tc_name": "short descriptive name",
-    "test_type": "Positive",
+    "test_type": "Positive | Negative | Boundary | Security",
     "priority": "P2",
     "preconditions": ["setup required before this test"],
     "steps": [ ... ],
@@ -127,44 +145,87 @@ def _empty_result(process_name: str, module: str, reason: str) -> tuple:
 def close_l3_gaps(l0: str, count: int, provider: str, api_key: str, model: str) -> tuple:
     """Generate up to `count` baseline test cases for uncovered L3 leaves of
     pillar l0 — one AI call per leaf, so a failure on one doesn't lose the
-    rest. Returns (requirements, test_data) in the exact shape
-    core.output_builder expects."""
+    rest. Before calling AI for a leaf, checks the KB match engine: a leaf
+    marked "uncovered" by the taxonomy tracker can still have a close
+    semantic match sitting in the KB under different wording — reuse it
+    as-is (no AI call) or hand it to the model as an adaptation base rather
+    than generating blind. Returns (requirements, test_data) in the exact
+    shape core.output_builder expects."""
     gaps = uncovered_l3_for_pillar(l0)[:count]
     if not gaps:
         return _empty_result(f"{l0} — Coverage Gap Closure", l0,
                               "No coverage gaps found for this pillar — every L3 process already has an approved test case.")
 
+    try:
+        from core.knowledge_base import KnowledgeBase
+        _kb = KnowledgeBase()
+    except Exception as e:
+        logger.debug("close_l3_gaps: KB match engine unavailable: %s", e)
+        _kb = None
+
     client = create_ai_client(provider, api_key)
     all_tcs, frs = [], []
     call_errors = 0
+    triage = {"reuse": 0, "modify": 0, "generate": 0}
     for i, gap in enumerate(gaps):
         l3_path = f"{gap['l1']} > {gap['l2']} > {gap['l3']}"
         frs.append({"id": f"GAP-{i+1}", "description": l3_path})
-        user_prompt = f"""Pillar: {l0}
-Process (currently uncovered): {l3_path}
 
-Generate 1 detailed baseline test case for this specific process."""
-        try:
-            raw = call_ai(client, provider, model, _L3_GAP_SYSTEM_PROMPT, user_prompt, max_tokens=3000)
-            cases = _parse_ai_json_array(raw)
-        except Exception as e:
-            logger.warning("close_l3_gaps: generation failed for %s: %s", l3_path, e)
-            cases = []
-            call_errors += 1
-        for tc in cases:
-            tc.setdefault("tc_id", f"GAP-{i+1:03d}")
+        match = _kb.find_match_for_requirement(l3_path, l0, l0) if _kb else {"match_type": "generate", "tc": None, "score": 0.0}
+        triage[match["match_type"]] += 1
+
+        if match["match_type"] == "reuse" and match.get("tc"):
+            tc = match["tc"]
+            cases = [{
+                "tc_name": tc.get("tc_name", f"{l3_path} — baseline"),
+                "test_type": tc.get("tc_type") or tc.get("test_type", "Positive"),
+                "priority": tc.get("priority", "P2"),
+                "preconditions": tc.get("preconditions", ""),
+                "steps": _parse_steps_text(tc.get("steps_text", "")),
+                "expected_final_outcome": tc.get("expected_result", ""),
+                "source": "kb_reused", "match_score": match["score"],
+            }]
+        else:
+            adapt_block = ""
+            if match["match_type"] == "modify" and match.get("tc"):
+                tc = match["tc"]
+                adapt_block = f"""
+
+An existing, related test case was found (similarity {match['score']:.2f}) — adapt it
+to this process instead of inventing an unrelated approach, updating steps/data as needed:
+  tc_name: {tc.get('tc_name', '')}
+  steps: {str(tc.get('steps_text', ''))[:400]}"""
+            user_prompt = f"""Pillar: {l0}
+Process (currently uncovered): {l3_path}
+{adapt_block}
+
+Generate the full mandated set of {len(STANDARD_TEST_TYPE_MANDATE)} test cases for this specific process."""
+            try:
+                raw = call_ai(client, provider, model, _L3_GAP_SYSTEM_PROMPT, user_prompt, max_tokens=6000)
+                cases = _parse_ai_json_array(raw)
+            except Exception as e:
+                logger.warning("close_l3_gaps: generation failed for %s: %s", l3_path, e)
+                cases = []
+                call_errors += 1
+
+        for j, tc in enumerate(cases):
+            tc.setdefault("tc_id", f"GAP-{i+1:03d}-{j+1}")
             tc.setdefault("scenario_id", f"GAP-{i+1}")
             tc.setdefault("requirement_id", f"GAP-{i+1}")
             tc["l2_process"] = l3_path
             tc["taxonomy_l3"] = [f"{l0} > {l3_path}"]
-            tc["source"] = "l3_gap_closure"
+            tc.setdefault("source", "l3_gap_closure")
         all_tcs.extend(cases)
+
+    gaps_covered = sum(1 for i in range(len(gaps)) if any(
+        tc.get("requirement_id") == f"GAP-{i+1}" for tc in all_tcs
+    ))
 
     requirements = {
         "process_name": f"{l0} — Coverage Gap Closure",
         "module": l0, "release": "AUTO",
-        "summary": f"Baseline test cases closing {len(all_tcs)} taxonomy coverage gap(s) for the {l0} pillar "
-                    f"({len(gaps)} process(es) attempted).",
+        "summary": f"{len(all_tcs)} test case(s) (5-type mandate: Positive/Negative x2/Boundary/Security) "
+                    f"closing coverage for {gaps_covered}/{len(gaps)} taxonomy gap(s) in the {l0} pillar.",
         "functional_requirements": frs, "business_processes": [],
     }
     test_data = {
@@ -174,8 +235,10 @@ Generate 1 detailed baseline test case for this specific process."""
             "positive_count": sum(1 for t in all_tcs if t.get("test_type") == "Positive"),
             "negative_count": sum(1 for t in all_tcs if t.get("test_type") == "Negative"),
             "boundary_count": sum(1 for t in all_tcs if t.get("test_type") == "Boundary"),
-            "requirements_covered": len(all_tcs),
-            "_generation_all_failed": bool(gaps) and call_errors == len(gaps) and not all_tcs,
+            "security_count": sum(1 for t in all_tcs if t.get("test_type") == "Security"),
+            "requirements_covered": gaps_covered,
+            "kb_match_triage": triage,
+            "_generation_all_failed": bool(gaps) and call_errors == (len(gaps) - triage["reuse"]) and not all_tcs,
         },
     }
     return requirements, test_data
