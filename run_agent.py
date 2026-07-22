@@ -53,7 +53,7 @@ _DEFAULT_MODELS = {
     "anthropic":  "claude-opus-4-6",
     "gemini":     "gemini-2.0-flash",
     "groq":       "llama-3.3-70b-versatile",
-    "openrouter": "meta-llama/llama-3.3-70b-instruct:free",
+    "openrouter": "google/gemma-4-31b-it:free",
     "openai":     "gpt-4o",
     "cerebras":   "gpt-oss-120b",
     "togetherai": "meta-llama/Llama-3.3-70B-Instruct-Turbo",

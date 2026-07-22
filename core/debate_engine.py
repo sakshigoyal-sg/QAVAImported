@@ -77,7 +77,7 @@ _MODEL_DEFAULTS: Dict[str, str] = {
     "openai":      "gpt-4o",
     "groq":        "llama-3.3-70b-versatile",
     "gemini":      "gemini-2.5-flash",
-    "openrouter":  "meta-llama/llama-3.3-70b-instruct:free",
+    "openrouter":  "google/gemma-4-31b-it:free",
     "together":    "meta-llama/Llama-3.3-70B-Instruct-Turbo",
     "cerebras":    "gpt-oss-120b",
     "oci":         "cohere.command-r-plus",
