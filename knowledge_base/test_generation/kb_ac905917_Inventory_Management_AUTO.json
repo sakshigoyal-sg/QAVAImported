@@ -7,7 +7,7 @@
   "confidence": 0.9,
   "verified_by_human": true,
   "expires_at": "2026-10-12T10:00:07.194405+00:00",
-  "usage_count": 14,
+  "usage_count": 42,
   "meta": {
     "module": "Inventory Management",
     "oracle_release": "AUTO",
@@ -86,7 +86,7 @@
         ],
         "business_rules": [
           "ABC-classified cycle counts are executed on a rotating schedule (A-items weekly, B-items monthly, C-items quarterly).",
-          "Variances beyond ±5% of on-hand quantity require supervisor approval.",
+          "Variances beyond \u00b15% of on-hand quantity require supervisor approval.",
           "Approved count variances generate an inventory adjustment transaction with reason code 'Cycle Count Adjustment'.",
           "On-hand balance and the general ledger subledger are updated upon adjustment posting.",
           "System prevents creation of a new cycle count for an item/subinventory combination that already has an open (uncompleted) count in progress."
@@ -110,8 +110,8 @@
           "Planner creates a transfer order specifying source DC, destination DC, item, and quantity.",
           "Orders above the approval threshold route to the Distribution Manager.",
           "Approved order releases a pick task to the source 3PL location via the WMS integration.",
-          "3PL confirms pick/pack and ship — source on-hand decreases, an in-transit record is created.",
-          "Destination 3PL confirms receipt and putaway — destination on-hand increases and the in-transit record clears."
+          "3PL confirms pick/pack and ship \u2014 source on-hand decreases, an in-transit record is created.",
+          "Destination 3PL confirms receipt and putaway \u2014 destination on-hand increases and the in-transit record clears."
         ],
         "business_rules": [
           "Transfer orders exceeding 500 units or $10,000 extended value require Distribution Manager approval.",
@@ -125,7 +125,7 @@
       {
         "id": "BP-003",
         "name": "Sales Order Fulfillment via 3PL",
-        "description": "Once a customer sales order is booked in Order Management, Inventory Management reserves the requested quantity against on-hand supply at the fulfilling distribution center. On pick release, a pick task is transmitted to the 3PL’s WMS; the 3PL executes pick, pack, and ship, and confirms back through the WMS integration, which relieves on-hand inventory and triggers the outbound ASN to the carrier. Lines that cannot be fully picked (insufficient on-hand at ship time) are short-shipped and backordered rather than blocking the rest of the order.",
+        "description": "Once a customer sales order is booked in Order Management, Inventory Management reserves the requested quantity against on-hand supply at the fulfilling distribution center. On pick release, a pick task is transmitted to the 3PL\u2019s WMS; the 3PL executes pick, pack, and ship, and confirms back through the WMS integration, which relieves on-hand inventory and triggers the outbound ASN to the carrier. Lines that cannot be fully picked (insufficient on-hand at ship time) are short-shipped and backordered rather than blocking the rest of the order.",
         "roles": [
           "Order Fulfillment Specialist (ORA_OM_ORDER_ENTRY_SPECIALIST_JOB)"
         ],
@@ -154,7 +154,7 @@
       {
         "id": "BP-004",
         "name": "Purchase Order Receipt & Putaway at 3PL",
-        "description": "Inbound purchase order shipments arrive directly at the 3PL-operated distribution centers. The 3PL receives against the PO (using the supplier’s ASN when available), performs quality inspection for items flagged as inspection-required, and putaway is confirmed back into Oracle Fusion via the WMS integration, increasing on-hand supply and matching the receipt to the PO for three-way match with the supplier invoice.",
+        "description": "Inbound purchase order shipments arrive directly at the 3PL-operated distribution centers. The 3PL receives against the PO (using the supplier\u2019s ASN when available), performs quality inspection for items flagged as inspection-required, and putaway is confirmed back into Oracle Fusion via the WMS integration, increasing on-hand supply and matching the receipt to the PO for three-way match with the supplier invoice.",
         "roles": [
           "Quality Inspector (ORA_INV_QUALITY_ENGINEER_JOB)",
           "Buyer / Purchasing Agent (ORA_PO_BUYER_JOB)"
@@ -206,7 +206,7 @@
       },
       {
         "id": "FR-002",
-        "description": "System shall allow count entry via RF scanner (barcode) or manual quantity entry, and shall flag any variance exceeding ±5% of on-hand quantity for supervisor review before posting.",
+        "description": "System shall allow count entry via RF scanner (barcode) or manual quantity entry, and shall flag any variance exceeding \u00b15% of on-hand quantity for supervisor review before posting.",
         "process_id": "BP-001",
         "acceptance_criteria": "A count entered at 6% variance is held in 'Pending Approval' status and cannot post until an Inventory Supervisor approves it; a count within tolerance posts automatically.",
         "validation_rules": [
@@ -214,7 +214,7 @@
         ],
         "business_rules": [
           "Count entry can be done via RF scanner (barcode) or manual quantity entry.",
-          "Variances exceeding ±5% of on-hand quantity require supervisor review.",
+          "Variances exceeding \u00b15% of on-hand quantity require supervisor review.",
           "Counts within tolerance post automatically.",
           "Counts exceeding tolerance are held in 'Pending Approval' status."
         ],
@@ -608,7 +608,7 @@
         },
         {
           "step_no": 7,
-          "action": "Click 'Organization' field → Enter 'V1 - Seattle Mfg' → displays 'V1 - Seattle Mfg'",
+          "action": "Click 'Organization' field \u2192 Enter 'V1 - Seattle Mfg' \u2192 displays 'V1 - Seattle Mfg'",
           "navigation_path": "Create Cycle Count page",
           "ui_element": "Organization text field",
           "test_data_value": "V1 - Seattle Mfg",
@@ -616,7 +616,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Cycle Count Name' field → Enter 'Monthly_A_Item_Count_001' → displays 'Monthly_A_Item_Count_001'",
+          "action": "Click 'Cycle Count Name' field \u2192 Enter 'Monthly_A_Item_Count_001' \u2192 displays 'Monthly_A_Item_Count_001'",
           "navigation_path": "Create Cycle Count page",
           "ui_element": "Cycle Count Name text field",
           "test_data_value": "Monthly_A_Item_Count_001",
@@ -624,7 +624,7 @@
         },
         {
           "step_no": 9,
-          "action": "Click 'Description' field → Enter 'Monthly cycle count for A-class items' → displays 'Monthly cycle count for A-class items'",
+          "action": "Click 'Description' field \u2192 Enter 'Monthly cycle count for A-class items' \u2192 displays 'Monthly cycle count for A-class items'",
           "navigation_path": "Create Cycle Count page",
           "ui_element": "Description text field",
           "test_data_value": "Monthly cycle count for A-class items",
@@ -632,7 +632,7 @@
         },
         {
           "step_no": 10,
-          "action": "Click 'Type' dropdown → Select 'Manual' → displays 'Manual'",
+          "action": "Click 'Type' dropdown \u2192 Select 'Manual' \u2192 displays 'Manual'",
           "navigation_path": "Create Cycle Count page",
           "ui_element": "Type dropdown",
           "test_data_value": "Manual",
@@ -736,7 +736,7 @@
         },
         {
           "step_no": 7,
-          "action": "Click 'Organization' field → Enter 'V1 - Seattle Mfg' → displays 'V1 - Seattle Mfg'",
+          "action": "Click 'Organization' field \u2192 Enter 'V1 - Seattle Mfg' \u2192 displays 'V1 - Seattle Mfg'",
           "navigation_path": "Create Cycle Count page",
           "ui_element": "Organization text field",
           "test_data_value": "V1 - Seattle Mfg",
@@ -744,7 +744,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Description' field → Enter 'Test missing name' → displays 'Test missing name'",
+          "action": "Click 'Description' field \u2192 Enter 'Test missing name' \u2192 displays 'Test missing name'",
           "navigation_path": "Create Cycle Count page",
           "ui_element": "Description text field",
           "test_data_value": "Test missing name",
@@ -752,7 +752,7 @@
         },
         {
           "step_no": 9,
-          "action": "Click 'Type' dropdown → Select 'Manual' → displays 'Manual'",
+          "action": "Click 'Type' dropdown \u2192 Select 'Manual' \u2192 displays 'Manual'",
           "navigation_path": "Create Cycle Count page",
           "ui_element": "Type dropdown",
           "test_data_value": "Manual",
@@ -857,7 +857,7 @@
         },
         {
           "step_no": 7,
-          "action": "Click 'Organization' field → Enter 'V1 - Seattle Mfg' → displays 'V1 - Seattle Mfg'",
+          "action": "Click 'Organization' field \u2192 Enter 'V1 - Seattle Mfg' \u2192 displays 'V1 - Seattle Mfg'",
           "navigation_path": "Create Cycle Count page",
           "ui_element": "Organization text field",
           "test_data_value": "V1 - Seattle Mfg",
@@ -865,7 +865,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Cycle Count Name' field → Enter 'New_Monthly_A_Item_Count_002' → displays 'New_Monthly_A_Item_Count_002'",
+          "action": "Click 'Cycle Count Name' field \u2192 Enter 'New_Monthly_A_Item_Count_002' \u2192 displays 'New_Monthly_A_Item_Count_002'",
           "navigation_path": "Create Cycle Count page",
           "ui_element": "Cycle Count Name text field",
           "test_data_value": "New_Monthly_A_Item_Count_002",
@@ -873,7 +873,7 @@
         },
         {
           "step_no": 9,
-          "action": "Click 'Description' field → Enter 'Attempt to create duplicate count' → displays 'Attempt to create duplicate count'",
+          "action": "Click 'Description' field \u2192 Enter 'Attempt to create duplicate count' \u2192 displays 'Attempt to create duplicate count'",
           "navigation_path": "Create Cycle Count page",
           "ui_element": "Description text field",
           "test_data_value": "Attempt to create duplicate count",
@@ -881,7 +881,7 @@
         },
         {
           "step_no": 10,
-          "action": "Click 'Type' dropdown → Select 'Manual' → displays 'Manual'",
+          "action": "Click 'Type' dropdown \u2192 Select 'Manual' \u2192 displays 'Manual'",
           "navigation_path": "Create Cycle Count page",
           "ui_element": "Type dropdown",
           "test_data_value": "Manual",
@@ -905,7 +905,7 @@
         },
         {
           "step_no": 13,
-          "action": "Click 'Item' field in new row → Enter 'AS54888' → displays 'AS54888'",
+          "action": "Click 'Item' field in new row \u2192 Enter 'AS54888' \u2192 displays 'AS54888'",
           "navigation_path": "Create Cycle Count page - Items tab",
           "ui_element": "Item text field",
           "test_data_value": "AS54888",
@@ -913,7 +913,7 @@
         },
         {
           "step_no": 14,
-          "action": "Click 'Subinventory' field in new row → Enter 'FGI' → displays 'FGI'",
+          "action": "Click 'Subinventory' field in new row \u2192 Enter 'FGI' \u2192 displays 'FGI'",
           "navigation_path": "Create Cycle Count page - Items tab",
           "ui_element": "Subinventory text field",
           "test_data_value": "FGI",
@@ -1016,7 +1016,7 @@
         },
         {
           "step_no": 7,
-          "action": "Click 'Organization' field → Enter 'V1 - Seattle Mfg' → displays 'V1 - Seattle Mfg'",
+          "action": "Click 'Organization' field \u2192 Enter 'V1 - Seattle Mfg' \u2192 displays 'V1 - Seattle Mfg'",
           "navigation_path": "Create Cycle Count page",
           "ui_element": "Organization text field",
           "test_data_value": "V1 - Seattle Mfg",
@@ -1024,7 +1024,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Cycle Count Name' field → Enter 'ThisIsAVeryLongCycleCountNameTest0123' → displays 'ThisIsAVeryLongCycleCountNameTest0123'",
+          "action": "Click 'Cycle Count Name' field \u2192 Enter 'ThisIsAVeryLongCycleCountNameTest0123' \u2192 displays 'ThisIsAVeryLongCycleCountNameTest0123'",
           "navigation_path": "Create Cycle Count page",
           "ui_element": "Cycle Count Name text field",
           "test_data_value": "ThisIsAVeryLongCycleCountNameTest0123",
@@ -1032,7 +1032,7 @@
         },
         {
           "step_no": 9,
-          "action": "Click 'Description' field → Enter 'Boundary test for max chars in name' → displays 'Boundary test for max chars in name'",
+          "action": "Click 'Description' field \u2192 Enter 'Boundary test for max chars in name' \u2192 displays 'Boundary test for max chars in name'",
           "navigation_path": "Create Cycle Count page",
           "ui_element": "Description text field",
           "test_data_value": "Boundary test for max chars in name",
@@ -1040,7 +1040,7 @@
         },
         {
           "step_no": 10,
-          "action": "Click 'Type' dropdown → Select 'Manual' → displays 'Manual'",
+          "action": "Click 'Type' dropdown \u2192 Select 'Manual' \u2192 displays 'Manual'",
           "navigation_path": "Create Cycle Count page",
           "ui_element": "Type dropdown",
           "test_data_value": "Manual",
@@ -2165,7 +2165,7 @@
       "module": "Inventory Management",
       "sub_module": "Inter-Organization Transfer Order",
       "summary": "Tests creating a transfer order with quantity exactly at the approval threshold (500 units) to verify it does NOT trigger approval.",
-      "tc_name": "Create Inter-Organization Transfer Order with Quantity Exactly at 500 Units Threshold — Verify No Approval Triggered",
+      "tc_name": "Create Inter-Organization Transfer Order with Quantity Exactly at 500 Units Threshold \u2014 Verify No Approval Triggered",
       "test_type": "Boundary",
       "priority": "P1",
       "preconditions": [
@@ -3451,7 +3451,7 @@
       "module": "Inventory Management",
       "sub_module": "Inter-Organization Transfer Order",
       "summary": "Validates that receiving a zero quantity for a transfer order line does not update the order status or received quantity.",
-      "tc_name": "Attempt Partial Receipt with Zero Quantity for Transfer Order Line — Verify No Change to Order Status",
+      "tc_name": "Attempt Partial Receipt with Zero Quantity for Transfer Order Line \u2014 Verify No Change to Order Status",
       "test_type": "Boundary",
       "priority": "P2",
       "preconditions": [
@@ -3659,7 +3659,7 @@
       "module": "Inventory Management",
       "sub_module": "Reservations",
       "summary": "Validates that reserving inventory fails when a mandatory field (e.g., quantity) is missing.",
-      "tc_name": "Prevent Manual Reservation Without Required Quantity Field — Verify Oracle Error Fires",
+      "tc_name": "Prevent Manual Reservation Without Required Quantity Field \u2014 Verify Oracle Error Fires",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -3692,7 +3692,7 @@
         },
         {
           "step_no": 3,
-          "action": "Click 'Inventory Management' in Navigator → Click 'Manage Reservations' → 'Manage Reservations' page loads",
+          "action": "Click 'Inventory Management' in Navigator \u2192 Click 'Manage Reservations' \u2192 'Manage Reservations' page loads",
           "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Manage Reservations",
           "ui_element": "Manage Reservations link",
           "test_data_value": null,
@@ -3700,7 +3700,7 @@
         },
         {
           "step_no": 4,
-          "action": "Click 'Create Reservation' button → 'Create Reservation' page loads",
+          "action": "Click 'Create Reservation' button \u2192 'Create Reservation' page loads",
           "navigation_path": "Manage Reservations",
           "ui_element": "Create Reservation button",
           "test_data_value": null,
@@ -3708,7 +3708,7 @@
         },
         {
           "step_no": 5,
-          "action": "Click 'Sales Order' field → Enter 'SO-INV-402' → Field displays 'SO-INV-402'",
+          "action": "Click 'Sales Order' field \u2192 Enter 'SO-INV-402' \u2192 Field displays 'SO-INV-402'",
           "navigation_path": "Create Reservation",
           "ui_element": "Sales Order field",
           "test_data_value": "SO-INV-402",
@@ -3716,7 +3716,7 @@
         },
         {
           "step_no": 6,
-          "action": "Click 'Item' field → Enter 'ITEM_DEF' → Field displays 'ITEM_DEF'",
+          "action": "Click 'Item' field \u2192 Enter 'ITEM_DEF' \u2192 Field displays 'ITEM_DEF'",
           "navigation_path": "Create Reservation",
           "ui_element": "Item field",
           "test_data_value": "ITEM_DEF",
@@ -3724,7 +3724,7 @@
         },
         {
           "step_no": 7,
-          "action": "Click 'Subinventory' field → Enter 'FGI' → Field displays 'FGI'",
+          "action": "Click 'Subinventory' field \u2192 Enter 'FGI' \u2192 Field displays 'FGI'",
           "navigation_path": "Create Reservation",
           "ui_element": "Subinventory field",
           "test_data_value": "FGI",
@@ -3763,7 +3763,7 @@
       "module": "Inventory Management",
       "sub_module": "Reservations",
       "summary": "Validates that over-reserving inventory beyond on-hand quantity is prevented.",
-      "tc_name": "Prevent Sales Order Reservation Exceeding On-Hand Quantity — Verify System Blocks",
+      "tc_name": "Prevent Sales Order Reservation Exceeding On-Hand Quantity \u2014 Verify System Blocks",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -3796,7 +3796,7 @@
         },
         {
           "step_no": 3,
-          "action": "Click 'Inventory Management' in Navigator → Click 'Manage Reservations' → 'Manage Reservations' page loads",
+          "action": "Click 'Inventory Management' in Navigator \u2192 Click 'Manage Reservations' \u2192 'Manage Reservations' page loads",
           "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Manage Reservations",
           "ui_element": "Manage Reservations link",
           "test_data_value": null,
@@ -3804,7 +3804,7 @@
         },
         {
           "step_no": 4,
-          "action": "Click 'Create Reservation' button → 'Create Reservation' page loads",
+          "action": "Click 'Create Reservation' button \u2192 'Create Reservation' page loads",
           "navigation_path": "Manage Reservations",
           "ui_element": "Create Reservation button",
           "test_data_value": null,
@@ -3812,7 +3812,7 @@
         },
         {
           "step_no": 5,
-          "action": "Click 'Sales Order' field → Enter 'SO-INV-403' → Field displays 'SO-INV-403'",
+          "action": "Click 'Sales Order' field \u2192 Enter 'SO-INV-403' \u2192 Field displays 'SO-INV-403'",
           "navigation_path": "Create Reservation",
           "ui_element": "Sales Order field",
           "test_data_value": "SO-INV-403",
@@ -3820,7 +3820,7 @@
         },
         {
           "step_no": 6,
-          "action": "Click 'Item' field → Enter 'ITEM_GHI' → Field displays 'ITEM_GHI'",
+          "action": "Click 'Item' field \u2192 Enter 'ITEM_GHI' \u2192 Field displays 'ITEM_GHI'",
           "navigation_path": "Create Reservation",
           "ui_element": "Item field",
           "test_data_value": "ITEM_GHI",
@@ -3828,7 +3828,7 @@
         },
         {
           "step_no": 7,
-          "action": "Click 'Subinventory' field → Enter 'FGI' → Field displays 'FGI'",
+          "action": "Click 'Subinventory' field \u2192 Enter 'FGI' \u2192 Field displays 'FGI'",
           "navigation_path": "Create Reservation",
           "ui_element": "Subinventory field",
           "test_data_value": "FGI",
@@ -3836,7 +3836,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Quantity' field → Enter '100' → Field displays '100'",
+          "action": "Click 'Quantity' field \u2192 Enter '100' \u2192 Field displays '100'",
           "navigation_path": "Create Reservation",
           "ui_element": "Quantity field",
           "test_data_value": "100",
@@ -3875,7 +3875,7 @@
       "module": "Inventory Management",
       "sub_module": "Reservations",
       "summary": "Validates system behavior when attempting to reserve a zero quantity against a sales order.",
-      "tc_name": "Attempt Sales Order Reservation with Zero Quantity — Verify System Blocks Submission",
+      "tc_name": "Attempt Sales Order Reservation with Zero Quantity \u2014 Verify System Blocks Submission",
       "test_type": "Boundary",
       "priority": "P2",
       "preconditions": [
@@ -3908,7 +3908,7 @@
         },
         {
           "step_no": 3,
-          "action": "Click 'Inventory Management' in Navigator → Click 'Manage Reservations' → 'Manage Reservations' page loads",
+          "action": "Click 'Inventory Management' in Navigator \u2192 Click 'Manage Reservations' \u2192 'Manage Reservations' page loads",
           "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Manage Reservations",
           "ui_element": "Manage Reservations link",
           "test_data_value": null,
@@ -3916,7 +3916,7 @@
         },
         {
           "step_no": 4,
-          "action": "Click 'Create Reservation' button → 'Create Reservation' page loads",
+          "action": "Click 'Create Reservation' button \u2192 'Create Reservation' page loads",
           "navigation_path": "Manage Reservations",
           "ui_element": "Create Reservation button",
           "test_data_value": null,
@@ -3924,7 +3924,7 @@
         },
         {
           "step_no": 5,
-          "action": "Click 'Sales Order' field → Enter 'SO-INV-404' → Field displays 'SO-INV-404'",
+          "action": "Click 'Sales Order' field \u2192 Enter 'SO-INV-404' \u2192 Field displays 'SO-INV-404'",
           "navigation_path": "Create Reservation",
           "ui_element": "Sales Order field",
           "test_data_value": "SO-INV-404",
@@ -3932,7 +3932,7 @@
         },
         {
           "step_no": 6,
-          "action": "Click 'Item' field → Enter 'ITEM_JKL' → Field displays 'ITEM_JKL'",
+          "action": "Click 'Item' field \u2192 Enter 'ITEM_JKL' \u2192 Field displays 'ITEM_JKL'",
           "navigation_path": "Create Reservation",
           "ui_element": "Item field",
           "test_data_value": "ITEM_JKL",
@@ -3940,7 +3940,7 @@
         },
         {
           "step_no": 7,
-          "action": "Click 'Subinventory' field → Enter 'FGI' → Field displays 'FGI'",
+          "action": "Click 'Subinventory' field \u2192 Enter 'FGI' \u2192 Field displays 'FGI'",
           "navigation_path": "Create Reservation",
           "ui_element": "Subinventory field",
           "test_data_value": "FGI",
@@ -3948,7 +3948,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Quantity' field → Enter '0' → Field displays '0'",
+          "action": "Click 'Quantity' field \u2192 Enter '0' \u2192 Field displays '0'",
           "navigation_path": "Create Reservation",
           "ui_element": "Quantity field",
           "test_data_value": "0",
@@ -3987,7 +3987,7 @@
       "module": "Inventory Management",
       "sub_module": "Reservations",
       "summary": "Verifies that a role without proper privileges cannot access or create inventory reservations.",
-      "tc_name": "Block Inventory Analyst From Creating Sales Order Reservation — Verify Access Denied",
+      "tc_name": "Block Inventory Analyst From Creating Sales Order Reservation \u2014 Verify Access Denied",
       "test_type": "Security",
       "priority": "P2",
       "preconditions": [
@@ -4025,7 +4025,7 @@
         },
         {
           "step_no": 4,
-          "action": "If 'Manage Reservations' is visible, click 'Manage Reservations' → 'Manage Reservations' page loads (expected: access denied)",
+          "action": "If 'Manage Reservations' is visible, click 'Manage Reservations' \u2192 'Manage Reservations' page loads (expected: access denied)",
           "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Manage Reservations",
           "ui_element": "Manage Reservations link",
           "test_data_value": null,
@@ -4097,7 +4097,7 @@
         },
         {
           "step_no": 3,
-          "action": "Click 'Inventory Management' in Navigator → Click 'Shipping' → Click 'Release Sales Orders' → 'Release Sales Orders' page loads",
+          "action": "Click 'Inventory Management' in Navigator \u2192 Click 'Shipping' \u2192 Click 'Release Sales Orders' \u2192 'Release Sales Orders' page loads",
           "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Shipping > Release Sales Orders",
           "ui_element": "Release Sales Orders link",
           "test_data_value": null,
@@ -4105,7 +4105,7 @@
         },
         {
           "step_no": 4,
-          "action": "Click 'Sales Order' field → Enter 'SO-INV-406' → Field displays 'SO-INV-406'",
+          "action": "Click 'Sales Order' field \u2192 Enter 'SO-INV-406' \u2192 Field displays 'SO-INV-406'",
           "navigation_path": "Release Sales Orders",
           "ui_element": "Sales Order field",
           "test_data_value": "SO-INV-406",
@@ -4113,7 +4113,7 @@
         },
         {
           "step_no": 5,
-          "action": "Click 'Ship From Organization' field → Select 'East DC' → Field displays 'East DC'",
+          "action": "Click 'Ship From Organization' field \u2192 Select 'East DC' \u2192 Field displays 'East DC'",
           "navigation_path": "Release Sales Orders",
           "ui_element": "Ship From Organization field",
           "test_data_value": "East DC",
@@ -4121,7 +4121,7 @@
         },
         {
           "step_no": 6,
-          "action": "Click 'Submit' button → 'Release Sales Orders' confirmation message displayed",
+          "action": "Click 'Submit' button \u2192 'Release Sales Orders' confirmation message displayed",
           "navigation_path": "Release Sales Orders",
           "ui_element": "Submit button",
           "test_data_value": null,
@@ -4137,7 +4137,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Item' field → Enter 'ITEM_PQR' → Field displays 'ITEM_PQR'",
+          "action": "Click 'Item' field \u2192 Enter 'ITEM_PQR' \u2192 Field displays 'ITEM_PQR'",
           "navigation_path": "Manage On-Hand Quantity",
           "ui_element": "Item field",
           "test_data_value": "ITEM_PQR",
@@ -4145,7 +4145,7 @@
         },
         {
           "step_no": 9,
-          "action": "Click 'Search' button → Search results display on-hand details",
+          "action": "Click 'Search' button \u2192 Search results display on-hand details",
           "navigation_path": "Manage On-Hand Quantity",
           "ui_element": "Search button",
           "test_data_value": null,
@@ -4176,7 +4176,7 @@
       "module": "Inventory Management",
       "sub_module": "Pick Release",
       "summary": "Verifies that pick release fails if a mandatory field, like 'Ship From Organization', is missing.",
-      "tc_name": "Prevent Pick Release Without Mandatory Ship From Organization Field — Verify Oracle Error",
+      "tc_name": "Prevent Pick Release Without Mandatory Ship From Organization Field \u2014 Verify Oracle Error",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -4206,7 +4206,7 @@
         },
         {
           "step_no": 3,
-          "action": "Click 'Inventory Management' in Navigator → Click 'Shipping' → Click 'Release Sales Orders' → 'Release Sales Orders' page loads",
+          "action": "Click 'Inventory Management' in Navigator \u2192 Click 'Shipping' \u2192 Click 'Release Sales Orders' \u2192 'Release Sales Orders' page loads",
           "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Shipping > Release Sales Orders",
           "ui_element": "Release Sales Orders link",
           "test_data_value": null,
@@ -4214,7 +4214,7 @@
         },
         {
           "step_no": 4,
-          "action": "Click 'Sales Order' field → Enter 'SO-INV-407' → Field displays 'SO-INV-407'",
+          "action": "Click 'Sales Order' field \u2192 Enter 'SO-INV-407' \u2192 Field displays 'SO-INV-407'",
           "navigation_path": "Release Sales Orders",
           "ui_element": "Sales Order field",
           "test_data_value": "SO-INV-407",
@@ -4261,7 +4261,7 @@
       "module": "Inventory Management",
       "sub_module": "Pick Release",
       "summary": "Verifies that pick release cannot be performed for an unreserved sales order line.",
-      "tc_name": "Block Pick Release for Unreserved Sales Order Line — Verify System Rejection",
+      "tc_name": "Block Pick Release for Unreserved Sales Order Line \u2014 Verify System Rejection",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -4293,7 +4293,7 @@
         },
         {
           "step_no": 3,
-          "action": "Click 'Inventory Management' in Navigator → Click 'Shipping' → Click 'Release Sales Orders' → 'Release Sales Orders' page loads",
+          "action": "Click 'Inventory Management' in Navigator \u2192 Click 'Shipping' \u2192 Click 'Release Sales Orders' \u2192 'Release Sales Orders' page loads",
           "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Shipping > Release Sales Orders",
           "ui_element": "Release Sales Orders link",
           "test_data_value": null,
@@ -4301,7 +4301,7 @@
         },
         {
           "step_no": 4,
-          "action": "Click 'Sales Order' field → Enter 'SO-INV-408' → Field displays 'SO-INV-408'",
+          "action": "Click 'Sales Order' field \u2192 Enter 'SO-INV-408' \u2192 Field displays 'SO-INV-408'",
           "navigation_path": "Release Sales Orders",
           "ui_element": "Sales Order field",
           "test_data_value": "SO-INV-408",
@@ -4309,7 +4309,7 @@
         },
         {
           "step_no": 5,
-          "action": "Click 'Ship From Organization' field → Select 'East DC' → Field displays 'East DC'",
+          "action": "Click 'Ship From Organization' field \u2192 Select 'East DC' \u2192 Field displays 'East DC'",
           "navigation_path": "Release Sales Orders",
           "ui_element": "Ship From Organization field",
           "test_data_value": "East DC",
@@ -4348,7 +4348,7 @@
       "module": "Inventory Management",
       "sub_module": "Pick Release",
       "summary": "Verifies that pick release handles sales orders with zero quantity lines (no pick tasks generated for zero).",
-      "tc_name": "Perform Pick Release with Sales Order Line Having Zero Quantity — No Pick Task Sent",
+      "tc_name": "Perform Pick Release with Sales Order Line Having Zero Quantity \u2014 No Pick Task Sent",
       "test_type": "Boundary",
       "priority": "P2",
       "preconditions": [
@@ -4383,7 +4383,7 @@
         },
         {
           "step_no": 3,
-          "action": "Click 'Inventory Management' in Navigator → Click 'Shipping' → Click 'Release Sales Orders' → 'Release Sales Orders' page loads",
+          "action": "Click 'Inventory Management' in Navigator \u2192 Click 'Shipping' \u2192 Click 'Release Sales Orders' \u2192 'Release Sales Orders' page loads",
           "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Shipping > Release Sales Orders",
           "ui_element": "Release Sales Orders link",
           "test_data_value": null,
@@ -4391,7 +4391,7 @@
         },
         {
           "step_no": 4,
-          "action": "Click 'Sales Order' field → Enter 'SO-INV-409' → Field displays 'SO-INV-409'",
+          "action": "Click 'Sales Order' field \u2192 Enter 'SO-INV-409' \u2192 Field displays 'SO-INV-409'",
           "navigation_path": "Release Sales Orders",
           "ui_element": "Sales Order field",
           "test_data_value": "SO-INV-409",
@@ -4399,7 +4399,7 @@
         },
         {
           "step_no": 5,
-          "action": "Click 'Ship From Organization' field → Select 'Central DC' → Field displays 'Central DC'",
+          "action": "Click 'Ship From Organization' field \u2192 Select 'Central DC' \u2192 Field displays 'Central DC'",
           "navigation_path": "Release Sales Orders",
           "ui_element": "Ship From Organization field",
           "test_data_value": "Central DC",
@@ -4407,7 +4407,7 @@
         },
         {
           "step_no": 6,
-          "action": "Click 'Submit' button → 'Release Sales Orders' confirmation message displayed",
+          "action": "Click 'Submit' button \u2192 'Release Sales Orders' confirmation message displayed",
           "navigation_path": "Release Sales Orders",
           "ui_element": "Submit button",
           "test_data_value": null,
@@ -4446,7 +4446,7 @@
       "module": "Inventory Management",
       "sub_module": "Pick Release",
       "summary": "Verifies that a role without proper privileges cannot perform pick release.",
-      "tc_name": "Block Shipping Clerk From Performing Pick Release — Verify Feature Inaccessible",
+      "tc_name": "Block Shipping Clerk From Performing Pick Release \u2014 Verify Feature Inaccessible",
       "test_type": "Security",
       "priority": "P2",
       "preconditions": [
@@ -4476,7 +4476,7 @@
         },
         {
           "step_no": 3,
-          "action": "Click 'Inventory Management' in Navigator → Click 'Shipping' → Attempt to click 'Release Sales Orders'",
+          "action": "Click 'Inventory Management' in Navigator \u2192 Click 'Shipping' \u2192 Attempt to click 'Release Sales Orders'",
           "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Shipping",
           "ui_element": "Release Sales Orders link",
           "test_data_value": null,
@@ -4550,7 +4550,7 @@
         },
         {
           "step_no": 3,
-          "action": "Click 'Inventory Management' in Navigator → Click 'Shipping' → Click 'Manage Shipments' → 'Manage Shipments' page loads",
+          "action": "Click 'Inventory Management' in Navigator \u2192 Click 'Shipping' \u2192 Click 'Manage Shipments' \u2192 'Manage Shipments' page loads",
           "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Shipping > Manage Shipments",
           "ui_element": "Manage Shipments link",
           "test_data_value": null,
@@ -4558,7 +4558,7 @@
         },
         {
           "step_no": 4,
-          "action": "Click 'Sales Order' field → Enter 'SO-INV-411' → Field displays 'SO-INV-411'",
+          "action": "Click 'Sales Order' field \u2192 Enter 'SO-INV-411' \u2192 Field displays 'SO-INV-411'",
           "navigation_path": "Manage Shipments",
           "ui_element": "Sales Order field",
           "test_data_value": "SO-INV-411",
@@ -4566,7 +4566,7 @@
         },
         {
           "step_no": 5,
-          "action": "Click 'Search' button → Search results display shipment for SO-INV-411",
+          "action": "Click 'Search' button \u2192 Search results display shipment for SO-INV-411",
           "navigation_path": "Manage Shipments",
           "ui_element": "Search button",
           "test_data_value": null,
@@ -4582,7 +4582,7 @@
         },
         {
           "step_no": 7,
-          "action": "Refresh 'Manage Shipments' page for SO-INV-411 → Review shipment status",
+          "action": "Refresh 'Manage Shipments' page for SO-INV-411 \u2192 Review shipment status",
           "navigation_path": "Manage Shipments",
           "ui_element": "Refresh button",
           "test_data_value": null,
@@ -4590,7 +4590,7 @@
         },
         {
           "step_no": 8,
-          "action": "Navigate to Navigator > Supply Chain Execution > Inventory Management > Manage On-Hand Quantity → Search for 'ITEM_XYZ'",
+          "action": "Navigate to Navigator > Supply Chain Execution > Inventory Management > Manage On-Hand Quantity \u2192 Search for 'ITEM_XYZ'",
           "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Manage On-Hand Quantity",
           "ui_element": "Item field",
           "test_data_value": "ITEM_XYZ",
@@ -4621,7 +4621,7 @@
       "module": "Inventory Management",
       "sub_module": "Ship Confirmation / Backorder",
       "summary": "Verifies that 3PL ship confirmation fails if the essential 'Shipped Quantity' is missing.",
-      "tc_name": "Prevent 3PL Ship Confirmation Without Mandatory Shipped Quantity Field — Verify System Rejects",
+      "tc_name": "Prevent 3PL Ship Confirmation Without Mandatory Shipped Quantity Field \u2014 Verify System Rejects",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -4662,7 +4662,7 @@
         },
         {
           "step_no": 4,
-          "action": "Navigate to Navigator > Supply Chain Execution > Inventory Management > Manage Shipments → Search for 'SO-INV-412'",
+          "action": "Navigate to Navigator > Supply Chain Execution > Inventory Management > Manage Shipments \u2192 Search for 'SO-INV-412'",
           "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Shipping > Manage Shipments",
           "ui_element": "Sales Order field",
           "test_data_value": "SO-INV-412",
@@ -4693,7 +4693,7 @@
       "module": "Inventory Management",
       "sub_module": "Ship Confirmation / Backorder",
       "summary": "Validates that a 3PL ship confirmation for a quantity greater than originally reserved/ordered is rejected.",
-      "tc_name": "Reject 3PL Ship Confirmation for Quantity Exceeding Original Order — Verify Integration Error",
+      "tc_name": "Reject 3PL Ship Confirmation for Quantity Exceeding Original Order \u2014 Verify Integration Error",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -4734,7 +4734,7 @@
         },
         {
           "step_no": 4,
-          "action": "Navigate to Navigator > Supply Chain Execution > Inventory Management > Manage Shipments → Search for 'SO-INV-413'",
+          "action": "Navigate to Navigator > Supply Chain Execution > Inventory Management > Manage Shipments \u2192 Search for 'SO-INV-413'",
           "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Shipping > Manage Shipments",
           "ui_element": "Sales Order field",
           "test_data_value": "SO-INV-413",
@@ -4765,7 +4765,7 @@
       "module": "Inventory Management",
       "sub_module": "Ship Confirmation / Backorder",
       "summary": "Verifies that a zero-shipped quantity results in the entire reserved quantity being backordered.",
-      "tc_name": "Process 3PL Ship Confirmation with Zero Shipped Quantity — Verify Full Backorder Created",
+      "tc_name": "Process 3PL Ship Confirmation with Zero Shipped Quantity \u2014 Verify Full Backorder Created",
       "test_type": "Boundary",
       "priority": "P2",
       "preconditions": [
@@ -4808,7 +4808,7 @@
         },
         {
           "step_no": 4,
-          "action": "Navigate to Navigator > Supply Chain Execution > Inventory Management > Manage Shipments → Search for 'SO-INV-414'",
+          "action": "Navigate to Navigator > Supply Chain Execution > Inventory Management > Manage Shipments \u2192 Search for 'SO-INV-414'",
           "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Shipping > Manage Shipments",
           "ui_element": "Sales Order field",
           "test_data_value": "SO-INV-414",
@@ -4816,7 +4816,7 @@
         },
         {
           "step_no": 5,
-          "action": "Navigate to Navigator > Supply Chain Execution > Inventory Management > Manage On-Hand Quantity → Search for 'ITEM_IJK'",
+          "action": "Navigate to Navigator > Supply Chain Execution > Inventory Management > Manage On-Hand Quantity \u2192 Search for 'ITEM_IJK'",
           "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Manage On-Hand Quantity",
           "ui_element": "Item field",
           "test_data_value": "ITEM_IJK",
@@ -4847,7 +4847,7 @@
       "module": "Inventory Management",
       "sub_module": "Ship Confirmation / Backorder",
       "summary": "Verifies that a role without proper privileges cannot manually process ship confirmations.",
-      "tc_name": "Block Inventory Analyst From Manually Confirming Shipments — Verify Access Restricted",
+      "tc_name": "Block Inventory Analyst From Manually Confirming Shipments \u2014 Verify Access Restricted",
       "test_type": "Security",
       "priority": "P2",
       "preconditions": [
@@ -4878,7 +4878,7 @@
         },
         {
           "step_no": 3,
-          "action": "Click 'Inventory Management' in Navigator → Click 'Shipping' → Attempt to click 'Manage Shipments'",
+          "action": "Click 'Inventory Management' in Navigator \u2192 Click 'Shipping' \u2192 Attempt to click 'Manage Shipments'",
           "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Shipping",
           "ui_element": "Manage Shipments link",
           "test_data_value": null,
@@ -6792,7 +6792,7 @@
         },
         {
           "step_no": 11,
-          "action": "Click 'Destination Type' dropdown → Select 'Inventory'",
+          "action": "Click 'Destination Type' dropdown \u2192 Select 'Inventory'",
           "navigation_path": null,
           "ui_element": "Destination Type dropdown",
           "test_data_value": "Inventory",

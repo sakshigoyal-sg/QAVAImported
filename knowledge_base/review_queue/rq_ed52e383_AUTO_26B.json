@@ -1,0 +1,145 @@
+{
+  "kb_id": "ed52e383-7e1b-43bc-a50d-0ad9a4704ad3",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-22T03:04:20.264184+00:00",
+  "source": "pending_review",
+  "oracle_version": "26B",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-10-20T03:04:20.264190+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "AUTO",
+    "oracle_release": "26B",
+    "doc_type": "TDD",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "source_filename": "99dbb36f-4f25-4f5f-9a04-543b49700ad6_SE Inventory Management Foundation Design V3.2.pdf",
+    "process_name": "",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "26b",
+    "auto",
+    "tdd"
+  ],
+  "summary": {
+    "scenarios_count": 1,
+    "test_cases_count": 1,
+    "requirements_count": 0,
+    "elapsed_seconds": 226.7,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "",
+    "module": "AUTO",
+    "business_processes": [],
+    "functional_requirements": []
+  },
+  "test_cases": [
+    {
+      "s_no": 1,
+      "tc_id": "TC-001",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Functional",
+      "module": "Inventory Management",
+      "sub_module": "Receiving",
+      "business_context_type": "",
+      "business_context_value": "",
+      "summary": "Validate basic login, navigation, and receipt creation flow",
+      "tc_name": "Validate login and receipt creation for Inventory Manager role on Fusion Cloud",
+      "test_type": "Positive",
+      "priority": "P3",
+      "preconditions": [
+        "Inventory Manager role assigned",
+        "No prerequisite data required",
+        "Standard Fusion Cloud configuration enabled"
+      ],
+      "test_data": {
+        "Placeholder Field": "TestValue"
+      },
+      "synthetic_test_data": true,
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter username and password then Click Sign In",
+          "navigation_path": "Login Page",
+          "ui_element": "Username field",
+          "test_data_value": "inventory.manager@company.com",
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click",
+          "navigation_path": "Navigator icon",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click",
+          "navigation_path": "Navigator > Inventory Management",
+          "ui_element": "Inventory Management",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click",
+          "navigation_path": "Inventory Management > Receiving",
+          "ui_element": "Create Receiving",
+          "test_data_value": null,
+          "expected_result": "Create Receiving form opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter",
+          "navigation_path": "Create Receiving form",
+          "ui_element": "Placeholder Field",
+          "test_data_value": "TestValue",
+          "expected_result": "Field displays 'TestValue'"
+        },
+        {
+          "step_no": 6,
+          "action": "Click",
+          "navigation_path": "Create Receiving form",
+          "ui_element": "Save and Close",
+          "test_data_value": null,
+          "expected_result": "Receipt created with ID 000001"
+        }
+      ],
+      "expected_final_outcome": "Receipt record created successfully",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "None",
+      "automation_feasibility": "High",
+      "automation_notes": "Straightforward UI steps with deterministic data",
+      "oracle_notes": "No known issues for this flow in Release 26B",
+      "created_date": "2026-07-22",
+      "l2_process": "",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "NO_KB_MATCH",
+      "implementation_applicability": "UNKNOWN_REQUIRES_REVIEW",
+      "oracle_fusion_validity": "UNKNOWN",
+      "applicability_rule": "No matching requirement_id to classify against.",
+      "traceability_type": "DIRECT",
+      "execution_system": "",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager"
+      ]
+    }
+  ],
+  "review_status": "pending",
+  "duplicates_skipped": 0
+}

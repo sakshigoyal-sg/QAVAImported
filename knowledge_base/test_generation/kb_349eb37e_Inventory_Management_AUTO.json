@@ -7,7 +7,7 @@
   "confidence": 0.9,
   "verified_by_human": true,
   "expires_at": "2026-10-11T14:29:14.542774+00:00",
-  "usage_count": 4,
+  "usage_count": 14,
   "meta": {
     "module": "Inventory Management",
     "oracle_release": "AUTO",
@@ -538,7 +538,7 @@
       "module": "Inventory Management",
       "sub_module": "Shipping",
       "summary": "Verify search for pick slips with an invalid combination of criteria yields no results or an error.",
-      "tc_name": "Search Pick Slips with Conflicting Status and Date Range — Verify No Records Found",
+      "tc_name": "Search Pick Slips with Conflicting Status and Date Range \u2014 Verify No Records Found",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -765,7 +765,7 @@
       "module": "Inventory Management",
       "sub_module": "Shipping",
       "summary": "Verify that a user with 'Receiving Clerk' role cannot access 'Manage Pick Slips'.",
-      "tc_name": "Prevent Receiving Clerk from Accessing Manage Pick Slips Task — Verify Access Denied",
+      "tc_name": "Prevent Receiving Clerk from Accessing Manage Pick Slips Task \u2014 Verify Access Denied",
       "test_type": "Security",
       "priority": "P2",
       "preconditions": [
@@ -982,7 +982,7 @@
       "module": "Inventory Management",
       "sub_module": "Cycle Count",
       "summary": "Verify error when attempting to generate cycle count schedule with a mandatory field (e.g., 'Cycle Count Name') left blank.",
-      "tc_name": "Prevent Cycle Count Schedule Generation When Cycle Count Name Is Blank — Verify Validation Error",
+      "tc_name": "Prevent Cycle Count Schedule Generation When Cycle Count Name Is Blank \u2014 Verify Validation Error",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -1098,7 +1098,7 @@
       "module": "Inventory Management",
       "sub_module": "Cycle Count",
       "summary": "Verify the system prevents auto-generating a cycle count schedule if the specified cycle count is inactive.",
-      "tc_name": "Prevent Generating Cycle Count Schedule for Inactive Cycle Count Definition — Verify System Blocks Submission",
+      "tc_name": "Prevent Generating Cycle Count Schedule for Inactive Cycle Count Definition \u2014 Verify System Blocks Submission",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -1232,7 +1232,7 @@
       "module": "Inventory Management",
       "sub_module": "Cycle Count",
       "summary": "Verify the system handles generation of cycle count schedules when the scheduled date is a past date.",
-      "tc_name": "Attempt Generating Cycle Count Schedule with Past Scheduled Date — Verify System Rejects Submission",
+      "tc_name": "Attempt Generating Cycle Count Schedule with Past Scheduled Date \u2014 Verify System Rejects Submission",
       "test_type": "Boundary",
       "priority": "P2",
       "preconditions": [
@@ -1375,7 +1375,7 @@
       "module": "Inventory Management",
       "sub_module": "Cycle Count",
       "summary": "Verify that a user with 'Shipping Clerk' role cannot generate cycle count schedules.",
-      "tc_name": "Prevent Shipping Clerk from Generating Cycle Count Schedules — Verify Access Denied",
+      "tc_name": "Prevent Shipping Clerk from Generating Cycle Count Schedules \u2014 Verify Access Denied",
       "test_type": "Security",
       "priority": "P2",
       "preconditions": [
@@ -1581,7 +1581,7 @@
       "module": "Inventory Management",
       "sub_module": "Cycle Count",
       "summary": "Verify error when attempting to generate a cycle count schedule with a blank 'Organization' field.",
-      "tc_name": "Prevent Cycle Count Schedule Generation When Organization Field Is Blank — Verify Validation Error",
+      "tc_name": "Prevent Cycle Count Schedule Generation When Organization Field Is Blank \u2014 Verify Validation Error",
       "test_type": "Negative",
       "priority": "P1",
       "preconditions": [
@@ -1699,7 +1699,7 @@
       "module": "Inventory Management",
       "sub_module": "Cycle Count",
       "summary": "Verify the system prevents creating a duplicate cycle count definition with the same name and organization.",
-      "tc_name": "Prevent Creating Duplicate Cycle Count Definition With Same Name and Organization — Verify System Blocks Creation",
+      "tc_name": "Prevent Creating Duplicate Cycle Count Definition With Same Name and Organization \u2014 Verify System Blocks Creation",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -1817,7 +1817,7 @@
       "module": "Inventory Management",
       "sub_module": "Cycle Count",
       "summary": "Verify the system handles max character length for Cycle Count Name during creation.",
-      "tc_name": "Create Cycle Count Definition Using Max Character Length for Cycle Count Name — Verify Success",
+      "tc_name": "Create Cycle Count Definition Using Max Character Length for Cycle Count Name \u2014 Verify Success",
       "test_type": "Boundary",
       "priority": "P2",
       "preconditions": [
@@ -1936,7 +1936,7 @@
       "module": "Inventory Management",
       "sub_module": "Cycle Count",
       "summary": "Verify that a user with 'Inventory Analyst' role cannot create a new cycle count schedule.",
-      "tc_name": "Prevent Inventory Analyst from Creating Cycle Count Schedules — Verify Access Denied",
+      "tc_name": "Prevent Inventory Analyst from Creating Cycle Count Schedules \u2014 Verify Access Denied",
       "test_type": "Security",
       "priority": "P2",
       "preconditions": [
