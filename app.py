@@ -428,21 +428,31 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
         except Exception as _kbe_ex:
             logger.warning(f"[Job {job_id[:8]}] KB examples retrieval skipped: {_kbe_ex}")
 
-        # ── KB-FIRST: Load pre-generated steps for detected module ────────
-        # These are a static, generic per-module starter library — not derived
-        # from this document — so every entry is relevance-filtered against
-        # the document's own business processes/requirements before inclusion,
-        # and honestly tagged OPTIONAL_STANDARD/OPTIONAL_STANDARD_FUSION rather
-        # than left looking indistinguishable from FDD-grounded cases. Without
-        # this, the entire per-module file (100+ generic entries, fabricated
-        # placeholder data) gets wholesale-dumped regardless of whether this
-        # customer's document even discusses that functionality.
+        # ── KB-FIRST: static starter-library fallback for THIN documents only ──
+        # Production Readiness plan, Step 3: the static per-module library
+        # (knowledge_base/test_steps/{module}.json) is now indexed into
+        # kb_tc_index (scripts/index_starter_library.py) and discoverable
+        # through the same embedding-based, context-aware match engine every
+        # real KB entry goes through (core/knowledge_base.py::
+        # find_matches_for_requirements, called per-FR inside
+        # generate_test_cases() below) — REUSE_AS_IS/ADAPT_TO_IMPLEMENTATION/
+        # OPTIONAL_STANDARD_FUSION/NO_KB_MATCH decided per FR, not a blanket
+        # per-module dump. That makes this wholesale block redundant for any
+        # document with real extracted FRs to match against.
+        #
+        # The one case that engine can't help with is a document so thin it
+        # extracts too few FRs to match against at all — nothing to look up.
+        # This block now only fires then, as day-one/cold-start coverage,
+        # still relevance-filtered and honestly tagged as before.
         import json as _json
         import re as _re
         from pathlib import Path as _Path
         _steps_dir = _Path(__file__).parent / "knowledge_base" / "test_steps"
         from core.knowledge_base import resolve_test_steps_file
-        _steps_file = resolve_test_steps_file(detected_module, _steps_dir)
+        _fr_count = len(requirements.get("functional_requirements", []) or [])
+        _steps_file = resolve_test_steps_file(detected_module, _steps_dir) if _fr_count < 3 else None
+        if _fr_count >= 3:
+            logger.info(f"[Job {job_id[:8]}] KB-first bulk load skipped — {_fr_count} FRs extracted, relying on the FR-based match engine instead")
 
         _STOPWORDS = {
             "with", "from", "that", "this", "into", "when", "have", "will",
