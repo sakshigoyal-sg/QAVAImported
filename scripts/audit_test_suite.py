@@ -28,9 +28,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from dotenv import load_dotenv  # noqa: E402
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
-# Placeholder/seed data observed in the audited KB-reused cases — never appears
-# in the real SolarEdge FDD (which uses Sella1/Modiin/Reno orgs and
-# RCV/QRT/RMA/FG/REF/STG/WIP/R&D/SPP/ACT/INA subinventory codes).
+# Legacy fallback only — placeholder/seed data observed in one specific past
+# audit (never appears in the real SolarEdge FDD, which uses Sella1/Modiin/
+# Reno orgs and RCV/QRT/RMA/FG/REF/STG/WIP/R&D/SPP/ACT/INA subinventory codes).
+# Kept only to still catch it in output JSON files generated before the
+# closure-phase fix (2026-07-22) started persisting quality_gate_reasons —
+# any job run after that fix carries its own leak findings on the test case
+# itself (see validation.applicability_quality_gate._check_kb_data_leak,
+# wired into core.test_generator._apply_applicability_tags), which is what
+# _has_fabricated_data checks first, below.
 _FABRICATED_DATA_PATTERNS = ["V1 - Seattle Mfg", "AS54888", "FGI"]
 
 _APPLICABILITY_BUCKETS = [
@@ -46,6 +52,8 @@ def _blob(tc: Dict[str, Any]) -> str:
 
 
 def _has_fabricated_data(tc: Dict[str, Any]) -> bool:
+    if any("KB-example data leak" in r for r in tc.get("quality_gate_reasons", []) or []):
+        return True
     blob = _blob(tc.get("test_data", ""))
     return any(pat in blob for pat in _FABRICATED_DATA_PATTERNS)
 

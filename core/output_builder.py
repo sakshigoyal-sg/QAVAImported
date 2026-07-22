@@ -60,6 +60,30 @@ def _recompute_stats(stats: dict, all_test_cases: list) -> dict:
     return stats
 
 
+def _coverage_pct_label(items: list, core_tcs: list, is_integration: bool = False) -> str:
+    """Closure phase, 2026-07-22 — cheap, deterministic coverage KPI computed
+    from data already extracted (business_rules/validation_rules,
+    integrations[]), not a new extraction/classification pass. For business
+    rules: % of rule-bearing FRs with at least one generated core case. For
+    integrations: % of named integrations referenced by at least one core
+    case's execution_system or tc_name (best-effort text match — integrations
+    aren't FR-id-linked in the schema, so exact linkage isn't available)."""
+    if not items:
+        return "N/A (no business rules extracted)" if not is_integration else "N/A (no integrations extracted)"
+    if is_integration:
+        covered = 0
+        for integ in items:
+            name = str(integ.get("system", "") if isinstance(integ, dict) else integ).strip().lower()
+            if name and any(name in str(tc.get("execution_system", "")).lower()
+                             or name in str(tc.get("tc_name", "")).lower() for tc in core_tcs):
+                covered += 1
+    else:
+        covered_ids = {tc.get("requirement_id", "") for tc in core_tcs if tc.get("requirement_id")}
+        covered = sum(1 for fr in items if fr.get("id", "") in covered_ids)
+    pct = round(100 * covered / len(items))
+    return f"{pct}% ({covered}/{len(items)})"
+
+
 # ─── Excel Builder ────────────────────────────────────────────────────────────
 
 def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, output_dir: str) -> str:
@@ -207,6 +231,14 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
             + (f" + {len(optional_tcs)} optional standard Oracle Fusion coverage "
                f"(Optional Standard Coverage sheet)" if optional_tcs else "")
         )),
+        ("Business Rule Coverage", _coverage_pct_label(
+            [fr for fr in requirements.get("functional_requirements", []) or []
+             if isinstance(fr, dict) and (fr.get("business_rules") or fr.get("validation_rules"))],
+            core_tcs,
+        )),
+        ("Integration Coverage", _coverage_pct_label(
+            requirements.get("integrations", []) or [], core_tcs, is_integration=True,
+        )),
         ("Summary", requirements.get("summary", "")[:300]),
     ]
 
@@ -280,7 +312,7 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
         "Client-Specific", "3PL Applicable", "Coverage Status",
         "Business Context Type", "Business Context Value", "Implementation Applicability",
         "Oracle Fusion Validity", "Traceability Type", "Execution System",
-        "KB Reuse Mode", "Synthetic Test Data",
+        "KB Reuse Mode", "Synthetic Test Data", "Test Data Source", "Quality Gate Verdict",
     ]
     tc_widths = {
         1: 14, 2: 13, 3: 16, 4: 12, 5: 35, 6: 16, 7: 25, 8: 22, 9: 10, 10: 35,
@@ -288,7 +320,7 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
         17: 25, 18: 12, 19: 18, 20: 16, 21: 25,
         22: 16, 23: 15, 24: 16,
         25: 22, 26: 24, 27: 22, 28: 18, 29: 16, 30: 22,
-        31: 18, 32: 16,
+        31: 18, 32: 16, 33: 18, 34: 20,
     }
 
     def _write_test_cases_sheet(ws, tcs: list) -> None:
@@ -348,6 +380,8 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
                     tc.get("execution_system", "") if step_idx == 0 else "",
                     tc.get("kb_reuse_mode", "") if step_idx == 0 else "",
                     ("YES" if tc.get("synthetic_test_data") else "NO") if step_idx == 0 else "",
+                    tc.get("test_data_source", "") if step_idx == 0 else "",
+                    tc.get("quality_gate_verdict", "") if step_idx == 0 else "",
                 ]
                 for col_idx, val in enumerate(row_data, 1):
                     cell = ws.cell(row=current_row, column=col_idx, value=val)

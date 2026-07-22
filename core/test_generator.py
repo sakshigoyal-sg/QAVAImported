@@ -6,6 +6,7 @@ Supports Anthropic, OpenAI, Oracle GenAI (OCI), and other LLM providers dynamica
 import json
 import os
 import random
+import re
 import time
 import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -1208,6 +1209,7 @@ TEST_CASES_SCHEMA = """{
       ],
       "test_data": {"<Oracle field label>": "<specific realistic value>"},
       "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT|KB_ADAPTED|SYNTHETIC",
       "steps": [
         {
           "step_no": 1,
@@ -1361,8 +1363,35 @@ def _classify_applicability(requirements: dict, detected_module: str) -> dict:
     return applicability_map
 
 
+def _redact_kb_leak(tc: dict, leaked_tokens: list) -> None:
+    """Closure phase, 2026-07-22 — deterministic enforcement for a confirmed
+    live bug: the LLM can tag a case ADAPT_TO_IMPLEMENTATION while still
+    copying the KB reference example's own placeholder values verbatim (see
+    validation.applicability_quality_gate._check_kb_data_leak). Rather than
+    silently publish an unverified value as if it were customer data, mark it
+    inline where a reviewer will actually see it — cheap regex substitution,
+    no extra LLM call, matches the user's own design call (prioritize
+    document data; when only a KB/library example is available, label it
+    "Ex." inline rather than relying solely on a metadata flag)."""
+    def _mark(text: str) -> str:
+        for tok in leaked_tokens:
+            text = re.sub(rf'(?<!Ex\. ){re.escape(tok)}', f"Ex. {tok}", text)
+        return text
+
+    td = tc.get("test_data")
+    if isinstance(td, dict):
+        tc["test_data"] = {k: (_mark(v) if isinstance(v, str) else v) for k, v in td.items()}
+    for step in tc.get("steps") or []:
+        if isinstance(step, dict):
+            for key in ("action", "expected_result", "test_data_value"):
+                if isinstance(step.get(key), str):
+                    step[key] = _mark(step[key])
+    tc["synthetic_test_data"] = True
+    tc["test_data_source"] = "KB_ADAPTED"
+
+
 def _apply_applicability_tags(tc: dict, applicability_map: dict, detected_module: str,
-                               kb_reuse_mode_map: dict = None) -> None:
+                               kb_reuse_mode_map: dict = None, kb_match_map: dict = None) -> None:
     """
     Force-set (not setdefault) the Phase-1 classification fields on a generated
     test case from the precomputed `applicability_map`, keyed by requirement_id.
@@ -1376,6 +1405,12 @@ def _apply_applicability_tags(tc: dict, applicability_map: dict, detected_module
     Also tags `kb_reuse_mode` (Phase 2: REUSE_AS_IS/ADAPT_TO_IMPLEMENTATION/
     OPTIONAL_STANDARD_FUSION/NO_KB_MATCH) from `kb_reuse_mode_map`, keyed the
     same way — set here rather than trusted from the LLM's own output.
+
+    Closure phase, 2026-07-22 — also runs the deterministic quality gate
+    (validation.applicability_quality_gate.check_test_case), previously built
+    but never actually called from the live generation path. `kb_match_map`
+    (fr_id -> match dict, when available) lets the gate check whether this
+    case still carries the KB reference's own unadapted placeholder data.
     """
     fr_id = tc.get("requirement_id", "")
     if kb_reuse_mode_map is not None:
@@ -1383,6 +1418,20 @@ def _apply_applicability_tags(tc: dict, applicability_map: dict, detected_module
     else:
         tc.setdefault("kb_reuse_mode", "NO_KB_MATCH")
     tc.setdefault("synthetic_test_data", False)
+    if tc.get("synthetic_test_data"):
+        tc.setdefault("test_data_source", "SYNTHETIC")
+    elif tc.get("kb_reuse_mode") in ("REUSE_AS_IS", "ADAPT_TO_IMPLEMENTATION", "OPTIONAL_STANDARD_FUSION"):
+        tc.setdefault("test_data_source", "KB_ADAPTED")
+    else:
+        tc.setdefault("test_data_source", "DOCUMENT")
+
+    from validation.applicability_quality_gate import check_test_case
+    kb_match = (kb_match_map or {}).get(fr_id)
+    gate_result = check_test_case(tc, kb_match=kb_match)
+    tc["quality_gate_verdict"] = gate_result.verdict
+    tc["quality_gate_reasons"] = gate_result.reasons
+    if gate_result.leaked_kb_tokens:
+        _redact_kb_leak(tc, gate_result.leaked_kb_tokens)
 
     info = applicability_map.get(fr_id)
     if info is None:
@@ -1949,8 +1998,14 @@ never invent a placeholder when the document already names something specific:
      codes, supplier/customer names — use these verbatim)
   2. Values implied by this document's business_context_values (e.g. an org type named in the document)
   3. Generic-but-plausible Oracle test data, ONLY when the document names nothing usable for this field
-When you use case 3 (nothing in the document supports the value), set "synthetic_test_data": true on that
-test case so it's never mistaken for real implementation data. Otherwise set it to false.
+  4. If an "EXISTING TEST CASES FOUND IN KNOWLEDGE BASE" example was shown above for this requirement:
+     that example's own data is reference only, from a DIFFERENT implementation — never copy it
+     verbatim. If you cannot replace it with something grounded in cases 1-2, prefix it with "Ex. "
+     in test_data (e.g. "Ex. AS54888") so it reads as an example, not real customer data.
+When you use case 3 or 4 (nothing in the document supports the value), set "synthetic_test_data": true
+and "test_data_source" to "SYNTHETIC" (case 3) or "KB_ADAPTED" (case 4) on that test case so it's
+never mistaken for real implementation data. Otherwise set "synthetic_test_data": false and
+"test_data_source": "DOCUMENT".
 Also set these fields on each test case:
   "l2_process": "{section_name or detected_module}"
   "client_specific": "NO"  (set to "YES" only if the test case reflects a client-specific design decision)
@@ -2081,7 +2136,7 @@ def generate_test_cases_for_chunk(
         tc.setdefault("client_specific", "NO")
         tc.setdefault("tpl_applicable", "YES" if cfg.has_3pl else "NO")
         tc.setdefault("coverage_status", "OK")
-        _apply_applicability_tags(tc, applicability_map or {}, detected_module, kb_reuse_mode_map)
+        _apply_applicability_tags(tc, applicability_map or {}, detected_module, kb_reuse_mode_map, kb_match_map=fr_matches)
 
     return {"ok": True, "tcs": chunk_result.get("test_cases", []),
             "scenarios": chunk_result.get("test_scenarios", []), "failed_frs": failed_frs}
@@ -2580,7 +2635,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                     tc.setdefault("client_specific", "NO")
                     tc.setdefault("tpl_applicable", "YES" if cfg.has_3pl else "NO")
                     tc.setdefault("coverage_status", "OK")
-                    _apply_applicability_tags(tc, applicability_map, detected_module, kb_reuse_mode_map)
+                    _apply_applicability_tags(tc, applicability_map, detected_module, kb_reuse_mode_map, kb_match_map=matches)
 
                 return {"ok": True, "tcs": chunk_result.get("test_cases", []),
                         "scenarios": chunk_result.get("test_scenarios", []), "failed_frs": failed_frs}
