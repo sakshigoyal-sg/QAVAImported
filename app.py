@@ -456,9 +456,21 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
                 if w not in _STOPWORDS
             }
 
-        _doc_keywords = set()
+        # Production Readiness plan, Step 1 — match against the document's own
+        # NAMED business processes specifically, not the full pool of FR
+        # description/business-rule text. The broader pool overlapped with
+        # almost any document in the same module (confirmed live: 52/103
+        # cases in a real Manufacturing run were quarterly release-feature
+        # announcements — "workstation"/"work order"/"production" are common
+        # enough to pass against any Manufacturing FR text). Named business
+        # processes are what this document actually says it does, so they're
+        # a much tighter relevance signal.
+        _bp_name_keywords = set()
         for _bp in requirements.get("business_processes", []) or []:
-            _doc_keywords |= _keywords(_bp.get("name", "") if isinstance(_bp, dict) else str(_bp))
+            _bp_name_keywords |= _keywords(_bp.get("name", "") if isinstance(_bp, dict) else str(_bp))
+
+        _doc_keywords = set(_bp_name_keywords)
+        for _bp in requirements.get("business_processes", []) or []:
             if isinstance(_bp, dict):
                 _doc_keywords |= _keywords(_bp.get("description", ""))
         for _fr in requirements.get("functional_requirements", []) or []:
@@ -476,7 +488,15 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
                     # Require 2+ shared terms, not just 1 — a single common inventory
                     # word (e.g. "item", "receive") overlaps almost everything in this
                     # module's library and filters out nothing.
-                    if _doc_keywords and len(_entry_keywords & _doc_keywords) < 2:
+                    #
+                    # Primary gate: overlap with the document's own NAMED business
+                    # processes (tight signal — what this document actually says it
+                    # does). Only fall back to the broader FR-text pool when the
+                    # document has no extracted business processes to match against
+                    # at all, so a thin/sparse document isn't left with zero KB-first
+                    # coverage just because process names weren't extracted.
+                    _relevance_pool = _bp_name_keywords if _bp_name_keywords else _doc_keywords
+                    if _relevance_pool and len(_entry_keywords & _relevance_pool) < 2:
                         # Not grounded in anything this document actually discusses —
                         # drop rather than pad the suite with unrelated generic content.
                         continue
@@ -678,8 +698,29 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
         job.output_excel_path = excel_path
         job.output_json_path = json_path
         job.output_word_path = word_path
+        _final_tcs = test_data.get("test_cases", [])
         job.stats = {
             **test_data.get("generation_stats", {}),
+            # Override, not just spread: every count below was computed
+            # inside generate_test_cases() BEFORE the KB-first merge above
+            # (line ~598) appended kb_sourced_tcs to test_data["test_cases"]
+            # — spreading alone left the portal's stat cards showing the
+            # pre-merge AI-only counts (e.g. 51 test cases, Positive/Negative/
+            # Boundary/Security summing to only the AI-generated subset) while
+            # the actual Excel/JSON output correctly had more (e.g. 103, with
+            # every KB-first case hardcoded test_type="Positive"). Not
+            # duplicates — a stale stats snapshot. Recomputed here from the
+            # final merged list so the UI matches the downloaded files.
+            "test_cases_count":      tc_count,
+            "scenarios_count":       sc_count,
+            "positive_count":        sum(1 for tc in _final_tcs if tc.get("test_type") == "Positive"),
+            "negative_count":        sum(1 for tc in _final_tcs if tc.get("test_type") == "Negative"),
+            "boundary_count":        sum(1 for tc in _final_tcs if tc.get("test_type") == "Boundary"),
+            "security_count":        sum(1 for tc in _final_tcs if tc.get("test_type") == "Security"),
+            "integration_count":     sum(1 for tc in _final_tcs if tc.get("test_type") == "Integration"),
+            "reconciliation_count":  sum(1 for tc in _final_tcs if tc.get("test_type") == "Reconciliation"),
+            "resilience_count":      sum(1 for tc in _final_tcs if tc.get("test_type") == "Resilience"),
+            "requirements_covered":  len(set(tc.get("requirement_id", "") for tc in _final_tcs if tc.get("requirement_id"))),
             "elapsed_seconds": round(elapsed, 1),
             "doc_type": params["doc_type"],
             "char_count": parsed.char_count,
