@@ -535,6 +535,35 @@ def _kb_sync_conn():
     return conn
 
 
+def record_telemetry_event_sync(event_type: str, provider: str = "", model: str = "",
+                                 input_tokens: int = 0, output_tokens: int = 0,
+                                 cost_usd: float = 0.0, duration_ms: int = 0,
+                                 job_type: str = "", project_id: str = "", user_id: int = 0,
+                                 module: str = "", quality_score: float = None,
+                                 error: str = None) -> None:
+    """
+    Phase 0 (API Token Usage audit) — the telemetry_events table has existed
+    since before this change with input_tokens/output_tokens columns, but
+    nothing in the codebase ever inserted a real row into it (confirmed
+    during the audit: 1 synthetic test row, all-zero token fields). This is
+    the first real writer, called from core.cost_tracker.record_llm_call
+    after every LLM call that successfully reports usage.
+    """
+    import time as _time
+    conn = _kb_sync_conn()
+    try:
+        conn.execute("""
+            INSERT INTO telemetry_events
+            (event_type, job_type, project_id, user_id, module, provider, model,
+             duration_ms, input_tokens, output_tokens, cost_usd, quality_score, error, created_at)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        """, (event_type, job_type, project_id, user_id, module, provider, model,
+              duration_ms, input_tokens, output_tokens, cost_usd, quality_score, error, _time.time()))
+        conn.commit()
+    finally:
+        conn.close()
+
+
 def init_kb_index() -> None:
     """Create kb_tc_index table. Synchronous — called via asyncio.to_thread from init_db."""
     conn = _kb_sync_conn()
@@ -565,6 +594,28 @@ def init_kb_index() -> None:
     # instead of only free-text similarity.
     try:
         conn.execute("ALTER TABLE kb_tc_index ADD COLUMN feature_tags TEXT NOT NULL DEFAULT '[]'")
+        conn.commit()
+    except Exception:
+        pass  # Column already exists
+    # Safe migration: business_context_values (JSON array) — lets the KB match
+    # engine (core/knowledge_base.py::find_match_for_requirement) check whether
+    # a semantically-similar existing case actually applies to the SAME
+    # implementation context (e.g. "3PL/WMS controlled facility") before
+    # treating it as a verbatim reuse, instead of reusing it purely on topic
+    # similarity regardless of org context. Rows indexed before this migration
+    # have '[]' here — treated as context-unknown, never blindly reused.
+    try:
+        conn.execute("ALTER TABLE kb_tc_index ADD COLUMN business_context_values TEXT NOT NULL DEFAULT '[]'")
+        conn.commit()
+    except Exception:
+        pass  # Column already exists
+    # Safe migration: execution_system — closes the Phase 4 dedup gap where
+    # core/knowledge_base.py::_differs_by_context could only compare
+    # business_context_value, since this column didn't exist to compare
+    # execution_system against. Rows indexed before this migration have ''
+    # here — treated as unknown, same as an empty business_context_values.
+    try:
+        conn.execute("ALTER TABLE kb_tc_index ADD COLUMN execution_system TEXT NOT NULL DEFAULT ''")
         conn.commit()
     except Exception:
         pass  # Column already exists
@@ -612,7 +663,11 @@ def index_test_cases_sync(kb_entry_id: str, module: str, release: str,
                            process_name: str, test_cases: list, source_filename: str) -> int:
     """Index individual test cases for retrieval. Quality-filtered. Returns count indexed.
     Each tc dict may carry a "feature_tags" list (taxonomy feature_ids) assigned
-    at generation time — persisted so impact analysis can find it by exact tag."""
+    at generation time — persisted so impact analysis can find it by exact tag.
+    Each tc dict may also carry "business_context_value" (Implementation-Aware
+    Test Case Generation, Phase 1) — persisted so the KB match engine can later
+    check implementation-context compatibility before reusing this case verbatim
+    (Phase 2)."""
     import time
     now = time.time()
     conn = _kb_sync_conn()
@@ -639,6 +694,9 @@ def index_test_cases_sync(kb_entry_id: str, module: str, release: str,
         feature_tags   = tc.get("feature_tags") or []
         if not isinstance(feature_tags, list):
             feature_tags = []
+        bcv = tc.get("business_context_value")
+        business_context_values = [bcv] if bcv else []
+        execution_system = str(tc.get("execution_system", "") or "")
 
         search_blob = " ".join(filter(None, [
             tc_name, proc, steps_text, preconditions, expected, module, release
@@ -648,11 +706,12 @@ def index_test_cases_sync(kb_entry_id: str, module: str, release: str,
             INSERT INTO kb_tc_index
             (kb_entry_id, module, release, process_name, tc_name, tc_type, priority,
              preconditions, steps_text, expected_result, test_data_raw, source_filename,
-             search_blob, created_at, feature_tags)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+             search_blob, created_at, feature_tags, business_context_values, execution_system)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         """, (kb_entry_id, module, release, proc, tc_name, tc_type, priority,
               preconditions, steps_text, expected, test_data, source_filename,
-              search_blob, now, json.dumps(feature_tags)))
+              search_blob, now, json.dumps(feature_tags), json.dumps(business_context_values),
+              execution_system))
         count += 1
     conn.commit()
     conn.close()

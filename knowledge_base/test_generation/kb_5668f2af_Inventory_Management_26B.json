@@ -7,7 +7,7 @@
   "confidence": 0.9,
   "verified_by_human": true,
   "expires_at": "2026-10-11T06:25:10.723433+00:00",
-  "usage_count": 7,
+  "usage_count": 29,
   "meta": {
     "module": "Inventory Management",
     "oracle_release": "26B",
@@ -84,7 +84,7 @@
           "A-items are counted weekly.",
           "B-items are counted monthly.",
           "C-items are counted quarterly.",
-          "Variances exceeding ±5% of on-hand quantity require supervisor approval.",
+          "Variances exceeding \u00b15% of on-hand quantity require supervisor approval.",
           "Count variances generate an inventory adjustment transaction with reason code 'Cycle Count Adjustment'.",
           "System prevents creation of a new cycle count for an item/subinventory combination that already has an open (uncompleted) count."
         ],
@@ -155,16 +155,16 @@
       },
       {
         "id": "FR-INV-102",
-        "description": "System shall allow count entry via RF scanner (barcode) or manual quantity entry, and shall flag any variance exceeding ±5% of on-hand quantity for supervisor review before posting.",
+        "description": "System shall allow count entry via RF scanner (barcode) or manual quantity entry, and shall flag any variance exceeding \u00b15% of on-hand quantity for supervisor review before posting.",
         "process_id": "BP-01",
         "acceptance_criteria": "A count entered at 6% variance is held in 'Pending Approval' status and cannot post until an Inventory Supervisor approves it; a count within tolerance posts automatically.",
         "validation_rules": [
-          "Count Variance: > ±5% requires approval."
+          "Count Variance: > \u00b15% requires approval."
         ],
         "business_rules": [
           "Count entry methods: RF scanner (barcode) or manual quantity entry.",
-          "Variances > ±5% of on-hand quantity are flagged for supervisor review.",
-          "Counts within ±5% tolerance post automatically."
+          "Variances > \u00b15% of on-hand quantity are flagged for supervisor review.",
+          "Counts within \u00b15% tolerance post automatically."
         ],
         "field_definitions": [
           {
@@ -476,7 +476,7 @@
         },
         {
           "step_no": 7,
-          "action": "Click 'Process Name' field → Enter 'Generate Cycle Count Schedules' → displays 'Generate Cycle Count Schedules'",
+          "action": "Click 'Process Name' field \u2192 Enter 'Generate Cycle Count Schedules' \u2192 displays 'Generate Cycle Count Schedules'",
           "navigation_path": null,
           "ui_element": "Process Name",
           "test_data_value": "Generate Cycle Count Schedules",
@@ -484,7 +484,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Organization' field → Enter 'Meridian East DC' → displays 'Meridian East DC'",
+          "action": "Click 'Organization' field \u2192 Enter 'Meridian East DC' \u2192 displays 'Meridian East DC'",
           "navigation_path": null,
           "ui_element": "Organization",
           "test_data_value": "Meridian East DC",
@@ -492,7 +492,7 @@
         },
         {
           "step_no": 9,
-          "action": "Click 'Cycle Count Name' field → Enter 'Weekly_A_Items' → displays 'Weekly_A_Items'",
+          "action": "Click 'Cycle Count Name' field \u2192 Enter 'Weekly_A_Items' \u2192 displays 'Weekly_A_Items'",
           "navigation_path": null,
           "ui_element": "Cycle Count Name",
           "test_data_value": "Weekly_A_Items",
@@ -539,7 +539,7 @@
       "module": "Inventory Management",
       "sub_module": "Cycle Count Management",
       "summary": "Verifies that the system prevents cycle count schedule generation when a mandatory field (Organization) is missing.",
-      "tc_name": "Prevent Cycle Count Schedule Generation When Organization Field Is Blank — Verify Error Message",
+      "tc_name": "Prevent Cycle Count Schedule Generation When Organization Field Is Blank \u2014 Verify Error Message",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -601,7 +601,7 @@
         },
         {
           "step_no": 7,
-          "action": "Click 'Process Name' field → Enter 'Generate Cycle Count Schedules' → displays 'Generate Cycle Count Schedules'",
+          "action": "Click 'Process Name' field \u2192 Enter 'Generate Cycle Count Schedules' \u2192 displays 'Generate Cycle Count Schedules'",
           "navigation_path": null,
           "ui_element": "Process Name",
           "test_data_value": "Generate Cycle Count Schedules",
@@ -609,7 +609,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Cycle Count Name' field → Enter 'Weekly_A_Items' → displays 'Weekly_A_Items'",
+          "action": "Click 'Cycle Count Name' field \u2192 Enter 'Weekly_A_Items' \u2192 displays 'Weekly_A_Items'",
           "navigation_path": null,
           "ui_element": "Cycle Count Name",
           "test_data_value": "Weekly_A_Items",
@@ -735,7 +735,7 @@
       "module": "Inventory Management",
       "sub_module": "Cycle Count Management",
       "summary": "Tests system behavior when attempting to generate a cycle count schedule with a past date for effective count creation.",
-      "tc_name": "Generate Cycle Count Schedule with Past Effective Date — Verify System Handling",
+      "tc_name": "Generate Cycle Count Schedule with Past Effective Date \u2014 Verify System Handling",
       "test_type": "Boundary",
       "priority": "P2",
       "preconditions": [
@@ -798,7 +798,7 @@
         },
         {
           "step_no": 7,
-          "action": "Click 'Process Name' field → Enter 'Generate Cycle Count Schedules' → displays 'Generate Cycle Count Schedules'",
+          "action": "Click 'Process Name' field \u2192 Enter 'Generate Cycle Count Schedules' \u2192 displays 'Generate Cycle Count Schedules'",
           "navigation_path": null,
           "ui_element": "Process Name",
           "test_data_value": "Generate Cycle Count Schedules",
@@ -806,7 +806,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Organization' field → Enter 'Meridian East DC' → displays 'Meridian East DC'",
+          "action": "Click 'Organization' field \u2192 Enter 'Meridian East DC' \u2192 displays 'Meridian East DC'",
           "navigation_path": null,
           "ui_element": "Organization",
           "test_data_value": "Meridian East DC",
@@ -814,7 +814,7 @@
         },
         {
           "step_no": 9,
-          "action": "Click 'Cycle Count Name' field → Enter 'Weekly_A_Items' → displays 'Weekly_A_Items'",
+          "action": "Click 'Cycle Count Name' field \u2192 Enter 'Weekly_A_Items' \u2192 displays 'Weekly_A_Items'",
           "navigation_path": null,
           "ui_element": "Cycle Count Name",
           "test_data_value": "Weekly_A_Items",
@@ -822,7 +822,7 @@
         },
         {
           "step_no": 10,
-          "action": "Click 'Effective Date' field → Select '01-JAN-2023' (past date) → displays '01-JAN-2023'",
+          "action": "Click 'Effective Date' field \u2192 Select '01-JAN-2023' (past date) \u2192 displays '01-JAN-2023'",
           "navigation_path": null,
           "ui_element": "Effective Date",
           "test_data_value": "01-JAN-2023",
@@ -861,7 +861,7 @@
       "module": "Inventory Management",
       "sub_module": "Cycle Count Management",
       "summary": "Verifies that a user with the 'Shipping Clerk' role cannot access or generate cycle count schedules.",
-      "tc_name": "Prevent Shipping Clerk from Generating Cycle Count Schedules — Verify Access Blocked",
+      "tc_name": "Prevent Shipping Clerk from Generating Cycle Count Schedules \u2014 Verify Access Blocked",
       "test_type": "Security",
       "priority": "P3",
       "preconditions": [
@@ -928,7 +928,7 @@
       "module": "Inventory Management",
       "sub_module": "Cycle Count Management",
       "summary": "Validates successful manual entry of cycle count quantity with a valid count, resulting in no variance.",
-      "tc_name": "Manually Enter Cycle Count Quantity Matching On-Hand — Result in Zero Variance",
+      "tc_name": "Manually Enter Cycle Count Quantity Matching On-Hand \u2014 Result in Zero Variance",
       "test_type": "Positive",
       "priority": "P1",
       "preconditions": [
@@ -1001,7 +1001,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Counted Quantity' field → Enter '100' → displays '100'",
+          "action": "Click 'Counted Quantity' field \u2192 Enter '100' \u2192 displays '100'",
           "navigation_path": null,
           "ui_element": "Counted Quantity",
           "test_data_value": "100",
@@ -1040,7 +1040,7 @@
       "module": "Inventory Management",
       "sub_module": "Cycle Count Management",
       "summary": "Verifies that count entry fails if the 'Counted Quantity' is left blank.",
-      "tc_name": "Prevent Cycle Count Entry When Counted Quantity Is Empty — Verify System Blocks",
+      "tc_name": "Prevent Cycle Count Entry When Counted Quantity Is Empty \u2014 Verify System Blocks",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -1152,7 +1152,7 @@
       "module": "Inventory Management",
       "sub_module": "Cycle Count Management",
       "summary": "Verifies that a count entered with an invalid (non-numeric) quantity is rejected.",
-      "tc_name": "Reject Cycle Count Entry With Non-Numeric Quantity — Verify Oracle Validation",
+      "tc_name": "Reject Cycle Count Entry With Non-Numeric Quantity \u2014 Verify Oracle Validation",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -1225,7 +1225,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Counted Quantity' field → Enter 'ABC' → displays 'ABC'",
+          "action": "Click 'Counted Quantity' field \u2192 Enter 'ABC' \u2192 displays 'ABC'",
           "navigation_path": null,
           "ui_element": "Counted Quantity",
           "test_data_value": "ABC",
@@ -1264,7 +1264,7 @@
       "module": "Inventory Management",
       "sub_module": "Cycle Count Management",
       "summary": "Tests recording a cycle count with a quantity of zero when on-hand is non-zero, triggering a significant variance.",
-      "tc_name": "Record Cycle Count with Zero Quantity Against Non-Zero On-Hand — Trigger Variance",
+      "tc_name": "Record Cycle Count with Zero Quantity Against Non-Zero On-Hand \u2014 Trigger Variance",
       "test_type": "Boundary",
       "priority": "P2",
       "preconditions": [
@@ -1337,7 +1337,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Counted Quantity' field → Enter '0' → displays '0'",
+          "action": "Click 'Counted Quantity' field \u2192 Enter '0' \u2192 displays '0'",
           "navigation_path": null,
           "ui_element": "Counted Quantity",
           "test_data_value": "0",
@@ -1376,7 +1376,7 @@
       "module": "Inventory Management",
       "sub_module": "Cycle Count Management",
       "summary": "Confirms that an 'Inventory Analyst' cannot record cycle count entries.",
-      "tc_name": "Prevent Inventory Analyst from Recording Cycle Count Entries — Verify Access Restriction",
+      "tc_name": "Prevent Inventory Analyst from Recording Cycle Count Entries \u2014 Verify Access Restriction",
       "test_type": "Security",
       "priority": "P3",
       "preconditions": [
@@ -1468,7 +1468,7 @@
       "module": "Inventory Management",
       "sub_module": "Cycle Count Management",
       "summary": "Validates the full cycle of count variance approval and subsequent inventory adjustment posting.",
-      "tc_name": "Approve Cycle Count Variance Exceeding Tolerance — Verify Automatic Inventory Adjustment Posting",
+      "tc_name": "Approve Cycle Count Variance Exceeding Tolerance \u2014 Verify Automatic Inventory Adjustment Posting",
       "test_type": "Positive",
       "priority": "P1",
       "preconditions": [
@@ -1589,7 +1589,7 @@
       "module": "Inventory Management",
       "sub_module": "Cycle Count Management",
       "summary": "Tests if variance approval fails when the mandatory 'Reason Code' field is left blank during manual approval process (if applicable).",
-      "tc_name": "Prevent Cycle Count Variance Approval When Reason Code Is Missing — Verify System Blocks",
+      "tc_name": "Prevent Cycle Count Variance Approval When Reason Code Is Missing \u2014 Verify System Blocks",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -1775,7 +1775,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Counted Quantity' field → Change value from '0' to '10' → displays '10'",
+          "action": "Click 'Counted Quantity' field \u2192 Change value from '0' to '10' \u2192 displays '10'",
           "navigation_path": null,
           "ui_element": "Counted Quantity",
           "test_data_value": "10",
@@ -1919,7 +1919,7 @@
       "module": "Inventory Management",
       "sub_module": "Cycle Count Management",
       "summary": "Confirms that a 'Receiving Clerk' cannot approve cycle count variances.",
-      "tc_name": "Prevent Receiving Clerk from Approving Cycle Count Variances — Verify Access Restricted",
+      "tc_name": "Prevent Receiving Clerk from Approving Cycle Count Variances \u2014 Verify Access Restricted",
       "test_type": "Security",
       "priority": "P3",
       "preconditions": [
@@ -1995,7 +1995,7 @@
       "module": "Inventory Management",
       "sub_module": "Cycle Count Management",
       "summary": "Validates the end-to-end integration of cycle count adjustment posting from Oracle to Meridian WMS via OIC.",
-      "tc_name": "Post Cycle Count Adjustment from Oracle to Meridian WMS via OIC — Verify WMS Update",
+      "tc_name": "Post Cycle Count Adjustment from Oracle to Meridian WMS via OIC \u2014 Verify WMS Update",
       "test_type": "Integration",
       "priority": "P1",
       "preconditions": [
@@ -2312,7 +2312,7 @@
         },
         {
           "step_no": 7,
-          "action": "Click 'Process Name' field → Enter 'Generate Cycle Count Schedules' → displays 'Generate Cycle Count Schedules'",
+          "action": "Click 'Process Name' field \u2192 Enter 'Generate Cycle Count Schedules' \u2192 displays 'Generate Cycle Count Schedules'",
           "navigation_path": null,
           "ui_element": "Process Name",
           "test_data_value": "Generate Cycle Count Schedules",
@@ -2320,7 +2320,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Organization' field → Enter 'Meridian East DC' → displays 'Meridian East DC'",
+          "action": "Click 'Organization' field \u2192 Enter 'Meridian East DC' \u2192 displays 'Meridian East DC'",
           "navigation_path": null,
           "ui_element": "Organization",
           "test_data_value": "Meridian East DC",
@@ -2328,7 +2328,7 @@
         },
         {
           "step_no": 9,
-          "action": "Click 'Cycle Count Name' field → Enter 'Weekly_A_Items' → displays 'Weekly_A_Items'",
+          "action": "Click 'Cycle Count Name' field \u2192 Enter 'Weekly_A_Items' \u2192 displays 'Weekly_A_Items'",
           "navigation_path": null,
           "ui_element": "Cycle Count Name",
           "test_data_value": "Weekly_A_Items",
@@ -2439,7 +2439,7 @@
         },
         {
           "step_no": 7,
-          "action": "Click 'Process Name' field → Enter 'Generate Cycle Count Schedules' → displays 'Generate Cycle Count Schedules'",
+          "action": "Click 'Process Name' field \u2192 Enter 'Generate Cycle Count Schedules' \u2192 displays 'Generate Cycle Count Schedules'",
           "navigation_path": null,
           "ui_element": "Process Name",
           "test_data_value": "Generate Cycle Count Schedules",
@@ -2447,7 +2447,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Organization' field → Enter 'Meridian Central DC' → displays 'Meridian Central DC'",
+          "action": "Click 'Organization' field \u2192 Enter 'Meridian Central DC' \u2192 displays 'Meridian Central DC'",
           "navigation_path": null,
           "ui_element": "Organization",
           "test_data_value": "Meridian Central DC",
@@ -2455,7 +2455,7 @@
         },
         {
           "step_no": 9,
-          "action": "Click 'Cycle Count Name' field → Enter 'Monthly_B_Items' → displays 'Monthly_B_Items'",
+          "action": "Click 'Cycle Count Name' field \u2192 Enter 'Monthly_B_Items' \u2192 displays 'Monthly_B_Items'",
           "navigation_path": null,
           "ui_element": "Cycle Count Name",
           "test_data_value": "Monthly_B_Items",
@@ -2566,7 +2566,7 @@
         },
         {
           "step_no": 7,
-          "action": "Click 'Process Name' field → Enter 'Generate Cycle Count Schedules' → displays 'Generate Cycle Count Schedules'",
+          "action": "Click 'Process Name' field \u2192 Enter 'Generate Cycle Count Schedules' \u2192 displays 'Generate Cycle Count Schedules'",
           "navigation_path": null,
           "ui_element": "Process Name",
           "test_data_value": "Generate Cycle Count Schedules",
@@ -2574,7 +2574,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Organization' field → Enter 'Meridian West DC' → displays 'Meridian West DC'",
+          "action": "Click 'Organization' field \u2192 Enter 'Meridian West DC' \u2192 displays 'Meridian West DC'",
           "navigation_path": null,
           "ui_element": "Organization",
           "test_data_value": "Meridian West DC",
@@ -2582,7 +2582,7 @@
         },
         {
           "step_no": 9,
-          "action": "Click 'Cycle Count Name' field → Enter 'Quarterly_C_Items' → displays 'Quarterly_C_Items'",
+          "action": "Click 'Cycle Count Name' field \u2192 Enter 'Quarterly_C_Items' \u2192 displays 'Quarterly_C_Items'",
           "navigation_path": null,
           "ui_element": "Cycle Count Name",
           "test_data_value": "Quarterly_C_Items",
@@ -2692,7 +2692,7 @@
         },
         {
           "step_no": 7,
-          "action": "Click 'Process Name' field → Enter 'Generate Cycle Count Schedules' → displays 'Generate Cycle Count Schedules'",
+          "action": "Click 'Process Name' field \u2192 Enter 'Generate Cycle Count Schedules' \u2192 displays 'Generate Cycle Count Schedules'",
           "navigation_path": null,
           "ui_element": "Process Name",
           "test_data_value": "Generate Cycle Count Schedules",
@@ -2700,7 +2700,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Organization' field → Enter 'Meridian East DC' → displays 'Meridian East DC'",
+          "action": "Click 'Organization' field \u2192 Enter 'Meridian East DC' \u2192 displays 'Meridian East DC'",
           "navigation_path": null,
           "ui_element": "Organization",
           "test_data_value": "Meridian East DC",
@@ -2708,7 +2708,7 @@
         },
         {
           "step_no": 9,
-          "action": "Click 'Cycle Count Name' field → Enter 'Weekly_A_Items' → displays 'Weekly_A_Items'",
+          "action": "Click 'Cycle Count Name' field \u2192 Enter 'Weekly_A_Items' \u2192 displays 'Weekly_A_Items'",
           "navigation_path": null,
           "ui_element": "Cycle Count Name",
           "test_data_value": "Weekly_A_Items",
@@ -2818,7 +2818,7 @@
         },
         {
           "step_no": 7,
-          "action": "Click 'Process Name' field → Enter 'Generate Cycle Count Schedules' → displays 'Generate Cycle Count Schedules'",
+          "action": "Click 'Process Name' field \u2192 Enter 'Generate Cycle Count Schedules' \u2192 displays 'Generate Cycle Count Schedules'",
           "navigation_path": null,
           "ui_element": "Process Name",
           "test_data_value": "Generate Cycle Count Schedules",
@@ -2826,7 +2826,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Organization' field → Enter 'Meridian Central DC' → displays 'Meridian Central DC'",
+          "action": "Click 'Organization' field \u2192 Enter 'Meridian Central DC' \u2192 displays 'Meridian Central DC'",
           "navigation_path": null,
           "ui_element": "Organization",
           "test_data_value": "Meridian Central DC",
@@ -2834,7 +2834,7 @@
         },
         {
           "step_no": 9,
-          "action": "Click 'Cycle Count Name' field → Enter 'Monthly_B_Items' → displays 'Monthly_B_Items'",
+          "action": "Click 'Cycle Count Name' field \u2192 Enter 'Monthly_B_Items' \u2192 displays 'Monthly_B_Items'",
           "navigation_path": null,
           "ui_element": "Cycle Count Name",
           "test_data_value": "Monthly_B_Items",
@@ -2944,7 +2944,7 @@
         },
         {
           "step_no": 7,
-          "action": "Click 'Process Name' field → Enter 'Generate Cycle Count Schedules' → displays 'Generate Cycle Count Schedules'",
+          "action": "Click 'Process Name' field \u2192 Enter 'Generate Cycle Count Schedules' \u2192 displays 'Generate Cycle Count Schedules'",
           "navigation_path": null,
           "ui_element": "Process Name",
           "test_data_value": "Generate Cycle Count Schedules",
@@ -2952,7 +2952,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Organization' field → Enter 'Meridian West DC' → displays 'Meridian West DC'",
+          "action": "Click 'Organization' field \u2192 Enter 'Meridian West DC' \u2192 displays 'Meridian West DC'",
           "navigation_path": null,
           "ui_element": "Organization",
           "test_data_value": "Meridian West DC",
@@ -2960,7 +2960,7 @@
         },
         {
           "step_no": 9,
-          "action": "Click 'Cycle Count Name' field → Enter 'Quarterly_C_Items' → displays 'Quarterly_C_Items'",
+          "action": "Click 'Cycle Count Name' field \u2192 Enter 'Quarterly_C_Items' \u2192 displays 'Quarterly_C_Items'",
           "navigation_path": null,
           "ui_element": "Cycle Count Name",
           "test_data_value": "Quarterly_C_Items",
@@ -3084,7 +3084,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Organization' dropdown → Select 'Meridian East DC'",
+          "action": "Click 'Organization' dropdown \u2192 Select 'Meridian East DC'",
           "navigation_path": null,
           "ui_element": "Organization dropdown",
           "test_data_value": "Meridian East DC",
@@ -3092,7 +3092,7 @@
         },
         {
           "step_no": 9,
-          "action": "Click 'Schedule Name' dropdown → Select 'WEEKLY-A-ITEMS'",
+          "action": "Click 'Schedule Name' dropdown \u2192 Select 'WEEKLY-A-ITEMS'",
           "navigation_path": null,
           "ui_element": "Schedule Name dropdown",
           "test_data_value": "WEEKLY-A-ITEMS",
@@ -3100,7 +3100,7 @@
         },
         {
           "step_no": 10,
-          "action": "Click 'Subinventory' field → Enter 'MERIDIAN_EAST_FG'",
+          "action": "Click 'Subinventory' field \u2192 Enter 'MERIDIAN_EAST_FG'",
           "navigation_path": null,
           "ui_element": "Subinventory field",
           "test_data_value": "MERIDIAN_EAST_FG",
@@ -3108,7 +3108,7 @@
         },
         {
           "step_no": 11,
-          "action": "Click 'Item' field → Enter 'ITEM-A'",
+          "action": "Click 'Item' field \u2192 Enter 'ITEM-A'",
           "navigation_path": null,
           "ui_element": "Item field",
           "test_data_value": "ITEM-A",
@@ -3226,7 +3226,7 @@
         },
         {
           "step_no": 9,
-          "action": "Click 'Schedule Name' dropdown → Select 'WEEKLY-A-ITEMS'",
+          "action": "Click 'Schedule Name' dropdown \u2192 Select 'WEEKLY-A-ITEMS'",
           "navigation_path": null,
           "ui_element": "Schedule Name dropdown",
           "test_data_value": "WEEKLY-A-ITEMS",
@@ -3234,7 +3234,7 @@
         },
         {
           "step_no": 10,
-          "action": "Click 'Subinventory' field → Enter 'MERIDIAN_EAST_FG'",
+          "action": "Click 'Subinventory' field \u2192 Enter 'MERIDIAN_EAST_FG'",
           "navigation_path": null,
           "ui_element": "Subinventory field",
           "test_data_value": "MERIDIAN_EAST_FG",
@@ -3242,7 +3242,7 @@
         },
         {
           "step_no": 11,
-          "action": "Click 'Item' field → Enter 'ITEM-A'",
+          "action": "Click 'Item' field \u2192 Enter 'ITEM-A'",
           "navigation_path": null,
           "ui_element": "Item field",
           "test_data_value": "ITEM-A",
@@ -3353,7 +3353,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Organization' dropdown → Select 'Meridian Central DC'",
+          "action": "Click 'Organization' dropdown \u2192 Select 'Meridian Central DC'",
           "navigation_path": null,
           "ui_element": "Organization dropdown",
           "test_data_value": "Meridian Central DC",
@@ -3361,7 +3361,7 @@
         },
         {
           "step_no": 9,
-          "action": "Click 'Schedule Name' dropdown → Select 'MONTHLY-B-ITEMS'",
+          "action": "Click 'Schedule Name' dropdown \u2192 Select 'MONTHLY-B-ITEMS'",
           "navigation_path": null,
           "ui_element": "Schedule Name dropdown",
           "test_data_value": "MONTHLY-B-ITEMS",
@@ -3369,7 +3369,7 @@
         },
         {
           "step_no": 10,
-          "action": "Click 'Subinventory' field → Enter 'MERIDIAN_CENTRAL_FG'",
+          "action": "Click 'Subinventory' field \u2192 Enter 'MERIDIAN_CENTRAL_FG'",
           "navigation_path": null,
           "ui_element": "Subinventory field",
           "test_data_value": "MERIDIAN_CENTRAL_FG",
@@ -3377,7 +3377,7 @@
         },
         {
           "step_no": 11,
-          "action": "Click 'Item' field → Enter 'ITEM-B'",
+          "action": "Click 'Item' field \u2192 Enter 'ITEM-B'",
           "navigation_path": null,
           "ui_element": "Item field",
           "test_data_value": "ITEM-B",
@@ -3491,7 +3491,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Organization' dropdown → Select 'Meridian West DC'",
+          "action": "Click 'Organization' dropdown \u2192 Select 'Meridian West DC'",
           "navigation_path": null,
           "ui_element": "Organization dropdown",
           "test_data_value": "Meridian West DC",
@@ -3499,7 +3499,7 @@
         },
         {
           "step_no": 9,
-          "action": "Click 'Schedule Name' dropdown → Select 'QUARTERLY-C-ITEMS'",
+          "action": "Click 'Schedule Name' dropdown \u2192 Select 'QUARTERLY-C-ITEMS'",
           "navigation_path": null,
           "ui_element": "Schedule Name dropdown",
           "test_data_value": "QUARTERLY-C-ITEMS",
@@ -3507,7 +3507,7 @@
         },
         {
           "step_no": 10,
-          "action": "Click 'Subinventory' field → Enter 'MERIDIAN_WEST_FG'",
+          "action": "Click 'Subinventory' field \u2192 Enter 'MERIDIAN_WEST_FG'",
           "navigation_path": null,
           "ui_element": "Subinventory field",
           "test_data_value": "MERIDIAN_WEST_FG",
@@ -3515,7 +3515,7 @@
         },
         {
           "step_no": 11,
-          "action": "Click 'Item' field → Enter 'ITEM-C'",
+          "action": "Click 'Item' field \u2192 Enter 'ITEM-C'",
           "navigation_path": null,
           "ui_element": "Item field",
           "test_data_value": "ITEM-C",
@@ -3523,7 +3523,7 @@
         },
         {
           "step_no": 12,
-          "action": "Click 'Count Date' field → Select '12/31/2050' from date picker",
+          "action": "Click 'Count Date' field \u2192 Select '12/31/2050' from date picker",
           "navigation_path": null,
           "ui_element": "Count Date field",
           "test_data_value": "12/31/2050",
@@ -5323,7 +5323,7 @@
         },
         {
           "step_no": 7,
-          "action": "Click 'Search by' dropdown → Select 'Order'",
+          "action": "Click 'Search by' dropdown \u2192 Select 'Order'",
           "navigation_path": null,
           "ui_element": "Search by dropdown",
           "test_data_value": "Order",
@@ -5331,7 +5331,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Order' field → Enter 'IO-26B-001' → Field displays 'IO-26B-001'",
+          "action": "Click 'Order' field \u2192 Enter 'IO-26B-001' \u2192 Field displays 'IO-26B-001'",
           "navigation_path": null,
           "ui_element": "Order field",
           "test_data_value": "IO-26B-001",
@@ -5347,7 +5347,7 @@
         },
         {
           "step_no": 10,
-          "action": "Select row for 'IO-26B-001' → Click 'Receive' button",
+          "action": "Select row for 'IO-26B-001' \u2192 Click 'Receive' button",
           "navigation_path": null,
           "ui_element": "Receive button",
           "test_data_value": null,
@@ -5355,7 +5355,7 @@
         },
         {
           "step_no": 11,
-          "action": "Click 'Received Quantity' field for ITEM-D → Enter '40' → Field displays '40'",
+          "action": "Click 'Received Quantity' field for ITEM-D \u2192 Enter '40' \u2192 Field displays '40'",
           "navigation_path": null,
           "ui_element": "Received Quantity field",
           "test_data_value": "40",
@@ -5371,7 +5371,7 @@
         },
         {
           "step_no": 13,
-          "action": "Navigate to 'Manage Transfer Orders' → Search for 'IO-26B-001'",
+          "action": "Navigate to 'Manage Transfer Orders' \u2192 Search for 'IO-26B-001'",
           "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Manage Transfer Orders",
           "ui_element": "Search button",
           "test_data_value": null,
@@ -5468,7 +5468,7 @@
         },
         {
           "step_no": 7,
-          "action": "Click 'Search by' dropdown → Select 'Order'",
+          "action": "Click 'Search by' dropdown \u2192 Select 'Order'",
           "navigation_path": null,
           "ui_element": "Search by dropdown",
           "test_data_value": "Order",
@@ -5476,7 +5476,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Order' field → Enter 'IO-26B-002' → Field displays 'IO-26B-002'",
+          "action": "Click 'Order' field \u2192 Enter 'IO-26B-002' \u2192 Field displays 'IO-26B-002'",
           "navigation_path": null,
           "ui_element": "Order field",
           "test_data_value": "IO-26B-002",
@@ -5492,7 +5492,7 @@
         },
         {
           "step_no": 10,
-          "action": "Select row for 'IO-26B-002' → Click 'Receive' button",
+          "action": "Select row for 'IO-26B-002' \u2192 Click 'Receive' button",
           "navigation_path": null,
           "ui_element": "Receive button",
           "test_data_value": null,
@@ -5500,7 +5500,7 @@
         },
         {
           "step_no": 11,
-          "action": "Clear 'Received Quantity' field for ITEM-E (ensure it is blank) → Field displays '' (blank)",
+          "action": "Clear 'Received Quantity' field for ITEM-E (ensure it is blank) \u2192 Field displays '' (blank)",
           "navigation_path": null,
           "ui_element": "Received Quantity field",
           "test_data_value": "",
@@ -5605,7 +5605,7 @@
         },
         {
           "step_no": 7,
-          "action": "Click 'Search by' dropdown → Select 'Order'",
+          "action": "Click 'Search by' dropdown \u2192 Select 'Order'",
           "navigation_path": null,
           "ui_element": "Search by dropdown",
           "test_data_value": "Order",
@@ -5613,7 +5613,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Order' field → Enter 'IO-26B-003' → Field displays 'IO-26B-003'",
+          "action": "Click 'Order' field \u2192 Enter 'IO-26B-003' \u2192 Field displays 'IO-26B-003'",
           "navigation_path": null,
           "ui_element": "Order field",
           "test_data_value": "IO-26B-003",
@@ -5629,7 +5629,7 @@
         },
         {
           "step_no": 10,
-          "action": "Select row for 'IO-26B-003' → Click 'Receive' button",
+          "action": "Select row for 'IO-26B-003' \u2192 Click 'Receive' button",
           "navigation_path": null,
           "ui_element": "Receive button",
           "test_data_value": null,
@@ -5637,7 +5637,7 @@
         },
         {
           "step_no": 11,
-          "action": "Click 'Received Quantity' field for ITEM-F → Enter '51' → Field displays '51'",
+          "action": "Click 'Received Quantity' field for ITEM-F \u2192 Enter '51' \u2192 Field displays '51'",
           "navigation_path": null,
           "ui_element": "Received Quantity field",
           "test_data_value": "51",
@@ -5742,7 +5742,7 @@
         },
         {
           "step_no": 7,
-          "action": "Click 'Search by' dropdown → Select 'Order'",
+          "action": "Click 'Search by' dropdown \u2192 Select 'Order'",
           "navigation_path": null,
           "ui_element": "Search by dropdown",
           "test_data_value": "Order",
@@ -5750,7 +5750,7 @@
         },
         {
           "step_no": 8,
-          "action": "Click 'Order' field → Enter 'IO-26B-004' → Field displays 'IO-26B-004'",
+          "action": "Click 'Order' field \u2192 Enter 'IO-26B-004' \u2192 Field displays 'IO-26B-004'",
           "navigation_path": null,
           "ui_element": "Order field",
           "test_data_value": "IO-26B-004",
@@ -5766,7 +5766,7 @@
         },
         {
           "step_no": 10,
-          "action": "Select row for 'IO-26B-004' → Click 'Receive' button",
+          "action": "Select row for 'IO-26B-004' \u2192 Click 'Receive' button",
           "navigation_path": null,
           "ui_element": "Receive button",
           "test_data_value": null,
@@ -5774,7 +5774,7 @@
         },
         {
           "step_no": 11,
-          "action": "Click 'Received Quantity' field for ITEM-G → Enter '0' → Field displays '0'",
+          "action": "Click 'Received Quantity' field for ITEM-G \u2192 Enter '0' \u2192 Field displays '0'",
           "navigation_path": null,
           "ui_element": "Received Quantity field",
           "test_data_value": "0",
