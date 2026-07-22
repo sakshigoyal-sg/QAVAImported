@@ -125,7 +125,10 @@ def _call_openai_compat(
 ) -> str:
     """Shared caller for OpenAI-compatible APIs (openai, groq, openrouter, together, cerebras)."""
     from openai import OpenAI
-    kwargs: Dict[str, Any] = {"api_key": api_key}
+    # Production Readiness plan, Phase-4 finding: a real job hung 53 minutes
+    # on a provider call with no client-side timeout — see the matching fix
+    # and rationale in core/test_generator.py::_PROVIDER_CALL_TIMEOUT_SECONDS.
+    kwargs: Dict[str, Any] = {"api_key": api_key, "timeout": 300.0}
     if base_url:
         kwargs["base_url"] = base_url
     client = OpenAI(**kwargs)
@@ -144,7 +147,10 @@ def _call_openai_compat(
 def _call_gemini(system: str, user: str, model: str, max_tokens: int) -> str:
     from google import genai
     from google.genai import types
-    client = genai.Client(api_key=os.environ.get("GOOGLE_API_KEY", ""))
+    client = genai.Client(
+        api_key=os.environ.get("GOOGLE_API_KEY", ""),
+        http_options=types.HttpOptions(timeout=300_000),
+    )
     model_name = model or "gemini-2.5-flash"
     config_kwargs = dict(
         system_instruction=system,

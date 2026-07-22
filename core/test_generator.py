@@ -213,20 +213,38 @@ MODULE_CONTEXT, ORACLE_RELEASE_NOTES = _load_oracle_modules()
 
 # ─── AI Client Factory ────────────────────────────────────────────────────────
 
+# Production Readiness plan, Phase-4 finding — a real job hung for 53 minutes
+# on a single chunk-generation call (Cerebras) with zero progress, zero
+# error, and no automatic recovery: nothing ever raised, so the existing
+# retry/fallback logic never even triggered. Anthropic's client already set
+# an explicit 300s timeout; every other provider client had none, meaning
+# they inherited whatever (possibly unbounded) default the underlying SDK
+# happens to use. 300s matches that existing precedent and is well above
+# every real call duration observed live today (extraction/chunk calls
+# completed in under 150s even on slow/rate-limited providers; the
+# Claude Code CLI fallback path — a genuinely slower call shape — already
+# uses 600s for the same reason, see _CLAUDE_CODE_TIMEOUT_SECONDS below) —
+# generous enough not to cut off legitimate long-running generation calls
+# (test-case generation, release impact analysis both share this client
+# path), while guaranteeing a hang like this one fails after 5 minutes
+# instead of never.
+_PROVIDER_CALL_TIMEOUT_SECONDS = 300.0
+
+
 def create_ai_client(provider: str, api_key: str):
     """Create and return an AI client for the specified provider."""
     provider = provider.lower()
     if provider == "anthropic":
         try:
             import anthropic
-            return anthropic.Anthropic(api_key=api_key, timeout=300.0)
+            return anthropic.Anthropic(api_key=api_key, timeout=_PROVIDER_CALL_TIMEOUT_SECONDS)
         except ImportError:
             raise ImportError("anthropic package not installed. Run: pip install anthropic")
 
     elif provider == "openai":
         try:
             import openai
-            return openai.OpenAI(api_key=api_key)
+            return openai.OpenAI(api_key=api_key, timeout=_PROVIDER_CALL_TIMEOUT_SECONDS)
         except ImportError:
             raise ImportError("openai package not installed. Run: pip install openai")
 
@@ -235,21 +253,21 @@ def create_ai_client(provider: str, api_key: str):
             import openai
             # Groq ToS: API data is never used for model training.
             # No special header needed — confirmed by their data processing agreement.
-            return openai.OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1")
+            return openai.OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1", timeout=_PROVIDER_CALL_TIMEOUT_SECONDS)
         except ImportError:
             raise ImportError("openai package not installed. Run: pip install openai")
 
     elif provider == "cerebras":
         try:
             import openai
-            return openai.OpenAI(api_key=api_key, base_url="https://api.cerebras.ai/v1")
+            return openai.OpenAI(api_key=api_key, base_url="https://api.cerebras.ai/v1", timeout=_PROVIDER_CALL_TIMEOUT_SECONDS)
         except ImportError:
             raise ImportError("openai package not installed. Run: pip install openai")
 
     elif provider == "togetherai":
         try:
             import openai
-            return openai.OpenAI(api_key=api_key, base_url="https://api.together.xyz/v1")
+            return openai.OpenAI(api_key=api_key, base_url="https://api.together.xyz/v1", timeout=_PROVIDER_CALL_TIMEOUT_SECONDS)
         except ImportError:
             raise ImportError("openai package not installed. Run: pip install openai")
 
@@ -265,6 +283,7 @@ def create_ai_client(provider: str, api_key: str):
                     "X-Title": "Oracle Test Framework",
                     "HTTP-Referer": "https://localhost",
                 },
+                timeout=_PROVIDER_CALL_TIMEOUT_SECONDS,
             )
         except ImportError:
             raise ImportError("openai package not installed. Run: pip install openai")
@@ -290,7 +309,11 @@ def create_ai_client(provider: str, api_key: str):
     elif provider == "gemini":
         try:
             from google import genai
-            return genai.Client(api_key=api_key)
+            from google.genai import types
+            return genai.Client(
+                api_key=api_key,
+                http_options=types.HttpOptions(timeout=int(_PROVIDER_CALL_TIMEOUT_SECONDS * 1000)),
+            )
         except ImportError:
             raise ImportError("google-genai package not installed. Run: pip install google-genai")
 
@@ -419,7 +442,7 @@ def _call_oci(oci_config: dict, model: str, system_prompt: str, user_prompt: str
         raise ValueError("OCI config must include either 'key_file' (path) or 'key_content' (PEM string).")
 
     compartment_id = oci_config.get("compartment_id", oci_config.get("tenancy", ""))
-    client = GenerativeAiInferenceClient(config=config)
+    client = GenerativeAiInferenceClient(config=config, timeout=_PROVIDER_CALL_TIMEOUT_SECONDS)
     serving_mode = OnDemandServingMode(model_id=model)
 
     # Detect model family: Cohere vs Meta Llama
