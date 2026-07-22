@@ -7,7 +7,7 @@
   "confidence": 0.9,
   "verified_by_human": true,
   "expires_at": "2026-10-09T15:12:24.264065+00:00",
-  "usage_count": 0,
+  "usage_count": 1,
   "meta": {
     "module": "AUTO",
     "oracle_release": "AUTO",
@@ -39,7 +39,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "[25D] Inventory Management — Generate a Unique Process Number Per Order Number Using the Generate Shipping Request Process",
+      "tc_name": "[25D] Inventory Management \u2014 Generate a Unique Process Number Per Order Number Using the Generate Shipping Request Process",
       "module": "Inventory Management",
       "test_type": "Functional",
       "ai_based": false,
@@ -53,14 +53,14 @@
       "steps": [
         {
           "step_no": 1,
-          "action": "[25D] Inventory Management — Generate a Unique Process Number Per Order Number Using the Generate Shipping Request Process",
+          "action": "[25D] Inventory Management \u2014 Generate a Unique Process Number Per Order Number Using the Generate Shipping Request Process",
           "expected_result": "The action completes successfully and Oracle Fusion reflects the entered data."
         }
       ],
       "feature_tags": []
     },
     {
-      "tc_name": "[26A] Order Management — AI Agent: Purchase Orders to Sales Orders Converter",
+      "tc_name": "[26A] Order Management \u2014 AI Agent: Purchase Orders to Sales Orders Converter",
       "module": "Order Management",
       "test_type": "Functional",
       "ai_based": true,
@@ -74,14 +74,14 @@
       "steps": [
         {
           "step_no": 1,
-          "action": "[26A] Order Management — AI Agent: Purchase Orders to Sales Orders Converter",
+          "action": "[26A] Order Management \u2014 AI Agent: Purchase Orders to Sales Orders Converter",
           "expected_result": "The action completes successfully and Oracle Fusion reflects the entered data."
         }
       ],
       "feature_tags": []
     },
     {
-      "tc_name": "[25D] Order Management — AI Agent: Purchase Orders to Sales Orders Converter",
+      "tc_name": "[25D] Order Management \u2014 AI Agent: Purchase Orders to Sales Orders Converter",
       "module": "Order Management",
       "test_type": "Functional",
       "ai_based": true,
@@ -95,7 +95,7 @@
       "steps": [
         {
           "step_no": 1,
-          "action": "[25D] Order Management — AI Agent: Purchase Orders to Sales Orders Converter",
+          "action": "[25D] Order Management \u2014 AI Agent: Purchase Orders to Sales Orders Converter",
           "expected_result": "The action completes successfully and Oracle Fusion reflects the entered data."
         }
       ],
