@@ -134,6 +134,49 @@ class CostTracker:
             provider, tokens_used, cost, self._daily_cost_usd,
         )
 
+    def record_llm_call(self, provider: str, model: str, input_tokens: int, output_tokens: int,
+                         call_purpose: str = "", duration_ms: int = 0, job_type: str = "",
+                         cache_read_tokens: int = 0, cache_write_tokens: int = 0) -> None:
+        """
+        Phase 0 (API Token Usage audit) — record REAL per-call token usage
+        pulled from the provider's own response, instead of the notional
+        `record(tokens_used=...)` above which nothing in the codebase ever
+        called. Updates the in-memory daily counters (input+output combined,
+        for the existing pre_flight/stats consumers) and persists a durable
+        row to telemetry_events via core.database — the table already existed
+        with input_tokens/output_tokens columns but nothing wrote to it
+        (confirmed during the audit: 1 synthetic row total, all zeros).
+
+        Best-effort: a telemetry write failure must never break the LLM call
+        it's describing — errors are logged and swallowed, not raised.
+        """
+        total = input_tokens + output_tokens
+        rate = _COST_PER_1K.get(provider, _DEFAULT_COST_PER_1K)
+        cost = total * rate / 1000
+        with self._lock:
+            self._maybe_reset_day()
+            self._daily_tokens += total
+            self._daily_cost_usd += cost
+        logger.debug(
+            "[CostTracker] %s/%s (%s) — in=%d out=%d cache_read=%d cache_write=%d cost=$%.4f",
+            provider, model, call_purpose or "unspecified",
+            input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, cost,
+        )
+        try:
+            from core.database import record_telemetry_event_sync
+            record_telemetry_event_sync(
+                event_type="llm_call",
+                job_type=job_type or call_purpose,
+                provider=provider,
+                model=model,
+                input_tokens=input_tokens,
+                output_tokens=output_tokens,
+                cost_usd=cost,
+                duration_ms=duration_ms,
+            )
+        except Exception as e:
+            logger.debug(f"[CostTracker] telemetry persistence skipped: {e}")
+
     def stats(self) -> dict:
         with self._lock:
             self._maybe_reset_day()

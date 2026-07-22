@@ -145,6 +145,11 @@ class KnowledgeBase:
                 "model": params.get("model", ""),
                 "source_filename": params.get("filename", ""),
                 "process_name": requirements.get("process_name", ""),
+                # Implementation-Aware Test Case Generation, Phase 2 — lets the
+                # match engine check implementation-context compatibility
+                # before reusing a case from this entry verbatim.
+                "business_context_type": requirements.get("business_context_type", ""),
+                "business_context_values": requirements.get("business_context_values", []) or [],
             },
             "keywords": sorted(keywords),
             "summary": {
@@ -264,7 +269,14 @@ class KnowledgeBase:
     def dedup_test_cases(self, test_cases: list, module: str) -> tuple:
         """Split TCs into (unique, duplicates) by semantic similarity against the
         existing KB. A case matching an existing one at >= REUSE_THRESHOLD is a
-        duplicate and should not re-enter the knowledge base."""
+        duplicate and should not re-enter the knowledge base — UNLESS
+        (Implementation-Aware Test Case Generation, Phase 4) they carry
+        different `business_context_value` or `execution_system`: two cases
+        can read as nearly-identical text ("Process receipt confirmation")
+        while validating genuinely different behavior (a 3PL-controlled org
+        vs. a directly-executed one) — merging those would silently drop
+        real coverage, exactly the kind of context-blind merge this whole
+        effort exists to stop."""
         unique, duplicates = [], []
         for tc in test_cases:
             tc_name = tc.get("tc_name", "")
@@ -276,6 +288,9 @@ class KnowledgeBase:
                 hits = semantic_tc_search(tc_name, limit=1, module=module or None,
                                            min_similarity=self.REUSE_THRESHOLD)
                 if hits:
+                    if self._differs_by_context(tc, hits[0], module):
+                        unique.append(tc)
+                        continue
                     tc["_duplicate_of"] = hits[0]["tc_name"]
                     duplicates.append(tc)
                     continue
@@ -283,6 +298,40 @@ class KnowledgeBase:
                 pass
             unique.append(tc)
         return unique, duplicates
+
+    def _differs_by_context(self, tc: dict, hit: dict, module: str) -> bool:
+        """True if `tc` and its semantic-search match `hit` disagree on either
+        business_context_value or execution_system — meaning despite similar
+        wording, they don't validate the same thing and should NOT be deduped
+        away. Both checks only fire when `tc` actually carries a value to
+        compare (nothing to distinguish on otherwise — preserves prior
+        dedup behavior for cases with no context/execution-system tagging)."""
+        tc_context = str(tc.get("business_context_value", "") or "").strip().lower()
+        tc_exec_system = str(tc.get("execution_system", "") or "").strip().lower()
+        if not tc_context and not tc_exec_system:
+            return False
+        try:
+            import core.database as _db
+            full = _db.get_full_tc_by_name_sync(hit["tc_name"], hit.get("module", module))
+        except Exception:
+            return False
+        if not full:
+            return False
+
+        if tc_context:
+            try:
+                hit_contexts = {v.lower() for v in (json.loads(full.get("business_context_values") or "[]") or []) if v}
+            except (TypeError, ValueError):
+                hit_contexts = set()
+            if hit_contexts and tc_context not in hit_contexts:
+                return True
+
+        if tc_exec_system:
+            hit_exec_system = str(full.get("execution_system", "") or "").strip().lower()
+            if hit_exec_system and tc_exec_system != hit_exec_system:
+                return True
+
+        return False
 
     def queue_for_review(self, requirements: dict, test_data: dict, params: dict,
                           job_stats: dict) -> dict:
@@ -518,25 +567,77 @@ class KnowledgeBase:
     REUSE_THRESHOLD = 0.80
     MODIFY_THRESHOLD = 0.40
 
+    def _kb_reuse_decision(self, score: float, full: dict, current_context: list) -> tuple:
+        """
+        Implementation-Aware Test Case Generation, Phase 2 — decide the
+        `kb_reuse_mode` for a semantic hit, not just its raw similarity score.
+        A high topic-similarity score alone doesn't mean the matched case is
+        safe to reuse verbatim: it may have been written for a DIFFERENT
+        implementation context (e.g. a different Inventory Organization type)
+        and carry that context's fabricated/placeholder test data. Returns
+        (match_type, kb_reuse_mode).
+        """
+        if score < self.MODIFY_THRESHOLD or not full:
+            return "generate", "NO_KB_MATCH"
+        if score < self.REUSE_THRESHOLD:
+            return "modify", "ADAPT_TO_IMPLEMENTATION"
+
+        # score >= REUSE_THRESHOLD from here on — context is the deciding factor.
+        try:
+            kb_context = json.loads(full.get("business_context_values") or "[]")
+        except (TypeError, ValueError):
+            kb_context = []
+        kb_context = [v for v in kb_context if v]
+
+        if not current_context:
+            # Nothing to compare against for THIS document — cannot detect a
+            # mismatch, so preserve today's behavior rather than blocking reuse
+            # on an absence of information.
+            return "reuse", "REUSE_AS_IS"
+        if not kb_context:
+            # Legacy entry (predates this field) or a KB case with no recorded
+            # context — never blindly reused; force an adaptation pass so any
+            # placeholder data gets replaced with this document's real context.
+            return "modify", "ADAPT_TO_IMPLEMENTATION"
+
+        current_lower = {v.lower() for v in current_context}
+        kb_lower = {v.lower() for v in kb_context}
+        if current_lower & kb_lower:
+            return "reuse", "REUSE_AS_IS"
+        # Both sides have context, and they don't overlap — this case
+        # demonstrably belongs to a different implementation context. It's
+        # valid, generated Oracle Fusion functionality, just not necessarily
+        # this customer's configuration — surface it separately rather than
+        # merging it into the core suite as if it were.
+        return "modify", "OPTIONAL_STANDARD_FUSION"
+
     def find_match_for_requirement(self, fr_description: str, module: str = "",
-                                    process_name: str = "") -> dict:
+                                    process_name: str = "",
+                                    current_business_context_values: list = None) -> dict:
         """
         Decide whether an existing test case can cover a requirement before
         calling AI at all.
 
-        Returns {"match_type": "reuse"|"modify"|"generate", "tc": dict|None, "score": float}
-          - "reuse":    score >= REUSE_THRESHOLD and full step detail was found —
-                        the case can be used as-is.
-          - "modify":   score >= MODIFY_THRESHOLD (or a keyword hit) — hand to AI
-                        as a concrete adaptation base instead of generating blind.
-          - "generate": nothing close enough was found — AI generates fresh, and
-                        the result is auto-saved back into the KB/KG afterward.
+        Returns {"match_type": "reuse"|"modify"|"generate", "tc": dict|None,
+                  "score": float, "kb_reuse_mode": str}
+          - "reuse" (kb_reuse_mode=REUSE_AS_IS): score >= REUSE_THRESHOLD, full
+            step detail was found, and business context is compatible (or
+            unknown on both sides) — the case can be used as-is.
+          - "modify" (kb_reuse_mode=ADAPT_TO_IMPLEMENTATION or
+            OPTIONAL_STANDARD_FUSION): score >= MODIFY_THRESHOLD, or a
+            REUSE_THRESHOLD-scoring case whose business context doesn't match
+            this document's — hand to AI as an adaptation base rather than
+            reusing verbatim.
+          - "generate" (kb_reuse_mode=NO_KB_MATCH): nothing close enough was
+            found — AI generates fresh, and the result is auto-saved back into
+            the KB/KG afterward.
         """
         query = f"{process_name} {fr_description}".strip()
         if not query:
-            return {"match_type": "generate", "tc": None, "score": 0.0}
+            return {"match_type": "generate", "tc": None, "score": 0.0, "kb_reuse_mode": "NO_KB_MATCH"}
 
         mod_filter = module if module not in ("AUTO", "All", "Other", "") else None
+        current_context = [v for v in (current_business_context_values or []) if v]
 
         try:
             from core.tc_semantic_index import semantic_tc_search, get_index_stats
@@ -548,14 +649,17 @@ class KnowledgeBase:
                     import core.database as _db
                     full = _db.get_full_tc_by_name_sync(top["tc_name"], top.get("module", module))
                     score = top["score"]
-                    if score >= self.REUSE_THRESHOLD and full:
-                        return {"match_type": "reuse", "tc": full, "score": score}
-                    if score >= self.MODIFY_THRESHOLD:
-                        return {"match_type": "modify", "tc": full, "score": score}
+                    if full:
+                        match_type, reuse_mode = self._kb_reuse_decision(score, full, current_context)
+                        if match_type != "generate":
+                            return {"match_type": match_type, "tc": full, "score": score,
+                                    "kb_reuse_mode": reuse_mode}
         except Exception as e:
             logger.debug(f"find_match_for_requirement semantic search failed: {e}")
 
-        # Keyword fallback — full detail is already in the row.
+        # Keyword fallback — full detail is already in the row. Never scores
+        # high enough to be REUSE_THRESHOLD-eligible, so it's always an
+        # adaptation base, same as before this change.
         # search_test_cases_sync widens to all modules when a module has <5 indexed
         # TCs; for a match *decision* (not general retrieval) that's too loose —
         # only accept a fallback hit if its module actually matches.
@@ -564,14 +668,16 @@ class KnowledgeBase:
             rows = _db.search_test_cases_sync(query, module, limit=3)
             for row in rows:
                 if not mod_filter or row.get("module", "") == mod_filter:
-                    return {"match_type": "modify", "tc": row, "score": 0.5}
+                    return {"match_type": "modify", "tc": row, "score": 0.5,
+                            "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION"}
         except Exception as e:
             logger.debug(f"find_match_for_requirement keyword fallback failed: {e}")
 
-        return {"match_type": "generate", "tc": None, "score": 0.0}
+        return {"match_type": "generate", "tc": None, "score": 0.0, "kb_reuse_mode": "NO_KB_MATCH"}
 
     def find_matches_for_requirements(self, requirements: list, module: str = "",
-                                       process_name: str = "") -> dict:
+                                       process_name: str = "",
+                                       current_business_context_values: list = None) -> dict:
         """Batch version of find_match_for_requirement, keyed by FR id."""
         matches = {}
         for fr in requirements:
@@ -579,7 +685,8 @@ class KnowledgeBase:
             if not fr_id:
                 continue
             matches[fr_id] = self.find_match_for_requirement(
-                fr.get("description", ""), module, process_name
+                fr.get("description", ""), module, process_name,
+                current_business_context_values=current_business_context_values,
             )
         return matches
 

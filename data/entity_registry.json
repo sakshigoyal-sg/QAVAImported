@@ -67,6 +67,7 @@
     "SecurityRole",
     "TestScenario",
     "Release",
-    "RedwoodComponent"
+    "RedwoodComponent",
+    "OrganizationalContext"
   ]
 }
