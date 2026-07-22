@@ -6,7 +6,7 @@
   "confidence": 0.82,
   "verified_by_human": true,
   "expires_at": "2027-01-13T04:59:32.639620",
-  "usage_count": 0,
+  "usage_count": 9,
   "source": "seeded_hardcoded",
   "meta": {
     "module": "Manufacturing",
@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Work Order with Valid Data — Manufacturing",
+      "tc_name": "Create and Submit Work Order with Valid Data \u2014 Manufacturing",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -75,7 +75,7 @@
       "expected_final_outcome": "Work Order is successfully created and submitted in Manufacturing. Status reflects successful processing and record is visible in the Manufacturing list view."
     },
     {
-      "tc_name": "Submit Work Order Without Required Item Number — Manufacturing",
+      "tc_name": "Submit Work Order Without Required Item Number \u2014 Manufacturing",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -128,7 +128,7 @@
       "expected_final_outcome": "Oracle Fusion prevents submission of Work Order without the required Item Number. An inline or banner validation error is shown and the record is not persisted."
     },
     {
-      "tc_name": "Release Work Order When Component Has Insufficient On-Hand Quantity — Manufacturing",
+      "tc_name": "Release Work Order When Component Has Insufficient On-Hand Quantity \u2014 Manufacturing",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +178,7 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Work Order gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Work Order gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
     }
   ]
 }
