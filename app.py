@@ -206,10 +206,18 @@ def _job_log(job: Job, message: str, level: str = "info"):
 
 def _update_job(job: Job, status: JobStatus, progress: int, message: str):
     job.status = status
-    job.progress = progress
+    # Never let progress regress on an existing job. A provider-cascade retry
+    # (see _call_with_provider_fallback) re-runs this exact phase sequence
+    # from the top on the SAME job object after real progress was already
+    # made — without this guard, job.progress snaps back down (e.g. 55 -> 30)
+    # while the frontend's bar (which only ever grows, portal.js tgUpdateProgress)
+    # stays at its old peak, so the bar and the "NN%" label visibly disagree.
+    # Every Job starts at progress=0 (see Job dataclass default), so this never
+    # blocks legitimate forward progress on a fresh job or a fresh retry job.
+    job.progress = max(job.progress, progress)
     job.message = message
     _job_log(job, message)
-    logger.info(f"[Job {job.job_id[:8]}] {progress}% — {message}")
+    logger.info(f"[Job {job.job_id[:8]}] {job.progress}% — {message}")
 
 
 _SENSITIVE_PARAM_KEYS = {"api_key", "password", "secret", "token", "fernet_key", "notify_webhook", "oci_config"}
@@ -421,16 +429,57 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
             logger.warning(f"[Job {job_id[:8]}] KB examples retrieval skipped: {_kbe_ex}")
 
         # ── KB-FIRST: Load pre-generated steps for detected module ────────
+        # These are a static, generic per-module starter library — not derived
+        # from this document — so every entry is relevance-filtered against
+        # the document's own business processes/requirements before inclusion,
+        # and honestly tagged OPTIONAL_STANDARD/OPTIONAL_STANDARD_FUSION rather
+        # than left looking indistinguishable from FDD-grounded cases. Without
+        # this, the entire per-module file (100+ generic entries, fabricated
+        # placeholder data) gets wholesale-dumped regardless of whether this
+        # customer's document even discusses that functionality.
         import json as _json
+        import re as _re
         from pathlib import Path as _Path
         _steps_dir = _Path(__file__).parent / "knowledge_base" / "test_steps"
         from core.knowledge_base import resolve_test_steps_file
         _steps_file = resolve_test_steps_file(detected_module, _steps_dir)
+
+        _STOPWORDS = {
+            "with", "from", "that", "this", "into", "when", "have", "will",
+            "shall", "must", "should", "system", "oracle", "fusion", "cloud",
+            "process", "management", "manage", "test", "case", "user", "field",
+        }
+
+        def _keywords(text: str) -> set:
+            return {
+                w for w in _re.findall(r"[a-z]{4,}", (text or "").lower())
+                if w not in _STOPWORDS
+            }
+
+        _doc_keywords = set()
+        for _bp in requirements.get("business_processes", []) or []:
+            _doc_keywords |= _keywords(_bp.get("name", "") if isinstance(_bp, dict) else str(_bp))
+            if isinstance(_bp, dict):
+                _doc_keywords |= _keywords(_bp.get("description", ""))
+        for _fr in requirements.get("functional_requirements", []) or []:
+            _doc_keywords |= _keywords(_fr.get("description", ""))
+            _doc_keywords |= _keywords(" ".join(_fr.get("business_rules", []) or []))
+        _doc_context_type = requirements.get("business_context_type", "")
+
         if _steps_file:
             try:
                 _steps_data = _json.loads(_steps_file.read_text())
                 for _tc_name, _step_info in _steps_data.items():
-                    if not isinstance(_step_info, dict): continue
+                    if not isinstance(_step_info, dict):
+                        continue
+                    _entry_keywords = _keywords(_tc_name) | _keywords(_step_info.get("sub_module", ""))
+                    # Require 2+ shared terms, not just 1 — a single common inventory
+                    # word (e.g. "item", "receive") overlaps almost everything in this
+                    # module's library and filters out nothing.
+                    if _doc_keywords and len(_entry_keywords & _doc_keywords) < 2:
+                        # Not grounded in anything this document actually discusses —
+                        # drop rather than pad the suite with unrelated generic content.
+                        continue
                     _steps_raw = _step_info.get("steps", [])
                     _preconds  = _step_info.get("preconditions", [])
                     _expected  = _step_info.get("expected_final_outcome", "")
@@ -467,6 +516,23 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
                         "actual_result":        "",
                         "pillar":               "Functional",
                         "client_specific":      "NO",
+                        # Honest classification: this is generic standard-library
+                        # content, not grounded in this document's own requirements —
+                        # never present it as equivalent to an FDD-traced CORE case.
+                        "requirement_id":                  "",
+                        "implementation_applicability":    "OPTIONAL_STANDARD",
+                        "oracle_fusion_validity":          "VALID",
+                        "kb_reuse_mode":                   "OPTIONAL_STANDARD_FUSION",
+                        "synthetic_test_data":              True,
+                        "business_context_type":           _doc_context_type,
+                        "business_context_value":          "",
+                        "applicability_rule": (
+                            "Sourced from the generic Oracle Fusion standard-library "
+                            "starter set, keyword-matched to this document's own "
+                            "business processes/requirements but not confirmed as this "
+                            "customer's specific implementation — review before treating "
+                            "as customer-specific coverage."
+                        ),
                     })
                 if kb_sourced_tcs:
                     logger.info(f"[Job {job_id[:8]}] KB-first: loaded {len(kb_sourced_tcs)} pre-validated TCs for {detected_module} (matched {_steps_file.stem})")

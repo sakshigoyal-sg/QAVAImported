@@ -233,12 +233,17 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
         "Test Data", "Expected Result", "Actual Result",
         "Pass / Fail", "Executed By", "Execution Date", "Comments",
         "Client-Specific", "3PL Applicable", "Coverage Status",
+        "Business Context Type", "Business Context Value", "Implementation Applicability",
+        "Oracle Fusion Validity", "Traceability Type", "Execution System",
+        "KB Reuse Mode", "Synthetic Test Data",
     ]
     tc_widths = {
         1: 14, 2: 13, 3: 16, 4: 12, 5: 35, 6: 16, 7: 25, 8: 22, 9: 10, 10: 35,
         11: 8, 12: 45, 13: 45, 14: 28, 15: 28, 16: 45,
         17: 25, 18: 12, 19: 18, 20: 16, 21: 25,
         22: 16, 23: 15, 24: 16,
+        25: 22, 26: 24, 27: 22, 28: 18, 29: 16, 30: 22,
+        31: 18, 32: 16,
     }
 
     for col_idx, header in enumerate(tc_headers, 1):
@@ -286,6 +291,14 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
                 tc.get("client_specific", "NO") if step_idx == 0 else "",
                 tc.get("tpl_applicable", "NO") if step_idx == 0 else "",
                 tc.get("coverage_status", "OK") if step_idx == 0 else "",
+                tc.get("business_context_type", "") if step_idx == 0 else "",
+                tc.get("business_context_value", "") if step_idx == 0 else "",
+                tc.get("implementation_applicability", "") if step_idx == 0 else "",
+                tc.get("oracle_fusion_validity", "") if step_idx == 0 else "",
+                tc.get("traceability_type", "") if step_idx == 0 else "",
+                tc.get("execution_system", "") if step_idx == 0 else "",
+                tc.get("kb_reuse_mode", "") if step_idx == 0 else "",
+                ("YES" if tc.get("synthetic_test_data") else "NO") if step_idx == 0 else "",
             ]
             for col_idx, val in enumerate(row_data, 1):
                 cell = ws3.cell(row=current_row, column=col_idx, value=val)
@@ -328,6 +341,66 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
         for col_idx, val in enumerate(row_data, 1):
             dat(ws5.cell(row=td_row, column=col_idx, value=val), fill=fill)
         ws5.row_dimensions[td_row].height = 35
+
+    # ─────────────────────────────────────────────────────────────────────────
+    # SHEET 5: Traceability Matrix — Requirement → Implementation Applicability
+    #   → Test Case IDs. Scoped to test-generation (separate from and not
+    #   reusing the FDD Generator's own Traceability Matrix sheet in
+    #   generators/fdd_excel_export.py, which is FR/BP-coverage-percentage
+    #   based, not applicability-based).
+    # ─────────────────────────────────────────────────────────────────────────
+    ws6 = wb.create_sheet("Traceability Matrix")
+    ws6.freeze_panes = "A2"
+
+    rtm_headers = [
+        "Req. ID", "Requirement", "Business Context Type", "Business Context Value",
+        "Implementation Applicability", "Oracle Fusion Validity", "Execution System",
+        "Test Case IDs", "Test Case Count",
+    ]
+    rtm_widths = {1: 12, 2: 45, 3: 20, 4: 22, 5: 22, 6: 16, 7: 20, 8: 30, 9: 12}
+
+    for col_idx, header in enumerate(rtm_headers, 1):
+        hdr(ws6.cell(row=1, column=col_idx, value=header), fill=blue_fill)
+    ws6.row_dimensions[1].height = 28
+    set_col_widths(ws6, rtm_widths)
+
+    by_req: dict = {}
+    for tc in test_cases:
+        req_id = tc.get("requirement_id", "") or "(unlinked)"
+        entry = by_req.setdefault(req_id, {
+            "business_context_type": tc.get("business_context_type", ""),
+            "business_context_value": tc.get("business_context_value", ""),
+            "implementation_applicability": tc.get("implementation_applicability", ""),
+            "oracle_fusion_validity": tc.get("oracle_fusion_validity", ""),
+            "execution_system": tc.get("execution_system", ""),
+            "tc_ids": [],
+        })
+        if tc.get("tc_id"):
+            entry["tc_ids"].append(tc["tc_id"])
+
+    req_text_by_id = {
+        fr.get("id", ""): fr.get("description", "")
+        for fr in requirements.get("functional_requirements", [])
+    }
+
+    rtm_row = 2
+    for req_id, entry in sorted(by_req.items()):
+        fill = white_fill if rtm_row % 2 == 0 else blue_alt_fill
+        row_data = [
+            req_id,
+            req_text_by_id.get(req_id, ""),
+            entry["business_context_type"],
+            entry["business_context_value"],
+            entry["implementation_applicability"],
+            entry["oracle_fusion_validity"],
+            entry["execution_system"],
+            ", ".join(entry["tc_ids"]),
+            len(entry["tc_ids"]),
+        ]
+        for col_idx, val in enumerate(row_data, 1):
+            dat(ws6.cell(row=rtm_row, column=col_idx, value=val), fill=fill)
+        ws6.row_dimensions[rtm_row].height = 30
+        rtm_row += 1
 
     # Save
     os.makedirs(output_dir, exist_ok=True)
@@ -549,6 +622,11 @@ def build_json(requirements: dict, test_data: dict, params: dict, output_dir: st
             "provider": params.get("provider", "anthropic"),
             "model": params.get("model", ""),
             "version": "1.0.0",
+            # Phase 1 (Implementation-Aware Test Case Generation) — surfaced here
+            # too, not just inside "analysis", so consumers that only read "meta"
+            # (e.g. the audit tool, dashboards) don't have to know to look deeper.
+            "business_context_type": requirements.get("business_context_type", ""),
+            "business_context_values": requirements.get("business_context_values", []),
         },
         "analysis": requirements,
         "test_scenarios": test_data.get("test_scenarios", []),

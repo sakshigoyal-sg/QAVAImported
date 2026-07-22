@@ -32,20 +32,34 @@ except ImportError:
 logger = logging.getLogger(__name__)
 
 # Bounded fan-out for independent per-chunk LLM calls in generate_test_cases()'s
-# two chunking loops. 4 keeps a typical 3-8 chunk job well within provider RPM
-# limits while still giving a real speedup over fully serial; reduced to 2 when
-# debate mode is on since that adds its own internal per-chunk ThreadPoolExecutor
-# fan-out across providers (core/debate_engine.py::get_debate_caller) that nests
-# with this one. Groq/Cerebras never use this — see _TIGHT_TPM_PROVIDERS inside
+# two chunking loops (and now extract_requirements()'s section loop). Raised
+# 4->6 (2026-07-21): on a 41-chunk job this was the dominant wall-clock cost
+# (41 chunks / 4 workers * ~60-150s/chunk ~= 15-17 minutes of generation alone).
+# 6 still keeps a typical job well within provider RPM limits while cutting
+# that meaningfully; reduced to 2 when debate mode is on since that adds its
+# own internal per-chunk ThreadPoolExecutor fan-out across providers
+# (core/debate_engine.py::get_debate_caller) that nests with this one.
+# Groq/Cerebras never use this — see _TIGHT_TPM_PROVIDERS inside
 # generate_test_cases(): their ~12,000 TPM cap has no token-aware limiter
 # anywhere in this codebase (core/cost_tracker.py only counts requests, not
 # tokens, and isn't wired into this loop), so concurrent chunks would multiply
 # effective TPM against a cap that's already been hit twice historically
 # (non-retryable 413s, worked around via static chunk-size shrinking — see
 # CHUNK_SIZE below). Those providers keep today's exact sequential behavior.
-_CHUNK_CONCURRENCY = int(os.environ.get("TESTGEN_CHUNK_CONCURRENCY", "4"))
+# NOTE: raising this does NOT help a job that's failing on exhausted/invalid
+# provider credentials (401/429/402) — it only helps wall-clock time when the
+# providers are actually healthy; against a quota-capped free tier (e.g.
+# Gemini's ~20 req/day) it can burn the remaining quota faster instead.
+_CHUNK_CONCURRENCY = int(os.environ.get("TESTGEN_CHUNK_CONCURRENCY", "6"))
 
 _TIGHT_TPM_PROVIDERS = {"groq", "cerebras"}
+
+# Phase 2 (API Token Usage audit) — observed real 413 errors quoted
+# "Limit 12000" TPM for Groq's on-demand tier; kept a safety margin below the
+# raw ceiling since our _estimate_tokens is a ~4-char/token approximation,
+# not the provider's exact tokenizer count.
+_PROVIDER_TPM_CEILING = {"groq": 12000, "cerebras": 12000}
+_TPM_SAFETY_MARGIN = 0.8
 
 
 def _effective_chunk_concurrency() -> int:
@@ -55,7 +69,8 @@ def _effective_chunk_concurrency() -> int:
 
 def _call_with_provider_fallback(call_fn: Callable, client, provider: str, model: str,
                                   system_prompt: str, user_prompt: str, max_tokens: int,
-                                  allow_tight_tpm: bool, allowed_providers: list = None) -> str:
+                                  allow_tight_tpm: bool, allowed_providers: list = None,
+                                  call_purpose: str = "") -> str:
     """Try the chunk's primary provider first; if it's exhausted (not just a
     transient blip _call_with_retry can already fix), fall through to the next
     available enterprise provider instead of dropping the whole chunk.
@@ -85,13 +100,30 @@ def _call_with_provider_fallback(call_fn: Callable, client, provider: str, model
     tried = {provider.lower()}
     last_err = None
 
-    if not is_provider_circuit_broken(provider):
+    # Phase 2 (API Token Usage audit) — preflight size check for tight-TPM
+    # providers instead of attempt-then-catch. A request already known to
+    # exceed the provider's TPM ceiling is a guaranteed, non-retryable 413
+    # (confirmed live: "Requested 18048... Limit 12000") — skip straight to
+    # fallback and save the wasted round-trip instead of dispatching it.
+    _oversized_for_primary = False
+    ceiling = _PROVIDER_TPM_CEILING.get(provider.lower())
+    if ceiling is not None:
+        estimated = _estimate_tokens(system_prompt) + _estimate_tokens(user_prompt) + max_tokens
+        if estimated > ceiling * _TPM_SAFETY_MARGIN:
+            _oversized_for_primary = True
+            logger.info(
+                f"[TestGen] Preflight: request ~{estimated} tokens exceeds {provider}'s "
+                f"~{ceiling} TPM ceiling — skipping straight to fallback instead of a "
+                f"guaranteed 413."
+            )
+
+    if not _oversized_for_primary and not is_provider_circuit_broken(provider):
         try:
-            return _call_with_retry(lambda: call_fn(client, provider, model, system_prompt, user_prompt, max_tokens=max_tokens))
+            return _call_with_retry(lambda: call_fn(client, provider, model, system_prompt, user_prompt, max_tokens=max_tokens, call_purpose=call_purpose))
         except Exception as primary_err:
             mark_provider_failure(provider, str(primary_err))
             last_err = primary_err
-    else:
+    elif not _oversized_for_primary:
         logger.info(f"[TestGen] {provider} already circuit-broken this job — skipping straight to fallback")
 
     for fb_provider, fb_key, fb_model in get_enterprise_providers(providers=allowed_providers):
@@ -106,7 +138,7 @@ def _call_with_provider_fallback(call_fn: Callable, client, provider: str, model
             continue
         logger.info(f"[TestGen] Chunk fallback: {provider} exhausted, retrying with {fb_provider}...")
         try:
-            return _call_with_retry(lambda: call_fn(fb_client, fb_provider, fb_model, system_prompt, user_prompt, max_tokens=max_tokens))
+            return _call_with_retry(lambda: call_fn(fb_client, fb_provider, fb_model, system_prompt, user_prompt, max_tokens=max_tokens, call_purpose=call_purpose))
         except Exception as fb_err:
             mark_provider_failure(fb_provider, str(fb_err))
             last_err = fb_err
@@ -431,17 +463,55 @@ def _call_oci(oci_config: dict, model: str, system_prompt: str, user_prompt: str
         raise RuntimeError(f"Could not extract text from OCI response: {type(chat_response)}")
 
 
-def call_ai(client, provider: str, model: str, system_prompt: str, user_prompt: str, max_tokens: int = 4096) -> str:
+def _record_llm_usage(provider: str, model: str, input_tokens: int, output_tokens: int,
+                       call_purpose: str, duration_ms: int,
+                       cache_read_tokens: int = 0, cache_write_tokens: int = 0) -> None:
+    """Phase 0 (API Token Usage audit) — best-effort real usage recording.
+    Never allowed to break the LLM call it's describing."""
+    if not input_tokens and not output_tokens:
+        return
+    try:
+        from .cost_tracker import cost_tracker
+        cost_tracker.record_llm_call(
+            provider=provider, model=model, input_tokens=input_tokens, output_tokens=output_tokens,
+            call_purpose=call_purpose, duration_ms=duration_ms,
+            cache_read_tokens=cache_read_tokens, cache_write_tokens=cache_write_tokens,
+        )
+    except Exception as e:
+        logger.debug(f"[TestGen] usage recording skipped: {e}")
+
+
+def call_ai(client, provider: str, model: str, system_prompt: str, user_prompt: str, max_tokens: int = 4096,
+            call_purpose: str = "") -> str:
     """Unified AI call — handles Anthropic, OpenAI, and OCI APIs."""
     provider = provider.lower()
+    _t0 = time.time()
 
     if provider == "anthropic":
+        # Phase 1 (API Token Usage audit) — system_prompt is identical across
+        # every call in a job (extraction sections, generation chunks,
+        # top-ups, custom-TCs all pass the same string). Marking it as an
+        # ephemeral cache breakpoint lets every call after the first in a job
+        # hit Anthropic's prompt cache for this block instead of being billed
+        # as fresh input tokens. Cache-ineligible calls (short system_prompt
+        # under Anthropic's minimum cacheable length, or a cold cache) simply
+        # behave exactly as before — this is additive, not a behavior change.
         response = client.messages.create(
             model=model,
             max_tokens=max_tokens,
-            system=system_prompt,
+            system=[{"type": "text", "text": system_prompt, "cache_control": {"type": "ephemeral"}}],
             messages=[{"role": "user", "content": user_prompt}],
         )
+        usage = getattr(response, "usage", None)
+        if usage is not None:
+            _record_llm_usage(
+                provider, model,
+                input_tokens=getattr(usage, "input_tokens", 0) or 0,
+                output_tokens=getattr(usage, "output_tokens", 0) or 0,
+                call_purpose=call_purpose, duration_ms=int((time.time() - _t0) * 1000),
+                cache_read_tokens=getattr(usage, "cache_read_input_tokens", 0) or 0,
+                cache_write_tokens=getattr(usage, "cache_creation_input_tokens", 0) or 0,
+            )
         return response.content[0].text
 
     elif provider in ("openai", "groq", "openrouter", "cerebras", "togetherai"):
@@ -453,6 +523,14 @@ def call_ai(client, provider: str, model: str, system_prompt: str, user_prompt: 
                 {"role": "user", "content": user_prompt},
             ],
         )
+        usage = getattr(response, "usage", None)
+        if usage is not None:
+            _record_llm_usage(
+                provider, model,
+                input_tokens=getattr(usage, "prompt_tokens", 0) or 0,
+                output_tokens=getattr(usage, "completion_tokens", 0) or 0,
+                call_purpose=call_purpose, duration_ms=int((time.time() - _t0) * 1000),
+            )
         content = response.choices[0].message.content
         if content is None:
             # OpenAI-compatible providers can return a technically-successful
@@ -492,6 +570,14 @@ def call_ai(client, provider: str, model: str, system_prompt: str, user_prompt: 
             contents=user_prompt,
             config=types.GenerateContentConfig(**config_kwargs),
         )
+        usage = getattr(response, "usage_metadata", None)
+        if usage is not None:
+            _record_llm_usage(
+                provider, model,
+                input_tokens=getattr(usage, "prompt_token_count", 0) or 0,
+                output_tokens=getattr(usage, "candidates_token_count", 0) or 0,
+                call_purpose=call_purpose, duration_ms=int((time.time() - _t0) * 1000),
+            )
         if response.text is not None:
             return response.text
         # Fallback: extract from candidate parts
@@ -738,6 +824,8 @@ REQUIREMENTS_SCHEMA = """{
   "process_name": "<primary business process>",
   "module": "<the SPECIFIC Oracle module, e.g. Procurement, Accounts Payable, Inventory Management, Global Human Resources — NEVER the broader pillar like SCM/HCM/Financials>",
   "release": "<oracle release e.g. 26A>",
+  "business_context_type": "<the organizational-context concept THIS document actually uses, in its own words — e.g. 'Inventory Organization' for an Inventory FDD, 'Ledger / Legal Entity / Business Unit' for a Financials FDD, 'Legal Employer / Department / Location' for an HCM FDD. Infer this from the document's own language — do not force it into a fixed list.>",
+  "business_context_values": ["<concrete values of that context type actually named in the document, e.g. 'Manufacturing facility', '3PL/WMS controlled facility' — leave empty if the document names none>"],
   "business_processes": [
     {
       "id": "BP-001",
@@ -771,7 +859,9 @@ REQUIREMENTS_SCHEMA = """{
   ],
   "integrations": [
     {"system": "<system name>", "direction": "inbound|outbound|bidirectional",
-     "trigger": "<trigger>", "data_exchanged": "<fields>"}
+     "trigger": "<trigger>", "data_exchanged": "<fields>",
+     "failure_handling": "<how the document says failures are handled — retry, manual resubmission, alert, none mentioned — leave blank if the document doesn't say>",
+     "reconciliation_required": "<true if the document describes balance/quantity/status tie-out between this system and Fusion for this integration, else false>"}
   ],
   "data_flows": ["<flow e.g. Requisition → PO → Supplier>"],
   "test_data_requirements": ["<specific data set needed>"],
@@ -845,6 +935,7 @@ def extract_requirements(client, provider: str, model: str, parsed: ParsedDocume
     merged: dict = {
         "module": "", "oracle_release": "", "document_type": parsed.doc_type_hint,
         "project_name": parsed.filename,
+        "business_context_type": "", "business_context_values": [],
         "business_processes": [], "functional_requirements": [],
         "non_functional_requirements": [], "test_data_requirements": [],
         "integrations": [], "explicit_test_scenarios": [], "variant_families": [],
@@ -857,14 +948,21 @@ def extract_requirements(client, provider: str, model: str, parsed: ParsedDocume
     fr_counter = 0
     failed_sections = 0
 
-    for idx, section in enumerate(sections):
-        logger.info(f"[Extract] Section {idx + 1}/{total} ({len(section):,} chars)...")
-        if progress_cb:
-            progress_cb(f"Extracting requirements — section {idx + 1}/{total}...", frac=idx / total)
+    # Sections are independent LLM calls merged in original order below, so
+    # extraction is embarrassingly parallel — was a plain sequential loop,
+    # which on a real multi-section document meant ~80s per section back to
+    # back (3 sections = ~4 minutes) before generation could even start.
+    # Tight-TPM providers (Groq/Cerebras) keep the original sequential
+    # behavior — see _TIGHT_TPM_PROVIDERS — so concurrent section calls can't
+    # multiply against their ~12,000 TPM cap.
+    section_results = [None] * total
+    section_errors = {}
+
+    def _run_section(idx: int) -> None:
         try:
-            result = _extract_section(
+            section_results[idx] = _extract_section(
                 client, provider, model, system_prompt,
-                section, parsed, section_num=idx + 1, total_sections=total
+                sections[idx], parsed, section_num=idx + 1, total_sections=total
             )
         except Exception as e:
             # This is a provider/network failure, not the AI legitimately
@@ -872,7 +970,32 @@ def extract_requirements(client, provider: str, model: str, parsed: ParsedDocume
             # empty extraction, or callers (the enterprise cascade) will treat
             # a billing/rate-limit outage as "document has no content" and
             # give up instead of retrying with the next provider.
-            logger.warning(f"[Extract] Section {idx + 1} failed: {e}. Skipping.")
+            section_errors[idx] = e
+
+    if total > 1 and provider.lower() not in _TIGHT_TPM_PROVIDERS:
+        _max_workers = min(total, _effective_chunk_concurrency())
+        _sections_done = 0
+        with ThreadPoolExecutor(max_workers=_max_workers) as pool:
+            futures = {pool.submit(_run_section, idx): idx for idx in range(total)}
+            for fut in as_completed(futures):
+                _sections_done += 1
+                if progress_cb:
+                    progress_cb(f"Extracting requirements — {_sections_done}/{total} section(s) done...",
+                                frac=_sections_done / total)
+    else:
+        for idx in range(total):
+            logger.info(f"[Extract] Section {idx + 1}/{total} ({len(sections[idx]):,} chars)...")
+            if progress_cb:
+                progress_cb(f"Extracting requirements — section {idx + 1}/{total}...", frac=idx / total)
+            _run_section(idx)
+
+    for idx in range(total):
+        if idx in section_errors:
+            logger.warning(f"[Extract] Section {idx + 1} failed: {section_errors[idx]}. Skipping.")
+            failed_sections += 1
+            continue
+        result = section_results[idx]
+        if result is None:
             failed_sections += 1
             continue
 
@@ -883,6 +1006,11 @@ def extract_requirements(client, provider: str, model: str, parsed: ParsedDocume
             merged["oracle_release"] = result["oracle_release"]
         if not merged["project_name"] and result.get("project_name"):
             merged["project_name"] = result["project_name"]
+        if not merged["business_context_type"] and result.get("business_context_type"):
+            merged["business_context_type"] = result["business_context_type"]
+        for value in result.get("business_context_values", []) or []:
+            if value and value not in merged["business_context_values"]:
+                merged["business_context_values"].append(value)
 
         # Merge business processes (deduplicate by name)
         for bp in result.get("business_processes", []):
@@ -1002,12 +1130,20 @@ EXTRACTION REQUIREMENTS — be exhaustive and specific:
    behavior), extract them as a "variant_families" entry with EVERY named value listed — one test case must be
    generated per named value, not one generic case for the category. Do not extract a family for something the
    document treats as interchangeable/undifferentiated (e.g. "various suppliers" with no named distinction).
+9. Identify the ORGANIZATIONAL/BUSINESS CONTEXT this document's module actually uses — e.g. an Inventory
+   Management document names "Inventory Organization" types (manufacturing facility, 3PL/WMS-controlled
+   facility, consigned-stock organization, etc.); a Financials document names Ledger/Legal Entity/Business Unit;
+   an HCM document names Legal Employer/Department/Location; a Procurement document names Procurement BU/
+   Requisitioning BU. Infer the correct label and values from THIS document's own language — do not force it
+   into any fixed list, and do not invent values the document doesn't actually name. Populate
+   "business_context_type" (the label) and "business_context_values" (every concrete value named). Leave
+   "business_context_values" empty if the document doesn't name any — do not fabricate placeholders.
 
 Return ONLY this exact JSON structure (no other text, no markdown):
 {REQUIREMENTS_SCHEMA}"""
 
     def _call():
-        return call_ai(client, provider, model, system_prompt, user_prompt, max_tokens=8192)
+        return call_ai(client, provider, model, system_prompt, user_prompt, max_tokens=8192, call_purpose="extraction")
 
     raw = _call_with_retry(_call)
     return _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=user_prompt)
@@ -1036,6 +1172,8 @@ TEST_CASES_SCHEMA = """{
       "pillar": "Functional|Integration|Security|Performance",
       "module": "<Oracle module>",
       "sub_module": "<Oracle sub-module>",
+      "business_context_type": "<from the requirement's business context, e.g. 'Inventory Organization' — leave blank if none applies>",
+      "business_context_value": "<the specific value this case applies to, e.g. '3PL/WMS controlled facility' — leave blank if this case isn't context-specific>",
       "summary": "<one sentence: what this validates>",
       "tc_name": "<Specific, action-first description of exactly what this case validates — 8 to 15 words. Make every tc_name unique and self-explanatory. GOOD: 'Create AP Invoice with 3-Way Match Against Open PO and Confirmed Receipt' or 'Block Invoice Submission When Unit Price Exceeds PO Tolerance by 15%'. BAD: 'Accounts Payable - Invoice Entry - Positive'>",
       "test_type": "Positive|Negative|Boundary|Security|Integration|Reconciliation|Resilience",
@@ -1046,6 +1184,7 @@ TEST_CASES_SCHEMA = """{
         "<config prerequisite>"
       ],
       "test_data": {"<Oracle field label>": "<specific realistic value>"},
+      "synthetic_test_data": false,
       "steps": [
         {
           "step_no": 1,
@@ -1078,6 +1217,199 @@ TEST_CASES_SCHEMA = """{
     "requirements_covered": 0
   }
 }"""
+
+# Phase 1 (API Token Usage audit) — appended once onto system_prompt (see
+# generate_test_cases's single `system_prompt = build_system_prompt(...)`
+# assignment) instead of being re-embedded inline in every chunk/topup/
+# custom-TCs user prompt. TEST_CASES_SCHEMA is 100% job-invariant text (a
+# literal constant, no chunk-specific interpolation), so moving it here lets
+# it ride the same Anthropic prompt-cache hit as the rest of system_prompt
+# across every one of a job's ~12-15 generation calls, instead of being
+# billed as fresh input tokens on each one. Content is unchanged from what
+# was previously inlined — only its position (system vs. user turn) moved.
+TEST_CASES_OUTPUT_SCHEMA_INSTRUCTIONS = f"""
+
+━━━ OUTPUT SCHEMA (applies to every test-case generation call in this job) ━━━
+Return ONLY valid JSON matching this exact structure — no markdown, no explanation:
+{TEST_CASES_SCHEMA}"""
+
+
+# Signals that a requirement/business process is explicitly flagged as not-yet-confirmed
+# in the source document — mirrors real FDD sections like "Potential Functional
+# Extensions" (e.g. the SolarEdge Inventory FDD's "Picking Algorithm", explicitly
+# "need to be confirmed by SolarEdge"). Matched against the FR/BP's own text, not
+# inferred — never guess a feature is unconfirmed without the document saying so.
+_POTENTIAL_UNCONFIRMED_MARKERS = (
+    "potential functional extension", "to be confirmed", "tbc", "not yet confirmed",
+    "not yet approved", "proposed extension", "future extension", "yet to be approved",
+)
+
+
+def _classify_applicability(requirements: dict, detected_module: str) -> dict:
+    """
+    Implementation-Aware Test Case Generation, Phase 1 — Applicability Engine.
+
+    Assigns each functional requirement an `implementation_applicability` status
+    (CORE/CONFIGURED/CUSTOM/INTEGRATION/EXTERNAL_EXECUTION/OPTIONAL_STANDARD/
+    POTENTIAL/OUT_OF_SCOPE/UNKNOWN_REQUIRES_REVIEW), an `oracle_fusion_validity`
+    (VALID/INVALID/UNKNOWN — a separate axis from applicability: whether this is
+    real Oracle Fusion functionality at all, independent of whether the customer
+    implements it), and a `business_context_value` (which of the document's own
+    business_context_values this requirement applies to, if any).
+
+    Deliberately heuristic and grounded only in what's actually in `requirements`
+    — never invents a classification the document doesn't support. Every FR that
+    traces to real document text and isn't flagged unconfirmed defaults to CORE;
+    nothing here fabricates CUSTOM/CONFIGURED/INTEGRATION distinctions that would
+    require deeper cross-referencing than Phase 1 does (that's Phase 2/3 work,
+    layered on top of this map without changing its shape).
+
+    Returns: {fr_id: {"implementation_applicability": ..., "oracle_fusion_validity": ...,
+                       "business_context_value": ..., "applicability_rule": ...,
+                       "traceability_type": ..., "execution_system": ...}}
+    """
+    frs = requirements.get("functional_requirements", [])
+    integrations = requirements.get("integrations", [])
+    context_values = requirements.get("business_context_values", []) or []
+    context_type = requirements.get("business_context_type", "")
+
+    # Map FR id -> named external system, when this FR is tied to an integration.
+    fr_integration_system: dict = {}
+    for integ in integrations:
+        system = integ.get("system", "")
+        trigger = (integ.get("trigger", "") or "").lower()
+        if not system:
+            continue
+        for fr in frs:
+            fr_text = (fr.get("description", "") + " " + " ".join(fr.get("business_rules", []) or [])).lower()
+            if trigger and (trigger in fr_text or system.lower() in fr_text):
+                fr_integration_system[fr.get("id", "")] = system
+
+    applicability_map: dict = {}
+    for fr in frs:
+        fr_id = fr.get("id", "")
+        fr_text = (
+            fr.get("description", "") + " " +
+            " ".join(fr.get("business_rules", []) or []) + " " +
+            (fr.get("acceptance_criteria", "") or "")
+        ).lower()
+
+        if not fr_id or not fr.get("description"):
+            applicability_map[fr_id] = {
+                "implementation_applicability": "UNKNOWN_REQUIRES_REVIEW",
+                "oracle_fusion_validity": "UNKNOWN",
+                "business_context_value": "",
+                "applicability_rule": "No requirement text to classify against.",
+                "traceability_type": "DIRECT",
+                "execution_system": f"Oracle Fusion {detected_module}" if detected_module and detected_module != "AUTO" else "",
+            }
+            continue
+
+        is_potential = any(marker in fr_text for marker in _POTENTIAL_UNCONFIRMED_MARKERS)
+        matched_value = next((v for v in context_values if v and v.lower() in fr_text), "")
+
+        if fr_id in fr_integration_system:
+            applicability = "INTEGRATION"
+            execution_system = fr_integration_system[fr_id]
+            rule = f"Requirement is fulfilled via integration with {execution_system}."
+            traceability_type = "INTEGRATION"
+        elif is_potential:
+            applicability = "POTENTIAL"
+            execution_system = f"Oracle Fusion {detected_module}" if detected_module and detected_module != "AUTO" else ""
+            rule = "Document explicitly marks this as a potential/unconfirmed extension, not yet approved."
+            traceability_type = "DIRECT"
+        else:
+            applicability = "CORE"
+            execution_system = f"Oracle Fusion {detected_module}" if detected_module and detected_module != "AUTO" else ""
+            rule = f"Traces directly to {fr_id} in the source document."
+            if matched_value:
+                rule += f" Applies specifically to {context_type or 'business context'}: {matched_value}."
+            traceability_type = "DIRECT"
+
+        applicability_map[fr_id] = {
+            "implementation_applicability": applicability,
+            "oracle_fusion_validity": "VALID",
+            "business_context_value": matched_value,
+            "applicability_rule": rule,
+            "traceability_type": traceability_type,
+            "execution_system": execution_system,
+        }
+
+    return applicability_map
+
+
+def _apply_applicability_tags(tc: dict, applicability_map: dict, detected_module: str,
+                               kb_reuse_mode_map: dict = None) -> None:
+    """
+    Force-set (not setdefault) the Phase-1 classification fields on a generated
+    test case from the precomputed `applicability_map`, keyed by requirement_id.
+    Force-set rather than setdefault: classification must come from the
+    deterministic map, not from whatever a weaker/faster model happened to guess
+    per test case — keeps every case for the same requirement consistently
+    tagged. Cases with no requirement_id (KB-reused/custom cases not tied to a
+    specific FR) get the safe UNKNOWN_REQUIRES_REVIEW default rather than being
+    silently assumed CORE.
+
+    Also tags `kb_reuse_mode` (Phase 2: REUSE_AS_IS/ADAPT_TO_IMPLEMENTATION/
+    OPTIONAL_STANDARD_FUSION/NO_KB_MATCH) from `kb_reuse_mode_map`, keyed the
+    same way — set here rather than trusted from the LLM's own output.
+    """
+    fr_id = tc.get("requirement_id", "")
+    if kb_reuse_mode_map is not None:
+        tc["kb_reuse_mode"] = kb_reuse_mode_map.get(fr_id, "NO_KB_MATCH")
+    else:
+        tc.setdefault("kb_reuse_mode", "NO_KB_MATCH")
+    tc.setdefault("synthetic_test_data", False)
+
+    info = applicability_map.get(fr_id)
+    if info is None:
+        tc.setdefault("business_context_type", "")
+        tc.setdefault("business_context_value", "")
+        tc["implementation_applicability"] = tc.get("implementation_applicability") or "UNKNOWN_REQUIRES_REVIEW"
+        tc["oracle_fusion_validity"] = tc.get("oracle_fusion_validity") or "UNKNOWN"
+        tc["applicability_rule"] = tc.get("applicability_rule") or "No matching requirement_id to classify against."
+        tc["traceability_type"] = tc.get("traceability_type") or "DIRECT"
+        tc["execution_system"] = tc.get("execution_system") or (
+            f"Oracle Fusion {detected_module}" if detected_module and detected_module != "AUTO" else ""
+        )
+        return
+
+    tc.setdefault("business_context_type", tc.get("business_context_type", ""))
+    tc["business_context_value"] = tc.get("business_context_value") or info["business_context_value"]
+    tc["implementation_applicability"] = info["implementation_applicability"]
+    tc["oracle_fusion_validity"] = info["oracle_fusion_validity"]
+    tc["applicability_rule"] = info["applicability_rule"]
+    tc["traceability_type"] = info["traceability_type"]
+    tc["execution_system"] = tc.get("execution_system") or info["execution_system"]
+
+
+_HIGH_RISK_APPLICABILITY = {"POTENTIAL", "CUSTOM", "UNKNOWN_REQUIRES_REVIEW"}
+
+
+def _chunk_is_high_risk(frs: list, applicability_map: dict, integrations: list) -> bool:
+    """Phase 4 (API Token Usage audit) — cost-aware debate gating. A chunk is
+    worth a second (debate) opinion when it carries genuine ambiguity a
+    single pass is more likely to get wrong: an unconfirmed/custom/
+    not-yet-classified requirement (Implementation-Aware Test Case
+    Generation's own applicability buckets), an oracle_fusion_validity the
+    Phase 1 classifier couldn't confirm, or an integration with documented
+    failure/reconciliation behavior to get right. Straightforward CORE/
+    CONFIGURED CRUD requirements with no integration complexity don't need
+    5x the calls to generate correctly."""
+    for fr in frs:
+        info = applicability_map.get(fr.get("id", ""))
+        if not info:
+            continue
+        if info.get("implementation_applicability") in _HIGH_RISK_APPLICABILITY:
+            return True
+        if info.get("oracle_fusion_validity") == "UNKNOWN":
+            return True
+    for integ in integrations or []:
+        if not isinstance(integ, dict):
+            continue
+        if integ.get("failure_handling") or integ.get("reconciliation_required"):
+            return True
+    return False
 
 
 def _build_kb_context(kb_examples: list) -> str:
@@ -1182,17 +1514,187 @@ def _build_similar_tc_context(similar_tcs: list) -> str:
     return "\n".join(lines)
 
 
+def _build_match_guidance_block(frs: list, matches: dict) -> str:
+    """Phase 3 (API Token Usage audit) — pure text formatting, no side effects
+    (usage_count increments and reuse_tcs stay in generate_test_cases()'s one
+    global pass over ALL FRs). Previously this exact text was built once for
+    the WHOLE document's matched FRs and then resent, unchanged, in every
+    chunk's prompt — a chunk covering FR-010..FR-012 was still being handed
+    reuse/adapt guidance for FR-001..FR-009 and everything else in the
+    document. Called per chunk with only that chunk's own FRs so each call
+    only pays for guidance relevant to what it's actually generating."""
+    reuse_lines, modify_lines = [], []
+    for fr in frs:
+        fr_id = fr.get("id", "")
+        m = matches.get(fr_id)
+        if not m or m["match_type"] == "generate" or not m.get("tc"):
+            continue
+        tc = m["tc"]
+        tc_name = tc.get("tc_name", "")
+        if m["match_type"] == "reuse":
+            reuse_lines.append(f"  {fr_id}: reused existing case \"{tc_name}\" (similarity {m['score']:.2f}) — do not duplicate this as a Positive case, only generate Negative/Boundary/Security variants for {fr_id}.")
+        elif m["match_type"] == "modify":
+            reuse_mode = m.get("kb_reuse_mode", "ADAPT_TO_IMPLEMENTATION")
+            if reuse_mode == "OPTIONAL_STANDARD_FUSION":
+                guidance = (
+                    "this case is valid Oracle Fusion functionality for a DIFFERENT implementation "
+                    "context than this document's — do not present it as core to this customer's "
+                    "implementation; use it only as a structural reference for the flow, and generate "
+                    "a case grounded in THIS document's own business context instead."
+                )
+            else:
+                guidance = (
+                    "adapt this existing case rather than inventing a new approach, but replace ANY "
+                    "organization/item/supplier/customer names or codes below with real values from "
+                    "THIS document if it names any — never carry over placeholder data from a "
+                    "different implementation."
+                )
+            modify_lines.append(
+                f"  {fr_id}: {guidance}\n"
+                f"    tc_name: {tc_name}\n"
+                f"    steps: {tc.get('steps_text', '')[:400]}\n"
+                f"    test_data (reference only, replace if this document names its own values): {tc.get('test_data_raw', '')[:200]}"
+            )
+    if not reuse_lines and not modify_lines:
+        return ""
+    parts = ["\n\nEXISTING TEST CASES FOUND IN KNOWLEDGE BASE (use these, do not regenerate from scratch):"]
+    if reuse_lines:
+        parts.append("Already reused as-is (skip Positive case for these requirements):\n" + "\n".join(reuse_lines))
+    if modify_lines:
+        parts.append("Adapt these for the matching requirement:\n" + "\n".join(modify_lines))
+    return "\n".join(parts)
+
+
 # Canonical 5-type mandate applied to every requirement in the standard
 # (non-project-specific) generation path. Shared with core/l3_gap_closer.py
 # so taxonomy-gap closure produces the same depth of coverage as regular
 # document-driven generation instead of a single Positive-only case.
 STANDARD_TEST_TYPE_MANDATE = [
     {"test_type": "Positive", "instruction": "happy path: all fields valid, workflow completes, record created/approved. tc_name describes the successful business outcome."},
-    {"test_type": "Negative", "instruction": "missing mandatory field: leave one required field blank and submit. tc_name states which field is missing and what Oracle error fires."},
-    {"test_type": "Negative", "instruction": "business rule violation: duplicate record, invalid combination, or amount out of tolerance. tc_name states the exact rule violated."},
-    {"test_type": "Boundary", "instruction": "edge value: max character length, zero quantity, past/future date, or minimum/maximum amount. tc_name states the exact boundary tested."},
-    {"test_type": "Security", "instruction": "wrong role: attempt the action as a role without permission. tc_name states the unauthorized role and what access is blocked."},
+    {"test_type": "Negative", "instruction": "missing mandatory field: leave one required field blank and submit. tc_name states which field is missing and what Oracle error fires.",
+     "relevance": "mandatory_field"},
+    {"test_type": "Negative", "instruction": "business rule violation: duplicate record, invalid combination, or amount out of tolerance. tc_name states the exact rule violated.",
+     "relevance": "business_rule"},
+    {"test_type": "Boundary", "instruction": "edge value: max character length, zero quantity, past/future date, or minimum/maximum amount. tc_name states the exact boundary tested.",
+     "relevance": "boundary_field"},
+    {"test_type": "Security", "instruction": "wrong role: attempt the action as a role without permission. tc_name states the unauthorized role and what access is blocked.",
+     "relevance": "role_rule"},
 ]
+
+
+def _relevant_test_types_for_fr(fr: dict) -> list:
+    """
+    Implementation-Aware Test Case Generation, Phase 4 — only mandate a
+    scenario type when the FR actually implies it, instead of blindly
+    generating all 5 STANDARD_TEST_TYPE_MANDATE entries for every requirement
+    regardless of content. Positive is always relevant (every requirement has
+    a happy path). Each other entry's "relevance" tag maps to a concrete
+    signal in the FR's own extracted fields — never invented, only detected:
+      - mandatory_field: at least one field_definition has mandatory=true
+      - business_rule:   business_rules is non-empty
+      - boundary_field:  a field_definition has max_length, or is numeric/date/currency
+      - role_rule:       a business_rule/validation_rule mentions a role/permission/
+                          authorization concept
+    A weaker signal set than none of these being present still yields just
+    Positive — not zero coverage, and not an invented boundary/security case
+    with no textual basis.
+    """
+    relevant = [STANDARD_TEST_TYPE_MANDATE[0]]  # Positive always applies
+
+    field_defs = fr.get("field_definitions", []) or []
+    business_rules = fr.get("business_rules", []) or []
+    validation_rules = fr.get("validation_rules", []) or []
+    rule_text = " ".join(str(r) for r in (business_rules + validation_rules)).lower()
+
+    has_mandatory_field = any(isinstance(f, dict) and f.get("mandatory") for f in field_defs)
+    has_boundary_field = any(
+        isinstance(f, dict) and (f.get("max_length") or f.get("type") in ("number", "date", "currency"))
+        for f in field_defs
+    )
+    has_role_signal = any(
+        kw in rule_text for kw in ("role", "permission", "authoriz", "access", "privilege")
+    )
+
+    for entry in STANDARD_TEST_TYPE_MANDATE[1:]:
+        rel = entry.get("relevance")
+        if rel == "mandatory_field" and has_mandatory_field:
+            relevant.append(entry)
+        elif rel == "business_rule" and business_rules:
+            relevant.append(entry)
+        elif rel == "boundary_field" and has_boundary_field:
+            relevant.append(entry)
+        elif rel == "role_rule" and has_role_signal:
+            relevant.append(entry)
+
+    return relevant
+
+
+def _estimate_tokens(text: str) -> int:
+    """Cheap, dependency-free token estimate (~4 chars/token, the standard
+    rule-of-thumb for English/JSON text across GPT/Claude/Llama-family
+    tokenizers). Not exact — good enough to size chunks and preflight-route
+    providers without an extra API call or a heavyweight tokenizer dependency.
+    Phase 2 (API Token Usage audit)."""
+    return max(1, len(text or "") // 4)
+
+
+# Phase 2 (API Token Usage audit) — replaces the old flat
+# `CHUNK_SIZE = 2 if provider in _TIGHT_TPM_PROVIDERS else 3` constant, which
+# was tuned once for one FR-size/mandate combination (see the historical note
+# on _TIGHT_TPM_PROVIDERS above) and could still overshoot a provider's TPM
+# ceiling for a larger mandate, or undershoot it for a smaller one — paying
+# more per-chunk fixed overhead (schema+mandate+kb_block resend) than
+# necessary. Tight-TPM providers (Groq/Cerebras, ~12,000 TPM observed) get a
+# smaller expected-output budget; everything else gets a larger one, both
+# comfortably under max_tokens=8192 output to avoid truncation.
+_TIGHT_TPM_MAX_EXPECTED_CASES = 4
+_STANDARD_MAX_EXPECTED_CASES = 9
+
+
+def _pack_frs_by_budget(frs: list, fr_matches: dict, test_type_mandate: list,
+                         max_expected_cases: int) -> list:
+    """Pack consecutive FRs into chunks so each chunk's _expected_case_count
+    stays under max_expected_cases, instead of a flat FR-count slice. A
+    single FR whose own mandate already exceeds the budget still gets its
+    own chunk (never dropped) — the budget bounds groups, not individual FRs.
+    Preserves input order (matches the prior slice-based chunking's ordering
+    guarantees)."""
+    if not frs:
+        return []
+    chunks: list = []
+    current: list = []
+    for fr in frs:
+        candidate = current + [fr]
+        if current and _expected_case_count(candidate, fr_matches, test_type_mandate) > max_expected_cases:
+            chunks.append(current)
+            current = [fr]
+        else:
+            current = candidate
+    if current:
+        chunks.append(current)
+    return chunks
+
+
+def _expected_case_count(frs: list, fr_matches: dict, test_type_mandate: list = None) -> int:
+    """
+    How many test cases this chunk should produce, used by the top-up
+    mechanism to detect a shortfall. With a project-specific mandate this is
+    still a flat len(frs) * len(mandate). Without one (the standard path),
+    Phase 4 made the per-FR type count variable (_relevant_test_types_for_fr),
+    so this sums the real relevant-type count per FR instead of assuming a
+    flat 5 — a FR relevant for only Positive+Negative shouldn't make the
+    top-up mechanism think 3 cases are "missing" when none are.
+    """
+    if test_type_mandate:
+        return len(frs) * len(test_type_mandate)
+    total = 0
+    for fr in frs:
+        fr_id = fr.get("id", "")
+        n = len(_relevant_test_types_for_fr(fr))
+        if fr_matches and fr_matches.get(fr_id, {}).get("match_type") == "reuse":
+            n -= 1  # Positive already covered by the KB reuse
+        total += max(n, 0)
+    return total
 
 
 def _build_chunk_prompt(
@@ -1257,11 +1759,14 @@ For 3PL integration tests: include interface payload fields (shipment request ID
 Module reference values: {td_examples}"""
 
     else:
-        # Standard mandate: 5 types per FR — unless a KB match already covers
-        # the Positive case for that FR (fr_matches), in which case only the
-        # remaining 4 variant types are requested, so AI never duplicates a
-        # case that was already reused as-is from the knowledge base.
-        types_per_fr = 5
+        # Standard mandate: only the scenario types this specific FR's own
+        # business/validation rules actually imply (_relevant_test_types_for_fr,
+        # Phase 4) — not a blind fixed 5 per FR. Positive is always included;
+        # Negative/Boundary/Security appear only when the FR's field
+        # definitions or business rules contain a concrete signal for them.
+        # A KB match already covering the Positive case for a FR (fr_matches)
+        # removes that one from the list, so AI never duplicates a case that
+        # was already reused as-is from the knowledge base.
         fr_breakdown = ""
         tc_counter = tc_id_start
         total_cases = 0
@@ -1270,25 +1775,41 @@ Module reference values: {td_examples}"""
             fr_desc = fr.get("description", "")[:80]  # was 120
             skip_positive = bool(fr_matches and fr_matches.get(fr_id, {}).get("match_type") == "reuse")
             fr_breakdown += f"\n  {fr_id}: {fr_desc}\n"
-            for mandate_entry in STANDARD_TEST_TYPE_MANDATE:
+            for mandate_entry in _relevant_test_types_for_fr(fr):
                 if skip_positive and mandate_entry["test_type"] == "Positive":
                     fr_breakdown += f"    → (Positive case already covered by an existing KB test case — do NOT generate one for {fr_id})\n"
                     continue
                 fr_breakdown += f"    → {module_prefix}-{tc_counter:03d} {mandate_entry['test_type']} — {mandate_entry['instruction']}\n"
                 tc_counter += 1; total_cases += 1
 
-        # Integrations get their own mandated cases — one per system. Without an
-        # explicit slot in this breakdown the model treats them as background info.
+        # Integrations get their own mandated cases — up to 6 buckets per
+        # system (Phase 3: Positive/Negative/Edge/Failure/Recovery/
+        # Reconciliation, see the INTEGRATION COVERAGE instructions above).
+        # Without an explicit slot per bucket in this breakdown the model
+        # treats them as background info and only produces one generic case.
         integrations = chunk_reqs.get("integrations", [])
         if integrations:
-            fr_breakdown += "\n  INTEGRATIONS (test_type=\"Integration\" — cover outbound trigger AND inbound response/confirmation in the steps):\n"
+            fr_breakdown += "\n  INTEGRATIONS (one numbered slot per bucket per system — see INTEGRATION COVERAGE rules):\n"
             for integ in integrations[:6]:
                 sys_name = integ.get("system", "") if isinstance(integ, dict) else str(integ)
                 trigger = integ.get("trigger", "") if isinstance(integ, dict) else ""
+                failure_handling = integ.get("failure_handling", "") if isinstance(integ, dict) else ""
+                reconciliation_required = bool(integ.get("reconciliation_required")) if isinstance(integ, dict) else False
                 if not sys_name:
                     continue
-                fr_breakdown += f"    → {module_prefix}-{tc_counter:03d} Integration — {sys_name}: {trigger[:120]}. Steps must exercise the interface end to end and verify the data exchanged.\n"
-                tc_counter += 1; total_cases += 1
+                buckets = [
+                    ("Integration", f"{sys_name}: {trigger[:100]} — outbound trigger AND inbound confirmation succeed"),
+                    ("Negative", f"{sys_name}: invalid/malformed payload or missing mandatory field is rejected"),
+                    ("Boundary", f"{sys_name}: partial transaction, duplicate message, or zero-quantity edge case"),
+                    ("Resilience", f"{sys_name}: connection/timeout failure — expect {failure_handling or 'the documented/plausible Oracle failure behavior'}"),
+                ]
+                if failure_handling:
+                    buckets.append(("Resilience", f"{sys_name}: after the failure above, {failure_handling} succeeds on retry"))
+                if reconciliation_required:
+                    buckets.append(("Reconciliation", f"{sys_name}: Fusion and {sys_name} balances/quantities/statuses match after the transaction"))
+                for btype, binstr in buckets:
+                    fr_breakdown += f"    → {module_prefix}-{tc_counter:03d} {btype} — {binstr}\n"
+                    tc_counter += 1; total_cases += 1
 
         # The document's own named test scenarios (from a "Test Considerations"/
         # "Test Scenarios" section) get guaranteed slots too — otherwise the
@@ -1367,12 +1888,31 @@ minimum — one per variant value:
   → one Positive case per order type, each with type-specific steps and expected results
 • Named partners/carriers/suppliers/payment methods (e.g. FedEx, DHL, EFT, Check, Credit Card)
   → one Positive case per named value, with that value in test_data and steps
-• Integrations (3PL/WMS, payment gateway, tax engine, bank interface, OIC flows)
-  → one test_type="Integration" case per integration covering the outbound trigger AND
-    inbound confirmation (e.g. send shipment request to 3PL → receive and process ship confirmation)
 Do NOT collapse variants into a single generic case ("create order of any type") — each variant
 has different Oracle behaviour and must be exercised separately. If the requirements name no
 variants, skip this section — do not invent variants that are not in the document.
+
+━━━ INTEGRATION COVERAGE (mandatory for every entry in "integrations") ━━━
+A single generic "Integration" case per system is not enough — for each named integration, generate
+ONE case per bucket below (skip a bucket only if it is genuinely not applicable, and say why in
+oracle_notes rather than silently omitting it):
+  1. Positive (test_type="Integration"): the outbound trigger AND inbound confirmation succeed
+     (e.g. send shipment request to 3PL → receive and process ship confirmation)
+  2. Negative (test_type="Negative"): the integration receives an invalid/malformed payload,
+     missing mandatory field, or invalid reference (item/org/status) — expect the exact rejection
+  3. Edge (test_type="Boundary"): a partial transaction, duplicate message, zero quantity, or
+     maximum-size payload for this specific integration
+  4. Integration failure (test_type="Resilience"): the integration times out or the connection
+     fails — expect the documented failure behavior (use the integration's "failure_handling" field
+     if the requirements provided one; otherwise describe the plausible Oracle default behavior and
+     note in oracle_notes that this wasn't explicitly documented)
+  5. Recovery (test_type="Resilience"): after the Integration Failure case above, the message is
+     retried/resubmitted and succeeds — only generate if failure_handling describes retry/resubmit,
+     otherwise skip and say why
+  6. Reconciliation (test_type="Reconciliation"): only if the integration's "reconciliation_required"
+     is true — verify Fusion and the external system's balances/quantities/statuses match after the
+     transaction; otherwise skip
+Tag every case from this section with execution_system set to the integration's "system" value.
 
 REQUIREMENTS:
 {req_json}
@@ -1380,14 +1920,21 @@ REQUIREMENTS:
 
 CRITICAL: Generate all {min_cases} test cases. For N/A types include a placeholder row — never skip silently.
 TC_NAME RULE: Every tc_name must be unique, action-first, 8-15 words. State exactly what is validated, not just "Module - Type".
+TEST DATA SOURCE PRIORITY — populate "test_data" from the first source below that actually has a value,
+never invent a placeholder when the document already names something specific:
+  1. Values named directly in the requirements/document text above (org names, item codes, subinventory
+     codes, supplier/customer names — use these verbatim)
+  2. Values implied by this document's business_context_values (e.g. an org type named in the document)
+  3. Generic-but-plausible Oracle test data, ONLY when the document names nothing usable for this field
+When you use case 3 (nothing in the document supports the value), set "synthetic_test_data": true on that
+test case so it's never mistaken for real implementation data. Otherwise set it to false.
 Also set these fields on each test case:
   "l2_process": "{section_name or detected_module}"
   "client_specific": "NO"  (set to "YES" only if the test case reflects a client-specific design decision)
   "tpl_applicable": "{"YES" if test_type_mandate else "NO"}"  (YES if execution is via 3PL/WMS)
   "coverage_status": "OK"
 
-Return ONLY this JSON (no markdown, no explanation):
-{TEST_CASES_SCHEMA}"""
+Return ONLY valid JSON matching the schema given in the system instructions — no markdown, no explanation."""
 
 
 def _check_na(mandate_entry: dict, section_name: str) -> bool:
@@ -1421,6 +1968,8 @@ def generate_test_cases_for_chunk(
     allow_tight_tpm: bool = True,
     allowed_providers: list = None,
     today: str = None,
+    applicability_map: dict = None,
+    kb_reuse_mode_map: dict = None,
 ) -> dict:
     """Generate test cases for one chunk of FRs/BPs — a fully-parameterized
     extraction of what was previously the FR-based _process_fr_chunk closure
@@ -1460,7 +2009,7 @@ def generate_test_cases_for_chunk(
     try:
         raw = _call_with_provider_fallback(
             call_ai, client, provider, model, system_prompt, user_prompt,
-            max_tokens=8192, allow_tight_tpm=allow_tight_tpm,
+            max_tokens=8192, allow_tight_tpm=allow_tight_tpm, call_purpose="chunk_generation",
             allowed_providers=allowed_providers,
         )
         chunk_result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=user_prompt, list_wrap_key="test_cases")
@@ -1468,13 +2017,7 @@ def generate_test_cases_for_chunk(
         logger.warning(f"[TestGen] Chunk failed on all providers: {e}. Skipping.")
         return {"ok": False, "tcs": [], "scenarios": [], "failed_frs": frs}
 
-    types_per_fr = len(test_type_mandate) if test_type_mandate else 5
-    # Reused FRs get one fewer case (Positive comes from the KB, not AI)
-    reused_in_chunk = sum(
-        1 for fr in frs
-        if fr_matches.get(fr.get("id", ""), {}).get("match_type") == "reuse"
-    ) if not test_type_mandate else 0
-    expected = len(frs) * types_per_fr - reused_in_chunk
+    expected = _expected_case_count(frs, fr_matches, test_type_mandate)
     got = len(chunk_result.get("test_cases", []))
     failed_frs: list = []
     if got < expected:
@@ -1491,7 +2034,7 @@ def generate_test_cases_for_chunk(
         )
         try:
             def _topup(up=topup_prompt, sp=system_prompt):
-                return call_ai(client, provider, model, sp, up, max_tokens=8192)
+                return call_ai(client, provider, model, sp, up, max_tokens=8192, call_purpose="chunk_topup")
             tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, system_prompt, max_tokens=8192, user_prompt=topup_prompt, list_wrap_key="test_cases")
             chunk_result["test_cases"] = chunk_result.get("test_cases", []) + tr.get("test_cases", [])
             chunk_result["test_scenarios"] = chunk_result.get("test_scenarios", []) + tr.get("test_scenarios", [])
@@ -1515,6 +2058,7 @@ def generate_test_cases_for_chunk(
         tc.setdefault("client_specific", "NO")
         tc.setdefault("tpl_applicable", "YES" if cfg.has_3pl else "NO")
         tc.setdefault("coverage_status", "OK")
+        _apply_applicability_tags(tc, applicability_map or {}, detected_module, kb_reuse_mode_map)
 
     return {"ok": True, "tcs": chunk_result.get("test_cases", []),
             "scenarios": chunk_result.get("test_scenarios", []), "failed_frs": failed_frs}
@@ -1540,7 +2084,11 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
 
     detected_module = requirements.get("module", params.get("module", "AUTO"))
     detected_release = requirements.get("release", params.get("oracle_release", "26B"))
-    system_prompt = build_system_prompt(detected_module, detected_release)
+    # Implementation-Aware Test Case Generation, Phase 1 — classify every FR's
+    # applicability BEFORE generation so the resulting test cases inherit a
+    # consistent, deterministic classification rather than each guessing its own.
+    applicability_map = _classify_applicability(requirements, detected_module)
+    system_prompt = build_system_prompt(detected_module, detected_release) + TEST_CASES_OUTPUT_SCHEMA_INSTRUCTIONS
     module_prefix = (detected_module[:3] if detected_module and detected_module != "AUTO" else "TC").upper()
     kb_block = _build_kb_context(kb_examples or [])
     similar_block = _build_similar_tc_context(similar_tcs or [])
@@ -1552,15 +2100,30 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
     # For every requirement: reuse an exact match as-is, hand AI a real case to
     # adapt for a partial match, or fall through to normal generation for gaps.
     reuse_tcs: list = []
-    match_context_block = ""
     matches: dict = {}
     try:
         from .knowledge_base import KnowledgeBase
         _kb = KnowledgeBase()
         frs = requirements.get("functional_requirements", [])
         process_name = requirements.get("process_name", "")
-        matches = _kb.find_matches_for_requirements(frs, detected_module, process_name)
-        reuse_lines, modify_lines = [], []
+        matches = _kb.find_matches_for_requirements(
+            frs, detected_module, process_name,
+            current_business_context_values=requirements.get("business_context_values", []),
+        )
+        # Phase 2: kb_reuse_mode per FR, applied to whatever test case(s)
+        # eventually get generated for it — REUSE_AS_IS only when a
+        # REUSE_THRESHOLD match's business context actually matches this
+        # document's; OPTIONAL_STANDARD_FUSION when it matches on topic but
+        # belongs to a different context; ADAPT_TO_IMPLEMENTATION otherwise;
+        # NO_KB_MATCH when nothing usable was found at all.
+        kb_reuse_mode_map = {fr_id: m.get("kb_reuse_mode", "NO_KB_MATCH") for fr_id, m in matches.items()}
+        # Only usage_count increments + reuse_tcs accumulation happen here,
+        # globally, once — the actual reuse/adapt GUIDANCE TEXT sent to the
+        # model is built per-chunk now (Phase 3, see _build_match_guidance_block
+        # calls in _process_fr_chunk below), scoped to each chunk's own FRs
+        # instead of resending guidance for the whole document's matched FRs
+        # into every chunk regardless of relevance.
+        _n_reused = _n_modified = 0
         for fr in frs:
             fr_id = fr.get("id", "")
             m = matches.get(fr_id)
@@ -1587,32 +2150,19 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                     "source": "KB_REUSED",
                     "coverage_status": "KB_VALIDATED",
                     "match_score": m["score"],
+                    "kb_reuse_mode": m.get("kb_reuse_mode", "REUSE_AS_IS"),
                 })
-                reuse_lines.append(f"  {fr_id}: reused existing case \"{tc_name}\" (similarity {m['score']:.2f}) — do not duplicate this as a Positive case, only generate Negative/Boundary/Security variants for {fr_id}.")
+                _n_reused += 1
             elif m["match_type"] == "modify":
-                modify_lines.append(
-                    f"  {fr_id}: adapt this existing case rather than inventing a new approach —\n"
-                    f"    tc_name: {tc_name}\n"
-                    f"    steps: {tc.get('steps_text', '')[:400]}\n"
-                    f"    test_data: {tc.get('test_data_raw', '')[:200]}"
-                )
-        if reuse_lines or modify_lines:
-            parts = ["\n\nEXISTING TEST CASES FOUND IN KNOWLEDGE BASE (use these, do not regenerate from scratch):"]
-            if reuse_lines:
-                parts.append("Already reused as-is (skip Positive case for these requirements):\n" + "\n".join(reuse_lines))
-            if modify_lines:
-                parts.append("Adapt these for the matching requirement:\n" + "\n".join(modify_lines))
-            match_context_block = "\n".join(parts)
+                _n_modified += 1
+        if _n_reused or _n_modified:
             logger.info(
-                f"[TestGen] Match engine: {len(reuse_lines)} reused as-is, "
-                f"{len(modify_lines)} handed to AI to adapt, "
-                f"{len(frs) - len(reuse_lines) - len(modify_lines)} generated fresh"
+                f"[TestGen] Match engine: {_n_reused} reused as-is, "
+                f"{_n_modified} handed to AI to adapt, "
+                f"{len(frs) - _n_reused - _n_modified} generated fresh"
             )
     except Exception as e:
         logger.debug(f"[TestGen] Match engine skipped: {e}")
-
-    if match_context_block:
-        kb_block = kb_block + match_context_block
 
     # ── Knowledge Service grounding (Phase 3 of the knowledge-layer plan) ──
     # Previously: the only external grounding here was the flat-file KB
@@ -1640,12 +2190,16 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
         from .project_config import build_catalog_prompt_block
         context_block = context_block + build_catalog_prompt_block(cfg.test_data_catalog)
     test_type_mandate = cfg.test_type_mandate or None
-    # Requirements per chunk. A 5-type mandate on 3 FRs runs ~12.7-13k tokens,
-    # just over Groq's free/on-demand-tier 12,000 TPM cap — every chunk that
-    # size gets a hard, non-retryable 413 (the retry loop can't help; the
-    # request itself is the problem). Providers with tight per-minute token
-    # ceilings get smaller chunks so requests actually fit.
-    CHUNK_SIZE = 2 if provider.lower() in _TIGHT_TPM_PROVIDERS else 3
+    # Requirements per chunk, token/expected-output-aware (Phase 2) instead of
+    # a flat FR count — see _pack_frs_by_budget. Providers with tight
+    # per-minute token ceilings (Groq/Cerebras, ~12,000 TPM observed) get a
+    # smaller expected-case budget per chunk so requests actually fit; every
+    # chunk that overshoots gets a hard, non-retryable 413 (the retry loop
+    # can't help; the request itself is the problem).
+    _max_expected_cases = (
+        _TIGHT_TPM_MAX_EXPECTED_CASES if provider.lower() in _TIGHT_TPM_PROVIDERS
+        else _STANDARD_MAX_EXPECTED_CASES
+    )
 
     all_test_cases: list = []
     all_scenarios: list = []
@@ -1741,7 +2295,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             try:
                 raw = _call_with_provider_fallback(
                     call_ai, client, provider, model, system_prompt, user_prompt,
-                    max_tokens=8192, allow_tight_tpm=not _section_concurrent_ok,
+                    max_tokens=8192, allow_tight_tpm=not _section_concurrent_ok, call_purpose="chunk_generation",
                 )
                 result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=user_prompt, list_wrap_key="test_cases")
             except Exception as e:
@@ -1764,7 +2318,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 )
                 try:
                     def _topup(up=topup_prompt, sp=system_prompt):
-                        return call_ai(client, provider, model, sp, up, max_tokens=8192)
+                        return call_ai(client, provider, model, sp, up, max_tokens=8192, call_purpose="chunk_topup")
                     tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, system_prompt, max_tokens=8192, user_prompt=topup_prompt, list_wrap_key="test_cases")
                     tcs += tr.get("test_cases", [])
                 except Exception as e:
@@ -1789,6 +2343,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 tc.setdefault("client_specific", "NO")
                 tc.setdefault("tpl_applicable", "YES" if cfg.has_3pl else "NO")
                 tc.setdefault("coverage_status", "OK")
+                _apply_applicability_tags(tc, applicability_map, detected_module, kb_reuse_mode_map)
 
             return {"ok": True, "tcs": tcs, "scenarios": result.get("test_scenarios", []),
                     "sec_name": sec_name, "failed_frs": failed_frs}
@@ -1862,18 +2417,19 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 bp_frs = [fr for fr in all_frs if fr.get("process_id") == bp.get("id")]
                 if not bp_frs:
                     continue
-                for i in range(0, len(bp_frs), CHUNK_SIZE):
+                for fr_group in _pack_frs_by_budget(bp_frs, matches, test_type_mandate, _max_expected_cases):
                     chunks.append({
                         "business_processes": [bp],
-                        "functional_requirements": bp_frs[i:i + CHUNK_SIZE],
+                        "functional_requirements": fr_group,
                         "section_name": bp.get("name", ""),
                     })
         bp_ids = {bp.get("id") for bp in all_bps}
         orphan_frs = [fr for fr in all_frs if fr.get("process_id") not in bp_ids]
-        for i in range(0, len(orphan_frs), CHUNK_SIZE):
-            chunks.append({"business_processes": [], "functional_requirements": orphan_frs[i:i + CHUNK_SIZE], "section_name": ""})
+        for fr_group in _pack_frs_by_budget(orphan_frs, matches, test_type_mandate, _max_expected_cases):
+            chunks.append({"business_processes": [], "functional_requirements": fr_group, "section_name": ""})
         if not chunks:
-            chunks = [{"business_processes": all_bps, "functional_requirements": all_frs[:CHUNK_SIZE], "section_name": ""}]
+            fallback_group = _pack_frs_by_budget(all_frs, matches, test_type_mandate, _max_expected_cases)
+            chunks = [{"business_processes": all_bps, "functional_requirements": fallback_group[0] if fallback_group else [], "section_name": ""}]
 
         logger.info(f"[TestGen] FR-based multi-pass: {len(chunks)} chunk(s) for {len(all_frs)} FRs")
 
@@ -1915,6 +2471,12 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 chunk_reqs.pop("explicit_test_scenarios", None)
                 chunk_reqs.pop("variant_families", None)
 
+            # Phase 3 (API Token Usage audit) — scope the KB reuse/adapt
+            # guidance to THIS chunk's own FRs instead of the job-global
+            # kb_block carrying guidance for the whole document's matched
+            # FRs into every chunk regardless of relevance.
+            chunk_kb_block = kb_block + _build_match_guidance_block(chunk["functional_requirements"], matches)
+
             logger.info(f"[TestGen] Chunk {idx+1}/{len(chunks)}: {len(chunk['functional_requirements'])} FRs")
             if progress_cb:
                 progress_cb(f"Generating chunk {idx+1}/{len(chunks)} ({len(chunk['functional_requirements'])} requirements)...")
@@ -1927,28 +2489,37 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             # is its own internal ThreadPoolExecutor fan-out
             # (core/debate_engine.py) that nests with this function's own
             # dispatch — see _effective_chunk_concurrency's debate-mode note.
-            if _DEBATE_AVAILABLE and os.environ.get("ENABLE_DEBATE_MODE", "false").lower() in ("1", "true", "yes"):
+            #
+            # Phase 4 (API Token Usage audit) — debate is a confirmed 5x
+            # per-call multiplier (2 generate + 2 critique + 1 synthesize for
+            # a 2-role debate). Gated by default (DEBATE_COST_AWARE_GATING,
+            # default true) to only the chunks that actually carry ambiguity
+            # worth a second opinion — see _chunk_is_high_risk — instead of
+            # paying 5x for every chunk including straightforward CRUD/
+            # configuration FRs. Set DEBATE_COST_AWARE_GATING=false to restore
+            # exhaustive debate-on-every-chunk behavior.
+            _debate_wanted = _DEBATE_AVAILABLE and os.environ.get("ENABLE_DEBATE_MODE", "false").lower() in ("1", "true", "yes")
+            if _debate_wanted and os.environ.get("DEBATE_COST_AWARE_GATING", "true").lower() in ("1", "true", "yes"):
+                _debate_wanted = _chunk_is_high_risk(chunk["functional_requirements"], applicability_map, chunk_reqs.get("integrations", []))
+                if _debate_wanted:
+                    logger.info(f"[TestGen] Chunk {idx+1}: high-risk/ambiguous — using debate")
+            if _debate_wanted:
                 user_prompt = _build_chunk_prompt(
                     detected_module, detected_release, chunk_reqs,
-                    tc_id_start, module_prefix, kb_block,
+                    tc_id_start, module_prefix, chunk_kb_block,
                     section_name=sec_name, context_block=context_block,
                     test_type_mandate=test_type_mandate,
                     fr_matches=matches,
                 )
                 try:
                     _chunk_call_ai = _get_debate_caller(call_ai, provider, model, "test_generation", max_tokens=8192)
-                    raw = _call_with_retry(lambda: _chunk_call_ai(client, provider, model, system_prompt, user_prompt, max_tokens=8192))
+                    raw = _call_with_retry(lambda: _chunk_call_ai(client, provider, model, system_prompt, user_prompt, max_tokens=8192, call_purpose="chunk_generation"))
                     chunk_result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=user_prompt, list_wrap_key="test_cases")
                 except Exception as e:
                     logger.warning(f"[TestGen] Chunk {idx+1} failed on all providers: {e}. Skipping.")
                     return {"ok": False, "tcs": [], "scenarios": [], "failed_frs": chunk["functional_requirements"]}
 
-                types_per_fr = len(test_type_mandate) if test_type_mandate else 5
-                reused_in_chunk = sum(
-                    1 for fr in chunk["functional_requirements"]
-                    if matches.get(fr.get("id", ""), {}).get("match_type") == "reuse"
-                ) if not test_type_mandate else 0
-                expected = len(chunk["functional_requirements"]) * types_per_fr - reused_in_chunk
+                expected = _expected_case_count(chunk["functional_requirements"], matches, test_type_mandate)
                 got = len(chunk_result.get("test_cases", []))
                 failed_frs: list = []
                 if got < expected:
@@ -1958,14 +2529,14 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                     topup_reqs = {**chunk_reqs, "functional_requirements": missing}
                     topup_prompt = _build_chunk_prompt(
                         detected_module, detected_release, topup_reqs,
-                        tc_id_start + got, module_prefix, kb_block,
+                        tc_id_start + got, module_prefix, chunk_kb_block,
                         section_name=sec_name, context_block=context_block,
                         test_type_mandate=test_type_mandate,
                         fr_matches=matches,
                     )
                     try:
                         def _topup(up=topup_prompt, sp=system_prompt):
-                            return call_ai(client, provider, model, sp, up, max_tokens=8192)
+                            return call_ai(client, provider, model, sp, up, max_tokens=8192, call_purpose="chunk_topup")
                         tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, system_prompt, max_tokens=8192, user_prompt=topup_prompt, list_wrap_key="test_cases")
                         chunk_result["test_cases"] = chunk_result.get("test_cases", []) + tr.get("test_cases", [])
                         chunk_result["test_scenarios"] = chunk_result.get("test_scenarios", []) + tr.get("test_scenarios", [])
@@ -1986,6 +2557,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                     tc.setdefault("client_specific", "NO")
                     tc.setdefault("tpl_applicable", "YES" if cfg.has_3pl else "NO")
                     tc.setdefault("coverage_status", "OK")
+                    _apply_applicability_tags(tc, applicability_map, detected_module, kb_reuse_mode_map)
 
                 return {"ok": True, "tcs": chunk_result.get("test_cases", []),
                         "scenarios": chunk_result.get("test_scenarios", []), "failed_frs": failed_frs}
@@ -1993,10 +2565,11 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             return generate_test_cases_for_chunk(
                 client, provider, model, chunk_reqs,
                 detected_module=detected_module, detected_release=detected_release,
-                system_prompt=system_prompt, module_prefix=module_prefix, kb_block=kb_block,
+                system_prompt=system_prompt, module_prefix=module_prefix, kb_block=chunk_kb_block,
                 tc_id_start=tc_id_start, section_name=sec_name, context_block=context_block,
                 test_type_mandate=test_type_mandate, fr_matches=matches, cfg=cfg,
                 allow_tight_tpm=not _fr_concurrent_ok, today=today,
+                applicability_map=applicability_map, kb_reuse_mode_map=kb_reuse_mode_map,
             )
 
         _fr_concurrent_ok = provider.lower() not in _TIGHT_TPM_PROVIDERS
@@ -2093,6 +2666,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
         tc.setdefault("tpl_applicable", "NO")
         tc.setdefault("coverage_status", "KB_VALIDATED")
         tc.setdefault("summary", tc.get("tc_name", ""))
+        _apply_applicability_tags(tc, applicability_map, detected_module)
     all_test_cases[0:0] = reuse_tcs
 
     # ── Merge custom TCs ───────────────────────────────────────────────────
@@ -2106,6 +2680,15 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
         tc["client_specific"] = "YES"
         tc.setdefault("tpl_applicable", "NO")
         tc.setdefault("coverage_status", "OK")
+        tc["implementation_applicability"] = tc.get("implementation_applicability") or "CUSTOM"
+        tc["oracle_fusion_validity"] = tc.get("oracle_fusion_validity") or "VALID"
+        tc["applicability_rule"] = tc.get("applicability_rule") or "Generated from a client-specific custom-design paragraph in the source document."
+        tc["traceability_type"] = tc.get("traceability_type") or "DERIVED"
+        tc.setdefault("execution_system", f"Oracle Fusion {detected_module}" if detected_module and detected_module != "AUTO" else "")
+        tc.setdefault("business_context_type", "")
+        tc.setdefault("business_context_value", "")
+        tc.setdefault("kb_reuse_mode", "NO_KB_MATCH")
+        tc.setdefault("synthetic_test_data", False)
         all_test_cases.append(tc)
 
     # ── CHANGE 4: Coverage check ───────────────────────────────────────────
@@ -2204,12 +2787,11 @@ Set on every test case:
   "l2_process": "Client Customisation"
   "priority": "P1"
 
-Return ONLY this JSON (no markdown):
-{TEST_CASES_SCHEMA}"""
+Return ONLY valid JSON matching the schema given in the system instructions — no markdown, no explanation."""
 
     try:
         def _call():
-            return call_ai(client, provider, model, system_prompt, prompt, max_tokens=8192)
+            return call_ai(client, provider, model, system_prompt, prompt, max_tokens=8192, call_purpose="custom_tcs")
         raw = _call_with_retry(_call)
         result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=prompt, list_wrap_key="test_cases")
         tcs = result.get("test_cases", [])

@@ -1,7 +1,20 @@
 """
 Multi-Model Debate Engine
 =========================
-When ENABLE_DEBATE_MODE=true, replaces single LLM calls with a 3-phase cycle:
+When ENABLE_DEBATE_MODE=true, replaces single LLM calls with a 3-phase cycle.
+
+Two modes, chosen automatically by ``_build_engine()``:
+  - cross_provider    — 2+ distinct providers configured (DEBATE_PROVIDERS).
+  - same_provider_roles — only one provider configured. Instead of skipping
+    debate, runs the same model under 2 (or 3, via DEBATE_SAME_PROVIDER_ROLES=3)
+    distinct role personas ("generator", "skeptic", optionally a domain
+    reviewer) so debate's independent-generation/critique/synthesis benefit is
+    still available. Disable with DEBATE_SAME_PROVIDER_FALLBACK=false.
+    ``DebateResult.debate_metadata["mode"]`` tells callers which one ran —
+    same-provider agreement scores run structurally higher since it's one
+    underlying model, not independent judgment.
+
+The 3 phases:
 
   Phase 1 – Generate (parallel):
       N providers each produce a full response to the same prompt.
@@ -181,13 +194,21 @@ def _call_oci(system: str, user: str, model: str, max_tokens: int) -> str:
 
 
 def _call_provider(
-    provider: str, model: str, system: str, user: str, max_tokens: int
+    provider: str, model: str, system: str, user: str, max_tokens: int,
+    role_system_prompt: str = "",
 ) -> str:
     """
     Call a provider by name — no client object required.
     Mirrors copilot's dispatch pattern with added max_tokens control.
     Falls back through _FALLBACK_ORDER on billing/quota errors.
+
+    ``role_system_prompt``, when set, is appended to ``system`` — it's what
+    gives a same-provider debate role (e.g. "skeptic") a different lens on
+    top of the task's own instructions, rather than replacing them.
     """
+    if role_system_prompt:
+        system = f"{system}\n\n{role_system_prompt}"
+
     def _try(p: str, m: str) -> str:
         if p == "anthropic":
             return _call_anthropic(system, user, m, max_tokens)
@@ -391,9 +412,53 @@ Add a "_debate_summary" field explaining the key improvements made.""",
 
 @dataclass
 class Participant:
-    """One debate participant — identified by name only, no client object needed."""
+    """
+    One debate participant — identified by ``role_id`` (unique within one engine
+    instance), not bare ``provider``. In cross-provider debates ``role_id``
+    defaults to ``provider`` (unchanged behavior). In same-provider multi-role
+    debates, multiple participants share a ``provider`` but carry distinct
+    ``role_id``s (e.g. "anthropic:generator", "anthropic:skeptic") — required
+    so Phase 1/2/3 can tell them apart instead of one silently overwriting
+    the other in the ``provider``-keyed results dict.
+    """
     provider: str
     model: str
+    role_id: str = ""
+    role_system_prompt: str = ""
+
+    def __post_init__(self) -> None:
+        if not self.role_id:
+            self.role_id = self.provider
+
+
+# Appended to the task's system prompt for the "skeptic" role in same-provider
+# multi-role debates — it's what makes a second call to the *same* model produce
+# a genuinely different response instead of restating the first pass.
+_SKEPTIC_ROLE_PROMPT = """\
+ADDITIONAL ROLE FOR THIS RESPONSE: You are an independent skeptic, not the \
+first-pass author. Do not anchor on "the obvious interpretation." Re-derive \
+your own answer from the requirements, and deliberately hunt for the negative \
+paths, edge cases, and easily-missed requirements a first pass tends to gloss \
+over. If your instinct is to give the safe, expected answer, push further and \
+surface at least one thing a less careful pass would miss."""
+
+# Optional third same-provider role (DEBATE_SAME_PROVIDER_ROLES=3) — a domain-
+# specific lens matching the existing critique categories for that response type.
+_DOMAIN_THIRD_ROLE_PROMPTS: Dict[str, str] = {
+    "test_generation": """\
+ADDITIONAL ROLE FOR THIS RESPONSE: You are the domain compliance reviewer. \
+Before finalizing, explicitly re-check: (a) every navigation step uses a \
+plausible Oracle Fusion Cloud Navigator path, not a generic or fabricated one; \
+(b) the test-type mix approaches 40% Positive / 30% Negative / 20% Boundary / \
+10% Security; (c) no test case relies on generic placeholder data instead of \
+Oracle-specific values. Fix anything you find before answering.""",
+    "impact_analysis": """\
+ADDITIONAL ROLE FOR THIS RESPONSE: You are the severity-calibration reviewer. \
+Before finalizing, explicitly re-check every High severity rating — downgrade \
+anything that is UI-only, opt-in, or purely informational unless it also \
+touches Financial, AI-capability, or breaking-API surfaces. Flag any Oracle \
+module that should be covered but is missing from your analysis.""",
+}
 
 
 @dataclass
@@ -428,9 +493,13 @@ class DebateEngine:
         final_text = result.final_output
     """
 
-    def __init__(self, participants: List[Participant], max_tokens: int = 6000) -> None:
+    def __init__(
+        self, participants: List[Participant], max_tokens: int = 6000,
+        mode: str = "cross_provider",
+    ) -> None:
         self._participants = participants
         self._max_tokens = max_tokens
+        self.mode = mode
 
     # ── Public API ────────────────────────────────────────────────────────────
 
@@ -452,13 +521,14 @@ class DebateEngine:
         raw_responses = self._parallel_generate(system_prompt, user_prompt)
 
         if len(raw_responses) < 2:
-            provider, raw = next(iter(raw_responses.items()))
+            role_id, raw = next(iter(raw_responses.items()))
             return DebateResult(
                 final_output=raw,
                 raw_responses=raw_responses,
                 critiques={},
                 debate_metadata={
-                    "providers_used": [provider],
+                    "providers_used": [role_id],
+                    "mode": self.mode,
                     "debate_skipped": "only_one_provider_responded",
                 },
             )
@@ -475,6 +545,7 @@ class DebateEngine:
         elapsed = round(time.time() - t0, 1)
         metadata: Dict[str, Any] = {
             "providers_used":     list(raw_responses.keys()),
+            "mode":               self.mode,
             "agreement_score":    self._compute_agreement(raw_responses),
             "key_disagreements":  self._extract_disagreements(critiques),
             "rounds":             3,
@@ -498,19 +569,20 @@ class DebateEngine:
         results: Dict[str, str] = {}
 
         def _call(p: Participant) -> Tuple[str, str]:
-            raw = _call_provider(p.provider, p.model, system_prompt, user_prompt, self._max_tokens)
-            return p.provider, raw
+            raw = _call_provider(p.provider, p.model, system_prompt, user_prompt,
+                                  self._max_tokens, p.role_system_prompt)
+            return p.role_id, raw
 
         with ThreadPoolExecutor(max_workers=len(self._participants)) as pool:
             futures = {pool.submit(_call, p): p for p in self._participants}
             for fut in as_completed(futures):
                 p = futures[fut]
                 try:
-                    provider, raw = fut.result()
-                    results[provider] = raw
-                    logger.debug("[Debate] Phase 1 response from %s: %d chars", provider, len(raw))
+                    role_id, raw = fut.result()
+                    results[role_id] = raw
+                    logger.debug("[Debate] Phase 1 response from %s: %d chars", role_id, len(raw))
                 except Exception as exc:
-                    logger.warning("[Debate] Phase 1 — %s failed: %s", p.provider, exc)
+                    logger.warning("[Debate] Phase 1 — %s failed: %s", p.role_id, exc)
 
         return results
 
@@ -519,23 +591,24 @@ class DebateEngine:
     def _cross_critique(self, raw_responses: Dict[str, str], response_type: str) -> Dict[str, str]:
         """Round-robin: participant[i] critiques participant[(i+1) % n]."""
         template = _CRITIQUE_PROMPTS.get(response_type, _CRITIQUE_PROMPTS["generic"])
-        providers = list(raw_responses.keys())
+        role_ids = list(raw_responses.keys())
         pairs: List[Tuple[str, str]] = [
-            (providers[i], providers[(i + 1) % len(providers)])
-            for i in range(len(providers))
+            (role_ids[i], role_ids[(i + 1) % len(role_ids)])
+            for i in range(len(role_ids))
         ]
         critiques: Dict[str, str] = {}
 
-        def _critique(reviewer_name: str, target_name: str) -> Tuple[str, str]:
-            reviewer = next(p for p in self._participants if p.provider == reviewer_name)
-            prompt = template.format(response=raw_responses[target_name])
+        def _critique(reviewer_role_id: str, target_role_id: str) -> Tuple[str, str]:
+            reviewer = next(p for p in self._participants if p.role_id == reviewer_role_id)
+            prompt = template.format(response=raw_responses[target_role_id])
             raw = _call_provider(
                 reviewer.provider, reviewer.model,
                 "You are an expert AI output reviewer. Be specific and constructive.",
                 prompt,
                 2000,   # critiques are short — 2000 tokens is plenty
+                reviewer.role_system_prompt,
             )
-            return f"{reviewer_name}→{target_name}", raw
+            return f"{reviewer_role_id}→{target_role_id}", raw
 
         with ThreadPoolExecutor(max_workers=len(pairs)) as pool:
             futures = {pool.submit(_critique, r, t): (r, t) for r, t in pairs}
@@ -562,8 +635,8 @@ class DebateEngine:
     ) -> str:
         template = _SYNTHESIS_PROMPTS.get(response_type, _SYNTHESIS_PROMPTS["generic"])
         parts: List[str] = []
-        for i, (provider, response) in enumerate(raw_responses.items(), 1):
-            parts.append(f"=== RESPONSE {i} (from {provider}) ===\n{response}")
+        for i, (role_id, response) in enumerate(raw_responses.items(), 1):
+            parts.append(f"=== RESPONSE {i} (from {role_id}) ===\n{response}")
         for pair_key, critique in critiques.items():
             parts.append(f"=== CRITIQUE ({pair_key}) ===\n{critique}")
 
@@ -576,6 +649,7 @@ class DebateEngine:
             original_system_prompt,
             synthesis_prompt,
             self._max_tokens,
+            primary.role_system_prompt,
         )
 
     # ── Helpers ───────────────────────────────────────────────────────────────
@@ -583,12 +657,14 @@ class DebateEngine:
     def _single_participant_fallback(self, system_prompt: str, user_prompt: str) -> DebateResult:
         p = self._participants[0]
         try:
-            raw = _call_provider(p.provider, p.model, system_prompt, user_prompt, self._max_tokens)
+            raw = _call_provider(p.provider, p.model, system_prompt, user_prompt,
+                                  self._max_tokens, p.role_system_prompt)
             return DebateResult(
                 final_output=raw,
-                raw_responses={p.provider: raw},
+                raw_responses={p.role_id: raw},
                 critiques={},
-                debate_metadata={"providers_used": [p.provider], "debate_skipped": "only_one_provider"},
+                debate_metadata={"providers_used": [p.role_id], "mode": self.mode,
+                                  "debate_skipped": "only_one_provider"},
             )
         except Exception as exc:
             return DebateResult(
@@ -649,7 +725,7 @@ def get_debate_caller(
     if os.environ.get("ENABLE_DEBATE_MODE", "false").lower() not in ("1", "true", "yes"):
         return call_ai_fn
 
-    engine = _build_engine(primary_provider, primary_model, max_tokens)
+    engine = _build_engine(primary_provider, primary_model, max_tokens, response_type)
     if engine is None:
         return call_ai_fn
 
@@ -661,16 +737,17 @@ def get_debate_caller(
         system_prompt: str,
         user_prompt: str,
         max_tokens: int = max_tokens,
+        call_purpose: str = "",
     ) -> str:
         result = engine.debate(system_prompt, user_prompt, response_type=response_type)
         if not result.success:
             logger.warning("[Debate] Debate failed (%s) — falling back to single call", result.error)
-            return call_ai_fn(_client, _provider, _model, system_prompt, user_prompt, max_tokens)
+            return call_ai_fn(_client, _provider, _model, system_prompt, user_prompt, max_tokens, call_purpose=call_purpose)
         return result.final_output
 
     logger.info(
-        "[Debate] Debate caller active — providers: %s, type: %s",
-        [p.provider for p in engine._participants], response_type,
+        "[Debate] Debate caller active — mode=%s, roles: %s, type: %s",
+        engine.mode, [p.role_id for p in engine._participants], response_type,
     )
     return _debate_aware_call
 
@@ -679,16 +756,20 @@ def _build_engine(
     primary_provider: str,
     primary_model: str,
     max_tokens: int,
+    response_type: str = "generic",
 ) -> Optional[DebateEngine]:
     """
-    Build a DebateEngine from DEBATE_PROVIDERS env var.
+    Build a DebateEngine from DEBATE_PROVIDERS env var (cross-provider mode).
+
+    When fewer than 2 distinct providers have keys configured, falls back to a
+    same-provider, multi-role debate (one model, a "generator" role and an
+    adversarial "skeptic" role, optionally a third domain-focused role) instead
+    of skipping debate entirely — controlled by DEBATE_SAME_PROVIDER_FALLBACK
+    (default true) and DEBATE_SAME_PROVIDER_ROLES (default 2, or 3).
+
     Uses _has_key() (copilot pattern) — no client object creation needed.
     """
     debate_providers_env = os.environ.get("DEBATE_PROVIDERS", "").strip()
-    if not debate_providers_env:
-        return None
-
-    requested = [p.strip().lower() for p in debate_providers_env.split(",") if p.strip()]
 
     participants: List[Participant] = [
         Participant(
@@ -697,21 +778,53 @@ def _build_engine(
         )
     ]
 
-    for pname in requested:
-        if pname == primary_provider:
-            continue
-        if pname not in _KEY_MAP:
-            logger.warning("[Debate] Unknown provider '%s' in DEBATE_PROVIDERS — skipped", pname)
-            continue
-        if not _has_key(pname):
-            logger.info("[Debate] No API key for '%s' (%s) — skipped", pname, _KEY_MAP[pname])
-            continue
-        model_override = os.environ.get(f"DEBATE_{pname.upper()}_MODEL", _MODEL_DEFAULTS.get(pname, ""))
-        participants.append(Participant(provider=pname, model=model_override))
-        logger.info("[Debate] Participant added: %s (%s)", pname, model_override)
+    if debate_providers_env:
+        requested = [p.strip().lower() for p in debate_providers_env.split(",") if p.strip()]
+        for pname in requested:
+            if pname == primary_provider:
+                continue
+            if pname not in _KEY_MAP:
+                logger.warning("[Debate] Unknown provider '%s' in DEBATE_PROVIDERS — skipped", pname)
+                continue
+            if not _has_key(pname):
+                logger.info("[Debate] No API key for '%s' (%s) — skipped", pname, _KEY_MAP[pname])
+                continue
+            model_override = os.environ.get(f"DEBATE_{pname.upper()}_MODEL", _MODEL_DEFAULTS.get(pname, ""))
+            participants.append(Participant(provider=pname, model=model_override))
+            logger.info("[Debate] Participant added: %s (%s)", pname, model_override)
 
-    if len(participants) < 2:
-        logger.info("[Debate] Fewer than 2 providers available — debate disabled for this request")
+    if len(participants) >= 2:
+        return DebateEngine(participants=participants, max_tokens=max_tokens, mode="cross_provider")
+
+    if os.environ.get("DEBATE_SAME_PROVIDER_FALLBACK", "true").lower() not in ("1", "true", "yes"):
+        logger.info("[Debate] Fewer than 2 providers available, same-provider fallback disabled — debate skipped")
         return None
 
-    return DebateEngine(participants=participants, max_tokens=max_tokens)
+    primary = participants[0]
+    role_participants: List[Participant] = [
+        Participant(provider=primary.provider, model=primary.model,
+                    role_id=f"{primary.provider}:generator"),
+        Participant(provider=primary.provider, model=primary.model,
+                    role_id=f"{primary.provider}:skeptic",
+                    role_system_prompt=_SKEPTIC_ROLE_PROMPT),
+    ]
+
+    if os.environ.get("DEBATE_SAME_PROVIDER_ROLES", "2").strip() == "3":
+        domain_prompt = _DOMAIN_THIRD_ROLE_PROMPTS.get(response_type)
+        if domain_prompt:
+            role_participants.append(Participant(
+                provider=primary.provider, model=primary.model,
+                role_id=f"{primary.provider}:domain_reviewer",
+                role_system_prompt=domain_prompt,
+            ))
+        else:
+            logger.info(
+                "[Debate] DEBATE_SAME_PROVIDER_ROLES=3 but no domain role defined for '%s' — using 2 roles",
+                response_type,
+            )
+
+    logger.info(
+        "[Debate] Same-provider multi-role debate — provider: %s, roles: %s",
+        primary.provider, [p.role_id for p in role_participants],
+    )
+    return DebateEngine(participants=role_participants, max_tokens=max_tokens, mode="same_provider_roles")
