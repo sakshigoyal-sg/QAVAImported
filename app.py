@@ -7,6 +7,7 @@ Run with: python3 app.py  (or: uvicorn app:app --reload --port 8000)
 
 import asyncio
 import io
+import json
 import logging
 import os
 import re
@@ -218,6 +219,53 @@ def _update_job(job: Job, status: JobStatus, progress: int, message: str):
     job.message = message
     _job_log(job, message)
     logger.info(f"[Job {job.job_id[:8]}] {job.progress}% — {message}")
+
+
+DIAGNOSTICS_DIR = BASE_DIR / "logs" / "diagnostics"
+
+
+def _save_diagnostics_file(job_id: str, filename: str, job_type: str, job_stats: dict,
+                            test_cases: Optional[list] = None) -> Optional[str]:
+    """Write one self-contained JSON file per job — the cross-machine
+    support pattern this exists for: same document, different local machine
+    (different git commit, .env flags, or locally-accumulated knowledge_base/
+    JSON), wildly different case counts. A teammate can just send this one
+    file rather than trying to describe what happened. Never raises —
+    diagnostics are best-effort and must not break a job that otherwise
+    succeeded.
+
+    `test_cases` is trimmed to id/name/type/requirement/source per case —
+    enough to diff WHICH requirements got covered between two runs, without
+    duplicating the full step-by-step Excel output in every diagnostics file."""
+    try:
+        DIAGNOSTICS_DIR.mkdir(parents=True, exist_ok=True)
+        case_summary = [
+            {
+                "tc_id": tc.get("tc_id", ""),
+                "tc_name": tc.get("tc_name", ""),
+                "test_type": tc.get("test_type", ""),
+                "requirement_id": tc.get("requirement_id", ""),
+                "kb_reuse_mode": tc.get("kb_reuse_mode", ""),
+                "source": tc.get("source", "AI_GENERATED"),
+                "quality_gate_verdict": tc.get("quality_gate_verdict", ""),
+            }
+            for tc in (test_cases or [])
+        ]
+        payload = {
+            "job_id": job_id,
+            "job_type": job_type,
+            "filename": filename,
+            "saved_at": datetime.now().isoformat(),
+            "stats": job_stats,
+            "test_case_summary": case_summary,
+        }
+        path = DIAGNOSTICS_DIR / f"{job_id}.json"
+        path.write_text(json.dumps(payload, indent=2, default=str))
+        logger.info(f"[Job {job_id[:8]}] Diagnostics saved to {path} — share this file for cross-machine comparison")
+        return str(path)
+    except Exception as e:
+        logger.warning(f"[Job {job_id[:8]}] Diagnostics save failed (non-fatal): {e}")
+        return None
 
 
 _SENSITIVE_PARAM_KEYS = {"api_key", "password", "secret", "token", "fernet_key", "notify_webhook", "oci_config"}
@@ -662,6 +710,8 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
                 "char_count": parsed.char_count,
                 "detected_module": requirements.get("module", ""),
             }
+            _save_diagnostics_file(job_id, params.get("filename", ""), job.job_type, job.stats,
+                                    test_cases=test_data.get("test_cases", []))
             await _db.upsert_job(job, user_id)
             logger.warning(f"[Job {job_id[:8]}] 0 test cases generated — marking as failed")
             return
@@ -750,6 +800,8 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
                             f"({rq.get('duplicates_skipped', 0)} duplicates skipped)")
         except Exception as _kb_err:
             logger.warning(f"[Job {job_id[:8]}] Review queue save skipped: {_kb_err}")
+        _save_diagnostics_file(job_id, params.get("filename", ""), job.job_type, job.stats,
+                                test_cases=_final_tcs)
         await _db.upsert_job(job, user_id)
         await _send_notifications(job, params)
         logger.info(

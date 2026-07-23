@@ -7,6 +7,9 @@ import json
 import os
 import random
 import re
+import socket
+import subprocess
+import threading
 import time
 import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -31,6 +34,49 @@ except ImportError:
     _DEBATE_AVAILABLE = False
 
 logger = logging.getLogger(__name__)
+
+# ─── Cross-machine diagnostics ─────────────────────────────────────────────
+# Same document, different machine, wildly different case counts (30 vs 5) is
+# a real support pattern for a locally-run tool: every teammate has their own
+# uncommitted knowledge_base/*.json, their own .env feature flags, and
+# whichever git commit they last pulled. generation_stats already tracked
+# per-run outcomes (kb_match_triage, chunks_failed) but never *why* two runs
+# on different boxes would diverge in the first place. This fingerprint is
+# cheap (no LLM call, one git subprocess) and gets folded into stats so a
+# single shared JSON file is enough to diff two runs side by side.
+_ENV_FLAGS_TO_CAPTURE = [
+    "ENABLE_AI_VALIDATION", "ENABLE_REDIS", "USE_NEW_AGENTS", "ENABLE_DEBATE_MODE",
+    "ENABLE_QUERY_REWRITING", "ENABLE_HYBRID_RETRIEVAL", "ENABLE_RERANKING",
+]
+
+
+def _env_fingerprint(provider: str, model: str) -> dict:
+    try:
+        git_commit = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=Path(__file__).resolve().parent.parent,
+            capture_output=True, text=True, timeout=3,
+        ).stdout.strip() or "unknown"
+    except Exception:
+        git_commit = "unknown"
+    return {
+        "hostname": socket.gethostname(),
+        "git_commit": git_commit,
+        "provider": provider,
+        "model": model,
+        "feature_flags": {k: os.environ.get(k, "false") for k in _ENV_FLAGS_TO_CAPTURE},
+    }
+
+
+def _kb_state_fingerprint(kb) -> dict:
+    """Coarse snapshot of this machine's local KB — the #1 suspect when two
+    machines running the same commit still diverge, since knowledge_base/
+    JSON files are local and unsynced per user."""
+    try:
+        return kb.get_stats()
+    except Exception as e:
+        return {"error": str(e)}
+
 
 # Bounded fan-out for independent per-chunk LLM calls in generate_test_cases()'s
 # two chunking loops (and now extract_requirements()'s section loop). Raised
@@ -2160,6 +2206,18 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
 
     cfg: ProjectConfig = project_config or ProjectConfig()
 
+    _env_fp = _env_fingerprint(provider, model)
+    _kb_state: dict = {}
+    # Per-chunk/section trace, appended from worker threads (both the
+    # section-based and FR-based chunk paths below) — needs a lock since
+    # both dispatch via ThreadPoolExecutor.
+    _chunk_trace: list = []
+    _chunk_trace_lock = threading.Lock()
+
+    def _record_chunk(**fields) -> None:
+        with _chunk_trace_lock:
+            _chunk_trace.append(fields)
+
     detected_module = requirements.get("module", params.get("module", "AUTO"))
     detected_release = requirements.get("release", params.get("oracle_release", "26B"))
     # Implementation-Aware Test Case Generation, Phase 1 — classify every FR's
@@ -2182,6 +2240,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
     try:
         from .knowledge_base import KnowledgeBase
         _kb = KnowledgeBase()
+        _kb_state = _kb_state_fingerprint(_kb)
         frs = requirements.get("functional_requirements", [])
         process_name = requirements.get("process_name", "")
         matches = _kb.find_matches_for_requirements(
@@ -2378,6 +2437,8 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=user_prompt, list_wrap_key="test_cases")
             except Exception as e:
                 logger.warning(f"[TestGen] Section '{sec_name}' failed on all providers: {e}. Skipping.")
+                _record_chunk(unit="section", name=sec_name, provider=provider, ok=False,
+                               case_count=0, top_up=False, error=str(e)[:200])
                 return {"ok": False, "tcs": [], "scenarios": [], "sec_name": sec_name,
                         "failed_frs": sec_reqs["functional_requirements"]}
 
@@ -2408,6 +2469,10 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                     # hard failure — the chunk didn't wholly fail.
                     if len(tcs) < mandate_count:
                         failed_frs.extend(sec_reqs["functional_requirements"])
+
+            _record_chunk(unit="section", name=sec_name, provider=provider, ok=True,
+                           case_count=len(tcs), top_up=len(result.get("test_cases", [])) < mandate_count,
+                           failed_fr_count=len(failed_frs))
 
             for tc in tcs:
                 tc.setdefault("created_date", today)
@@ -2595,6 +2660,8 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                     chunk_result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=user_prompt, list_wrap_key="test_cases")
                 except Exception as e:
                     logger.warning(f"[TestGen] Chunk {idx+1} failed on all providers: {e}. Skipping.")
+                    _record_chunk(unit="fr_chunk", name=f"chunk_{idx+1}", provider=provider, ok=False,
+                                   case_count=0, top_up=False, debate=True, error=str(e)[:200])
                     return {"ok": False, "tcs": [], "scenarios": [], "failed_frs": chunk["functional_requirements"]}
 
                 expected = _expected_case_count(chunk["functional_requirements"], matches, test_type_mandate)
@@ -2637,10 +2704,13 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                     tc.setdefault("coverage_status", "OK")
                     _apply_applicability_tags(tc, applicability_map, detected_module, kb_reuse_mode_map, kb_match_map=matches)
 
+                _record_chunk(unit="fr_chunk", name=f"chunk_{idx+1}", provider=provider, ok=True,
+                               case_count=len(chunk_result.get("test_cases", [])),
+                               top_up=got < expected, debate=True, failed_fr_count=len(failed_frs))
                 return {"ok": True, "tcs": chunk_result.get("test_cases", []),
                         "scenarios": chunk_result.get("test_scenarios", []), "failed_frs": failed_frs}
 
-            return generate_test_cases_for_chunk(
+            _chunk_res = generate_test_cases_for_chunk(
                 client, provider, model, chunk_reqs,
                 detected_module=detected_module, detected_release=detected_release,
                 system_prompt=system_prompt, module_prefix=module_prefix, kb_block=chunk_kb_block,
@@ -2649,6 +2719,10 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 allow_tight_tpm=not _fr_concurrent_ok, today=today,
                 applicability_map=applicability_map, kb_reuse_mode_map=kb_reuse_mode_map,
             )
+            _record_chunk(unit="fr_chunk", name=f"chunk_{idx+1}", provider=provider,
+                           ok=_chunk_res.get("ok", False), case_count=len(_chunk_res.get("tcs", [])),
+                           debate=False, failed_fr_count=len(_chunk_res.get("failed_frs", [])))
+            return _chunk_res
 
         _fr_concurrent_ok = provider.lower() not in _TIGHT_TPM_PROVIDERS
         if _fr_concurrent_ok and len(chunks) > 1:
@@ -2824,6 +2898,16 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
         "knowledge_grounded":       bool(_grounded and _grounded.grounded),
         "knowledge_chunks_used":    len(_grounded.chunks) if _grounded else 0,
         "knowledge_canonical_module": _grounded.canonical_module if _grounded else None,
+        # Cross-machine diagnostics — see _env_fingerprint()/_kb_state_fingerprint()
+        # module docstring. Shareable as-is: one JSON file per run, diffable
+        # across teammates' machines to explain divergent case counts on the
+        # same input document (different commit, different flags, different
+        # locally-accumulated KB, or a specific chunk that failed silently).
+        "diagnostics": {
+            "environment": _env_fp,
+            "kb_state": _kb_state,
+            "chunk_trace": _chunk_trace,
+        },
     }
 
     result = {
