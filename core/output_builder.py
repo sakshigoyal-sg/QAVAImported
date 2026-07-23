@@ -173,7 +173,7 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
     ws1 = wb.active
     ws1.title = "Summary"
 
-    ws1.merge_cells("A1:F1")
+    ws1.merge_cells("A1:J1")
     c = ws1["A1"]
     c.value = "ORACLE FUSION CLOUD — TEST CASE GENERATION REPORT"
     c.fill = red_fill
@@ -181,24 +181,39 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
     c.alignment = Alignment(horizontal="center", vertical="center")
     ws1.row_dimensions[1].height = 32
 
-    ws1.merge_cells("A2:F2")
+    ws1.merge_cells("A2:J2")
     c = ws1["A2"]
     c.value = process_name
     c.font = Font(bold=True, size=11, color=ORACLE_BLUE)
     c.alignment = Alignment(horizontal="center", vertical="center")
     ws1.row_dimensions[2].height = 22
 
-    # Stats cards row
-    stat_labels = ["Total Scenarios", "Total Test Cases", "Positive", "Negative", "Boundary", "Req. Covered"]
+    # Stats cards row — every category _recompute_stats tracks gets its own
+    # tile so the row always sums to Total Test Cases. Previously only
+    # Positive/Negative/Boundary were shown, silently dropping Security/
+    # Integration/Reconciliation/Resilience cases from the visible total
+    # (invisible on documents with none of those, but confirmed live on a
+    # 47-case run where the 3 visible tiles summed to 41, not 47).
+    dark_purple_fill = PatternFill("solid", fgColor="4A2E6B")
+    dark_teal_fill = PatternFill("solid", fgColor="1A5C5C")
+    stat_labels = ["Total Scenarios", "Total Test Cases", "Positive", "Negative", "Boundary",
+                   "Security", "Integration", "Reconciliation", "Resilience", "Req. Covered"]
     stat_values = [
         stats.get("scenarios_count", len(scenarios)),
         stats.get("test_cases_count", len(test_cases)),
         stats.get("positive_count", 0),
         stats.get("negative_count", 0),
         stats.get("boundary_count", 0),
+        stats.get("security_count", 0),
+        stats.get("integration_count", 0),
+        stats.get("reconciliation_count", 0),
+        stats.get("resilience_count", 0),
         stats.get("requirements_covered", 0),
     ]
-    fills = [red_fill, blue_fill, green_fill, dark_red_fill, dark_gold_fill, blue_fill]
+    dark_brown_fill = PatternFill("solid", fgColor="6B4A2E")
+    fills = [red_fill, blue_fill, green_fill, dark_red_fill, dark_gold_fill,
+             orange_fill, dark_purple_fill, dark_teal_fill, dark_brown_fill, blue_fill]
+    set_col_widths(ws1, {i: 15 for i in range(3, 11)})
 
     ws1.row_dimensions[4].height = 20
     ws1.row_dimensions[5].height = 35
@@ -416,17 +431,26 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
     for td_row, tc in enumerate(test_cases, 2):
         fill = white_fill if td_row % 2 == 0 else peach_fill
         test_type = tc.get("test_type", "")
-        valid_examples = "; ".join(
-            _safe(s.get("test_data")) for s in tc.get("steps", []) if s.get("test_data")
+        # Bug fix, 2026-07-23: steps carry their value under "test_data_value"
+        # (TEST_CASES_SCHEMA), not "test_data" — that key only exists on the
+        # test case itself, as a dict, not "test_data_requirements" (which
+        # doesn't exist on a test case at all). Both mismatches left this
+        # sheet silently blank for every case. Confirmed live on a real
+        # 47-case run before this fix.
+        step_values = "; ".join(
+            _safe(s.get("test_data_value")) for s in tc.get("steps", []) if s.get("test_data_value")
         )
+        tc_data = tc.get("test_data", {})
+        data_requirements = "; ".join(f"{k}: {v}" for k, v in tc_data.items() if v) if isinstance(tc_data, dict) else _safe(tc_data)
+        valid_examples = step_values or data_requirements
         row_data = [
             tc.get("tc_id", ""),
             tc.get("tc_name", ""),
             test_type,
-            _safe(tc.get("test_data_requirements")),
+            data_requirements,
             valid_examples if test_type != "Negative" else "N/A (negative test)",
             valid_examples if test_type == "Negative" else "N/A (positive test)",
-            _safe(tc.get("oracle_release_notes")),
+            _safe(tc.get("oracle_notes")),
         ]
         for col_idx, val in enumerate(row_data, 1):
             dat(ws5.cell(row=td_row, column=col_idx, value=val), fill=fill)
