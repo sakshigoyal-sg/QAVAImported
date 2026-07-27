@@ -114,9 +114,35 @@ ORACLE_PILLAR_MASTER = {
 # hardcoded dict duplicated only here; now it's the one place it's defined.
 
 def _load_canonical_modules() -> dict:
+    """Canonical module→pillar map for coverage diffing.
+
+    Phase 1 of the Release Intelligence restructure repointed this from
+    data/entity_registry.json (51 entries, colloquial short names mixed with
+    technology components) to data/oracle_module_registry.json — the reconciled
+    single vocabulary built by scripts/build_module_registry.py from both of the
+    lists that previously disagreed. Only functional modules are included:
+    technology components (OIC, FBDI, REST APIs, …) are real things impact
+    analysis reports on, but they are not modules and would be nonsense rows in
+    a module-coverage diff.
+
+    Falls back to entity_registry.json when the generated file is absent so a
+    fresh checkout still diffs rather than silently disabling coverage."""
+    data_dir = Path(__file__).resolve().parent.parent / "data"
     try:
-        registry_path = Path(__file__).resolve().parent.parent / "data" / "entity_registry.json"
-        with open(registry_path, "r", encoding="utf-8") as f:
+        with open(data_dir / "oracle_module_registry.json", "r", encoding="utf-8") as f:
+            registry = json.load(f)
+        return {
+            name: entry.get("pillar", "")
+            for name, entry in registry.get("modules", {}).items()
+            if entry.get("type") == "functional_module"
+        }
+    except Exception:
+        logger.warning(
+            "[ImpactAnalyzer] oracle_module_registry.json unavailable — falling back to "
+            "entity_registry.json. Run scripts/build_module_registry.py."
+        )
+    try:
+        with open(data_dir / "entity_registry.json", "r", encoding="utf-8") as f:
             return json.load(f).get("modules", {})
     except Exception:
         logger.warning("[ImpactAnalyzer] Could not load data/entity_registry.json — module coverage diffing disabled")
@@ -1148,8 +1174,31 @@ def _validate_module_coverage(modules: list, release_text: str) -> list[dict]:
                 return True
         return False
 
+    # Pillars actually touched by this analysis. "Not In Scope" rows are only
+    # emitted within these, because the canonical list grew from 51 to 118 when
+    # the two module vocabularies were reconciled in Phase 1 and an unscoped
+    # emission turned this sheet into a product catalogue: measured on a real
+    # run it went 47 → 115 rows of which 114 were "Not In Scope", i.e. 114
+    # restatements of "this module wasn't mentioned in the release notes".
+    # "Not Analyzed" rows — the actionable gaps — are never filtered.
+    # Prefer the pillar the LLM stated; fall back to resolving it from the module
+    # name through the canonical registry, so a finding that omits "pillar" still
+    # scopes correctly instead of falling back to an unscoped 117-row dump.
+    analyzed_pillars = set()
+    for m in modules:
+        pillar_hint = (m.get("pillar") or "").strip()
+        if not pillar_hint:
+            try:
+                from .knowledge_service import resolve_module as _resolve
+                _canon, pillar_hint = _resolve(m.get("module_name", ""))
+            except Exception:
+                pillar_hint = ""
+        if pillar_hint:
+            analyzed_pillars.add(pillar_hint.strip().lower())
+
     coverage_gaps = []
     covered_count = 0
+    out_of_scope_suppressed = 0
 
     for canonical_name, pillar in ORACLE_CANONICAL_MODULES.items():
         canonical_lower = canonical_name.lower()
@@ -1186,7 +1235,12 @@ def _validate_module_coverage(modules: list, release_text: str) -> list[dict]:
                 "risk": "Unknown — treat as Medium until validated",
             })
         else:
-            # Not in text and not in analysis → out of scope for this release
+            # Not in text and not in analysis → out of scope for this release.
+            # Only report it when the analysis actually looked at this pillar;
+            # otherwise it says nothing the reader didn't already know.
+            if analyzed_pillars and (pillar or "").strip().lower() not in analyzed_pillars:
+                out_of_scope_suppressed += 1
+                continue
             coverage_gaps.append({
                 "canonical_module": canonical_name,
                 "pillar": pillar,
@@ -1202,10 +1256,11 @@ def _validate_module_coverage(modules: list, release_text: str) -> list[dict]:
     not_analyzed_count = sum(1 for g in coverage_gaps if g["status"] == "Not Analyzed")
     logger.info(
         "[Coverage] %d/%d canonical modules covered. %d gaps (Not Analyzed). "
-        "%d out of scope.",
+        "%d out of scope reported, %d suppressed (pillar not analyzed).",
         covered_count, len(ORACLE_CANONICAL_MODULES),
         not_analyzed_count,
         len(coverage_gaps) - not_analyzed_count,
+        out_of_scope_suppressed,
     )
     return coverage_gaps
 

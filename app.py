@@ -1358,6 +1358,15 @@ async def _daily_retrain_loop():
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await _db.init_db()
+    # Ensure the fixed internal-user account set exists on THIS machine's DB —
+    # portal.db is gitignored runtime state, so every dev machine and every
+    # future cloud instance starts empty. Non-destructive upsert; see
+    # core/seed_accounts.py for why this runs on every boot rather than once.
+    try:
+        from core.seed_accounts import ensure_core_accounts
+        await ensure_core_accounts()
+    except Exception as _seed_err:
+        logger.warning("Core account seeding failed (non-fatal): %s", _seed_err)
     asyncio.create_task(cleanup_old_jobs())
     asyncio.create_task(_daily_retrain_loop())
     logger.info("Oracle Fusion AI Portal started.")
@@ -1540,6 +1549,13 @@ async def list_workflows(_user=Depends(get_current_user)):
 
 @app.post("/auth/register")
 async def auth_register(req: RegisterRequest):
+    # Closed (2026-07-27): this deployment publishes to a fixed set of named
+    # internal accounts provisioned by scripts/seed_users.py, not self-service
+    # signup. Kept as a 403 rather than deleting the route/model so re-opening
+    # registration later (if ever) is a one-line revert, not a rebuild — the
+    # route, RegisterRequest validation, and the UI's Register tab are still
+    # intact below this gate. New accounts: run scripts/seed_users.py by hand.
+    raise HTTPException(403, "Self-registration is disabled. Contact your administrator for access.")
     # min_length=8 on the model already validates this, but keep for a friendly message:
     if len(req.password) < 8:
         raise HTTPException(400, "Password must be at least 8 characters")
@@ -2202,13 +2218,78 @@ async def retry_failed_chunks(
     })
 
 
+def _merge_retry_into_original(orig: "Job", retry_test_data: dict, retried_frs: list,
+                                retry_job_id: str, elapsed_seconds: float):
+    """Fold a successful retry's test cases into the original job's output
+    files in place — same tc_id sequence, one Excel/Word/JSON set — instead
+    of leaving the recovered cases in a separate, unmerged file. Returns
+    (excel_path, json_path, word_path) on success; raises on any failure so
+    the caller can fall back to the old standalone-output behavior."""
+    orig_doc = json.loads(Path(orig.output_json_path).read_text())
+    orig_tcs = orig_doc.get("test_cases", [])
+    orig_scenarios = orig_doc.get("test_scenarios", [])
+    orig_analysis = orig_doc.get("analysis", {}) or {}
+
+    m = re.match(r"^([A-Za-z]+)-(\d+)$", orig_tcs[-1]["tc_id"]) if orig_tcs else None
+    prefix = m.group(1) if m else "TC"
+    width = len(m.group(2)) if m else 3
+    next_num = int(m.group(2)) + 1 if m else len(orig_tcs) + 1
+
+    new_tcs = retry_test_data.get("test_cases", [])
+    for i, tc in enumerate(new_tcs):
+        tc["tc_id"] = f"{prefix}-{str(next_num + i).zfill(width)}"
+
+    retried_ids = {fr.get("id") for fr in retried_frs}
+    merged_stats = {
+        **(orig.stats or {}),
+        **retry_test_data.get("generation_stats", {}),
+        "test_cases_count": len(orig_tcs) + len(new_tcs),
+        "failed_requirements": [
+            fr for fr in (orig.stats or {}).get("failed_requirements", [])
+            if fr.get("id") not in retried_ids
+        ],
+        "elapsed_seconds": round((orig.stats or {}).get("elapsed_seconds", 0) + elapsed_seconds, 1),
+    }
+    merged_stats["chunks_failed"] = max(0, (orig.stats or {}).get("chunks_failed", 0) - 1)
+
+    merged_test_data = {
+        "test_cases": orig_tcs + new_tcs,
+        "test_scenarios": orig_scenarios + retry_test_data.get("test_scenarios", []),
+        "generation_stats": merged_stats,
+    }
+    requirements = orig_analysis or {"functional_requirements": retried_frs, "business_processes": []}
+
+    excel_path = build_excel(requirements, merged_test_data, orig.params, orig.job_id, str(OUTPUT_DIR))
+    json_path = build_json(requirements, merged_test_data, orig.params, str(OUTPUT_DIR), merged_stats["elapsed_seconds"])
+    word_path = build_word(requirements, merged_test_data, orig.params, orig.job_id, str(OUTPUT_DIR))
+
+    orig.stats = merged_stats
+    orig.output_excel_path = excel_path
+    orig.output_json_path = json_path
+    orig.output_word_path = word_path
+    logger.info(f"[Job {retry_job_id[:8]}] Merged {len(new_tcs)} recovered case(s) into original "
+                f"job {orig.job_id[:8]} — now {merged_stats['test_cases_count']} total.")
+    return excel_path, json_path, word_path
+
+
 async def run_retry_failed_job(job_id: str, failed_frs: list, params: dict, user_id: int = 0):
     """Background runner for retry-failed-chunks — generates test cases for
     exactly the FRs that failed previously, through the same provider
-    cascade as a normal job, producing its own downloadable output rather
-    than patching the original job's files in place."""
+    cascade as a normal job.
+
+    Incident (2026-07-24): a job that lost a large FR-chunk to a provider
+    failure got "recovered" via retry-failed, but the recovered cases landed
+    in a brand-new, separately-numbered job/file — the user still had to
+    manually stitch two Excel/Word/JSON sets together to get one complete
+    deliverable. This now merges the recovered cases back into the ORIGINAL
+    job's output (same tc_id sequence, same files) whenever that job's JSON
+    output is still on disk, so retry-failed converges to one complete set
+    instead of leaving the split in place. Falls back to a standalone output
+    (the old behavior) only if the original job's output can't be read.
+    """
     job = JOB_STORE[job_id]
     start_time = time.time()
+    orig = JOB_STORE.get(params.get("retry_of", ""))
     try:
         _update_job(job, JobStatus.GENERATING, 10, f"Retrying {len(failed_frs)} failed requirement group(s)...")
 
@@ -2240,14 +2321,29 @@ async def run_retry_failed_job(job_id: str, failed_frs: list, params: dict, user
                 return
 
             elapsed = time.time() - start_time
-            excel_path, json_path, word_path = await asyncio.gather(
-                asyncio.to_thread(build_excel, requirements, test_data, attempt_params, job_id, str(OUTPUT_DIR)),
-                asyncio.to_thread(build_json, requirements, test_data, attempt_params, str(OUTPUT_DIR), elapsed),
-                asyncio.to_thread(build_word, requirements, test_data, attempt_params, job_id, str(OUTPUT_DIR)),
-            )
+            merged_paths = None
+            if orig and orig.output_json_path and Path(orig.output_json_path).exists():
+                try:
+                    merged_paths = await asyncio.to_thread(
+                        _merge_retry_into_original, orig, test_data, failed_frs, job_id, elapsed
+                    )
+                except Exception as merge_err:
+                    logger.warning(f"[Job {job_id[:8]}] Could not merge into original job "
+                                    f"{orig.job_id[:8]}: {merge_err}")
+
+            if merged_paths:
+                excel_path, json_path, word_path = merged_paths
+                job.message = f"Retry complete! {tc_count} test case(s) merged into job {orig.job_id[:8]}."
+                await _db.upsert_job(orig, user_id)
+            else:
+                excel_path, json_path, word_path = await asyncio.gather(
+                    asyncio.to_thread(build_excel, requirements, test_data, attempt_params, job_id, str(OUTPUT_DIR)),
+                    asyncio.to_thread(build_json, requirements, test_data, attempt_params, str(OUTPUT_DIR), elapsed),
+                    asyncio.to_thread(build_word, requirements, test_data, attempt_params, job_id, str(OUTPUT_DIR)),
+                )
+                job.message = f"Retry complete! {tc_count} test case(s) recovered."
             job.status = JobStatus.COMPLETE
             job.progress = 100
-            job.message = f"Retry complete! {tc_count} test case(s) recovered."
             job.completed_at = time.time()
             job.output_excel_path = excel_path
             job.output_json_path = json_path
@@ -2256,6 +2352,7 @@ async def run_retry_failed_job(job_id: str, failed_frs: list, params: dict, user
                 **test_data.get("generation_stats", {}),
                 "elapsed_seconds": round(elapsed, 1),
                 "retry_of": params.get("retry_of", ""),
+                "merged_into_original": bool(merged_paths),
             }
             try:
                 rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, attempt_params, job.stats)
@@ -7065,7 +7162,7 @@ _NO_CACHE_HEADERS = {"Cache-Control": "no-cache"}
 async def serve_landing():
     """Public marketing/landing page — no auth required."""
     from fastapi.responses import FileResponse
-    landing = static_dir / "landing.html"
+    landing = static_dir / "marketing" / "variant-l-agentic-stat-bottom-v2.html"
     if landing.exists():
         return FileResponse(str(landing), media_type="text/html", headers=_NO_CACHE_HEADERS)
     # Fallback to app if landing not found

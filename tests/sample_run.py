@@ -542,9 +542,14 @@ def test_impact_analysis_chunking():
                        {"module_name": "Purchasing", "pillar": "Procurement", "severity": "Medium",
                         "change_type": "Enhancement"}]
         elif "PRIMARY FOCUS: HCM, SCM, Platform" in user_prompt:
+            # "Critical" here is deliberate: the inline overall-risk formula in
+            # analyze_release_impact weights crit_c at 25, but _apply_severity_rubric's
+            # severity_rank only knows High/Medium/Low, so a Critical never arises from
+            # the rubric itself and that coefficient would otherwise stay unexercised —
+            # a mutation of it went undetected until this module was added.
             modules = [{"module_name": "Core HR", "pillar": "HCM", "severity": "Medium",
                         "change_type": "Enhancement"},
-                       {"module_name": "Inventory Management", "pillar": "SCM", "severity": "Low",
+                       {"module_name": "Inventory Management", "pillar": "SCM", "severity": "Critical",
                         "change_type": "Enhancement"}]
         else:
             # Single-call (non-chunked) path — one pillar only.
@@ -588,6 +593,198 @@ def test_impact_analysis_chunking():
             f"Single-pillar path should be unaffected by chunking, got: {single_names}"
         assert single["stats"]["total_impacted_modules"] == 1
         ok("Single-pillar path confirmed unchanged (not chunked, one module as mocked)")
+
+        # Both paths must satisfy the deterministic post-processing invariants.
+        for label, res in (("chunked", chunked), ("single-pillar", single)):
+            _assert_impact_invariants(res, label)
+        ok("Post-processing invariants hold on both paths")
+
+
+# ─── Deterministic post-processing invariants ────────────────────────────────
+#
+# The Release Intelligence restructure (.claude/plans/crystalline-drifting-sloth.md)
+# moves severity from the module to the change record and repoints the analyzer at
+# a canonical release-change store. The chunking test above proves findings are
+# merged and post-processing *ran*; these assert that what it produced is
+# internally consistent. They are the gate for every later phase — structure and
+# arithmetic only, never exact prose, so legitimate wording changes don't trip them.
+
+_VALID_SEVERITIES = {"Critical", "High", "Medium", "Low"}
+
+
+def _assert_impact_invariants(result: dict, label: str = ""):
+    """Assert the invariants the deterministic post-processing must always hold.
+    Raises AssertionError naming the violated invariant."""
+    where = f" [{label}]" if label else ""
+    mods    = result.get("impacted_modules", [])
+    configs = result.get("impacted_configurations", [])
+    integs  = result.get("impacted_integrations", [])
+    stats   = result.get("stats", {})
+
+    # 1. Stats counts must match the arrays they summarise. app.py and portal.js
+    #    both re-declare these key names, so a drift here ships a wrong dashboard.
+    for key, arr in (("total_impacted_modules", mods),
+                     ("total_regression_areas", result.get("regression_test_areas", [])),
+                     ("total_actions",          result.get("recommended_actions", [])),
+                     ("ai_capabilities_count",  result.get("ai_capabilities", [])),
+                     ("opt_in_required_count",  result.get("opt_in_tracker", [])),
+                     ("redwood_changes_count",  result.get("redwood_impacts", []))):
+        assert stats.get(key) == len(arr), \
+            f"invariant: stats['{key}']={stats.get(key)} != len={len(arr)}{where}"
+
+    # 2. Severity values must stay inside the rubric's enum. _apply_severity_rubric
+    #    is two-pass (force/upgrade then downgrade); a refactor that lets an LLM
+    #    string through shows up here first.
+    for f in mods + configs:
+        sev = f.get("severity")
+        assert sev in _VALID_SEVERITIES, \
+            f"invariant: severity {sev!r} outside {_VALID_SEVERITIES}{where}"
+
+    # 3. Severity tallies count modules+configs (see the stats block in
+    #    analyze_release_impact) — recompute rather than trust.
+    findings = mods + configs
+    for key, sev in (("high_severity_count", "High"),
+                     ("medium_severity_count", "Medium"),
+                     ("low_severity_count", "Low")):
+        expected = sum(1 for f in findings if f.get("severity") == sev)
+        assert stats.get(key) == expected, \
+            f"invariant: stats['{key}']={stats.get(key)} != recomputed {expected}{where}"
+
+    # 4. overall_risk and risk_score are derived, never LLM-assigned.
+    crit_c = sum(1 for m in mods if m.get("severity") == "Critical")
+    high_c = sum(1 for m in mods if m.get("severity") in ("High", "Critical"))
+    med_c  = sum(1 for m in mods if m.get("severity") == "Medium")
+    expected_score = min(100, int((crit_c * 25) + ((high_c - crit_c) * 15) + (med_c * 5)))
+    assert result.get("risk_score") == expected_score, \
+        f"invariant: risk_score={result.get('risk_score')} != formula {expected_score}{where}"
+
+    if crit_c > 0 or high_c >= 3:
+        expected_risk = "High"
+    elif high_c >= 1 or med_c >= 5:
+        expected_risk = "Medium"
+    else:
+        expected_risk = "Low"
+    assert result.get("overall_risk") == expected_risk, \
+        f"invariant: overall_risk={result.get('overall_risk')!r} != derived {expected_risk!r}{where}"
+
+    # 5. Every finding carries a citation. _enforce_source_citations backfills the
+    #    "Inferred — verify against …" placeholder, so an empty one means the
+    #    enforcement pass was skipped entirely.
+    for f in mods + configs + integs:
+        cite = (f.get("source_citation") or "").strip()
+        assert cite, (f"invariant: finding {f.get('module_name') or f.get('config_area') or f.get('integration_name')!r} "
+                      f"has no source_citation{where}")
+
+    # 6. breaking_changes / deprecated_items are derived from integrations plus
+    #    deprecated_features — the two keys the Excel Breaking Changes sheet reads.
+    expected_breaking = sum(1 for i in integs if i.get("change_type") in ("Breaking", "Removed"))
+    assert stats.get("breaking_changes") == expected_breaking, \
+        f"invariant: stats['breaking_changes']={stats.get('breaking_changes')} != {expected_breaking}{where}"
+
+
+def test_impact_risk_score_formula():
+    """Table-driven check of _calculate_risk_score — pure arithmetic, so it pins
+    the exact formula. Phase 1 of the restructure moves this from per-module to
+    per-change; the numbers must not drift while it moves."""
+    from core.impact_analyzer import _calculate_risk_score
+
+    # (item, expected_score, expected_level) — raw computed by hand from the
+    # documented formula: tx*2 + fin*2 + intg*1.5 + change_weight + ai + severity.
+    cases = [
+        # tx=High(3)*2 + fin=High(3)*2 + intg=True(2)*1.5 + Breaking(3) + ai(2) + sev High(2) = 6+6+3+3+2+2 = 22 → Critical
+        ({"transaction_impact": "High", "financial_impact": "High", "integration_impact": True,
+          "change_type": "Breaking", "ai_impact": True, "severity": "High"}, 5, "Critical"),
+        # tx=Low(1)*2 + fin=Low(1)*2 + intg=False(1)*1.5 + UI(1) + ai(0) + sev Low(0) = 2+2+1.5+1 = 6.5 → Low(2)
+        ({"transaction_impact": "Low", "financial_impact": "Low", "integration_impact": False,
+          "change_type": "UI", "ai_impact": False, "severity": "Low"}, 2, "Low"),
+        # tx=Medium(2)*2 + fin=Low(1)*2 + intg=False(1)*1.5 + Enhancement(2) + 0 + sev Medium(1) = 4+2+1.5+2+1 = 10.5 → High(4)
+        ({"transaction_impact": "Medium", "financial_impact": "Low", "integration_impact": False,
+          "change_type": "Enhancement", "ai_impact": False, "severity": "Medium"}, 4, "High"),
+        # Empty item → defaults tx=Medium(2)*2 + fin=Low(1)*2 + intg(1)*1.5 + Enhancement(2) + 0 + Medium(1) = 10.5 → High(4)
+        ({}, 4, "High"),
+    ]
+    for item, exp_score, exp_level in cases:
+        score, level = _calculate_risk_score(item)
+        assert (score, level) == (exp_score, exp_level), \
+            f"_calculate_risk_score({item}) = {(score, level)}, expected {(exp_score, exp_level)}"
+    ok(f"_calculate_risk_score formula pinned across {len(cases)} cases")
+
+
+def test_impact_fixture_invariants():
+    """Run the same invariants over the captured real-run fixtures in
+    evaluation/fixtures/. These are genuine post-processed outputs, so they are a
+    second, independent witness that the invariants describe real behaviour and
+    not just the mock's."""
+    import glob
+    fixtures = sorted(glob.glob(str(BASE_DIR.parent / "evaluation" / "fixtures" / "impact_26c_*.json")))
+    assert fixtures, "no impact_26c_* fixtures found — evaluation/fixtures/ missing?"
+
+    checked = 0
+    for path in fixtures:
+        with open(path) as fh:
+            output = (json.load(fh) or {}).get("output_dict") or {}
+        if not output.get("stats"):
+            continue  # pre-post-processing capture — nothing to assert
+        _assert_impact_invariants(output, Path(path).stem)
+        checked += 1
+
+    assert checked >= 3, f"expected at least 3 usable impact fixtures, checked {checked}"
+    ok(f"Invariants hold across {checked} captured real-run fixtures")
+
+
+def test_module_registry_reconciliation():
+    """Guard the canonical module vocabulary built by
+    scripts/build_module_registry.py. Two lists previously disagreed with no
+    crosswalk (oracle_modules.json 110 vs entity_registry.json 51, 9 pillar
+    conflicts); this asserts the reconciliation stays lossless and unambiguous."""
+    from core.knowledge_service import resolve_module
+
+    reg_path = BASE_DIR.parent / "data" / "oracle_module_registry.json"
+    assert reg_path.exists(), "oracle_module_registry.json missing — run scripts/build_module_registry.py"
+    with open(reg_path) as fh:
+        reg = json.load(fh)
+    modules, alias_index = reg["modules"], reg["alias_index"]
+
+    # Losslessness: every name from BOTH source lists must still resolve. This is
+    # what stops a future edit from silently shrinking coverage-gap detection.
+    with open(BASE_DIR.parent / "data" / "oracle_modules.json") as fh:
+        om = json.load(fh)
+    with open(BASE_DIR.parent / "data" / "entity_registry.json") as fh:
+        er = json.load(fh)
+    source_names = [m for p, b in om.items()
+                    if not p.startswith("_") and isinstance(b, dict)
+                    for m in b.get("modules", [])] + list(er.get("modules", {}))
+    unresolvable = [n for n in source_names if n.lower() not in alias_index]
+    assert not unresolvable, f"module registry lost {len(unresolvable)} source names: {unresolvable[:5]}"
+
+    # An alias must never shadow a different canonical module.
+    canon_lower = {c.lower() for c in modules}
+    for canonical, entry in modules.items():
+        for alias in entry["aliases"]:
+            assert alias.lower() not in canon_lower or alias == canonical, \
+                f"alias {alias!r} of {canonical!r} collides with a canonical module name"
+
+    # Pillar vocabulary is closed — no stray "Financials" leaking back in.
+    for canonical, entry in modules.items():
+        assert entry["pillar"] in reg["pillars"], \
+            f"{canonical} has pillar {entry['pillar']!r} outside {reg['pillars']}"
+
+    # Resolution behaviour that downstream grounding depends on.
+    for probe, exp_canonical, exp_pillar in [
+        ("Payables",   "Accounts Payable",       "Finance"),   # registry alias → Oracle product name
+        ("Financials", "Finance",                "Finance"),   # legacy pillar spelling
+        ("Core HR",    "Global Human Resources", "HCM"),
+        ("Redwood UI", "User Experience (Redwood)", "Platform"),
+    ]:
+        got_c, got_p = resolve_module(probe)
+        assert (got_c, got_p) == (exp_canonical, exp_pillar), \
+            f"resolve_module({probe!r}) = {(got_c, got_p)}, expected {(exp_canonical, exp_pillar)}"
+
+    counts = reg["_meta"]["counts"]
+    ok(f"Module registry: {counts['total']} entries "
+       f"({counts['functional_modules']} modules + {counts['technology_components']} tech), "
+       f"{len(source_names)} source names all resolvable, "
+       f"{counts['needs_verification']} pending Oracle-doc verification")
 
 
 def test_document_parser():
@@ -662,6 +859,9 @@ if __name__ == "__main__":
     run_test("Excel Test Case Output", test_excel_output)
     run_test("Impact Analysis Excel Output", test_impact_excel_output)
     run_test("Impact Analysis Chunking (golden-output regression)", test_impact_analysis_chunking)
+    run_test("Impact Risk-Score Formula (pinned)", test_impact_risk_score_formula)
+    run_test("Impact Invariants over Captured Fixtures", test_impact_fixture_invariants)
+    run_test("Canonical Module Registry Reconciliation", test_module_registry_reconciliation)
     run_test("Document Parser", test_document_parser)
     run_test("Mock AI Pipeline", test_mock_ai_pipeline)
 

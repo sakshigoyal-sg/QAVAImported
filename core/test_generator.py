@@ -552,8 +552,20 @@ def _record_llm_usage(provider: str, model: str, input_tokens: int, output_token
 
 
 def call_ai(client, provider: str, model: str, system_prompt: str, user_prompt: str, max_tokens: int = 4096,
-            call_purpose: str = "") -> str:
-    """Unified AI call — handles Anthropic, OpenAI, and OCI APIs."""
+            call_purpose: str = "", temperature: float = 0.25) -> str:
+    """Unified AI call — handles Anthropic, OpenAI, and OCI APIs.
+
+    Incident (2026-07-24): the same document produced 42 test cases on one
+    run and 26 on the next, same machine, same KB state. Every provider call
+    here (document extraction, chunk generation, top-ups) ran at each
+    provider's default temperature (~1.0) — for structured JSON extraction
+    (requirement counts, field/validation detail, which drives the dynamic
+    test-type mandate per FR) that default is tuned for open-ended chat, not
+    repeatable structured output, and was the dominant source of run-to-run
+    case-count variance, independent of any chunk failure. A low, fixed
+    temperature makes extraction and generation far more repeatable while
+    still leaving enough room for varied negative/edge-case phrasing.
+    """
     provider = provider.lower()
     _t0 = time.time()
 
@@ -566,9 +578,20 @@ def call_ai(client, provider: str, model: str, system_prompt: str, user_prompt: 
         # as fresh input tokens. Cache-ineligible calls (short system_prompt
         # under Anthropic's minimum cacheable length, or a cold cache) simply
         # behave exactly as before — this is additive, not a behavior change.
+        #
+        # Incident (2026-07-24): every extraction/generation call site passes
+        # a hardcoded max_tokens=8192. The Gemini branch below already floors
+        # this to 32000 (comment there notes "large multi-case JSON responses
+        # ... run 15K+ tokens and truncate at 16K"), but Anthropic got no such
+        # floor — a live run truncated mid-extraction ("kept:
+        # functional_requirements=5" out of what should've been ~10) and then
+        # 4 of 5 downstream chunk-generation calls also truncated, on the
+        # same 8192 cap. Match Gemini's floor so Claude's equally verbose
+        # structured JSON output isn't cut off mid-string.
         response = client.messages.create(
             model=model,
-            max_tokens=max_tokens,
+            max_tokens=max(max_tokens, 16000),
+            temperature=temperature,
             system=[{"type": "text", "text": system_prompt, "cache_control": {"type": "ephemeral"}}],
             messages=[{"role": "user", "content": user_prompt}],
         )
@@ -585,9 +608,16 @@ def call_ai(client, provider: str, model: str, system_prompt: str, user_prompt: 
         return response.content[0].text
 
     elif provider in ("openai", "groq", "openrouter", "cerebras", "togetherai"):
+        # Same truncation floor as Anthropic above — except Groq/Cerebras,
+        # whose tight per-minute token ceiling is preflight-checked in
+        # _call_with_provider_fallback against the caller's max_tokens value;
+        # silently raising it here would make that check under-count and
+        # risk the exact 413 it exists to prevent.
+        _effective_max_tokens = max_tokens if provider in _TIGHT_TPM_PROVIDERS else max(max_tokens, 16000)
         response = client.chat.completions.create(
             model=model,
-            max_tokens=max_tokens,
+            max_tokens=_effective_max_tokens,
+            temperature=temperature,
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
@@ -632,6 +662,7 @@ def call_ai(client, provider: str, model: str, system_prompt: str, user_prompt: 
             # Gemini 2.5 Flash supports 65K output tokens; large multi-case JSON
             # responses (5 cases x 6+ steps) run 15K+ tokens and truncate at 16K.
             max_output_tokens=max(max_tokens, 32000),
+            temperature=temperature,
         )
         if is_thinking_model:
             config_kwargs["thinking_config"] = types.ThinkingConfig(thinking_budget=0)
@@ -793,6 +824,36 @@ def _parse_json_with_recovery(raw: str, client, provider: str, model: str, syste
         return _ensure_dict(json.loads(_strip_json_fences(raw2)), "recovery-call")
 
 
+# Upper bound on how long we'll honor a provider-supplied retry delay. Anything
+# longer is a cap that won't clear inside this job's lifetime anyway.
+_MAX_RETRY_WAIT_SECONDS = 65
+
+# Pause before the in-job second pass over failed chunks/sections — long enough
+# for a per-minute quota window to roll over, short enough not to stall a job.
+_FAILED_CHUNK_COOLOFF_SECONDS = int(os.environ.get("TESTGEN_FAILED_CHUNK_COOLOFF", "20"))
+
+_RETRY_AFTER_PATTERNS = (
+    r"'?retrydelay'?\s*[:=]\s*'?(\d+(?:\.\d+)?)s",   # Gemini RetryInfo
+    r"please retry in\s+(\d+(?:\.\d+)?)\s*s",         # Gemini message text
+    r"retry[-_ ]after[\"'\s:=]+(\d+(?:\.\d+)?)",      # HTTP Retry-After
+    r"try again in\s+(\d+(?:\.\d+)?)\s*s",            # Groq/OpenAI phrasing
+)
+
+
+def _retry_after_seconds(err_str: str):
+    """Pull the provider's own 'retry in N seconds' hint out of a rate-limit
+    error body. Returns None when the provider didn't give one."""
+    low = (err_str or "").lower()
+    for pat in _RETRY_AFTER_PATTERNS:
+        m = re.search(pat, low)
+        if m:
+            try:
+                return float(m.group(1))
+            except ValueError:
+                continue
+    return None
+
+
 def _call_with_retry(fn: Callable, retries: int = 3, backoff: list = None) -> str:
     """Retry wrapper with exponential backoff.
 
@@ -803,6 +864,8 @@ def _call_with_retry(fn: Callable, retries: int = 3, backoff: list = None) -> st
     rate-limit event."""
     if backoff is None:
         backoff = [5, 15, 45]
+    from .enterprise_provider import quota_scope
+
     last_error = None
     for attempt in range(retries):
         try:
@@ -811,7 +874,21 @@ def _call_with_retry(fn: Callable, retries: int = 3, backoff: list = None) -> st
             last_error = e
             err_str = str(e).lower()
             if "rate_limit" in err_str or "429" in err_str or "503" in err_str:
-                wait = backoff[min(attempt, len(backoff) - 1)] * random.uniform(0.8, 1.3)
+                # A per-day cap won't clear inside this job — stop burning the
+                # backoff schedule (5+15+45s per chunk, x N concurrent chunks)
+                # on it and let the caller fall through to another provider now.
+                if quota_scope(err_str) == "day":
+                    logger.warning("Provider is out of daily quota — not retrying, falling through to fallback.")
+                    raise
+                # Honor the delay the provider itself asked for when it gives
+                # one. Gemini's per-minute throttle reports e.g. "Please retry
+                # in 13.1s"; the fixed [5, 15, 45] schedule woke up too early,
+                # burned the attempt, and the chunk died on a throttle that
+                # would have cleared on its own.
+                wait = _retry_after_seconds(str(e))
+                if wait is None:
+                    wait = backoff[min(attempt, len(backoff) - 1)]
+                wait = min(wait, _MAX_RETRY_WAIT_SECONDS) * random.uniform(0.8, 1.3)
                 logger.warning(f"Rate limit / server error on attempt {attempt + 1}. Retrying in {wait:.1f}s...")
                 time.sleep(wait)
             else:
@@ -2538,6 +2615,27 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                     progress_cb(f"Completed section {idx + 1}/{len(_section_work_items)}...",
                                 frac=(idx + 1) / len(_section_work_items))
 
+        # Same in-job second pass as the FR-chunk path below — see the rationale
+        # there. A section lost to a transient throttle costs its whole share of
+        # the suite otherwise.
+        _retry_secs = [i for i, r in enumerate(section_results) if r and not r.get("ok")]
+        if _retry_secs and len(_retry_secs) < len(_section_work_items):
+            logger.info(f"[TestGen] Second pass: re-attempting {len(_retry_secs)} failed section(s) "
+                        f"after a {_FAILED_CHUNK_COOLOFF_SECONDS}s cool-off")
+            if progress_cb:
+                progress_cb(f"Re-attempting {len(_retry_secs)} failed section(s)...")
+            time.sleep(_FAILED_CHUNK_COOLOFF_SECONDS)
+            for i in _retry_secs:
+                try:
+                    _second = _process_section(_section_work_items[i])
+                except Exception as e:
+                    logger.warning(f"[TestGen] Second-pass section raised: {e}")
+                    continue
+                if _second.get("ok"):
+                    logger.info(f"[TestGen] Second pass recovered section "
+                                f"'{_second.get('sec_name', '')}' ({len(_second.get('tcs', []))} case(s))")
+                    section_results[i] = _second
+
         for outcome in section_results:
             _chunks_attempted += 1
             if not outcome["ok"]:
@@ -2759,6 +2857,31 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 chunk_results.append(_process_fr_chunk(idx, chunk))
                 if progress_cb:
                     progress_cb(f"Completed chunk {idx + 1}/{len(chunks)}...", frac=(idx + 1) / len(chunks))
+
+        # Second pass over chunks that failed outright. Incident (2026-07-24):
+        # a single failed chunk silently costs its whole share of the suite —
+        # runs of the SAME document produced 41, 42, 26 and 6 cases purely on
+        # how many chunks happened to collide with a rate limit, because the
+        # only re-attempt was a separate retry-failed job the user had to
+        # notice and launch. Sequential (never re-fan-out into the limit we
+        # just hit), one extra pass, after a short cool-off.
+        _retry_idxs = [i for i, r in enumerate(chunk_results) if r and not r.get("ok")]
+        if _retry_idxs and len(_retry_idxs) < len(chunks):
+            logger.info(f"[TestGen] Second pass: re-attempting {len(_retry_idxs)} failed chunk(s) "
+                        f"after a {_FAILED_CHUNK_COOLOFF_SECONDS}s cool-off")
+            if progress_cb:
+                progress_cb(f"Re-attempting {len(_retry_idxs)} failed chunk(s)...")
+            time.sleep(_FAILED_CHUNK_COOLOFF_SECONDS)
+            for i in _retry_idxs:
+                try:
+                    _second = _process_fr_chunk(i, chunks[i])
+                except Exception as e:
+                    logger.warning(f"[TestGen] Second-pass chunk {i + 1} raised: {e}")
+                    continue
+                if _second.get("ok"):
+                    logger.info(f"[TestGen] Second pass recovered chunk {i + 1} "
+                                f"({len(_second.get('tcs', []))} case(s))")
+                    chunk_results[i] = _second
 
         for outcome in chunk_results:
             _chunks_attempted += 1

@@ -53,12 +53,47 @@ _NON_TRANSIENT_ERROR_SIGNATURES = [
     "requests per day",
 ]
 
+# Incident (2026-07-24, root cause of test-case-count variance): Gemini uses the
+# SAME error body — "You exceeded your current quota" / RESOURCE_EXHAUSTED — for
+# both its per-DAY cap and its per-MINUTE throttle. The signatures above match
+# both, so a 13-second per-minute throttle circuit-broke Gemini for 600s, i.e.
+# for the rest of the job: every remaining chunk then fell through to a
+# credit-exhausted fallback and was dropped. Same document, same prompts, 41
+# cases on one run and 6 on the next, purely on where in the minute the throttle
+# landed. Discriminate on the quota SCOPE the provider reports.
+_PER_MINUTE_QUOTA_MARKERS = (
+    "perminute", "per minute", "per-minute", "requests per minute",
+    "tokens per minute", "rpm", "tpm",
+)
+_PER_DAY_QUOTA_MARKERS = (
+    "perday", "per day", "per-day", "daily",
+)
+
+
+def quota_scope(error_str: str) -> str:
+    """Classify a quota/rate error as 'minute' (short throttle — wait it out on
+    the same provider), 'day' (out until the window resets — circuit-break), or
+    '' (not a quota error). Per-day markers win when a body mentions both, since
+    a daily cap is the binding constraint."""
+    err_lower = (error_str or "").lower()
+    if any(m in err_lower for m in _PER_DAY_QUOTA_MARKERS):
+        return "day"
+    if any(m in err_lower for m in _PER_MINUTE_QUOTA_MARKERS):
+        return "minute"
+    return ""
+
 
 def mark_provider_failure(provider: str, error_str: str) -> None:
     """Record a provider failure. Only circuit-breaks on error signatures that
     won't resolve by retrying — a 429/503/timeout is left alone since those
     are exactly the transient cases retrying is supposed to handle."""
     err_lower = (error_str or "").lower()
+    if quota_scope(error_str) == "minute":
+        logger.info(
+            "[EnterpriseProvider] %s hit a per-minute throttle (not circuit-breaking): %s",
+            provider, (error_str or "")[:150],
+        )
+        return
     if any(sig in err_lower for sig in _NON_TRANSIENT_ERROR_SIGNATURES):
         _circuit_broken_until[provider] = time.time() + _CIRCUIT_BREAK_SECONDS
         logger.warning(
