@@ -69,3 +69,4 @@ agent_memory/*.log
 
 # Server watchdog runtime log
 watchdog.log
+data/backups/

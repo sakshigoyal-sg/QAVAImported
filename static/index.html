@@ -196,10 +196,11 @@
       <div class="auth-logo-sub">Powered by InfoBeans Technologies</div>
     </div>
 
-    <!-- Tabs -->
+    <!-- Register tab intentionally removed (2026-07-27) — this deployment is
+         internal-users-only with accounts provisioned by scripts/seed_users.py.
+         /auth/register is closed server-side (app.py::auth_register) too. -->
     <div class="auth-tabs">
       <button id="auth-tab-login"    class="auth-tab active"  onclick="authShowTab('login')">Sign In</button>
-      <button id="auth-tab-register" class="auth-tab"         onclick="authShowTab('register')">Register</button>
     </div>
 
     <!-- Sign In form -->
@@ -246,14 +247,8 @@
       <div>
         <div class="page-eyebrow">AI-Powered QA Automation</div>
         <h1 class="page-title">Generate Test Cases</h1>
-        <p class="page-subtitle">Module and release auto-detected from your document</p>
+        <p class="page-subtitle">Implementation-ready test cases, with module and release auto-detected from your document.</p>
       </div>
-    </div>
-
-    <!-- Enterprise mode notice (hidden in lite mode) -->
-    <div class="enterprise-mode-notice hidden" id="tg-enterprise-notice">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2"/><path d="M8 7V5a2 2 0 00-4 0v2"/></svg>
-      Enterprise Mode &mdash; AI provider managed by InfoBeans. No API key required.
     </div>
 
     <!-- ── Row 1: Config Bar ── -->
@@ -263,7 +258,7 @@
       <input type="text" style="display:none" /><input type="password" style="display:none" />
       <div class="tg-config-row">
 
-        <div class="tg-config-group tg-group-provider">
+        <div class="tg-config-group tg-group-provider hidden" id="tg-provider-picker">
           <label class="field-label">Provider</label>
           <div class="provider-tabs-inline">
             <button class="provider-tab active" data-provider="anthropic" onclick="tgSelectProvider('anthropic')"><span class="tab-dot claude"></span>Claude</button>
@@ -279,12 +274,15 @@
         </div>
 
         <div class="tg-config-group tg-group-key" id="tg-key-panel">
-          <label class="field-label">API Key <span class="required">*</span></label>
+          <label class="field-label">API Key <span class="required">*</span>
+            <span class="detected-provider-badge hidden" id="tg-detected-badge"></span>
+          </label>
           <div class="key-row">
-            <input type="password" id="tg-api-key" class="field-input" placeholder="Enter API Key"
-              autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" oninput="tgUpdateButton()" />
+            <input type="password" id="tg-api-key" class="field-input" placeholder="Paste any provider's API key"
+              autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" oninput="_autoDetectProvider('tg'); tgUpdateButton()" />
             <button class="key-toggle" onclick="tgToggleKey()" id="tg-toggle-key-btn" title="Show/Hide">&#128065;</button>
           </div>
+          <button type="button" class="manual-provider-link" id="tg-manual-provider-link" onclick="_toggleManualProvider('tg')">Using Oracle OCI, or want to pick a provider manually?</button>
         </div>
 
         <div class="tg-config-group tg-group-model">
@@ -647,7 +645,7 @@
       <div>
         <div class="page-eyebrow">Release Management Intelligence</div>
         <h1 class="page-title">Oracle Release Analysis</h1>
-        <p class="page-subtitle">Paste Oracle Fusion release notes or upload a document to instantly identify impacted modules, configurations, integrations, and regression areas</p>
+        <p class="page-subtitle">See what changed in an Oracle release and exactly how it affects your implementation.</p>
       </div>
       <div style="display:flex;gap:10px;align-items:center">
         <button class="btn-outline" onclick="releaseDiffToggle()" id="release-diff-toggle-btn">&#8646; Release Diff</button>
@@ -680,52 +678,52 @@
       </div>
     </div>
 
-    <!-- Enterprise mode notice -->
-    <div class="enterprise-mode-notice hidden" id="ia-enterprise-notice">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2"/><path d="M8 7V5a2 2 0 00-4 0v2"/></svg>
-      Enterprise Mode &mdash; AI provider managed by InfoBeans. No API key required.
-    </div>
 
     <div class="portal-layout">
 
       <div class="config-panel">
 
         <div class="card" id="ia-provider-card">
-          <div class="card-title">AI Provider</div>
           <input type="hidden" id="ia-provider" value="anthropic" />
-          <div class="provider-tabs">
-            <button class="provider-tab active" data-provider="anthropic" onclick="iaSelectProvider('anthropic')">
-              <span class="tab-dot claude"></span>Claude
-            </button>
-            <button class="provider-tab" data-provider="openai" onclick="iaSelectProvider('openai')">
-              <span class="tab-dot openai"></span>OpenAI
-            </button>
-            <button class="provider-tab" data-provider="groq" onclick="iaSelectProvider('groq')">
-              <span class="tab-dot groq"></span>Groq
-            </button>
-            <button class="provider-tab" data-provider="openrouter" onclick="iaSelectProvider('openrouter')">
-              <span class="tab-dot openrouter"></span>OpenRouter
-            </button>
-            <button class="provider-tab" data-provider="gemini" onclick="iaSelectProvider('gemini')">
-              <span class="tab-dot gemini"></span>Gemini
-            </button>
-            <button class="provider-tab" data-provider="cerebras" onclick="iaSelectProvider('cerebras')">
-              <span class="tab-dot cerebras"></span>Cerebras
-            </button>
-            <button class="provider-tab" data-provider="togetherai" onclick="iaSelectProvider('togetherai')">
-              <span class="tab-dot togetherai"></span>Together AI
-            </button>
-            <button class="provider-tab" data-provider="oci" onclick="iaSelectProvider('oci')">
-              <span class="tab-dot oci"></span>Oracle
-            </button>
+          <div id="ia-provider-picker" class="hidden">
+            <div class="card-title">AI Provider</div>
+            <div class="provider-tabs">
+              <button class="provider-tab active" data-provider="anthropic" onclick="iaSelectProvider('anthropic')">
+                <span class="tab-dot claude"></span>Claude
+              </button>
+              <button class="provider-tab" data-provider="openai" onclick="iaSelectProvider('openai')">
+                <span class="tab-dot openai"></span>OpenAI
+              </button>
+              <button class="provider-tab" data-provider="groq" onclick="iaSelectProvider('groq')">
+                <span class="tab-dot groq"></span>Groq
+              </button>
+              <button class="provider-tab" data-provider="openrouter" onclick="iaSelectProvider('openrouter')">
+                <span class="tab-dot openrouter"></span>OpenRouter
+              </button>
+              <button class="provider-tab" data-provider="gemini" onclick="iaSelectProvider('gemini')">
+                <span class="tab-dot gemini"></span>Gemini
+              </button>
+              <button class="provider-tab" data-provider="cerebras" onclick="iaSelectProvider('cerebras')">
+                <span class="tab-dot cerebras"></span>Cerebras
+              </button>
+              <button class="provider-tab" data-provider="togetherai" onclick="iaSelectProvider('togetherai')">
+                <span class="tab-dot togetherai"></span>Together AI
+              </button>
+              <button class="provider-tab" data-provider="oci" onclick="iaSelectProvider('oci')">
+                <span class="tab-dot oci"></span>Oracle
+              </button>
+            </div>
           </div>
           <div class="provider-privacy-note" id="ia-privacy-note"></div>
           <div id="ia-key-panel" class="field-group mt-3">
-            <label class="field-label">API Key <span class="required">*</span></label>
+            <label class="field-label">API Key <span class="required">*</span>
+              <span class="detected-provider-badge hidden" id="ia-detected-badge"></span>
+            </label>
             <div class="key-row">
-              <input type="password" id="ia-api-key" class="field-input" placeholder="Enter API Key" autocomplete="new-password" oninput="iaUpdateButton()" />
+              <input type="password" id="ia-api-key" class="field-input" placeholder="Paste any provider's API key" autocomplete="new-password" oninput="_autoDetectProvider('ia'); iaUpdateButton()" />
               <button class="key-toggle" onclick="iaToggleKey()" id="ia-toggle-key-btn">&#128065;</button>
             </div>
+            <button type="button" class="manual-provider-link" id="ia-manual-provider-link" onclick="_toggleManualProvider('ia')">Using Oracle OCI, or want to pick a provider manually?</button>
           </div>
           <div id="ia-oci-panel" class="oci-config-panel hidden">
             <label class="field-label">OCI Config JSON <span class="required">*</span></label>
@@ -1050,14 +1048,8 @@
       <div>
         <div class="page-eyebrow">Automation Evidence Analyzer</div>
         <h1 class="page-title">Vision Plus</h1>
-        <p class="page-subtitle">Upload an Oracle Fusion screen recording to automatically extract test steps and generate a structured test case document</p>
+        <p class="page-subtitle">Turn a screen recording into a structured, step-by-step test case document.</p>
       </div>
-    </div>
-
-    <!-- Enterprise mode notice -->
-    <div class="enterprise-mode-notice hidden" id="vc-enterprise-notice">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2"/><path d="M8 7V5a2 2 0 00-4 0v2"/></svg>
-      Enterprise Mode &mdash; Vision AI managed by InfoBeans (Claude / Gemini). No API key required.
     </div>
 
     <div class="portal-layout">
@@ -1066,35 +1058,40 @@
       <div class="config-panel">
 
         <div class="card" id="vc-provider-card">
-          <div class="card-title">AI Provider</div>
           <input type="hidden" id="vc-provider" value="anthropic" />
-          <div class="provider-tabs">
-            <button class="provider-tab active" data-provider="anthropic" onclick="vcSelectProvider('anthropic')">
-              <span class="tab-dot claude"></span>Claude
-            </button>
-            <button class="provider-tab" data-provider="openai" onclick="vcSelectProvider('openai')">
-              <span class="tab-dot openai"></span>OpenAI
-            </button>
-            <button class="provider-tab" data-provider="openrouter" onclick="vcSelectProvider('openrouter')">
-              <span class="tab-dot openrouter"></span>OpenRouter
-            </button>
-            <button class="provider-tab" data-provider="gemini" onclick="vcSelectProvider('gemini')">
-              <span class="tab-dot gemini"></span>Gemini
-            </button>
-            <button class="provider-tab" data-provider="togetherai" onclick="vcSelectProvider('togetherai')">
-              <span class="tab-dot togetherai"></span>Together AI
-            </button>
+          <div id="vc-provider-picker" class="hidden">
+            <div class="card-title">AI Provider</div>
+            <div class="provider-tabs">
+              <button class="provider-tab active" data-provider="anthropic" onclick="vcSelectProvider('anthropic')">
+                <span class="tab-dot claude"></span>Claude
+              </button>
+              <button class="provider-tab" data-provider="openai" onclick="vcSelectProvider('openai')">
+                <span class="tab-dot openai"></span>OpenAI
+              </button>
+              <button class="provider-tab" data-provider="openrouter" onclick="vcSelectProvider('openrouter')">
+                <span class="tab-dot openrouter"></span>OpenRouter
+              </button>
+              <button class="provider-tab" data-provider="gemini" onclick="vcSelectProvider('gemini')">
+                <span class="tab-dot gemini"></span>Gemini
+              </button>
+              <button class="provider-tab" data-provider="togetherai" onclick="vcSelectProvider('togetherai')">
+                <span class="tab-dot togetherai"></span>Together AI
+              </button>
+            </div>
           </div>
           <div class="provider-privacy-note" id="vc-privacy-note"></div>
           <div class="field-hint mt-2" style="color:#b45309;background:#fef3c7;padding:6px 10px;border-radius:4px;font-size:11px;">
             Vision requires Claude, GPT-4o, Gemini, OpenRouter, or Together AI (Llama Vision). Groq/Cerebras/OCI not supported.
           </div>
           <div id="vc-key-panel" class="field-group mt-3">
-            <label class="field-label">API Key <span class="required">*</span></label>
+            <label class="field-label">API Key <span class="required">*</span>
+              <span class="detected-provider-badge hidden" id="vc-detected-badge"></span>
+            </label>
             <div class="key-row">
-              <input type="password" id="vc-api-key" class="field-input" placeholder="Enter API Key" autocomplete="new-password" oninput="vcUpdateButton()" />
+              <input type="password" id="vc-api-key" class="field-input" placeholder="Paste any provider's API key" autocomplete="new-password" oninput="_autoDetectProvider('vc'); vcUpdateButton()" />
               <button class="key-toggle" onclick="vcToggleKey()" id="vc-toggle-key-btn" title="Show/Hide">&#128065;</button>
             </div>
+            <button type="button" class="manual-provider-link" id="vc-manual-provider-link" onclick="_toggleManualProvider('vc')">Want to pick a provider manually?</button>
           </div>
         </div>
 
@@ -1234,11 +1231,6 @@
       </div>
     </div>
 
-    <!-- Enterprise mode notice -->
-    <div class="enterprise-mode-notice hidden" id="ng-enterprise-notice">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2"/><path d="M8 7V5a2 2 0 00-4 0v2"/></svg>
-      Enterprise Mode &mdash; AI provider managed by InfoBeans. No API key required.
-    </div>
 
     <!-- ══ NEXT GEN VIEW ══ -->
     <div id="ng-nextgen-view">
@@ -1276,24 +1268,29 @@
 
           <!-- Provider card (hidden in enterprise mode) -->
           <div class="card" id="ng-provider-card">
-            <div class="card-title">AI Provider</div>
             <input type="hidden" id="ng-provider" value="anthropic" />
-            <div class="provider-tabs">
-              <button class="provider-tab active" data-provider="anthropic" onclick="ngSelectProvider('anthropic')"><span class="tab-dot claude"></span>Claude</button>
-              <button class="provider-tab" data-provider="openai" onclick="ngSelectProvider('openai')"><span class="tab-dot openai"></span>OpenAI</button>
-              <button class="provider-tab" data-provider="groq" onclick="ngSelectProvider('groq')"><span class="tab-dot groq"></span>Groq</button>
-              <button class="provider-tab" data-provider="openrouter" onclick="ngSelectProvider('openrouter')"><span class="tab-dot openrouter"></span>OpenRouter</button>
-              <button class="provider-tab" data-provider="gemini" onclick="ngSelectProvider('gemini')"><span class="tab-dot gemini"></span>Gemini</button>
-              <button class="provider-tab" data-provider="cerebras" onclick="ngSelectProvider('cerebras')"><span class="tab-dot cerebras"></span>Cerebras</button>
-              <button class="provider-tab" data-provider="togetherai" onclick="ngSelectProvider('togetherai')"><span class="tab-dot togetherai"></span>Together AI</button>
+            <div id="ng-provider-picker" class="hidden">
+              <div class="card-title">AI Provider</div>
+              <div class="provider-tabs">
+                <button class="provider-tab active" data-provider="anthropic" onclick="ngSelectProvider('anthropic')"><span class="tab-dot claude"></span>Claude</button>
+                <button class="provider-tab" data-provider="openai" onclick="ngSelectProvider('openai')"><span class="tab-dot openai"></span>OpenAI</button>
+                <button class="provider-tab" data-provider="groq" onclick="ngSelectProvider('groq')"><span class="tab-dot groq"></span>Groq</button>
+                <button class="provider-tab" data-provider="openrouter" onclick="ngSelectProvider('openrouter')"><span class="tab-dot openrouter"></span>OpenRouter</button>
+                <button class="provider-tab" data-provider="gemini" onclick="ngSelectProvider('gemini')"><span class="tab-dot gemini"></span>Gemini</button>
+                <button class="provider-tab" data-provider="cerebras" onclick="ngSelectProvider('cerebras')"><span class="tab-dot cerebras"></span>Cerebras</button>
+                <button class="provider-tab" data-provider="togetherai" onclick="ngSelectProvider('togetherai')"><span class="tab-dot togetherai"></span>Together AI</button>
+              </div>
             </div>
             <div class="provider-privacy-note" id="ng-privacy-note"></div>
             <div id="ng-key-panel" class="field-group mt-3">
-              <label class="field-label">API Key <span class="required">*</span></label>
+              <label class="field-label">API Key <span class="required">*</span>
+                <span class="detected-provider-badge hidden" id="ng-detected-badge"></span>
+              </label>
               <div class="key-row">
-                <input type="password" id="ng-api-key" class="field-input" placeholder="sk-ant-api03-..." autocomplete="new-password" oninput="ngUpdateButton()" />
+                <input type="password" id="ng-api-key" class="field-input" placeholder="Paste any provider's API key" autocomplete="new-password" oninput="_autoDetectProvider('ng'); ngUpdateButton()" />
                 <button class="key-toggle" onclick="ngToggleKey()" id="ng-toggle-key-btn" title="Show/Hide">&#128065;</button>
               </div>
+              <button type="button" class="manual-provider-link" id="ng-manual-provider-link" onclick="_toggleManualProvider('ng')">Want to pick a provider manually?</button>
             </div>
           </div>
 
@@ -1548,14 +1545,9 @@
       <div>
         <div class="page-eyebrow">Setup &amp; Configuration Intelligence</div>
         <h1 class="page-title">Config Workbook Review</h1>
-        <p class="page-subtitle">Upload an Oracle Fusion configuration workbook to validate completeness, detect TBD items, assess release risk, and generate targeted test cases</p>
+        <p class="page-subtitle">Validate your configuration workbook, catch TBD items, and generate targeted test cases.</p>
       </div>
       <div class="header-badge" id="cr-score-badge" style="display:none"></div>
-    </div>
-
-    <div class="enterprise-mode-notice hidden" id="cr-enterprise-notice">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2"/><path d="M8 7V5a2 2 0 00-4 0v2"/></svg>
-      Enterprise Mode &mdash; AI provider managed by InfoBeans. No API key required.
     </div>
 
     <div class="portal-layout">
@@ -1740,13 +1732,8 @@
       <div>
         <div class="page-eyebrow">AI Document Generation</div>
         <h1 class="page-title">FDD Generator</h1>
-        <p class="page-subtitle">Generate a professional 10-section Functional Design Document from source files — documents, spreadsheets, images, and screen recordings.</p>
+        <p class="page-subtitle">Turn your source files into a polished, 10-section Functional Design Document.</p>
       </div>
-    </div>
-
-    <div class="enterprise-mode-notice hidden" id="fdd-enterprise-notice">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2"/><path d="M8 7V5a2 2 0 00-4 0v2"/></svg>
-      Enterprise Mode &mdash; AI provider managed by InfoBeans. No API key required.
     </div>
 
     <div class="portal-layout">
@@ -1756,22 +1743,27 @@
 
         <!-- AI Provider -->
         <div class="card" id="fdd-provider-card">
-          <div class="card-title">AI Provider</div>
           <input type="hidden" id="fdd-provider" value="anthropic">
-          <div class="provider-tabs">
-            <button class="provider-tab active" data-provider="anthropic" onclick="fddSelectProvider('anthropic')"><span class="tab-dot claude"></span>Claude</button>
-            <button class="provider-tab" data-provider="openai"    onclick="fddSelectProvider('openai')"><span class="tab-dot openai"></span>OpenAI</button>
-            <button class="provider-tab" data-provider="gemini"    onclick="fddSelectProvider('gemini')"><span class="tab-dot gemini"></span>Gemini</button>
-            <button class="provider-tab" data-provider="groq"      onclick="fddSelectProvider('groq')"><span class="tab-dot groq"></span>Groq</button>
+          <div id="fdd-provider-picker" class="hidden">
+            <div class="card-title">AI Provider</div>
+            <div class="provider-tabs">
+              <button class="provider-tab active" data-provider="anthropic" onclick="fddSelectProvider('anthropic')"><span class="tab-dot claude"></span>Claude</button>
+              <button class="provider-tab" data-provider="openai"    onclick="fddSelectProvider('openai')"><span class="tab-dot openai"></span>OpenAI</button>
+              <button class="provider-tab" data-provider="gemini"    onclick="fddSelectProvider('gemini')"><span class="tab-dot gemini"></span>Gemini</button>
+              <button class="provider-tab" data-provider="groq"      onclick="fddSelectProvider('groq')"><span class="tab-dot groq"></span>Groq</button>
+            </div>
           </div>
           <div class="provider-privacy-note" id="fdd-privacy-note"></div>
           <div id="fdd-key-panel" class="field-group mt-3">
-            <label class="field-label">API Key <span class="required">*</span></label>
+            <label class="field-label">API Key <span class="required">*</span>
+              <span class="detected-provider-badge hidden" id="fdd-detected-badge"></span>
+            </label>
             <div class="key-row">
-              <input type="password" id="fdd-api-key" class="field-input" placeholder="Enter API Key" autocomplete="new-password" oninput="fddUpdateButton()">
+              <input type="password" id="fdd-api-key" class="field-input" placeholder="Paste any provider's API key" autocomplete="new-password" oninput="_autoDetectProvider('fdd'); fddUpdateButton()">
               <button class="key-toggle" id="fdd-toggle-key-btn" onclick="fddToggleKey()" title="Show/Hide">&#128065;</button>
             </div>
             <div class="field-hint" id="fdd-provider-hint"></div>
+            <button type="button" class="manual-provider-link" id="fdd-manual-provider-link" onclick="_toggleManualProvider('fdd')">Want to pick a provider manually?</button>
           </div>
         </div>
 
@@ -1901,7 +1893,7 @@
       <div>
         <div class="page-eyebrow">Testing Intelligence</div>
         <h1 class="page-title">Test Estimation Engine</h1>
-        <p class="page-subtitle">Select Oracle Fusion modules and L1 processes to generate a data-driven effort estimate — scripts, person-days, team composition, and calendar timeline.</p>
+        <p class="page-subtitle">Turn selected modules and processes into a data-driven effort estimate and timeline.</p>
       </div>
     </div>
 

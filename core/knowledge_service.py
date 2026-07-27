@@ -38,9 +38,11 @@ logger = logging.getLogger(__name__)
 _DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 _TAXONOMY_PATH = _DATA_DIR / "oracle_taxonomy.json"
 _ENTITY_REGISTRY_PATH = _DATA_DIR / "entity_registry.json"
+_MODULE_REGISTRY_PATH = _DATA_DIR / "oracle_module_registry.json"
 
 _taxonomy_cache: Optional[dict] = None
 _entity_registry_cache: Optional[dict] = None
+_module_registry_cache: Optional[dict] = None
 
 
 # ─── Provenance & result types ───────────────────────────────────────────────
@@ -131,35 +133,92 @@ def _load_entity_registry() -> dict:
     return _entity_registry_cache
 
 
-def resolve_module(module: str) -> tuple[Optional[str], Optional[str]]:
-    """Case-insensitive exact/substring match against entity_registry.json's
-    module list. Returns (canonical_module, pillar) or (None, None).
+def _load_module_registry() -> dict:
+    """Load the reconciled canonical module vocabulary.
 
-    Callers frequently pass a PILLAR name (e.g. "Financials", "SCM", "HCM")
-    rather than a fine-grained module ("General Ledger") — this is the actual
-    hint several features pass as their "module" param (see ADR-008: Impact
-    Analyzer's module_hint failed to resolve "Financials" for exactly this
-    reason). Check pillar names first so that case resolves too, before
-    falling through to fine-grained module matching."""
+    Phase 1 of the Release Intelligence restructure
+    (.claude/plans/crystalline-drifting-sloth.md): the portal previously had two
+    competing module lists with no crosswalk — oracle_modules.json (110, Oracle
+    product naming, pillar "Finance") and entity_registry.json (51, colloquial
+    short names mixed with technology components, pillar "Financials" + "EPM").
+    Only 25 names appeared in both and 9 of those disagreed on pillar. They were
+    never duplicates — different granularities of the same domain. Both are now
+    reconciled into data/oracle_module_registry.json by
+    scripts/build_module_registry.py, which is the single vocabulary every
+    module-scoped claim resolves against.
+
+    Falls back to entity_registry.json if the generated file is missing, so a
+    fresh checkout that hasn't run the build script still resolves modules
+    rather than silently resolving nothing."""
+    global _module_registry_cache
+    if _module_registry_cache is None:
+        try:
+            with open(_MODULE_REGISTRY_PATH, "r", encoding="utf-8") as f:
+                _module_registry_cache = json.load(f)
+        except Exception as e:
+            logger.warning(
+                "[KnowledgeService] Could not load oracle_module_registry.json (%s) — "
+                "falling back to entity_registry.json. Run scripts/build_module_registry.py.", e
+            )
+            legacy = _load_entity_registry().get("modules", {})
+            _module_registry_cache = {
+                "modules": {n: {"pillar": p, "type": "functional_module", "aliases": []}
+                            for n, p in legacy.items()},
+                "alias_index": {n.lower(): n for n in legacy},
+                "pillars": sorted(set(legacy.values())),
+            }
+    return _module_registry_cache
+
+
+def resolve_module(module: str) -> tuple[Optional[str], Optional[str]]:
+    """Resolve any module spelling to (canonical_module, pillar), or (None, None).
+
+    Resolution order — most precise first, so an alias can never lose to an
+    accidental substring hit:
+      1. Pillar name  ("Financials", "SCM") → (pillar, pillar)
+      2. Exact canonical or alias ("Payables" → "Accounts Payable")
+      3. Substring, longest match wins
+
+    Callers frequently pass a PILLAR name rather than a fine-grained module —
+    this is the actual hint several features pass as their "module" param (see
+    ADR-008: Impact Analyzer's module_hint failed to resolve "Financials" for
+    exactly this reason), so pillars are checked first. Pillar aliases are
+    honoured too, since entity_registry spelled it "Financials" while
+    oracle_modules spelled it "Finance".
+
+    The substring pass now takes the LONGEST match rather than the first one
+    encountered. Dict-order-dependent matching meant "Tax" could resolve to
+    whichever of "Tax Management" / "Transportation Management" happened to be
+    iterated first; longest-match makes it deterministic."""
     if not module:
         return None, None
-    registry = _load_entity_registry()
+    registry = _load_module_registry()
     modules = registry.get("modules", {})
+    alias_index = registry.get("alias_index", {})
+    if not modules:
+        return None, None
+
     m = module.strip().lower()
 
-    pillars = {p.lower() for p in modules.values()}
+    # 1. Pillar-level hint (including the Financials→Finance spelling).
+    pillars = {p.lower(): p for p in registry.get("pillars", [])}
+    pillars.setdefault("financials", "Finance")
     if m in pillars:
-        for canonical, pillar in modules.items():
-            if pillar.lower() == m:
-                return pillar, pillar  # pillar-level hint: canonical == pillar itself
+        p = pillars[m]
+        return p, p
 
-    for canonical, pillar in modules.items():
-        if m == canonical.lower():
-            return canonical, pillar
-    for canonical, pillar in modules.items():
-        cl = canonical.lower()
-        if m in cl or cl in m:
-            return canonical, pillar
+    # 2. Exact canonical name or alias.
+    canonical = alias_index.get(m)
+    if canonical:
+        return canonical, modules[canonical]["pillar"]
+
+    # 3. Substring, longest match wins.
+    best: Optional[str] = None
+    for alias, canon in alias_index.items():
+        if (m in alias or alias in m) and (best is None or len(alias) > len(best)):
+            best, canonical = alias, canon
+    if canonical and best is not None:
+        return canonical, modules[canonical]["pillar"]
     return None, None
 
 

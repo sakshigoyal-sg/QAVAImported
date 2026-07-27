@@ -1,0 +1,1376 @@
+{
+  "_meta": {
+    "description": "Canonical Oracle Fusion module vocabulary. Reconciles data/oracle_modules.json (Oracle product naming, 110 entries) with data/entity_registry.json (colloquial short names + technology components, 51 entries), which previously disagreed with no crosswalk. Oracle product naming is canonical; registry short names are aliases.",
+    "generated_by": "scripts/build_module_registry.py",
+    "generated_on": "2026-07-27",
+    "sources": [
+      "data/oracle_modules.json",
+      "data/entity_registry.json"
+    ],
+    "extension_policy": "Do not add a module, alias, or pillar from general/training LLM knowledge. New entries must come from a confirmed Oracle document — in Phase 2 that is the readiness Feature Summary table's 'Module' column, which is the arbiter for names and submodules. Aliases may only assert equivalences evident from the names themselves; anything ambiguous stays unaliased with an ambiguity_note.",
+    "pillar_note": "'Finance' is canonical over entity_registry's 'Financials'. EPM is kept as a distinct pillar for the three modules entity_registry marks EPM, corroborated by an independent EPM pillar with its own readiness_root in data/oracle_module_source_catalog.json. Manufacturing is retained as its own pillar per oracle_modules.json, but note its Oracle documentation lives under the SCM readiness tree (readiness/scm/<rel>/mfg<rel>/) — Phase 2 doc routing must use SCM for it.",
+    "counts": {
+      "total": 125,
+      "functional_modules": 118,
+      "technology_components": 7,
+      "aliased": 11,
+      "in_both_sources": 36,
+      "needs_verification": 8,
+      "alias_index_entries": 136
+    },
+    "needs_oracle_doc_verification": [
+      "Collections",
+      "Contracts",
+      "Marketing",
+      "Sales",
+      "Service",
+      "Shipping",
+      "Treasury",
+      "Workforce Management"
+    ]
+  },
+  "pillars": [
+    "CX",
+    "EPM",
+    "Finance",
+    "HCM",
+    "Manufacturing",
+    "Platform",
+    "Procurement",
+    "Projects",
+    "SCM"
+  ],
+  "modules": {
+    "Absence Management": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Account Reconciliation": {
+      "pillar": "EPM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Accounting Hub": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Accounts Payable": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [
+        "Payables"
+      ],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Accounts Receivable": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [
+        "Receivables"
+      ],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Advanced Access Controls": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Advanced Financial Controls": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Applications Security": {
+      "pillar": "Platform",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "B2B Commerce": {
+      "pillar": "CX",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "BI Publisher": {
+      "pillar": "Platform",
+      "type": "technology_component",
+      "parent_module": "Reporting and Analytics",
+      "aliases": [],
+      "sources": [
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Backlog Management": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Benefits": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Case Management": {
+      "pillar": "CX",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Cash Management": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Collaboration Messaging": {
+      "pillar": "Platform",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Collections": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": true
+    },
+    "Common Procurement": {
+      "pillar": "Procurement",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Compensation": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Configuration and Extensibility": {
+      "pillar": "Platform",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Configure Price Quote": {
+      "pillar": "CX",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Configure to Order": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Contracts": {
+      "pillar": "Procurement",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": true,
+      "ambiguity_note": "Procurement Contracts vs Enterprise Contracts"
+    },
+    "Cost Management": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Customer Data Management": {
+      "pillar": "CX",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Data Integration": {
+      "pillar": "Platform",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Demand Management": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Digital Customer Service": {
+      "pillar": "CX",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Document Records": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Dynamic Skills": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Employment": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Enterprise Contracts": {
+      "pillar": "CX",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Expenses": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "FBDI": {
+      "pillar": "Platform",
+      "type": "technology_component",
+      "parent_module": "Data Integration",
+      "aliases": [],
+      "sources": [
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Field Service": {
+      "pillar": "CX",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Financial Consolidation": {
+      "pillar": "EPM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Financial Reporting": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Fiscal Document Capture": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Fixed Assets": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Flow Manufacturing": {
+      "pillar": "Manufacturing",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Fusion AI": {
+      "pillar": "Platform",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "General Ledger": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Global Human Resources": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [
+        "Core HR"
+      ],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Global Trade Management": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Goal Management": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Grant Management": {
+      "pillar": "Projects",
+      "type": "functional_module",
+      "aliases": [
+        "Grants Management"
+      ],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "HCM Common": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "HCM Data Loader": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Help Desk": {
+      "pillar": "CX",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Incentive Compensation": {
+      "pillar": "CX",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Intelligent Advisor": {
+      "pillar": "CX",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Intercompany Processing": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [
+        "Intercompany"
+      ],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Inventory Management": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "IoT and Smart Manufacturing": {
+      "pillar": "Manufacturing",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Joint Venture Management": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [
+        "Joint Ventures"
+      ],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Journeys": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Knowledge Management": {
+      "pillar": "CX",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Learning and Development": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [
+        "Learning"
+      ],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Lease Accounting": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Local Compliance and Reporting": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Maintenance": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Manufacturing": {
+      "pillar": "Manufacturing",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Marketing": {
+      "pillar": "CX",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": true
+    },
+    "Mobile Manufacturing": {
+      "pillar": "Manufacturing",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "OIC": {
+      "pillar": "Platform",
+      "type": "technology_component",
+      "parent_module": "Data Integration",
+      "aliases": [],
+      "sources": [
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "OTBI": {
+      "pillar": "Platform",
+      "type": "technology_component",
+      "parent_module": "Reporting and Analytics",
+      "aliases": [],
+      "sources": [
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Opportunity Marketplace": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Oracle Me Employee Experience": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Order Management": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Payment Processing": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Payroll": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Performance Management": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Person Management": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Planning and Budgeting": {
+      "pillar": "EPM",
+      "type": "functional_module",
+      "aliases": [
+        "Planning"
+      ],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Process Manufacturing": {
+      "pillar": "Manufacturing",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Procurement Contracts": {
+      "pillar": "Procurement",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Product Lifecycle Management": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Production Scheduling": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Profile Management": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Program Management": {
+      "pillar": "Projects",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Project Asset Management": {
+      "pillar": "Projects",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Project Billing": {
+      "pillar": "Projects",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Project Costing": {
+      "pillar": "Projects",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Project Management": {
+      "pillar": "Projects",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Project Planning and Scheduling": {
+      "pillar": "Projects",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Purchasing": {
+      "pillar": "Procurement",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Quality Management": {
+      "pillar": "Manufacturing",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "REST APIs": {
+      "pillar": "Platform",
+      "type": "technology_component",
+      "parent_module": "Data Integration",
+      "aliases": [],
+      "sources": [
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Receiving": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Recruiting": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Replenishment Planning": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Reporting and Analytics": {
+      "pillar": "Platform",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Resource Management": {
+      "pillar": "Projects",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Revenue Management": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Sales": {
+      "pillar": "CX",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": true,
+      "ambiguity_note": "Sales Force Automation vs Sales Performance Management"
+    },
+    "Sales Force Automation": {
+      "pillar": "CX",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Sales Performance Management": {
+      "pillar": "CX",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Sales and Operations Planning": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Scheduled Processes": {
+      "pillar": "Platform",
+      "type": "technology_component",
+      "parent_module": null,
+      "aliases": [],
+      "sources": [
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Security Console": {
+      "pillar": "Platform",
+      "type": "technology_component",
+      "parent_module": "Applications Security",
+      "aliases": [],
+      "sources": [
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Self Service Financials": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Self Service Procurement": {
+      "pillar": "Procurement",
+      "type": "functional_module",
+      "aliases": [
+        "Self-Service Procurement"
+      ],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Service": {
+      "pillar": "CX",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": true,
+      "ambiguity_note": "Service Center vs Service Request Management vs Field Service"
+    },
+    "Service Center": {
+      "pillar": "CX",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Service Logistics": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Service Request Management": {
+      "pillar": "CX",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Shipping": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": true
+    },
+    "Sourcing": {
+      "pillar": "Procurement",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Spend Classification": {
+      "pillar": "Procurement",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Subscription Management": {
+      "pillar": "CX",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Succession Management": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Supplier Management": {
+      "pillar": "Procurement",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Supplier Qualification Management": {
+      "pillar": "Procurement",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Supply Chain Collaboration": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Supply Chain Orchestration": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Supply Planning": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Talent Management": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Tax Management": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [
+        "Tax"
+      ],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Transportation Management": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Treasury": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": true
+    },
+    "U.S. Federal Financials": {
+      "pillar": "Finance",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "User Experience (Redwood)": {
+      "pillar": "Platform",
+      "type": "functional_module",
+      "aliases": [
+        "Redwood UI"
+      ],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Warehouse Management": {
+      "pillar": "SCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json",
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Workforce Directory": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    },
+    "Workforce Management": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "entity_registry.json"
+      ],
+      "needs_oracle_doc_verification": true
+    },
+    "Workforce Structures": {
+      "pillar": "HCM",
+      "type": "functional_module",
+      "aliases": [],
+      "sources": [
+        "oracle_modules.json"
+      ],
+      "needs_oracle_doc_verification": false
+    }
+  },
+  "alias_index": {
+    "absence management": "Absence Management",
+    "account reconciliation": "Account Reconciliation",
+    "accounting hub": "Accounting Hub",
+    "accounts payable": "Accounts Payable",
+    "accounts receivable": "Accounts Receivable",
+    "advanced access controls": "Advanced Access Controls",
+    "advanced financial controls": "Advanced Financial Controls",
+    "applications security": "Applications Security",
+    "b2b commerce": "B2B Commerce",
+    "backlog management": "Backlog Management",
+    "benefits": "Benefits",
+    "bi publisher": "BI Publisher",
+    "case management": "Case Management",
+    "cash management": "Cash Management",
+    "collaboration messaging": "Collaboration Messaging",
+    "collections": "Collections",
+    "common procurement": "Common Procurement",
+    "compensation": "Compensation",
+    "configuration and extensibility": "Configuration and Extensibility",
+    "configure price quote": "Configure Price Quote",
+    "configure to order": "Configure to Order",
+    "contracts": "Contracts",
+    "core hr": "Global Human Resources",
+    "cost management": "Cost Management",
+    "customer data management": "Customer Data Management",
+    "data integration": "Data Integration",
+    "demand management": "Demand Management",
+    "digital customer service": "Digital Customer Service",
+    "document records": "Document Records",
+    "dynamic skills": "Dynamic Skills",
+    "employment": "Employment",
+    "enterprise contracts": "Enterprise Contracts",
+    "expenses": "Expenses",
+    "fbdi": "FBDI",
+    "field service": "Field Service",
+    "financial consolidation": "Financial Consolidation",
+    "financial reporting": "Financial Reporting",
+    "fiscal document capture": "Fiscal Document Capture",
+    "fixed assets": "Fixed Assets",
+    "flow manufacturing": "Flow Manufacturing",
+    "fusion ai": "Fusion AI",
+    "general ledger": "General Ledger",
+    "global human resources": "Global Human Resources",
+    "global trade management": "Global Trade Management",
+    "goal management": "Goal Management",
+    "grant management": "Grant Management",
+    "grants management": "Grant Management",
+    "hcm common": "HCM Common",
+    "hcm data loader": "HCM Data Loader",
+    "help desk": "Help Desk",
+    "incentive compensation": "Incentive Compensation",
+    "intelligent advisor": "Intelligent Advisor",
+    "intercompany": "Intercompany Processing",
+    "intercompany processing": "Intercompany Processing",
+    "inventory management": "Inventory Management",
+    "iot and smart manufacturing": "IoT and Smart Manufacturing",
+    "joint venture management": "Joint Venture Management",
+    "joint ventures": "Joint Venture Management",
+    "journeys": "Journeys",
+    "knowledge management": "Knowledge Management",
+    "learning": "Learning and Development",
+    "learning and development": "Learning and Development",
+    "lease accounting": "Lease Accounting",
+    "local compliance and reporting": "Local Compliance and Reporting",
+    "maintenance": "Maintenance",
+    "manufacturing": "Manufacturing",
+    "marketing": "Marketing",
+    "mobile manufacturing": "Mobile Manufacturing",
+    "oic": "OIC",
+    "opportunity marketplace": "Opportunity Marketplace",
+    "oracle me employee experience": "Oracle Me Employee Experience",
+    "order management": "Order Management",
+    "otbi": "OTBI",
+    "payables": "Accounts Payable",
+    "payment processing": "Payment Processing",
+    "payroll": "Payroll",
+    "performance management": "Performance Management",
+    "person management": "Person Management",
+    "planning": "Planning and Budgeting",
+    "planning and budgeting": "Planning and Budgeting",
+    "process manufacturing": "Process Manufacturing",
+    "procurement contracts": "Procurement Contracts",
+    "product lifecycle management": "Product Lifecycle Management",
+    "production scheduling": "Production Scheduling",
+    "profile management": "Profile Management",
+    "program management": "Program Management",
+    "project asset management": "Project Asset Management",
+    "project billing": "Project Billing",
+    "project costing": "Project Costing",
+    "project management": "Project Management",
+    "project planning and scheduling": "Project Planning and Scheduling",
+    "purchasing": "Purchasing",
+    "quality management": "Quality Management",
+    "receivables": "Accounts Receivable",
+    "receiving": "Receiving",
+    "recruiting": "Recruiting",
+    "redwood ui": "User Experience (Redwood)",
+    "replenishment planning": "Replenishment Planning",
+    "reporting and analytics": "Reporting and Analytics",
+    "resource management": "Resource Management",
+    "rest apis": "REST APIs",
+    "revenue management": "Revenue Management",
+    "sales": "Sales",
+    "sales and operations planning": "Sales and Operations Planning",
+    "sales force automation": "Sales Force Automation",
+    "sales performance management": "Sales Performance Management",
+    "scheduled processes": "Scheduled Processes",
+    "security console": "Security Console",
+    "self service financials": "Self Service Financials",
+    "self service procurement": "Self Service Procurement",
+    "self-service procurement": "Self Service Procurement",
+    "service": "Service",
+    "service center": "Service Center",
+    "service logistics": "Service Logistics",
+    "service request management": "Service Request Management",
+    "shipping": "Shipping",
+    "sourcing": "Sourcing",
+    "spend classification": "Spend Classification",
+    "subscription management": "Subscription Management",
+    "succession management": "Succession Management",
+    "supplier management": "Supplier Management",
+    "supplier qualification management": "Supplier Qualification Management",
+    "supply chain collaboration": "Supply Chain Collaboration",
+    "supply chain orchestration": "Supply Chain Orchestration",
+    "supply planning": "Supply Planning",
+    "talent management": "Talent Management",
+    "tax": "Tax Management",
+    "tax management": "Tax Management",
+    "transportation management": "Transportation Management",
+    "treasury": "Treasury",
+    "u.s. federal financials": "U.S. Federal Financials",
+    "user experience (redwood)": "User Experience (Redwood)",
+    "warehouse management": "Warehouse Management",
+    "workforce directory": "Workforce Directory",
+    "workforce management": "Workforce Management",
+    "workforce structures": "Workforce Structures"
+  }
+}

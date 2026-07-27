@@ -158,10 +158,13 @@ function _hideAuthOverlay() {
 }
 
 function authShowTab(tab) {
+  // Register tab/button removed (2026-07-27, internal-only deployment) — guard
+  // every register-related lookup so this never throws for the 'login' case,
+  // which is now the only reachable one.
   document.getElementById('auth-login-form').classList.toggle('hidden', tab !== 'login');
-  document.getElementById('auth-register-form').classList.toggle('hidden', tab !== 'register');
+  document.getElementById('auth-register-form')?.classList.toggle('hidden', tab !== 'register');
   document.getElementById('auth-tab-login').classList.toggle('active', tab === 'login');
-  document.getElementById('auth-tab-register').classList.toggle('active', tab !== 'login');
+  document.getElementById('auth-tab-register')?.classList.toggle('active', tab !== 'login');
 }
 
 async function authLogin(e) {
@@ -425,6 +428,76 @@ const PROVIDER_HINTS = {
   togetherai:  { hint: 'Run open-source models — get your key at api.together.ai', placeholder: 'tgp_...' },
   oci:         { hint: 'Paste your OCI config JSON below',      placeholder: '' },
 };
+
+// ── API key auto-detection (Lite mode) ──────────────────────────────────────
+// Paste any provider's key into the field and the matching provider tab
+// selects itself — no need to know which tab to click first. Ordered longest/
+// most-specific prefix first so e.g. OpenRouter's "sk-or-" is checked before
+// OpenAI's bare "sk-" (which would otherwise match first and misclassify it).
+const _PROVIDER_KEY_PATTERNS = [
+  { provider: 'anthropic',  test: k => k.startsWith('sk-ant-') },
+  { provider: 'openrouter', test: k => k.startsWith('sk-or-') },
+  { provider: 'groq',       test: k => k.startsWith('gsk_') },
+  { provider: 'gemini',     test: k => k.startsWith('AIza') },
+  { provider: 'cerebras',   test: k => k.startsWith('csk-') },
+  { provider: 'togetherai', test: k => k.startsWith('tgp_') || /^[a-f0-9]{64}$/i.test(k) },
+  { provider: 'openai',     test: k => k.startsWith('sk-') },  // bare "sk-" last: least specific
+];
+
+function _detectProviderFromKey(key) {
+  const k = (key || '').trim();
+  if (!k) return null;
+  for (const { provider, test } of _PROVIDER_KEY_PATTERNS) {
+    if (test(k)) return provider;
+  }
+  return null;
+}
+
+const _PROVIDER_DISPLAY_NAMES = {
+  anthropic: 'Claude', openai: 'OpenAI', groq: 'Groq', openrouter: 'OpenRouter',
+  gemini: 'Gemini', cerebras: 'Cerebras', togetherai: 'Together AI', oci: 'Oracle OCI',
+};
+
+/** Called on every keystroke in an API key field. Auto-selects the matching
+ * provider (updates the hidden field + tabs, even while the tab picker stays
+ * collapsed — see _toggleManualProvider) and shows a "Detected: X" badge next
+ * to the key label, so the user gets confirmation without ever needing to open
+ * the provider picker. Silent no-op when the key doesn't match a known pattern
+ * (Together AI keys without the tgp_ prefix, unrecognized formats) or already
+ * matches the selected provider, so it never fights a deliberate manual pick. */
+function _autoDetectProvider(prefix) {
+  const keyInput = document.getElementById(`${prefix}-api-key`);
+  const badge = document.getElementById(`${prefix}-detected-badge`);
+  if (!keyInput) return;
+  const detected = _detectProviderFromKey(keyInput.value);
+  if (!detected) {
+    if (badge) badge.classList.add('hidden');
+    return;
+  }
+  const current = document.getElementById(`${prefix}-provider`)?.value;
+  if (detected !== current) _applyProviderUI(prefix, detected);
+  if (badge) {
+    badge.textContent = `Detected: ${_PROVIDER_DISPLAY_NAMES[detected] || detected}`;
+    badge.classList.remove('hidden');
+  }
+}
+
+/** Reveals/hides the manual provider-tab picker. Collapsed by default in every
+ * mode — auto-detection handles the common case of "I have one provider's key
+ * and I'm pasting it in" without asking the user to pick first. The picker is
+ * the escape hatch for Oracle OCI (needs a JSON config, not a key, so it can
+ * never be auto-detected) and for a deliberate manual override. */
+function _toggleManualProvider(prefix) {
+  const picker = document.getElementById(`${prefix}-provider-picker`);
+  const link = document.getElementById(`${prefix}-manual-provider-link`);
+  if (!picker) return;
+  const willShow = picker.classList.contains('hidden');
+  picker.classList.toggle('hidden', !willShow);
+  if (link) {
+    if (willShow && !link.dataset.origText) link.dataset.origText = link.textContent;
+    link.textContent = willShow ? 'Hide provider selector' : link.dataset.origText;
+  }
+}
 
 // Data privacy notes shown under provider selector
 const PROVIDER_PRIVACY = {

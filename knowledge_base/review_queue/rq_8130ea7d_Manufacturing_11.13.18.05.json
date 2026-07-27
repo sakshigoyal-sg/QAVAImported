@@ -1,0 +1,4258 @@
+{
+  "kb_id": "8130ea7d-7348-4579-9f34-d8bdbe20f411",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-24T08:24:16.347118+00:00",
+  "source": "pending_review",
+  "oracle_version": "11.13.18.05",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-10-22T08:24:16.347130+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "11.13.18.05",
+    "doc_type": "FDD",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "source_filename": "dbc1d481-ca8c-49aa-9a7a-21f77aba78c9_FDD3_Manufacturing_SCM_WorkOrder_Backflush.docx",
+    "process_name": "Discrete Work Order Completion & Backflush Transaction",
+    "business_context_type": "Manufacturing Inventory Organization",
+    "business_context_values": [
+      "Meridian Industrial Products Plant 1",
+      "Meridian Industrial Products Plant 2",
+      "Meridian Industrial Products Plant 3"
+    ]
+  },
+  "keywords": [
+    "11.13.18.05",
+    "accept",
+    "account",
+    "automatic",
+    "backflush",
+    "bom",
+    "capture",
+    "class",
+    "completion",
+    "designated",
+    "discrete manufacturing",
+    "explicit",
+    "fdd",
+    "inspection",
+    "manual",
+    "manufacturing",
+    "operation",
+    "partial",
+    "pick/issue",
+    "prevent",
+    "process manufacturing",
+    "production",
+    "provide",
+    "quality",
+    "require",
+    "rework",
+    "routing",
+    "scrap",
+    "shall",
+    "shop-floor",
+    "support",
+    "system",
+    "wip",
+    "work",
+    "work order"
+  ],
+  "summary": {
+    "scenarios_count": 9,
+    "test_cases_count": 26,
+    "requirements_count": 10,
+    "elapsed_seconds": 328.0,
+    "positive_count": 9,
+    "negative_count": 13,
+    "boundary_count": 4,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Discrete Work Order Completion & Backflush Transaction",
+    "module": "Manufacturing",
+    "business_processes": [
+      {
+        "id": "BP-001",
+        "name": "Work Order Creation (Automatic)",
+        "description": "Work Orders are automatically generated in Oracle Fusion Manufacturing from Planned Order recommendations released by Supply Planning for standard make items.",
+        "roles": [
+          "Production Supervisor",
+          "Production Scheduler",
+          "Manufacturing Engineer"
+        ],
+        "preconditions": [
+          "Supply Planning has generated and released Planned Orders.",
+          "Approved Work Definitions (routings and Bills of Material) exist for all in-scope items."
+        ],
+        "navigation_path": "Navigator > Manufacturing > Work Execution > Manage Work Orders",
+        "workflow_steps": [
+          "Login (URL + Production Scheduler role + click Sign In \u2192 Home loads)",
+          "Navigate (Click Navigator icon \u2192 panel expands)",
+          "Open module (Click 'Manufacturing' \u2192 'Work Execution' \u2192 page loads)",
+          "Open Task (Click 'Tasks panel' icon \u2192 'Tasks panel' expands)",
+          "Click 'Create Work Order from Planned Order' \u2192 'Create Work Order from Planned Order' page loads",
+          "Click 'Search' \u2192 displays list of planned orders",
+          "Select a planned order (Click radio button next to planned order) \u2192 highlights planned order",
+          "Click 'Create Work Order' \u2192 'Create Work Order' page loads with details pre-filled",
+          "Click 'Save and Close' \u2192 'Confirmation' message 'Work Order XXXXXX created successfully' displays \u2192 Work Order created"
+        ],
+        "business_rules": [
+          "Automatically generated only for standard make items.",
+          "Requires an approved Work Definition (routing + BOM)."
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-002",
+        "name": "Work Order Creation (Manual)",
+        "description": "Manual creation of Work Orders by a Production Scheduler for non-standard, engineering-sample, and make-to-order demand.",
+        "roles": [
+          "Production Supervisor",
+          "Production Scheduler",
+          "Manufacturing Engineer"
+        ],
+        "preconditions": [
+          "Approved Work Definitions (routings and Bills of Material) exist for all in-scope items."
+        ],
+        "navigation_path": "Navigator > Manufacturing > Work Execution > Manage Work Orders",
+        "workflow_steps": [
+          "Login (URL + Production Scheduler role + click Sign In \u2192 Home loads)",
+          "Navigate (Click Navigator icon \u2192 panel expands)",
+          "Open module (Click 'Manufacturing' \u2192 'Work Execution' \u2192 page loads)",
+          "Open Task (Click 'Tasks panel' icon \u2192 'Tasks panel' expands)",
+          "Click 'Create Work Order' \u2192 'Create Work Order' page loads",
+          "Click 'Work Order Type' field \u2192 Select 'Standard' from dropdown \u2192 displays 'Standard'",
+          "Click 'Item' field \u2192 Enter 'MER-SUS-001' \u2192 displays 'MER-SUS-001'",
+          "Click 'Quantity' field \u2192 Enter '100' \u2192 displays '100'",
+          "Click 'Start Date' field \u2192 Enter '2026/05/10' \u2192 displays '2026/05/10'",
+          "Click 'Completion Date' field \u2192 Enter '2026/05/15' \u2192 displays '2026/05/15'",
+          "Click 'Save and Close' \u2192 'Confirmation' message 'Work Order XXXXXX created successfully' displays \u2192 Work Order created"
+        ],
+        "business_rules": [
+          "Used for non-standard, engineering-sample, and make-to-order demand.",
+          "Requires an approved Work Definition (routing + BOM)."
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-003",
+        "name": "Discrete Work Order Operation Completion with Backflush",
+        "description": "Reporting of operation completion transactions, which triggers automatic backflushing of designated Class C components from inventory.",
+        "roles": [
+          "Production Operator",
+          "Production Supervisor"
+        ],
+        "preconditions": [
+          "Work Order is in 'Released' status.",
+          "Work Definition is configured with 'Backflush Point' for the specific operation sequence.",
+          "Components configured as 'Operation Pull' (backflush) in the BOM/Work Definition.",
+          "Sufficient on-hand quantity of backflush components in the default supply subinventory/locator."
+        ],
+        "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+        "workflow_steps": [
+          "Login (URL + Production Operator role + click Sign In \u2192 Home loads)",
+          "Navigate (Click Navigator icon \u2192 panel expands)",
+          "Open module (Click 'Manufacturing' \u2192 'Work Execution' \u2192 page loads)",
+          "Open Task (Click 'Tasks panel' icon \u2192 'Tasks panel' expands)",
+          "Click 'Report Production' \u2192 'Report Production' page loads",
+          "Click 'Work Order' field \u2192 Enter 'WO-123456' \u2192 displays 'WO-123456'",
+          "Click 'Operation Sequence' field \u2192 Enter '20' \u2192 displays '20'",
+          "Click 'Quantity' field \u2192 Enter '50' \u2192 displays '50'",
+          "Click 'Transaction Type' dropdown \u2192 Select 'Complete' \u2192 displays 'Complete'",
+          "Click 'Save and Close' \u2192 'Confirmation' message 'Transaction submitted successfully.' displays \u2192 Operation completed and components backflushed"
+        ],
+        "business_rules": [
+          "Backflush occurs automatically at the operation configured as the 'backflush point'.",
+          "Only 'Operation Pull' components are backflushed.",
+          "Components are consumed at BOM standard usage quantity.",
+          "Consumption is from the operation's default supply subinventory/locator.",
+          "Requires upstream operations to be completed before downstream operations can be completed (unless override).",
+          "If insufficient on-hand quantity, operation completion transaction fails."
+        ],
+        "complexity": "High",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-004",
+        "name": "Reporting Operation Scrap Transaction",
+        "description": "Recording of scrap identified during an operation, capturing Scrap Account and Reason Code, and removing the quantity from the job.",
+        "roles": [
+          "Production Operator",
+          "Production Supervisor"
+        ],
+        "preconditions": [
+          "Work Order is in 'Released' status.",
+          "Scrap Reason Codes are configured.",
+          "Default Scrap Account is configured per Inventory Organization."
+        ],
+        "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+        "workflow_steps": [
+          "Login (URL + Production Operator role + click Sign In \u2192 Home loads)",
+          "Navigate (Click Navigator icon \u2192 panel expands)",
+          "Open module (Click 'Manufacturing' \u2192 'Work Execution' \u2192 page loads)",
+          "Open Task (Click 'Tasks panel' icon \u2192 'Tasks panel' expands)",
+          "Click 'Report Production' \u2192 'Report Production' page loads",
+          "Click 'Work Order' field \u2192 Enter 'WO-123457' \u2192 displays 'WO-123457'",
+          "Click 'Operation Sequence' field \u2192 Enter '30' \u2192 displays '30'",
+          "Click 'Quantity' field \u2192 Enter '5' \u2192 displays '5'",
+          "Click 'Transaction Type' dropdown \u2192 Select 'Scrap' \u2192 displays 'Scrap'",
+          "Click 'Reason Code' dropdown \u2192 Select 'Die Defect' \u2192 displays 'Die Defect'",
+          "Click 'Account' field \u2192 Enter '511000' \u2192 displays '511000'",
+          "Click 'Save and Close' \u2192 'Confirmation' message 'Transaction submitted successfully.' displays \u2192 Scrap recorded"
+        ],
+        "business_rules": [
+          "Scrap Account and Scrap Reason Code are mandatory fields for scrap transactions.",
+          "Scrapped quantity is removed from the job's remaining quantity."
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-005",
+        "name": "Explicit Component Pick/Issue",
+        "description": "Manual material issue transaction for high-value or serialized (Class A/B) components that are not backflushed.",
+        "roles": [
+          "Material Handler",
+          "Production Operator"
+        ],
+        "preconditions": [
+          "Work Order is in 'Released' status.",
+          "Components configured as 'Push' or 'Assembly Pull' in the BOM/Work Definition."
+        ],
+        "navigation_path": "Navigator > Manufacturing > Work Execution > Issue Components",
+        "workflow_steps": [
+          "Login (URL + Material Handler role + click Sign In \u2192 Home loads)",
+          "Navigate (Click Navigator icon \u2192 panel expands)",
+          "Open module (Click 'Manufacturing' \u2192 'Work Execution' \u2192 page loads)",
+          "Open Task (Click 'Tasks panel' icon \u2192 'Tasks panel' expands)",
+          "Click 'Issue Components' \u2192 'Issue Components' page loads",
+          "Click 'Work Order' field \u2192 Enter 'WO-123458' \u2192 displays 'WO-123458'",
+          "Click 'Item' field \u2192 Enter 'COMP-A001' \u2192 displays 'COMP-A001'",
+          "Click 'Quantity' field \u2192 Enter '20' \u2192 displays '20'",
+          "Click 'Subinventory' field \u2192 Enter 'Stores' \u2192 displays 'Stores'",
+          "Click 'Locator' field \u2192 Enter 'A-1-1' \u2192 displays 'A-1-1'",
+          "Click 'Save and Close' \u2192 'Confirmation' message 'Transaction submitted successfully.' displays \u2192 Components issued"
+        ],
+        "business_rules": [
+          "Explicit issue is required for Class A and Class B components.",
+          "These components shall not be configured for backflush."
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      }
+    ],
+    "functional_requirements": [
+      {
+        "id": "FR-01",
+        "description": "System shall support automatic Work Order creation from Supply Planning Planned Order release for all standard make items.",
+        "process_id": "BP-001",
+        "acceptance_criteria": "A Work Order is successfully created in Manufacturing for a released Planned Order, referencing the correct Work Definition.",
+        "validation_rules": [],
+        "business_rules": [
+          "Applies to standard make items only."
+        ],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [
+          "Planned Order ID",
+          "Work Order Number",
+          "Work Definition (Routing/BOM)"
+        ],
+        "test_types_needed": [
+          "Positive"
+        ]
+      },
+      {
+        "id": "FR-02",
+        "description": "System shall support manual Work Order creation for non-standard, engineering-sample, and make-to-order demand.",
+        "process_id": "BP-002",
+        "acceptance_criteria": "A Work Order can be manually created by a Production Scheduler, specifying item, quantity, and dates, referencing an approved Work Definition.",
+        "validation_rules": [
+          "Work Order Type: mandatory, valid values from lookup",
+          "Item: mandatory, valid item from inventory",
+          "Quantity: mandatory, positive number",
+          "Start Date: mandatory, valid date",
+          "Completion Date: mandatory, valid date, must be equal to or after Start Date"
+        ],
+        "business_rules": [
+          "Used for non-standard, engineering-sample, and make-to-order demands."
+        ],
+        "field_definitions": [
+          {
+            "field": "Work Order Type",
+            "type": "lookup",
+            "mandatory": true,
+            "valid_values": [
+              "Standard",
+              "Rework"
+            ],
+            "default_value": "Standard"
+          },
+          {
+            "field": "Item",
+            "type": "text",
+            "mandatory": true,
+            "max_length": 255,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Quantity",
+            "type": "number",
+            "mandatory": true,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Start Date",
+            "type": "date",
+            "mandatory": true,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Completion Date",
+            "type": "date",
+            "mandatory": true,
+            "valid_values": [],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [],
+        "data_elements": [
+          "Work Order Type",
+          "Item",
+          "Quantity",
+          "Start Date",
+          "Completion Date"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative"
+        ]
+      },
+      {
+        "id": "FR-03",
+        "description": "System shall backflush designated Class C components automatically at the routing operation configured as the 'backflush point' in the Work Definition.",
+        "process_id": "BP-003",
+        "acceptance_criteria": "Upon completion of a backflush-point operation, the correct quantity of Class C components is automatically issued from inventory, and corresponding WIP and inventory transactions are recorded.",
+        "validation_rules": [],
+        "business_rules": [
+          "Components must be designated as 'Class C' per ABC classification (unit cost under $2.00 and usage over 500 units/month).",
+          "Component 'Supply Type' must be 'Operation Pull' in the BOM/Work Definition.",
+          "Quantity consumed is based on BOM standard usage."
+        ],
+        "field_definitions": [],
+        "error_conditions": [
+          "Backflush component has insufficient on-hand quantity: 'Operation completion transaction fails; error displayed to operator/MES with item and shortage quantity'"
+        ],
+        "data_elements": [
+          "Work Definition 'Backflush Point' flag",
+          "Component 'Supply Type'",
+          "Class C item",
+          "Standard usage quantity",
+          "Supply subinventory/locator",
+          "Inventory on-hand quantity"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Boundary"
+        ]
+      },
+      {
+        "id": "FR-04",
+        "description": "System shall require explicit pick/issue transactions for all Class A and Class B components; these shall not be configured for backflush.",
+        "process_id": "BP-005",
+        "acceptance_criteria": "Only explicit pick/issue transactions are possible for Class A and Class B components, and they cannot be set with 'Operation Pull' supply type.",
+        "validation_rules": [],
+        "business_rules": [
+          "Applies to Class A and Class B components.",
+          "Component 'Supply Type' must be 'Push' or 'Assembly Pull' in the BOM/Work Definition."
+        ],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [
+          "Class A item",
+          "Class B item",
+          "Component 'Supply Type'"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative"
+        ]
+      },
+      {
+        "id": "FR-05",
+        "description": "System shall capture Scrap Account and Scrap Reason Code as mandatory fields on any scrap transaction.",
+        "process_id": "BP-004",
+        "acceptance_criteria": "A scrap transaction cannot be saved without both a Scrap Account and a Scrap Reason Code.",
+        "validation_rules": [
+          "Scrap Account: mandatory, valid GL account",
+          "Scrap Reason Code: mandatory, valid value from ORA_WIS_SCRAP_REASON lookup"
+        ],
+        "business_rules": [
+          "Default Scrap Account can be configured at Inventory Organization level in Manufacturing Plant Parameters.",
+          "Override of Scrap Account is permitted at transaction entry."
+        ],
+        "field_definitions": [
+          {
+            "field": "Scrap Reason Code",
+            "type": "lookup",
+            "mandatory": true,
+            "valid_values": [
+              "Die Defect",
+              "Material Defect",
+              "Operator Error",
+              "Setup Scrap"
+            ],
+            "default_value": null
+          },
+          {
+            "field": "Scrap Account",
+            "type": "number",
+            "mandatory": true,
+            "valid_values": [],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Scrap transaction submitted without a reason code: 'Transaction rejected \u2014 reason code is a mandatory attribute'"
+        ],
+        "data_elements": [
+          "Scrap Account",
+          "Scrap Reason Code (ORA_WIS_SCRAP_REASON lookup)"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative"
+        ]
+      },
+      {
+        "id": "FR-06",
+        "description": "System shall accept operation completion transactions submitted via REST API from the MES for the two designated high-volume stamping lines, with the same validation rules as manually keyed transactions.",
+        "process_id": "BP-003",
+        "acceptance_criteria": "MES-submitted operation completion transactions are successfully processed, triggering backflush and WIP/inventory updates, and adhering to Fusion Manufacturing validation rules.",
+        "validation_rules": [
+          "workOrderNumber: validated via cross-reference.",
+          "operationSequenceNumber: validated against expected next sequence, and for out-of-sequence via Fast Formula/Groovy script.",
+          "transactionQuantity (Complete type): direct copy, positive number.",
+          "transactionQuantity (Scrap type): direct copy, positive number.",
+          "scrapReasonCode: mapped from MES defect code table, mandatory for scrap transactions.",
+          "transactionDate: converted from MES local plant time to UTC.",
+          "transactedBy: looked up from Operator Badge ID against HCM Person Number."
+        ],
+        "business_rules": [
+          "Applies to the two high-volume stamping lines.",
+          "REST API: /fscmRestApi/resources/11.13.18.05/workOrderOperationTransactions",
+          "Uses OAuth2 with a dedicated service account.",
+          "Fast Formula/Groovy script rejects out-of-sequence operations.",
+          "Same validation rules as manual transactions apply."
+        ],
+        "field_definitions": [
+          {
+            "field": "workOrderNumber",
+            "type": "text",
+            "mandatory": true,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "operationSequenceNumber",
+            "type": "number",
+            "mandatory": true,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "transactionQuantity",
+            "type": "number",
+            "mandatory": true,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "scrapReasonCode",
+            "type": "lookup",
+            "mandatory": false,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "transactionDate",
+            "type": "date",
+            "mandatory": true,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "transactedBy",
+            "type": "text",
+            "mandatory": true,
+            "valid_values": [],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "MES submits completion for an operation out of sequence: 'Transaction rejected by validation script; error returned to MES with reason code'",
+          "Badge ID not found in Person cross-reference table: 'Transaction processed using the MES service account as transactedBy; a data-quality exception logged for HR/IT follow-up'"
+        ],
+        "data_elements": [
+          "MES Work Order Number",
+          "MES Operation Sequence Number",
+          "MES Quantity Completed",
+          "MES Quantity Scrapped",
+          "MES Line/Station Timestamp",
+          "MES Operator Badge ID"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Integration",
+          "Resilience"
+        ]
+      },
+      {
+        "id": "FR-07",
+        "description": "System shall prevent a Work Order from being reported complete at a downstream operation if a mandatory upstream operation has not been completed (sequence enforcement), unless an explicit skip/override with reason is used.",
+        "process_id": "BP-003",
+        "acceptance_criteria": "Attempting to complete an out-of-sequence operation without an explicit override is blocked, displaying an error message.",
+        "validation_rules": [],
+        "business_rules": [
+          "Sequence enforcement for routing operations.",
+          "Override with reason is permitted (not explicitly detailed in FDD for this version)."
+        ],
+        "field_definitions": [],
+        "error_conditions": [
+          "Attempted completion of a downstream operation before the mandatory upstream operation is completed is blocked (no override reason provided)."
+        ],
+        "data_elements": [
+          "Operation sequence status"
+        ],
+        "test_types_needed": [
+          "Negative"
+        ]
+      },
+      {
+        "id": "FR-08",
+        "description": "System shall support partial lot completions, allowing a subset of the Work Order quantity to complete into finished goods while the remainder continues in process.",
+        "process_id": "BP-006",
+        "acceptance_criteria": "A Work Order can be partially completed, with the specified quantity received into inventory and the remaining quantity on the Work Order accurately updated.",
+        "validation_rules": [],
+        "business_rules": [
+          "Backflushed components are consumed based on the partial quantity completed.",
+          "System rounds per item UOM precision rules for residual quantities below minimum transactable unit."
+        ],
+        "field_definitions": [],
+        "error_conditions": [
+          "Partial completion leaves a residual quantity below the minimum transactable unit: 'System rounds per item UOM precision rules; residual routed to next scheduled run of that Work Order'"
+        ],
+        "data_elements": [
+          "Work Order quantity",
+          "Quantity completed",
+          "Remaining open quantity",
+          "Item UOM precision"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Boundary"
+        ]
+      },
+      {
+        "id": "FR-09",
+        "description": "System shall provide a shop-floor exception dashboard (OTBI) showing Work Orders with negative variance (over-consumption vs. BOM standard) exceeding a configurable threshold.",
+        "process_id": null,
+        "acceptance_criteria": "An OTBI dashboard displays Work Orders where component consumption exceeds BOM standard by a configurable percentage or quantity.",
+        "validation_rules": [],
+        "business_rules": [
+          "Configurable threshold for negative variance."
+        ],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [
+          "BOM standard usage",
+          "Actual component consumption",
+          "Configurable variance threshold"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Reporting"
+        ]
+      },
+      {
+        "id": "FR-10",
+        "description": "System shall support a rework transaction returning a specified quantity to an earlier operation without creating a duplicate demand for consumed materials already backflushed.",
+        "process_id": "BP-007",
+        "acceptance_criteria": "A rework transaction successfully moves a quantity back to a prior operation without re-issuing materials that were previously backflushed for that quantity.",
+        "validation_rules": [
+          "Quantity: positive number",
+          "Target Operation Sequence: must be an earlier operation sequence in the routing"
+        ],
+        "business_rules": [
+          "The rework quantity is removed from the current operation and added back to the target earlier operation.",
+          "No duplicate demand for materials already backflushed."
+        ],
+        "field_definitions": [
+          {
+            "field": "Target Operation Sequence",
+            "type": "number",
+            "mandatory": true,
+            "valid_values": [],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [],
+        "data_elements": [
+          "Work Order quantity",
+          "Current operation sequence",
+          "Target operation sequence",
+          "Quantity to rework",
+          "Material issue history"
+        ],
+        "test_types_needed": [
+          "Positive"
+        ]
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "s_no": 1,
+      "tc_id": "MAN-001",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-02",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies successful manual creation of a Standard Work Order with all valid fields, ensuring the system generates and confirms the record.",
+      "tc_name": "Create Standard Work Order with All Valid Fields and Confirm System Generation",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Production Scheduler role",
+        "Approved Work Definition for 'MER-SUS-001' exists",
+        "Inventory Organization 'Meridian Industrial Products Plant 1' configured"
+      ],
+      "test_data": {
+        "Work Order Type": "Standard",
+        "Item": "MER-SUS-001",
+        "Quantity": "100",
+        "Start Date": "2026/05/10",
+        "Completion Date": "2026/05/15"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Scheduler",
+          "navigation_path": "https://[instance].oraclecloud.com",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": null,
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Manage Work Orders page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": null,
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create Work Order'",
+          "navigation_path": null,
+          "ui_element": "Create Work Order",
+          "test_data_value": null,
+          "expected_result": "Create Work Order page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Work Order Type' field",
+          "navigation_path": null,
+          "ui_element": "Work Order Type",
+          "test_data_value": "Standard",
+          "expected_result": "Field displays 'Standard'"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'MER-SUS-001' into 'Item' field",
+          "navigation_path": null,
+          "ui_element": "Item",
+          "test_data_value": "MER-SUS-001",
+          "expected_result": "Field displays 'MER-SUS-001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Enter '100' into 'Quantity' field",
+          "navigation_path": null,
+          "ui_element": "Quantity",
+          "test_data_value": "100",
+          "expected_result": "Field displays '100'"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter '2026/05/10' into 'Start Date' field",
+          "navigation_path": null,
+          "ui_element": "Start Date",
+          "test_data_value": "2026/05/10",
+          "expected_result": "Field displays '2026/05/10'"
+        },
+        {
+          "step_no": 11,
+          "action": "Enter '2026/05/15' into 'Completion Date' field",
+          "navigation_path": null,
+          "ui_element": "Completion Date",
+          "test_data_value": "2026/05/15",
+          "expected_result": "Field displays '2026/05/15'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message 'Work Order XXXXXX created successfully' displays"
+        }
+      ],
+      "expected_final_outcome": "A new Standard Work Order is created in 'Meridian Industrial Products Plant 1' with the specified details and an assigned Work Order number.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Approved Work Definition for item 'MER-SUS-001' in 'Meridian Industrial Products Plant 1'.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard UI navigation and field entry, easy to automate with Selenium/OATS.",
+      "oracle_notes": "Oracle assigns the Work Order number automatically upon successful creation.",
+      "created_date": "2026-07-24",
+      "l2_process": "Work Order Creation (Manual)",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "INTEGRATION",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Requirement is fulfilled via integration with Oracle Fusion Product Development.",
+      "traceability_type": "INTEGRATION",
+      "execution_system": "Oracle Fusion Product Development",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order"
+      ]
+    },
+    {
+      "s_no": 2,
+      "tc_id": "MAN-002",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-02",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Validates that the system prevents Work Order creation when the mandatory 'Item' field is left blank, displaying the appropriate validation error.",
+      "tc_name": "Prevent Work Order Creation When Mandatory Item Field Is Blank - Verify System Error",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Production Scheduler role"
+      ],
+      "test_data": {
+        "Work Order Type": "Standard",
+        "Item": "",
+        "Quantity": "100",
+        "Start Date": "2026/05/10",
+        "Completion Date": "2026/05/15"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Scheduler",
+          "navigation_path": "https://[instance].oraclecloud.com",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": null,
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Manage Work Orders page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": null,
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create Work Order'",
+          "navigation_path": null,
+          "ui_element": "Create Work Order",
+          "test_data_value": null,
+          "expected_result": "Create Work Order page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Work Order Type' field",
+          "navigation_path": null,
+          "ui_element": "Work Order Type",
+          "test_data_value": "Standard",
+          "expected_result": "Field displays 'Standard'"
+        },
+        {
+          "step_no": 8,
+          "action": "Leave 'Item' field blank",
+          "navigation_path": null,
+          "ui_element": "Item",
+          "test_data_value": "",
+          "expected_result": "Field remains blank"
+        },
+        {
+          "step_no": 9,
+          "action": "Enter '100' into 'Quantity' field",
+          "navigation_path": null,
+          "ui_element": "Quantity",
+          "test_data_value": "100",
+          "expected_result": "Field displays '100'"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter '2026/05/10' into 'Start Date' field",
+          "navigation_path": null,
+          "ui_element": "Start Date",
+          "test_data_value": "2026/05/10",
+          "expected_result": "Field displays '2026/05/10'"
+        },
+        {
+          "step_no": 11,
+          "action": "Enter '2026/05/15' into 'Completion Date' field",
+          "navigation_path": null,
+          "ui_element": "Completion Date",
+          "test_data_value": "2026/05/15",
+          "expected_result": "Field displays '2026/05/15'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message 'You must enter a value for the Item field.' displays"
+        }
+      ],
+      "expected_final_outcome": "Work Order creation is prevented, and a validation error is displayed indicating that the 'Item' field is mandatory.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You must enter a value for the Item field.",
+      "test_data_setup": null,
+      "automation_feasibility": "High",
+      "automation_notes": "Identifiable error message, easy to verify.",
+      "oracle_notes": "Standard Oracle field validation for mandatory attributes.",
+      "created_date": "2026-07-24",
+      "l2_process": "Work Order Creation (Manual)",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "INTEGRATION",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Requirement is fulfilled via integration with Oracle Fusion Product Development.",
+      "traceability_type": "INTEGRATION",
+      "execution_system": "Oracle Fusion Product Development",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
+      ]
+    },
+    {
+      "s_no": 3,
+      "tc_id": "MAN-003",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-02",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Confirms that the system prevents Work Order creation when the 'Completion Date' is set before the 'Start Date', enforcing the date dependency business rule.",
+      "tc_name": "Block Work Order Creation When Completion Date Is Before Start Date - Verify Date Validation",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Production Scheduler role",
+        "Approved Work Definition for 'MER-SUS-001' exists"
+      ],
+      "test_data": {
+        "Work Order Type": "Standard",
+        "Item": "MER-SUS-001",
+        "Quantity": "100",
+        "Start Date": "2026/05/15",
+        "Completion Date": "2026/05/10"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Scheduler",
+          "navigation_path": "https://[instance].oraclecloud.com",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": null,
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Manage Work Orders page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": null,
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create Work Order'",
+          "navigation_path": null,
+          "ui_element": "Create Work Order",
+          "test_data_value": null,
+          "expected_result": "Create Work Order page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Work Order Type' field",
+          "navigation_path": null,
+          "ui_element": "Work Order Type",
+          "test_data_value": "Standard",
+          "expected_result": "Field displays 'Standard'"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'MER-SUS-001' into 'Item' field",
+          "navigation_path": null,
+          "ui_element": "Item",
+          "test_data_value": "MER-SUS-001",
+          "expected_result": "Field displays 'MER-SUS-001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Enter '100' into 'Quantity' field",
+          "navigation_path": null,
+          "ui_element": "Quantity",
+          "test_data_value": "100",
+          "expected_result": "Field displays '100'"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter '2026/05/15' into 'Start Date' field",
+          "navigation_path": null,
+          "ui_element": "Start Date",
+          "test_data_value": "2026/05/15",
+          "expected_result": "Field displays '2026/05/15'"
+        },
+        {
+          "step_no": 11,
+          "action": "Enter '2026/05/10' into 'Completion Date' field",
+          "navigation_path": null,
+          "ui_element": "Completion Date",
+          "test_data_value": "2026/05/10",
+          "expected_result": "Field displays '2026/05/10'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message 'The completion date must be the same as or after the start date.' displays"
+        }
+      ],
+      "expected_final_outcome": "Work Order creation is prevented, and a validation error is displayed due to the invalid date combination.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The completion date must be the same as or after the start date.",
+      "test_data_setup": "Approved Work Definition for item 'MER-SUS-001' in 'Meridian Industrial Products Plant 1'.",
+      "automation_feasibility": "High",
+      "automation_notes": "Date pickers and validation messages are typically straightforward to automate.",
+      "oracle_notes": "This is a standard date range validation in Oracle applications.",
+      "created_date": "2026-07-24",
+      "l2_process": "Work Order Creation (Manual)",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "INTEGRATION",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Requirement is fulfilled via integration with Oracle Fusion Product Development.",
+      "traceability_type": "INTEGRATION",
+      "execution_system": "Oracle Fusion Product Development",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates"
+      ]
+    },
+    {
+      "s_no": 4,
+      "tc_id": "MAN-004",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-02",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Tests the system's ability to handle a zero quantity for a Work Order, expecting an error as quantity must be positive.",
+      "tc_name": "Block Work Order Creation with Zero Quantity Input - Verify Positive Quantity Rule",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "Production Scheduler role",
+        "Approved Work Definition for 'MER-SUS-001' exists"
+      ],
+      "test_data": {
+        "Work Order Type": "Standard",
+        "Item": "MER-SUS-001",
+        "Quantity": "0",
+        "Start Date": "2026/05/10",
+        "Completion Date": "2026/05/15"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Scheduler",
+          "navigation_path": "https://[instance].oraclecloud.com",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon",
+          "navigation_path": null,
+          "ui_element": "Navigator icon (top-left hamburger menu)",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Manage Work Orders page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": null,
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Create Work Order'",
+          "navigation_path": null,
+          "ui_element": "Create Work Order",
+          "test_data_value": null,
+          "expected_result": "Create Work Order page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Work Order Type' field",
+          "navigation_path": null,
+          "ui_element": "Work Order Type",
+          "test_data_value": "Standard",
+          "expected_result": "Field displays 'Standard'"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter 'MER-SUS-001' into 'Item' field",
+          "navigation_path": null,
+          "ui_element": "Item",
+          "test_data_value": "MER-SUS-001",
+          "expected_result": "Field displays 'MER-SUS-001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Enter '0' into 'Quantity' field",
+          "navigation_path": null,
+          "ui_element": "Quantity",
+          "test_data_value": "0",
+          "expected_result": "Field displays '0'"
+        },
+        {
+          "step_no": 10,
+          "action": "Enter '2026/05/10' into 'Start Date' field",
+          "navigation_path": null,
+          "ui_element": "Start Date",
+          "test_data_value": "2026/05/10",
+          "expected_result": "Field displays '2026/05/10'"
+        },
+        {
+          "step_no": 11,
+          "action": "Enter '2026/05/15' into 'Completion Date' field",
+          "navigation_path": null,
+          "ui_element": "Completion Date",
+          "test_data_value": "2026/05/15",
+          "expected_result": "Field displays '2026/05/15'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message 'The value must be greater than 0.' displays for Quantity field"
+        }
+      ],
+      "expected_final_outcome": "Work Order creation is prevented, and a validation error is displayed, stating that the quantity must be greater than zero.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The value must be greater than 0.",
+      "test_data_setup": "Approved Work Definition for item 'MER-SUS-001' in 'Meridian Industrial Products Plant 1'.",
+      "automation_feasibility": "High",
+      "automation_notes": "Numerical input and boundary validation are easily automated.",
+      "oracle_notes": "The 'Quantity' field expects a positive numerical value.",
+      "created_date": "2026-07-24",
+      "l2_process": "Work Order Creation (Manual)",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "INTEGRATION",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Requirement is fulfilled via integration with Oracle Fusion Product Development.",
+      "traceability_type": "INTEGRATION",
+      "execution_system": "Oracle Fusion Product Development",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "s_no": 5,
+      "tc_id": "MAN-005",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-03",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies that completing a backflush-point operation for a discrete work order automatically backflushes Class C components.",
+      "tc_name": "Complete Work Order Operation '20' to Auto-Backflush Class C Component 'FASTENER-001'",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Production Supervisor",
+        "Work Order 'WO-123456' in 'Released' status.",
+        "Work Definition for item 'MER-SUS-001' configured with operation '20' as backflush point.",
+        "Component 'FASTENER-001' (Class C, Operation Pull) in BOM.",
+        "Sufficient on-hand quantity for 'FASTENER-001' in default subinventory/locator."
+      ],
+      "test_data": {
+        "Work Order": "WO-123456",
+        "Operation Sequence": "20",
+        "Quantity": "50",
+        "Transaction Type": "Complete"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Supervisor at https://[instance].oraclecloud.com",
+          "navigation_path": null,
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data_value": "username/password",
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing work area loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution' in Manufacturing work area",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Report Production'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Report Production link",
+          "test_data_value": null,
+          "expected_result": "Report Production page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Work Order' field",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Work Order field",
+          "test_data_value": "WO-123456",
+          "expected_result": "Work Order field displays 'WO-123456'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Operation Sequence' field",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Operation Sequence field",
+          "test_data_value": "20",
+          "expected_result": "Operation Sequence field displays '20'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Quantity' field",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Quantity field",
+          "test_data_value": "50",
+          "expected_result": "Quantity field displays '50'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Transaction Type' dropdown",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Transaction Type dropdown",
+          "test_data_value": "Complete",
+          "expected_result": "Transaction Type dropdown displays 'Complete'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message 'Transaction submitted successfully.' displays"
+        }
+      ],
+      "expected_final_outcome": "Work Order operation '20' completed for 50 units, and 'FASTENER-001' backflushed from inventory.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Pre-configured Work Order WO-123456, Work Definition for MER-SUS-001, BOM with FASTENER-001 (Class C, Operation Pull) at operation 20. On-hand quantity for FASTENER-001 sufficient.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard UI navigation and field entry, easy to automate.",
+      "oracle_notes": null,
+      "l2_process": "Discrete Work Order Operation Completion with Backflush",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-24",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-03 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance"
+      ]
+    },
+    {
+      "s_no": 6,
+      "tc_id": "MAN-006",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-03",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies that the system prevents operation completion if insufficient on-hand quantity exists for a backflush component.",
+      "tc_name": "Prevent Work Order Operation Completion When Insufficient On-Hand Quantity for Backflush Component 'FASTENER-001'",
+      "test_type": "Negative",
+      "priority": "P1",
+      "preconditions": [
+        "Production Supervisor",
+        "Work Order 'WO-123456' in 'Released' status.",
+        "Work Definition for item 'MER-SUS-001' configured with operation '20' as backflush point.",
+        "Component 'FASTENER-001' (Class C, Operation Pull) in BOM.",
+        "Insufficient on-hand quantity for 'FASTENER-001' in default subinventory/locator to complete requested quantity."
+      ],
+      "test_data": {
+        "Work Order": "WO-123456",
+        "Operation Sequence": "20",
+        "Quantity": "50",
+        "Transaction Type": "Complete"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Supervisor at https://[instance].oraclecloud.com",
+          "navigation_path": null,
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data_value": "username/password",
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing work area loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution' in Manufacturing work area",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Report Production'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Report Production link",
+          "test_data_value": null,
+          "expected_result": "Report Production page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Work Order' field",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Work Order field",
+          "test_data_value": "WO-123456",
+          "expected_result": "Work Order field displays 'WO-123456'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Operation Sequence' field",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Operation Sequence field",
+          "test_data_value": "20",
+          "expected_result": "Operation Sequence field displays '20'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Quantity' field",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Quantity field",
+          "test_data_value": "50",
+          "expected_result": "Quantity field displays '50'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Transaction Type' dropdown",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Transaction Type dropdown",
+          "test_data_value": "Complete",
+          "expected_result": "Transaction Type dropdown displays 'Complete'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message 'Operation completion transaction fails; error displayed to operator/MES with item and shortage quantity' displays"
+        }
+      ],
+      "expected_final_outcome": "Work Order operation '20' completion fails, and an error message regarding insufficient on-hand quantity for 'FASTENER-001' is displayed.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Operation completion transaction fails; error displayed to operator/MES with item and shortage quantity",
+      "test_data_setup": "Pre-configured Work Order WO-123456, Work Definition for MER-SUS-001, BOM with FASTENER-001 (Class C, Operation Pull) at operation 20. On-hand quantity for FASTENER-001 intentionally reduced to be insufficient for 50 units.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard UI navigation and field entry, easy to automate and verify error message.",
+      "oracle_notes": null,
+      "l2_process": "Discrete Work Order Operation Completion with Backflush",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-24",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-03 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "s_no": 7,
+      "tc_id": "MAN-007",
+      "scenario_id": "TS-002",
+      "requirement_id": "FR-06",
+      "pillar": "Integration",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies successful processing of an operation completion transaction submitted via REST API from MES.",
+      "tc_name": "Successfully Process Operation Completion Transaction for Work Order 'WO-123457' via REST API",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "MES service account configured with OAuth2 client credentials and REST access.",
+        "Work Order 'WO-123457' in 'Released' status with operations '10', '20', '30'.",
+        "Work Definition configured correctly for item 'MER-SUS-001'.",
+        "Sufficient on-hand quantity for backflush components."
+      ],
+      "test_data": {
+        "Work Order": "WO-123457",
+        "Operation Sequence": "10",
+        "Quantity": "25",
+        "Transaction Type": "Complete",
+        "Transaction Source": "MES"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Supervisor at https://[instance].oraclecloud.com",
+          "navigation_path": null,
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data_value": "username/password",
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Send POST request to Work Order Operation Transaction REST API endpoint",
+          "navigation_path": "REST API: /fscmRestApi/resources/11.13.18.05/discreteWorkOrderOperations",
+          "ui_element": "REST API payload",
+          "test_data_value": "{\"WorkOrderNumber\": \"WO-123457\", \"OperationSequence\": 10, \"TransactionQuantity\": 25, \"TransactionType\": \"COMPLETE\", \"OrganizationCode\": \"MERIDIAN_PLANT1\"}",
+          "expected_result": "HTTP 201 Created status, response payload confirms transaction submission"
+        },
+        {
+          "step_no": 3,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing work area loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Work Execution' in Manufacturing work area",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Manage Work Orders'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Manage Work Orders link",
+          "test_data_value": null,
+          "expected_result": "Manage Work Orders page loads"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Work Order' field",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Manage Work Orders",
+          "ui_element": "Work Order field",
+          "test_data_value": "WO-123457",
+          "expected_result": "Work Order field displays 'WO-123457'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Search' button",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Manage Work Orders",
+          "ui_element": "Search button",
+          "test_data_value": null,
+          "expected_result": "Work Order 'WO-123457' displays in search results"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'WO-123457' link",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Manage Work Orders",
+          "ui_element": "WO-123457 link",
+          "test_data_value": null,
+          "expected_result": "Work Order Details page for WO-123457 loads"
+        },
+        {
+          "step_no": 11,
+          "action": "Verify Operation '10' Status",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Manage Work Orders > Work Order Details",
+          "ui_element": "Operation 10 Status",
+          "test_data_value": null,
+          "expected_result": "Operation '10' displays status 'Completed', 'Quantity Completed' is '25'"
+        }
+      ],
+      "expected_final_outcome": "Operation '10' of Work Order 'WO-123457' is successfully completed, and corresponding inventory transactions are recorded.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Work Order WO-123457 in Released status. MES service account granted necessary REST API roles. Work Definition for MER-SUS-001 present. Organization 'Meridian Industrial Products Plant 1' code 'MERIDIAN_PLANT1'.",
+      "automation_feasibility": "High",
+      "automation_notes": "Involves REST API call and UI verification, highly automatable.",
+      "oracle_notes": "Assumes MES service account is correctly configured for OAuth2 and has role ManufacturingIntegrationSpecialist.",
+      "l2_process": "Discrete Work Order Operation Completion with Backflush",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-24",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-06 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      ]
+    },
+    {
+      "s_no": 8,
+      "tc_id": "MAN-008",
+      "scenario_id": "TS-002",
+      "requirement_id": "FR-06",
+      "pillar": "Integration",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies that the REST API rejects an operation completion transaction if the mandatory 'WorkOrderNumber' field is missing.",
+      "tc_name": "Reject REST API Operation Completion Without Mandatory 'WorkOrderNumber' Field",
+      "test_type": "Negative",
+      "priority": "P1",
+      "preconditions": [
+        "MES service account configured with OAuth2 client credentials and REST access."
+      ],
+      "test_data": {
+        "Work Order": "WO-123457",
+        "Operation Sequence": "10",
+        "Quantity": "25",
+        "Transaction Type": "Complete",
+        "Transaction Source": "MES"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Send POST request to Work Order Operation Transaction REST API endpoint with missing 'WorkOrderNumber'",
+          "navigation_path": "REST API: /fscmRestApi/resources/11.13.18.05/discreteWorkOrderOperations",
+          "ui_element": "REST API payload (missing WorkOrderNumber)",
+          "test_data_value": "{\"OperationSequence\": 10, \"TransactionQuantity\": 25, \"TransactionType\": \"COMPLETE\", \"OrganizationCode\": \"MERIDIAN_PLANT1\"}",
+          "expected_result": "HTTP 400 Bad Request status, response payload with error message indicating missing mandatory field"
+        }
+      ],
+      "expected_final_outcome": "REST API call fails, returning a 400 Bad Request and an error message specifying the missing Work Order Number.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You must enter a value for the WorkOrderNumber attribute.",
+      "test_data_setup": "MES service account granted necessary REST API roles. Organization 'Meridian Industrial Products Plant 1' code 'MERIDIAN_PLANT1'.",
+      "automation_feasibility": "High",
+      "automation_notes": "Direct REST API call, easy to automate and verify error response.",
+      "oracle_notes": null,
+      "l2_process": "Discrete Work Order Operation Completion with Backflush",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-24",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-06 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
+      ]
+    },
+    {
+      "s_no": 9,
+      "tc_id": "MAN-009",
+      "scenario_id": "TS-002",
+      "requirement_id": "FR-06",
+      "pillar": "Integration",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies that the REST API rejects an operation completion for an invalid Work Order number.",
+      "tc_name": "Reject REST API Operation Completion for Non-Existent Work Order Number 'WO-INVALID-999'",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "MES service account configured with OAuth2 client credentials and REST access."
+      ],
+      "test_data": {
+        "Work Order": "WO-INVALID-999",
+        "Operation Sequence": "10",
+        "Quantity": "25",
+        "Transaction Type": "Complete",
+        "Transaction Source": "MES"
+      },
+      "synthetic_test_data": true,
+      "test_data_source": "SYNTHETIC",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Send POST request to Work Order Operation Transaction REST API endpoint with an invalid Work Order number",
+          "navigation_path": "REST API: /fscmRestApi/resources/11.13.18.05/discreteWorkOrderOperations",
+          "ui_element": "REST API payload (invalid Work Order Number)",
+          "test_data_value": "{\"WorkOrderNumber\": \"WO-INVALID-999\", \"OperationSequence\": 10, \"TransactionQuantity\": 25, \"TransactionType\": \"COMPLETE\", \"OrganizationCode\": \"MERIDIAN_PLANT1\"}",
+          "expected_result": "HTTP 400 Bad Request status, response payload with error message indicating invalid Work Order"
+        }
+      ],
+      "expected_final_outcome": "REST API call fails, returning a 400 Bad Request and an error message indicating the Work Order does not exist or is invalid.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The value provided for the Work Order field is invalid.",
+      "test_data_setup": "MES service account granted necessary REST API roles. Organization 'Meridian Industrial Products Plant 1' code 'MERIDIAN_PLANT1'. Ensure 'WO-INVALID-999' does not exist in the system.",
+      "automation_feasibility": "High",
+      "automation_notes": "Direct REST API call, easy to automate and verify error response.",
+      "oracle_notes": null,
+      "l2_process": "Discrete Work Order Operation Completion with Backflush",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-24",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-06 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
+      ]
+    },
+    {
+      "s_no": 10,
+      "tc_id": "MAN-010",
+      "scenario_id": "TS-002",
+      "requirement_id": "FR-06",
+      "pillar": "Integration",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies that the REST API handles a zero quantity completion transaction correctly by rejecting it.",
+      "tc_name": "Reject REST API Operation Completion with Zero Transaction Quantity for Work Order 'WO-123458'",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "MES service account configured with OAuth2 client credentials and REST access.",
+        "Work Order 'WO-123458' in 'Released' status."
+      ],
+      "test_data": {
+        "Work Order": "WO-123458",
+        "Operation Sequence": "10",
+        "Quantity": "0",
+        "Transaction Type": "Complete",
+        "Transaction Source": "MES"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Send POST request to Work Order Operation Transaction REST API endpoint with zero TransactionQuantity",
+          "navigation_path": "REST API: /fscmRestApi/resources/11.13.18.05/discreteWorkOrderOperations",
+          "ui_element": "REST API payload (zero quantity)",
+          "test_data_value": "{\"WorkOrderNumber\": \"WO-123458\", \"OperationSequence\": 10, \"TransactionQuantity\": 0, \"TransactionType\": \"COMPLETE\", \"OrganizationCode\": \"MERIDIAN_PLANT1\"}",
+          "expected_result": "HTTP 400 Bad Request status, response payload with error message indicating invalid quantity"
+        }
+      ],
+      "expected_final_outcome": "REST API call fails, returning a 400 Bad Request and an error message preventing a zero-quantity completion.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The transaction quantity must be greater than zero.",
+      "test_data_setup": "MES service account granted necessary REST API roles. Work Order WO-123458 in Released status. Organization 'Meridian Industrial Products Plant 1' code 'MERIDIAN_PLANT1'.",
+      "automation_feasibility": "High",
+      "automation_notes": "Direct REST API call, easy to automate and verify error response.",
+      "oracle_notes": null,
+      "l2_process": "Discrete Work Order Operation Completion with Backflush",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-24",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-06 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      ]
+    },
+    {
+      "s_no": 11,
+      "tc_id": "MAN-011",
+      "scenario_id": "TS-003",
+      "requirement_id": "FR-07",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies that a work order can be completed at a downstream operation after all upstream operations are completed.",
+      "tc_name": "Complete Work Order Final Operation '50' After All Upstream Operations are Completed and Backflush Occurs",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Production Supervisor",
+        "Work Order 'WO-123459' in 'Released' status.",
+        "Operations '10', '20', '30', '40' for WO-123459 are already completed.",
+        "Work Definition for item 'MER-SUS-001' configured with operation '50' as backflush point.",
+        "Sufficient on-hand quantity for backflush components."
+      ],
+      "test_data": {
+        "Work Order": "WO-123459",
+        "Operation Sequence": "50",
+        "Quantity": "100",
+        "Transaction Type": "Complete"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Supervisor at https://[instance].oraclecloud.com",
+          "navigation_path": null,
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data_value": "username/password",
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing work area loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution' in Manufacturing work area",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Report Production'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Report Production link",
+          "test_data_value": null,
+          "expected_result": "Report Production page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Work Order' field",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Work Order field",
+          "test_data_value": "WO-123459",
+          "expected_result": "Work Order field displays 'WO-123459'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Operation Sequence' field",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Operation Sequence field",
+          "test_data_value": "50",
+          "expected_result": "Operation Sequence field displays '50'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Quantity' field",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Quantity field",
+          "test_data_value": "100",
+          "expected_result": "Quantity field displays '100'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Transaction Type' dropdown",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Transaction Type dropdown",
+          "test_data_value": "Complete",
+          "expected_result": "Transaction Type dropdown displays 'Complete'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message 'Transaction submitted successfully.' displays"
+        }
+      ],
+      "expected_final_outcome": "Work Order operation '50' for WO-123459 is successfully completed, and backflush transactions are recorded.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Work Order WO-123459 in Released status, operations 10, 20, 30, 40 already completed. Operation 50 configured as backflush point. Sufficient on-hand for components.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard UI navigation and field entry, easy to automate.",
+      "oracle_notes": null,
+      "l2_process": "Discrete Work Order Operation Completion with Backflush",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-24",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-07 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance"
+      ]
+    },
+    {
+      "s_no": 12,
+      "tc_id": "MAN-012",
+      "scenario_id": "TS-003",
+      "requirement_id": "FR-07",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies that the system prevents completing a downstream operation when an upstream operation is not yet complete.",
+      "tc_name": "Prevent Work Order Operation '40' Completion When Upstream Operation '20' is Not Completed",
+      "test_type": "Negative",
+      "priority": "P1",
+      "preconditions": [
+        "Production Supervisor",
+        "Work Order 'WO-123460' in 'In Process' status.",
+        "Operation '10' is completed for WO-123460.",
+        "Operation '20' is NOT completed for WO-123460.",
+        "Attempting to complete Operation '40'."
+      ],
+      "test_data": {
+        "Work Order": "WO-123460",
+        "Operation Sequence": "40",
+        "Quantity": "10",
+        "Transaction Type": "Complete"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Supervisor at https://[instance].oraclecloud.com",
+          "navigation_path": null,
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data_value": "username/password",
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing work area loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution' in Manufacturing work area",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Report Production'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Report Production link",
+          "test_data_value": null,
+          "expected_result": "Report Production page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Work Order' field",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Work Order field",
+          "test_data_value": "WO-123460",
+          "expected_result": "Work Order field displays 'WO-123460'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Operation Sequence' field",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Operation Sequence field",
+          "test_data_value": "40",
+          "expected_result": "Operation Sequence field displays '40'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Quantity' field",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Quantity field",
+          "test_data_value": "10",
+          "expected_result": "Quantity field displays '10'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Transaction Type' dropdown",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Transaction Type dropdown",
+          "test_data_value": "Complete",
+          "expected_result": "Transaction Type dropdown displays 'Complete'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message 'You cannot complete a downstream operation if an upstream operation is not complete.' displays"
+        }
+      ],
+      "expected_final_outcome": "Work Order operation '40' completion fails, and an error message is displayed indicating that upstream operation '20' is not complete.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You cannot complete a downstream operation if an upstream operation is not complete.",
+      "test_data_setup": "Work Order WO-123460 in 'In Process' status, operation '10' completed, operation '20' not completed. Operations '30' and '40' pending.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard UI navigation and field entry, easy to automate and verify error message.",
+      "oracle_notes": null,
+      "l2_process": "Discrete Work Order Operation Completion with Backflush",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-24",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-07 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "s_no": 13,
+      "tc_id": "MAN-013",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-05",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies successful reporting of operation scrap with all mandatory fields correctly populated, leading to transaction submission.",
+      "tc_name": "Report Operation Scrap with Valid Account and Reason Code - Transaction Submits Successfully",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Production Operator",
+        "Work Order 'WO-123457' is in 'Released' status.",
+        "Scrap Reason Codes 'Die Defect', 'Material Defect' are configured in ORA_WIS_SCRAP_REASON lookup.",
+        "Default Scrap Account '511000' is configured for 'Meridian Industrial Products Plant 1'."
+      ],
+      "test_data": {
+        "Work Order": "WO-123457",
+        "Operation Sequence": "30",
+        "Quantity": "5",
+        "Transaction Type": "Scrap",
+        "Reason Code": "Die Defect",
+        "Account": "511000"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Operator at https://[instance].oraclecloud.com",
+          "navigation_path": null,
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data_value": "Production Operator",
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing Workarea page loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution' in Navigator",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": null,
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Report Production'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Report Production",
+          "test_data_value": null,
+          "expected_result": "'Report Production' page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Work Order' field",
+          "navigation_path": null,
+          "ui_element": "Work Order",
+          "test_data_value": "WO-123457",
+          "expected_result": "Field displays 'WO-123457'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Operation Sequence' field",
+          "navigation_path": null,
+          "ui_element": "Operation Sequence",
+          "test_data_value": "30",
+          "expected_result": "Field displays '30'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Quantity' field",
+          "navigation_path": null,
+          "ui_element": "Quantity",
+          "test_data_value": "5",
+          "expected_result": "Field displays '5'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Transaction Type' dropdown",
+          "navigation_path": null,
+          "ui_element": "Transaction Type",
+          "test_data_value": "Scrap",
+          "expected_result": "Dropdown displays 'Scrap'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Reason Code' dropdown",
+          "navigation_path": null,
+          "ui_element": "Reason Code",
+          "test_data_value": "Die Defect",
+          "expected_result": "Dropdown displays 'Die Defect'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Account' field",
+          "navigation_path": null,
+          "ui_element": "Account",
+          "test_data_value": "511000",
+          "expected_result": "Field displays '511000'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message 'Transaction submitted successfully.' displays"
+        }
+      ],
+      "expected_final_outcome": "Operation scrap for Work Order 'WO-123457' and Operation '30' is recorded successfully, reducing remaining quantity by 5 units.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Work Order WO-123457 (Released), Scrap Reason Codes and default Scrap Account configured for Meridian Industrial Products Plant 1.",
+      "automation_feasibility": "High",
+      "automation_notes": "All UI elements are standard and identifiable.",
+      "oracle_notes": null,
+      "l2_process": "Reporting Operation Scrap Transaction",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-24",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-05 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "s_no": 14,
+      "tc_id": "MAN-014",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-05",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies that the system prevents scrap transaction submission when the mandatory Scrap Reason Code is left blank.",
+      "tc_name": "Prevent Scrap Transaction Submission When Scrap Reason Code Is Blank \u2014 Verify Validation Error",
+      "test_type": "Negative",
+      "priority": "P1",
+      "preconditions": [
+        "Production Operator",
+        "Work Order 'WO-123457' is in 'Released' status.",
+        "Default Scrap Account '511000' is configured for 'Meridian Industrial Products Plant 1'."
+      ],
+      "test_data": {
+        "Work Order": "WO-123457",
+        "Operation Sequence": "30",
+        "Quantity": "5",
+        "Transaction Type": "Scrap",
+        "Reason Code": null,
+        "Account": "511000"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Operator at https://[instance].oraclecloud.com",
+          "navigation_path": null,
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data_value": "Production Operator",
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing Workarea page loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution' in Navigator",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": null,
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Report Production'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Report Production",
+          "test_data_value": null,
+          "expected_result": "'Report Production' page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Work Order' field",
+          "navigation_path": null,
+          "ui_element": "Work Order",
+          "test_data_value": "WO-123457",
+          "expected_result": "Field displays 'WO-123457'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Operation Sequence' field",
+          "navigation_path": null,
+          "ui_element": "Operation Sequence",
+          "test_data_value": "30",
+          "expected_result": "Field displays '30'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Quantity' field",
+          "navigation_path": null,
+          "ui_element": "Quantity",
+          "test_data_value": "5",
+          "expected_result": "Field displays '5'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Transaction Type' dropdown",
+          "navigation_path": null,
+          "ui_element": "Transaction Type",
+          "test_data_value": "Scrap",
+          "expected_result": "Dropdown displays 'Scrap'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Reason Code' dropdown",
+          "navigation_path": null,
+          "ui_element": "Reason Code",
+          "test_data_value": null,
+          "expected_result": "Reason Code field is left blank"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Account' field",
+          "navigation_path": null,
+          "ui_element": "Account",
+          "test_data_value": "511000",
+          "expected_result": "Field displays '511000'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Validation error message 'Transaction rejected \u2014 reason code is a mandatory attribute' displays"
+        }
+      ],
+      "expected_final_outcome": "Scrap transaction is not submitted; system displays an error message indicating 'Reason Code' is mandatory.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Transaction rejected \u2014 reason code is a mandatory attribute",
+      "test_data_setup": "Work Order WO-123457 (Released), default Scrap Account configured for Meridian Industrial Products Plant 1.",
+      "automation_feasibility": "High",
+      "automation_notes": "Error message is a standard Oracle validation popup.",
+      "oracle_notes": null,
+      "l2_process": "Reporting Operation Scrap Transaction",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-24",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-05 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates"
+      ]
+    },
+    {
+      "s_no": 15,
+      "tc_id": "MAN-015",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-05",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies that the system prevents scrap transaction submission when the mandatory Scrap Account is left blank.",
+      "tc_name": "Prevent Scrap Transaction Submission When Scrap Account Is Blank \u2014 Verify Validation Error",
+      "test_type": "Negative",
+      "priority": "P1",
+      "preconditions": [
+        "Production Operator",
+        "Work Order 'WO-123457' is in 'Released' status.",
+        "Scrap Reason Code 'Operator Error' is configured in ORA_WIS_SCRAP_REASON lookup."
+      ],
+      "test_data": {
+        "Work Order": "WO-123457",
+        "Operation Sequence": "30",
+        "Quantity": "5",
+        "Transaction Type": "Scrap",
+        "Reason Code": "Operator Error",
+        "Account": null
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Operator at https://[instance].oraclecloud.com",
+          "navigation_path": null,
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data_value": "Production Operator",
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing Workarea page loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution' in Navigator",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": null,
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Report Production'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Report Production",
+          "test_data_value": null,
+          "expected_result": "'Report Production' page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Work Order' field",
+          "navigation_path": null,
+          "ui_element": "Work Order",
+          "test_data_value": "WO-123457",
+          "expected_result": "Field displays 'WO-123457'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Operation Sequence' field",
+          "navigation_path": null,
+          "ui_element": "Operation Sequence",
+          "test_data_value": "30",
+          "expected_result": "Field displays '30'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Quantity' field",
+          "navigation_path": null,
+          "ui_element": "Quantity",
+          "test_data_value": "5",
+          "expected_result": "Field displays '5'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Transaction Type' dropdown",
+          "navigation_path": null,
+          "ui_element": "Transaction Type",
+          "test_data_value": "Scrap",
+          "expected_result": "Dropdown displays 'Scrap'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Reason Code' dropdown",
+          "navigation_path": null,
+          "ui_element": "Reason Code",
+          "test_data_value": "Operator Error",
+          "expected_result": "Dropdown displays 'Operator Error'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Account' field",
+          "navigation_path": null,
+          "ui_element": "Account",
+          "test_data_value": null,
+          "expected_result": "Account field is left blank"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Validation error message 'You must enter a value for Account.' displays"
+        }
+      ],
+      "expected_final_outcome": "Scrap transaction is not submitted; system displays an error message indicating 'Account' is mandatory.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You must enter a value for Account.",
+      "test_data_setup": "Work Order WO-123457 (Released), Scrap Reason Code 'Operator Error' configured for Meridian Industrial Products Plant 1.",
+      "automation_feasibility": "High",
+      "automation_notes": "Error message is a standard Oracle validation popup.",
+      "oracle_notes": null,
+      "l2_process": "Reporting Operation Scrap Transaction",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-24",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-05 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
+      ]
+    },
+    {
+      "s_no": 16,
+      "tc_id": "MAN-016",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-05",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies that reporting a scrap quantity of zero is prevented and results in a validation error.",
+      "tc_name": "Prevent Operation Scrap Transaction with Zero Quantity - Verify Validation Error",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "Production Operator",
+        "Work Order 'WO-123457' is in 'Released' status.",
+        "Scrap Reason Code 'Setup Scrap' is configured in ORA_WIS_SCRAP_REASON lookup.",
+        "Default Scrap Account '511000' is configured for 'Meridian Industrial Products Plant 1'."
+      ],
+      "test_data": {
+        "Work Order": "WO-123457",
+        "Operation Sequence": "30",
+        "Quantity": "0",
+        "Transaction Type": "Scrap",
+        "Reason Code": "Setup Scrap",
+        "Account": "511000"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Operator at https://[instance].oraclecloud.com",
+          "navigation_path": null,
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data_value": "Production Operator",
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing Workarea page loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution' in Navigator",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": null,
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Report Production'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Report Production",
+          "test_data_value": null,
+          "expected_result": "'Report Production' page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Work Order' field",
+          "navigation_path": null,
+          "ui_element": "Work Order",
+          "test_data_value": "WO-123457",
+          "expected_result": "Field displays 'WO-123457'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Operation Sequence' field",
+          "navigation_path": null,
+          "ui_element": "Operation Sequence",
+          "test_data_value": "30",
+          "expected_result": "Field displays '30'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Quantity' field",
+          "navigation_path": null,
+          "ui_element": "Quantity",
+          "test_data_value": "0",
+          "expected_result": "Field displays '0'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Transaction Type' dropdown",
+          "navigation_path": null,
+          "ui_element": "Transaction Type",
+          "test_data_value": "Scrap",
+          "expected_result": "Dropdown displays 'Scrap'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Reason Code' dropdown",
+          "navigation_path": null,
+          "ui_element": "Reason Code",
+          "test_data_value": "Setup Scrap",
+          "expected_result": "Dropdown displays 'Setup Scrap'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Account' field",
+          "navigation_path": null,
+          "ui_element": "Account",
+          "test_data_value": "511000",
+          "expected_result": "Field displays '511000'"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Validation error message 'The quantity must be greater than 0.' displays"
+        }
+      ],
+      "expected_final_outcome": "Scrap transaction is not submitted; system displays an error message indicating quantity must be greater than zero.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The quantity must be greater than 0.",
+      "test_data_setup": "Work Order WO-123457 (Released), Scrap Reason Code 'Setup Scrap' and default Scrap Account configured for Meridian Industrial Products Plant 1.",
+      "automation_feasibility": "High",
+      "automation_notes": "Error message is a standard Oracle validation popup.",
+      "oracle_notes": null,
+      "l2_process": "Reporting Operation Scrap Transaction",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-24",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-05 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates"
+      ]
+    },
+    {
+      "s_no": 17,
+      "tc_id": "MAN-017",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-04",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies successful explicit issue of a Class A component to a released work order.",
+      "tc_name": "Issue Class A Component with Push Supply Type to Released Work Order Successfully",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Material Handler role",
+        "Work Order 'WO-123458' in 'Released' status for item 'MER-SUS-001'.",
+        "Component 'COMP-A001' (Class A) configured as 'Push' supply type in BOM/Work Definition for 'MER-SUS-001'.",
+        "On-hand quantity for 'COMP-A001' in 'Stores' subinventory, 'A-1-1' locator sufficient for 20 units."
+      ],
+      "test_data": {
+        "Work Order": "WO-123458",
+        "Item": "COMP-A001",
+        "Quantity": "20",
+        "Subinventory": "Stores",
+        "Locator": "A-1-1"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Material Handler at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing and Supply Chain menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution'",
+          "navigation_path": "Navigator > Manufacturing and Supply Chain",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution work area loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": null,
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Issue Components'",
+          "navigation_path": "Navigator > Manufacturing and Supply Chain > Work Execution > Tasks panel",
+          "ui_element": "Issue Components",
+          "test_data_value": null,
+          "expected_result": "'Issue Components' page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Work Order' field",
+          "navigation_path": null,
+          "ui_element": "Work Order",
+          "test_data_value": "WO-123458",
+          "expected_result": "Field displays 'WO-123458'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Item' field",
+          "navigation_path": null,
+          "ui_element": "Item",
+          "test_data_value": "COMP-A001",
+          "expected_result": "Field displays 'COMP-A001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Quantity' field",
+          "navigation_path": null,
+          "ui_element": "Quantity",
+          "test_data_value": "20",
+          "expected_result": "Field displays '20'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Subinventory' field",
+          "navigation_path": null,
+          "ui_element": "Subinventory",
+          "test_data_value": "Stores",
+          "expected_result": "Field displays 'Stores'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Locator' field",
+          "navigation_path": null,
+          "ui_element": "Locator",
+          "test_data_value": "A-1-1",
+          "expected_result": "Field displays 'A-1-1'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message 'Transaction submitted successfully.' displays"
+        }
+      ],
+      "expected_final_outcome": "Component 'COMP-A001' quantity 20 is issued from 'Stores.A-1-1' to Work Order 'WO-123458', inventory consumption recorded.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Work Order 'WO-123458' for 'MER-SUS-001' created and released. BOM for 'MER-SUS-001' defines 'COMP-A001' as Class A, Push supply type. On-hand quantity for 'COMP-A001' in 'Stores'/'A-1-1' is >= 20.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard UI navigation and field entry, easily automatable.",
+      "oracle_notes": null,
+      "l2_process": "Explicit Component Pick/Issue",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-24",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-04 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "s_no": 18,
+      "tc_id": "MAN-018",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-04",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies the system prevents issuing a component that is not configured as 'Push' or 'Assembly Pull'.",
+      "tc_name": "Prevent Explicit Issue of Component Configured for Operation Pull Supply Type",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Material Handler role",
+        "Work Order 'WO-123456' in 'Released' status.",
+        "Component 'FASTENER-001' (Class C) configured as 'Operation Pull' supply type in BOM/Work Definition for item 'MER-SUS-001' at operation '20'."
+      ],
+      "test_data": {
+        "Work Order": "WO-123456",
+        "Item": "FASTENER-001",
+        "Quantity": "10",
+        "Subinventory": "Stores",
+        "Locator": "A-1-1"
+      },
+      "synthetic_test_data": true,
+      "test_data_source": "KB_ADAPTED",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Material Handler at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing and Supply Chain menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution'",
+          "navigation_path": "Navigator > Manufacturing and Supply Chain",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution work area loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": null,
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Issue Components'",
+          "navigation_path": "Navigator > Manufacturing and Supply Chain > Work Execution > Tasks panel",
+          "ui_element": "Issue Components",
+          "test_data_value": null,
+          "expected_result": "'Issue Components' page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Work Order' field",
+          "navigation_path": null,
+          "ui_element": "Work Order",
+          "test_data_value": "WO-123456",
+          "expected_result": "Field displays 'WO-123456'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Item' field",
+          "navigation_path": null,
+          "ui_element": "Item",
+          "test_data_value": "FASTENER-001",
+          "expected_result": "Field displays 'FASTENER-001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Quantity' field",
+          "navigation_path": null,
+          "ui_element": "Quantity",
+          "test_data_value": "10",
+          "expected_result": "Field displays '10'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Subinventory' field",
+          "navigation_path": null,
+          "ui_element": "Subinventory",
+          "test_data_value": "Stores",
+          "expected_result": "Field displays 'Stores'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Locator' field",
+          "navigation_path": null,
+          "ui_element": "Locator",
+          "test_data_value": "A-1-1",
+          "expected_result": "Field displays 'A-1-1'"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message 'The supply type for component FASTENER-001 in work order WO-123456 does not allow manual material transactions. (WIS-4444036)' displays"
+        }
+      ],
+      "expected_final_outcome": "System prevents explicit issue transaction, and the component 'FASTENER-001' remains unissued.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The supply type for component FASTENER-001 in work order WO-123456 does not allow manual material transactions. (WIS-4444036)",
+      "test_data_setup": "Work Order 'WO-123456' for 'MER-SUS-001' created and released. BOM for 'MER-SUS-001' defines 'FASTENER-001' as Class C, Operation Pull supply type at operation '20'.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard UI navigation and field entry, assertion on error message is straightforward.",
+      "oracle_notes": "Oracle's standard error message for supply type mismatch preventing manual transactions.",
+      "l2_process": "Explicit Component Pick/Issue",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "created_date": "2026-07-24",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-04 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Route and Assign Issue"
+      ]
+    },
+    {
+      "s_no": 19,
+      "tc_id": "MAN-019",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-08",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Validates successful partial completion of a Work Order, reducing open quantity and backflushing components proportionally.",
+      "tc_name": "Partially Complete Work Order WO-123459 for 50 Units at Operation 50 with Proportional Backflush",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Production Supervisor role",
+        "Work Order 'WO-123459' in 'Released' status with total quantity 100, final operation '50' configured as backflush point.",
+        "Approved Work Definition for 'MER-SUS-001' with backflush point at operation '50' for relevant components.",
+        "Sufficient on-hand quantity for backflush components 'FASTENER-001' and 'COMP-A001' in 'Meridian Industrial Products Plant 1'."
+      ],
+      "test_data": {
+        "Work Order": "WO-123459",
+        "Operation Sequence": "50",
+        "Quantity": "50",
+        "Transaction Type": "Complete",
+        "Organization": "Meridian Industrial Products Plant 1"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Supervisor at https://[instance].oraclecloud.com",
+          "navigation_path": "Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data_value": "username: [Production Supervisor User], password: [Password]",
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing'",
+          "navigation_path": "Navigator",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing Workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution'",
+          "navigation_path": "Manufacturing",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": "Work Execution",
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Report Production'",
+          "navigation_path": "Work Execution > Tasks",
+          "ui_element": "Report Production",
+          "test_data_value": null,
+          "expected_result": "Report Production page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Work Order' field",
+          "navigation_path": "Report Production",
+          "ui_element": "Work Order",
+          "test_data_value": "WO-123459",
+          "expected_result": "Field displays 'WO-123459'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Operation Sequence' field",
+          "navigation_path": "Report Production",
+          "ui_element": "Operation Sequence",
+          "test_data_value": "50",
+          "expected_result": "Field displays '50'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Quantity' field",
+          "navigation_path": "Report Production",
+          "ui_element": "Quantity",
+          "test_data_value": "50",
+          "expected_result": "Field displays '50'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Transaction Type' dropdown",
+          "navigation_path": "Report Production",
+          "ui_element": "Transaction Type",
+          "test_data_value": "Complete",
+          "expected_result": "Dropdown displays 'Complete'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Report Production",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message 'Transaction submitted successfully.' displays"
+        }
+      ],
+      "expected_final_outcome": "50 units of Work Order 'WO-123459' are completed into inventory, and the remaining open quantity for 'WO-123459' is 50. Backflushed components are consumed for 50 units.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Work Order 'WO-123459' created and released with total quantity 100. Work Definition for 'MER-SUS-001' with operation '50' as backflush point. Sufficient on-hand inventory for components 'FASTENER-001' and 'COMP-A001'.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard UI interactions, identifiable elements. Can be automated using OATS or Selenium.",
+      "oracle_notes": "The system automatically calculates and consumes backflushed components based on the reported partial quantity.",
+      "created_date": "2026-07-24",
+      "l2_process": "Partial Lot Work Order Completion",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-08 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance"
+      ]
+    },
+    {
+      "s_no": 20,
+      "tc_id": "MAN-020",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-08",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Validates that the system prevents partial completion if the remaining quantity after transaction is below the item's minimum transactable unit.",
+      "tc_name": "Prevent Partial Completion When Remaining Quantity Is Below Minimum Transactable Unit",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Production Supervisor role",
+        "Work Order 'WO-123459' in 'Released' status with total quantity 100.",
+        "Item 'MER-SUS-001' (associated with WO-123459) configured with a minimum transactable unit of 10 for example (assuming UOM precision rule where 1 unit is minimum)."
+      ],
+      "test_data": {
+        "Work Order": "WO-123459",
+        "Operation Sequence": "50",
+        "Quantity": "99.9",
+        "Transaction Type": "Complete",
+        "Organization": "Meridian Industrial Products Plant 1"
+      },
+      "synthetic_test_data": true,
+      "test_data_source": "SYNTHETIC",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Supervisor at https://[instance].oraclecloud.com",
+          "navigation_path": "Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data_value": "username: [Production Supervisor User], password: [Password]",
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": "Home Page",
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing'",
+          "navigation_path": "Navigator",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing Workarea loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution'",
+          "navigation_path": "Manufacturing",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": "Work Execution",
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Report Production'",
+          "navigation_path": "Work Execution > Tasks",
+          "ui_element": "Report Production",
+          "test_data_value": null,
+          "expected_result": "Report Production page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Work Order' field",
+          "navigation_path": "Report Production",
+          "ui_element": "Work Order",
+          "test_data_value": "WO-123459",
+          "expected_result": "Field displays 'WO-123459'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Operation Sequence' field",
+          "navigation_path": "Report Production",
+          "ui_element": "Operation Sequence",
+          "test_data_value": "50",
+          "expected_result": "Field displays '50'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Quantity' field",
+          "navigation_path": "Report Production",
+          "ui_element": "Quantity",
+          "test_data_value": "99.9",
+          "expected_result": "Field displays '99.9'"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Transaction Type' dropdown",
+          "navigation_path": "Report Production",
+          "ui_element": "Transaction Type",
+          "test_data_value": "Complete",
+          "expected_result": "Dropdown displays 'Complete'"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Save and Close'",
+          "navigation_path": "Report Production",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message 'The completed quantity must be a multiple of the item's minimum transactable unit or within the allowed precision.' displays"
+        }
+      ],
+      "expected_final_outcome": "Work Order 'WO-123459' remains with 100 units open; no partial completion occurs due to precision violation.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The completed quantity must be a multiple of the item's minimum transactable unit or within the allowed precision.",
+      "test_data_setup": "Work Order 'WO-123459' created and released with total quantity 100. Item 'MER-SUS-001' configured with a specific minimum transactable unit or UOM precision rules that would make a remaining quantity of 0.1 invalid.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard error message validation. Ensure the item's UOM precision or minimum transactable quantity is set appropriately for the test.",
+      "oracle_notes": "Oracle Fusion Manufacturing enforces item UOM precision rules, and any residual quantities after partial transactions must adhere to these rules. The specific error message may vary slightly based on exact setup.",
+      "created_date": "2026-07-24",
+      "l2_process": "Partial Lot Work Order Completion",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-08 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Work Relationships"
+      ]
+    },
+    {
+      "s_no": 21,
+      "tc_id": "MAN-021",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-10",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies that a rework transaction successfully returns a specified quantity to an earlier operation and does not re-issue backflushed materials.",
+      "tc_name": "Initiate Rework Transaction Returning Quantity to Earlier Operation Without Duplicate Material Demand",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Production Supervisor role",
+        "Work Order 'WO-123460' in 'In Process' status, currently at operation '40', with previous operation '20'.",
+        "Rework routing operations defined in Work Definition for 'MER-SUS-001'."
+      ],
+      "test_data": {
+        "Work Order": "WO-123460",
+        "Operation Sequence": "40",
+        "Quantity": "10",
+        "Transaction Type": "Return",
+        "Target Operation Sequence": "20"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Supervisor at https://[instance].oraclecloud.com",
+          "navigation_path": null,
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing work area loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution' in Manufacturing work area",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": null,
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Report Production'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Report Production",
+          "test_data_value": null,
+          "expected_result": "Report Production page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Work Order' field",
+          "navigation_path": null,
+          "ui_element": "Work Order field",
+          "test_data_value": "WO-123460",
+          "expected_result": "Work Order 'WO-123460' displays"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Operation Sequence' field",
+          "navigation_path": null,
+          "ui_element": "Operation Sequence field",
+          "test_data_value": "40",
+          "expected_result": "Operation Sequence '40' displays"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Quantity' field",
+          "navigation_path": null,
+          "ui_element": "Quantity field",
+          "test_data_value": "10",
+          "expected_result": "Quantity '10' displays"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Transaction Type' dropdown",
+          "navigation_path": null,
+          "ui_element": "Transaction Type dropdown",
+          "test_data_value": "Return",
+          "expected_result": "Transaction Type 'Return' displays"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Target Operation Sequence' field",
+          "navigation_path": null,
+          "ui_element": "Target Operation Sequence field",
+          "test_data_value": "20",
+          "expected_result": "Target Operation Sequence '20' displays"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message 'Transaction submitted successfully.' displays"
+        }
+      ],
+      "expected_final_outcome": "Work Order 'WO-123460' quantity 10 is moved from operation 40 to operation 20 for rework. Material issue history for the reworked quantity remains unchanged, preventing duplicate material demand.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Work Order 'WO-123460' must be in 'In Process' status at operation 40, having already completed operation 20 with backflushed materials.",
+      "automation_feasibility": "High",
+      "automation_notes": "All UI elements are standard and identifiable.",
+      "oracle_notes": "Ensure the Work Definition allows for rework between these operations and that backflush settings are correct.",
+      "created_date": "2026-07-24",
+      "l2_process": "Work Order Rework Transaction",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-10 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request"
+      ]
+    },
+    {
+      "s_no": 22,
+      "tc_id": "MAN-022",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-10",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies that the system prevents a rework transaction when the 'Target Operation Sequence' is left blank, displaying the mandatory field error.",
+      "tc_name": "Prevent Rework Transaction When Target Operation Sequence Field Is Left Blank",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Production Supervisor role",
+        "Work Order 'WO-123460' in 'In Process' status at a later operation."
+      ],
+      "test_data": {
+        "Work Order": "WO-123460",
+        "Operation Sequence": "40",
+        "Quantity": "5",
+        "Transaction Type": "Return",
+        "Target Operation Sequence": ""
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Supervisor at https://[instance].oraclecloud.com",
+          "navigation_path": null,
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing work area loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution' in Manufacturing work area",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": null,
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Report Production'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Report Production",
+          "test_data_value": null,
+          "expected_result": "Report Production page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Work Order' field",
+          "navigation_path": null,
+          "ui_element": "Work Order field",
+          "test_data_value": "WO-123460",
+          "expected_result": "Work Order 'WO-123460' displays"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Operation Sequence' field",
+          "navigation_path": null,
+          "ui_element": "Operation Sequence field",
+          "test_data_value": "40",
+          "expected_result": "Operation Sequence '40' displays"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Quantity' field",
+          "navigation_path": null,
+          "ui_element": "Quantity field",
+          "test_data_value": "5",
+          "expected_result": "Quantity '5' displays"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Transaction Type' dropdown",
+          "navigation_path": null,
+          "ui_element": "Transaction Type dropdown",
+          "test_data_value": "Return",
+          "expected_result": "Transaction Type 'Return' displays"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Target Operation Sequence' field",
+          "navigation_path": null,
+          "ui_element": "Target Operation Sequence field",
+          "test_data_value": "",
+          "expected_result": "Target Operation Sequence field is empty"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message 'You must enter a value for Target Operation Sequence.' displays"
+        }
+      ],
+      "expected_final_outcome": "Rework transaction is not processed due to missing mandatory field. Work Order status remains unchanged.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You must enter a value for Target Operation Sequence.",
+      "test_data_setup": "Work Order 'WO-123460' must be in 'In Process' status at operation 40.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard field validation, easily automatable.",
+      "oracle_notes": "Standard Oracle mandatory field validation.",
+      "created_date": "2026-07-24",
+      "l2_process": "Work Order Rework Transaction",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-10 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      ]
+    },
+    {
+      "s_no": 23,
+      "tc_id": "MAN-023",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-10",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies that the system prevents a rework transaction if the 'Target Operation Sequence' is not an earlier operation, violating the business rule.",
+      "tc_name": "Block Rework Transaction When Target Operation Sequence Is Equal to Current Operation",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Production Supervisor role",
+        "Work Order 'WO-123460' in 'In Process' status, currently at operation '40'."
+      ],
+      "test_data": {
+        "Work Order": "WO-123460",
+        "Operation Sequence": "40",
+        "Quantity": "5",
+        "Transaction Type": "Return",
+        "Target Operation Sequence": "40"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Supervisor at https://[instance].oraclecloud.com",
+          "navigation_path": null,
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing work area loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution' in Manufacturing work area",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": null,
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Report Production'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Report Production",
+          "test_data_value": null,
+          "expected_result": "Report Production page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Work Order' field",
+          "navigation_path": null,
+          "ui_element": "Work Order field",
+          "test_data_value": "WO-123460",
+          "expected_result": "Work Order 'WO-123460' displays"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Operation Sequence' field",
+          "navigation_path": null,
+          "ui_element": "Operation Sequence field",
+          "test_data_value": "40",
+          "expected_result": "Operation Sequence '40' displays"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Quantity' field",
+          "navigation_path": null,
+          "ui_element": "Quantity field",
+          "test_data_value": "5",
+          "expected_result": "Quantity '5' displays"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Transaction Type' dropdown",
+          "navigation_path": null,
+          "ui_element": "Transaction Type dropdown",
+          "test_data_value": "Return",
+          "expected_result": "Transaction Type 'Return' displays"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Target Operation Sequence' field",
+          "navigation_path": null,
+          "ui_element": "Target Operation Sequence field",
+          "test_data_value": "40",
+          "expected_result": "Target Operation Sequence '40' displays"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message 'The target operation sequence must be an earlier operation than the current operation.' displays"
+        }
+      ],
+      "expected_final_outcome": "Rework transaction is not processed due to target operation not being an earlier operation. Work Order status remains unchanged.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The target operation sequence must be an earlier operation than the current operation.",
+      "test_data_setup": "Work Order 'WO-123460' must be in 'In Process' status at operation 40.",
+      "automation_feasibility": "High",
+      "automation_notes": "Validation for operation sequence comparison is standard and can be automated.",
+      "oracle_notes": "This validates the 'Target Operation Sequence: must be an earlier operation sequence in the routing' rule.",
+      "created_date": "2026-07-24",
+      "l2_process": "Work Order Rework Transaction",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-10 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      ]
+    },
+    {
+      "s_no": 24,
+      "tc_id": "MAN-024",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-10",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies that the system prevents a rework transaction with a zero quantity, displaying the expected validation error.",
+      "tc_name": "Reject Rework Transaction When Quantity Field Contains Zero Value",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "Production Supervisor role",
+        "Work Order 'WO-123460' in 'In Process' status, currently at operation '40', with previous operation '20'."
+      ],
+      "test_data": {
+        "Work Order": "WO-123460",
+        "Operation Sequence": "40",
+        "Quantity": "0",
+        "Transaction Type": "Return",
+        "Target Operation Sequence": "20"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Supervisor at https://[instance].oraclecloud.com",
+          "navigation_path": null,
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing work area loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution' in Manufacturing work area",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Tasks panel' icon",
+          "navigation_path": null,
+          "ui_element": "Tasks panel icon",
+          "test_data_value": null,
+          "expected_result": "Tasks panel expands"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Report Production'",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Report Production",
+          "test_data_value": null,
+          "expected_result": "Report Production page loads"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Work Order' field",
+          "navigation_path": null,
+          "ui_element": "Work Order field",
+          "test_data_value": "WO-123460",
+          "expected_result": "Work Order 'WO-123460' displays"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Operation Sequence' field",
+          "navigation_path": null,
+          "ui_element": "Operation Sequence field",
+          "test_data_value": "40",
+          "expected_result": "Operation Sequence '40' displays"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Quantity' field",
+          "navigation_path": null,
+          "ui_element": "Quantity field",
+          "test_data_value": "0",
+          "expected_result": "Quantity '0' displays"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Transaction Type' dropdown",
+          "navigation_path": null,
+          "ui_element": "Transaction Type dropdown",
+          "test_data_value": "Return",
+          "expected_result": "Transaction Type 'Return' displays"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Target Operation Sequence' field",
+          "navigation_path": null,
+          "ui_element": "Target Operation Sequence field",
+          "test_data_value": "20",
+          "expected_result": "Target Operation Sequence '20' displays"
+        },
+        {
+          "step_no": 12,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message 'The quantity must be greater than zero.' displays"
+        }
+      ],
+      "expected_final_outcome": "Rework transaction is not processed due to zero quantity. Work Order status remains unchanged.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The quantity must be greater than zero.",
+      "test_data_setup": "Work Order 'WO-123460' must be in 'In Process' status at operation 40, having already completed operation 20.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard quantity validation is easily automatable.",
+      "oracle_notes": "This validates the 'Quantity: positive number' rule.",
+      "created_date": "2026-07-24",
+      "l2_process": "Work Order Rework Transaction",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-10 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      ]
+    },
+    {
+      "s_no": 25,
+      "tc_id": "MAN-025",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-09",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies that the shop-floor exception dashboard correctly displays Work Orders with negative variance (over-consumption) exceeding a configured threshold.",
+      "tc_name": "Verify OTBI Shop-Floor Exception Dashboard Shows Work Order with Over-Consumption Variance",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Production Supervisor",
+        "Work Order 'WO-123458' for item 'MER-SUS-001' in 'Released' status with over-consumption recorded for a component exceeding a configured variance threshold.",
+        "OTBI Shop-Floor Exception Dashboard configured with a negative variance threshold."
+      ],
+      "test_data": {
+        "Manufacturing Plant": "Meridian Industrial Products Plant 1",
+        "Work Order Number": "WO-123458",
+        "Item": "MER-SUS-001",
+        "Component": "FASTENER-001",
+        "BOM Standard Usage": "10",
+        "Actual Consumption": "12",
+        "Negative Variance Threshold": "15%"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Supervisor at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing and Supply Chain' in Navigator",
+          "navigation_path": null,
+          "ui_element": "Manufacturing and Supply Chain",
+          "test_data_value": null,
+          "expected_result": "Manufacturing and Supply Chain menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Manufacturing' \u2192 'Work Execution'",
+          "navigation_path": "Navigator > Manufacturing and Supply Chain > Manufacturing > Work Execution",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Manage Work Orders page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'View Dashboards' in Tasks panel",
+          "navigation_path": null,
+          "ui_element": "View Dashboards",
+          "test_data_value": null,
+          "expected_result": "Oracle Transactional Business Intelligence (OTBI) Dashboards page opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Shop-Floor Exception Dashboard'",
+          "navigation_path": null,
+          "ui_element": "Shop-Floor Exception Dashboard",
+          "test_data_value": null,
+          "expected_result": "Shop-Floor Exception Dashboard loads displaying various reports"
+        },
+        {
+          "step_no": 7,
+          "action": "Locate 'Work Orders with Negative Variance' report",
+          "navigation_path": null,
+          "ui_element": "'Work Orders with Negative Variance' report section",
+          "test_data_value": null,
+          "expected_result": "Report displays Work Order 'WO-123458' with 'MER-SUS-001' showing a negative variance for 'FASTENER-001'."
+        },
+        {
+          "step_no": 8,
+          "action": "Verify 'WO-123458' is listed with calculated variance",
+          "navigation_path": null,
+          "ui_element": "Row for Work Order 'WO-123458'",
+          "test_data_value": null,
+          "expected_result": "Work Order 'WO-123458' is visible in the report, indicating over-consumption exceeding the threshold."
+        }
+      ],
+      "expected_final_outcome": "OTBI Shop-Floor Exception Dashboard accurately displays Work Order 'WO-123458' due to negative consumption variance exceeding the configured threshold.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Pre-existing Work Order 'WO-123458' for 'MER-SUS-001' with simulated over-consumption data (e.g., actual consumption for FASTENER-001 is 12, BOM standard is 10). OTBI dashboard and variance threshold are configured.",
+      "automation_feasibility": "High",
+      "automation_notes": "Requires robust OTBI report navigation and data validation capabilities. Dashboard content might be dynamic.",
+      "oracle_notes": "OTBI reports are near real-time, typically refreshing every 30 minutes, which may affect immediate verification of new data.",
+      "created_date": "2026-07-24",
+      "l2_process": "Manufacturing",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-09 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "s_no": 26,
+      "tc_id": "MAN-026",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-09",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Manufacturing Inventory Organization",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies that the shop-floor exception dashboard does not display Work Orders with negative variance below the configured threshold.",
+      "tc_name": "Prevent OTBI Shop-Floor Exception Dashboard Showing Work Order Below Variance Threshold",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Production Supervisor",
+        "Work Order 'WO-123457' for item 'MER-SUS-001' in 'Released' status with over-consumption recorded for a component, but BELOW the configured variance threshold.",
+        "OTBI Shop-Floor Exception Dashboard configured with a negative variance threshold."
+      ],
+      "test_data": {
+        "Manufacturing Plant": "Meridian Industrial Products Plant 1",
+        "Work Order Number": "WO-123457",
+        "Item": "MER-SUS-001",
+        "Component": "COMP-A001",
+        "BOM Standard Usage": "5",
+        "Actual Consumption": "5.2",
+        "Negative Variance Threshold": "10%"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Supervisor at https://[instance].oraclecloud.com",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing and Supply Chain' in Navigator",
+          "navigation_path": null,
+          "ui_element": "Manufacturing and Supply Chain",
+          "test_data_value": null,
+          "expected_result": "Manufacturing and Supply Chain menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Manufacturing' \u2192 'Work Execution'",
+          "navigation_path": "Navigator > Manufacturing and Supply Chain > Manufacturing > Work Execution",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Manage Work Orders page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'View Dashboards' in Tasks panel",
+          "navigation_path": null,
+          "ui_element": "View Dashboards",
+          "test_data_value": null,
+          "expected_result": "Oracle Transactional Business Intelligence (OTBI) Dashboards page opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Shop-Floor Exception Dashboard'",
+          "navigation_path": null,
+          "ui_element": "Shop-Floor Exception Dashboard",
+          "test_data_value": null,
+          "expected_result": "Shop-Floor Exception Dashboard loads displaying various reports"
+        },
+        {
+          "step_no": 7,
+          "action": "Locate 'Work Orders with Negative Variance' report",
+          "navigation_path": null,
+          "ui_element": "'Work Orders with Negative Variance' report section",
+          "test_data_value": null,
+          "expected_result": "Report displays Work Orders matching criteria; Work Order 'WO-123457' is NOT visible."
+        },
+        {
+          "step_no": 8,
+          "action": "Verify 'WO-123457' is NOT listed",
+          "navigation_path": null,
+          "ui_element": "Report results grid",
+          "test_data_value": null,
+          "expected_result": "Work Order 'WO-123457' is absent from the report, confirming it is not flagged for variance exceptions."
+        }
+      ],
+      "expected_final_outcome": "OTBI Shop-Floor Exception Dashboard correctly excludes Work Order 'WO-123457' as its negative consumption variance is below the configured threshold.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Pre-existing Work Order 'WO-123457' for 'MER-SUS-001' with simulated minor over-consumption (e.g., actual consumption for COMP-A001 is 5.2, BOM standard is 5). OTBI dashboard and variance threshold are configured (e.g., 10%).",
+      "automation_feasibility": "High",
+      "automation_notes": "Automation can verify absence of specific data in OTBI reports. Requires handling of dashboard loading times.",
+      "oracle_notes": "OTBI reports' data latency may require a short wait after data entry to ensure reporting consistency for negative testing.",
+      "created_date": "2026-07-24",
+      "l2_process": "Manufacturing",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-09 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Work Relationships"
+      ]
+    }
+  ],
+  "review_status": "pending",
+  "duplicates_skipped": 0
+}

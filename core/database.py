@@ -321,11 +321,16 @@ async def init_db() -> None:
         except Exception:
             pass
 
-        # Ensure first registered user is super_admin
-        await conn.execute("""
-            UPDATE users SET role = 'super_admin' WHERE id = (SELECT MIN(id) FROM users) AND role = 'user'
-        """)
-        await conn.commit()
+        # REMOVED (2026-07-27): "first registered user becomes super_admin" auto-
+        # promotion. This silently handed super_admin to whoever ended up with the
+        # lowest user id — on a fresh DB that's the first self-registration, and
+        # even after seeding real accounts it stayed a standing landmine (delete
+        # the seeded super_admin, or run any migration that inserts a row before
+        # them, and the next lowest-id 'user' row gets silently promoted on next
+        # boot). Roles are now assigned explicitly and only by
+        # scripts/seed_users.py — self-registration always gets the 'user' role
+        # (see create_user's default) and /auth/register is closed for this
+        # internal deployment (app.py::auth_register).
 
         await asyncio.to_thread(init_kb_index)
     logger.info("Database initialised at %s", DB_PATH)
@@ -348,6 +353,36 @@ async def create_user(email: str, username: str, hashed_pw: str,
         user_id = cur.lastrowid
     return {"id": user_id, "email": email, "username": username,
             "client_name": client_name, "allowed_features": allowed_features}
+
+
+async def create_user_with_role(email: str, username: str, hashed_pw: str, role: str) -> dict:
+    """Internal-only account provisioning — deliberately a separate function
+    from create_user() rather than an optional `role` param there, so the
+    public /auth/register path (which calls create_user()) has no code path
+    that can ever set a role, even in theory. Used only by
+    scripts/seed_users.py. Upserts on email: re-running the seed script is
+    always safe and idempotent."""
+    now = time.time()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        existing = await conn.execute("SELECT id FROM users WHERE email=?", (email.lower().strip(),))
+        row = await existing.fetchone()
+        if row:
+            await conn.execute(
+                "UPDATE users SET username=?, hashed_pw=?, role=? WHERE id=?",
+                (username.strip(), hashed_pw, role, row["id"]),
+            )
+            await conn.commit()
+            user_id = row["id"]
+        else:
+            cur = await conn.execute(
+                "INSERT INTO users (email, username, hashed_pw, role, created_at, client_name, allowed_features) "
+                "VALUES (?,?,?,?,?,?,?)",
+                (email.lower().strip(), username.strip(), hashed_pw, role, now, "", ""),
+            )
+            await conn.commit()
+            user_id = cur.lastrowid
+    return {"id": user_id, "email": email.lower().strip(), "username": username, "role": role}
 
 
 async def get_user_by_email(email: str) -> Optional[dict]:

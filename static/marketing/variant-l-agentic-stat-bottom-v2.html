@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow">
+  <title>Agentic AI for Oracle Fusion | InfoBeans</title>
+  <meta name="description" content="Autonomous AI agents built for Oracle Fusion implementation teams. Agentic AI that generates test cases, analyses releases, reviews configurations, and drafts implementation guidance on its own. Built by InfoBeans." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red:          #ea1b3d;
+      --red-dark:     #c4162f;
+      --pure-white:   #ffffff;
+      --red-bg:       #fff0f3;
+      --red-soft:     #ffd0d8;
+      --text:         #373742;
+      --text-2:       #676775;
+      --border:       #e5e7eb;
+      --border-soft:  #f0f0f5;
+      --white:        #fff9ed;
+      --gray-bg:      #ffefd1;
+      --green:        #15803d;
+      --green-soft:   #dcfce7;
+      --amber:        #b45309;
+      --amber-soft:   #fef3c7;
+      --purple:       #7c1fa8;
+      --purple-soft:  #f0e8fa;
+      --charcoal:     #2f2f39;
+      --radius:       2px;
+      --radius-md:    6px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ══════════════════════ NAV ══════════════════════ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #2f2f39;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .nav-logo-text {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,.5);
+      letter-spacing: .04em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(255,255,255,.75);
+      letter-spacing: .01em;
+      transition: color .15s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 22px;
+      font-family: 'Lexend', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: .02em;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: opacity .15s;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .btn:hover { opacity: .85; }
+    .btn-outline {
+      background: transparent;
+      color: rgba(255,255,255,.7);
+      border-color: rgba(255,255,255,.2);
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,.6); color: #fff; opacity: 1; }
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    /* ══════════════════════ HERO ══════════════════════ */
+    .hero-section { position: relative; overflow: hidden; }
+    .hero-section::before,
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-section::before {
+      width: 480px; height: 480px;
+      top: -220px; right: -120px;
+      background: radial-gradient(circle, rgba(234,27,61,.16) 0%, rgba(234,27,61,0) 70%);
+    }
+    .hero-section::after {
+      width: 380px; height: 380px;
+      bottom: -180px; left: -100px;
+      background: radial-gradient(circle, rgba(55,55,66,.10) 0%, rgba(55,55,66,0) 70%);
+    }
+    .hero {
+      position: relative;
+      z-index: 1;
+      padding: 76px 40px 40px;
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+      text-align: center;
+    }
+    .hero-actions { justify-content: center; margin-top: 4px; }
+    .hero-actions .btn-red { padding: 13px 32px; font-size: 14.5px; font-weight: 500; box-shadow: 0 10px 24px rgba(234,27,61,.25); }
+
+    .scroll-cue {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 36px;
+      color: var(--text-2);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .scroll-cue svg { width: 16px; height: 16px; animation: scrollBounce 1.8s ease-in-out infinite; color: var(--red); }
+    @keyframes scrollBounce { 0%,100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(6px); opacity: 1; } }
+    .hero-trust { justify-content: center; }
+    .hero-title {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -.02em;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .hero-title strong { font-weight: 600; color: var(--red); }
+    .hero-title-fit {
+      max-width: none;
+      width: 100%;
+      font-size: clamp(22px, 3vw, 40px);
+      white-space: nowrap;
+    }
+    @media (max-width: 900px) {
+      .hero-title-fit { white-space: normal; }
+    }
+    .hero-title-full {
+      max-width: none;
+      width: 100%;
+      font-size: clamp(15px, 1.9vw, 27px);
+      white-space: nowrap;
+    }
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--text-2);
+      line-height: 1.7;
+      max-width: 640px;
+      margin: 0 auto 32px;
+    }
+    .hero-tagline {
+      font-size: clamp(18px, 2.2vw, 25px);
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: -.005em;
+      margin: -8px 0 4px;
+    }
+
+    /* ══════════════════════ HERO GAPS + AI TURN ══════════════════════ */
+    .hero-gaps {
+      position: relative;
+      z-index: 1;
+      max-width: 1000px;
+      margin: 8px auto 0;
+      padding: 0 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .hero-gap-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--pure-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      text-align: left;
+    }
+    .hero-gap-pill svg { width: 16px; height: 16px; color: var(--red); flex-shrink: 0; margin-top: 2px; }
+    .hero-gap-pill span { font-size: 13px; font-weight: 400; color: var(--text); line-height: 1.5; }
+    .hero-turn {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 40px auto 0;
+      padding: 0 40px;
+      text-align: center;
+      font-size: clamp(26px, 3.4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -.01em;
+      color: var(--text);
+      line-height: 1.28;
+    }
+    .hero-turn strong { font-weight: 600; color: var(--red); }
+    @media (max-width: 900px) {
+      .hero-title-full { white-space: normal; }
+      .hero-gaps { grid-template-columns: 1fr; padding: 0 20px; }
+      .hero-turn { padding: 0 20px; }
+    }
+
+    /* ══════════════════════ HERO PREVIEW GRID ══════════════════════ */
+    .preview-head {
+      position: relative;
+      z-index: 1;
+      margin: 0 auto;
+      padding: 4px 40px 20px;
+      text-align: center;
+    }
+    .preview-intro {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text);
+      margin: 10px 0 0;
+    }
+    .hero-preview {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      scroll-margin-top: 84px;
+    }
+    .hero-preview-card {
+      background: var(--pure-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 38px 32px 32px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: border-color .15s, transform .15s, box-shadow .15s;
+    }
+    .hero-preview-card:hover {
+      border-color: var(--red-soft);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0,0,0,.06);
+    }
+    .hero-preview-num { font-size: clamp(52px, 5.6vw, 72px); font-weight: 800; color: var(--red); line-height: 1; letter-spacing: -.03em; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; white-space: nowrap; }
+    .hero-preview-num-prefix { font-size: 0.34em; font-weight: 700; vertical-align: 10%; margin-right: 2px; }
+    .hero-preview-num-label { font-size: 12.5px; font-weight: 500; color: var(--text-2); text-align: center; margin-top: 4px; min-height: 40px; }
+    .hero-preview-title { font-size: 24px; font-weight: 700; color: var(--text); margin-bottom: 12px; letter-spacing: -.01em; min-height: 64px; }
+    .hero-preview-desc { font-size: 15px; font-weight: 300; color: var(--text-2); line-height: 1.7; margin-bottom: 4px; flex: 1; }
+    .hero-preview-link { display: inline-flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 500; color: var(--red); margin-top: 14px; align-self: center; }
+    .hero-preview-link svg { width: 13px; height: 13px; transition: transform .15s; }
+    .hero-preview-card:hover .hero-preview-link svg { transform: translateX(3px); }
+    @media (max-width: 900px) {
+      .hero-preview { grid-template-columns: 1fr; padding: 0 20px 48px; }
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-actions .btn { padding: 11px 28px; font-size: 14px; }
+    .hero-actions .btn-outline { color: var(--text); border-color: var(--border); background: var(--white); }
+    .hero-actions .btn-outline:hover { border-color: var(--red); color: var(--red); opacity: 1; }
+    .hero-trust {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-trust-label { font-size: 11px; color: var(--text-2); font-weight: 500; letter-spacing: .05em; text-transform: uppercase; }
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--gray-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 4px 10px;
+      font-size: 11.5px;
+      color: var(--text-2);
+      font-weight: 400;
+    }
+    .trust-pill svg { color: var(--green); }
+
+    /* Hero visual — product screenshot mock */
+    .hero-visual {
+      position: relative;
+    }
+    .hero-screen {
+      background: var(--pure-white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+    .screen-bar {
+      background: var(--charcoal);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .screen-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .screen-dot.r { background: #ff5f57; }
+    .screen-dot.y { background: #febc2e; }
+    .screen-dot.g { background: #28c840; }
+    .screen-url {
+      flex: 1;
+      background: rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 4px 12px;
+      font-size: 11px;
+      color: rgba(255,255,255,.5);
+      margin: 0 10px;
+      font-family: monospace;
+    }
+    .screen-body {
+      display: flex;
+      height: 360px;
+    }
+    .screen-sidebar {
+      width: 180px;
+      background: var(--charcoal);
+      border-right: 1px solid rgba(255,255,255,.05);
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .screen-logo-area {
+      padding: 4px 8px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      margin-bottom: 8px;
+    }
+    .screen-logo-bar {
+      height: 8px;
+      width: 100px;
+      background: var(--red);
+      border-radius: 1px;
+      margin-bottom: 5px;
+    }
+    .screen-logo-sub {
+      height: 5px;
+      width: 60px;
+      background: rgba(255,255,255,.15);
+      border-radius: 1px;
+    }
+    .screen-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 8px;
+      border-radius: var(--radius);
+      font-size: 11px;
+    }
+    .screen-nav-item.active {
+      background: var(--red);
+      color: #fff;
+    }
+    .screen-nav-item:not(.active) { color: rgba(255,255,255,.4); }
+    .screen-nav-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    .screen-main {
+      flex: 1;
+      padding: 20px;
+      background: var(--gray-bg);
+      overflow: hidden;
+    }
+    .screen-title-row {
+      margin-bottom: 14px;
+    }
+    .screen-eyebrow { font-size: 9px; color: var(--red); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 3px; }
+    .screen-page-title { font-size: 16px; font-weight: 600; color: var(--text); }
+    .screen-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .screen-card-label { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--text-2); margin-bottom: 8px; }
+    .screen-provider-row { display: flex; gap: 5px; }
+    .screen-provider-chip {
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 9px;
+      color: var(--text-2);
+    }
+    .screen-provider-chip.active { background: var(--red); color: #fff; border-color: var(--red); }
+    .screen-drop {
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      text-align: center;
+      color: var(--text-2);
+      font-size: 10px;
+      margin-top: 6px;
+    }
+    .screen-drop-icon { font-size: 18px; margin-bottom: 4px; }
+    .screen-results { display: flex; flex-direction: column; gap: 6px; }
+    .screen-result-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 10px;
+      font-size: 9px;
+      color: var(--text-2);
+    }
+    .screen-badge {
+      padding: 2px 6px;
+      border-radius: var(--radius);
+      font-size: 8px;
+      font-weight: 600;
+    }
+    .badge-green  { background: var(--green-soft);  color: var(--green); }
+    .badge-amber  { background: var(--amber-soft);  color: var(--amber); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-red    { background: var(--red-bg);      color: var(--red); }
+    .screen-bar-row { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .screen-bar-fill { height: 100%; background: var(--red); border-radius: 2px; }
+
+    /* Floating badges on hero */
+    .hero-float {
+      position: absolute;
+      background: var(--pure-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 24px rgba(0,0,0,.1);
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .hero-float.f1 { top: -18px; right: 20px; }
+    .hero-float.f2 { bottom: 20px; left: -20px; }
+    .hero-float .fi-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+    .hero-float .fi-num { font-size: 18px; font-weight: 600; color: var(--red); }
+
+    /* ══════════════════════ LOGOS STRIP ══════════════════════ */
+    .logos-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--gray-bg);
+      padding: 20px 40px;
+      text-align: center;
+    }
+    .logos-strip-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-2);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: 16px;
+    }
+    .logos-row {
+      display: grid;
+      grid-template-columns: repeat(4, auto);
+      align-items: center;
+      justify-content: center;
+      gap: 16px 40px;
+    }
+    .logo-item {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2);
+      opacity: .7;
+      letter-spacing: .05em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ══════════════════════ SECTION SHARED ══════════════════════ */
+    section { padding: 88px 40px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(26px, 3vw, 40px);
+      font-weight: 400;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .section-title strong { font-weight: 600; }
+    .section-sub {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--text-2);
+      max-width: 720px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    /* ══════════════════════ OFFERING ZONES — WORKFLOW COMPONENTS ══════════════════════ */
+    .offer-zone { scroll-margin-top: 84px; }
+    .offer-zone.alt { background: var(--gray-bg); }
+    .zone-head { max-width: 680px; margin-bottom: 40px; }
+    .zone-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -.02em; line-height: 1.18; margin: 10px 0 14px; }
+    .zone-head h2 strong { color: var(--red); }
+    .zone-head p { font-size: 14.5px; font-weight: 300; color: var(--text-2); line-height: 1.7; }
+
+    /* ---- Vertical Rail (Implementation Testing) ---- */
+    .rail-layout { display: grid; grid-template-columns: 400px 1fr; gap: 44px; align-items: start; }
+    .rail-left { position: sticky; top: 96px; }
+    .rail-left .section-eyebrow { margin-bottom: 8px; }
+    .rail-left h2 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; letter-spacing: -.02em; line-height: 1.18; margin: 0 0 12px; }
+    .rail-left h2 strong { color: var(--red); }
+    .rail-left > p { font-size: 14px; font-weight: 300; color: var(--text-2); line-height: 1.65; margin-bottom: 22px; }
+    .rail-stat { background: var(--charcoal); border-radius: var(--radius-md); padding: 18px 22px; margin-bottom: 18px; display: flex; align-items: baseline; gap: 16px; }
+    .rail-stat .num { font-size: 34px; font-weight: 700; color: #fff; line-height: 1; letter-spacing: -.02em; flex-shrink: 0; }
+    .rail-stat .label { font-size: 12.5px; font-weight: 300; color: rgba(255,255,255,.8); line-height: 1.45; }
+    .rail-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .rail-tag { font-size: 11.5px; font-weight: 500; padding: 5px 11px; border-radius: 20px; border: 1px solid var(--border); color: var(--text-2); background: var(--pure-white); }
+    .rail-extras { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
+    .rail-extra-row { display: flex; gap: 10px; align-items: flex-start; }
+    .rail-extra-row .dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; background: var(--red); }
+    .rail-extra-row span:last-child { font-size: 13px; font-weight: 300; color: var(--text-2); line-height: 1.6; }
+    .rail-extra-row strong { font-weight: 500; color: var(--text); }
+    .rail { position: relative; padding-left: 26px; }
+    .rail::before { content: ''; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; background: #c7c7d1; }
+    .rail-step { position: relative; padding-bottom: 16px; }
+    .rail-step:last-child { padding-bottom: 0; }
+    .rail-card { position: relative; background: var(--pure-white); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 18px; }
+    .rail-card::before { content: ''; position: absolute; left: -26px; top: 50%; transform: translateY(-50%); width: 10px; height: 10px; border-radius: 50%; background: var(--pure-white); border: 2px solid #a6a6b3; z-index: 1; }
+    .rail-step.trigger .rail-card::before { background: var(--charcoal); border-color: var(--charcoal); }
+    .rail-step.result .rail-card::before { background: var(--red); border-color: var(--red); width: 12px; height: 12px; left: -27px; }
+    .rail-step.trigger .rail-card { background: var(--charcoal); border-color: var(--charcoal); }
+    .rail-step.trigger .rail-card .k { color: rgba(255,255,255,.55); }
+    .rail-step.trigger .rail-card .d { color: #fff; }
+    .rail-step.result .rail-card { background: var(--red-bg); border-color: var(--red-soft); }
+    .rail-card .k { font-size: 10px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--text-2); display: block; margin-bottom: 4px; }
+    .rail-card .d { font-size: 13.5px; font-weight: 400; color: var(--text); }
+    .rail-step.result .rail-card .k { color: var(--red); }
+    .rail-step.result .rail-card .d { font-weight: 500; }
+
+
+    /* ---- Quarterly Cycle orbit (Quarterly Release Testing) ---- */
+    .cycle-wrap { display: grid; grid-template-columns: 1fr 460px; gap: 40px; align-items: center; }
+    .orbit { position: relative; width: 460px; height: 460px; margin: 0 auto; }
+    .orbit-ring { position: absolute; inset: 60px; border: 2.5px dashed var(--red-soft); border-radius: 50%; }
+    .orbit-hub { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 128px; height: 128px; border-radius: 50%; background: var(--charcoal); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px; z-index: 2; }
+    .orbit-hub svg { width: 22px; height: 22px; margin-bottom: 6px; }
+    .orbit-hub .t { font-size: 11px; font-weight: 600; color: #fff; letter-spacing: .02em; line-height: 1.3; }
+    .orbit-node { position: absolute; width: 168px; background: var(--pure-white); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; z-index: 2; }
+    .orbit-node .k { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--red); display: block; margin-bottom: 4px; }
+    .orbit-node .d { font-size: 12.5px; color: var(--text); line-height: 1.4; }
+    .orbit-node.n1 { top: -4px; left: 50%; transform: translateX(-50%); }
+    .orbit-node.n2 { top: 50%; right: -18px; transform: translateY(-50%); }
+    .orbit-node.n3 { bottom: -4px; left: 50%; transform: translateX(-50%); }
+    .orbit-node.n4 { top: 50%; left: -18px; transform: translateY(-50%); }
+    .cycle-side .rail-stat { margin-bottom: 0; }
+
+    /* ---- Before / After Lanes (FDD Generation) ---- */
+    .lane { display: flex; align-items: center; gap: 0; border-radius: var(--radius-md); padding: 18px 24px; margin-bottom: 12px; }
+    .lane-old { background: var(--pure-white); border: 1px dashed var(--border); }
+    .lane-new { background: var(--charcoal); }
+    .lane-tag { flex: 0 0 140px; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; }
+    .lane-old .lane-tag { color: var(--text-2); }
+    .lane-new .lane-tag { color: var(--red-soft); }
+    .lane-steps { display: flex; align-items: center; gap: 8px; flex: 1; flex-wrap: wrap; }
+    .lane-step { font-size: 12px; padding: 6px 12px; border-radius: 20px; white-space: nowrap; }
+    .lane-old .lane-step { color: var(--text-2); background: var(--gray-bg); text-decoration: line-through; text-decoration-color: rgba(103,103,117,.4); }
+    .lane-new .lane-step { color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); }
+    .lane-sep { color: var(--border); font-size: 11px; }
+    .lane-new .lane-sep { color: rgba(255,255,255,.25); }
+    .lane-time { flex: 0 0 auto; font-size: 12.5px; font-weight: 600; padding-left: 14px; margin-left: auto; }
+    .lane-old .lane-time { color: var(--text-2); }
+    .lane-new .lane-time { color: #fff; }
+    .converge { display: flex; justify-content: center; margin: 6px 0 16px; color: var(--border); }
+    .converge svg { width: 16px; height: 16px; }
+    .result-banner { display: flex; align-items: center; justify-content: center; gap: 16px; background: var(--charcoal); border-radius: var(--radius-md); padding: 20px 28px; }
+    .result-banner .num { font-size: 38px; font-weight: 700; color: #fff; line-height: 1; }
+    .result-banner .label { font-size: 13.5px; color: rgba(255,255,255,.8); font-weight: 400; }
+
+    @media (max-width: 900px) {
+      .rail-layout { grid-template-columns: 1fr; }
+      .rail-left { position: static; }
+      .cycle-wrap { grid-template-columns: 1fr; }
+      .orbit { width: 100%; max-width: 420px; height: 420px; }
+      .orbit-node { width: 140px; font-size: 11px; }
+      .lane { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .lane-time { margin-left: 0; padding-left: 0; }
+    }
+
+    /* ══════════════════════ COPILOT HIGHLIGHT ══════════════════════ */
+    .copilot-section { background: var(--charcoal); color: #fff; }
+    .copilot-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .copilot-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--red-soft);
+      margin-bottom: 14px;
+    }
+    .copilot-title {
+      font-size: clamp(24px, 2.8vw, 38px);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      margin-bottom: 18px;
+    }
+    .copilot-title strong { font-weight: 600; color: var(--red-soft); }
+    .copilot-desc {
+      font-size: 14.5px;
+      font-weight: 300;
+      color: rgba(255,255,255,.65);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+    .copilot-bullets { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .copilot-bullet {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13.5px;
+      font-weight: 300;
+      color: rgba(255,255,255,.8);
+    }
+    .copilot-bullet-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--red);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+    /* Chat mock */
+    .chat-mock {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .chat-mock-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: rgba(255,255,255,.5);
+    }
+    .chat-mock-header-dot {
+      width: 8px; height: 8px; background: var(--red); border-radius: 50%;
+    }
+    .chat-messages {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chat-msg {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .chat-msg.user { flex-direction: row-reverse; }
+    .chat-avatar {
+      width: 26px; height: 26px;
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 600;
+      flex-shrink: 0;
+    }
+    .chat-avatar.ai   { background: var(--red); color: #fff; }
+    .chat-avatar.user { background: rgba(255,255,255,.1); color: rgba(255,255,255,.7); }
+    .chat-bubble {
+      padding: 8px 12px;
+      border-radius: var(--radius);
+      font-size: 12px;
+      line-height: 1.6;
+      max-width: 75%;
+    }
+    .chat-bubble.ai   { background: rgba(255,255,255,.07); color: rgba(255,255,255,.8); }
+    .chat-bubble.user { background: var(--red); color: #fff; }
+    .chat-input-row {
+      padding: 12px 16px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chat-input-mock {
+      flex: 1;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      padding: 7px 12px;
+      font-size: 11px;
+      color: rgba(255,255,255,.3);
+    }
+    .chat-send-btn {
+      background: var(--red);
+      border: none;
+      border-radius: var(--radius);
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; cursor: pointer; flex-shrink: 0;
+    }
+
+    /* ══════════════════════ HOW IT WORKS ══════════════════════ */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      counter-reset: steps;
+    }
+    .step-card {
+      position: relative;
+      padding: 28px 24px;
+      background: var(--pure-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      counter-increment: steps;
+    }
+    .step-card::before {
+      content: "0" counter(steps);
+      position: absolute;
+      top: -1px;
+      right: 20px;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--border);
+      line-height: 1;
+    }
+    .step-icon {
+      width: 40px; height: 40px;
+      background: var(--red-bg);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+      color: var(--red);
+    }
+    .step-title { font-size: 15px; font-weight: 500; margin-bottom: 8px; }
+    .step-desc  { font-size: 13px; color: var(--text-2); line-height: 1.65; font-weight: 300; }
+
+    /* ══════════════════════ PROVIDERS STRIP ══════════════════════ */
+    .providers-section { background: var(--gray-bg); padding: 60px 40px; }
+    .providers-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+    .providers-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--text-2);
+      margin-bottom: 24px;
+    }
+    .providers-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .provider-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pure-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text);
+    }
+    .pchip-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* ══════════════════════ STATS BAND ══════════════════════ */
+    .stats-band {
+      background: var(--red);
+      padding: 56px 40px;
+      color: #fff;
+    }
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.03em;
+      margin-bottom: 8px;
+    }
+    .stat-label { font-size: 13px; font-weight: 300; opacity: .8; }
+
+    /* ══════════════════════ TESTIMONIALS ══════════════════════ */
+    .testimonials-scroll-wrap {
+      position: relative;
+    }
+    .testimonials-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .testimonials-track::-webkit-scrollbar { height: 4px; }
+    .testimonials-track::-webkit-scrollbar-track { background: transparent; }
+    .testimonials-track::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+    .testimonial-card {
+      background: var(--pure-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      min-width: 340px;
+      max-width: 380px;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .testimonial-card:hover {
+      border-color: var(--red-soft);
+      box-shadow: 0 4px 20px rgba(234,27,61,.06);
+    }
+    .testimonial-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 14px;
+      color: var(--red);
+      font-size: 14px;
+    }
+    .testimonial-quote {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.75;
+      margin-bottom: 20px;
+      font-style: italic;
+      position: relative;
+    }
+    .testimonial-quote::before { content: '\201C'; font-size: 48px; color: var(--red-soft); line-height: .4; float: left; margin-right: 8px; font-style: normal; font-weight: 700; }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 16px;
+      margin-top: 4px;
+    }
+    .testimonial-avatar {
+      width: 40px; height: 40px;
+      border-radius: var(--radius);
+      background: var(--red-bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--red);
+      flex-shrink: 0;
+    }
+    .testimonial-name { font-size: 13px; font-weight: 500; color: var(--text); }
+    .testimonial-company {
+      font-size: 11px;
+      color: var(--red);
+      font-weight: 500;
+      letter-spacing: .02em;
+      margin-top: 1px;
+    }
+    .testimonials-nav {
+      display: flex;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .tnav-btn {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--text-2);
+      transition: border-color .15s, color .15s;
+    }
+    .tnav-btn:hover { border-color: var(--red); color: var(--red); }
+
+    /* CTA outline button override — light bg context */
+    .cta-band .btn-outline {
+      color: var(--text);
+      border-color: var(--border);
+      background: var(--white);
+    }
+    .cta-band .btn-outline:hover { border-color: var(--red); color: var(--red); opacity: 1; }
+
+    /* ══════════════════════ CTA BAND ══════════════════════ */
+    .cta-band {
+      background: var(--gray-bg);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 40px;
+      text-align: center;
+    }
+    .cta-title {
+      font-size: clamp(24px, 3vw, 40px);
+      font-weight: 400;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .cta-title strong { font-weight: 600; color: var(--red); }
+    .cta-sub {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--text-2);
+      margin-bottom: 32px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cta-actions .btn { padding: 12px 32px; font-size: 15px; }
+
+    /* ══════════════════════ FOOTER ══════════════════════ */
+    footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,.5);
+      padding: 48px 40px 32px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .footer-brand-desc {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.7;
+      margin-top: 12px;
+      max-width: 280px;
+    }
+    .footer-col-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: rgba(255,255,255,.8);
+      margin-bottom: 14px;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255,255,255,.4);
+      transition: color .12s;
+    }
+    .footer-links a:hover { color: rgba(255,255,255,.8); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+    }
+    .footer-bottom a:hover { color: rgba(255,255,255,.8); }
+
+    /* ══════════════════════ UTILITIES ══════════════════════ */
+    @media (max-width: 900px) {
+      .hero               { grid-template-columns: 1fr; }
+      .hero-visual        { display: none; }
+      .copilot-inner      { grid-template-columns: 1fr; }
+      .footer-top         { grid-template-columns: 1fr 1fr; }
+      .nav-links          { display: none; }
+      section             { padding: 56px 20px; }
+      .nav                { padding: 0 20px; }
+      .logos-strip, .stats-band, .cta-band { padding: 40px 20px; }
+      .logos-row          { grid-template-columns: repeat(2, auto); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════
+     NAV
+════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-logo">
+    <a href="https://infobeans.ai/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
+      <!-- Official InfoBeans SVG logo — exact copy from infobeans.ai/wp-content/themes/infobeans-2023/src/static/assets/images/logo-footer.svg -->
+      <svg width="120" height="38" viewBox="0 0 150 47" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g clip-path="url(#nav_clip0)">
+          <path d="M4.00159 2.83105H0.264783C0.118548 2.83105 0 2.94371 0 3.08268V29.2769C0 29.4159 0.118548 29.5285 0.264783 29.5285H4.00159C4.14782 29.5285 4.26637 29.4159 4.26637 29.2769V3.08268C4.26637 2.94371 4.14782 2.83105 4.00159 2.83105Z" fill="white"/>
+          <path d="M21.7164 12.7089C21.075 12.1407 20.3116 11.7114 19.4788 11.4507C18.6283 11.1835 17.738 11.0483 16.8421 11.0502C15.4807 11.0251 14.1355 11.3352 12.9375 11.9504C12.1497 12.3512 11.4715 12.9216 10.9572 13.6161V11.7449C10.9572 11.6781 10.9293 11.6141 10.8797 11.567C10.83 11.5198 10.7627 11.4933 10.6925 11.4933H7.18686C7.00094 11.4933 6.92581 11.6272 6.92581 11.7449V29.2809C6.92581 29.3986 7.00094 29.5326 7.18686 29.5326H10.6925C10.8784 29.5326 10.9572 29.3986 10.9572 29.2809V20.2542C10.9378 19.3913 11.0637 18.5311 11.3302 17.706C11.5394 17.0623 11.8917 16.4689 12.3632 15.9659C12.7841 15.5251 13.3096 15.1862 13.896 14.9771C14.9945 14.5847 16.1994 14.5523 17.3195 14.8849C17.7852 15.0298 18.2109 15.272 18.5651 15.5937C18.9519 15.9675 19.2495 16.4159 19.4378 16.9086C19.6741 17.5517 19.7865 18.23 19.7697 18.911V29.2809C19.7697 29.3986 19.8485 29.5326 20.0345 29.5326H23.5363C23.7222 29.5326 23.8011 29.3986 23.8011 29.2809V17.9966C23.8241 16.9359 23.6329 15.8808 23.238 14.8885C22.9035 14.0655 22.3842 13.3217 21.7164 12.7089Z" fill="white"/>
+          <path d="M37.2222 13.1798C37.714 12.677 38.2451 12.2102 38.8109 11.7835C38.9825 11.663 38.7475 11.4929 38.6021 11.4929H32.0571V7.71133C32.0535 7.17123 32.0859 6.63145 32.154 6.09524C32.199 5.69298 32.3324 5.30419 32.5456 4.95405C32.7383 4.65023 33.0176 4.40448 33.3512 4.24523C33.805 4.05956 34.297 3.97355 34.7907 3.9936C35.1154 3.99251 35.4396 4.01621 35.7603 4.06448C36.0751 4.11858 36.3836 4.20167 36.6815 4.31257C36.7192 4.32596 36.7596 4.331 36.7997 4.32732C36.8397 4.32363 36.8784 4.31132 36.9127 4.2913C36.9473 4.27193 36.9768 4.24522 36.9988 4.21326C37.0208 4.18129 37.0347 4.14493 37.0395 4.10701L37.4124 1.14771C37.4217 1.08744 37.4069 1.02607 37.371 0.975596C37.3352 0.925124 37.2808 0.889187 37.2185 0.874818C36.7504 0.75313 36.2706 0.675963 35.7864 0.644454C35.3464 0.619645 34.9287 0.605469 34.5446 0.605469C32.1578 0.605469 30.4423 1.21859 29.4503 2.42358C28.4583 3.62856 27.9585 5.42541 27.9585 7.81411V11.4929H24.2814C24.1112 11.4929 24.0166 11.6268 24.0166 11.7445V14.6294C24.0166 14.7471 24.1112 14.881 24.2814 14.881H27.9884V29.2806C27.9884 29.3983 28.083 29.5322 28.2494 29.5322H31.755C31.9252 29.5322 32.0198 29.3983 32.0198 29.2806V14.881H35.6708C35.8461 14.881 35.9356 14.881 36.0438 14.7215C36.3989 14.1825 36.7926 13.6674 37.2222 13.1798Z" fill="white"/>
+          <path d="M75.4934 17.3295C74.9394 16.73 74.273 16.2336 73.528 15.8658C73.0364 15.6263 72.5134 15.4499 71.9729 15.3413C73.012 14.9185 73.9403 14.2832 74.6916 13.4806C75.6452 12.4094 76.1416 11.0374 76.0826 9.63532C76.1066 8.59463 75.8781 7.56266 75.4151 6.61931C74.9877 5.78438 74.3606 5.05613 73.584 4.49287C72.7611 3.91966 71.8327 3.49775 70.8466 3.2489C69.7439 2.96656 68.6061 2.82708 67.4641 2.83425H57.8685C57.722 2.83425 57.6074 2.94691 57.6074 3.08588V29.2801C57.6074 29.4191 57.722 29.5317 57.8685 29.5317H67.3298C68.6355 29.5424 69.9362 29.3778 71.1934 29.0427C72.3276 28.7409 73.3969 28.2514 74.3522 27.5967C75.249 26.9736 75.987 26.167 76.5115 25.2363C77.0523 24.2338 77.3239 23.1198 77.3021 21.9935C77.3175 20.2832 76.6788 18.6258 75.5046 17.3295H75.4934ZM71.1934 11.737C70.9499 12.1873 70.5971 12.576 70.1642 12.8711C69.7019 13.1828 69.1779 13.4022 68.6239 13.5161C67.9907 13.6479 67.3441 13.7132 66.6959 13.711H61.8701V6.44566H67.4828C68.9036 6.44566 69.9478 6.80006 70.593 7.50888C71.2434 8.20691 71.5958 9.11067 71.5813 10.0429C71.599 10.6292 71.4658 11.2107 71.1934 11.737ZM61.8701 17.3224H67.1322C68.8813 17.3224 70.2798 17.6981 71.2941 18.4352C72.3085 19.1724 72.7859 20.2463 72.7859 21.7348C72.8276 22.4827 72.6272 23.2248 72.2116 23.8612C71.8374 24.3816 71.3472 24.8172 70.7758 25.1371C70.2092 25.4549 69.586 25.6711 68.9372 25.775C68.3288 25.877 67.7126 25.9315 67.0949 25.938H61.8701V17.3224Z" fill="white"/>
+          <path d="M95.1427 14.087C94.3663 13.1637 93.386 12.4136 92.2711 11.8897C90.9377 11.2964 89.4764 11.0087 88.0047 11.0498C86.6614 11.0332 85.3283 11.2743 84.0852 11.7586C82.9207 12.2194 81.8655 12.8979 80.9824 13.7539C80.1044 14.621 79.4117 15.6416 78.9424 16.7593C78.44 17.9476 78.1867 19.2177 78.1966 20.4983C78.187 21.7707 78.4169 23.0346 78.8753 24.2302C79.3049 25.3465 79.9655 26.3696 80.8183 27.2391C81.6887 28.1123 82.7436 28.8007 83.9137 29.2592C85.2046 29.749 86.5851 29.99 87.9749 29.968C91.5476 29.968 94.367 28.7276 96.3585 26.2822C96.4107 26.2141 96.3845 26.0688 96.31 25.9313L93.6622 24.0069C93.5609 23.9328 93.4299 23.9528 93.2892 24.0459C92.6831 24.7724 91.9548 25.3987 91.1337 25.8994C90.3204 26.3665 89.3835 26.6026 88.4336 26.5799C87.6723 26.5803 86.9161 26.4605 86.196 26.2255C85.5054 26.0039 84.8615 25.6679 84.2941 25.2331C83.7512 24.8109 83.3035 24.2889 82.9776 23.6986C82.6831 23.1657 82.5163 22.5775 82.489 21.9761H96.9999C97.1356 21.9761 97.261 21.8738 97.261 21.728V20.5479C97.2616 19.3928 97.0947 18.2432 96.765 17.1314C96.4425 16.0242 95.891 14.9893 95.1427 14.087ZM87.9264 14.2146C88.682 14.1952 89.4344 14.3156 90.1417 14.569C90.735 14.7978 91.2684 15.1474 91.7043 15.5933C92.1235 16.0332 92.4422 16.5509 92.6403 17.1137C92.8333 17.665 92.9487 18.2382 92.9834 18.8184H82.4779C82.5147 18.3197 82.6409 17.8307 82.8508 17.3724C83.1164 16.7879 83.4889 16.2527 83.951 15.7917C84.4453 15.3075 85.0327 14.9177 85.6814 14.6434C86.3889 14.3498 87.1544 14.2036 87.9264 14.2146Z" fill="white"/>
+          <path d="M114.629 26.0971V17.1447C114.63 16.3579 114.472 15.5781 114.163 14.8482C113.839 14.1004 113.343 13.4308 112.712 12.8883C111.988 12.2832 111.141 11.825 110.225 11.5416C109.071 11.1925 107.866 11.0261 106.656 11.0489C105.298 11.0541 103.952 11.2769 102.673 11.7081C101.372 12.1389 100.178 12.8179 99.1633 13.7035C99.0849 13.7795 99.0849 13.9819 99.1633 14.0579L101.248 16.1453C101.33 16.228 101.481 16.2264 101.595 16.1701C101.908 15.9504 102.233 15.7129 102.572 15.4613C102.907 15.2174 103.27 15.0094 103.653 14.8411C104.083 14.6534 104.53 14.5039 104.989 14.3945C105.547 14.269 106.119 14.2095 106.693 14.2173C107.328 14.2019 107.961 14.3017 108.558 14.5115C109.034 14.6909 109.467 14.9611 109.829 15.3054C110.153 15.6284 110.406 16.009 110.575 16.4253C110.739 16.8204 110.825 17.2409 110.829 17.6657V18.1548H108.524C107.184 18.1486 105.846 18.2553 104.526 18.4738C103.369 18.6541 102.25 19.0133 101.214 19.537C100.3 20.0003 99.5188 20.6696 98.9395 21.4862C98.4454 22.295 98.1598 23.2035 98.106 24.1373C98.0522 25.0711 98.2318 26.0038 98.63 26.859C98.9739 27.5319 99.4706 28.1238 100.084 28.5921C100.719 29.0652 101.443 29.4189 102.218 29.6341C103.042 29.8636 103.898 29.9758 104.757 29.9672C106.067 29.9947 107.367 29.7529 108.569 29.2584C109.548 28.8054 110.397 28.1327 111.041 27.2985C111.041 27.9683 111.093 28.6417 111.153 29.308C111.159 29.4332 111.299 29.5384 111.418 29.5384H114.532C114.681 29.5384 114.793 29.4155 114.793 29.2619C114.741 28.8012 114.703 28.3086 114.677 27.7947C114.651 27.2808 114.629 26.7102 114.629 26.0971ZM110.829 21.107V21.9647C110.825 22.5486 110.737 23.1294 110.568 23.6906C110.396 24.2589 110.107 24.789 109.717 25.25C109.3 25.7331 108.774 26.1207 108.177 26.3841C107.441 26.6914 106.643 26.8403 105.839 26.8201C104.876 26.8687 103.919 26.6521 103.083 26.1963C102.441 25.7958 102.132 25.1331 102.132 24.2223C102.12 23.9422 102.167 23.6626 102.271 23.4002C102.374 23.1378 102.533 22.8979 102.736 22.6948C103.2 22.2527 103.764 21.9159 104.384 21.7095C105.132 21.4605 105.908 21.2975 106.697 21.224C107.539 21.1433 108.386 21.1042 109.233 21.107H110.829Z" fill="white"/>
+          <path d="M131.515 12.7079C130.875 12.1382 130.111 11.7088 129.278 11.4497C128.428 11.1825 127.539 11.0473 126.645 11.0493C125.283 11.0241 123.938 11.3343 122.74 11.9495C121.952 12.3512 121.273 12.9214 120.756 13.6152V11.7439C120.756 11.6772 120.728 11.6132 120.678 11.566C120.629 11.5188 120.561 11.4923 120.495 11.4923H116.989C116.853 11.4923 116.725 11.6262 116.725 11.7439V29.28C116.725 29.3977 116.853 29.5316 116.989 29.5316H120.495C120.63 29.5316 120.756 29.3977 120.756 29.28V20.2532C120.737 19.3904 120.863 18.5301 121.129 17.705C121.34 17.062 121.692 16.4689 122.162 15.9649C122.584 15.524 123.111 15.1851 123.698 14.9761C124.797 14.5837 126.002 14.5513 127.122 14.8839C127.587 15.0289 128.011 15.2712 128.364 15.5928C128.752 15.9656 129.05 16.4143 129.237 16.9076C129.473 17.5507 129.585 18.229 129.568 18.91V29.28C129.568 29.3977 129.696 29.5316 129.833 29.5316H133.339C133.476 29.5316 133.604 29.3977 133.604 29.28V17.9956C133.627 16.9346 133.435 15.8791 133.037 14.8875C132.704 14.0638 132.184 13.3198 131.515 12.7079Z" fill="white"/>
+          <path d="M149.565 22.0362C149.288 21.4502 148.879 20.9288 148.368 20.5087C147.836 20.0785 147.231 19.738 146.578 19.5022C145.872 19.2411 145.148 19.0268 144.411 18.8607L143.009 18.602C142.497 18.5105 141.997 18.3668 141.517 18.1732C141.087 18.0048 140.691 17.7648 140.35 17.4643C140.054 17.1908 139.906 16.8321 139.906 16.4011C139.906 15.8198 140.243 15.3734 140.689 15.1571C141.31 14.8332 142.01 14.6718 142.718 14.6893C143.452 14.6662 144.178 14.8276 144.825 15.1571C145.386 15.4588 145.882 15.858 146.287 16.3338C146.392 16.4607 146.553 16.4465 146.66 16.3799L149.386 14.3739C149.499 14.2929 149.512 14.1368 149.453 14.0408C148.789 12.9966 147.789 12.1838 146.6 11.7229C144.599 10.9437 142.382 10.819 140.298 11.3685C139.456 11.5892 138.661 11.9465 137.948 12.4247C137.256 12.8874 136.684 13.4933 136.274 14.1967C135.836 14.9666 135.617 15.8312 135.636 16.7059C135.612 17.4748 135.782 18.238 136.132 18.9316C136.449 19.5165 136.902 20.0254 137.456 20.4201C138.023 20.8181 138.653 21.1301 139.321 21.3451C140.003 21.5684 140.734 21.7704 141.499 21.9476C141.871 22.0185 142.33 22.1106 142.834 22.2205C143.311 22.325 143.778 22.4697 144.228 22.6529C144.635 22.8178 145.003 23.0588 145.31 23.3617C145.609 23.6565 145.724 24.0249 145.724 24.4249C145.724 25.0628 145.349 25.5799 144.672 25.8886C144.322 26.0704 143.945 26.1996 143.553 26.2714C143.129 26.3524 142.696 26.394 142.263 26.3954C141.4 26.4175 140.55 26.2021 139.813 25.7752C139.137 25.3706 138.512 24.8951 137.948 24.3576C137.853 24.2699 137.706 24.2699 137.594 24.3576L134.965 26.4238C134.878 26.4899 134.859 26.627 134.92 26.7782C135.717 27.8912 136.829 28.7672 138.127 29.3051C139.447 29.7748 140.85 29.9998 142.259 29.9678C143.19 29.968 144.117 29.867 145.023 29.6666C145.907 29.4787 146.748 29.1413 147.507 28.6707C148.238 28.2032 148.851 27.587 149.3 26.8668C149.783 26.0561 150.024 25.1361 149.998 24.2052C150.017 23.4612 149.87 22.7218 149.565 22.0362Z" fill="white"/>
+          <path d="M36.8416 22.897C37.0542 22.7836 38.1804 22.0961 39.2694 21.5149C39.7131 21.4169 40.5143 21.7808 40.5143 21.7808C40.7127 22.1705 42.1298 26.2072 42.1298 26.2072C46.7952 26.5403 49.2902 24.2969 49.2902 24.2969L48.0558 23.5881C47.254 23.138 47.2651 22.4257 48.0856 22.0039L54.0899 18.9064C54.9066 18.4847 55.5816 18.8603 55.5816 19.7464V26.1966C55.5816 27.0826 54.9327 27.437 54.1272 26.9904L52.8368 26.2568C50.0659 30.7436 40.9029 31.8813 36.4836 24.7293C36.5097 24.7364 35.5885 23.5669 36.8416 22.897Z" fill="#EA1B3D"/>
+          <path d="M40.0012 19.5726C40.1792 18.3607 40.7894 17.2436 41.73 16.4078C42.6705 15.572 43.8844 15.0683 45.1687 14.9808C46.4531 14.8932 47.7301 15.2272 48.7865 15.9268C49.8429 16.6265 50.6147 17.6495 50.9729 18.8248C51.2265 18.9843 51.3384 18.9808 51.3384 18.9808L54.6948 17.4533C54.829 17.1414 54.829 17.1414 54.829 17.1414C54.008 14.9463 52.3545 13.1213 50.1921 12.0238C48.0297 10.9263 45.5142 10.6352 43.1378 11.2075C40.7615 11.7799 38.6955 13.1744 37.3441 15.1182C35.9928 17.062 35.4535 19.415 35.8318 21.7168C35.9814 21.9068 36.0878 21.9301 36.0878 21.9301L39.8744 19.7676C39.9841 19.6124 40.0012 19.5726 40.0012 19.5726Z" fill="white"/>
+        </g>
+        <g clip-path="url(#nav_clip1)">
+          <path d="M125.196 46.9076L123.891 42.0518H124.588L125.196 44.508C125.349 45.1141 125.483 45.7166 125.569 46.188C125.651 45.7025 125.811 45.1247 125.987 44.5009L126.665 42.0518H127.355L127.978 44.5151C128.124 45.0928 128.258 45.667 128.351 46.181C128.456 45.6458 128.601 45.1176 128.758 44.5009L129.433 42.0518H130.108L128.661 46.9076H127.993L127.348 44.3769C127.207 43.8549 127.096 43.326 127.016 42.7925C126.914 43.3269 126.782 43.8557 126.621 44.3769L125.893 46.9076H125.196Z" fill="#EA1B3D"/>
+          <path d="M137.414 44.4309C137.414 46.1003 136.347 46.9864 135.042 46.9864C133.736 46.9864 132.748 45.9939 132.748 44.523C132.748 42.9812 133.755 41.9746 135.12 41.9746C136.485 41.9746 137.414 42.9883 137.414 44.4309ZM133.449 44.5088C133.449 45.5474 134.042 46.476 135.079 46.476C136.116 46.476 136.716 45.5615 136.716 44.4592C136.716 43.4916 136.187 42.485 135.09 42.485C133.994 42.485 133.449 43.442 133.449 44.5088Z" fill="#EA1B3D"/>
+          <path d="M141.381 46.9066L140.083 42.0508H140.78L141.388 44.507C141.538 45.1131 141.676 45.7157 141.761 46.1871C141.847 45.7015 142.004 45.1238 142.179 44.4999L142.862 42.0508H143.552L144.174 44.5141C144.316 45.0919 144.454 45.6661 144.529 46.18C144.637 45.6448 144.779 45.1167 144.939 44.4999L145.614 42.0508H146.289L144.842 46.9066H144.152L143.507 44.3759C143.365 43.8539 143.253 43.3251 143.171 42.7916C143.072 43.3262 142.941 43.8552 142.78 44.3759L142.052 46.9066H141.381Z" fill="#EA1B3D"/>
+          <path d="M149.082 46.5389C149.082 46.3043 149.288 46.0924 149.529 46.0924C149.654 46.0924 149.774 46.1394 149.862 46.2232C149.95 46.3069 149.999 46.4205 149.999 46.5389C149.999 46.6574 149.95 46.771 149.862 46.8547C149.774 46.9385 149.654 46.9855 149.529 46.9855C149.288 46.9855 149.082 46.7736 149.082 46.5389ZM149.272 45.5111L149.164 42.0518H149.91L149.805 45.5111H149.272Z" fill="#EA1B3D"/>
+        </g>
+        <defs>
+          <clipPath id="nav_clip0"><rect width="150" height="29.3651" fill="white" transform="translate(0 0.605469)"/></clipPath>
+          <clipPath id="nav_clip1"><rect width="79.7417" height="5.01505" fill="white" transform="translate(70.2578 41.9707)"/></clipPath>
+        </defs>
+      </svg>
+      <span style="font-size:11px;font-weight:300;color:rgba(255,255,255,.35);letter-spacing:.04em;border-left:1px solid rgba(255,255,255,.12);padding-left:16px;white-space:nowrap;font-family:'Lexend',sans-serif;">Oracle AI</span>
+    </a>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════
+     HERO
+════════════════════════════════ -->
+<section class="hero-section" style="padding:0">
+  <div class="hero" style="max-width:none;padding-bottom:8px;">
+    <div class="hero-content">
+      <h1 class="hero-title hero-title-fit">AI-Powered <strong>Autonomous Intelligence Layer</strong> for Oracle Fusion lifecycle</h1>
+      <div style="max-width:1400px;margin:0 auto;">
+        <p style="font-size:22px;font-weight:300;color:var(--text-2);line-height:1.6;max-width:none;margin:14px auto 28px;">We help Oracle customers accelerate their Fusion Cloud transformation and release cycles by reducing the cost, effort, and time required for enterprise quality engineering and testing using AI.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-preview" id="solutions">
+    <a href="#features" class="hero-preview-card">
+      <div class="hero-preview-title">AI-Assisted Automation Testing</div>
+      <div class="hero-preview-desc">A chain of autonomous AI agents plans coverage across every Oracle pillar, reuses thousands of pre-automated scripts from a 9,000+ script library, executes unattended end to end, and adapts when something fails.</div>
+      <div class="hero-preview-num">60%</div>
+      <div class="hero-preview-num-label">less testing effort, every implementation</div>
+    </a>
+    <a href="#release-testing" class="hero-preview-card">
+      <div class="hero-preview-title">Autonomous Quarterly Release Validation</div>
+      <div class="hero-preview-desc">A standing crew of AI agents watches every Oracle pillar, reuses pre-automated regression scripts instead of writing new ones, and tests and certifies each update on its own before it reaches your users.</div>
+      <div class="hero-preview-num">75%</div>
+      <div class="hero-preview-num-label">faster release verification and certification, every quarter</div>
+    </a>
+    <a href="#fdd-generation" class="hero-preview-card">
+      <div class="hero-preview-title">Agentic FDD Generation</div>
+      <div class="hero-preview-desc">Skip the blank page. Requirements go in, a structured, traceable Functional Design Document comes out &mdash; built on reusable templates and ready for your SME to review, not redraft.</div>
+      <div class="hero-preview-num">85%</div>
+      <div class="hero-preview-num-label">faster FDD approval, per document</div>
+    </a>
+  </div>
+
+  <div class="hero-tagline" style="text-align:center;padding:4px 20px 0;">Design. Validate. Evolve. Autonomously.</div>
+</section>
+
+<!-- ════════════════════════════════
+     OFFERING 1 — IMPLEMENTATION TESTING (Vertical Rail)
+════════════════════════════════ -->
+<section id="features" class="offer-zone" style="padding:32px 40px 56px">
+  <div class="section-inner">
+    <div class="rail-layout">
+      <div class="rail-left">
+        <div class="section-eyebrow">AI-Assisted Automation Testing</div>
+        <h2>A team of autonomous agents that keeps up with <strong>your go-live date</strong></h2>
+        <div class="rail-stat" style="margin-bottom:24px;">
+          <div class="num">60%</div>
+          <div class="label">less testing effort, every implementation</div>
+        </div>
+        <p style="margin-bottom:16px;">SIT, E2E, and UAT testing across ERP, SCM, and HCM is still scripted and run by hand, one pillar at a time. A chain of agentic AI systems takes that over:</p>
+        <div class="rail-extras" style="margin-top:0; padding-top:0; border-top:none;">
+          <div class="rail-extra-row"><span class="dot"></span><span><strong>Cross-pillar coverage, including integrations and extensions:</strong> ERP, SCM, and HCM are usually tested in silos, so cross-pillar flows and custom integrations get missed. Agents plan and cover them together, in one pass.</span></div>
+          <div class="rail-extra-row"><span class="dot"></span><span><strong>Reused, not rewritten:</strong> most projects script every test from zero. Agents pull from a 9,000+ pre-automated script library, turning weeks of scripting into hours.</span></div>
+          <div class="rail-extra-row"><span class="dot"></span><span><strong>Unattended, self-adapting execution:</strong> agents run end to end overnight, from FDD to go-live, and adjust on their own when a step fails, no manual rework needed.</span></div>
+          <div class="rail-extra-row"><span class="dot"></span><span><strong>Risk-based, human-gated:</strong> high-impact flows are triaged first, autonomously, but an SME still approves scope before generation and results before sign-off.</span></div>
+          <div class="rail-extra-row"><span class="dot"></span><span><strong>Full traceability:</strong> every agent action and test case linked back to its FDD requirement.</span></div>
+        </div>
+      </div>
+      <div class="rail-right">
+      <div class="rail">
+        <div class="rail-step trigger">
+          <div class="rail-card"><span class="k">Initiation</span><span class="d">Implementation reaches the testing phase, and the agent chain takes over</span></div>
+        </div>
+        <div class="rail-step">
+          <div class="rail-card"><span class="k">Library Agent</span><span class="d">Decides what already exists, pulls matching scripts from 9,000+ pre-built tests, and generates the rest</span></div>
+        </div>
+        <div class="rail-step">
+          <div class="rail-card"><span class="k">Automation Agent</span><span class="d">Executes the full run unattended, overnight, adjusting as it goes</span></div>
+        </div>
+        <div class="rail-step">
+          <div class="rail-card"><span class="k">Triage Agent</span><span class="d">Independently runs root-cause analysis on failures and proposes the fix</span></div>
+        </div>
+        <div class="rail-step">
+          <div class="rail-card"><span class="k">Autonomous Regression</span><span class="d">Re-runs affected scripts after fixes and confirms closure, no manual re-trigger needed</span></div>
+        </div>
+        <div class="rail-step">
+          <div class="rail-card"><span class="k">Business Sign-off</span><span class="d">Stakeholders review the agents' results and approve</span></div>
+        </div>
+        <div class="rail-step result">
+          <div class="rail-card"><span class="k">Go-Live</span><span class="d">Hassle-free go-live, then hypercare with agents running automated daily checks on your system</span></div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     LOGOS
+════════════════════════════════ -->
+<div class="logos-strip">
+  <div class="logos-strip-label">Coverage across industries</div>
+  <div class="logos-row">
+    <span class="logo-item" style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:8px 16px;font-weight:500;color:var(--text);opacity:1;font-size:13px;gap:8px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E3C78" stroke-width="2"><path d="M2 20h20M4 20V10l8-7 8 7v10"/><path d="M9 20v-5h6v5"/></svg>
+      Manufacturing
+    </span>
+    <span class="logo-item" style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:8px 16px;font-weight:500;color:var(--text);opacity:1;font-size:13px;gap:8px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E3C78" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      Healthcare &amp; Life Sciences
+    </span>
+    <span class="logo-item" style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:8px 16px;font-weight:500;color:var(--text);opacity:1;font-size:13px;gap:8px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E3C78" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2M12 12v4M10 14h4"/></svg>
+      Financial Services &amp; Banking
+    </span>
+    <span class="logo-item" style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:8px 16px;font-weight:500;color:var(--text);opacity:1;font-size:13px;gap:8px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E3C78" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      Public Sector &amp; Government
+    </span>
+    <span class="logo-item" style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:8px 16px;font-weight:500;color:var(--text);opacity:1;font-size:13px;gap:8px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E3C78" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Retail &amp; Consumer Goods
+    </span>
+    <span class="logo-item" style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:8px 16px;font-weight:500;color:var(--text);opacity:1;font-size:13px;gap:8px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E3C78" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      Energy &amp; Utilities
+    </span>
+    <span class="logo-item" style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:8px 16px;font-weight:500;color:var(--text);opacity:1;font-size:13px;gap:8px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E3C78" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      Higher Education
+    </span>
+    <span class="logo-item" style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:8px 16px;font-weight:500;color:var(--text);opacity:1;font-size:13px;gap:8px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E3C78" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      Professional Services
+    </span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     OFFERING 2 — QUARTERLY RELEASE TESTING (Quarterly Cycle)
+════════════════════════════════ -->
+<section id="release-testing" class="offer-zone alt" style="padding:56px 40px">
+  <div class="section-inner">
+    <div class="cycle-wrap">
+      <div class="cycle-side">
+        <div class="section-eyebrow">Autonomous Quarterly Release Validation</div>
+        <h2 style="font-size:clamp(24px, 3vw, 34px); font-weight:600; letter-spacing:-.02em; line-height:1.18; margin:10px 0 14px;">A standing crew of AI agents, running <strong style="color:var(--red)">every quarter</strong>, on its own</h2>
+        <p style="font-size:14.5px; font-weight:300; color:var(--text-2); line-height:1.7; margin-bottom:24px;">Oracle&rsquo;s release cadence is a cycle, not a one-off event, so the intelligence that handles it is agentic, not a checklist. Four autonomous agents plan, execute, and adapt around every update without a human kicking off the run.</p>
+        <div class="rail-stat">
+          <div class="num">75%</div>
+          <div class="label">faster release verification and certification, every quarter</div>
+        </div>
+      </div>
+      <div class="orbit">
+        <div class="orbit-ring"></div>
+        <div class="orbit-hub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+          <span class="t">Oracle Quarterly Release</span>
+        </div>
+        <div class="orbit-node n1"><span class="k">Analysis Agent</span><span class="d">Autonomously reads &amp; maps the update</span></div>
+        <div class="orbit-node n2"><span class="k">Testing Agent</span><span class="d">Plans and runs regression on its own</span></div>
+        <div class="orbit-node n3"><span class="k">Findings Agent</span><span class="d">Reasons through issues and ranks by risk</span></div>
+        <div class="orbit-node n4"><span class="k">Release Verified</span><span class="d">Certified by the agents, with a ready-to-review report</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     OFFERING 3 — FDD GENERATION (Before / After Lanes)
+════════════════════════════════ -->
+<section id="fdd-generation" class="offer-zone" style="padding:56px 40px">
+  <div class="section-inner">
+    <div class="zone-head">
+      <div class="section-eyebrow">Agentic FDD Generation</div>
+      <h2>The same FDD. <strong>An agentic AI review cycle.</strong></h2>
+      <p>A design document either starts as a blank page, filled in by hand, or as a first draft an agentic AI system produces, checks, and hands off on its own. Here is the same Functional Design Document, produced both ways.</p>
+    </div>
+    <div class="lane lane-old">
+      <div class="lane-tag">MANUAL, TODAY</div>
+      <div class="lane-steps">
+        <span class="lane-step">Architect drafts the outline</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">Business analyst fills in detail</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">Business lead reviews &amp; edits</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">Trade drafts back and forth</span>
+      </div>
+      <div class="lane-time">~2 weeks</div>
+    </div>
+    <div class="lane lane-new">
+      <div class="lane-tag">WITH AGENTIC AI</div>
+      <div class="lane-steps">
+        <span class="lane-step">Drafting Agent autonomously generates first draft</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">Traceability engine confirms full requirement coverage</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">SME reviews the draft</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">SME approves final version</span>
+      </div>
+      <div class="lane-time">~2 days</div>
+    </div>
+    <div class="converge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+    <div class="result-banner">
+      <div class="num">85%</div>
+      <div class="label">faster FDD approval, per document</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     CTA
+════════════════════════════════ -->
+<div class="cta-band">
+  <h2 class="cta-title">Ready to put agentic AI to work on your<br><strong>Oracle implementation?</strong></h2>
+  <p class="cta-sub">Join Oracle implementation teams putting autonomous AI agents to work, delivering faster, higher-quality projects with less manual effort.</p>
+  <div class="cta-actions">
+    <a href="https://infobeans.ai/contact" target="_blank" rel="noopener" class="btn btn-red">Book a Demo &rarr;</a>
+    <a href="#solutions" class="btn btn-outline">View All Features</a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     FOOTER
+════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <img src="https://infobeans.ai/wp-content/themes/infobeans-2023/src/static/assets/images/logo-footer.svg"
+             alt="InfoBeans"
+             height="22"
+             style="display:block;height:22px;width:auto;opacity:.85;margin-bottom:12px;"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+        <span style="display:none;font-size:16px;font-weight:600;letter-spacing:-.02em;color:rgba(255,255,255,.85);font-family:'Lexend',sans-serif;margin-bottom:12px;">InfoBeans</span>
+        <div class="footer-brand-desc">Agentic AI for Oracle Fusion implementation, built by <a href="https://infobeans.ai/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.6);text-decoration:underline">InfoBeans</a>. Autonomous AI agents covering implementation testing, quarterly release testing, and FDD generation.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Product</div>
+        <div class="footer-links">
+          <a href="#features">AI-Assisted Automation Testing</a>
+          <a href="#release-testing">Autonomous Quarterly Release Validation</a>
+          <a href="#fdd-generation">Agentic FDD Generation</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="https://infobeans.ai/" target="_blank" rel="noopener">infobeans.ai</a>
+          <a href="https://infobeans.ai/contact" target="_blank" rel="noopener">Contact Us</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 InfoBeans Technologies Ltd. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
