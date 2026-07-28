@@ -1,0 +1,608 @@
+{
+  "kb_id": "a3495ed5-3816-4363-b6bd-5e2458716c57",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:21:45.204488+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:21:45.204495+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Project Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "assign",
+    "assistant",
+    "attempt",
+    "auto",
+    "budgets",
+    "calendar",
+    "define",
+    "during",
+    "enable",
+    "file",
+    "financial",
+    "generate",
+    "generation",
+    "import",
+    "imported",
+    "management",
+    "maximum",
+    "missing",
+    "module_seed",
+    "non\u2011hcm",
+    "plan",
+    "project",
+    "project management",
+    "proposal",
+    "reconcile",
+    "required",
+    "resource",
+    "re\u2011enable",
+    "scope",
+    "service",
+    "task",
+    "unavailable",
+    "verify",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 4,
+    "negative_count": 3,
+    "boundary_count": 2,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Project Management \u2014 Coverage Expansion",
+    "module": "Project Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "PROJ-1",
+        "description": "Generate Project Proposal with AI Assistant"
+      },
+      {
+        "fr_id": "PROJ-2",
+        "description": "Generate Proposal Missing Required Scope"
+      },
+      {
+        "fr_id": "PROJ-3",
+        "description": "Proposal Generation with Maximum Task Count"
+      },
+      {
+        "fr_id": "PROJ-4",
+        "description": "AI Assistant Service Unavailable During Proposal Generation"
+      },
+      {
+        "fr_id": "PROJ-5",
+        "description": "Define Project Calendar and Verify Period Alignment"
+      },
+      {
+        "fr_id": "PROJ-6",
+        "description": "Enable Project for Financial Management After Work Planning"
+      },
+      {
+        "fr_id": "PROJ-7",
+        "description": "Attempt to Re\u2011Enable Financial Management on Already Enabled Project"
+      },
+      {
+        "fr_id": "PROJ-8",
+        "description": "Import Project Plan File and Verify Task Creation"
+      },
+      {
+        "fr_id": "PROJ-9",
+        "description": "Reconcile Imported Project Budgets with Manual Entries"
+      },
+      {
+        "fr_id": "PROJ-10",
+        "description": "Assign Non\u2011HCM Resource as Project Manager After Enabling Financial Management"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Generate Project Proposal with AI Assistant",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Project Proposal Generation",
+      "process_name": "Project Management",
+      "preconditions": "User has access to Project Management work area and AI Assistant enabled; a draft project with objectives, scope, timeline, budget, and staffing data exists.",
+      "test_data": "Project ID = P12345; AI model = Fusion AI Studio; proposal template = default",
+      "steps": [
+        {
+          "action": "Navigate to Project Management work area \u2192 Action Panel \u2192 Manage Project Proposals.",
+          "expected_result": "Manage Project Proposals page is displayed."
+        },
+        {
+          "action": "Select the draft project P12345 and click 'Generate Proposal'.",
+          "expected_result": "AI Assistant processes the project data and presents a preview of the proposal."
+        },
+        {
+          "action": "Review the generated proposal and click 'Edit' to modify the scope text.",
+          "expected_result": "Scope field becomes editable; changes are saved."
+        },
+        {
+          "action": "Click 'Finalize Proposal' to produce the final document.",
+          "expected_result": "Proposal is saved, downloadable PDF is generated, and status changes to 'Finalized'."
+        }
+      ],
+      "expected_result": "A complete, accurate project proposal is created with minimal manual effort.",
+      "business_rules": "AI-generated proposals must reflect the latest project data; finalization locks the proposal from further edits.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Analyze and Control Project > Generate Project Management Intelligence",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Generate Proposal Missing Required Scope",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Project Proposal Generation",
+      "process_name": "Project Management",
+      "preconditions": "Draft project exists without a defined scope field.",
+      "test_data": "Project ID = P67890; missing scope attribute",
+      "steps": [
+        {
+          "action": "Navigate to Manage Project Proposals and select project P67890.",
+          "expected_result": "Project is selected."
+        },
+        {
+          "action": "Click 'Generate Proposal'.",
+          "expected_result": "System validates required fields and displays an error message indicating that scope is missing."
+        }
+      ],
+      "expected_result": "Proposal generation is blocked and an informative validation error is shown.",
+      "business_rules": "All mandatory project attributes (objectives, scope, timeline, budget) must be present before AI can generate a proposal.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Plan Project > Define Project Scope and Deliverables",
+        "Project to Result > Project Management > Analyze and Control Project > Generate Project Management Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Proposal Generation with Maximum Task Count",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "Project Proposal Generation",
+      "process_name": "Project Management",
+      "preconditions": "Project contains the maximum allowed number of tasks (e.g., 500).",
+      "test_data": "Project ID = PMAX001; Task count = 500",
+      "steps": [
+        {
+          "action": "Select project PMAX001 in Manage Project Proposals and click 'Generate Proposal'.",
+          "expected_result": "AI processes all tasks and completes proposal generation within acceptable response time (<30 seconds)."
+        }
+      ],
+      "expected_result": "Proposal is generated successfully without truncation or performance degradation.",
+      "business_rules": "AI Assistant must handle projects up to the system\u2011defined task limit.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Innovation Project",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "AI Assistant Service Unavailable During Proposal Generation",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Project Proposal Generation",
+      "process_name": "Project Management",
+      "preconditions": "AI service is intentionally disabled or network outage simulated.",
+      "test_data": "Project ID = PERR001",
+      "steps": [
+        {
+          "action": "Attempt to generate proposal for project PERR001.",
+          "expected_result": "System displays a service\u2011unavailable error and offers option to create proposal manually."
+        },
+        {
+          "action": "Select 'Create Manually' and enter proposal details.",
+          "expected_result": "Manual proposal entry screen opens and user can save a proposal."
+        }
+      ],
+      "expected_result": "User is able to continue using manual entry; error is logged for support.",
+      "business_rules": "When AI service fails, fallback to manual proposal creation must be available.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      ]
+    },
+    {
+      "tc_name": "Define Project Calendar and Verify Period Alignment",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Project Foundation Configuration",
+      "process_name": "Project Management",
+      "preconditions": "Administrator access to Project Foundation configuration.",
+      "test_data": "Calendar Name = 'Fiscal FY2027'; Period Start = 01\u2011Apr\u20112027; Period End = 30\u2011Mar\u20112028",
+      "steps": [
+        {
+          "action": "Navigate to Project Foundation \u2192 Define Project Calendars and Periods.",
+          "expected_result": "Calendar definition screen appears."
+        },
+        {
+          "action": "Create new calendar 'Fiscal FY2027' with the specified period.",
+          "expected_result": "Calendar is saved and appears in the list."
+        },
+        {
+          "action": "Create a new project and assign the 'Fiscal FY2027' calendar.",
+          "expected_result": "Project inherits the calendar periods for budgeting and forecasting."
+        },
+        {
+          "action": "Run a budgeting process for the project.",
+          "expected_result": "Budget is calculated using the FY2027 period dates."
+        }
+      ],
+      "expected_result": "Project calendar is correctly applied to financial calculations.",
+      "business_rules": "Project periods must align with the assigned calendar for accurate budgeting.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Portfolio > Define Project Requirements",
+        "Project to Result > Project Management > Initiate Project > Define Project"
+      ]
+    },
+    {
+      "tc_name": "Enable Project for Financial Management After Work Planning",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Project Lifecycle Management",
+      "process_name": "Project Management",
+      "preconditions": "Project created in Project Management work area with tasks and resource assignments; financial management not yet enabled.",
+      "test_data": "Project ID = PFIN001; Attributes = Chargeable=Yes, Billable=Yes",
+      "steps": [
+        {
+          "action": "Navigate to Project Financial Management work area \u2192 Tasks panel.",
+          "expected_result": "Tasks panel is displayed."
+        },
+        {
+          "action": "Select project PFIN001 and click 'Enable Financial Management'.",
+          "expected_result": "System prompts to confirm enabling."
+        },
+        {
+          "action": "Confirm enablement.",
+          "expected_result": "Project status changes to 'Financially Enabled' and financial attributes are retained."
+        }
+      ],
+      "expected_result": "Project becomes eligible for financial planning while preserving work\u2011plan data.",
+      "business_rules": "Enabling financial management must retain existing work\u2011plan attributes such as chargeable and billable flags.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Re\u2011Enable Financial Management on Already Enabled Project",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Project Lifecycle Management",
+      "process_name": "Project Management",
+      "preconditions": "Project PFIN002 already has financial management enabled.",
+      "test_data": "Project ID = PFIN002",
+      "steps": [
+        {
+          "action": "From Project Financial Management work area, select project PFIN002 and click 'Enable Financial Management'.",
+          "expected_result": "System displays a warning that financial management is already enabled and prevents duplicate action."
+        }
+      ],
+      "expected_result": "No change to project state; user receives appropriate warning.",
+      "business_rules": "A project cannot be enabled for financial management more than once.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Import Project Plan File and Verify Task Creation",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Project Data Import",
+      "process_name": "Project Management",
+      "preconditions": "Import file (CSV) prepared with valid task data; user has import permissions.",
+      "test_data": "File = 'ProjectPlan_Import.csv' containing 20 tasks with start/end dates and resource assignments",
+      "steps": [
+        {
+          "action": "Navigate to Project Management \u2192 Import Projects.",
+          "expected_result": "Import screen is displayed."
+        },
+        {
+          "action": "Upload 'ProjectPlan_Import.csv' and map columns to task attributes.",
+          "expected_result": "Mapping validation passes."
+        },
+        {
+          "action": "Execute import.",
+          "expected_result": "Import job completes; 20 new tasks appear under the target project."
+        }
+      ],
+      "expected_result": "All tasks from the file are created accurately with correct attributes.",
+      "business_rules": "Import process must validate data integrity and create tasks only if mandatory fields are present.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Plan Project > Define Project Plan Tasks and Schedule",
+        "Project to Result > Project Management > Plan Project > Define Project Staffing Plan"
+      ]
+    },
+    {
+      "tc_name": "Reconcile Imported Project Budgets with Manual Entries",
+      "test_type": "Reconciliation",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Project Budget Management",
+      "process_name": "Project Management",
+      "preconditions": "Project PBDG001 has manually entered budget of $500,000; an import file with budget $500,000 is available.",
+      "test_data": "Import file = 'Budget_Import.xlsx' with total budget $500,000",
+      "steps": [
+        {
+          "action": "Import the budget file via Project Financial Management \u2192 Import Project Budgets.",
+          "expected_result": "Import completes and shows imported total $500,000."
+        },
+        {
+          "action": "Run the 'Budget Reconciliation' scheduled process.",
+          "expected_result": "Process compares imported budget with existing manual budget and reports 'Match'."
+        }
+      ],
+      "expected_result": "System confirms that imported and manual budgets are consistent.",
+      "business_rules": "Budget reconciliation must detect any discrepancies between imported and existing budget data.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Grants > Manage Grants Project Budgets",
+        "Project to Result > Project Management > Initiate Project > Define Project Budget"
+      ]
+    },
+    {
+      "tc_name": "Assign Non\u2011HCM Resource as Project Manager After Enabling Financial Management",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Project Role Assignment",
+      "process_name": "Project Management",
+      "preconditions": "Project PNM001 is enabled for financial management; the intended manager is an external consultant not present in HCM.",
+      "test_data": "Project Manager = 'John Doe' (external), Role = Project Manager",
+      "steps": [
+        {
+          "action": "Project Administrator navigates to Project Financial Management \u2192 Tasks panel.",
+          "expected_result": "Panel displayed."
+        },
+        {
+          "action": "Select project PNM001 and click 'Add Project Manager'.",
+          "expected_result": "Form to enter manager details appears."
+        },
+        {
+          "action": "Enter 'John Doe' and save.",
+          "expected_result": "John Doe is added as the project manager; project record shows the manager name."
+        }
+      ],
+      "expected_result": "Project manager assignment succeeds despite not being an HCM resource.",
+      "business_rules": "When a project is financially enabled, the administrator may add a project manager who is not an HCM resource.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Assign Non\u2011HCM Project Manager Before Financial Enablement",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Project Role Assignment",
+      "process_name": "Project Management",
+      "preconditions": "Project PNM002 is still in work\u2011planning mode (financial management not enabled).",
+      "test_data": "Project Manager = 'Jane Smith' (external)",
+      "steps": [
+        {
+          "action": "From Project Management work area, try to add 'Jane Smith' as Project Manager.",
+          "expected_result": "System displays validation error stating that non\u2011HCM resources can only be added after financial management is enabled."
+        }
+      ],
+      "expected_result": "Assignment is blocked; appropriate error message is shown.",
+      "business_rules": "Non\u2011HCM project managers cannot be assigned until the project is enabled for financial management.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Define Multiple Project Units with Distinct Business Units",
+      "test_type": "Configuration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Project Foundation Configuration",
+      "process_name": "Project Management",
+      "preconditions": "Administrator access to Project Foundation setup.",
+      "test_data": "Project Unit A linked to Business Unit US\u2011PU; Project Unit B linked to Business Unit CA\u2011PU",
+      "steps": [
+        {
+          "action": "Navigate to Project Foundation \u2192 Define Project Units.",
+          "expected_result": "Project Units list is displayed."
+        },
+        {
+          "action": "Create Project Unit 'US Consulting' and associate with Business Unit US\u2011PU.",
+          "expected_result": "Unit saved."
+        },
+        {
+          "action": "Create Project Unit 'CA Consulting' and associate with Business Unit CA\u2011PU.",
+          "expected_result": "Unit saved."
+        },
+        {
+          "action": "Create a new project under each unit and verify that only users with data roles for the respective business unit can access the project.",
+          "expected_result": "Security separation is enforced."
+        }
+      ],
+      "expected_result": "Project units are correctly linked to their business units and security rules apply.",
+      "business_rules": "Project units must be associated with one or more business units to control processing options and security.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Portfolio > Define Project Requirements",
+        "Project to Result > Project Management > Initiate Project > Define Project"
+      ]
+    },
+    {
+      "tc_name": "Create Project Unit with Maximum Reference Data Entries",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "Project Foundation Configuration",
+      "process_name": "Project Management",
+      "preconditions": "System limit for reference data entries per project unit is known (e.g., 200).",
+      "test_data": "Project Unit = 'MaxRefUnit' with 200 reference data rows",
+      "steps": [
+        {
+          "action": "Define Project Unit 'MaxRefUnit' and add 200 reference data entries.",
+          "expected_result": "Unit is saved without error."
+        },
+        {
+          "action": "Attempt to add a 201st reference data entry.",
+          "expected_result": "System displays validation error indicating the maximum limit has been reached."
+        }
+      ],
+      "expected_result": "Boundary limit is enforced; system prevents exceeding the allowed number of reference data entries.",
+      "business_rules": "Each project unit can contain up to the system\u2011defined maximum number of reference data records.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Project Portfolio Plans",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Project Portfolio Forecasts"
+      ]
+    },
+    {
+      "tc_name": "Scheduled Process Failure for Burden Multipliers Does Not Impact Existing Schedules",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Burdening Configuration",
+      "process_name": "Project Management",
+      "preconditions": "Existing burden schedules are active; scheduled process for 'Build New Organization Burden Multipliers' is set to run nightly.",
+      "test_data": "Simulated process failure (e.g., database timeout)",
+      "steps": [
+        {
+          "action": "Trigger the scheduled process manually.",
+          "expected_result": "Process starts and then fails, logging an error."
+        },
+        {
+          "action": "Verify that existing burden schedules remain unchanged.",
+          "expected_result": "All previously defined burden schedules are still active and usable."
+        },
+        {
+          "action": "Check process logs for error details.",
+          "expected_result": "Error entry recorded with appropriate diagnostic information."
+        }
+      ],
+      "expected_result": "Process failure is isolated; no corruption of existing burden data occurs.",
+      "business_rules": "Scheduled processes must be atomic; failures should not affect already persisted configurations.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Innovation Project"
+      ]
+    },
+    {
+      "tc_name": "Generate Project Invoice with Tax Calculation",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Project Billing",
+      "process_name": "Project Management",
+      "preconditions": "Project PBL001 has a signed contract, billable tasks recorded, and tax configuration defined in Project Billing.",
+      "test_data": "Invoice amount = $10,000; Tax rate = 8%",
+      "steps": [
+        {
+          "action": "Navigate to Project Billing \u2192 Project Contracts.",
+          "expected_result": "Contract list displayed."
+        },
+        {
+          "action": "Select contract for project PBL001 and click 'Create Invoice'.",
+          "expected_result": "Invoice creation screen opens with pre\u2011populated amounts."
+        },
+        {
+          "action": "Confirm invoice generation.",
+          "expected_result": "Invoice is generated showing line amount $10,000, tax $800, total $10,800."
+        },
+        {
+          "action": "Post the invoice.",
+          "expected_result": "Invoice status changes to 'Posted' and revenue is recognized."
+        }
+      ],
+      "expected_result": "Invoice is correctly calculated with tax and posted without errors.",
+      "business_rules": "Project billing must apply configured tax rates to invoice amounts and recognize revenue upon posting.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Contracts > Prepare for Project Billing",
+        "Project to Result > Project Management > Manage Project Contracts > Manage Project Contract Billing"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T02:33:42.565926+00:00"
+}

@@ -1,0 +1,611 @@
+{
+  "kb_id": "ef7717e3-dbfc-4198-ad34-69297df06682",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-27T15:07:48.261658+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-25T15:07:48.261666+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Transportation Management",
+    "oracle_release": "AUTO",
+    "doc_type": "otm_test_case_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Transportation Management \u2014 Manage Shipment Planning and Optimization",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "(carrier",
+    "(impossible",
+    "(weight)",
+    "area)",
+    "auto",
+    "automated",
+    "building",
+    "capacity",
+    "conflict",
+    "consolidation",
+    "constraint",
+    "constraints",
+    "cost-based",
+    "equipment",
+    "geographic",
+    "into",
+    "load",
+    "manual",
+    "multi-modal",
+    "multi-stop",
+    "multiple",
+    "objective",
+    "orders",
+    "otm_test_case_seed",
+    "planning",
+    "planning:",
+    "rail",
+    "service",
+    "single",
+    "time",
+    "transportation management",
+    "truck",
+    "violation",
+    "window",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 12,
+    "requirements_count": 12,
+    "elapsed_seconds": 0,
+    "positive_count": 8,
+    "negative_count": 1,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Transportation Management \u2014 Manage Shipment Planning and Optimization",
+    "module": "Transportation Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "OTM-MANA-1",
+        "description": "Multi-stop LTL planning with time windows"
+      },
+      {
+        "fr_id": "OTM-MANA-2",
+        "description": "Multi-modal planning: Truck to Rail to Truck"
+      },
+      {
+        "fr_id": "OTM-MANA-3",
+        "description": "Consolidation of multiple orders into FTL"
+      },
+      {
+        "fr_id": "OTM-MANA-4",
+        "description": "Load building with equipment constraints (pallet count)"
+      },
+      {
+        "fr_id": "OTM-MANA-5",
+        "description": "Planning with cost-based objective"
+      },
+      {
+        "fr_id": "OTM-MANA-6",
+        "description": "Capacity constraint violation (weight)"
+      },
+      {
+        "fr_id": "OTM-MANA-7",
+        "description": "Time window constraint conflict (impossible delivery)"
+      },
+      {
+        "fr_id": "OTM-MANA-8",
+        "description": "Geographic constraint (carrier service area)"
+      },
+      {
+        "fr_id": "OTM-MANA-9",
+        "description": "Manual planning of a single shipment"
+      },
+      {
+        "fr_id": "OTM-MANA-10",
+        "description": "Automated planning of multiple orders (Bulk Plan)"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Multi-stop LTL planning with time windows",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Shipment Planning and Optimization",
+      "sub_capability": "[Plan and Optimize Shipments] Multi-stop shipment planning",
+      "process_name": "Transportation Management",
+      "preconditions": "Define two orders with different origins and destinations, both within the same geographic region. Define a single LTL carrier with a rate offering covering the region. Define time window constraints for both pickup and delivery locations.",
+      "test_data": "Order 1: Origin A (Pickup 08:00-12:00), Destination B (Delivery 14:00-18:00). Order 2: Origin C (Pickup 09:00-13:00), Destination D (Delivery 15:00-19:00). Carrier: 'LTL Express'. Lane: 'Regional Midwest'.",
+      "steps": [
+        {
+          "action": "Navigate to Shipment Management > Buy Shipments > Order Release.",
+          "expected_result": "Order Release screen displayed."
+        },
+        {
+          "action": "Create Order Release for Order 1 and Order 2.",
+          "expected_result": "Order Releases created."
+        },
+        {
+          "action": "Navigate to Shipment Management > Shipment Planning > Bulk Plan.",
+          "expected_result": "Bulk Plan screen displayed."
+        },
+        {
+          "action": "Select the two created Order Releases and initiate a Bulk Plan run with 'Multi-Stop' planning algorithm.",
+          "expected_result": "Planning process initiated."
+        },
+        {
+          "action": "Monitor the planning results.",
+          "expected_result": "A single multi-stop shipment is created, consolidating both orders, respecting all time windows."
+        }
+      ],
+      "expected_result": "A single multi-stop LTL shipment is successfully planned, consolidating both orders while adhering to all specified pickup and delivery time windows.",
+      "business_rules": "Multi-stop consolidation logic, time window adherence.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Multi-modal planning: Truck to Rail to Truck",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Shipment Planning and Optimization",
+      "sub_capability": "[Plan and Optimize Shipments] Multi-leg / multi-modal transportation planning",
+      "process_name": "Transportation Management",
+      "preconditions": "Define an order release requiring multi-modal transport. Configure a multi-modal rate offering (e.g., Truck-Rail-Truck) with associated carriers and service providers for each leg. Define appropriate rail ramps and intermodal hubs.",
+      "test_data": "Order: Origin 'Chicago, IL' -> Destination 'Los Angeles, CA'. Item: 'Electronics', Weight: 10,000 lbs. Multi-modal rate: 'Truck-Rail-Truck Intermodal'. Carriers: 'Trucker A' (first mile), 'Railroad B' (linehaul), 'Trucker C' (last mile).",
+      "steps": [
+        {
+          "action": "Create an Order Release from Chicago to Los Angeles.",
+          "expected_result": "Order Release created."
+        },
+        {
+          "action": "Navigate to Shipment Management > Shipment Planning > Bulk Plan.",
+          "expected_result": "Bulk Plan screen displayed."
+        },
+        {
+          "action": "Select the Order Release and initiate a Bulk Plan run with a multi-modal planning algorithm.",
+          "expected_result": "Planning process initiated."
+        },
+        {
+          "action": "Monitor the planning results.",
+          "expected_result": "A multi-leg shipment is created, with distinct legs for truck, rail, and truck, using the defined carriers and intermodal points."
+        }
+      ],
+      "expected_result": "A multi-leg, multi-modal shipment is successfully planned, utilizing truck for the first and last mile, and rail for the linehaul, adhering to the configured intermodal network.",
+      "business_rules": "Multi-modal planning logic, intermodal network definition.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Consolidation of multiple orders into FTL",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Manage Shipment Planning and Optimization",
+      "sub_capability": "[Plan and Optimize Shipments] Consolidation and deconsolidation",
+      "process_name": "Transportation Management",
+      "preconditions": "Define multiple LTL order releases from the same origin to the same destination, or within a close geographic proximity. Define an FTL carrier with a rate offering for the lane. Ensure the combined volume/weight of orders is less than FTL capacity.",
+      "test_data": "Order 1: Origin 'Dallas, TX', Destination 'Houston, TX', Weight: 5,000 lbs. Order 2: Origin 'Dallas, TX', Destination 'Houston, TX', Weight: 10,000 lbs. Order 3: Origin 'Dallas, TX', Destination 'Houston, TX', Weight: 8,000 lbs. FTL Carrier: 'FTL Solutions'. Lane: 'Dallas-Houston'.",
+      "steps": [
+        {
+          "action": "Create three separate Order Releases.",
+          "expected_result": "Order Releases created."
+        },
+        {
+          "action": "Navigate to Shipment Management > Shipment Planning > Bulk Plan.",
+          "expected_result": "Bulk Plan screen displayed."
+        },
+        {
+          "action": "Select all three Order Releases and initiate a Bulk Plan run with a consolidation planning algorithm.",
+          "expected_result": "Planning process initiated."
+        },
+        {
+          "action": "Monitor the planning results.",
+          "expected_result": "A single FTL shipment is created, consolidating all three orders."
+        }
+      ],
+      "expected_result": "All three LTL order releases are successfully consolidated into a single FTL shipment, optimizing transportation costs.",
+      "business_rules": "Order consolidation logic, FTL capacity utilization.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Court Orders"
+      ]
+    },
+    {
+      "tc_name": "Load building with equipment constraints (pallet count)",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Manage Shipment Planning and Optimization",
+      "sub_capability": "[Plan and Optimize Shipments] Load building and equipment planning",
+      "process_name": "Transportation Management",
+      "preconditions": "Define an order release with items specified in pallet quantities. Define an equipment type (e.g., 53ft Dry Van) with a maximum pallet capacity. Configure a carrier and rate offering for this equipment type.",
+      "test_data": "Order: Origin 'Atlanta, GA' -> Destination 'Miami, FL'. Items: 20 pallets of 'Consumer Goods'. Equipment Type: '53FT DRY VAN' (Max Pallets: 26). Carrier: 'Trucking Co. Z'.",
+      "steps": [
+        {
+          "action": "Create an Order Release for 20 pallets.",
+          "expected_result": "Order Release created."
+        },
+        {
+          "action": "Navigate to Shipment Management > Shipment Planning > Bulk Plan.",
+          "expected_result": "Bulk Plan screen displayed."
+        },
+        {
+          "action": "Select the Order Release and initiate a Bulk Plan run, ensuring load building is enabled.",
+          "expected_result": "Planning process initiated."
+        },
+        {
+          "action": "Monitor the planning results and inspect the created shipment.",
+          "expected_result": "A shipment is created using the '53FT DRY VAN' equipment, with the load plan showing 20 pallets."
+        }
+      ],
+      "expected_result": "A shipment is successfully planned, and the load building algorithm correctly assigns the specified equipment type, accommodating the pallet count within its capacity.",
+      "business_rules": "Load building algorithm, equipment capacity constraints (pallet count).",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Planning with cost-based objective",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Manage Shipment Planning and Optimization",
+      "sub_capability": "[Plan and Optimize Shipments] Rate-based, cost-based, and service-based planning objectives",
+      "process_name": "Transportation Management",
+      "preconditions": "Define multiple carriers with different rate offerings for the same lane, ensuring one is significantly cheaper but potentially slower. Configure a planning parameter set to prioritize 'Cost' as the primary objective.",
+      "test_data": "Order: Origin 'New York, NY' -> Destination 'Boston, MA'. Carrier A: $500, Transit Time: 1 day. Carrier B: $400, Transit Time: 2 days. Planning Objective: 'Minimize Total Cost'.",
+      "steps": [
+        {
+          "action": "Create an Order Release.",
+          "expected_result": "Order Release created."
+        },
+        {
+          "action": "Navigate to Shipment Management > Shipment Planning > Bulk Plan.",
+          "expected_result": "Bulk Plan screen displayed."
+        },
+        {
+          "action": "Select the Order Release and initiate a Bulk Plan run, specifying the 'Minimize Total Cost' planning parameter set.",
+          "expected_result": "Planning process initiated."
+        },
+        {
+          "action": "Monitor the planning results.",
+          "expected_result": "A shipment is created using Carrier B (the cheaper option)."
+        }
+      ],
+      "expected_result": "A shipment is successfully planned using the carrier with the lowest cost, demonstrating adherence to the 'Minimize Total Cost' planning objective.",
+      "business_rules": "Planning objective prioritization (cost-based).",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Capacity constraint violation (weight)",
+      "test_type": "Boundary",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Shipment Planning and Optimization",
+      "sub_capability": "[Plan and Optimize Shipments] Capacity, weight, volume, and time-window constraints",
+      "process_name": "Transportation Management",
+      "preconditions": "Define an order release with a weight exceeding the maximum capacity of all available equipment types and carriers for the given lane. Ensure no feasible carrier/equipment combination can handle the weight.",
+      "test_data": "Order: Origin 'Seattle, WA' -> Destination 'Portland, OR', Weight: 80,000 lbs. Available Equipment: '53FT DRY VAN' (Max Weight: 45,000 lbs). Available Carrier: 'Regional Hauler' (Max Weight: 45,000 lbs).",
+      "steps": [
+        {
+          "action": "Create an Order Release with 80,000 lbs.",
+          "expected_result": "Order Release created."
+        },
+        {
+          "action": "Navigate to Shipment Management > Shipment Planning > Bulk Plan.",
+          "expected_result": "Bulk Plan screen displayed."
+        },
+        {
+          "action": "Select the Order Release and initiate a Bulk Plan run.",
+          "expected_result": "Planning process initiated."
+        },
+        {
+          "action": "Monitor the planning results.",
+          "expected_result": "The planning engine fails to create a shipment."
+        }
+      ],
+      "expected_result": "The planning engine correctly identifies that no feasible plan can be created due to the weight constraint violation, and the order remains unplanned.",
+      "business_rules": "Equipment weight capacity, carrier weight limits.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Time window constraint conflict (impossible delivery)",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Shipment Planning and Optimization",
+      "sub_capability": "[Plan and Optimize Shipments] Capacity, weight, volume, and time-window constraints",
+      "process_name": "Transportation Management",
+      "preconditions": "Define an order release with a very tight delivery time window that is physically impossible to meet given the origin, destination, and available transit times of all carriers. E.g., delivery required before pickup.",
+      "test_data": "Order: Origin 'San Francisco, CA' (Pickup 08:00-12:00), Destination 'Los Angeles, CA' (Delivery 09:00-10:00 on the same day). Transit Time: Minimum 8 hours. Carrier: 'West Coast Express'.",
+      "steps": [
+        {
+          "action": "Create an Order Release with the conflicting time windows.",
+          "expected_result": "Order Release created."
+        },
+        {
+          "action": "Navigate to Shipment Management > Shipment Planning > Bulk Plan.",
+          "expected_result": "Bulk Plan screen displayed."
+        },
+        {
+          "action": "Select the Order Release and initiate a Bulk Plan run.",
+          "expected_result": "Planning process initiated."
+        },
+        {
+          "action": "Monitor the planning results.",
+          "expected_result": "The planning engine fails to create a shipment."
+        }
+      ],
+      "expected_result": "The planning engine correctly identifies that no feasible plan can be created due to the impossible time window constraint, and the order remains unplanned.",
+      "business_rules": "Time window adherence, transit time calculation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Geographic constraint (carrier service area)",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Manage Shipment Planning and Optimization",
+      "sub_capability": "[Plan and Optimize Shipments] Geographic and carrier constraints",
+      "process_name": "Transportation Management",
+      "preconditions": "Define an order release where the origin or destination falls outside the defined service area of all available carriers. Ensure no carrier can legally or practically service the lane.",
+      "test_data": "Order: Origin 'Remote Town A, AK' -> Destination 'Remote Town B, AK'. Available Carrier: 'Alaska Hauler' (Service Area: 'Anchorage Metro Only'). No other carriers defined for this region.",
+      "steps": [
+        {
+          "action": "Create an Order Release with the remote origin/destination.",
+          "expected_result": "Order Release created."
+        },
+        {
+          "action": "Navigate to Shipment Management > Shipment Planning > Bulk Plan.",
+          "expected_result": "Bulk Plan screen displayed."
+        },
+        {
+          "action": "Select the Order Release and initiate a Bulk Plan run.",
+          "expected_result": "Planning process initiated."
+        },
+        {
+          "action": "Monitor the planning results.",
+          "expected_result": "The planning engine fails to create a shipment."
+        }
+      ],
+      "expected_result": "The planning engine correctly identifies that no feasible plan can be created due to geographic constraints (no carrier services the area), and the order remains unplanned.",
+      "business_rules": "Carrier service area definition, geographic matching.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Manual planning of a single shipment",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Manage Shipment Planning and Optimization",
+      "sub_capability": "[Plan and Optimize Shipments] Manual, automated, and batch/bulk planning modes",
+      "process_name": "Transportation Management",
+      "preconditions": "Define a single order release. Define at least one carrier and rate offering for the lane.",
+      "test_data": "Order: Origin 'Denver, CO' -> Destination 'Salt Lake City, UT'. Carrier: 'Mountain Freight'.",
+      "steps": [
+        {
+          "action": "Create an Order Release.",
+          "expected_result": "Order Release created."
+        },
+        {
+          "action": "Navigate to Shipment Management > Buy Shipments > Order Release.",
+          "expected_result": "Order Release screen displayed."
+        },
+        {
+          "action": "Search for the created Order Release.",
+          "expected_result": "Order Release found."
+        },
+        {
+          "action": "Select the Order Release and click 'Actions > Operational Planning > Create Shipment'.",
+          "expected_result": "Create Shipment screen displayed."
+        },
+        {
+          "action": "Select an available carrier and rate offering, then click 'Create Shipment'.",
+          "expected_result": "Shipment created."
+        },
+        {
+          "action": "Verify the created shipment.",
+          "expected_result": "A shipment is successfully created for the order release."
+        }
+      ],
+      "expected_result": "A single shipment is successfully created manually for the order release, demonstrating the manual planning mode.",
+      "business_rules": "Manual shipment creation process.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Automated planning of multiple orders (Bulk Plan)",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Manage Shipment Planning and Optimization",
+      "sub_capability": "[Plan and Optimize Shipments] Manual, automated, and batch/bulk planning modes",
+      "process_name": "Transportation Management",
+      "preconditions": "Define multiple order releases. Define carriers and rate offerings covering the lanes for these orders.",
+      "test_data": "Order 1: Origin 'Phoenix, AZ' -> Destination 'Las Vegas, NV'. Order 2: Origin 'Phoenix, AZ' -> Destination 'Tucson, AZ'. Carrier: 'Southwest Logistics'.",
+      "steps": [
+        {
+          "action": "Create two separate Order Releases.",
+          "expected_result": "Order Releases created."
+        },
+        {
+          "action": "Navigate to Shipment Management > Shipment Planning > Bulk Plan.",
+          "expected_result": "Bulk Plan screen displayed."
+        },
+        {
+          "action": "Select both created Order Releases and initiate a Bulk Plan run.",
+          "expected_result": "Planning process initiated."
+        },
+        {
+          "action": "Monitor the planning results.",
+          "expected_result": "Shipments are created for both order releases."
+        }
+      ],
+      "expected_result": "Multiple shipments are successfully created automatically via a Bulk Plan run, demonstrating the automated/batch planning mode.",
+      "business_rules": "Automated planning engine execution.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Court Orders"
+      ]
+    },
+    {
+      "tc_name": "Replanning after carrier cancellation",
+      "test_type": "Recovery",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Shipment Planning and Optimization",
+      "sub_capability": "[Plan and Optimize Shipments] Replanning and plan modification after disruption",
+      "process_name": "Transportation Management",
+      "preconditions": "Create and plan a shipment with a specific carrier. Ensure there is an alternative carrier and rate offering available for the same lane.",
+      "test_data": "Initial Shipment: Origin 'Orlando, FL' -> Destination 'Jacksonville, FL', Carrier: 'Sunshine Haulers'. Alternative Carrier: 'Florida Freight'.",
+      "steps": [
+        {
+          "action": "Create an Order Release and plan a shipment using 'Sunshine Haulers'.",
+          "expected_result": "Shipment created and tendered."
+        },
+        {
+          "action": "Simulate a disruption: Navigate to the created shipment, select 'Actions > Shipment Management > Change Shipment Status' and set to 'CANCELLED' (or similar, indicating carrier rejection).",
+          "expected_result": "Shipment status updated to cancelled."
+        },
+        {
+          "action": "Navigate to the original Order Release. Select 'Actions > Operational Planning > Replanning'.",
+          "expected_result": "Replanning options displayed."
+        },
+        {
+          "action": "Initiate a replan for the order release.",
+          "expected_result": "Replanning process initiated."
+        },
+        {
+          "action": "Monitor the planning results.",
+          "expected_result": "A new shipment is created using 'Florida Freight'."
+        }
+      ],
+      "expected_result": "The system successfully replans the order release and creates a new shipment with an alternative carrier after the initial carrier cancellation, demonstrating recovery from disruption.",
+      "business_rules": "Replanning logic, disruption management.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Plan modification due to increased order quantity",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Manage Shipment Planning and Optimization",
+      "sub_capability": "[Plan and Optimize Shipments] Replanning and plan modification after disruption",
+      "process_name": "Transportation Management",
+      "preconditions": "Create and plan a shipment for an order. Ensure the current shipment is not at full capacity and that increasing the order quantity would still fit within the same equipment, or require a larger one if available.",
+      "test_data": "Initial Shipment: Origin 'Detroit, MI' -> Destination 'Cleveland, OH', 10 pallets, Carrier 'Midwest Transport', Equipment '53FT DRY VAN' (Max 26 pallets). Order ID: 'ORD-001'.",
+      "steps": [
+        {
+          "action": "Create Order Release 'ORD-001' for 10 pallets and plan a shipment.",
+          "expected_result": "Shipment created for 10 pallets."
+        },
+        {
+          "action": "Modify Order Release 'ORD-001' to increase the quantity from 10 pallets to 15 pallets.",
+          "expected_result": "Order Release updated."
+        },
+        {
+          "action": "Navigate to the original shipment. Select 'Actions > Operational Planning > Modify Shipment'.",
+          "expected_result": "Modify Shipment options displayed."
+        },
+        {
+          "action": "Initiate a modification/replanning of the existing shipment to accommodate the updated order.",
+          "expected_result": "Modification process initiated."
+        },
+        {
+          "action": "Monitor the planning results and inspect the modified shipment.",
+          "expected_result": "The existing shipment is updated to include 15 pallets, still using the same equipment."
+        }
+      ],
+      "expected_result": "The existing shipment is successfully modified to accommodate the increased order quantity without creating a new shipment, demonstrating plan modification capabilities.",
+      "business_rules": "Shipment modification logic, capacity re-evaluation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Manage Performance Improvement Plan",
+        "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Individual Development Plan"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-27T15:45:57.339259+00:00"
+}

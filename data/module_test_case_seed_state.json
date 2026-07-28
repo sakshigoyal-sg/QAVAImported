@@ -1,0 +1,752 @@
+{
+  "Order Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T18:10:04Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Shipping": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T18:12:06Z",
+    "queued": 0,
+    "reason": "no evidence retrieved"
+  },
+  "Receiving": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T18:10:49Z",
+    "queued": 0,
+    "reason": "no evidence retrieved"
+  },
+  "Backlog Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T18:06:16Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Configure to Order": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T18:07:07Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Cost Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T18:07:15Z",
+    "queued": 14,
+    "reason": ""
+  },
+  "Demand Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T18:07:34Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Fiscal Document Capture": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T18:07:59Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Global Trade Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T18:08:42Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Inventory Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T18:08:49Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Maintenance": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T18:09:28Z",
+    "queued": 10,
+    "reason": ""
+  },
+  "Product Lifecycle Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T18:10:25Z",
+    "queued": 14,
+    "reason": ""
+  },
+  "Production Scheduling": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T18:10:47Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Replenishment Planning": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T18:11:15Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Sales and Operations Planning": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T18:11:36Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Service Logistics": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T18:12:04Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Supply Chain Collaboration": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:19:23Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Supply Chain Orchestration": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:22:06Z",
+    "queued": 17,
+    "reason": ""
+  },
+  "Supply Planning": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:23:35Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Transportation Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T18:13:07Z",
+    "queued": 0,
+    "reason": "no cases generated"
+  },
+  "Warehouse Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:25:11Z",
+    "queued": 12,
+    "reason": ""
+  },
+  "Flow Manufacturing": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:26:52Z",
+    "queued": 18,
+    "reason": ""
+  },
+  "IoT and Smart Manufacturing": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:28:26Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Manufacturing": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:29:44Z",
+    "queued": 14,
+    "reason": ""
+  },
+  "Mobile Manufacturing": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:31:00Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Process Manufacturing": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:32:24Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Quality Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:33:44Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Common Procurement": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:35:30Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Contracts": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:35:32Z",
+    "queued": 0,
+    "reason": "no evidence retrieved"
+  },
+  "Procurement Contracts": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:37:04Z",
+    "queued": 17,
+    "reason": ""
+  },
+  "Purchasing": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:38:36Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Self Service Procurement": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:40:10Z",
+    "queued": 13,
+    "reason": ""
+  },
+  "Sourcing": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:40:12Z",
+    "queued": 0,
+    "reason": "no evidence retrieved"
+  },
+  "Spend Classification": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:41:34Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Supplier Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:49:47Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Supplier Qualification Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:50:57Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Accounting Hub": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:55:58Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Accounts Payable": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:57:19Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Accounts Receivable": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T00:58:50Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Advanced Access Controls": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:00:10Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Advanced Financial Controls": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:01:41Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Cash Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:03:21Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Collections": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:04:50Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Expenses": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:04:52Z",
+    "queued": 0,
+    "reason": "no evidence retrieved"
+  },
+  "Financial Reporting": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:06:16Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Fixed Assets": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:07:41Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "General Ledger": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:08:58Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Intercompany Processing": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:10:28Z",
+    "queued": 17,
+    "reason": ""
+  },
+  "Joint Venture Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:11:42Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Lease Accounting": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:13:07Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Local Compliance and Reporting": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:14:31Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Payment Processing": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:15:42Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Revenue Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:17:13Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Self Service Financials": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:18:40Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Tax Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:19:59Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Treasury": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:20:01Z",
+    "queued": 0,
+    "reason": "no evidence retrieved"
+  },
+  "U.S. Federal Financials": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:21:25Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Absence Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:23:11Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Benefits": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:23:13Z",
+    "queued": 0,
+    "reason": "no evidence retrieved"
+  },
+  "Compensation": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:24:36Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Document Records": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:25:48Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Dynamic Skills": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:27:16Z",
+    "queued": 13,
+    "reason": ""
+  },
+  "Employment": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:28:45Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Global Human Resources": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:30:06Z",
+    "queued": 17,
+    "reason": ""
+  },
+  "Goal Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:31:33Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "HCM Common": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:32:51Z",
+    "queued": 17,
+    "reason": ""
+  },
+  "HCM Data Loader": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:34:10Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Journeys": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:34:12Z",
+    "queued": 0,
+    "reason": "no evidence retrieved"
+  },
+  "Learning and Development": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:35:44Z",
+    "queued": 17,
+    "reason": ""
+  },
+  "Opportunity Marketplace": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:37:03Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Oracle Me Employee Experience": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:38:15Z",
+    "queued": 14,
+    "reason": ""
+  },
+  "Payroll": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:38:17Z",
+    "queued": 0,
+    "reason": "no evidence retrieved"
+  },
+  "Performance Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:39:50Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Person Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:41:06Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Profile Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:42:31Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Recruiting": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:43:46Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Succession Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:45:08Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Talent Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:46:31Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Workforce Directory": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:47:51Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Workforce Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:49:16Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Workforce Structures": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:50:42Z",
+    "queued": 17,
+    "reason": ""
+  },
+  "B2B Commerce": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:52:49Z",
+    "queued": 6,
+    "reason": ""
+  },
+  "Case Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:54:23Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Configure Price Quote": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:55:50Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Customer Data Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:57:05Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Digital Customer Service": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:58:22Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Enterprise Contracts": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T01:59:51Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Field Service": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:01:04Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Help Desk": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:01:06Z",
+    "queued": 0,
+    "reason": "no evidence retrieved"
+  },
+  "Incentive Compensation": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:02:31Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Intelligent Advisor": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:03:59Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Knowledge Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:05:31Z",
+    "queued": 13,
+    "reason": ""
+  },
+  "Marketing": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:05:33Z",
+    "queued": 0,
+    "reason": "no evidence retrieved"
+  },
+  "Sales": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:05:35Z",
+    "queued": 0,
+    "reason": "no evidence retrieved"
+  },
+  "Sales Force Automation": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:07:08Z",
+    "queued": 12,
+    "reason": ""
+  },
+  "Sales Performance Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:08:26Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Service": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:08:28Z",
+    "queued": 0,
+    "reason": "no evidence retrieved"
+  },
+  "Service Center": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:09:51Z",
+    "queued": 12,
+    "reason": ""
+  },
+  "Service Request Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:11:21Z",
+    "queued": 17,
+    "reason": ""
+  },
+  "Subscription Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:12:42Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Grant Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:14:45Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Program Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:15:56Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Project Asset Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:17:29Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Project Billing": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:18:55Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Project Costing": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:20:29Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Project Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:21:45Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Project Planning and Scheduling": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:23:09Z",
+    "queued": 17,
+    "reason": ""
+  },
+  "Resource Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:24:20Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Account Reconciliation": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:25:58Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Financial Consolidation": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:27:33Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Planning and Budgeting": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:43:08Z",
+    "queued": 17,
+    "reason": ""
+  },
+  "Applications Security": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:30:56Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "BI Publisher": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:32:21Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Collaboration Messaging": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:33:53Z",
+    "queued": 14,
+    "reason": ""
+  },
+  "Configuration and Extensibility": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:35:12Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "Data Integration": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:36:47Z",
+    "queued": 17,
+    "reason": ""
+  },
+  "FBDI": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:36:49Z",
+    "queued": 0,
+    "reason": "no evidence retrieved"
+  },
+  "Fusion AI": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:36:51Z",
+    "queued": 0,
+    "reason": "no evidence retrieved"
+  },
+  "OIC": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:36:53Z",
+    "queued": 0,
+    "reason": "no evidence retrieved"
+  },
+  "OTBI": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:36:55Z",
+    "queued": 0,
+    "reason": "no evidence retrieved"
+  },
+  "REST APIs": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:36:57Z",
+    "queued": 0,
+    "reason": "no evidence retrieved"
+  },
+  "Reporting and Analytics": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:38:16Z",
+    "queued": 17,
+    "reason": ""
+  },
+  "Scheduled Processes": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:39:38Z",
+    "queued": 16,
+    "reason": ""
+  },
+  "Security Console": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:39:45Z",
+    "queued": 15,
+    "reason": ""
+  },
+  "User Experience (Redwood)": {
+    "seeded": true,
+    "seeded_at": "2026-07-28T02:41:20Z",
+    "queued": 17,
+    "reason": ""
+  }
+}

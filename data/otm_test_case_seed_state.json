@@ -1,0 +1,47 @@
+{
+  "Manage Transportation Network": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T15:06:46Z",
+    "queued": 6
+  },
+  "Manage Transportation Sourcing": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T15:07:06Z",
+    "queued": 8
+  },
+  "Manage Transportation Orders": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T15:07:25Z",
+    "queued": 8
+  },
+  "Manage Shipment Planning and Optimization": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T15:07:48Z",
+    "queued": 12
+  },
+  "Manage Booking / Tendering": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T15:08:10Z",
+    "queued": 12
+  },
+  "Track Shipments and Manage Events": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T15:08:32Z",
+    "queued": 8
+  },
+  "Manage Fleet": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T15:08:48Z",
+    "queued": 4
+  },
+  "Manage Freight Payment and Audit": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T15:09:06Z",
+    "queued": 8
+  },
+  "Analyze Transportation Management": {
+    "seeded": true,
+    "seeded_at": "2026-07-27T15:09:21Z",
+    "queued": 4
+  }
+}

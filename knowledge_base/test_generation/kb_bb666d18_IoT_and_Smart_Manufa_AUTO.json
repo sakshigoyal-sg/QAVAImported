@@ -1,0 +1,605 @@
+{
+  "kb_id": "bb666d18-92c9-4c4c-9e49-6ea8682c3cec",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T00:28:26.598221+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T00:28:26.598226+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "IoT and Smart Manufacturing",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "IoT and Smart Manufacturing \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "assign",
+    "assistant",
+    "auto",
+    "calendar",
+    "complete",
+    "create",
+    "discrete",
+    "disposition",
+    "during",
+    "enforce",
+    "global",
+    "integer",
+    "into",
+    "iot and smart manufacturing",
+    "issue",
+    "issuing",
+    "just\u2011in\u2011time",
+    "kanban",
+    "manufacturing",
+    "material",
+    "materials",
+    "module_seed",
+    "multiple",
+    "operation",
+    "order",
+    "pause",
+    "planning",
+    "plant",
+    "quantities",
+    "rejects",
+    "report",
+    "resume",
+    "return",
+    "scrap",
+    "split",
+    "sync",
+    "using",
+    "variance",
+    "when",
+    "with",
+    "work"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 16,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 13,
+    "negative_count": 3,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "IoT and Smart Manufacturing \u2014 Coverage Expansion",
+    "module": "IoT and Smart Manufacturing",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "IOT -1",
+        "description": "Create Manufacturing Plant with Calendar"
+      },
+      {
+        "fr_id": "IOT -2",
+        "description": "Enforce Integer Quantities When Issuing Material"
+      },
+      {
+        "fr_id": "IOT -3",
+        "description": "AI Disposition Assistant for Rejects"
+      },
+      {
+        "fr_id": "IOT -4",
+        "description": "Pause and Resume Operation During Production Execution"
+      },
+      {
+        "fr_id": "IOT -5",
+        "description": "Split Work Order Into Multiple Execution Runs"
+      },
+      {
+        "fr_id": "IOT -6",
+        "description": "Report Material Scrap in Discrete Manufacturing Work Order"
+      },
+      {
+        "fr_id": "IOT -7",
+        "description": "Issue and Return Materials Using Industrial Handheld Device"
+      },
+      {
+        "fr_id": "IOT -8",
+        "description": "Complete Operation with Variance in Process Manufacturing"
+      },
+      {
+        "fr_id": "IOT -9",
+        "description": "Kanban Planning for Just\u2011In\u2011Time Material Replenishment"
+      },
+      {
+        "fr_id": "IOT -10",
+        "description": "Assign and Sync Global Work Definitions via FBDI"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Manufacturing Plant with Calendar",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Plant Setup",
+      "process_name": "IoT and Smart Manufacturing",
+      "preconditions": "User has the 'Manufacturing Plant Administrator' role and access to the Plant Setup page.",
+      "test_data": "Plant Name: 'PlantA', Plant Code: 'PA01', Calendar: 'Standard 24/7', Work Area: 'Assembly Line 1'",
+      "steps": [
+        {
+          "action": "Navigate to Manufacturing > Setup > Plant",
+          "expected_result": "Plant list screen is displayed."
+        },
+        {
+          "action": "Click 'Create' and enter the plant name, code, and select the manufacturing calendar 'Standard 24/7'. Save.",
+          "expected_result": "New plant record is saved and appears in the plant list with the associated calendar."
+        }
+      ],
+      "expected_result": "Manufacturing plant is created and linked to the selected calendar; subsequent processes can reference this plant.",
+      "business_rules": "A manufacturing plant must be associated with a manufacturing calendar before any work orders can be scheduled.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Enforce Integer Quantities When Issuing Material",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Material Issue",
+      "process_name": "IoT and Smart Manufacturing",
+      "preconditions": "Plant has integer quantity enforcement enabled (Evidence 4). A work order with material requirement of 10 units exists.",
+      "test_data": "Issue Quantity: 10.5 units",
+      "steps": [
+        {
+          "action": "Open the work order and select 'Issue Materials'.",
+          "expected_result": "Material issue screen is displayed."
+        },
+        {
+          "action": "Enter quantity 10.5 and attempt to save.",
+          "expected_result": "System displays validation error: 'Quantity must be an integer.'"
+        }
+      ],
+      "expected_result": "The system prevents non\u2011integer quantities from being issued, preserving data integrity.",
+      "business_rules": "When integer quantity enforcement is active, material issue transactions must be whole numbers.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Route and Assign Issue"
+      ]
+    },
+    {
+      "tc_name": "AI Disposition Assistant for Rejects",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Reject Management",
+      "process_name": "IoT and Smart Manufacturing",
+      "preconditions": "AI Agent: Disposition Assistant for Rejects is enabled (Evidence 3). A work order with a completed operation is available.",
+      "test_data": "Reject Reason: 'Surface Defect', Suggested Disposition: 'Scrap'",
+      "steps": [
+        {
+          "action": "Navigate to the operation completion screen and click 'Reject'.",
+          "expected_result": "Reject entry form appears with AI suggestions."
+        },
+        {
+          "action": "Enter reject reason and accept the AI\u2011suggested disposition.",
+          "expected_result": "Disposition is recorded and inventory is updated accordingly."
+        }
+      ],
+      "expected_result": "Reject is processed using the AI suggestion, and the system reflects the appropriate inventory adjustment.",
+      "business_rules": "AI Disposition Assistant provides recommended actions for rejects to streamline decision making.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
+      ]
+    },
+    {
+      "tc_name": "Pause and Resume Operation During Production Execution",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Production Execution",
+      "process_name": "IoT and Smart Manufacturing",
+      "preconditions": "Plant has 'Pause/Resume Operations' feature enabled (Evidence 4). An active work order is in execution.",
+      "test_data": "Operation ID: 'OP1001'",
+      "steps": [
+        {
+          "action": "From the production execution screen, select the running operation and click 'Pause'.",
+          "expected_result": "Operation status changes to 'Paused' and timer stops."
+        },
+        {
+          "action": "After a delay, click 'Resume'.",
+          "expected_result": "Operation status returns to 'In Progress' and timer resumes."
+        }
+      ],
+      "expected_result": "The operation can be paused and resumed without loss of tracking data.",
+      "business_rules": "Paused operations retain their start time and accumulated labor until resumed.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Pick Production Components/Ingredients",
+        "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods"
+      ]
+    },
+    {
+      "tc_name": "Split Work Order Into Multiple Execution Runs",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Work Order Management",
+      "process_name": "IoT and Smart Manufacturing",
+      "preconditions": "Feature 'Split a Work Order into Execution Runs' is enabled (Evidence 4). A work order with quantity 100 is open.",
+      "test_data": "Split Quantities: 60 and 40",
+      "steps": [
+        {
+          "action": "Open the work order and select 'Split Execution'.",
+          "expected_result": "Split dialog appears."
+        },
+        {
+          "action": "Enter split quantities 60 and 40 and confirm.",
+          "expected_result": "Two execution runs are created, each linked to the original work order."
+        }
+      ],
+      "expected_result": "Work order is divided into two runs, allowing separate tracking of each batch.",
+      "business_rules": "Total quantity of split runs must equal the original work order quantity.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Work Relationships"
+      ]
+    },
+    {
+      "tc_name": "Report Material Scrap in Discrete Manufacturing Work Order",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Scrap Reporting",
+      "process_name": "IoT and Smart Manufacturing",
+      "preconditions": "Feature 'Report Material Scrap in a Discrete Manufacturing Work Order' is enabled (Evidence 4). A discrete work order is active.",
+      "test_data": "Scrap Quantity: 5 units, Scrap Reason: 'Damaged during handling'",
+      "steps": [
+        {
+          "action": "From the work order screen, select 'Report Scrap'.",
+          "expected_result": "Scrap entry form is displayed."
+        },
+        {
+          "action": "Enter the scrap quantity and reason, then save.",
+          "expected_result": "Scrap transaction is recorded and inventory is adjusted."
+        }
+      ],
+      "expected_result": "Scrap is captured correctly and reflected in inventory balances.",
+      "business_rules": "Scrap quantities must not exceed the quantity on hand for the operation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Issue and Return Materials Using Industrial Handheld Device",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Mobile Manufacturing",
+      "process_name": "IoT and Smart Manufacturing",
+      "preconditions": "Mobile Manufacturing is configured and handheld device is logged in. Work order is assigned to the device.",
+      "test_data": "Material: 'RAW001', Issue Qty: 20, Return Qty: 2",
+      "steps": [
+        {
+          "action": "On the handheld device, navigate to 'Issue Materials' for the work order.",
+          "expected_result": "Material list is displayed."
+        },
+        {
+          "action": "Scan the material barcode, enter issue quantity 20, and confirm.",
+          "expected_result": "Issue transaction is posted."
+        },
+        {
+          "action": "Later, select 'Return Materials', scan the same barcode, enter return quantity 2, and confirm.",
+          "expected_result": "Return transaction is posted and inventory is updated."
+        }
+      ],
+      "expected_result": "Material issue and return are processed via the handheld device without errors.",
+      "business_rules": "Returned quantity cannot exceed previously issued quantity.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Define Manufacturing Environment > Define Manufacturing Materials",
+        "Plan to Produce > Production > Execute Production > Issue and Dispense Materials"
+      ]
+    },
+    {
+      "tc_name": "Complete Operation with Variance in Process Manufacturing",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Process Manufacturing Execution",
+      "process_name": "IoT and Smart Manufacturing",
+      "preconditions": "Feature 'Complete an Operation with Variance in a Process Manufacturing Work Order' is enabled (Evidence 3). A process work order with expected output 100 units exists.",
+      "test_data": "Actual Output: 95 units, Variance Reason: 'Yield loss'",
+      "steps": [
+        {
+          "action": "Open the operation completion screen and enter actual output 95.",
+          "expected_result": "System accepts the variance and prompts for a reason."
+        },
+        {
+          "action": "Enter variance reason and confirm completion.",
+          "expected_result": "Operation is closed with recorded variance; downstream calculations use the actual output."
+        }
+      ],
+      "expected_result": "Operation completes with recorded variance, and the work order reflects the reduced output.",
+      "business_rules": "Variance must be documented to maintain traceability.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Kanban Planning for Just\u2011In\u2011Time Material Replenishment",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Kanban Management",
+      "process_name": "IoT and Smart Manufacturing",
+      "preconditions": "Kanban Planning feature is enabled (Evidence 5). A Kanban card for material 'COMP001' exists.",
+      "test_data": "Kanban Card: 'K001', Reorder Point: 50 units, Order Quantity: 200 units",
+      "steps": [
+        {
+          "action": "Navigate to Kanban Administration Workspace and view card K001.",
+          "expected_result": "Kanban details are displayed."
+        },
+        {
+          "action": "Trigger a replenishment event when inventory falls to 45 units.",
+          "expected_result": "System generates a purchase order for 200 units."
+        }
+      ],
+      "expected_result": "Kanban planning automatically creates replenishment orders based on defined thresholds.",
+      "business_rules": "Replenishment is triggered when inventory \u2264 reorder point.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Assign and Sync Global Work Definitions via FBDI",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Work Definition Management",
+      "process_name": "IoT and Smart Manufacturing",
+      "preconditions": "FBDI (File-Based Data Import) is enabled and user has import privileges.",
+      "test_data": "CSV File: WorkDefinition.csv containing Work Definition ID 'WD100', Operations list, and routing.",
+      "steps": [
+        {
+          "action": "Upload the CSV file through the FBDI import interface.",
+          "expected_result": "File is accepted and processing starts."
+        },
+        {
+          "action": "Monitor the import job until completion.",
+          "expected_result": "Import job succeeds; work definition WD100 is created and visible in the Global Work Definitions list."
+        }
+      ],
+      "expected_result": "Global work definition is successfully imported and synchronized across the organization.",
+      "business_rules": "All required fields must be present in the import file; duplicate IDs cause import failure.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Schedules > Manage and Assign Work Patterns",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian"
+      ]
+    },
+    {
+      "tc_name": "AI Work Order Completion Assistant",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Work Order Completion",
+      "process_name": "IoT and Smart Manufacturing",
+      "preconditions": "AI Agent: Work Order Completion Assistant is enabled (Evidence 7). An open work order with pending operations exists.",
+      "test_data": "Work Order ID: 'WO1234'",
+      "steps": [
+        {
+          "action": "Open the work order and click 'Complete'.",
+          "expected_result": "AI assistant suggests next steps and highlights any missing data."
+        },
+        {
+          "action": "Accept the AI recommendations and confirm completion.",
+          "expected_result": "Work order status changes to 'Completed' and related transactions are posted."
+        }
+      ],
+      "expected_result": "Work order is completed with AI guidance, reducing manual errors.",
+      "business_rules": "AI assistant validates that all required operations are finished before allowing completion.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Work Relationships"
+      ]
+    },
+    {
+      "tc_name": "Enforce Integer Quantities for Orderless Transactions",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Orderless Transactions",
+      "process_name": "IoT and Smart Manufacturing",
+      "preconditions": "Feature 'Enforce Integer Quantities for Materials in Orderless Transactions' is active (Evidence 6). User attempts to record an orderless issue.",
+      "test_data": "Issue Quantity: 3.7 units",
+      "steps": [
+        {
+          "action": "Navigate to Orderless Issue screen and enter quantity 3.7.",
+          "expected_result": "System displays validation error: 'Quantity must be an integer.'"
+        }
+      ],
+      "expected_result": "The system rejects the non\u2011integer quantity, ensuring compliance with the integer enforcement rule.",
+      "business_rules": "Orderless material transactions must use whole numbers when integer enforcement is enabled.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Process Customer Asset Transactions",
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage Employee Payroll Data > Manage Payroll Transactions"
+      ]
+    },
+    {
+      "tc_name": "AI Operations Assignment Assistant",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Operation Scheduling",
+      "process_name": "IoT and Smart Manufacturing",
+      "preconditions": "AI Agent: Operations Assignment Assistant is enabled (Evidence 6). A work order with unassigned operations exists.",
+      "test_data": "Work Order ID: 'WO5678', Available Work Center: 'WC01'",
+      "steps": [
+        {
+          "action": "Open the work order and select 'Assign Operations'.",
+          "expected_result": "AI assistant proposes optimal work center assignments."
+        },
+        {
+          "action": "Accept the suggested assignment for operation 1 to work center WC01.",
+          "expected_result": "Operation is assigned and schedule is updated."
+        }
+      ],
+      "expected_result": "Operations are assigned using AI recommendations, improving scheduling efficiency.",
+      "business_rules": "AI considers work center capacity and skill set when proposing assignments.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Temporary Assignment"
+      ]
+    },
+    {
+      "tc_name": "Track Parent and Child Lots for Multi\u2011Run Batches",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Lot Tracking",
+      "process_name": "IoT and Smart Manufacturing",
+      "preconditions": "Feature 'Track Parent and Child Lots for Batches with Multiple Execution Runs' is enabled (Evidence 5). A batch work order with two execution runs is created.",
+      "test_data": "Parent Lot: 'LOT1000', Child Lots: 'LOT1000-1', 'LOT1000-2'",
+      "steps": [
+        {
+          "action": "Execute first run and generate child lot LOT1000-1.",
+          "expected_result": "System records child lot linked to parent."
+        },
+        {
+          "action": "Execute second run and generate child lot LOT1000-2.",
+          "expected_result": "Second child lot is recorded with the same parent linkage."
+        },
+        {
+          "action": "View batch traceability report.",
+          "expected_result": "Report shows parent lot with both child lots and their quantities."
+        }
+      ],
+      "expected_result": "Parent\u2011child lot relationships are maintained across multiple execution runs.",
+      "business_rules": "All child lots must reference the original parent lot for traceability.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Track Live Lead Behavior"
+      ]
+    },
+    {
+      "tc_name": "Control Access to Reopen Closed Work Orders",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Security & Access",
+      "process_name": "IoT and Smart Manufacturing",
+      "preconditions": "Security profile restricts 'Reopen Work Order' permission. Work order WO9012 is in status 'Closed'.",
+      "test_data": "User Role: 'Production Operator' (no reopen rights)",
+      "steps": [
+        {
+          "action": "Log in as Production Operator and attempt to select 'Reopen' on work order WO9012.",
+          "expected_result": "System disables the Reopen button or shows 'Insufficient privileges' message."
+        }
+      ],
+      "expected_result": "User cannot reopen a closed work order, enforcing security controls.",
+      "business_rules": "Only users with explicit permission can change a closed work order's status.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
+      ]
+    },
+    {
+      "tc_name": "Use Built\u2011in KPIs to Filter Work Execution Objects",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "KPI Filtering",
+      "process_name": "IoT and Smart Manufacturing",
+      "preconditions": "Built\u2011in KPI filters are enabled (Evidence 5). Work execution objects with varying performance metrics exist.",
+      "test_data": "KPI Filter: 'Yield > 95%'",
+      "steps": [
+        {
+          "action": "Navigate to Work Execution Objects list and apply KPI filter 'Yield > 95%'.",
+          "expected_result": "List displays only execution objects meeting the KPI criteria."
+        }
+      ],
+      "expected_result": "KPI filter correctly narrows the view to high\u2011yield execution objects.",
+      "business_rules": "KPI filters must reflect real\u2011time performance data.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:36:49.111431+00:00"
+}

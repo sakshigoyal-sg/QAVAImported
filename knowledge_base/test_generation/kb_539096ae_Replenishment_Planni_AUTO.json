@@ -1,0 +1,600 @@
+{
+  "kb_id": "539096ae-94a1-4f3d-9acd-76c417701680",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-27T18:11:15.284021+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-25T18:11:15.284027+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Replenishment Planning",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Replenishment Planning \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "(eoq)",
+    "(vmi)",
+    "access",
+    "area",
+    "auto",
+    "calculation",
+    "create",
+    "creation",
+    "data",
+    "demand",
+    "dynamic",
+    "echelons",
+    "economic",
+    "invalid",
+    "inventory",
+    "layout",
+    "missing",
+    "module_seed",
+    "multiple",
+    "order",
+    "page",
+    "plan",
+    "planning",
+    "privileges",
+    "quantity",
+    "replenishment",
+    "replenishment planning",
+    "segmentation",
+    "vendor-managed",
+    "view",
+    "with",
+    "work"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 16,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 13,
+    "negative_count": 3,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Replenishment Planning \u2014 Coverage Expansion",
+    "module": "Replenishment Planning",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "REPL-1",
+        "description": "Replenishment Planning Work Area Access"
+      },
+      {
+        "fr_id": "REPL-2",
+        "description": "Create Replenishment Plan"
+      },
+      {
+        "fr_id": "REPL-3",
+        "description": "View Replenishment Plan"
+      },
+      {
+        "fr_id": "REPL-4",
+        "description": "Dynamic Demand Segmentation"
+      },
+      {
+        "fr_id": "REPL-5",
+        "description": "Economic Order Quantity (EOQ) Calculation"
+      },
+      {
+        "fr_id": "REPL-6",
+        "description": "Replenishment Planning with Invalid Data"
+      },
+      {
+        "fr_id": "REPL-7",
+        "description": "Page Layout Creation"
+      },
+      {
+        "fr_id": "REPL-8",
+        "description": "Replenishment Planning with Missing Privileges"
+      },
+      {
+        "fr_id": "REPL-9",
+        "description": "Vendor-Managed Inventory (VMI) Replenishment"
+      },
+      {
+        "fr_id": "REPL-10",
+        "description": "Replenishment Planning with Multiple Echelons"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Replenishment Planning Work Area Access",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Replenishment Planning",
+      "process_name": "Replenishment Planning",
+      "preconditions": "Replenishment Planning feature is enabled, user has required job role",
+      "test_data": "Valid user credentials",
+      "steps": [
+        {
+          "action": "Log in to Oracle Fusion Cloud",
+          "expected_result": "Login successful"
+        },
+        {
+          "action": "Navigate to Supply Chain Planning group",
+          "expected_result": "Replenishment Planning work area is accessible"
+        }
+      ],
+      "expected_result": "User can access Replenishment Planning work area",
+      "business_rules": "Opt-in to Replenishment Planning feature, assign job role to user",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Create Replenishment Plan",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Replenishment Planning",
+      "process_name": "Replenishment Planning",
+      "preconditions": "Replenishment Planning work area is accessible",
+      "test_data": "Valid plan details",
+      "steps": [
+        {
+          "action": "Open Replenishment Planning work area",
+          "expected_result": "Work area is open"
+        },
+        {
+          "action": "Create new replenishment plan",
+          "expected_result": "Plan is created successfully"
+        }
+      ],
+      "expected_result": "Replenishment plan is created",
+      "business_rules": "Plan creation requires valid details",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan",
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment"
+      ]
+    },
+    {
+      "tc_name": "View Replenishment Plan",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Replenishment Planning",
+      "process_name": "Replenishment Planning",
+      "preconditions": "Replenishment plan is created",
+      "test_data": "Valid plan ID",
+      "steps": [
+        {
+          "action": "Open Replenishment Planning work area",
+          "expected_result": "Work area is open"
+        },
+        {
+          "action": "Open existing replenishment plan",
+          "expected_result": "Plan details are displayed"
+        }
+      ],
+      "expected_result": "Replenishment plan details are displayed",
+      "business_rules": "Plan details are viewable after creation",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment",
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process"
+      ]
+    },
+    {
+      "tc_name": "Dynamic Demand Segmentation",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Replenishment Planning",
+      "process_name": "Replenishment Planning",
+      "preconditions": "Replenishment Planning work area is accessible",
+      "test_data": "Valid item-location combinations",
+      "steps": [
+        {
+          "action": "Open Replenishment Planning work area",
+          "expected_result": "Work area is open"
+        },
+        {
+          "action": "Perform dynamic demand segmentation",
+          "expected_result": "Item-location combinations are segmented"
+        }
+      ],
+      "expected_result": "Item-location combinations are segmented",
+      "business_rules": "Segmentation requires valid item-location combinations",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Demand Planning > Maintain Demand Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Demand Planning > Manage Demand Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Economic Order Quantity (EOQ) Calculation",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Replenishment Planning",
+      "process_name": "Replenishment Planning",
+      "preconditions": "Replenishment Planning work area is accessible",
+      "test_data": "Valid item details",
+      "steps": [
+        {
+          "action": "Open Replenishment Planning work area",
+          "expected_result": "Work area is open"
+        },
+        {
+          "action": "Calculate EOQ for an item",
+          "expected_result": "EOQ is calculated successfully"
+        }
+      ],
+      "expected_result": "EOQ is calculated",
+      "business_rules": "EOQ calculation requires valid item details",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Replenishment Planning with Invalid Data",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Replenishment Planning",
+      "process_name": "Replenishment Planning",
+      "preconditions": "Replenishment Planning work area is accessible",
+      "test_data": "Invalid plan details",
+      "steps": [
+        {
+          "action": "Open Replenishment Planning work area",
+          "expected_result": "Work area is open"
+        },
+        {
+          "action": "Create new replenishment plan with invalid data",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Error message is displayed",
+      "business_rules": "Invalid data prevents plan creation",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Page Layout Creation",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Replenishment Planning",
+      "process_name": "Replenishment Planning",
+      "preconditions": "Replenishment Planning work area is accessible",
+      "test_data": "Valid page layout details",
+      "steps": [
+        {
+          "action": "Open Replenishment Planning work area",
+          "expected_result": "Work area is open"
+        },
+        {
+          "action": "Create new page layout",
+          "expected_result": "Page layout is created successfully"
+        }
+      ],
+      "expected_result": "Page layout is created",
+      "business_rules": "Page layout creation requires valid details",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Replenishment Planning with Missing Privileges",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Replenishment Planning",
+      "process_name": "Replenishment Planning",
+      "preconditions": "Replenishment Planning work area is accessible",
+      "test_data": "User without required privileges",
+      "steps": [
+        {
+          "action": "Log in as user without required privileges",
+          "expected_result": "Login successful"
+        },
+        {
+          "action": "Navigate to Replenishment Planning work area",
+          "expected_result": "Access denied error is displayed"
+        }
+      ],
+      "expected_result": "Access denied error is displayed",
+      "business_rules": "Required privileges are necessary for access",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Vendor-Managed Inventory (VMI) Replenishment",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Replenishment Planning",
+      "process_name": "Replenishment Planning",
+      "preconditions": "VMI is set up",
+      "test_data": "Valid VMI details",
+      "steps": [
+        {
+          "action": "Open Replenishment Planning work area",
+          "expected_result": "Work area is open"
+        },
+        {
+          "action": "Perform VMI replenishment",
+          "expected_result": "VMI replenishment is successful"
+        }
+      ],
+      "expected_result": "VMI replenishment is successful",
+      "business_rules": "VMI replenishment requires valid VMI details",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment",
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process"
+      ]
+    },
+    {
+      "tc_name": "Replenishment Planning with Multiple Echelons",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Replenishment Planning",
+      "process_name": "Replenishment Planning",
+      "preconditions": "Replenishment Planning work area is accessible",
+      "test_data": "Valid multi-echelon details",
+      "steps": [
+        {
+          "action": "Open Replenishment Planning work area",
+          "expected_result": "Work area is open"
+        },
+        {
+          "action": "Perform replenishment planning with multiple echelons",
+          "expected_result": "Replenishment planning is successful"
+        }
+      ],
+      "expected_result": "Replenishment planning is successful",
+      "business_rules": "Multi-echelon replenishment planning requires valid details",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Replenishment Planning with Invalid Echelon Details",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Replenishment Planning",
+      "process_name": "Replenishment Planning",
+      "preconditions": "Replenishment Planning work area is accessible",
+      "test_data": "Invalid multi-echelon details",
+      "steps": [
+        {
+          "action": "Open Replenishment Planning work area",
+          "expected_result": "Work area is open"
+        },
+        {
+          "action": "Perform replenishment planning with invalid echelon details",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Error message is displayed",
+      "business_rules": "Invalid echelon details prevent replenishment planning",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Replenishment Planning with Demand Segmentation",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Replenishment Planning",
+      "process_name": "Replenishment Planning",
+      "preconditions": "Replenishment Planning work area is accessible",
+      "test_data": "Valid demand segmentation details",
+      "steps": [
+        {
+          "action": "Open Replenishment Planning work area",
+          "expected_result": "Work area is open"
+        },
+        {
+          "action": "Perform demand segmentation",
+          "expected_result": "Demand segmentation is successful"
+        }
+      ],
+      "expected_result": "Demand segmentation is successful",
+      "business_rules": "Demand segmentation requires valid details",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Demand Planning > Maintain Demand Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Demand Planning > Manage Demand Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Replenishment Planning with Service Level-Based Inventory Policies",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Replenishment Planning",
+      "process_name": "Replenishment Planning",
+      "preconditions": "Replenishment Planning work area is accessible",
+      "test_data": "Valid service level-based inventory policy details",
+      "steps": [
+        {
+          "action": "Open Replenishment Planning work area",
+          "expected_result": "Work area is open"
+        },
+        {
+          "action": "Perform replenishment planning with service level-based inventory policies",
+          "expected_result": "Replenishment planning is successful"
+        }
+      ],
+      "expected_result": "Replenishment planning is successful",
+      "business_rules": "Service level-based inventory policies require valid details",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment",
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process"
+      ]
+    },
+    {
+      "tc_name": "Replenishment Planning with Time-Phased Inventory Replenishment",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Replenishment Planning",
+      "process_name": "Replenishment Planning",
+      "preconditions": "Replenishment Planning work area is accessible",
+      "test_data": "Valid time-phased inventory replenishment details",
+      "steps": [
+        {
+          "action": "Open Replenishment Planning work area",
+          "expected_result": "Work area is open"
+        },
+        {
+          "action": "Perform time-phased inventory replenishment",
+          "expected_result": "Time-phased inventory replenishment is successful"
+        }
+      ],
+      "expected_result": "Time-phased inventory replenishment is successful",
+      "business_rules": "Time-phased inventory replenishment requires valid details",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment",
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process"
+      ]
+    },
+    {
+      "tc_name": "Replenishment Planning with End Item Substitution",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Replenishment Planning",
+      "process_name": "Replenishment Planning",
+      "preconditions": "Replenishment Planning work area is accessible",
+      "test_data": "Valid end item substitution details",
+      "steps": [
+        {
+          "action": "Open Replenishment Planning work area",
+          "expected_result": "Work area is open"
+        },
+        {
+          "action": "Perform end item substitution",
+          "expected_result": "End item substitution is successful"
+        }
+      ],
+      "expected_result": "End item substitution is successful",
+      "business_rules": "End item substitution requires valid details",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Replenishment Planning with Supersession",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Replenishment Planning",
+      "process_name": "Replenishment Planning",
+      "preconditions": "Replenishment Planning work area is accessible",
+      "test_data": "Valid supersession details",
+      "steps": [
+        {
+          "action": "Open Replenishment Planning work area",
+          "expected_result": "Work area is open"
+        },
+        {
+          "action": "Perform supersession",
+          "expected_result": "Supersession is successful"
+        }
+      ],
+      "expected_result": "Supersession is successful",
+      "business_rules": "Supersession requires valid details",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:36:59.984774+00:00"
+}

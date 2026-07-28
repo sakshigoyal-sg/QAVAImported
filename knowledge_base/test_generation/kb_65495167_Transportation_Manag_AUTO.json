@@ -1,0 +1,526 @@
+{
+  "kb_id": "65495167-f50f-4852-a88d-ae6b6f6b961e",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-27T15:08:10.315888+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-25T15:08:10.315895+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Transportation Management",
+    "oracle_release": "AUTO",
+    "doc_type": "otm_test_case_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Transportation Management \u2014 Manage Booking / Tendering",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "acceptance",
+    "alternate",
+    "appointment",
+    "auto",
+    "carrier",
+    "creation",
+    "dock",
+    "drives",
+    "export",
+    "management",
+    "manual",
+    "otm_test_case_seed",
+    "outbound",
+    "overbooking",
+    "pickup",
+    "prevents",
+    "ranking",
+    "re-tender",
+    "rejection",
+    "rejects",
+    "rest",
+    "scheduling",
+    "sequencing",
+    "shipment",
+    "slot",
+    "successful",
+    "tender",
+    "timeout",
+    "transmission",
+    "transportation management"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 12,
+    "requirements_count": 12,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 1,
+    "boundary_count": 2,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Transportation Management \u2014 Manage Booking / Tendering",
+    "module": "Transportation Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "OTM-MANA-1",
+        "description": "Successful Tender Creation and Acceptance"
+      },
+      {
+        "fr_id": "OTM-MANA-2",
+        "description": "Carrier Rejects Tender"
+      },
+      {
+        "fr_id": "OTM-MANA-3",
+        "description": "Tender Timeout and Auto Re-tender to Next Carrier"
+      },
+      {
+        "fr_id": "OTM-MANA-4",
+        "description": "Manual Re-tender to Alternate Carrier After Rejection"
+      },
+      {
+        "fr_id": "OTM-MANA-5",
+        "description": "Carrier Ranking Drives Tender Sequencing"
+      },
+      {
+        "fr_id": "OTM-MANA-6",
+        "description": "Successful Pickup Appointment Scheduling"
+      },
+      {
+        "fr_id": "OTM-MANA-7",
+        "description": "Dock Slot Management Prevents Overbooking"
+      },
+      {
+        "fr_id": "OTM-MANA-8",
+        "description": "EDI 204 Outbound Tender Transmission"
+      },
+      {
+        "fr_id": "OTM-MANA-9",
+        "description": "REST API Shipment Export to Carrier Portal"
+      },
+      {
+        "fr_id": "OTM-MANA-10",
+        "description": "Tender Rejection by Carrier Due to Capacity"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Successful Tender Creation and Acceptance",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Manage Booking / Tendering",
+      "sub_capability": "Tender creation and transmission to carrier",
+      "process_name": "Transportation Management",
+      "preconditions": "Shipment planned and rated. Primary carrier 'Carrier A' configured with a valid tender contact.",
+      "test_data": "Shipment ID: 'SHIP_001', Origin: 'Chicago, IL', Destination: 'Dallas, TX', Carrier: 'Carrier A', Rate: '1500 USD'",
+      "steps": [
+        {
+          "action": "Navigate to Shipment Manager and select 'SHIP_001'.",
+          "expected_result": "Shipment details displayed."
+        },
+        {
+          "action": "Click 'Actions' -> 'Shipment Management' -> 'Tender' -> 'Tender Shipment'.",
+          "expected_result": "Tender screen displayed with 'Carrier A' pre-populated."
+        },
+        {
+          "action": "Confirm tender details and click 'OK'.",
+          "expected_result": "Tender created and transmitted to 'Carrier A'. Tender status changes to 'TENDERED'."
+        },
+        {
+          "action": "Simulate carrier acceptance (e.g., via 'Actions' -> 'Tender' -> 'Accept Tender' for testing purposes or via inbound EDI 990).",
+          "expected_result": "Tender status changes to 'ACCEPTED'."
+        }
+      ],
+      "expected_result": "Shipment successfully tendered to and accepted by the primary carrier.",
+      "business_rules": "Standard tender process flow.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Carrier Rejects Tender",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Booking / Tendering",
+      "sub_capability": "Tender acceptance / rejection capture",
+      "process_name": "Transportation Management",
+      "preconditions": "Shipment planned and rated. Primary carrier 'Carrier B' configured with a valid tender contact.",
+      "test_data": "Shipment ID: 'SHIP_002', Origin: 'New York, NY', Destination: 'Miami, FL', Carrier: 'Carrier B', Rate: '1800 USD'",
+      "steps": [
+        {
+          "action": "Create and transmit tender to 'Carrier B' for 'SHIP_002'.",
+          "expected_result": "Tender status 'TENDERED'."
+        },
+        {
+          "action": "Simulate carrier rejection (e.g., via 'Actions' -> 'Tender' -> 'Reject Tender' for testing purposes or via inbound EDI 990 with rejection reason).",
+          "expected_result": "Tender status changes to 'REJECTED'. Tender history updated with rejection reason."
+        }
+      ],
+      "expected_result": "Tender successfully rejected by the carrier, and rejection captured in OTM.",
+      "business_rules": "Tender rejection process.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Tender Timeout and Auto Re-tender to Next Carrier",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Booking / Tendering",
+      "sub_capability": "Tender timeout and auto re-tender",
+      "process_name": "Transportation Management",
+      "preconditions": "Shipment planned and rated. Tender configuration for auto re-tender enabled. Primary carrier 'Carrier C' and secondary carrier 'Carrier D' defined in a tender group/lane with a short tender timeout (e.g., 5 minutes).",
+      "test_data": "Shipment ID: 'SHIP_003', Origin: 'Los Angeles, CA', Destination: 'Phoenix, AZ', Primary Carrier: 'Carrier C', Secondary Carrier: 'Carrier D', Tender Timeout: '5 minutes'",
+      "steps": [
+        {
+          "action": "Create and transmit tender to 'Carrier C' for 'SHIP_003'.",
+          "expected_result": "Tender status 'TENDERED'."
+        },
+        {
+          "action": "Wait for the configured tender timeout period without carrier response.",
+          "expected_result": "OTM automatically cancels the tender to 'Carrier C' and creates/transmits a new tender to 'Carrier D'. Tender status for 'Carrier C' becomes 'TIMED OUT', and for 'Carrier D' becomes 'TENDERED'."
+        }
+      ],
+      "expected_result": "Tender times out for the primary carrier and is automatically re-tendered to the next available carrier.",
+      "business_rules": "Auto re-tender logic based on tender timeout and carrier ranking.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Manual Re-tender to Alternate Carrier After Rejection",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Manage Booking / Tendering",
+      "sub_capability": "Manual re-tender to alternate carrier",
+      "process_name": "Transportation Management",
+      "preconditions": "Shipment 'SHIP_004' has been tendered to 'Carrier E' and subsequently rejected.",
+      "test_data": "Shipment ID: 'SHIP_004', Origin: 'Denver, CO', Destination: 'Salt Lake City, UT', Rejected Carrier: 'Carrier E', Alternate Carrier: 'Carrier F'",
+      "steps": [
+        {
+          "action": "Navigate to Shipment Manager and select 'SHIP_004'.",
+          "expected_result": "Shipment details displayed, tender status 'REJECTED'."
+        },
+        {
+          "action": "Click 'Actions' -> 'Shipment Management' -> 'Tender' -> 'Re-tender Shipment'.",
+          "expected_result": "Re-tender screen displayed, allowing selection of an alternate carrier."
+        },
+        {
+          "action": "Select 'Carrier F' from the available carriers and click 'OK'.",
+          "expected_result": "New tender created and transmitted to 'Carrier F'. Tender status changes to 'TENDERED'."
+        }
+      ],
+      "expected_result": "Shipment successfully re-tendered manually to an alternate carrier after initial rejection.",
+      "business_rules": "Manual re-tender process.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Carrier Ranking Drives Tender Sequencing",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Manage Booking / Tendering",
+      "sub_capability": "Carrier ranking / preference-driven tender sequencing",
+      "process_name": "Transportation Management",
+      "preconditions": "Lane 'Lane 2: Houston, TX -> Atlanta, GA' configured with a tender group/lane bid list, where 'Carrier G' is ranked higher than 'Carrier H'.",
+      "test_data": "Shipment ID: 'SHIP_005', Origin: 'Houston, TX', Destination: 'Atlanta, GA', Carrier Ranking: 'Carrier G' (Rank 1), 'Carrier H' (Rank 2)",
+      "steps": [
+        {
+          "action": "Create a new shipment 'SHIP_005' matching the configured lane.",
+          "expected_result": "Shipment created."
+        },
+        {
+          "action": "Plan and rate the shipment.",
+          "expected_result": "Shipment has a planned cost."
+        },
+        {
+          "action": "Initiate tender for 'SHIP_005'.",
+          "expected_result": "OTM automatically selects 'Carrier G' as the first carrier to tender to, based on ranking."
+        },
+        {
+          "action": "Verify the tender details.",
+          "expected_result": "Tender created for 'Carrier G'."
+        }
+      ],
+      "expected_result": "Tender is correctly initiated with the highest-ranked carrier according to the configured preferences.",
+      "business_rules": "Carrier ranking and tender sequencing logic.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Successful Pickup Appointment Scheduling",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Manage Booking / Tendering",
+      "sub_capability": "Pickup and delivery appointment scheduling",
+      "process_name": "Transportation Management",
+      "preconditions": "Shipment 'SHIP_006' is planned and tendered. Facility 'Warehouse A' configured for appointment scheduling.",
+      "test_data": "Shipment ID: 'SHIP_006', Origin Facility: 'Warehouse A', Desired Pickup Date: '2024-10-26', Desired Pickup Time: '10:00 AM'",
+      "steps": [
+        {
+          "action": "Navigate to Shipment Manager and select 'SHIP_006'.",
+          "expected_result": "Shipment details displayed."
+        },
+        {
+          "action": "Click 'Actions' -> 'Shipment Management' -> 'Appointments' -> 'Schedule Pickup Appointment'.",
+          "expected_result": "Appointment scheduling screen displayed for 'Warehouse A'."
+        },
+        {
+          "action": "Select an available time slot on '2024-10-26' at '10:00 AM' and confirm.",
+          "expected_result": "Pickup appointment successfully scheduled. Shipment event 'PICKUP_APPOINTMENT_SCHEDULED' recorded."
+        }
+      ],
+      "expected_result": "Pickup appointment successfully scheduled for the shipment.",
+      "business_rules": "Appointment scheduling process.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Dock Slot Management Prevents Overbooking",
+      "test_type": "Boundary",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Manage Booking / Tendering",
+      "sub_capability": "Dock/facility appointment slot management",
+      "process_name": "Transportation Management",
+      "preconditions": "Facility 'Distribution Center B' configured with 2 dock doors, each allowing 1 appointment per hour. Two appointments already scheduled for '2024-10-27 09:00 AM'.",
+      "test_data": "Facility: 'Distribution Center B', Dock Doors: 2, Appointments Scheduled: 2 for '2024-10-27 09:00 AM', Shipment ID: 'SHIP_007'",
+      "steps": [
+        {
+          "action": "Attempt to schedule a pickup appointment for 'SHIP_007' at 'Distribution Center B' for '2024-10-27 09:00 AM'.",
+          "expected_result": "System indicates no available slots for the selected time, or presents an error message preventing overbooking."
+        },
+        {
+          "action": "Attempt to schedule for '2024-10-27 10:00 AM'.",
+          "expected_result": "Available slots are shown for '10:00 AM'."
+        }
+      ],
+      "expected_result": "OTM correctly prevents scheduling an appointment when all dock slots are occupied for a given time, demonstrating effective slot management.",
+      "business_rules": "Dock capacity and appointment slot management rules.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "EDI 204 Outbound Tender Transmission",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Booking / Tendering",
+      "sub_capability": "EDI 204 (tender) / 990 (response) / 214 (status) outbound",
+      "process_name": "Transportation Management",
+      "preconditions": "Integration configured for EDI 204 outbound to 'Carrier I'. Shipment 'SHIP_008' is planned and ready for tender.",
+      "test_data": "Shipment ID: 'SHIP_008', Carrier: 'Carrier I', EDI Profile: 'EDI_204_PROFILE'",
+      "steps": [
+        {
+          "action": "Create and transmit tender for 'SHIP_008' to 'Carrier I'.",
+          "expected_result": "Tender status 'TENDERED'."
+        },
+        {
+          "action": "Verify the outbound transmission queue/log for an EDI 204 message.",
+          "expected_result": "An EDI 204 message is generated and sent to the configured integration endpoint for 'Carrier I', containing shipment and tender details."
+        }
+      ],
+      "expected_result": "EDI 204 tender message successfully generated and transmitted to the carrier.",
+      "business_rules": "EDI 204 generation and transmission rules.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Manage Outbound Interfaces"
+      ]
+    },
+    {
+      "tc_name": "REST API Shipment Export to Carrier Portal",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Manage Booking / Tendering",
+      "sub_capability": "REST API shipment export to carrier/3PL portals",
+      "process_name": "Transportation Management",
+      "preconditions": "REST API integration configured to export shipment data to 'Carrier J' portal upon tender acceptance. Shipment 'SHIP_009' is tendered and accepted.",
+      "test_data": "Shipment ID: 'SHIP_009', Carrier: 'Carrier J', REST API Endpoint: 'https://carrierj.com/api/shipments'",
+      "steps": [
+        {
+          "action": "Create and transmit tender for 'SHIP_009' to 'Carrier J'.",
+          "expected_result": "Tender status 'TENDERED'."
+        },
+        {
+          "action": "Simulate carrier acceptance of the tender.",
+          "expected_result": "Tender status 'ACCEPTED'."
+        },
+        {
+          "action": "Verify the integration logs or the 'Carrier J' portal for the exported shipment data.",
+          "expected_result": "Shipment details for 'SHIP_009' are successfully exported via REST API to 'Carrier J' portal."
+        }
+      ],
+      "expected_result": "Shipment data successfully exported to the carrier portal via REST API upon tender acceptance.",
+      "business_rules": "REST API integration trigger and data mapping.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Export Process"
+      ]
+    },
+    {
+      "tc_name": "Tender Rejection by Carrier Due to Capacity",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Booking / Tendering",
+      "sub_capability": "Tender acceptance / rejection capture",
+      "process_name": "Transportation Management",
+      "preconditions": "Shipment 'SHIP_010' is planned. Carrier 'Carrier K' is configured.",
+      "test_data": "Shipment ID: 'SHIP_010', Origin: 'Seattle, WA', Destination: 'Portland, OR', Carrier: 'Carrier K', Rejection Reason: 'NO CAPACITY'",
+      "steps": [
+        {
+          "action": "Create and transmit tender to 'Carrier K' for 'SHIP_010'.",
+          "expected_result": "Tender status 'TENDERED'."
+        },
+        {
+          "action": "Simulate carrier rejection with a specific reason 'NO CAPACITY' (e.g., via inbound EDI 990 or manual rejection in OTM).",
+          "expected_result": "Tender status changes to 'REJECTED'. The rejection reason 'NO CAPACITY' is recorded in the tender history."
+        }
+      ],
+      "expected_result": "Tender rejection with a specific reason is accurately captured and displayed in OTM.",
+      "business_rules": "Tender rejection reason capture.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Manual Re-tender to a Previously Rejected Carrier (Override)",
+      "test_type": "Boundary",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Manage Booking / Tendering",
+      "sub_capability": "Manual re-tender to alternate carrier",
+      "process_name": "Transportation Management",
+      "preconditions": "Shipment 'SHIP_011' was previously tendered to 'Carrier L' and rejected. OTM configuration allows re-tendering to previously rejected carriers.",
+      "test_data": "Shipment ID: 'SHIP_011', Previously Rejected Carrier: 'Carrier L'",
+      "steps": [
+        {
+          "action": "Navigate to Shipment Manager and select 'SHIP_011'.",
+          "expected_result": "Shipment details displayed, tender status 'REJECTED'."
+        },
+        {
+          "action": "Click 'Actions' -> 'Shipment Management' -> 'Tender' -> 'Re-tender Shipment'.",
+          "expected_result": "Re-tender screen displayed."
+        },
+        {
+          "action": "Select 'Carrier L' from the available carriers (if allowed by configuration) and click 'OK'.",
+          "expected_result": "New tender created and transmitted to 'Carrier L'. Tender status changes to 'TENDERED'."
+        }
+      ],
+      "expected_result": "System allows manual re-tender to a carrier that previously rejected the tender, demonstrating flexibility in tender management.",
+      "business_rules": "Manual re-tender override logic for previously rejected carriers.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "EDI 214 Outbound Status Update on Tender Acceptance",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Manage Booking / Tendering",
+      "sub_capability": "EDI 204 (tender) / 990 (response) / 214 (status) outbound",
+      "process_name": "Transportation Management",
+      "preconditions": "Integration configured for EDI 214 outbound to 'Carrier M' upon tender acceptance. Shipment 'SHIP_012' is planned.",
+      "test_data": "Shipment ID: 'SHIP_012', Carrier: 'Carrier M', EDI Profile: 'EDI_214_PROFILE'",
+      "steps": [
+        {
+          "action": "Create and transmit tender for 'SHIP_012' to 'Carrier M'.",
+          "expected_result": "Tender status 'TENDERED'."
+        },
+        {
+          "action": "Simulate carrier acceptance of the tender.",
+          "expected_result": "Tender status 'ACCEPTED'."
+        },
+        {
+          "action": "Verify the outbound transmission queue/log for an EDI 214 message.",
+          "expected_result": "An EDI 214 message is generated and sent to the configured integration endpoint for 'Carrier M', indicating the 'ACCEPTED' status of the tender."
+        }
+      ],
+      "expected_result": "EDI 214 status update message successfully generated and transmitted to the carrier upon tender acceptance.",
+      "business_rules": "EDI 214 generation and transmission rules based on tender status changes.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Manage Outbound Interfaces"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-27T15:45:56.782923+00:00"
+}

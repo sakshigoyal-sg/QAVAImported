@@ -1,68 +1,167 @@
 {
   "_meta": {
     "description": "Static reference catalog of realistic integration touchpoints per Oracle module, used to draft Integration-type test case variations for existing library entries (scripts/seed_integration_variations.py) and to ground end-to-end flow generation (scripts/seed_e2e_flows.py). Module names match data/oracle_modules.json's canonical list.",
-    "extension_policy": "Only add entries here for integration patterns confirmed as real/common Oracle Fusion implementation patterns (3PL/WMS, payment gateways, EDI, OIC-based extensions) — do not invent client-specific integration names. Log additions in docs/DECISIONS.md if the pattern isn't already covered by an existing module entry.",
-    "direction_values": ["inbound", "outbound", "bidirectional"]
+    "extension_policy": "Only add entries here for integration patterns confirmed as real/common Oracle Fusion implementation patterns (3PL/WMS, payment gateways, EDI, OIC-based extensions) \u2014 do not invent client-specific integration names. Log additions in docs/DECISIONS.md if the pattern isn't already covered by an existing module entry.",
+    "direction_values": [
+      "inbound",
+      "outbound",
+      "bidirectional"
+    ]
   },
   "Order Management": [
-    {"name": "3PL Shipping Confirmation", "direction": "inbound",
-     "description": "Third-party logistics provider confirms pick/pack/ship completion back to Oracle, updating the sales order fulfillment line status and triggering invoicing eligibility.",
-     "example_trigger": "3PL warehouse system sends a ship-confirm message (EDI 856 or REST) once a fulfillment line physically leaves the dock."},
-    {"name": "Inbound Sales Order from External Marketplace/EDI", "direction": "inbound",
-     "description": "A sales order originates outside Oracle (e-commerce marketplace, EDI 850 from a B2B trading partner, or a third-party order-management system) and is created in Oracle Order Management via integration rather than manual entry.",
-     "example_trigger": "Marketplace or EDI trading partner transmits a new purchase order; the integration translates and books it as an Oracle sales order."},
-    {"name": "Third-Party Freight Rate Shopping", "direction": "outbound",
-     "description": "Oracle calls an external freight/carrier rating service at order-promising or ship-confirm time to select the lowest-cost or fastest carrier option.",
-     "example_trigger": "Order scheduling requests a live rate quote from the carrier's rating API before confirming the ship method."}
+    {
+      "name": "3PL Shipping Confirmation",
+      "direction": "inbound",
+      "description": "Third-party logistics provider confirms pick/pack/ship completion back to Oracle, updating the sales order fulfillment line status and triggering invoicing eligibility.",
+      "example_trigger": "3PL warehouse system sends a ship-confirm message (EDI 856 or REST) once a fulfillment line physically leaves the dock."
+    },
+    {
+      "name": "Inbound Sales Order from External Marketplace/EDI",
+      "direction": "inbound",
+      "description": "A sales order originates outside Oracle (e-commerce marketplace, EDI 850 from a B2B trading partner, or a third-party order-management system) and is created in Oracle Order Management via integration rather than manual entry.",
+      "example_trigger": "Marketplace or EDI trading partner transmits a new purchase order; the integration translates and books it as an Oracle sales order."
+    },
+    {
+      "name": "Third-Party Freight Rate Shopping",
+      "direction": "outbound",
+      "description": "Oracle calls an external freight/carrier rating service at order-promising or ship-confirm time to select the lowest-cost or fastest carrier option.",
+      "example_trigger": "Order scheduling requests a live rate quote from the carrier's rating API before confirming the ship method."
+    }
   ],
   "Inventory Management": [
-    {"name": "3PL Outbound Shipment Request", "direction": "outbound",
-     "description": "Oracle sends a pick/pack/ship request to a third-party warehouse management system for fulfillment.",
-     "example_trigger": "Pick release for a warehouse operated by a 3PL generates an outbound shipment request instead of an internal pick wave."},
-    {"name": "3PL Receipt Confirmation", "direction": "inbound",
-     "description": "Third-party warehouse confirms receipt of inbound inventory (from a PO or transfer order) back to Oracle.",
-     "example_trigger": "3PL WMS sends a receipt-confirmed message after physically receiving and putting away stock."},
-    {"name": "Pick Algorithm Extension / Custom Allocation Rule", "direction": "bidirectional",
-     "description": "A custom pick/allocation algorithm (e.g. FEFO override for a specific item class, zone-based picking priority) extends or replaces Oracle's standard picking logic via a PaaS/OIC extension.",
-     "example_trigger": "Pick release for a lot-controlled item class invokes the custom allocation rule instead of the standard FEFO/FIFO logic."},
-    {"name": "Inventory Balance Reconciliation Feed", "direction": "inbound",
-     "description": "Periodic reconciliation file/interface compares 3PL-reported on-hand balances against Oracle's system-of-record balances and flags variances.",
-     "example_trigger": "Nightly or weekly reconciliation batch job ingests the 3PL's balance file and raises a variance report."}
+    {
+      "name": "3PL Outbound Shipment Request",
+      "direction": "outbound",
+      "description": "Oracle sends a pick/pack/ship request to a third-party warehouse management system for fulfillment.",
+      "example_trigger": "Pick release for a warehouse operated by a 3PL generates an outbound shipment request instead of an internal pick wave."
+    },
+    {
+      "name": "3PL Receipt Confirmation",
+      "direction": "inbound",
+      "description": "Third-party warehouse confirms receipt of inbound inventory (from a PO or transfer order) back to Oracle.",
+      "example_trigger": "3PL WMS sends a receipt-confirmed message after physically receiving and putting away stock."
+    },
+    {
+      "name": "Pick Algorithm Extension / Custom Allocation Rule",
+      "direction": "bidirectional",
+      "description": "A custom pick/allocation algorithm (e.g. FEFO override for a specific item class, zone-based picking priority) extends or replaces Oracle's standard picking logic via a PaaS/OIC extension.",
+      "example_trigger": "Pick release for a lot-controlled item class invokes the custom allocation rule instead of the standard FEFO/FIFO logic."
+    },
+    {
+      "name": "Inventory Balance Reconciliation Feed",
+      "direction": "inbound",
+      "description": "Periodic reconciliation file/interface compares 3PL-reported on-hand balances against Oracle's system-of-record balances and flags variances.",
+      "example_trigger": "Nightly or weekly reconciliation batch job ingests the 3PL's balance file and raises a variance report."
+    }
   ],
   "Accounts Receivable": [
-    {"name": "Third-Party Payment Gateway Authorization", "direction": "outbound",
-     "description": "A customer payment (card or ACH) is authorized and captured through an external payment gateway rather than a manual receipt entry, with the gateway's transaction reference stored against the AR receipt.",
-     "example_trigger": "Customer checkout or portal payment triggers an authorization call to the gateway; a successful response creates an AR cash receipt."},
-    {"name": "Bank Lockbox File Import", "direction": "inbound",
-     "description": "A bank-provided lockbox file of customer remittances is imported and auto-applied against open AR invoices.",
-     "example_trigger": "Daily lockbox file lands in the integration inbox and is processed by the AutoLockbox/AutoReceipts process."}
+    {
+      "name": "Third-Party Payment Gateway Authorization",
+      "direction": "outbound",
+      "description": "A customer payment (card or ACH) is authorized and captured through an external payment gateway rather than a manual receipt entry, with the gateway's transaction reference stored against the AR receipt.",
+      "example_trigger": "Customer checkout or portal payment triggers an authorization call to the gateway; a successful response creates an AR cash receipt."
+    },
+    {
+      "name": "Bank Lockbox File Import",
+      "direction": "inbound",
+      "description": "A bank-provided lockbox file of customer remittances is imported and auto-applied against open AR invoices.",
+      "example_trigger": "Daily lockbox file lands in the integration inbox and is processed by the AutoLockbox/AutoReceipts process."
+    }
   ],
   "Accounts Payable": [
-    {"name": "Third-Party Bank Payment File Integration", "direction": "outbound",
-     "description": "Approved AP payments are transmitted to a third-party bank/payment processor for disbursement (ACH, wire, or check print), with the bank's confirmation reference reconciled back against the payment batch.",
-     "example_trigger": "Payment process submits a formatted payment file to the bank's API/SFTP endpoint; the bank returns a confirmation or rejection per payment."},
-    {"name": "Supplier Invoice EDI/OCR Intake", "direction": "inbound",
-     "description": "Supplier invoices arrive via EDI (810) or OCR-scanned image processing rather than manual entry, and are matched against the PO/receipt.",
-     "example_trigger": "Inbound EDI 810 or scanned invoice image triggers automated invoice creation and 3-way match."}
+    {
+      "name": "Third-Party Bank Payment File Integration",
+      "direction": "outbound",
+      "description": "Approved AP payments are transmitted to a third-party bank/payment processor for disbursement (ACH, wire, or check print), with the bank's confirmation reference reconciled back against the payment batch.",
+      "example_trigger": "Payment process submits a formatted payment file to the bank's API/SFTP endpoint; the bank returns a confirmation or rejection per payment."
+    },
+    {
+      "name": "Supplier Invoice EDI/OCR Intake",
+      "direction": "inbound",
+      "description": "Supplier invoices arrive via EDI (810) or OCR-scanned image processing rather than manual entry, and are matched against the PO/receipt.",
+      "example_trigger": "Inbound EDI 810 or scanned invoice image triggers automated invoice creation and 3-way match."
+    }
   ],
   "Cash Management": [
-    {"name": "Bank Statement Electronic Feed", "direction": "inbound",
-     "description": "Daily bank statement (BAI2/MT940 or bank-specific format) is imported and auto-reconciled against Oracle Cash Management transactions.",
-     "example_trigger": "Overnight bank feed arrives and the auto-reconciliation process matches statement lines to system transactions."}
+    {
+      "name": "Bank Statement Electronic Feed",
+      "direction": "inbound",
+      "description": "Daily bank statement (BAI2/MT940 or bank-specific format) is imported and auto-reconciled against Oracle Cash Management transactions.",
+      "example_trigger": "Overnight bank feed arrives and the auto-reconciliation process matches statement lines to system transactions."
+    }
   ],
   "General Ledger": [
-    {"name": "Subledger-to-GL External Data Import", "direction": "inbound",
-     "description": "Journal entries originating in a non-Oracle source system (e.g. a legacy or third-party billing system) are imported into GL via the spreadsheet or FBDI journal import interface.",
-     "example_trigger": "External system's period-end extract is loaded through the journal import FBDI template."}
+    {
+      "name": "Subledger-to-GL External Data Import",
+      "direction": "inbound",
+      "description": "Journal entries originating in a non-Oracle source system (e.g. a legacy or third-party billing system) are imported into GL via the spreadsheet or FBDI journal import interface.",
+      "example_trigger": "External system's period-end extract is loaded through the journal import FBDI template."
+    }
   ],
   "Payroll": [
-    {"name": "Third-Party Payroll/Benefits Provider Interface", "direction": "bidirectional",
-     "description": "Payroll results or benefits enrollment data are exchanged with an external payroll processor or benefits carrier (e.g. for garnishments, 401k, or a co-employment payroll provider).",
-     "example_trigger": "Post-payroll-run extract is transmitted to the third-party provider; provider confirmation or a benefits-election file is returned."}
+    {
+      "name": "Third-Party Payroll/Benefits Provider Interface",
+      "direction": "bidirectional",
+      "description": "Payroll results or benefits enrollment data are exchanged with an external payroll processor or benefits carrier (e.g. for garnishments, 401k, or a co-employment payroll provider).",
+      "example_trigger": "Post-payroll-run extract is transmitted to the third-party provider; provider confirmation or a benefits-election file is returned."
+    }
   ],
   "Procurement": [
-    {"name": "Supplier Punchout/Catalog Integration", "direction": "bidirectional",
-     "description": "A requester punches out to a supplier's external catalog site from within Oracle Self Service Procurement, and the selected cart is returned to Oracle as a requisition.",
-     "example_trigger": "Requester clicks a punchout supplier tile, shops on the external site, and checks out — the cart returns via cXML/OCI to create the requisition."}
+    {
+      "name": "Supplier Punchout/Catalog Integration",
+      "direction": "bidirectional",
+      "description": "A requester punches out to a supplier's external catalog site from within Oracle Self Service Procurement, and the selected cart is returned to Oracle as a requisition.",
+      "example_trigger": "Requester clicks a punchout supplier tile, shops on the external site, and checks out \u2014 the cart returns via cXML/OCI to create the requisition."
+    }
+  ],
+  "Transportation Management": [
+    {
+      "name": "Transportation Order Creation from Order Management",
+      "direction": "inbound",
+      "description": "A released sales order line in Order Management generates a transportation order/order release in OTM, carrying ship-to, requested delivery date, and priority.",
+      "example_trigger": "Order Management releases a fulfillment line for shipment; OTM receives an order-release message and creates a transportation order."
+    },
+    {
+      "name": "Shipment Confirmation to Inventory Management",
+      "direction": "outbound",
+      "description": "OTM shipment execution (ship confirm) is sent back to Inventory Management to trigger the ship-confirm transaction and update on-hand/in-transit status.",
+      "example_trigger": "A shipment's final stop is marked Shipped in OTM; Inventory Management receives the ship-confirm event and updates the fulfillment line."
+    },
+    {
+      "name": "Inbound PO Transportation Order Creation",
+      "direction": "inbound",
+      "description": "An approved purchase order in Procurement generates an inbound transportation order in OTM for supplier-to-DC or supplier-to-plant movement.",
+      "example_trigger": "Procurement approves a PO with a supplier-managed or buyer-managed freight term; OTM receives the PO shipment data and creates an inbound transportation order."
+    },
+    {
+      "name": "Warehouse Dock Appointment Sync",
+      "direction": "bidirectional",
+      "description": "OTM's shipment appointment (pickup/delivery scheduling) is synchronized with WMS dock scheduling so load building and dock slot assignment stay consistent.",
+      "example_trigger": "OTM books a delivery appointment; WMS receives the appointment window and reserves the dock door / labor slot."
+    },
+    {
+      "name": "Freight Accrual to Payables/GL",
+      "direction": "outbound",
+      "description": "OTM's freight cost accrual from Freight Payment and Audit posts into Payables for carrier invoice matching and into GL for period accrual.",
+      "example_trigger": "A shipment completes delivery; OTM generates an accrual entry that Financials receives for GL posting ahead of the actual carrier invoice."
+    },
+    {
+      "name": "Carrier EDI Tender/Response/Status (204/990/214)",
+      "direction": "bidirectional",
+      "description": "Standard EDI transaction set for carrier tendering (204), carrier response (990), and shipment status updates (214) between OTM and external carrier systems.",
+      "example_trigger": "OTM transmits an EDI 204 tender to a carrier's EDI mailbox; the carrier responds with a 990 acceptance/rejection, then sends periodic 214 status updates."
+    },
+    {
+      "name": "3PL Execution Handoff",
+      "direction": "bidirectional",
+      "description": "A shipment tendered to a 3PL is handed off for execution (booking, tracking, POD capture), with status and exception events synced back to OTM.",
+      "example_trigger": "OTM tenders a shipment to a 3PL provider via REST/EDI; the 3PL executes the move and returns tracking milestones and proof-of-delivery back to OTM."
+    },
+    {
+      "name": "Freight Invoice Receipt (EDI 210 / Carrier Portal)",
+      "direction": "inbound",
+      "description": "Carrier freight invoices are received via EDI 210 or a carrier portal upload, then matched against the contracted rate record in OTM's freight audit process.",
+      "example_trigger": "A carrier submits an EDI 210 invoice; OTM receives it and runs rate/accessorial validation against the awarded rate record."
+    }
   ]
 }

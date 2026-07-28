@@ -1,0 +1,504 @@
+{
+  "kb_id": "d6fba1cc-9b22-4a1a-b458-67ed50290371",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-27T18:07:59.485696+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-25T18:07:59.485701+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Fiscal Document Capture",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Fiscal Document Capture \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "assistant",
+    "auto",
+    "capture",
+    "configuration",
+    "document",
+    "documents",
+    "error",
+    "failure",
+    "file",
+    "fiscal document capture",
+    "handling",
+    "ingestion",
+    "invoice",
+    "module_seed",
+    "processing",
+    "search",
+    "sequencing",
+    "setup",
+    "status",
+    "stream",
+    "summary",
+    "year-end"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 12,
+    "negative_count": 3,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Fiscal Document Capture \u2014 Coverage Expansion",
+    "module": "Fiscal Document Capture",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "FISC-1",
+        "description": "Ingestion Assistant Search"
+      },
+      {
+        "fr_id": "FISC-2",
+        "description": "File Capture Status"
+      },
+      {
+        "fr_id": "FISC-3",
+        "description": "Status Summary"
+      },
+      {
+        "fr_id": "FISC-4",
+        "description": "Invoice Ingestion Failure"
+      },
+      {
+        "fr_id": "FISC-5",
+        "description": "Document Sequencing"
+      },
+      {
+        "fr_id": "FISC-6",
+        "description": "Year-End Documents"
+      },
+      {
+        "fr_id": "FISC-7",
+        "description": "Capture Configuration"
+      },
+      {
+        "fr_id": "FISC-8",
+        "description": "Stream Setup"
+      },
+      {
+        "fr_id": "FISC-9",
+        "description": "Invoice Processing"
+      },
+      {
+        "fr_id": "FISC-10",
+        "description": "Error Handling"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Ingestion Assistant Search",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Fiscal Document Capture",
+      "process_name": "Fiscal Document Capture",
+      "preconditions": "Ingestion Assistant setup, invoices ingested",
+      "test_data": "Stream Name, File Type, File Name, Supplier, Amount, Date",
+      "steps": [
+        {
+          "action": "Search for invoices on the Streams page",
+          "expected_result": "Invoices are displayed with key details"
+        },
+        {
+          "action": "Filter invoices by supplier",
+          "expected_result": "Invoices for the selected supplier are displayed"
+        }
+      ],
+      "expected_result": "Invoices are successfully searched and filtered",
+      "business_rules": "Invoices can be searched and filtered by key details",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Search Jobs",
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue"
+      ]
+    },
+    {
+      "tc_name": "File Capture Status",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Fiscal Document Capture",
+      "process_name": "Fiscal Document Capture",
+      "preconditions": "Ingestion Assistant setup, invoices ingested",
+      "test_data": "File Capture Status",
+      "steps": [
+        {
+          "action": "View the File Capture Status",
+          "expected_result": "Status indicates whether the system successfully extracted minimum required attributes"
+        }
+      ],
+      "expected_result": "File Capture Status is accurately displayed",
+      "business_rules": "File Capture Status provides a high-level view of invoice processing",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
+        "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
+      ]
+    },
+    {
+      "tc_name": "Status Summary",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Fiscal Document Capture",
+      "process_name": "Fiscal Document Capture",
+      "preconditions": "Ingestion Assistant setup, invoices ingested",
+      "test_data": "Status Summary",
+      "steps": [
+        {
+          "action": "View the Status Summary",
+          "expected_result": "Consolidated view of invoice outcomes is displayed"
+        }
+      ],
+      "expected_result": "Status Summary is accurately displayed",
+      "business_rules": "Status Summary provides a consolidated view of invoice outcomes",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
+        "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
+      ]
+    },
+    {
+      "tc_name": "Invoice Ingestion Failure",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Fiscal Document Capture",
+      "process_name": "Fiscal Document Capture",
+      "preconditions": "Ingestion Assistant setup, invalid invoice",
+      "test_data": "Invalid invoice",
+      "steps": [
+        {
+          "action": "Ingest an invalid invoice",
+          "expected_result": "Ingestion fails and an error is displayed"
+        }
+      ],
+      "expected_result": "Ingestion fails and an error is displayed",
+      "business_rules": "Invalid invoices are not ingested",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
+        "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
+      ]
+    },
+    {
+      "tc_name": "Document Sequencing",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Fiscal Document Capture",
+      "process_name": "Fiscal Document Capture",
+      "preconditions": "Document sequencing setup",
+      "test_data": "Document sequence",
+      "steps": [
+        {
+          "action": "Assign a document sequence to a document category",
+          "expected_result": "Document sequence is assigned"
+        }
+      ],
+      "expected_result": "Document sequence is assigned",
+      "business_rules": "Document sequencing is used to assign document numbers",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
+        "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
+      ]
+    },
+    {
+      "tc_name": "Year-End Documents",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Fiscal Document Capture",
+      "process_name": "Fiscal Document Capture",
+      "preconditions": "Year-end documents setup",
+      "test_data": "Year-end documents",
+      "steps": [
+        {
+          "action": "View year-end documents",
+          "expected_result": "Year-end documents are displayed"
+        }
+      ],
+      "expected_result": "Year-end documents are displayed",
+      "business_rules": "Year-end documents can be viewed",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Manage Documents of Record",
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue"
+      ]
+    },
+    {
+      "tc_name": "Capture Configuration",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Fiscal Document Capture",
+      "process_name": "Fiscal Document Capture",
+      "preconditions": "Capture configuration setup",
+      "test_data": "Capture configuration",
+      "steps": [
+        {
+          "action": "Configure capture settings",
+          "expected_result": "Capture settings are saved"
+        }
+      ],
+      "expected_result": "Capture settings are saved",
+      "business_rules": "Capture settings can be configured",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue"
+      ]
+    },
+    {
+      "tc_name": "Stream Setup",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Fiscal Document Capture",
+      "process_name": "Fiscal Document Capture",
+      "preconditions": "Stream setup",
+      "test_data": "Stream",
+      "steps": [
+        {
+          "action": "Set up a stream",
+          "expected_result": "Stream is set up"
+        }
+      ],
+      "expected_result": "Stream is set up",
+      "business_rules": "Streams can be set up",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
+        "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
+      ]
+    },
+    {
+      "tc_name": "Invoice Processing",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Fiscal Document Capture",
+      "process_name": "Fiscal Document Capture",
+      "preconditions": "Ingestion Assistant setup, invoices ingested",
+      "test_data": "Invoices",
+      "steps": [
+        {
+          "action": "Process invoices",
+          "expected_result": "Invoices are processed"
+        }
+      ],
+      "expected_result": "Invoices are processed",
+      "business_rules": "Invoices can be processed",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue"
+      ]
+    },
+    {
+      "tc_name": "Error Handling",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Fiscal Document Capture",
+      "process_name": "Fiscal Document Capture",
+      "preconditions": "Ingestion Assistant setup, invalid invoice",
+      "test_data": "Invalid invoice",
+      "steps": [
+        {
+          "action": "Ingest an invalid invoice",
+          "expected_result": "Error is displayed and invoice is not processed"
+        }
+      ],
+      "expected_result": "Error is displayed and invoice is not processed",
+      "business_rules": "Invalid invoices are not processed",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
+        "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
+      ]
+    },
+    {
+      "tc_name": "Document Receiving End Points",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Fiscal Document Capture",
+      "process_name": "Fiscal Document Capture",
+      "preconditions": "Document receiving end points setup",
+      "test_data": "Document receiving end points",
+      "steps": [
+        {
+          "action": "Configure document receiving end points",
+          "expected_result": "Document receiving end points are saved"
+        }
+      ],
+      "expected_result": "Document receiving end points are saved",
+      "business_rules": "Document receiving end points can be configured",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
+        "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
+      ]
+    },
+    {
+      "tc_name": "Auto-Invoice Processing",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Fiscal Document Capture",
+      "process_name": "Fiscal Document Capture",
+      "preconditions": "Auto-invoice processing setup",
+      "test_data": "Invoices",
+      "steps": [
+        {
+          "action": "Process invoices using auto-invoice processing",
+          "expected_result": "Invoices are processed"
+        }
+      ],
+      "expected_result": "Invoices are processed",
+      "business_rules": "Invoices can be processed using auto-invoice processing",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue"
+      ]
+    },
+    {
+      "tc_name": "Touchless Payables",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Fiscal Document Capture",
+      "process_name": "Fiscal Document Capture",
+      "preconditions": "Touchless payables setup",
+      "test_data": "Invoices",
+      "steps": [
+        {
+          "action": "Process invoices using touchless payables",
+          "expected_result": "Invoices are processed"
+        }
+      ],
+      "expected_result": "Invoices are processed",
+      "business_rules": "Invoices can be processed using touchless payables",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
+        "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
+      ]
+    },
+    {
+      "tc_name": "Payables Agent",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Fiscal Document Capture",
+      "process_name": "Fiscal Document Capture",
+      "preconditions": "Payables agent setup",
+      "test_data": "Payables agent",
+      "steps": [
+        {
+          "action": "Access payables agent",
+          "expected_result": "Payables agent is accessible"
+        }
+      ],
+      "expected_result": "Payables agent is accessible",
+      "business_rules": "Payables agent can be accessed",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
+        "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
+      ]
+    },
+    {
+      "tc_name": "Invalid Stream Setup",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Fiscal Document Capture",
+      "process_name": "Fiscal Document Capture",
+      "preconditions": "Stream setup",
+      "test_data": "Invalid stream",
+      "steps": [
+        {
+          "action": "Set up an invalid stream",
+          "expected_result": "Error is displayed and stream is not set up"
+        }
+      ],
+      "expected_result": "Error is displayed and stream is not set up",
+      "business_rules": "Invalid streams are not set up",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
+        "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:37:09.446426+00:00"
+}

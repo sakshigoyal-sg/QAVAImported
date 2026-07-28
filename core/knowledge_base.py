@@ -99,6 +99,21 @@ class KnowledgeBase:
         SUBDIR_VA.mkdir(parents=True, exist_ok=True)
         SUBDIR_RQ.mkdir(parents=True, exist_ok=True)
 
+    @staticmethod
+    def _compute_confidence(test_data: dict) -> float:
+        """Real per-job confidence instead of a static placeholder — every
+        test_generation KB entry previously hardcoded confidence=0.8
+        regardless of actual output quality. Reuses the same heuristic
+        validation/validator.py already computes for the AI-validation gate
+        (avg steps/case, test_type completeness, coverage_report presence),
+        so this number now actually varies with generation quality instead
+        of always reading 80%."""
+        try:
+            from validation.validator import _score_test_output
+            return _score_test_output(test_data)
+        except Exception:
+            return 0.8
+
     # ── Save ──────────────────────────────────────────────────────────────────
 
     def _build_tg_entry(self, requirements: dict, test_data: dict, params: dict,
@@ -133,7 +148,7 @@ class KnowledgeBase:
             "source": "auto_save",
             # P1 metadata fields
             "oracle_version": release,
-            "confidence": 0.8,
+            "confidence": self._compute_confidence(test_data),
             "verified_by_human": auto_verified,
             "expires_at": _expires,
             "usage_count": 0,

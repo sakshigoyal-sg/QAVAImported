@@ -1,0 +1,611 @@
+{
+  "kb_id": "c27aff75-b171-49fa-8908-e0c3a6792420",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:43:46.817390+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:43:46.817397+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Recruiting \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "accept",
+    "allowed",
+    "application",
+    "applied",
+    "applies",
+    "auto",
+    "candidate",
+    "candidates",
+    "capture",
+    "career",
+    "create",
+    "data",
+    "disallowed",
+    "diversity",
+    "email",
+    "event",
+    "external",
+    "flow",
+    "from",
+    "hiring",
+    "interview",
+    "module_seed",
+    "offer",
+    "publish",
+    "recruiting",
+    "redwood",
+    "reject",
+    "repeating",
+    "requisition",
+    "schedule",
+    "send",
+    "shared",
+    "shortlist",
+    "specific",
+    "template",
+    "using",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 12,
+    "negative_count": 2,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Recruiting \u2014 Coverage Expansion",
+    "module": "Recruiting",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "RECR-1",
+        "description": "Create Job Requisition from Template"
+      },
+      {
+        "fr_id": "RECR-2",
+        "description": "Publish Requisition to Specific Career Site with Branding"
+      },
+      {
+        "fr_id": "RECR-3",
+        "description": "External Candidate Applies from Allowed Domain"
+      },
+      {
+        "fr_id": "RECR-4",
+        "description": "Reject Application from Disallowed External Domain"
+      },
+      {
+        "fr_id": "RECR-5",
+        "description": "Candidate Application Flow with Repeating Information Block"
+      },
+      {
+        "fr_id": "RECR-6",
+        "description": "Capture Diversity Data in Application Flow"
+      },
+      {
+        "fr_id": "RECR-7",
+        "description": "Shortlist Candidates via Hiring Event with Prescreening Filter"
+      },
+      {
+        "fr_id": "RECR-8",
+        "description": "Schedule Shared Interview Using Redwood Experience List"
+      },
+      {
+        "fr_id": "RECR-9",
+        "description": "Send Candidate Email Using Applied Design Template"
+      },
+      {
+        "fr_id": "RECR-10",
+        "description": "Create and Accept Job Offer"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Job Requisition from Template",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Job Requisitions",
+      "process_name": "Recruiting",
+      "preconditions": "User logged in with Recruiter role; a requisition template is defined in Setup and Maintenance.",
+      "test_data": "Template: \"IT Analyst Template\"; Position: \"IT Analyst\"; Location: \"Chicago, US\"; Hiring Manager: \"John Doe\"",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance > Recruiting and Candidate Experience > Job Requisition Templates.",
+          "expected_result": "Template list displayed."
+        },
+        {
+          "action": "Select \"IT Analyst Template\" and click \"Create Requisition\".",
+          "expected_result": "Requisition creation page opens with template values pre\u2011populated."
+        },
+        {
+          "action": "Modify any required fields (e.g., hiring manager) and click \"Save\".",
+          "expected_result": "Requisition is saved and appears in the Recruiting Activity Center with status \"Open\"."
+        }
+      ],
+      "expected_result": "A new job requisition is created using the selected template and is visible in the activity center.",
+      "business_rules": "Requisition must be created from an approved template; hiring manager must be a valid employee.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Create and Manage Job Requisitions > Create Job Requisitions",
+        "Source to Pay > Purchasing > Manage Requisitions > Create Requisition"
+      ]
+    },
+    {
+      "tc_name": "Publish Requisition to Specific Career Site with Branding",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Career Sites",
+      "process_name": "Recruiting",
+      "preconditions": "A career site \"Global Careers\" is configured with custom branding; the job requisition from TC1 is in status \"Open\".",
+      "test_data": "Career Site: \"Global Careers\"; Branding: \"Company Logo, Blue Theme\"",
+      "steps": [
+        {
+          "action": "Open the job requisition record and select \"Publish to Career Site\".",
+          "expected_result": "Publish dialog appears with list of available career sites."
+        },
+        {
+          "action": "Choose \"Global Careers\" and confirm.",
+          "expected_result": "Requisition is posted; the job listing shows the configured company logo and theme on the career site."
+        }
+      ],
+      "expected_result": "Job appears on the selected career site with the correct branding.",
+      "business_rules": "Only career sites that are active and have branding configured can be selected for publishing.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Manage Career Sites",
+        "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy"
+      ]
+    },
+    {
+      "tc_name": "External Candidate Applies from Allowed Domain",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Candidate Experience",
+      "process_name": "Recruiting",
+      "preconditions": "External hosting domain \"jobs.example.com\" is added to the Allowlist in Candidate Experience setup.",
+      "test_data": "Domain: \"jobs.example.com\"; Candidate: \"Alice Smith\"; Resume: \"alice_resume.pdf\"",
+      "steps": [
+        {
+          "action": "Navigate to \"jobs.example.com\" career site URL and locate the published job.",
+          "expected_result": "Job details page loads."
+        },
+        {
+          "action": "Click \"Apply\" and fill required fields, upload resume, and submit.",
+          "expected_result": "Application is submitted and a confirmation email is sent."
+        },
+        {
+          "action": "Log in to Recruiting Activity Center and view candidate list.",
+          "expected_result": "Alice Smith appears with status \"Applied\"."
+        }
+      ],
+      "expected_result": "Candidate application is accepted and recorded in the system.",
+      "business_rules": "Applications from domains on the allowlist are permitted; candidate data must meet mandatory field requirements.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy",
+        "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Goals and Measurements"
+      ]
+    },
+    {
+      "tc_name": "Reject Application from Disallowed External Domain",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Candidate Experience",
+      "process_name": "Recruiting",
+      "preconditions": "Allowlist does NOT contain \"untrusted.com\".",
+      "test_data": "Domain: \"untrusted.com\"; Candidate: \"Bob Lee\"",
+      "steps": [
+        {
+          "action": "Navigate to \"untrusted.com\" career site URL and attempt to apply for the same job.",
+          "expected_result": "Application page loads."
+        },
+        {
+          "action": "Submit the application.",
+          "expected_result": "System displays an error message: \"Domain not allowed for applications\" and blocks submission."
+        }
+      ],
+      "expected_result": "Application is rejected with a clear error indicating the domain is not allowed.",
+      "business_rules": "Only domains on the external hosting allowlist can submit applications.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
+      ]
+    },
+    {
+      "tc_name": "Candidate Application Flow with Repeating Information Block",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Candidate Experience",
+      "process_name": "Recruiting",
+      "preconditions": "Job application flow is configured to allow repeating blocks for \"Previous Employment\".",
+      "test_data": "Candidate: \"Carlos Gomez\"; Employment Entries: 2 (Company A, Company B)",
+      "steps": [
+        {
+          "action": "Start application for the job and reach the \"Previous Employment\" section.",
+          "expected_result": "Section shows an \"Add Another\" button."
+        },
+        {
+          "action": "Enter first employment details and click \"Add Another\".",
+          "expected_result": "A new set of fields appears for the second employment entry."
+        },
+        {
+          "action": "Complete both entries and submit the application.",
+          "expected_result": "Application is submitted successfully with both employment records attached."
+        }
+      ],
+      "expected_result": "Application captures multiple employment records as configured.",
+      "business_rules": "Repeating blocks must allow the candidate to add at least one additional entry.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Revenue > Reconcile Revenue with Billing Information",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Manage Customer Asset Meter Information"
+      ]
+    },
+    {
+      "tc_name": "Capture Diversity Data in Application Flow",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Candidate Experience",
+      "process_name": "Recruiting",
+      "preconditions": "Diversity DDF fields are enabled in the Diversity block of the application flow.",
+      "test_data": "Candidate: \"Dana Patel\"; Diversity Fields: Gender = \"Female\", Veteran Status = \"Non\u2011Veteran\"",
+      "steps": [
+        {
+          "action": "Proceed through the application until the Diversity block appears.",
+          "expected_result": "Fields for gender, veteran status, disability, etc., are displayed."
+        },
+        {
+          "action": "Enter the diversity information and complete the application.",
+          "expected_result": "Application is submitted and diversity data is stored with the candidate record."
+        }
+      ],
+      "expected_result": "Diversity information is captured and associated with the candidate profile.",
+      "business_rules": "Diversity fields are optional but must be stored when provided for reporting purposes.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Capture Genealogy Data",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
+      ]
+    },
+    {
+      "tc_name": "Shortlist Candidates via Hiring Event with Prescreening Filter",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Events",
+      "process_name": "Recruiting",
+      "preconditions": "A hiring event \"Tech Expo 2024\" is created with a prescreening question filter enabled.",
+      "test_data": "Event: \"Tech Expo 2024\"; Prescreening Question: \"Do you have 3+ years of Java experience?\"; Candidate: \"Evan Zhou\" (answers Yes)",
+      "steps": [
+        {
+          "action": "Navigate to Events > Hiring Events and open \"Tech Expo 2024\".",
+          "expected_result": "Event details page shows prescreening configuration."
+        },
+        {
+          "action": "View candidate applications for the event.",
+          "expected_result": "Candidates are listed with a filter icon."
+        },
+        {
+          "action": "Apply the prescreening filter.",
+          "expected_result": "Only candidates who answered Yes appear; Evan Zhou is displayed."
+        },
+        {
+          "action": "Select Evan Zhou and click \"Shortlist\".",
+          "expected_result": "Candidate status changes to \"Shortlisted\" for the event."
+        }
+      ],
+      "expected_result": "Candidate is successfully shortlisted based on prescreening criteria.",
+      "business_rules": "Prescreening filters must be applied before shortlisting candidates for an event.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity",
+        "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy"
+      ]
+    },
+    {
+      "tc_name": "Send Candidate Email Using Applied Design Template",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Candidate Messaging",
+      "process_name": "Recruiting",
+      "preconditions": "Email design template \"Interview Invitation\" is activated in Candidate Messaging.",
+      "test_data": "Candidate: \"George Kim\"; Template: \"Interview Invitation\"; Email Content: Auto\u2011populated with interview details.",
+      "steps": [
+        {
+          "action": "Select candidate \"George Kim\" in the activity center.",
+          "expected_result": "Candidate detail page opens."
+        },
+        {
+          "action": "Click \"Send Message\" and choose template \"Interview Invitation\".",
+          "expected_result": "Email preview shows template with merged fields."
+        },
+        {
+          "action": "Send the email.",
+          "expected_result": "Email is dispatched and a copy appears in the candidate\u2019s communication history."
+        }
+      ],
+      "expected_result": "Candidate receives the correctly formatted email based on the selected template.",
+      "business_rules": "Selected email template must be applied to the message before sending.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy",
+        "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Goals and Measurements"
+      ]
+    },
+    {
+      "tc_name": "Create and Accept Job Offer",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Job Offers",
+      "process_name": "Recruiting",
+      "preconditions": "Candidate \"Helen Park\" has completed interview and is in status \"Ready for Offer\".",
+      "test_data": "Offer Details: Salary $95,000; Start Date 2024\u201106\u201101; Position: \"Senior Analyst\"",
+      "steps": [
+        {
+          "action": "Open candidate record and click \"Create Offer\".",
+          "expected_result": "Offer creation form appears with pre\u2011filled candidate and requisition data."
+        },
+        {
+          "action": "Enter offer details and click \"Send to Candidate\".",
+          "expected_result": "Offer is sent; candidate receives an email with accept/decline options."
+        },
+        {
+          "action": "Candidate logs in to the career site and clicks \"Accept\".",
+          "expected_result": "System records acceptance and updates candidate status to \"Offer Accepted\"."
+        }
+      ],
+      "expected_result": "Job offer is generated, sent, and accepted, moving the candidate to the next stage.",
+      "business_rules": "Offer can only be sent to candidates in \"Ready for Offer\" status; acceptance updates candidate and requisition counts.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Create Job Offer",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Extend and Accept Offers"
+      ]
+    },
+    {
+      "tc_name": "Generate Onboarding Tasks After Offer Acceptance",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Onboarding",
+      "process_name": "Recruiting",
+      "preconditions": "Candidate \"Helen Park\" has accepted the offer in TC10.",
+      "test_data": "Onboarding Template: \"Standard New Hire\"; Tasks: \"Complete I\u20119\", \"Set Up Payroll\"",
+      "steps": [
+        {
+          "action": "System automatically triggers onboarding workflow upon offer acceptance.",
+          "expected_result": "Onboarding task list is created for the new hire."
+        },
+        {
+          "action": "Log in as HR admin and view the onboarding tasks for Helen Park.",
+          "expected_result": "Tasks \"Complete I\u20119\" and \"Set Up Payroll\" are listed with due dates."
+        }
+      ],
+      "expected_result": "Onboarding tasks are generated and visible to the responsible parties.",
+      "business_rules": "Onboarding workflow is invoked automatically after an offer is accepted.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Analyze Recruiting > Generate Recruiting Intelligence",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Submit Candidate via Agency and Verify Agency Tracking",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Agency Hiring",
+      "process_name": "Recruiting",
+      "preconditions": "Agency \"TechTalent\" is configured and linked to the requisition from TC1.",
+      "test_data": "Agency Candidate: \"Ian Murphy\"; Agency: \"TechTalent\"",
+      "steps": [
+        {
+          "action": "Agency user logs in to the agency portal and submits Ian Murphy for the requisition.",
+          "expected_result": "Submission is accepted."
+        },
+        {
+          "action": "Recruiter views the requisition and selects \"Agency Candidates\" tab.",
+          "expected_result": "Ian Murphy appears with status \"Submitted by Agency\" and agency name displayed."
+        }
+      ],
+      "expected_result": "Candidate submitted by agency is recorded with proper agency attribution.",
+      "business_rules": "Agency candidates must be linked to a configured agency and visible only to users with agency hiring permission.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy",
+        "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Goals and Measurements"
+      ]
+    },
+    {
+      "tc_name": "Intelligent Matching Recommends Candidates for Requisition",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "Intelligent Matching",
+      "process_name": "Recruiting",
+      "preconditions": "Intelligent matching engine is enabled in Recruiting setup; candidate pool contains profiles with relevant skills.",
+      "test_data": "Requisition: \"Data Engineer\"; Candidate Pool: 50 profiles; Matching Score Threshold: 70",
+      "steps": [
+        {
+          "action": "Open the job requisition and click \"View Matching Candidates\".",
+          "expected_result": "System displays a list of candidates ranked by matching score."
+        },
+        {
+          "action": "Verify that candidates with scores >=70 are shown.",
+          "expected_result": "At least three candidates meet the threshold and are displayed."
+        }
+      ],
+      "expected_result": "System recommends suitable candidates based on skill and experience matching.",
+      "business_rules": "Only candidates with a matching score above the configured threshold are recommended.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy",
+        "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Goals and Measurements"
+      ]
+    },
+    {
+      "tc_name": "Preview Job Application via Activity Center Extensibility",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Activity Centers",
+      "process_name": "Recruiting",
+      "preconditions": "Requisition has \"Job Application Preview\" extensibility enabled.",
+      "test_data": "Requisition: \"Marketing Specialist\"; Preview Settings: Show candidate resume and questionnaire responses.",
+      "steps": [
+        {
+          "action": "Navigate to Recruiting Activity Center and select the requisition.",
+          "expected_result": "Requisition summary page appears."
+        },
+        {
+          "action": "Click \"Application Preview\".",
+          "expected_result": "A preview window shows the candidate\u2019s resume and answered questionnaire fields as configured."
+        }
+      ],
+      "expected_result": "Recruiter can view a formatted preview of the application before final decision.",
+      "business_rules": "Preview respects the extensibility configuration set for the requisition.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
+        "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Publish Requisition to Inactive Career Site",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Career Sites",
+      "process_name": "Recruiting",
+      "preconditions": "Career site \"Internal Careers\" is marked as Inactive.",
+      "test_data": "Requisition: \"Finance Analyst\"; Target Site: \"Internal Careers\"",
+      "steps": [
+        {
+          "action": "Open the requisition and select \"Publish to Career Site\".",
+          "expected_result": "List of career sites appears."
+        },
+        {
+          "action": "Select \"Internal Careers\" and click \"Publish\".",
+          "expected_result": "System displays error: \"Selected career site is inactive and cannot be used for publishing.\""
+        }
+      ],
+      "expected_result": "Publishing is blocked and appropriate error message is shown.",
+      "business_rules": "Only active career sites can be used for publishing job requisitions.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Manage Career Sites",
+        "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy"
+      ]
+    },
+    {
+      "tc_name": "Configure and Verify Multiple Career Sites with Contextual Branding",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Career Sites",
+      "process_name": "Recruiting",
+      "preconditions": "Setup and Maintenance access; no existing career sites.",
+      "test_data": "Site A: \"US Careers\" \u2013 Branding: US flag, Location context = \"United States\"; Site B: \"EMEA Careers\" \u2013 Branding: EU flag, Location context = \"EMEA\"",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance > Recruiting and Candidate Experience > Career Sites.",
+          "expected_result": "Career Sites configuration page opens."
+        },
+        {
+          "action": "Create \"US Careers\" site, set branding and location context to United States, activate.",
+          "expected_result": "Site saved and listed as active."
+        },
+        {
+          "action": "Create \"EMEA Careers\" site with EU branding and EMEA context, activate.",
+          "expected_result": "Second site saved and listed as active."
+        },
+        {
+          "action": "Open each site URL to verify correct branding appears.",
+          "expected_result": "US site shows US flag; EMEA site shows EU flag."
+        }
+      ],
+      "expected_result": "Both career sites are created, activated, and display their respective contextual branding.",
+      "business_rules": "Each career site can have distinct branding and contextual filters based on location or organization.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Manage Career Sites",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 1,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:24.099725+00:00"
+}

@@ -1,0 +1,500 @@
+{
+  "kb_id": "e0eafbb3-408e-4cb3-af4a-7f3e95f851f8",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T00:25:11.700063+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T00:25:11.700070+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Warehouse Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Warehouse Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "action",
+    "agent",
+    "agentic",
+    "app:",
+    "assign",
+    "auto",
+    "batch",
+    "cancel",
+    "carton",
+    "count",
+    "cycle",
+    "enable",
+    "enforcement",
+    "execution",
+    "from",
+    "generate",
+    "info",
+    "location",
+    "lock",
+    "manager",
+    "module_seed",
+    "operator",
+    "packed",
+    "prompt",
+    "putaway",
+    "receiving",
+    "replenishment",
+    "restricted",
+    "role",
+    "split",
+    "template",
+    "transaction",
+    "warehouse",
+    "warehouse management",
+    "wave",
+    "without"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 12,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 5,
+    "negative_count": 2,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Warehouse Management \u2014 Coverage Expansion",
+    "module": "Warehouse Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "WARE-1",
+        "description": "Assign Receiving Agent Role"
+      },
+      {
+        "fr_id": "WARE-2",
+        "description": "Receiving Transaction Without Role"
+      },
+      {
+        "fr_id": "WARE-3",
+        "description": "Warehouse Manager Cycle Count Execution"
+      },
+      {
+        "fr_id": "WARE-4",
+        "description": "Warehouse Operator Restricted from Manager Tasks"
+      },
+      {
+        "fr_id": "WARE-5",
+        "description": "Enable AI Agentic App: Warehouse Operations Workspace"
+      },
+      {
+        "fr_id": "WARE-6",
+        "description": "Cancel Carton Action for Packed OBLPN"
+      },
+      {
+        "fr_id": "WARE-7",
+        "description": "Location Prompt on Split LPN Completion"
+      },
+      {
+        "fr_id": "WARE-8",
+        "description": "Batch Lock Enforcement for Putaway Type Calculation Rule"
+      },
+      {
+        "fr_id": "WARE-9",
+        "description": "Run Replenishment Wave Template via API"
+      },
+      {
+        "fr_id": "WARE-10",
+        "description": "Generate Cycle Count Info on MHE Triggered Count Rejection"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Assign Receiving Agent Role",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Security & Role Management",
+      "process_name": "Warehouse Management",
+      "preconditions": "User exists in the system without any receiving related role.",
+      "test_data": "User ID: USER123; Role: Receiving Agent",
+      "steps": [
+        {
+          "action": "Navigate to Tools > Security Console > User.",
+          "expected_result": "User maintenance screen displayed."
+        },
+        {
+          "action": "Select USER123 and click 'Add Role'.",
+          "expected_result": "Role selection dialog appears."
+        },
+        {
+          "action": "Choose 'Receiving Agent' and save.",
+          "expected_result": "Role assigned and appears in the user's role list."
+        }
+      ],
+      "expected_result": "User USER123 now has the Receiving Agent role and can perform receiving transactions.",
+      "business_rules": "Only users with the Receiving Agent role may execute receipt of stock into the warehouse.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Role and Approval Delegation"
+      ]
+    },
+    {
+      "tc_name": "Receiving Transaction Without Role",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Security & Role Management",
+      "process_name": "Warehouse Management",
+      "preconditions": "User USER456 does not have Receiving Agent role.",
+      "test_data": "User ID: USER456; Purchase Order: PO1001; Item: ITEM01; Qty: 10",
+      "steps": [
+        {
+          "action": "Log in as USER456 and navigate to Receiving screen.",
+          "expected_result": "Receiving screen opens."
+        },
+        {
+          "action": "Attempt to post receipt for PO1001.",
+          "expected_result": "System displays an authorization error."
+        }
+      ],
+      "expected_result": "Receipt cannot be posted; error message indicates insufficient role permissions.",
+      "business_rules": "System must enforce role-based access control for receiving activities.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Role and Approval Delegation",
+        "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Communicate Receiving Messages and Updates with Trading Partners"
+      ]
+    },
+    {
+      "tc_name": "Warehouse Manager Cycle Count Execution",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Warehouse Operations",
+      "process_name": "Warehouse Management",
+      "preconditions": "Warehouse Manager role assigned; inventory items exist with known quantities.",
+      "test_data": "Location: LOC01; Item: ITEM02; Count Qty: 5",
+      "steps": [
+        {
+          "action": "Log in as a user with Warehouse Manager role and open Cycle Count work area.",
+          "expected_result": "Cycle Count screen displayed."
+        },
+        {
+          "action": "Create a new cycle count for LOC01.",
+          "expected_result": "Cycle count header created."
+        },
+        {
+          "action": "Enter counted quantity 5 for ITEM02 and submit.",
+          "expected_result": "Count is recorded and inventory balance updated."
+        }
+      ],
+      "expected_result": "Cycle count completes successfully and inventory balance reflects the counted quantity.",
+      "business_rules": "Warehouse Manager can initiate and complete cycle counts.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager",
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Perform Cycle Counting"
+      ]
+    },
+    {
+      "tc_name": "Warehouse Operator Restricted from Manager Tasks",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Warehouse Operations",
+      "process_name": "Warehouse Management",
+      "preconditions": "User with Warehouse Operator role logged in.",
+      "test_data": "Attempted Action: Create Cycle Count",
+      "steps": [
+        {
+          "action": "Log in as Warehouse Operator and navigate to Cycle Count work area.",
+          "expected_result": "Access denied or option not visible."
+        }
+      ],
+      "expected_result": "Operator cannot access Cycle Count creation; system enforces role restriction.",
+      "business_rules": "Only Warehouse Manager role may create cycle counts; operators have limited transaction capabilities.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Onboard Resources > Complete Crossboarding Tasks",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager"
+      ]
+    },
+    {
+      "tc_name": "Enable AI Agentic App: Warehouse Operations Workspace",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "AI Features",
+      "process_name": "Warehouse Management",
+      "preconditions": "AI Agentic Apps feature is available in the tenant; user has admin privileges.",
+      "test_data": "Feature: Warehouse Operations Workspace; Enable Flag: true",
+      "steps": [
+        {
+          "action": "Navigate to Setup > AI Agentic Apps.",
+          "expected_result": "List of AI apps displayed."
+        },
+        {
+          "action": "Locate 'Warehouse Operations Workspace' and set status to Enabled.",
+          "expected_result": "Feature status changes to Enabled."
+        },
+        {
+          "action": "Save configuration.",
+          "expected_result": "Confirmation message displayed."
+        }
+      ],
+      "expected_result": "AI Warehouse Operations Workspace becomes accessible from the user home page.",
+      "business_rules": "AI-driven workspaces must be explicitly enabled before users can access them.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Cancel Carton Action for Packed OBLPN",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Inventory Operations",
+      "process_name": "Warehouse Management",
+      "preconditions": "An outbound LPN (OBLPN) is packed and in 'Completed' status.",
+      "test_data": "OBLPN ID: OBLPN123",
+      "steps": [
+        {
+          "action": "Open the Outbound Logistics work area and locate OBLPN123.",
+          "expected_result": "OBLPN details displayed."
+        },
+        {
+          "action": "Select 'Cancel Carton' action.",
+          "expected_result": "System prompts for confirmation."
+        },
+        {
+          "action": "Confirm cancellation.",
+          "expected_result": "Carton is cancelled and OBLPN status reverts to 'Open'."
+        }
+      ],
+      "expected_result": "Carton cancellation succeeds; inventory quantities are restored to pre\u2011packing levels.",
+      "business_rules": "Cancel Carton action must reverse packing effects and maintain inventory integrity.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Field Service > Manage Spare Parts Logistics > Plan Warehouse Inventory",
+        "Request to Resolution > Field Service > Manage Spare Parts Logistics > Replenish Warehouse Inventory"
+      ]
+    },
+    {
+      "tc_name": "Location Prompt on Split LPN Completion",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Inbound Logistics",
+      "process_name": "Warehouse Management",
+      "preconditions": "LPN split process is initiated for an inbound receipt.",
+      "test_data": "Original LPN: LPN001; Split Quantity: 20",
+      "steps": [
+        {
+          "action": "Complete split of LPN001.",
+          "expected_result": "System asks for target location."
+        },
+        {
+          "action": "Enter location LOC02 and confirm.",
+          "expected_result": "Split LPN created with location LOC02 assigned."
+        }
+      ],
+      "expected_result": "System prompts for location and correctly assigns it to the new split LPN.",
+      "business_rules": "When splitting an LPN, the system must request a location to ensure proper putaway.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Change Location"
+      ]
+    },
+    {
+      "tc_name": "Capture Reason for Scrap via Direct Work Order Integration",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Cloud SCM Integration",
+      "process_name": "Warehouse Management",
+      "preconditions": "Direct Work Order integration is enabled; scrap reason field is configured.",
+      "test_data": "Work Order: WO2001; Scrap Reason: 'Defective'",
+      "steps": [
+        {
+          "action": "Execute work order WO2001 and mark material as scrap.",
+          "expected_result": "Scrap transaction created."
+        },
+        {
+          "action": "Verify that the scrap reason 'Defective' is captured in the transaction record.",
+          "expected_result": "Reason field populated correctly."
+        }
+      ],
+      "expected_result": "Scrap reason is stored and visible in the work order transaction details.",
+      "business_rules": "Integration must capture and persist the reason for scrap to support cost tracking.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
+      ]
+    },
+    {
+      "tc_name": "Intra\u2011Org Transfer Order Mapping Validation",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Cloud SCM Integration",
+      "process_name": "Warehouse Management",
+      "preconditions": "Predefined integration mapping for intra\u2011org transfer orders is active.",
+      "test_data": "Transfer Order: TO500; Source Org: ORG_A; Target Org: ORG_B",
+      "steps": [
+        {
+          "action": "Create Transfer Order TO500 in ORG_A.",
+          "expected_result": "Order created."
+        },
+        {
+          "action": "Process the order and trigger integration.",
+          "expected_result": "Integration sends payload to target org."
+        },
+        {
+          "action": "Validate that ORG_B receives the order with correct item and quantity.",
+          "expected_result": "Order appears correctly in ORG_B."
+        }
+      ],
+      "expected_result": "Transfer order is correctly mapped and received by the target organization.",
+      "business_rules": "Predefined mappings must ensure data consistency across organizations for transfer orders.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "SCM Reconciliation Workbench Data Refresh",
+      "test_type": "Reconciliation",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Reconciliation",
+      "process_name": "Warehouse Management",
+      "preconditions": "SCM Reconciliation Workbench is enabled; recent inventory transactions exist.",
+      "test_data": "Date Range: 2026-07-01 to 2026-07-28",
+      "steps": [
+        {
+          "action": "Open Reconciliation Workbench and select the date range.",
+          "expected_result": "Transaction list loads."
+        },
+        {
+          "action": "Run 'Refresh' operation.",
+          "expected_result": "Workbench updates with latest transaction data."
+        }
+      ],
+      "expected_result": "Reconciliation workbench reflects all inventory movements within the selected period.",
+      "business_rules": "Reconciliation must present up\u2011to\u2011date transaction data for accurate variance analysis.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
+      ]
+    },
+    {
+      "tc_name": "Opt\u2011In Feature Disabled by Default",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Configuration",
+      "process_name": "Warehouse Management",
+      "preconditions": "New Warehouse Management release 26B is installed; no opt\u2011in actions performed.",
+      "test_data": "Feature: 'Support Batch Lock for Putaway Type Calculation Rule'",
+      "steps": [
+        {
+          "action": "Navigate to Warehouse Management Setup > Feature Opt\u2011In.",
+          "expected_result": "Feature list displayed."
+        },
+        {
+          "action": "Verify that the 'Support Batch Lock...' feature is listed as 'Not Enabled'.",
+          "expected_result": "Feature status shows Not Enabled."
+        }
+      ],
+      "expected_result": "Feature requiring opt\u2011in remains disabled until explicitly enabled.",
+      "business_rules": "Features marked as requiring opt\u2011in must not be active by default to avoid unintended behavior.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
+      ]
+    },
+    {
+      "tc_name": "Replenishment Wave with Zero Items Boundary Test",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Inventory Operations",
+      "process_name": "Warehouse Management",
+      "preconditions": "Replenishment wave template exists; no items meet the replenishment criteria.",
+      "test_data": "Template ID: WAVE_EMPTY",
+      "steps": [
+        {
+          "action": "Execute wave using template WAVE_EMPTY.",
+          "expected_result": "System processes request."
+        },
+        {
+          "action": "Observe system response.",
+          "expected_result": "Message indicating 'No items to replenish' and wave completes without error."
+        }
+      ],
+      "expected_result": "System gracefully handles a wave with zero items, providing an informative message and no exceptions.",
+      "business_rules": "Replenishment processing must handle empty result sets without failing.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment",
+        "Request to Resolution > Field Service > Manage Spare Parts Logistics > Plan Warehouse Inventory"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 3,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:36:50.585966+00:00"
+}

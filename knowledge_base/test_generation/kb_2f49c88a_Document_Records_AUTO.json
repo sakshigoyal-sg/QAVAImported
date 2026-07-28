@@ -1,0 +1,575 @@
+{
+  "kb_id": "2f49c88a-612b-4d22-9250-ba6198c615f3",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:25:48.898740+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:25:48.898746+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Document Records",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Document Records \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "assign",
+    "attempt",
+    "auto",
+    "completed",
+    "date",
+    "delete",
+    "delivery",
+    "display",
+    "document",
+    "document records",
+    "documents",
+    "download",
+    "filter",
+    "module_seed",
+    "multiple",
+    "open",
+    "payroll",
+    "preference",
+    "preview",
+    "quick",
+    "restricts",
+    "separate",
+    "sequences",
+    "upload",
+    "validate",
+    "version",
+    "view",
+    "without",
+    "year-end"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 5,
+    "negative_count": 3,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Document Records \u2014 Coverage Expansion",
+    "module": "Document Records",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "DOCU-1",
+        "description": "View Year-End Documents via Quick Actions"
+      },
+      {
+        "fr_id": "DOCU-2",
+        "description": "View Year-End Documents via Pay Navigation"
+      },
+      {
+        "fr_id": "DOCU-3",
+        "description": "Filter Year-End Documents by Date Range"
+      },
+      {
+        "fr_id": "DOCU-4",
+        "description": "Open PDF Version of a Year-End Document"
+      },
+      {
+        "fr_id": "DOCU-5",
+        "description": "Preview Year-End Document without Download"
+      },
+      {
+        "fr_id": "DOCU-6",
+        "description": "Attempt to Delete a Completed Year-End Document"
+      },
+      {
+        "fr_id": "DOCU-7",
+        "description": "Attempt to Upload a New Year-End Document"
+      },
+      {
+        "fr_id": "DOCU-8",
+        "description": "Display Documents for Multiple Payroll Relationships"
+      },
+      {
+        "fr_id": "DOCU-9",
+        "description": "Validate Document Delivery Preference Restricts Updates"
+      },
+      {
+        "fr_id": "DOCU-10",
+        "description": "Assign Separate Document Sequences per Legal Entity"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "View Year-End Documents via Quick Actions",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Document Records - View",
+      "process_name": "Document Records",
+      "preconditions": "Employee logged in; has at least one year\u2011end document generated in the last 3 years.",
+      "test_data": "Employee ID: 12345; Payroll relationship: Canada; Document types: T4, RL\u20111",
+      "steps": [
+        {
+          "action": "From the Home page, click Me > Quick Actions > Year-End Documents.",
+          "expected_result": "Year-End Documents page opens."
+        },
+        {
+          "action": "Observe the default list of documents for the last three years.",
+          "expected_result": "Tiles for each year are displayed with appropriate colors."
+        },
+        {
+          "action": "Select a tile for the most recent year.",
+          "expected_result": "List of that year\u2019s documents (e.g., T4, RL\u20111) is shown."
+        }
+      ],
+      "expected_result": "Employee can successfully view the year\u2011end documents without errors.",
+      "business_rules": "Employees may view year\u2011end documents via Quick Actions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
+      ]
+    },
+    {
+      "tc_name": "View Year-End Documents via Pay Navigation",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Document Records - View",
+      "process_name": "Document Records",
+      "preconditions": "Employee logged in; Pay action is visible on the dashboard.",
+      "test_data": "Employee ID: 67890; Payroll relationship: United States; Document types: W\u20112",
+      "steps": [
+        {
+          "action": "From the Home page, click Me > Apps > Pay > Year-End Documents.",
+          "expected_result": "Year-End Documents page opens."
+        },
+        {
+          "action": "Verify the same list of documents appears as in the Quick Actions view.",
+          "expected_result": "Identical document tiles and listings are displayed."
+        }
+      ],
+      "expected_result": "Employee can access year\u2011end documents through the Pay navigation path.",
+      "business_rules": "Employees may access year\u2011end documents via Pay action.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
+      ]
+    },
+    {
+      "tc_name": "Filter Year-End Documents by Date Range",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Document Records - Search",
+      "process_name": "Document Records",
+      "preconditions": "Employee logged in; at least one document exists outside the default 3\u2011year window.",
+      "test_data": "From Date: 01\u2011Jan\u20112020; To Date: 31\u2011Dec\u20112020",
+      "steps": [
+        {
+          "action": "Open Year-End Documents page (any navigation path).",
+          "expected_result": "Page loads with default 3\u2011year view."
+        },
+        {
+          "action": "Enter the From Date and To Date values and click Search.",
+          "expected_result": "Document list updates to show only documents dated within 2020."
+        }
+      ],
+      "expected_result": "The system correctly filters documents based on the entered date range.",
+      "business_rules": "Employees can specify a date range to view year\u2011end documents.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
+      ]
+    },
+    {
+      "tc_name": "Open PDF Version of a Year-End Document",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Document Records - Access",
+      "process_name": "Document Records",
+      "preconditions": "Employee logged in; a PDF version of a year\u2011end document is available.",
+      "test_data": "Document: T4 for 2022",
+      "steps": [
+        {
+          "action": "Navigate to the Year-End Documents page and locate the desired document tile.",
+          "expected_result": "Document entry is visible."
+        },
+        {
+          "action": "Click the \"Open PDF\" button next to the document.",
+          "expected_result": "PDF viewer opens displaying the selected document."
+        }
+      ],
+      "expected_result": "PDF version of the document is displayed without download.",
+      "business_rules": "Employees may view PDF versions of year\u2011end documents.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
+      ]
+    },
+    {
+      "tc_name": "Preview Year-End Document without Download",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Document Records - Preview",
+      "process_name": "Document Records",
+      "preconditions": "Employee logged in; ORA_PAY_ENABLE_PREVIEW_MODE profile option is enabled for the employee.",
+      "test_data": "Document: RL\u20112 for 2021",
+      "steps": [
+        {
+          "action": "Open Year-End Documents page and locate the RL\u20112 document.",
+          "expected_result": "Document entry appears."
+        },
+        {
+          "action": "Click the \"Preview Year-End\" button.",
+          "expected_result": "A preview pane shows the document content without prompting a download."
+        }
+      ],
+      "expected_result": "Document is previewed successfully within the application.",
+      "business_rules": "Preview mode must be enabled via profile option to allow in\u2011app preview.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Delete a Completed Year-End Document",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Document Records - Security",
+      "process_name": "Document Records",
+      "preconditions": "Employee logged in; document delivery preference is set to default (restricted).",
+      "test_data": "Document: T4 for 2022",
+      "steps": [
+        {
+          "action": "Navigate to My Documents (Me > Personal Information > My Documents).",
+          "expected_result": "My Documents page loads."
+        },
+        {
+          "action": "Select the T4 document and click the Delete icon.",
+          "expected_result": "System displays an error message indicating deletion is not permitted."
+        }
+      ],
+      "expected_result": "Deletion is blocked and an appropriate error is shown.",
+      "business_rules": "Employees are not allowed to delete completed year\u2011end documents.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Upload a New Year-End Document",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Document Records - Security",
+      "process_name": "Document Records",
+      "preconditions": "Employee logged in; document delivery preference is default (restricted).",
+      "test_data": "New Document: Custom_Tax_Form.pdf",
+      "steps": [
+        {
+          "action": "Navigate to My Documents page.",
+          "expected_result": "Page displays existing documents."
+        },
+        {
+          "action": "Click the Upload button and select Custom_Tax_Form.pdf.",
+          "expected_result": "System shows a warning that adding documents is not allowed."
+        }
+      ],
+      "expected_result": "Upload is prevented and a warning is displayed.",
+      "business_rules": "Employees cannot add new year\u2011end documents once they are generated by payroll.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
+      ]
+    },
+    {
+      "tc_name": "Display Documents for Multiple Payroll Relationships",
+      "test_type": "Boundary",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Document Records - Multi\u2011Payroll",
+      "process_name": "Document Records",
+      "preconditions": "Employee logged in; employee has two payroll relationships (e.g., Canada and US).",
+      "test_data": "Payroll relationships: Canada (T4), United States (W\u20112)",
+      "steps": [
+        {
+          "action": "Open Year-End Documents page.",
+          "expected_result": "Page loads."
+        },
+        {
+          "action": "Observe the document list.",
+          "expected_result": "Documents from both payroll relationships are displayed together."
+        }
+      ],
+      "expected_result": "All relevant year\u2011end documents across payroll relationships appear on the same page.",
+      "business_rules": "Year\u2011end documents for all payroll relationships are shown to the employee.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
+      ]
+    },
+    {
+      "tc_name": "Validate Document Delivery Preference Restricts Updates",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Document Records - Configuration",
+      "process_name": "Document Records",
+      "preconditions": "Employee logged in; document delivery preference is set to default (restricted).",
+      "test_data": "Attempted update: Change document description for RL\u20111 2022",
+      "steps": [
+        {
+          "action": "Navigate to My Documents page.",
+          "expected_result": "Page displays documents."
+        },
+        {
+          "action": "Select RL\u20111 2022 and try to edit its metadata.",
+          "expected_result": "Edit fields are disabled or a message indicates updates are not allowed."
+        }
+      ],
+      "expected_result": "System prevents any update to the document metadata.",
+      "business_rules": "Default document delivery preferences restrict add, update, and delete actions on completed year\u2011end documents.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records"
+      ]
+    },
+    {
+      "tc_name": "Assign Separate Document Sequences per Legal Entity",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Document Sequencing - Legal Entity",
+      "process_name": "Document Records",
+      "preconditions": "Primary ledger configured with Enforce Document Sequencing at Legal Entity level; two legal entities (LE1, LE2) assigned to same ledger; document sequences created for each entity.",
+      "test_data": "Legal Entity LE1: Sequence A; Legal Entity LE2: Sequence B; Transaction type: Invoice",
+      "steps": [
+        {
+          "action": "Create an invoice transaction for LE1.",
+          "expected_result": "Document number assigned from Sequence A."
+        },
+        {
+          "action": "Create an invoice transaction for LE2.",
+          "expected_result": "Document number assigned from Sequence B."
+        },
+        {
+          "action": "Verify that the two document numbers belong to different sequences.",
+          "expected_result": "Numbers are distinct and follow their respective sequence patterns."
+        }
+      ],
+      "expected_result": "Document sequencing respects legal\u2011entity level configuration, producing separate sequences per entity.",
+      "business_rules": "When sequencing is enabled at legal\u2011entity level, each legal entity can have its own document sequence.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Chronological Document Number Assignment with Enforced Order",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Document Sequencing - Chronology",
+      "process_name": "Document Records",
+      "preconditions": "Primary ledger option \"Enforce Chronological Order on Document Date\" is enabled; document sequence defined for Invoice category.",
+      "test_data": "Transaction 1: Accounting Date 01\u2011Jan\u20112023; Transaction 2: Accounting Date 15\u2011Jan\u20112023",
+      "steps": [
+        {
+          "action": "Create Transaction 2 (later date) first.",
+          "expected_result": "System holds assignment until earlier date transaction is processed."
+        },
+        {
+          "action": "Create Transaction 1 (earlier date).",
+          "expected_result": "Transaction 1 receives the next sequential document number."
+        },
+        {
+          "action": "System then assigns the subsequent document number to Transaction 2.",
+          "expected_result": "Document numbers follow chronological order of accounting dates."
+        }
+      ],
+      "expected_result": "Document numbers are assigned in ascending order of accounting dates when chronological enforcement is active.",
+      "business_rules": "With chronological enforcement, document numbers must respect transaction accounting dates.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
+      ]
+    },
+    {
+      "tc_name": "Document Number Audit Report \u2013 Status Entered",
+      "test_type": "Reconciliation",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Document Records - Reconciliation",
+      "process_name": "Document Records",
+      "preconditions": "A document number exists in both the Audit table and the Transaction table.",
+      "test_data": "Document Number: DOC1001",
+      "steps": [
+        {
+          "action": "Run the Document Number Audit Report.",
+          "expected_result": "Report lists DOC1001 with Status = Entered."
+        },
+        {
+          "action": "Query the Audit table for DOC1001.",
+          "expected_result": "Entry found."
+        },
+        {
+          "action": "Query the Transaction table for DOC1001.",
+          "expected_result": "Entry found."
+        }
+      ],
+      "expected_result": "Report correctly shows status Entered when both tables contain the document number.",
+      "business_rules": "Status Entered indicates presence in both audit and transaction tables.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Audit Expense Report",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records"
+      ]
+    },
+    {
+      "tc_name": "Document Number Audit Report \u2013 Status Not Entered",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Document Records - Reconciliation",
+      "process_name": "Document Records",
+      "preconditions": "A document number is missing from both Audit and Transaction tables.",
+      "test_data": "Document Number: DOC2002",
+      "steps": [
+        {
+          "action": "Run the Document Number Audit Report.",
+          "expected_result": "Report lists DOC2002 with Status = Not Entered."
+        }
+      ],
+      "expected_result": "Report correctly flags missing document numbers with status Not Entered.",
+      "business_rules": "Status Not Entered indicates the document number is absent from both tables.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Audit Expense Report",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records"
+      ]
+    },
+    {
+      "tc_name": "Document Number Audit Report \u2013 Status Deleted",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Document Records - Reconciliation",
+      "process_name": "Document Records",
+      "preconditions": "Document number exists in Audit table but not in Transaction table (e.g., after deletion).",
+      "test_data": "Document Number: DOC3003",
+      "steps": [
+        {
+          "action": "Run the Document Number Audit Report.",
+          "expected_result": "Report lists DOC3003 with Status = Deleted."
+        }
+      ],
+      "expected_result": "Report correctly identifies deleted document numbers with status Deleted.",
+      "business_rules": "Status Deleted indicates presence in audit table only.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Audit Expense Report",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records"
+      ]
+    },
+    {
+      "tc_name": "Assign Document Sequence Without Ledger\u2011Level Enablement",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Document Sequencing - Configuration",
+      "process_name": "Document Records",
+      "preconditions": "Primary ledger does NOT have Enforce Document Sequencing enabled; user attempts to assign a sequence to a Receivables document category.",
+      "test_data": "Document Category: Invoice; Attempted Sequence: SeqX",
+      "steps": [
+        {
+          "action": "Navigate to Manage Document Sequence Categories page.",
+          "expected_result": "Page loads."
+        },
+        {
+          "action": "Select the Invoice document category and assign SeqX.",
+          "expected_result": "System displays an error indicating sequencing is not enabled at ledger level."
+        }
+      ],
+      "expected_result": "Assignment is rejected with an appropriate error message.",
+      "business_rules": "Document sequences can only be assigned when sequencing is enabled at the ledger or legal\u2011entity level.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:31.468454+00:00"
+}

@@ -30,9 +30,11 @@
       "U.S. Federal Financials",
       "Local Compliance and Reporting",
       "Financial Reporting",
-      "Self Service Financials"
+      "Self Service Financials",
+      "Collections",
+      "Treasury"
     ],
-    "module_count": 22,
+    "module_count": 24,
     "roles": [
       "General Accountant",
       "Financial Analyst",
@@ -76,9 +78,10 @@
       "Workforce Directory",
       "HCM Data Loader",
       "HCM Common",
-      "Oracle Me Employee Experience"
+      "Oracle Me Employee Experience",
+      "Workforce Management"
     ],
-    "module_count": 23,
+    "module_count": 24,
     "roles": [
       "HR Specialist",
       "Line Manager",
@@ -118,9 +121,10 @@
       "Configure to Order",
       "Production Scheduling",
       "Receiving",
-      "Fiscal Document Capture"
+      "Fiscal Document Capture",
+      "Shipping"
     ],
-    "module_count": 20,
+    "module_count": 21,
     "roles": [
       "Warehouse Manager",
       "Inventory Analyst",
@@ -147,9 +151,10 @@
       "Self Service Procurement",
       "Supplier Qualification Management",
       "Spend Classification",
-      "Common Procurement"
+      "Common Procurement",
+      "Contracts"
     ],
-    "module_count": 8,
+    "module_count": 9,
     "roles": [
       "Buyer",
       "Procurement Manager",
@@ -239,9 +244,12 @@
       "Digital Customer Service",
       "Intelligent Advisor",
       "Service Request Management",
-      "Case Management"
+      "Case Management",
+      "Marketing",
+      "Sales",
+      "Service"
     ],
-    "module_count": 16,
+    "module_count": 19,
     "roles": [],
     "key_processes": []
   },
@@ -255,9 +263,16 @@
       "Reporting and Analytics",
       "User Experience (Redwood)",
       "Data Integration",
-      "Collaboration Messaging"
+      "Collaboration Messaging",
+      "BI Publisher",
+      "FBDI",
+      "OIC",
+      "OTBI",
+      "REST APIs",
+      "Scheduled Processes",
+      "Security Console"
     ],
-    "module_count": 7,
+    "module_count": 14,
     "roles": [],
     "key_processes": []
   }

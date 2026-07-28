@@ -1,0 +1,577 @@
+{
+  "kb_id": "ae397131-1586-49cd-ac1a-1a84b8c3f90a",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:19:59.448611+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:19:59.448617+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Tax Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Tax Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "amount",
+    "auto",
+    "calculation",
+    "content",
+    "creation",
+    "determination",
+    "determines",
+    "distribution",
+    "entity",
+    "error",
+    "first\u2011party",
+    "handling",
+    "high",
+    "invalid",
+    "invoice",
+    "jurisdiction",
+    "legal",
+    "matched",
+    "missing",
+    "module_seed",
+    "negative",
+    "order",
+    "override",
+    "party\u2011specific",
+    "prepayment",
+    "purchase",
+    "rate",
+    "recovery",
+    "standard",
+    "subscription",
+    "tax management",
+    "transaction",
+    "validation",
+    "value",
+    "zero"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 4,
+    "negative_count": 3,
+    "boundary_count": 2,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Tax Management \u2014 Coverage Expansion",
+    "module": "Tax Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "TAX -1",
+        "description": "Standard Invoice Tax Determination"
+      },
+      {
+        "fr_id": "TAX -2",
+        "description": "Invoice Matched to Purchase Order Tax Consistency"
+      },
+      {
+        "fr_id": "TAX -3",
+        "description": "Prepayment Invoice Tax Calculation"
+      },
+      {
+        "fr_id": "TAX -4",
+        "description": "Missing Tax Jurisdiction Error"
+      },
+      {
+        "fr_id": "TAX -5",
+        "description": "Invalid Negative Tax Rate Validation"
+      },
+      {
+        "fr_id": "TAX -6",
+        "description": "Zero Amount Transaction Tax Handling"
+      },
+      {
+        "fr_id": "TAX -7",
+        "description": "High Value Transaction Tax Calculation"
+      },
+      {
+        "fr_id": "TAX -8",
+        "description": "Party\u2011Specific Tax Content Subscription Override"
+      },
+      {
+        "fr_id": "TAX -9",
+        "description": "First\u2011Party Legal Entity Determines Tax Regime"
+      },
+      {
+        "fr_id": "TAX -10",
+        "description": "Tax Recovery Distribution Creation on Line Save"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Standard Invoice Tax Determination",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Tax Determination",
+      "process_name": "Tax Management",
+      "preconditions": "Tax regimes and candidate taxes configured; transaction tax jurisdiction defined for the customer address; tax content subscription active for the legal entity.",
+      "test_data": "Invoice amount: 5,000 USD; Customer address: US, CA, ZIP 90001; Tax regime: US Sales Tax; Tax rate: 8.25%; Taxable basis: Full amount.",
+      "steps": [
+        {
+          "action": "Create a standard Payables invoice with the above header and line details.",
+          "expected_result": "Invoice header and line are saved."
+        },
+        {
+          "action": "Navigate to the Tax tab and click the 'Calculate Taxes' action.",
+          "expected_result": "Tax lines are generated automatically."
+        },
+        {
+          "action": "Review the generated tax line.",
+          "expected_result": "Tax amount = 5,000 * 8.25% = 412.50 USD; tax jurisdiction matches the customer address."
+        }
+      ],
+      "expected_result": "Tax is correctly calculated and displayed on the invoice.",
+      "business_rules": "Tax is derived from transaction attributes (address, tax regime) and applied at invoice validation.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Record and Edit Standard Journal Entries",
+        "Record to Report > Financial Control > Manage Cost Accounting > Manage Standard Costs"
+      ]
+    },
+    {
+      "tc_name": "Invoice Matched to Purchase Order Tax Consistency",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Tax Determination",
+      "process_name": "Tax Management",
+      "preconditions": "Purchase order with tax code configured; tax regime and jurisdiction set for supplier.",
+      "test_data": "PO amount: 3,200 EUR; Tax rate on PO: 20%; Invoice amount matches PO.",
+      "steps": [
+        {
+          "action": "Create a purchase order with tax code and rate.",
+          "expected_result": "PO saved with tax line."
+        },
+        {
+          "action": "Create an invoice referencing the PO.",
+          "expected_result": "Invoice inherits tax attributes from PO."
+        },
+        {
+          "action": "Validate the invoice and trigger tax calculation.",
+          "expected_result": "Tax amount on invoice = 3,200 * 20% = 640 EUR."
+        }
+      ],
+      "expected_result": "Invoice tax amount matches PO tax amount.",
+      "business_rules": "Tax determinants from PO are propagated to the invoice for consistent tax calculation.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
+      ]
+    },
+    {
+      "tc_name": "Prepayment Invoice Tax Calculation",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Tax Calculation",
+      "process_name": "Tax Management",
+      "preconditions": "Prepayment tax configuration enabled; tax regime applicable to prepayment event class.",
+      "test_data": "Prepayment amount: 1,500 CAD; Tax rate: 5%; Taxable basis: Full amount.",
+      "steps": [
+        {
+          "action": "Enter a prepayment invoice with the given amount.",
+          "expected_result": "Invoice saved as prepayment type."
+        },
+        {
+          "action": "Click 'Calculate Taxes' on the tax tab.",
+          "expected_result": "Tax line generated with amount 75 CAD."
+        }
+      ],
+      "expected_result": "Tax is calculated correctly for prepayment invoices.",
+      "business_rules": "Prepayment invoices are subject to tax determination using the same process as standard invoices.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": []
+    },
+    {
+      "tc_name": "Missing Tax Jurisdiction Error",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Tax Determination",
+      "process_name": "Tax Management",
+      "preconditions": "Tax regimes configured but no transaction tax jurisdiction defined for the customer address.",
+      "test_data": "Invoice amount: 2,000 USD; Customer address: US, TX, ZIP 73301 (no jurisdiction record).",
+      "steps": [
+        {
+          "action": "Create a standard invoice with the above address.",
+          "expected_result": "Invoice header saved."
+        },
+        {
+          "action": "Attempt to calculate taxes.",
+          "expected_result": "System raises error: 'Tax jurisdiction not found for address' and prevents tax calculation."
+        }
+      ],
+      "expected_result": "Error message displayed and tax calculation aborted.",
+      "business_rules": "A valid tax jurisdiction must exist for the transaction's place of supply.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": []
+    },
+    {
+      "tc_name": "Invalid Negative Tax Rate Validation",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Tax Configuration",
+      "process_name": "Tax Management",
+      "preconditions": "Tax rate maintenance screen accessible.",
+      "test_data": "Tax rate entry: -7.5% for a sales tax.",
+      "steps": [
+        {
+          "action": "Navigate to tax rate maintenance and enter -7.5% for the tax.",
+          "expected_result": "System validates input."
+        },
+        {
+          "action": "Save the tax rate.",
+          "expected_result": "System rejects save with validation error: 'Tax rate must be non\u2011negative'."
+        }
+      ],
+      "expected_result": "System prevents saving of negative tax rates.",
+      "business_rules": "Tax rates must be zero or positive values.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Grade Rate Synchronization"
+      ]
+    },
+    {
+      "tc_name": "Zero Amount Transaction Tax Handling",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Tax Calculation",
+      "process_name": "Tax Management",
+      "preconditions": "Tax regime and rate configured.",
+      "test_data": "Invoice amount: 0 USD; Tax rate: 10%.",
+      "steps": [
+        {
+          "action": "Create an invoice with zero amount.",
+          "expected_result": "Invoice saved."
+        },
+        {
+          "action": "Calculate taxes.",
+          "expected_result": "Tax line generated with amount 0 USD."
+        }
+      ],
+      "expected_result": "Tax amount is zero and no error occurs.",
+      "business_rules": "Tax calculation on zero\u2011value transactions should result in zero tax.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Warehouse Administration > Maintain Material Handling Equipment and Functions",
+        "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data"
+      ]
+    },
+    {
+      "tc_name": "High Value Transaction Tax Calculation",
+      "test_type": "Boundary",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Tax Calculation",
+      "process_name": "Tax Management",
+      "preconditions": "Tax regime with standard rate configured.",
+      "test_data": "Invoice amount: 1,000,000 USD; Tax rate: 9.5%; Taxable basis: Full amount.",
+      "steps": [
+        {
+          "action": "Enter the high\u2011value invoice.",
+          "expected_result": "Invoice saved."
+        },
+        {
+          "action": "Run tax calculation.",
+          "expected_result": "Tax line amount = 95,000 USD."
+        }
+      ],
+      "expected_result": "Tax is calculated correctly without overflow or rounding issues.",
+      "business_rules": "Tax calculation must handle large monetary values accurately.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data",
+        "Record to Report > Financial Control > Manage Indirect Taxes > Manage Transaction Taxes"
+      ]
+    },
+    {
+      "tc_name": "Party\u2011Specific Tax Content Subscription Override",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Tax Configuration",
+      "process_name": "Tax Management",
+      "preconditions": "Common tax configuration exists; party\u2011specific subscription created for Business Unit A.",
+      "test_data": "Common tax rate: 6%; Party\u2011specific override: 7% for Business Unit A.",
+      "steps": [
+        {
+          "action": "Create a transaction for Business Unit A.",
+          "expected_result": "Transaction uses party\u2011specific tax rate."
+        },
+        {
+          "action": "Calculate taxes.",
+          "expected_result": "Tax amount reflects 7% rate, not the common 6%."
+        }
+      ],
+      "expected_result": "Party\u2011specific configuration overrides common configuration as expected.",
+      "business_rules": "Tax content subscription allows party\u2011specific overrides of shared tax content.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Content"
+      ]
+    },
+    {
+      "tc_name": "First\u2011Party Legal Entity Determines Tax Regime",
+      "test_type": "Configuration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Tax Determination",
+      "process_name": "Tax Management",
+      "preconditions": "Two legal entities configured: Entity X subscribed to EU VAT regime; Entity Y subscribed to US Sales Tax regime.",
+      "test_data": "Transaction created under Entity X with amount 2,500 EUR; Tax rate: 20% (EU VAT).",
+      "steps": [
+        {
+          "action": "Enter transaction for Entity X.",
+          "expected_result": "System selects EU VAT regime."
+        },
+        {
+          "action": "Calculate taxes.",
+          "expected_result": "Tax amount = 500 EUR."
+        }
+      ],
+      "expected_result": "Correct tax regime is applied based on the first\u2011party legal entity.",
+      "business_rules": "The first\u2011party legal entity determines applicable tax regimes via tax content subscriptions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Tax Recovery Distribution Creation on Line Save",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Tax Recovery",
+      "process_name": "Tax Management",
+      "preconditions": "Tax recovery rule configured with default recovery rate 50%; Payables invoice line ready.",
+      "test_data": "Invoice line amount: 10,000 CAD; Tax amount: 1,300 CAD (HST).",
+      "steps": [
+        {
+          "action": "Save the invoice line.",
+          "expected_result": "Tax recovery distribution record is created automatically."
+        },
+        {
+          "action": "Open the tax distribution view.",
+          "expected_result": "Recovery rate displayed as 50% and recovery amount = 650 CAD."
+        }
+      ],
+      "expected_result": "Tax recovery distribution is generated with correct default rate.",
+      "business_rules": "Tax recovery rates are applied when line distributions are saved.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)"
+      ]
+    },
+    {
+      "tc_name": "Unauthorized Update of Tax Recovery Rate",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Tax Recovery",
+      "process_name": "Tax Management",
+      "preconditions": "Tax recovery distribution exists; user role lacks 'Update Tax Recovery Rate' permission.",
+      "test_data": "Attempt to change recovery rate from 50% to 60% on a distribution record.",
+      "steps": [
+        {
+          "action": "Log in as a user without the required permission.",
+          "expected_result": "User can view but not edit the recovery rate field."
+        },
+        {
+          "action": "Attempt to save the changed recovery rate.",
+          "expected_result": "System blocks the save and shows error: 'Insufficient privileges to update tax recovery rate'."
+        }
+      ],
+      "expected_result": "Unauthorized user cannot modify tax recovery rates.",
+      "business_rules": "Only authorized users may update tax recovery rates on distributions.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)"
+      ]
+    },
+    {
+      "tc_name": "Tax Calculation with Inactive Tax Status",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Tax Determination",
+      "process_name": "Tax Management",
+      "preconditions": "Tax status for a specific tax code set to 'Inactive'.",
+      "test_data": "Invoice amount: 4,000 USD; Tax code linked to inactive status.",
+      "steps": [
+        {
+          "action": "Create the invoice referencing the inactive tax code.",
+          "expected_result": "Invoice saved."
+        },
+        {
+          "action": "Run tax calculation.",
+          "expected_result": "System raises error: 'Tax status is inactive; tax cannot be applied'."
+        }
+      ],
+      "expected_result": "Tax calculation is prevented when tax status is inactive.",
+      "business_rules": "Only active tax statuses may be applied during tax determination.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Reconciliation of Tax Lines Post\u2011Validation",
+      "test_type": "Reconciliation",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Reconciliation",
+      "process_name": "Tax Management",
+      "preconditions": "Invoice with multiple lines and tax lines generated.",
+      "test_data": "Invoice total amount: 8,000 USD; Tax rate: 7%; Expected tax total: 560 USD.",
+      "steps": [
+        {
+          "action": "Validate the invoice.",
+          "expected_result": "Invoice status changes to 'Validated' and tax lines are persisted."
+        },
+        {
+          "action": "Run a reconciliation report comparing invoice tax total to sum of tax lines.",
+          "expected_result": "Report shows tax total = 560 USD, matching sum of tax lines."
+        }
+      ],
+      "expected_result": "Tax totals reconcile correctly after invoice validation.",
+      "business_rules": "Tax amounts on the invoice header must equal the sum of generated tax lines.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create Strategic Plans > Allocate Goals Across Organizations and Lines of Business",
+        "Record to Report > Financial Control > Close Accounting Period > Reconciliation Compliance"
+      ]
+    },
+    {
+      "tc_name": "Self\u2011Assessed Tax Line Entry",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Tax Calculation",
+      "process_name": "Tax Management",
+      "preconditions": "Self\u2011assessed tax line feature enabled; tax rate defined.",
+      "test_data": "Invoice amount: 3,500 USD; Self\u2011assessed tax amount entered manually: 350 USD.",
+      "steps": [
+        {
+          "action": "Create a standard invoice.",
+          "expected_result": "Invoice header saved."
+        },
+        {
+          "action": "Navigate to the Tax tab and add a self\u2011assessed tax line with amount 350 USD.",
+          "expected_result": "Self\u2011assessed tax line appears."
+        },
+        {
+          "action": "Validate the invoice.",
+          "expected_result": "System accepts the self\u2011assessed tax amount without recalculation."
+        }
+      ],
+      "expected_result": "Self\u2011assessed tax line is recorded and retained after validation.",
+      "business_rules": "Self\u2011assessed tax lines allow manual entry of tax amounts when automatic calculation is not applicable.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Direct Taxes > Prepare Tax Journal Entry"
+      ]
+    },
+    {
+      "tc_name": "Duplicate Tax Jurisdiction Creation Prevention",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Tax Jurisdiction Management",
+      "process_name": "Tax Management",
+      "preconditions": "Tax jurisdiction 'CA-ON' already exists.",
+      "test_data": "Attempt to create another jurisdiction with code 'CA-ON' and same region.",
+      "steps": [
+        {
+          "action": "Navigate to the tax jurisdiction maintenance screen and enter a new record with code 'CA-ON'.",
+          "expected_result": "System checks for uniqueness."
+        },
+        {
+          "action": "Save the record.",
+          "expected_result": "System rejects save with error: 'Tax jurisdiction code already exists'."
+        }
+      ],
+      "expected_result": "System prevents creation of duplicate tax jurisdiction codes.",
+      "business_rules": "Tax jurisdiction codes must be unique within the system.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Trading Community Data Quality > Identify Duplicate Trading Community Information",
+        "Lead to Order > Sales > Manage Trading Community Data Quality > Resolve Duplicate Trading Community Information"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:33.012263+00:00"
+}

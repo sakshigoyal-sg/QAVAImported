@@ -1,0 +1,653 @@
+{
+  "kb_id": "d606d2e2-0a03-45e7-b095-3c530e1f8af0",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:01:04.686938+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:01:04.686943+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Field Service \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "activity",
+    "address",
+    "agent",
+    "allocate",
+    "assign",
+    "assignment",
+    "assist",
+    "attachment",
+    "auto",
+    "capacity",
+    "configure",
+    "create",
+    "dispatch",
+    "dkim-compliant",
+    "field",
+    "field service",
+    "forecast",
+    "from",
+    "generate",
+    "high\u2011demand",
+    "initiate",
+    "inventory",
+    "lacking",
+    "meeting",
+    "microsoft",
+    "module_seed",
+    "pattern",
+    "photo",
+    "prevent",
+    "quota",
+    "reply",
+    "resource",
+    "respects",
+    "routing",
+    "skill",
+    "smart",
+    "suggests",
+    "teams",
+    "track",
+    "travel",
+    "upload",
+    "using",
+    "weekly"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 9,
+    "negative_count": 2,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Field Service \u2014 Coverage Expansion",
+    "module": "Field Service",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "FIEL-1",
+        "description": "Configure DKIM-compliant reply address"
+      },
+      {
+        "fr_id": "FIEL-2",
+        "description": "Upload inventory photo attachment using OCI Object Storage"
+      },
+      {
+        "fr_id": "FIEL-3",
+        "description": "Field Assist AI Agent suggests next best action"
+      },
+      {
+        "fr_id": "FIEL-4",
+        "description": "Initiate Microsoft Teams meeting from Collaboration"
+      },
+      {
+        "fr_id": "FIEL-5",
+        "description": "Create and assign dispatch activity via Dispatch Console"
+      },
+      {
+        "fr_id": "FIEL-6",
+        "description": "Routing assignment respects skill set and location"
+      },
+      {
+        "fr_id": "FIEL-7",
+        "description": "Generate weekly forecast using Smart Forecasting"
+      },
+      {
+        "fr_id": "FIEL-8",
+        "description": "Allocate capacity quota for high\u2011demand resource"
+      },
+      {
+        "fr_id": "FIEL-9",
+        "description": "Track resource travel pattern using Smart Location"
+      },
+      {
+        "fr_id": "FIEL-10",
+        "description": "Prevent assignment to resource lacking required skill"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Configure DKIM-compliant reply address",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Administration",
+      "process_name": "Field Service",
+      "preconditions": "Administrator logged into Field Service Core Application; DKIM keys generated.",
+      "test_data": "Reply address: fieldservice@company.com; DKIM selector: fs2026; Domain: company.com",
+      "steps": [
+        {
+          "action": "Navigate to Administration \u2192 Message Scenario Email Steps.",
+          "expected_result": "Message Scenario Email Steps page is displayed."
+        },
+        {
+          "action": "Edit the reply address field and enable DKIM option, entering the DKIM selector and domain.",
+          "expected_result": "DKIM fields accept the input without validation errors."
+        },
+        {
+          "action": "Save the configuration.",
+          "expected_result": "Configuration is saved successfully and a confirmation toast appears."
+        },
+        {
+          "action": "Send a test email from a field service scenario.",
+          "expected_result": "Email is delivered with a valid DKIM signature."
+        }
+      ],
+      "expected_result": "DKIM-compliant reply address is stored and applied to outgoing scenario emails.",
+      "business_rules": "All outbound scenario emails must include a valid DKIM signature when DKIM is enabled.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
+        "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
+      ]
+    },
+    {
+      "tc_name": "Upload inventory photo attachment using OCI Object Storage",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Administration",
+      "process_name": "Field Service",
+      "preconditions": "OCI Object Storage bucket created and access credentials configured in Field Service.",
+      "test_data": "Photo file: inventory_item.jpg (2\u202fMB); Bucket: fs-inventory-photos; Object key: item123.jpg",
+      "steps": [
+        {
+          "action": "Navigate to Administration \u2192 Inventory Photo Attachments.",
+          "expected_result": "Inventory Photo Attachments configuration page is displayed."
+        },
+        {
+          "action": "Select an inventory item and click \u201cAdd Photo\u201d.",
+          "expected_result": "File chooser dialog appears."
+        },
+        {
+          "action": "Choose inventory_item.jpg and confirm upload.",
+          "expected_result": "File is uploaded to the configured OCI bucket and a thumbnail appears in the UI."
+        },
+        {
+          "action": "Open the inventory item record to view attached photo.",
+          "expected_result": "Photo is displayed correctly from OCI Object Storage."
+        }
+      ],
+      "expected_result": "Inventory photo is stored in OCI Object Storage and linked to the inventory record.",
+      "business_rules": "Photo attachments must be persisted in OCI Object Storage and referenced by the inventory record.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
+        "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
+      ]
+    },
+    {
+      "tc_name": "Field Assist AI Agent suggests next best action",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Collaboration",
+      "process_name": "Field Service",
+      "preconditions": "Field Assist AI Agent feature is enabled (opt\u2011in) and a dispatcher is logged in.",
+      "test_data": "Open service request: SR\u201100123; Current status: \u201cScheduled\u201d.",
+      "steps": [
+        {
+          "action": "Open the service request in the Dispatch Console.",
+          "expected_result": "Service request details are displayed."
+        },
+        {
+          "action": "Click the \u201cAI Assist\u201d button.",
+          "expected_result": "AI Agent panel opens and begins processing."
+        },
+        {
+          "action": "Review the suggested next best action (e.g., \u201cAssign to Technician A\u201d).",
+          "expected_result": "Suggestion is displayed with rationale."
+        },
+        {
+          "action": "Accept the suggestion.",
+          "expected_result": "The activity is automatically assigned as suggested."
+        }
+      ],
+      "expected_result": "AI Agent provides a relevant suggestion and the system applies the chosen action.",
+      "business_rules": "AI suggestions must respect current resource availability and skill requirements.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
+        "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
+      ]
+    },
+    {
+      "tc_name": "Initiate Microsoft Teams meeting from Collaboration",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Collaboration",
+      "process_name": "Field Service",
+      "preconditions": "Microsoft Teams integration is configured and user has Teams license.",
+      "test_data": "Meeting subject: \u201cField Service Kick\u2011off\u201d; Participants: dispatcher, technician.",
+      "steps": [
+        {
+          "action": "Within a service request, click the \u201cStart Teams Meeting\u201d action.",
+          "expected_result": "Teams meeting creation dialog appears."
+        },
+        {
+          "action": "Enter meeting subject and confirm participants.",
+          "expected_result": "Meeting is scheduled and a Teams link is generated."
+        },
+        {
+          "action": "Save the meeting link to the service request notes.",
+          "expected_result": "Link appears in the notes section and is clickable."
+        },
+        {
+          "action": "Click the link to verify it opens Microsoft Teams.",
+          "expected_result": "Microsoft Teams joins the meeting successfully."
+        }
+      ],
+      "expected_result": "A Teams meeting is created, linked to the service request, and can be joined.",
+      "business_rules": "Collaboration actions must generate valid Teams meeting URLs when integration is enabled.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
+        "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
+      ]
+    },
+    {
+      "tc_name": "Create and assign dispatch activity via Dispatch Console",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Core Application \u2013 Dispatch",
+      "process_name": "Field Service",
+      "preconditions": "Dispatcher logged in; at least one resource with appropriate skill set is available.",
+      "test_data": "Activity: \u201cInstall Meter\u201d; Location: 123 Main St; Required skill: \u201cElectrical\u201d.",
+      "steps": [
+        {
+          "action": "Open the Dispatch Console.",
+          "expected_result": "Dispatch Console loads with list of pending activities."
+        },
+        {
+          "action": "Click \u201cCreate Activity\u201d, fill in details, and save.",
+          "expected_result": "New activity appears in the pending list."
+        },
+        {
+          "action": "Select the activity and choose \u201cAssign\u201d, then pick a qualified resource.",
+          "expected_result": "Assignment is saved and activity status changes to \u201cAssigned\u201d."
+        },
+        {
+          "action": "Verify the resource\u2019s schedule shows the new activity.",
+          "expected_result": "Resource schedule reflects the assigned activity."
+        }
+      ],
+      "expected_result": "Activity is created and successfully assigned to a qualified resource.",
+      "business_rules": "Activities can only be assigned to resources that match required skill and availability.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity"
+      ]
+    },
+    {
+      "tc_name": "Routing assignment respects skill set and location",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Routing",
+      "process_name": "Field Service",
+      "preconditions": "Routing service enabled; two resources: Tech\u202fA (skill: HVAC, location: North) and Tech\u202fB (skill: Electrical, location: South).",
+      "test_data": "Activity: \u201cRepair HVAC Unit\u201d; Required skill: HVAC; Customer location: North zone.",
+      "steps": [
+        {
+          "action": "Create the activity in the Dispatch Console.",
+          "expected_result": "Activity appears in pending list."
+        },
+        {
+          "action": "Run the Routing service for the activity.",
+          "expected_result": "Routing engine evaluates skill and location."
+        },
+        {
+          "action": "Review suggested resource.",
+          "expected_result": "Tech\u202fA is suggested as the optimal match."
+        },
+        {
+          "action": "Accept the routing suggestion.",
+          "expected_result": "Activity is assigned to Tech\u202fA."
+        }
+      ],
+      "expected_result": "Routing selects the resource that satisfies both skill and geographic proximity.",
+      "business_rules": "Routing must prioritize resources with matching skill set and closest location.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance"
+      ]
+    },
+    {
+      "tc_name": "Generate weekly forecast using Smart Forecasting",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Smart Forecasting",
+      "process_name": "Field Service",
+      "preconditions": "Forecasting service configured; historical workload data available for past 12 weeks.",
+      "test_data": "Forecast period: Next 7 days; Forecast model: default.",
+      "steps": [
+        {
+          "action": "Navigate to Forecasting \u2192 Create Forecast.",
+          "expected_result": "Forecast creation wizard opens."
+        },
+        {
+          "action": "Select \u201cWeekly\u201d horizon and run the forecast.",
+          "expected_result": "System processes historical data and displays projected workload numbers."
+        },
+        {
+          "action": "Review forecast output chart.",
+          "expected_result": "Chart shows expected number of activities per day for the next week."
+        }
+      ],
+      "expected_result": "Forecast is generated and provides a reasonable projection of upcoming workload.",
+      "business_rules": "Forecast calculations must use available historical data and respect configured forecasting parameters.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Analyze Customer Service > Generate Customer Service Intelligence",
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance"
+      ]
+    },
+    {
+      "tc_name": "Allocate capacity quota for high\u2011demand resource",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Capacity",
+      "process_name": "Field Service",
+      "preconditions": "Capacity service enabled; resource \u201cSenior Technician\u201d has default quota of 8 activities per day.",
+      "test_data": "Requested additional quota: 2 activities for 2026\u201108\u201101.",
+      "steps": [
+        {
+          "action": "Navigate to Capacity \u2192 Resource Quotas.",
+          "expected_result": "List of resources with current quotas is displayed."
+        },
+        {
+          "action": "Select \u201cSenior Technician\u201d and click \u201cEdit Quota\u201d.",
+          "expected_result": "Quota edit dialog appears."
+        },
+        {
+          "action": "Increase daily quota to 10 and save.",
+          "expected_result": "Quota is updated and a confirmation message appears."
+        },
+        {
+          "action": "Attempt to schedule 10 activities for the resource on 2026\u201108\u201101.",
+          "expected_result": "All 10 activities are scheduled without capacity errors."
+        }
+      ],
+      "expected_result": "Resource quota is successfully increased and capacity planning respects the new limit.",
+      "business_rules": "Capacity limits must be enforced during scheduling; quota changes take effect immediately.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
+        "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
+      ]
+    },
+    {
+      "tc_name": "Track resource travel pattern using Smart Location",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Smart Location",
+      "process_name": "Field Service",
+      "preconditions": "Smart Location service active; mobile worker device has GPS enabled.",
+      "test_data": "Resource: Field Engineer\u202fC; Tracking window: 09:00\u201112:00\u202fUTC.",
+      "steps": [
+        {
+          "action": "Open Smart Location dashboard for Field Engineer\u202fC.",
+          "expected_result": "Map view with current location marker appears."
+        },
+        {
+          "action": "Refresh the map every minute for 30\u202fminutes.",
+          "expected_result": "Location marker moves following the resource\u2019s GPS path."
+        },
+        {
+          "action": "Export travel pattern report.",
+          "expected_result": "Report shows timestamps and coordinates of the path."
+        }
+      ],
+      "expected_result": "Smart Location captures and displays the resource\u2019s travel pattern accurately.",
+      "business_rules": "Location data must be captured at least every minute when GPS is active.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance"
+      ]
+    },
+    {
+      "tc_name": "Prevent assignment to resource lacking required skill",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Routing",
+      "process_name": "Field Service",
+      "preconditions": "Resource \u201cTech\u202fX\u201d exists with skill set \u201cPlumbing\u201d only.",
+      "test_data": "Activity: \u201cElectrical Wiring\u201d; Required skill: \u201cElectrical\u201d.",
+      "steps": [
+        {
+          "action": "Create the activity in the Dispatch Console.",
+          "expected_result": "Activity appears in pending list."
+        },
+        {
+          "action": "Attempt to manually assign the activity to Tech\u202fX.",
+          "expected_result": "System displays validation error: \u201cResource does not possess required skill.\u201d"
+        }
+      ],
+      "expected_result": "Assignment is blocked and an appropriate error message is shown.",
+      "business_rules": "A resource must possess all required skills before an activity can be assigned.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
+        "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
+      ]
+    },
+    {
+      "tc_name": "Upload inventory photo without OCI bucket permission",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Administration",
+      "process_name": "Field Service",
+      "preconditions": "OCI bucket exists but the service account lacks write permission.",
+      "test_data": "Photo file: unauthorized_photo.jpg (1\u202fMB).",
+      "steps": [
+        {
+          "action": "Attempt to add a photo to an inventory item.",
+          "expected_result": "File chooser appears."
+        },
+        {
+          "action": "Select unauthorized_photo.jpg and confirm upload.",
+          "expected_result": "Upload fails with error: \u201cAccess denied to OCI bucket.\u201d"
+        }
+      ],
+      "expected_result": "System prevents the upload and returns a clear permission\u2011related error.",
+      "business_rules": "Upload operations must verify OCI bucket write permissions before storing the object.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
+        "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
+      ]
+    },
+    {
+      "tc_name": "Configure maximum allowed multi\u2011image watermark",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Core Application",
+      "process_name": "Field Service",
+      "preconditions": "Watermark feature enabled; system limit documented as maximum 5 images per watermark.",
+      "test_data": "Images: img1.png, img2.png, img3.png, img4.png, img5.png.",
+      "steps": [
+        {
+          "action": "Navigate to Core Application \u2192 Multi\u2011Image Watermark settings.",
+          "expected_result": "Watermark configuration page is displayed."
+        },
+        {
+          "action": "Upload five images sequentially.",
+          "expected_result": "All five images are accepted and listed."
+        },
+        {
+          "action": "Attempt to upload a sixth image.",
+          "expected_result": "System rejects the upload with message: \u201cMaximum of 5 images allowed.\u201d"
+        }
+      ],
+      "expected_result": "System enforces the defined maximum image count for watermarks.",
+      "business_rules": "Watermark cannot contain more than the configured maximum number of images.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
+        "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
+      ]
+    },
+    {
+      "tc_name": "Object Storage Attachments API call missing required header",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "API",
+      "process_name": "Field Service",
+      "preconditions": "API client authenticated; endpoint URL known.",
+      "test_data": "POST /fsc/v1/attachments with body containing file data but without \"Content-Type\" header.",
+      "steps": [
+        {
+          "action": "Send the POST request to the Object Storage Attachments API.",
+          "expected_result": "API receives the request."
+        },
+        {
+          "action": "Observe the response.",
+          "expected_result": "Response status 400 Bad Request with error message: \u201cMissing required header: Content-Type.\u201d"
+        }
+      ],
+      "expected_result": "API validates request headers and returns a clear error for missing mandatory header.",
+      "business_rules": "All attachment upload requests must include a valid Content-Type header.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
+        "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
+      ]
+    },
+    {
+      "tc_name": "Enable opt\u2011in feature: Extend Cloud Maintenance Work into Scheduling",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Administration",
+      "process_name": "Field Service",
+      "preconditions": "Feature is listed as opt\u2011in in release notes; admin has access to Feature Management.",
+      "test_data": "Feature toggle: \u201cExtend Cloud Maintenance Work into Field Service Scheduling\u201d set to ON.",
+      "steps": [
+        {
+          "action": "Navigate to Feature Management \u2192 Field Service.",
+          "expected_result": "List of opt\u2011in features is displayed."
+        },
+        {
+          "action": "Locate the feature and switch it ON.",
+          "expected_result": "Toggle changes state and a confirmation dialog appears."
+        },
+        {
+          "action": "Save changes and refresh the Scheduling UI.",
+          "expected_result": "New scheduling options related to cloud maintenance work are visible."
+        }
+      ],
+      "expected_result": "Feature is successfully enabled and its functionality appears in the scheduling UI.",
+      "business_rules": "Opt\u2011in features must be explicitly enabled before their related UI components become available.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Work"
+      ]
+    },
+    {
+      "tc_name": "Filter inventory via REST API returns correct subset",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "API",
+      "process_name": "Field Service",
+      "preconditions": "Inventory REST API endpoint accessible; inventory contains items with status values.",
+      "test_data": "GET /fsc/v1/inventory?status=AVAILABLE",
+      "steps": [
+        {
+          "action": "Send the GET request with filter parameter status=AVAILABLE.",
+          "expected_result": "API returns a JSON array of inventory items."
+        },
+        {
+          "action": "Validate that every returned item has status field equal to \"AVAILABLE\".",
+          "expected_result": "All items satisfy the filter condition."
+        }
+      ],
+      "expected_result": "Filtering works correctly and only matching inventory records are returned.",
+      "business_rules": "Inventory REST API must honor filter query parameters and return accurate results.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Manage and Disposition Inventory Returns",
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T02:06:14.274502+00:00"
+}

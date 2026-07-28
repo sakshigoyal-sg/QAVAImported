@@ -1,0 +1,611 @@
+{
+  "kb_id": "0255cf12-f041-41d3-9c53-484bd6401308",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T00:49:47.190388+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T00:49:47.190398+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supplier Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Supplier Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "account",
+    "assigns",
+    "attachment",
+    "auto",
+    "bank",
+    "business",
+    "capture",
+    "change",
+    "classification",
+    "contract",
+    "create",
+    "edit",
+    "electronic",
+    "elements",
+    "finance",
+    "from",
+    "hierarchy",
+    "incomplete",
+    "isupplier",
+    "manually",
+    "module_seed",
+    "payment",
+    "products",
+    "prospective",
+    "qualification",
+    "registration",
+    "rejection",
+    "report",
+    "role",
+    "self\u2011service",
+    "service",
+    "supplier",
+    "supplier management",
+    "suppliers",
+    "upload",
+    "view",
+    "when"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 13,
+    "negative_count": 2,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Supplier Management \u2014 Coverage Expansion",
+    "module": "Supplier Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "SUPP-1",
+        "description": "View Incomplete Suppliers Report"
+      },
+      {
+        "fr_id": "SUPP-2",
+        "description": "Create Supplier Manually and Add Active Address"
+      },
+      {
+        "fr_id": "SUPP-3",
+        "description": "Electronic Payment Rejection When Bank Account Missing"
+      },
+      {
+        "fr_id": "SUPP-4",
+        "description": "Self\u2011Service Supplier Registration via iSupplier Portal"
+      },
+      {
+        "fr_id": "SUPP-5",
+        "description": "Change Supplier Qualification from Prospective to Spend Authorized"
+      },
+      {
+        "fr_id": "SUPP-6",
+        "description": "Upload Supplier Contract Attachment"
+      },
+      {
+        "fr_id": "SUPP-7",
+        "description": "Capture Supplier Business Classification"
+      },
+      {
+        "fr_id": "SUPP-8",
+        "description": "Tag Supplier Products and Service Categories"
+      },
+      {
+        "fr_id": "SUPP-9",
+        "description": "Edit Supplier Hierarchy Elements"
+      },
+      {
+        "fr_id": "SUPP-10",
+        "description": "Finance Role Assigns Bank Account to Supplier Site"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "View Incomplete Suppliers Report",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Supplier Work Area Overview",
+      "process_name": "Supplier Management",
+      "preconditions": "At least one supplier created in the last 90 days without an active address or contact.",
+      "test_data": "Supplier IDs: S001, S002 (no active address/contact)",
+      "steps": [
+        {
+          "action": "Navigate to Suppliers Work Area Overview page.",
+          "expected_result": "Page loads successfully."
+        },
+        {
+          "action": "Select the 'Incomplete Suppliers' report.",
+          "expected_result": "Report displays the list of suppliers lacking active address or contact."
+        },
+        {
+          "action": "Verify that S001 and S002 appear in the report.",
+          "expected_result": "Both suppliers are listed."
+        }
+      ],
+      "expected_result": "The Incomplete Suppliers report correctly identifies suppliers missing required active address/contact information.",
+      "business_rules": "Suppliers must have an active address to be transaction ready.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      ]
+    },
+    {
+      "tc_name": "Create Supplier Manually and Add Active Address",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Supplier Creation",
+      "process_name": "Supplier Management",
+      "preconditions": "User with Supplier Administrator role logged in.",
+      "test_data": "Supplier Name: Acme Widgets, Address: 123 Main St, City: Metropolis",
+      "steps": [
+        {
+          "action": "From the Suppliers Work Area, click 'Create Supplier'.",
+          "expected_result": "Supplier creation form appears."
+        },
+        {
+          "action": "Enter supplier name and save without address.",
+          "expected_result": "Supplier record is created in 'Incomplete' status."
+        },
+        {
+          "action": "Edit the supplier record and add an active address.",
+          "expected_result": "Address is saved and supplier status changes to 'Transaction Ready'."
+        }
+      ],
+      "expected_result": "Supplier becomes transaction ready only after an active address is added.",
+      "business_rules": "Active address is required before a supplier can be used in procurement transactions.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Sourcing > Manage Supplier Agreements > Create Supplier Agreement",
+        "Source to Pay > Sourcing > Manage Supplier Contracts > Create Supplier Contract"
+      ]
+    },
+    {
+      "tc_name": "Electronic Payment Rejection When Bank Account Missing",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Supplier Bank Accounts",
+      "process_name": "Supplier Management",
+      "preconditions": "Supplier 'GlobalTech' exists without a bank account record; payment method set to electronic.",
+      "test_data": "Supplier ID: S100, Payment Amount: $5,000",
+      "steps": [
+        {
+          "action": "Initiate an electronic payment to supplier S100.",
+          "expected_result": "System validates supplier bank account information."
+        },
+        {
+          "action": "Attempt to process payment.",
+          "expected_result": "Payment is rejected with error indicating missing bank account."
+        }
+      ],
+      "expected_result": "Payment cannot be processed; appropriate error message is displayed.",
+      "business_rules": "Electronic payments require a valid supplier bank account; checks do not.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Payment Reissue Request"
+      ]
+    },
+    {
+      "tc_name": "Self\u2011Service Supplier Registration via iSupplier Portal",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Supplier Portal Registration",
+      "process_name": "Supplier Management",
+      "preconditions": "External supplier accesses iSupplier portal URL.",
+      "test_data": "Supplier Name: Nova Supplies, Email: nova@example.com, Address: 45 Oak Ave",
+      "steps": [
+        {
+          "action": "Complete the registration form and submit.",
+          "expected_result": "Supplier record is created as a user with 'Pending Approval' status."
+        },
+        {
+          "action": "Login as Supplier Administrator and approve the registration.",
+          "expected_result": "Supplier status changes to 'Approved' and becomes visible in Supplier Work Area."
+        }
+      ],
+      "expected_result": "Supplier is successfully created, approved, and can update its own profile.",
+      "business_rules": "Supplier registrations require approval before becoming active.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier",
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Supplier Managed Inventory from Supplier"
+      ]
+    },
+    {
+      "tc_name": "Change Supplier Qualification from Prospective to Spend Authorized",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Supplier Qualification",
+      "process_name": "Supplier Management",
+      "preconditions": "Supplier 'Beta Corp' is qualified as 'Prospective'.",
+      "test_data": "Supplier ID: S200, New Qualification: Spend Authorized",
+      "steps": [
+        {
+          "action": "Navigate to the supplier's qualification page and select 'Spend Authorized'.",
+          "expected_result": "Qualification change is saved."
+        },
+        {
+          "action": "Attempt to create a purchase order against supplier S200.",
+          "expected_result": "PO creation succeeds."
+        }
+      ],
+      "expected_result": "Supplier becomes eligible for spend transactions after qualification change.",
+      "business_rules": "Only spend\u2011authorized suppliers can be used for procurement spend.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier",
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Supplier Managed Inventory from Supplier"
+      ]
+    },
+    {
+      "tc_name": "Upload Supplier Contract Attachment",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Supplier Attachments",
+      "process_name": "Supplier Management",
+      "preconditions": "Supplier 'Delta Services' exists.",
+      "test_data": "Attachment: Contract_Delta.pdf (PDF, 200KB)",
+      "steps": [
+        {
+          "action": "Open the supplier profile and select 'Attachments' tab.",
+          "expected_result": "Attachment upload interface is displayed."
+        },
+        {
+          "action": "Upload Contract_Delta.pdf and save.",
+          "expected_result": "File is listed under attachments with correct name and size."
+        },
+        {
+          "action": "Download the uploaded attachment.",
+          "expected_result": "File opens correctly."
+        }
+      ],
+      "expected_result": "Contract document is stored and retrievable from the supplier record.",
+      "business_rules": "Supplier contracts can be attached to supplier records for reference.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Sourcing > Manage Supplier Contracts > Manage Supplier Contract Policy and Standards",
+        "Source to Pay > Sourcing > Manage Supplier Contracts > Create Supplier Contract"
+      ]
+    },
+    {
+      "tc_name": "Capture Supplier Business Classification",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Supplier Business Classifications",
+      "process_name": "Supplier Management",
+      "preconditions": "Supplier 'Epsilon Enterprises' exists.",
+      "test_data": "Classification: Hindu Undivided Family (HUF)",
+      "steps": [
+        {
+          "action": "Edit supplier and navigate to 'Business Classifications' section.",
+          "expected_result": "Classification field is available."
+        },
+        {
+          "action": "Select 'Hindu Undivided Family' and save.",
+          "expected_result": "Classification is saved and displayed on the supplier profile."
+        }
+      ],
+      "expected_result": "Supplier business classification is recorded and visible.",
+      "business_rules": "Business classifications are stored for regulatory and reporting purposes.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Sourcing > Manage Supplier Negotiations > Capture Supplier Response",
+        "Source to Pay > Sourcing > Manage Supplier Agreements > Manage Supplier Agreement Standards and Business Rules"
+      ]
+    },
+    {
+      "tc_name": "Tag Supplier Products and Service Categories",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Supplier Products & Service Categories",
+      "process_name": "Supplier Management",
+      "preconditions": "Supplier 'Gamma Electronics' exists; product category 'Laptops' is defined.",
+      "test_data": "Category: Laptops, Item: Dell Latitude 5420",
+      "steps": [
+        {
+          "action": "Open supplier profile and select 'Products & Service Categories'.",
+          "expected_result": "Category selection UI appears."
+        },
+        {
+          "action": "Assign category 'Laptops' to supplier and save.",
+          "expected_result": "Category is linked to supplier."
+        },
+        {
+          "action": "Create a purchase order for item 'Dell Latitude 5420' and select supplier Gamma Electronics.",
+          "expected_result": "Supplier is available for selection based on category match."
+        }
+      ],
+      "expected_result": "Supplier can be chosen for PO items that match its product/service categories.",
+      "business_rules": "Supplier categories drive sourcing decisions for matching items.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      ]
+    },
+    {
+      "tc_name": "Edit Supplier Hierarchy Elements",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Supplier Hierarchy Management",
+      "process_name": "Supplier Management",
+      "preconditions": "Supplier 'Zeta Materials' with existing profile, address, site, and contacts.",
+      "test_data": "New Contact: Jane Doe, Phone: 555\u20111234",
+      "steps": [
+        {
+          "action": "Navigate to supplier hierarchy view (profile \u2192 addresses \u2192 sites \u2192 contacts).",
+          "expected_result": "All hierarchy levels are displayed."
+        },
+        {
+          "action": "Add a new contact record with provided details and save.",
+          "expected_result": "Contact appears under supplier contacts."
+        },
+        {
+          "action": "Modify site address and save.",
+          "expected_result": "Updated address is reflected in the site record."
+        }
+      ],
+      "expected_result": "Supplier hierarchy can be edited and persisted without errors.",
+      "business_rules": "Supplier hierarchy data must be accurate for downstream procurement processes.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Trading Community Information > Manage Hierarchy Information",
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier"
+      ]
+    },
+    {
+      "tc_name": "Finance Role Assigns Bank Account to Supplier Site",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Supplier Site Assignments",
+      "process_name": "Supplier Management",
+      "preconditions": "Supplier 'Omega Logistics' with site created; Finance user with appropriate role logged in.",
+      "test_data": "Bank Account: 987654321, Routing: 111000025",
+      "steps": [
+        {
+          "action": "Navigate to Supplier Site Assignments page.",
+          "expected_result": "List of supplier sites is shown."
+        },
+        {
+          "action": "Select site for Omega Logistics and assign bank account details.",
+          "expected_result": "Bank account is linked to the site."
+        },
+        {
+          "action": "Save changes and verify assignment.",
+          "expected_result": "Bank account appears under site assignments."
+        }
+      ],
+      "expected_result": "Finance role can successfully assign bank account information to a supplier site.",
+      "business_rules": "Bank account assignments are managed by finance to support electronic payments.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Implement Finance Policies, Procedures & Regulations",
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
+      ]
+    },
+    {
+      "tc_name": "External Supplier Registration Pending Approval Workflow",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Supplier Registration Workflow",
+      "process_name": "Supplier Management",
+      "preconditions": "External supplier accesses registration link; automatic approval setting is enabled.",
+      "test_data": "Supplier: Alpha Imports, Email: alpha@imports.com",
+      "steps": [
+        {
+          "action": "Submit registration request.",
+          "expected_result": "Supplier appears with status 'Pending Approval'."
+        },
+        {
+          "action": "System processes automatic approval (simulated wait).",
+          "expected_result": "Status changes to 'Approved' without manual intervention."
+        },
+        {
+          "action": "Verify supplier appears in Supplier Work Area as active.",
+          "expected_result": "Supplier is listed and can be used in procurement."
+        }
+      ],
+      "expected_result": "External registration moves from pending to approved automatically when configured.",
+      "business_rules": "Supplier registration may be auto\u2011approved based on organization settings.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Manage Pending Worker",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Person Identifiers for External Applications"
+      ]
+    },
+    {
+      "tc_name": "Supplier Inventory Manager Uploads Production Report",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Contract Manufacturing Collaboration",
+      "process_name": "Supplier Management",
+      "preconditions": "Supplier user assigned 'Supplier Inventory Manager' role; purchase order PO123 assigned to supplier.",
+      "test_data": "Production Report File: Report_PO123.pdf",
+      "steps": [
+        {
+          "action": "Log in to Oracle Supplier Portal as Supplier Inventory Manager.",
+          "expected_result": "Portal home page loads."
+        },
+        {
+          "action": "Navigate to Collaboration area for PO123 and upload production report.",
+          "expected_result": "File is uploaded and submission is confirmed."
+        },
+        {
+          "action": "Check manufacturing system for updated completion status.",
+          "expected_result": "PO status reflects progress from the uploaded report."
+        }
+      ],
+      "expected_result": "Production report is accepted and PO status is updated automatically.",
+      "business_rules": "Supplier\u2011provided production updates are automatically submitted to manufacturing.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier"
+      ]
+    },
+    {
+      "tc_name": "Supply Chain Operations Manager Views Supplier Updates",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Contract Manufacturing Collaboration",
+      "process_name": "Supplier Management",
+      "preconditions": "User with 'Supply Chain Operations Manager' role logged in; supplier has uploaded a production report for PO456.",
+      "test_data": "PO ID: PO456",
+      "steps": [
+        {
+          "action": "Log in to Oracle Supplier Portal as Supply Chain Operations Manager.",
+          "expected_result": "Portal loads with manager dashboard."
+        },
+        {
+          "action": "Navigate to the collaboration view for PO456.",
+          "expected_result": "Supplier\u2011provided updates are displayed."
+        },
+        {
+          "action": "Verify that the latest production report is listed.",
+          "expected_result": "Report details match the supplier upload."
+        }
+      ],
+      "expected_result": "Manager can view supplier\u2011submitted production updates for assigned purchase orders.",
+      "business_rules": "OEM managers have read\u2011only access to supplier collaboration data.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
+      ]
+    },
+    {
+      "tc_name": "File\u2011Based Bulk Import Creates Incomplete Suppliers",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "Supplier Data Import",
+      "process_name": "Supplier Management",
+      "preconditions": "CSV file with 5 supplier records, each lacking address information, is prepared.",
+      "test_data": "Import File: suppliers_missing_address.csv",
+      "steps": [
+        {
+          "action": "Navigate to Supplier Import utility and upload the CSV file.",
+          "expected_result": "Import process completes with success status."
+        },
+        {
+          "action": "Run the 'Incomplete Suppliers' report.",
+          "expected_result": "All 5 imported suppliers appear in the report."
+        }
+      ],
+      "expected_result": "Bulk import creates supplier records; those without required address appear as incomplete.",
+      "business_rules": "Imported suppliers must still satisfy active address requirement before procurement use.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
+      ]
+    },
+    {
+      "tc_name": "Role\u2011Based Access: Buyer Can Request Supplier Creation but Cannot Approve",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Supplier Role Permissions",
+      "process_name": "Supplier Management",
+      "preconditions": "User with 'Buyer' role logged in; Supplier Administrator role assigned to another user.",
+      "test_data": "Supplier Request: Theta Supplies",
+      "steps": [
+        {
+          "action": "Buyer selects 'Create Supplier Request' and submits details.",
+          "expected_result": "Request is recorded with status 'Pending Approval'."
+        },
+        {
+          "action": "Buyer attempts to approve the pending request.",
+          "expected_result": "System denies action and displays insufficient privileges message."
+        }
+      ],
+      "expected_result": "Buyer can submit a supplier creation request but cannot approve it; approval must be performed by a Supplier Administrator.",
+      "business_rules": "Only users with Supplier Administrator privileges can approve supplier registrations.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Approve Asset Acquisition Request",
+        "Source to Pay > Sourcing > Manage Supplier Agreements > Approve Supplier Agreement"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:50:07.151709+00:00"
+}

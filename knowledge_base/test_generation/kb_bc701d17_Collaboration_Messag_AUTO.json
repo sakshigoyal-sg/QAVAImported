@@ -1,0 +1,569 @@
+{
+  "kb_id": "bc701d17-2822-49e5-aade-e7d6437b4666",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:33:53.084150+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:33:53.084157+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Collaboration Messaging",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Collaboration Messaging \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "(oagis_10.1_process_shipment_collab_msg_out)",
+    "auto",
+    "change",
+    "collaboration messaging",
+    "default",
+    "exceeding",
+    "global",
+    "history",
+    "inbound",
+    "logged",
+    "logging",
+    "maximum",
+    "message",
+    "module_seed",
+    "notification",
+    "oauth",
+    "order",
+    "outbound",
+    "payload",
+    "populates",
+    "process",
+    "provider",
+    "purchase",
+    "reject",
+    "send",
+    "sender",
+    "service",
+    "shipment",
+    "size",
+    "stored",
+    "trading",
+    "type",
+    "unsupported",
+    "update",
+    "using",
+    "view",
+    "when"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 14,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 3,
+    "negative_count": 4,
+    "boundary_count": 2,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Collaboration Messaging \u2014 Coverage Expansion",
+    "module": "Collaboration Messaging",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "COLL-1",
+        "description": "Send Shipment Notification (OAGIS_10.1_PROCESS_SHIPMENT_COLLAB_MSG_OUT)"
+      },
+      {
+        "fr_id": "COLL-2",
+        "description": "Outbound Message Not Stored When Message Storage Disabled"
+      },
+      {
+        "fr_id": "COLL-3",
+        "description": "Payload Logging At Maximum Size Boundary"
+      },
+      {
+        "fr_id": "COLL-4",
+        "description": "Payload Not Logged When Exceeding Maximum Size"
+      },
+      {
+        "fr_id": "COLL-5",
+        "description": "Update Global Sender ID and Verify Outbound Messages"
+      },
+      {
+        "fr_id": "COLL-6",
+        "description": "Send B2B Message Using OAuth 2.0 Authorization"
+      },
+      {
+        "fr_id": "COLL-7",
+        "description": "Process Inbound Change Purchase Order Message"
+      },
+      {
+        "fr_id": "COLL-8",
+        "description": "Reject Unsupported Inbound Message Type"
+      },
+      {
+        "fr_id": "COLL-9",
+        "description": "Default Service Provider Populates Trading Partner Dialog"
+      },
+      {
+        "fr_id": "COLL-10",
+        "description": "View B2B Message History via Redwood Page"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Send Shipment Notification (OAGIS_10.1_PROCESS_SHIPMENT_COLLAB_MSG_OUT)",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Outbound Messaging",
+      "process_name": "Collaboration Messaging",
+      "preconditions": "Trading partner B2B endpoint configured; Global Sender ID set; Message Storage enabled.",
+      "test_data": "Message Type: OAGIS_10.1_PROCESS_SHIPMENT_COLLAB_MSG_OUT; Payload: valid shipment XML within size limits.",
+      "steps": [
+        {
+          "action": "Navigate to Redwood > Collaboration Messaging configuration and verify Global Sender ID.",
+          "expected_result": "Global Sender ID displayed."
+        },
+        {
+          "action": "Trigger outbound shipment notification from Order Management.",
+          "expected_result": "Collaboration Messaging creates outbound message and sends to partner endpoint."
+        },
+        {
+          "action": "Capture partner's inbound log.",
+          "expected_result": "Partner receives message with correct OAGIS type and payload."
+        }
+      ],
+      "expected_result": "Partner successfully receives the shipment notification with correct message type and payload.",
+      "business_rules": "Outbound shipment notifications must be sent using OAGIS_10.1_PROCESS_SHIPMENT_COLLAB_MSG_OUT.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Manage Outbound Interfaces",
+        "Order to Cash > Order Fulfillment > Manage Fulfilment > Fulfill via Drop Shipment"
+      ]
+    },
+    {
+      "tc_name": "Outbound Message Not Stored When Message Storage Disabled",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Configuration",
+      "process_name": "Collaboration Messaging",
+      "preconditions": "Message Storage checkbox cleared on Redwood configuration page.",
+      "test_data": "Message Type: OAGIS_10.1_ACK_PO_COLLAB_MSG_OUT; Payload: valid PO acknowledgment.",
+      "steps": [
+        {
+          "action": "Send an outbound PO acknowledgment.",
+          "expected_result": "Message is transmitted to partner."
+        },
+        {
+          "action": "Navigate to Redwood > Manage B2B Message History.",
+          "expected_result": "No record of the sent message appears."
+        }
+      ],
+      "expected_result": "Outbound message is transmitted but not stored in the system.",
+      "business_rules": "When Message Storage is disabled, source and transformed documents must not be persisted.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Manage Outbound Interfaces"
+      ]
+    },
+    {
+      "tc_name": "Payload Logging At Maximum Size Boundary",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Logging",
+      "process_name": "Collaboration Messaging",
+      "preconditions": "Maximum Message Payload Size set to 1 MB on Redwood page.",
+      "test_data": "Payload size: 1,048,576 bytes (exactly 1 MB).",
+      "steps": [
+        {
+          "action": "Send an outbound message with payload exactly 1 MB.",
+          "expected_result": "Message is transmitted."
+        },
+        {
+          "action": "Check payload logging records.",
+          "expected_result": "Payload is logged because it does not exceed the limit."
+        }
+      ],
+      "expected_result": "Payload is logged successfully at the configured maximum size.",
+      "business_rules": "Payloads equal to the maximum size must be logged.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Maintain Planning Collaboration Process",
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Planning Collaboration Inputs"
+      ]
+    },
+    {
+      "tc_name": "Payload Not Logged When Exceeding Maximum Size",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Logging",
+      "process_name": "Collaboration Messaging",
+      "preconditions": "Maximum Message Payload Size set to 500 KB.",
+      "test_data": "Payload size: 600 KB.",
+      "steps": [
+        {
+          "action": "Send an outbound message with payload 600 KB.",
+          "expected_result": "Message is transmitted."
+        },
+        {
+          "action": "Inspect payload logging.",
+          "expected_result": "No payload logged; only metadata recorded."
+        }
+      ],
+      "expected_result": "Payload exceeds configured limit and is therefore not logged.",
+      "business_rules": "Payloads larger than the configured maximum must not be logged.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Maintain Planning Collaboration Process",
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Planning Collaboration Inputs"
+      ]
+    },
+    {
+      "tc_name": "Update Global Sender ID and Verify Outbound Messages",
+      "test_type": "Configuration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Outbound Messaging",
+      "process_name": "Collaboration Messaging",
+      "preconditions": "Global Sender ID currently set to '123456789'.",
+      "test_data": "New Global Sender ID: '987654321'; Sender ID Type: D-U-N-S.",
+      "steps": [
+        {
+          "action": "Navigate to Redwood > Collaboration Messaging configuration.",
+          "expected_result": "Configuration page displayed."
+        },
+        {
+          "action": "Change Global Sender ID to '987654321' and save.",
+          "expected_result": "Configuration saved successfully."
+        },
+        {
+          "action": "Send any outbound message (e.g., OAGIS_10.1_ACK_PO_COLLAB_MSG_OUT).",
+          "expected_result": "Message includes new Global Sender ID in header."
+        }
+      ],
+      "expected_result": "Outbound messages contain the updated Global Sender ID.",
+      "business_rules": "Global Sender ID must be applied to all outbound messages.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture"
+      ]
+    },
+    {
+      "tc_name": "Send B2B Message Using OAuth 2.0 Authorization",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Security",
+      "process_name": "Collaboration Messaging",
+      "preconditions": "OAuth client credentials configured; partner endpoint supports OAuth 2.0.",
+      "test_data": "OAuth token endpoint URL; client_id='testClient'; client_secret='secret'; scope='b2b'.",
+      "steps": [
+        {
+          "action": "Obtain OAuth access token using client credentials.",
+          "expected_result": "Access token received."
+        },
+        {
+          "action": "Send outbound OAGIS_10.1_PROCESS_SHIPMENT_COLLAB_MSG_OUT using the token.",
+          "expected_result": "Message accepted by partner endpoint."
+        },
+        {
+          "action": "Verify partner logs show successful authentication.",
+          "expected_result": "Authentication logged as successful."
+        }
+      ],
+      "expected_result": "Message is transmitted and authenticated via OAuth 2.0.",
+      "business_rules": "When OAuth is configured, all outbound B2B messages must use the access token for authentication.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Maintain Planning Collaboration Process",
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Planning Collaboration Inputs"
+      ]
+    },
+    {
+      "tc_name": "Process Inbound Change Purchase Order Message",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Inbound Messaging",
+      "process_name": "Collaboration Messaging",
+      "preconditions": "Trading partner sends OAGIS_10.1_CHANGE_PO_COLLAB_MSG_IN; inbound processing enabled.",
+      "test_data": "Inbound message containing PO change details.",
+      "steps": [
+        {
+          "action": "Receive inbound OAGIS_10.1_CHANGE_PO_COLLAB_MSG_IN.",
+          "expected_result": "Message stored and queued for processing."
+        },
+        {
+          "action": "Run inbound processing job.",
+          "expected_result": "System updates the purchase order with the changes."
+        },
+        {
+          "action": "Validate purchase order record.",
+          "expected_result": "Changes reflected in PO details."
+        }
+      ],
+      "expected_result": "Purchase order is updated according to inbound change message.",
+      "business_rules": "Inbound change PO messages must be applied to existing purchase orders.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
+      ]
+    },
+    {
+      "tc_name": "Reject Unsupported Inbound Message Type",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Inbound Messaging",
+      "process_name": "Collaboration Messaging",
+      "preconditions": "Partner sends a message type not listed (e.g., OAGIS_10.1_UNKNOWN_MSG_IN).",
+      "test_data": "Unsupported message payload.",
+      "steps": [
+        {
+          "action": "Receive inbound unsupported message.",
+          "expected_result": "System validates message type."
+        },
+        {
+          "action": "System generates rejection response.",
+          "expected_result": "Rejection sent to partner with error code."
+        }
+      ],
+      "expected_result": "Message is rejected and partner is notified of unsupported type.",
+      "business_rules": "Only defined inbound message types may be processed; others must be rejected.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
+      ]
+    },
+    {
+      "tc_name": "Default Service Provider Populates Trading Partner Dialog",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Configuration",
+      "process_name": "Collaboration Messaging",
+      "preconditions": "Default Service Provider set to 'RedwoodProvider' on configuration page.",
+      "test_data": "Trading partner B2B configuration edit screen.",
+      "steps": [
+        {
+          "action": "Open Trading Partner ID selection dialog while editing a supplier.",
+          "expected_result": "Default Service Provider dropdown pre\u2011selected as 'RedwoodProvider'."
+        }
+      ],
+      "expected_result": "Default Service Provider appears automatically in the dialog.",
+      "business_rules": "The configured default service provider must be used as the initial selection for new trading partner entries.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      ]
+    },
+    {
+      "tc_name": "Attachment Size Exceeds Maximum Limit",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Outbound Messaging",
+      "process_name": "Collaboration Messaging",
+      "preconditions": "Maximum attachment size set to 2 MB on configuration page.",
+      "test_data": "Attachment file size: 3 MB.",
+      "steps": [
+        {
+          "action": "Attempt to attach 3 MB file to outbound OAGIS_10.1_PROCESS_SHIPMENT_COLLAB_MSG_OUT.",
+          "expected_result": "System validates attachment size."
+        },
+        {
+          "action": "System displays error message.",
+          "expected_result": "Error: Attachment exceeds maximum allowed size."
+        }
+      ],
+      "expected_result": "Message is not sent; user receives a clear validation error.",
+      "business_rules": "Attachments larger than the configured maximum must be rejected before transmission.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Manage Outbound Interfaces",
+        "Order to Cash > Order Fulfillment > Manage Fulfilment > Manage Outbound Logistics"
+      ]
+    },
+    {
+      "tc_name": "Immediate Processing with Minimum In\u2011Process Duration Set to Zero",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Processing Timing",
+      "process_name": "Collaboration Messaging",
+      "preconditions": "Minimum In\u2011Process Duration set to 0 seconds.",
+      "test_data": "Outbound shipment notification message.",
+      "steps": [
+        {
+          "action": "Send outbound message.",
+          "expected_result": "Message enters processing queue."
+        },
+        {
+          "action": "Observe processing start time.",
+          "expected_result": "Processing begins immediately (no delay)."
+        }
+      ],
+      "expected_result": "Outbound message is processed without any artificial delay.",
+      "business_rules": "When Minimum In\u2011Process Duration is zero, messages should be processed as soon as they are queued.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing"
+      ]
+    },
+    {
+      "tc_name": "Delayed Outbound Processing Due to High Minimum In\u2011Process Duration",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Processing Timing",
+      "process_name": "Collaboration Messaging",
+      "preconditions": "Minimum In\u2011Process Duration set to 300 seconds (5 minutes).",
+      "test_data": "Outbound PO acknowledgment message.",
+      "steps": [
+        {
+          "action": "Send outbound message.",
+          "expected_result": "Message queued for processing."
+        },
+        {
+          "action": "Check processing start time after 2 minutes.",
+          "expected_result": "Message still pending."
+        },
+        {
+          "action": "Check after 5 minutes.",
+          "expected_result": "Message begins processing."
+        }
+      ],
+      "expected_result": "Message processing is delayed until the minimum duration elapses.",
+      "business_rules": "Outbound messages must respect the configured Minimum In\u2011Process Duration before processing.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Processing Life Events"
+      ]
+    },
+    {
+      "tc_name": "Include User\u2011Defined Shipment Attributes via REST Resource",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Outbound Messaging",
+      "process_name": "Collaboration Messaging",
+      "preconditions": "REST resource for shipment attributes configured; attribute 'CarrierReference' defined.",
+      "test_data": "CarrierReference='CR12345' attached to shipment record.",
+      "steps": [
+        {
+          "action": "Invoke REST resource to add 'CarrierReference' to shipment.",
+          "expected_result": "Attribute stored on shipment."
+        },
+        {
+          "action": "Trigger outbound OAGIS_10.1_PROCESS_SHIPMENT_COLLAB_MSG_OUT.",
+          "expected_result": "Message payload includes 'CarrierReference' element."
+        },
+        {
+          "action": "Validate partner receives message with custom attribute.",
+          "expected_result": "Partner confirms receipt of custom attribute."
+        }
+      ],
+      "expected_result": "User\u2011defined shipment attribute appears in outbound message payload.",
+      "business_rules": "Custom shipment attributes must be included when configured via REST resource.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Send Brazil Tax Authority Notification Using Redwood Setup",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Outbound Messaging",
+      "process_name": "Collaboration Messaging",
+      "preconditions": "Redwood page configured for Brazil Tax Authority messaging; required tax fields mapped.",
+      "test_data": "Tax notification payload with required Brazilian tax fields.",
+      "steps": [
+        {
+          "action": "Create tax notification transaction in system.",
+          "expected_result": "Transaction recorded."
+        },
+        {
+          "action": "Trigger outbound message to Brazil Tax Authority.",
+          "expected_result": "Collaboration Messaging formats message per Brazil requirements."
+        },
+        {
+          "action": "Confirm partner (Brazil Tax Authority) receives correctly formatted message.",
+          "expected_result": "Acknowledgment received from authority."
+        }
+      ],
+      "expected_result": "Brazil tax authority receives a correctly formatted notification.",
+      "business_rules": "Brazil tax messages must follow the specific format defined in the Redwood configuration.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Manage Outbound Interfaces",
+        "Order to Cash > Order Fulfillment > Manage Fulfilment > Manage Outbound Logistics"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 1,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T05:08:36.022844+00:00"
+}

@@ -1,0 +1,563 @@
+{
+  "kb_id": "9aca594c-8b63-4480-af6e-7a498fbc6cd7",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:17:13.947496+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:17:13.947503+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Revenue Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Revenue Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "additional",
+    "after",
+    "auto",
+    "basis",
+    "calculates",
+    "contract",
+    "create",
+    "creation",
+    "daily",
+    "data",
+    "date",
+    "define",
+    "event",
+    "fails",
+    "identify",
+    "import",
+    "invalid",
+    "missing",
+    "module_seed",
+    "performance",
+    "primary",
+    "recognize",
+    "recognized",
+    "rejects",
+    "revenue",
+    "revenue management",
+    "rule",
+    "satisfaction",
+    "scheduling",
+    "using",
+    "when",
+    "with",
+    "zero-day"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 7,
+    "negative_count": 5,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Revenue Management \u2014 Coverage Expansion",
+    "module": "Revenue Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "REVE-1",
+        "description": "Create Contract and Identify Performance Obligations"
+      },
+      {
+        "fr_id": "REVE-2",
+        "description": "Contract Creation Fails with Missing Mandatory Fields"
+      },
+      {
+        "fr_id": "REVE-3",
+        "description": "Import Revenue Basis Data Using Template"
+      },
+      {
+        "fr_id": "REVE-4",
+        "description": "Import Fails with Invalid Date Format"
+      },
+      {
+        "fr_id": "REVE-5",
+        "description": "Define Additional Satisfaction Event Rule \u2013 Customer Acceptance"
+      },
+      {
+        "fr_id": "REVE-6",
+        "description": "Create Additional Satisfaction Event Rule with Unsupported Event Type"
+      },
+      {
+        "fr_id": "REVE-7",
+        "description": "Revenue Scheduling Rule Calculates Daily Rate Correctly"
+      },
+      {
+        "fr_id": "REVE-8",
+        "description": "Revenue Scheduling Rule Rejects Zero-Day Duration"
+      },
+      {
+        "fr_id": "REVE-9",
+        "description": "Recognize Revenue After Primary and Additional Events Satisfied"
+      },
+      {
+        "fr_id": "REVE-10",
+        "description": "Revenue Not Recognized When Additional Event Pending"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Contract and Identify Performance Obligations",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Contract Management",
+      "process_name": "Revenue Management",
+      "preconditions": "User has Revenue Management role; contract header fields are defined in the system.",
+      "test_data": "Contract ID: RM001, Customer: ACME Corp, Contract Start Date: 2024-01-01, End Date: 2024-12-31, Performance Obligation Description: Delivery of software license.",
+      "steps": [
+        {
+          "action": "Navigate to Revenue Management work area and select 'Manage Contracts'.",
+          "expected_result": "Contract list screen is displayed."
+        },
+        {
+          "action": "Click 'Create New Contract' and enter the test data fields.",
+          "expected_result": "Contract is saved and appears in the contract list."
+        },
+        {
+          "action": "Run the 'Identify Customer Contracts' process.",
+          "expected_result": "Performance obligations are automatically generated and linked to the contract."
+        }
+      ],
+      "expected_result": "Contract is created and performance obligations are identified without errors.",
+      "business_rules": "ASC 606 step: Identify contracts and performance obligations.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Customer Contracts > Create Customer Contract",
+        "Lead to Order > Sales > Manage Customer Contracts > Manage Customer Contract Revenue"
+      ]
+    },
+    {
+      "tc_name": "Contract Creation Fails with Missing Mandatory Fields",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Contract Management",
+      "process_name": "Revenue Management",
+      "preconditions": "User has Revenue Management role.",
+      "test_data": "Contract ID: (blank), Customer: (blank), Start Date: 2024-01-01.",
+      "steps": [
+        {
+          "action": "Navigate to 'Manage Contracts' and click 'Create New Contract'.",
+          "expected_result": "Contract entry screen is displayed."
+        },
+        {
+          "action": "Attempt to save the contract with missing Contract ID and Customer.",
+          "expected_result": "System displays validation errors for missing mandatory fields and prevents save."
+        }
+      ],
+      "expected_result": "Contract is not created; appropriate error messages are shown.",
+      "business_rules": "Mandatory field validation for contract creation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Customer Contracts > Manage Customer Contract Revenue",
+        "Project to Result > Project Management > Manage Project Contracts > Manage Project Contract Revenue"
+      ]
+    },
+    {
+      "tc_name": "Import Revenue Basis Data Using Template",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Data Import",
+      "process_name": "Revenue Management",
+      "preconditions": "Revenue Basis Data Import template is downloaded; import settings are configured.",
+      "test_data": "Spreadsheet rows: Sales Order #SO123, Contract ID RM001, Obligation Type 'License', Transaction Price 10000, Fulfillment Date 2024-02-15.",
+      "steps": [
+        {
+          "action": "Navigate to Revenue Management work area and select 'Import Revenue Basis Data'.",
+          "expected_result": "Import screen with upload option is displayed."
+        },
+        {
+          "action": "Upload the prepared spreadsheet and submit.",
+          "expected_result": "Import process completes with a success summary; records are created in the system."
+        },
+        {
+          "action": "Verify that the imported rows appear under the related contract.",
+          "expected_result": "Contract RM001 shows the new revenue line linked to Sales Order SO123."
+        }
+      ],
+      "expected_result": "Revenue basis data is successfully imported and linked to the appropriate contract.",
+      "business_rules": "Revenue basis data must map to contracts and performance obligations.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Salary Basis"
+      ]
+    },
+    {
+      "tc_name": "Import Fails with Invalid Date Format",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Data Import",
+      "process_name": "Revenue Management",
+      "preconditions": "Revenue Basis Data Import template is downloaded.",
+      "test_data": "Row contains Fulfillment Date = '15-02-2024' (DD-MM-YYYY).",
+      "steps": [
+        {
+          "action": "Upload the spreadsheet containing the invalid date format.",
+          "expected_result": "Import process aborts and returns an error indicating invalid date format."
+        }
+      ],
+      "expected_result": "Import is rejected with a clear validation message about date format.",
+      "business_rules": "Date fields must conform to the system's expected format (YYYY-MM-DD).",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Revenue > Reconcile Revenue with Billing Information",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
+      ]
+    },
+    {
+      "tc_name": "Define Additional Satisfaction Event Rule \u2013 Customer Acceptance",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Additional Satisfaction Events",
+      "process_name": "Revenue Management",
+      "preconditions": "Revenue Management role; contract with performance obligations exists.",
+      "test_data": "Rule Name: CustAcceptRule, Event Type: Customer Acceptance, Condition: Acceptance Date not null.",
+      "steps": [
+        {
+          "action": "Navigate to 'Create Additional Satisfaction Event Rule' page.",
+          "expected_result": "Rule creation screen is displayed."
+        },
+        {
+          "action": "Enter the test data and save the rule.",
+          "expected_result": "Rule is saved and listed among additional satisfaction event rules."
+        },
+        {
+          "action": "Run 'Identify Customer Contracts' to assign the rule to relevant performance obligations.",
+          "expected_result": "Obligations receive the additional satisfaction event reference."
+        }
+      ],
+      "expected_result": "Additional satisfaction event rule is created and linked; revenue recognition will wait for customer acceptance.",
+      "business_rules": "Revenue is recognized only after both primary and additional events are satisfied.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Define Customer Asset",
+        "Lead to Order > Sales > Manage Customer Contracts > Manage Customer Contract Revenue"
+      ]
+    },
+    {
+      "tc_name": "Create Additional Satisfaction Event Rule with Unsupported Event Type",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Additional Satisfaction Events",
+      "process_name": "Revenue Management",
+      "preconditions": "Revenue Management role.",
+      "test_data": "Rule Name: InvalidEventRule, Event Type: 'ThirdPartyApproval' (not supported).",
+      "steps": [
+        {
+          "action": "Attempt to save a new additional satisfaction event rule with the unsupported event type.",
+          "expected_result": "System displays an error indicating the event type is invalid."
+        }
+      ],
+      "expected_result": "Rule creation is prevented; appropriate validation message is shown.",
+      "business_rules": "Only predefined event types (Customer Acceptance, Proof of Delivery, Payment) are allowed.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity",
+        "Record to Report > Financial Control > Manage Revenue > Reconcile Revenue with Billing Information"
+      ]
+    },
+    {
+      "tc_name": "Revenue Scheduling Rule Calculates Daily Rate Correctly",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Revenue Scheduling",
+      "process_name": "Revenue Management",
+      "preconditions": "Revenue Management role; scheduling rule type 'Duration' is available.",
+      "test_data": "Total Revenue: 12000, Rule Duration Start: 2024-01-01, End: 2024-01-12 (12 days).",
+      "steps": [
+        {
+          "action": "Create a new revenue scheduling rule with the above data.",
+          "expected_result": "Rule is saved."
+        },
+        {
+          "action": "Run the rule calculation.",
+          "expected_result": "Daily Revenue Rate = 12000 / 12 = 1000 is displayed."
+        }
+      ],
+      "expected_result": "Daily revenue rate is calculated as 1000 per day.",
+      "business_rules": "Daily Revenue Rate = Total Revenue / Number of Days (including start and end).",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Create and Manage Staffing Schedules > Employee Self Scheduling",
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Grade Rate Synchronization"
+      ]
+    },
+    {
+      "tc_name": "Revenue Scheduling Rule Rejects Zero-Day Duration",
+      "test_type": "Boundary",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Revenue Scheduling",
+      "process_name": "Revenue Management",
+      "preconditions": "Revenue Management role.",
+      "test_data": "Start Date: 2024-05-01, End Date: 2024-05-01 (same day).",
+      "steps": [
+        {
+          "action": "Attempt to save a revenue scheduling rule with identical start and end dates.",
+          "expected_result": "System returns an error indicating duration must be at least one day."
+        }
+      ],
+      "expected_result": "Rule is not saved; validation prevents zero\u2011day duration.",
+      "business_rules": "Rule duration must be at least one day to compute a daily rate.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Create and Manage Staffing Schedules > Employee Self Scheduling",
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Manage Sales Revenue"
+      ]
+    },
+    {
+      "tc_name": "Recognize Revenue After Primary and Additional Events Satisfied",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Revenue Recognition",
+      "process_name": "Revenue Management",
+      "preconditions": "Contract with performance obligation linked to additional satisfaction event (Customer Acceptance) exists; both events have been marked satisfied.",
+      "test_data": "Contract ID: RM001, Obligation ID: PO001, Transaction Price: 5000.",
+      "steps": [
+        {
+          "action": "Navigate to Revenue Management work area and run 'Recognize Revenue' program.",
+          "expected_result": "Revenue distribution records are generated for the obligation."
+        },
+        {
+          "action": "Review the generated revenue record.",
+          "expected_result": "Revenue amount of 5000 is posted and status changes to 'Recognized'."
+        }
+      ],
+      "expected_result": "Revenue is recognized only after both events are satisfied.",
+      "business_rules": "Revenue recognition occurs when primary and additional satisfaction events are fulfilled.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Schedules > Manage Public Holidays and Other Events",
+        "Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events"
+      ]
+    },
+    {
+      "tc_name": "Revenue Not Recognized When Additional Event Pending",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Revenue Recognition",
+      "process_name": "Revenue Management",
+      "preconditions": "Contract with performance obligation linked to additional satisfaction event (Proof of Delivery) exists; primary event is fulfilled but additional event is not.",
+      "test_data": "Contract ID: RM002, Obligation ID: PO002, Transaction Price: 8000.",
+      "steps": [
+        {
+          "action": "Run the 'Recognize Revenue' program.",
+          "expected_result": "No revenue distribution record is created for PO002."
+        },
+        {
+          "action": "Check the obligation status.",
+          "expected_result": "Status remains 'Pending' with a note indicating additional event pending."
+        }
+      ],
+      "expected_result": "Revenue is not recognized until the additional satisfaction event is satisfied.",
+      "business_rules": "Revenue recognition is blocked until all required events are satisfied.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Manage Pending Worker",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Self-Assigned Life Event"
+      ]
+    },
+    {
+      "tc_name": "GL Reconciliation After Revenue Recognition",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Integration",
+      "process_name": "Revenue Management",
+      "preconditions": "Revenue has been recognized for a contract; General Ledger module is accessible.",
+      "test_data": "Revenue distribution record ID: RD123, Amount: 3000.",
+      "steps": [
+        {
+          "action": "Navigate to the General Ledger work area and run the 'Reconcile Receivables' report.",
+          "expected_result": "The report shows a matching entry for RD123 with the same amount."
+        },
+        {
+          "action": "Verify that the debit and credit amounts balance.",
+          "expected_result": "Debits and credits are equal; no variance is reported."
+        }
+      ],
+      "expected_result": "Recognized revenue is correctly reflected in the GL and reconciles without variance.",
+      "business_rules": "Revenue recognition must generate corresponding GL entries for financial reporting.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Create Standalone Selling Price Using Residual Method",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Standalone Selling Prices",
+      "process_name": "Revenue Management",
+      "preconditions": "Standalone selling price pool is imported; pricing dimensions are defined.",
+      "test_data": "Product: PROD_A, Transaction Price: 15000, Residual Method: Allocate 70% to PROD_A, remainder to other items.",
+      "steps": [
+        {
+          "action": "Navigate to 'Manage Standalone Selling Prices' and select 'Create Using Residual Method'.",
+          "expected_result": "Residual method screen is displayed."
+        },
+        {
+          "action": "Enter the test data and save.",
+          "expected_result": "Standalone selling price for PROD_A is created with the calculated amount."
+        }
+      ],
+      "expected_result": "Standalone selling price is generated correctly using the residual allocation.",
+      "business_rules": "Residual method allocates transaction price based on defined percentages after other items are priced.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Determine Method of Asset Acquisition",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Manual Upload of Standalone Selling Prices Fails with Mismatched Pricing Dimensions",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Standalone Selling Prices",
+      "process_name": "Revenue Management",
+      "preconditions": "Upload template is prepared.",
+      "test_data": "Row contains Pricing Dimension 'Region' = 'EMEA' but the system only has 'APAC' defined.",
+      "steps": [
+        {
+          "action": "Upload the spreadsheet via the 'Import Standalone Selling Prices' function.",
+          "expected_result": "Import process returns an error indicating invalid pricing dimension value."
+        }
+      ],
+      "expected_result": "Upload is rejected; user is prompted to correct the pricing dimension values.",
+      "business_rules": "Pricing dimensions must match predefined values in the system.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Revenue > Reconcile Revenue with Billing Information",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Assign Sales Credits Summing to 100% Revenue",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Sales Credits Integration",
+      "process_name": "Revenue Management",
+      "preconditions": "Sales order exists with revenue $10,000; salespeople are defined.",
+      "test_data": "Salesperson A: Revenue % 60, Salesperson B: Revenue % 40.",
+      "steps": [
+        {
+          "action": "Open the sales order and launch 'Manage Sales Credits' dialog.",
+          "expected_result": "Dialog shows fields for revenue percentage assignment."
+        },
+        {
+          "action": "Enter the test percentages and save.",
+          "expected_result": "System accepts the assignment and displays total revenue percentage = 100%."
+        }
+      ],
+      "expected_result": "Sales credits are assigned successfully with total revenue percentage equal to 100%.",
+      "business_rules": "Revenue percentages for sales credits must total exactly 100% of the order revenue.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Manage Sales Revenue",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian"
+      ]
+    },
+    {
+      "tc_name": "Sales Credit Assignment Rejected When Percentages Exceed 100%",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Sales Credits Integration",
+      "process_name": "Revenue Management",
+      "preconditions": "Sales order exists.",
+      "test_data": "Salesperson A: Revenue % 70, Salesperson B: Revenue % 40 (total 110%).",
+      "steps": [
+        {
+          "action": "Attempt to save the sales credit percentages.",
+          "expected_result": "System displays validation error: total revenue percentage cannot exceed 100%."
+        }
+      ],
+      "expected_result": "Assignment is not saved; user must adjust percentages to meet the 100% rule.",
+      "business_rules": "Total revenue percentage for sales credits must not exceed 100%.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Manage Sales Revenue",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:33.793114+00:00"
+}

@@ -1,0 +1,637 @@
+{
+  "kb_id": "b56160c4-512c-4826-b0fa-92e135c1792d",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:46:31.568118+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:46:31.568128+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Talent Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Talent Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "attempt",
+    "auto",
+    "batch",
+    "configure",
+    "create",
+    "custom",
+    "employee",
+    "employees",
+    "enhanced",
+    "exceeding",
+    "from",
+    "generate",
+    "include",
+    "module_seed",
+    "multiple",
+    "print",
+    "profile",
+    "profiles",
+    "rating",
+    "report",
+    "review",
+    "single",
+    "talent",
+    "talent management",
+    "template",
+    "when",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 6,
+    "negative_count": 3,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Talent Management \u2014 Coverage Expansion",
+    "module": "Talent Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "TALE-1",
+        "description": "Print Single Employee Talent Profile from Person Management"
+      },
+      {
+        "fr_id": "TALE-2",
+        "description": "Print Multiple Employees Talent Profiles from Talent Review Dashboard"
+      },
+      {
+        "fr_id": "TALE-3",
+        "description": "Create Enhanced Talent Profile for an Individual"
+      },
+      {
+        "fr_id": "TALE-4",
+        "description": "Create Enhanced Talent Profile for a Job Position"
+      },
+      {
+        "fr_id": "TALE-5",
+        "description": "Include Custom Rating from Profiles in Talent Review Template"
+      },
+      {
+        "fr_id": "TALE-6",
+        "description": "Configure Talent Review Template with Specific Rating Models"
+      },
+      {
+        "fr_id": "TALE-7",
+        "description": "Attempt to Print Talent Profile Without Print Permission"
+      },
+      {
+        "fr_id": "TALE-8",
+        "description": "Create Enhanced Talent Profile When Feature Not Opted\u2011In"
+      },
+      {
+        "fr_id": "TALE-9",
+        "description": "Print Talent Profiles Exceeding Batch Limit"
+      },
+      {
+        "fr_id": "TALE-10",
+        "description": "Generate Talent Profile Report with Missing Mandatory Data"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Print Single Employee Talent Profile from Person Management",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Talent Profile Reporting",
+      "process_name": "Talent Management",
+      "preconditions": "User has Role \"Talent Management Analyst\" and access to Person Management work area; employee record exists.",
+      "test_data": "Employee ID: 12345",
+      "steps": [
+        {
+          "action": "Navigate to Person Management work area.",
+          "expected_result": "Person Management landing page displayed."
+        },
+        {
+          "action": "Open the employee record for ID 12345.",
+          "expected_result": "Employee's profile page opened."
+        },
+        {
+          "action": "On the Skills and Qualifications page, select Actions \u2192 Print Profile.",
+          "expected_result": "Print dialog appears with Talent Profile preview."
+        },
+        {
+          "action": "Confirm print and select PDF output.",
+          "expected_result": "PDF file generated containing the employee's Talent Profile."
+        }
+      ],
+      "expected_result": "Talent Profile PDF is generated and matches the employee's qualifications and ratings.",
+      "business_rules": "Talent Profile report must reflect current data from the employee's profile.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Maintain Employee Profile",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Print Multiple Employees Talent Profiles from Talent Review Dashboard",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Talent Profile Reporting",
+      "process_name": "Talent Management",
+      "preconditions": "User has access to Talent Review dashboard; at least three employees are selected for review.",
+      "test_data": "Employee IDs: 101, 102, 103",
+      "steps": [
+        {
+          "action": "Navigate to Talent Review dashboard.",
+          "expected_result": "Dashboard with list of review participants displayed."
+        },
+        {
+          "action": "Select employees 101, 102, 103.",
+          "expected_result": "Rows are highlighted."
+        },
+        {
+          "action": "Choose Actions \u2192 Print Profile.",
+          "expected_result": "Print dialog shows option to generate a combined report."
+        },
+        {
+          "action": "Confirm and generate PDF.",
+          "expected_result": "PDF containing Talent Profiles for all three employees is created."
+        }
+      ],
+      "expected_result": "Combined Talent Profile PDF includes each selected employee's data without truncation.",
+      "business_rules": "Report generation must handle multiple employee records in a single batch.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
+        "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Talent Profiles"
+      ]
+    },
+    {
+      "tc_name": "Create Enhanced Talent Profile for an Individual",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Enhanced Talent Profiles",
+      "process_name": "Talent Management",
+      "preconditions": "Enhanced Talent Profiles feature is enabled (opt\u2011in completed); user has profile creation rights.",
+      "test_data": "Person: Jane Doe, Job: Software Engineer, Skills: Java, SQL, Certifications: Oracle Cloud Certified.",
+      "steps": [
+        {
+          "action": "Navigate to Person Management \u2192 Talent Profiles.",
+          "expected_result": "Enhanced Talent Profiles page displayed."
+        },
+        {
+          "action": "Click 'Create New Profile' and enter person details.",
+          "expected_result": "Profile creation form opens with mandatory fields."
+        },
+        {
+          "action": "Populate qualifications, skills, and certifications.",
+          "expected_result": "Data entered and validated."
+        },
+        {
+          "action": "Save the profile.",
+          "expected_result": "Profile is persisted and appears in the profile list."
+        }
+      ],
+      "expected_result": "Enhanced Talent Profile is created and reflects entered qualifications.",
+      "business_rules": "All mandatory fields must be completed before saving an Enhanced Talent Profile.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles",
+        "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Talent Profiles"
+      ]
+    },
+    {
+      "tc_name": "Create Enhanced Talent Profile for a Job Position",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Enhanced Talent Profiles",
+      "process_name": "Talent Management",
+      "preconditions": "Enhanced Talent Profiles feature enabled; user has job\u2011level profile creation rights.",
+      "test_data": "Job: Senior Analyst, Required Skills: Data Modeling, Tableau, Experience: 5+ years.",
+      "steps": [
+        {
+          "action": "Navigate to Workforce Structures \u2192 Job Profiles.",
+          "expected_result": "Job profile list displayed."
+        },
+        {
+          "action": "Select 'Create Enhanced Profile' for Senior Analyst.",
+          "expected_result": "Profile template for the job opens."
+        },
+        {
+          "action": "Enter required qualifications and competencies.",
+          "expected_result": "Data entered and validated."
+        },
+        {
+          "action": "Save the job profile.",
+          "expected_result": "Job\u2011level Enhanced Talent Profile is stored."
+        }
+      ],
+      "expected_result": "Job profile is created and can be referenced in talent searches.",
+      "business_rules": "Job profiles must include at least one competency and one skill.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles",
+        "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Talent Profiles"
+      ]
+    },
+    {
+      "tc_name": "Include Custom Rating from Profiles in Talent Review Template",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Talent Review Integration",
+      "process_name": "Talent Management",
+      "preconditions": "Custom rating 'Innovation Score' exists in Profile Management; Talent Review template is editable.",
+      "test_data": "Custom Rating: Innovation Score (scale 1\u20115).",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance \u2192 Manage Talent Review Templates.",
+          "expected_result": "List of templates displayed."
+        },
+        {
+          "action": "Edit an existing template and add 'Innovation Score' to the rating fields.",
+          "expected_result": "Custom rating appears in the template configuration."
+        },
+        {
+          "action": "Save the template.",
+          "expected_result": "Template is persisted with the new rating included."
+        },
+        {
+          "action": "Run a Talent Review meeting using this template.",
+          "expected_result": "Review screen shows 'Innovation Score' column for each participant."
+        }
+      ],
+      "expected_result": "Custom rating is selectable and can be entered during the review.",
+      "business_rules": "Only ratings defined in Profiles can be added to Talent Review templates.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
+        "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Talent Profiles"
+      ]
+    },
+    {
+      "tc_name": "Configure Talent Review Template with Specific Rating Models",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Talent Review Configuration",
+      "process_name": "Talent Management",
+      "preconditions": "User has Talent Review configuration privileges.",
+      "test_data": "Ratings to include: Performance Potential, Overall Competencies Rating, Impact of Loss.",
+      "steps": [
+        {
+          "action": "Open Manage Talent Review Templates page.",
+          "expected_result": "Template management interface displayed."
+        },
+        {
+          "action": "Create a new template named 'Leadership Review'.",
+          "expected_result": "Template form opened."
+        },
+        {
+          "action": "Select the three rating models listed.",
+          "expected_result": "Ratings are added to the template layout."
+        },
+        {
+          "action": "Activate the template.",
+          "expected_result": "Template becomes available for Talent Review meetings."
+        }
+      ],
+      "expected_result": "Template is saved and shows the selected rating fields during reviews.",
+      "business_rules": "A Talent Review template must contain at least one rating model to be valid.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Print Talent Profile Without Print Permission",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Talent Profile Reporting",
+      "process_name": "Talent Management",
+      "preconditions": "User lacks the 'Print Talent Profile' privilege; employee record exists.",
+      "test_data": "Employee ID: 55555",
+      "steps": [
+        {
+          "action": "Navigate to Person Management and open employee 55555.",
+          "expected_result": "Employee profile displayed."
+        },
+        {
+          "action": "Select Actions \u2192 Print Profile.",
+          "expected_result": "System displays an authorization error message."
+        }
+      ],
+      "expected_result": "Print operation is blocked and an appropriate security warning is shown.",
+      "business_rules": "Only users with the Print privilege may generate Talent Profile reports.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates"
+      ]
+    },
+    {
+      "tc_name": "Create Enhanced Talent Profile When Feature Not Opted\u2011In",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Enhanced Talent Profiles",
+      "process_name": "Talent Management",
+      "preconditions": "Enhanced Talent Profiles feature is disabled (no opt\u2011in performed).",
+      "test_data": "Person: John Smith, Job: Analyst.",
+      "steps": [
+        {
+          "action": "Navigate to Person Management \u2192 Talent Profiles.",
+          "expected_result": "Page loads but 'Create New Profile' option is missing or disabled."
+        },
+        {
+          "action": "Attempt to access the profile creation URL directly.",
+          "expected_result": "System redirects to a setup notification or displays an error."
+        }
+      ],
+      "expected_result": "User cannot create an Enhanced Talent Profile and receives a clear message about the required setup.",
+      "business_rules": "Enhanced Talent Profiles must be enabled via configuration before use.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles",
+        "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Talent Profiles"
+      ]
+    },
+    {
+      "tc_name": "Print Talent Profiles Exceeding Batch Limit",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Talent Profile Reporting",
+      "process_name": "Talent Management",
+      "preconditions": "System batch limit for report generation is 200 employees; 201 employees are selected.",
+      "test_data": "Employee IDs: 1\u2011201",
+      "steps": [
+        {
+          "action": "Select 201 employees on Talent Review dashboard.",
+          "expected_result": "Selection is allowed."
+        },
+        {
+          "action": "Choose Actions \u2192 Print Profile.",
+          "expected_result": "System validates batch size."
+        },
+        {
+          "action": "Confirm print.",
+          "expected_result": "Error message indicating batch size exceeds limit is displayed."
+        }
+      ],
+      "expected_result": "Report generation is prevented with a user\u2011friendly warning about the maximum allowed batch size.",
+      "business_rules": "Report generation batch size must not exceed the configured limit (e.g., 200 records).",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Talent Profiles",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Generate Talent Profile Report with Missing Mandatory Data",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Talent Profile Reporting",
+      "process_name": "Talent Management",
+      "preconditions": "Employee record lacks required qualification entries (e.g., no primary skill defined).",
+      "test_data": "Employee ID: 77777",
+      "steps": [
+        {
+          "action": "Open employee 77777 profile.",
+          "expected_result": "Profile displayed with missing skill data."
+        },
+        {
+          "action": "Select Actions \u2192 Print Profile.",
+          "expected_result": "System attempts to generate report."
+        },
+        {
+          "action": "Confirm generation.",
+          "expected_result": "System throws an exception or displays a warning about incomplete data."
+        }
+      ],
+      "expected_result": "Report generation fails gracefully, indicating which mandatory fields are missing.",
+      "business_rules": "Talent Profile reports require all mandatory profile fields to be populated.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Report and Analyze Absence Data",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Enable Enhanced Talent Profiles Feature (Opt\u2011In)",
+      "test_type": "Configuration",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Enhanced Talent Profiles",
+      "process_name": "Talent Management",
+      "preconditions": "System is in default configuration; user has Functional Setup Manager role.",
+      "test_data": "Feature toggle: Enhanced Talent Profiles = true",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance \u2192 Functional Configuration \u2192 Talent Management.",
+          "expected_result": "Configuration page displayed."
+        },
+        {
+          "action": "Locate 'Enhanced Talent Profiles' opt\u2011in setting and enable it.",
+          "expected_result": "Toggle set to 'Enabled' and saved."
+        },
+        {
+          "action": "Refresh the Person Management work area.",
+          "expected_result": "New options for Enhanced Talent Profiles become visible."
+        }
+      ],
+      "expected_result": "Feature is activated and users can create Enhanced Talent Profiles.",
+      "business_rules": "Feature must be opted\u2011in before any Enhanced Talent Profile functionality is accessible.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Talent Profiles",
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules"
+      ]
+    },
+    {
+      "tc_name": "Validate Integration of Profile Ratings into Talent Review Meeting",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Talent Review Integration",
+      "process_name": "Talent Management",
+      "preconditions": "Talent Review template includes 'Overall Goals Rating' and employee has a goals rating recorded.",
+      "test_data": "Employee ID: 88888, Goals Rating: 4 (out of 5)",
+      "steps": [
+        {
+          "action": "Run Talent Review meeting using the configured template.",
+          "expected_result": "Review screen loads with employee list."
+        },
+        {
+          "action": "Locate employee 88888 and view the 'Overall Goals Rating' column.",
+          "expected_result": "Rating value '4' is displayed, matching the profile data."
+        }
+      ],
+      "expected_result": "Rating from Profile Management is correctly populated in the Talent Review view.",
+      "business_rules": "Ratings defined in Profiles must be reflected in Talent Review meetings when the template includes them.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers"
+      ]
+    },
+    {
+      "tc_name": "Reconcile Talent Profile Data with Underlying Profile Management Records",
+      "test_type": "Reconciliation",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Data Reconciliation",
+      "process_name": "Talent Management",
+      "preconditions": "Employee profile has been updated recently; Talent Profile report is generated.",
+      "test_data": "Employee ID: 99999, Updated Skill: Python (added 2 days ago)",
+      "steps": [
+        {
+          "action": "Generate Talent Profile PDF for employee 99999.",
+          "expected_result": "PDF created."
+        },
+        {
+          "action": "Extract skill list from PDF.",
+          "expected_result": "Skill list retrieved."
+        },
+        {
+          "action": "Query Profile Management for employee 99999 skill set.",
+          "expected_result": "Database returns current skill list."
+        },
+        {
+          "action": "Compare PDF skill list with database skill list.",
+          "expected_result": "Both lists match, confirming data consistency."
+        }
+      ],
+      "expected_result": "Talent Profile report reflects the latest data from Profile Management.",
+      "business_rules": "Talent Profile reports must be consistent with source profile data at the time of generation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Revenue > Reconcile Revenue with Billing Information",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Add Invalid Custom Rating to Talent Review Template",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Talent Review Configuration",
+      "process_name": "Talent Management",
+      "preconditions": "User is editing a Talent Review template; a custom rating with an undefined rating model exists.",
+      "test_data": "Custom Rating: 'Leadership Agility' (no associated rating model).",
+      "steps": [
+        {
+          "action": "Edit the Talent Review template and try to add 'Leadership Agility' rating.",
+          "expected_result": "System validates rating model association."
+        },
+        {
+          "action": "Attempt to save the template.",
+          "expected_result": "Error message indicating missing rating model is shown; save is blocked."
+        }
+      ],
+      "expected_result": "Template cannot be saved until the custom rating is linked to a valid rating model.",
+      "business_rules": "All ratings in a Talent Review template must reference an existing rating model.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers"
+      ]
+    },
+    {
+      "tc_name": "Rate Employees Using Talent Review Template and Persist Scores",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Talent Review Execution",
+      "process_name": "Talent Management",
+      "preconditions": "Talent Review meeting is scheduled; template includes 'Performance Potential' rating.",
+      "test_data": "Employee ID: 11223, Assigned Performance Potential: 3 (out of 5)",
+      "steps": [
+        {
+          "action": "Open the Talent Review meeting from the dashboard.",
+          "expected_result": "Meeting interface loads with participant list."
+        },
+        {
+          "action": "Select employee 11223 and enter 'Performance Potential' rating of 3.",
+          "expected_result": "Rating entry accepted."
+        },
+        {
+          "action": "Save the meeting.",
+          "expected_result": "All entered ratings are persisted and visible in the review summary."
+        }
+      ],
+      "expected_result": "Employee's rating is stored and can be reported in subsequent Talent Profile or succession reports.",
+      "business_rules": "Ratings entered during a Talent Review must be saved and linked to the employee's profile.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:22.088913+00:00"
+}

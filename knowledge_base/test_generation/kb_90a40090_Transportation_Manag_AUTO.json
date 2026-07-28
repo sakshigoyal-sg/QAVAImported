@@ -1,0 +1,356 @@
+{
+  "kb_id": "90a40090-e024-43fc-a3ec-79636066905e",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-27T15:06:46.194929+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-25T15:06:46.194935+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Transportation Management",
+    "oracle_release": "AUTO",
+    "doc_type": "otm_test_case_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Transportation Management \u2014 Manage Transportation Network",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "activate",
+    "agent",
+    "auto",
+    "calendar",
+    "configure",
+    "creation",
+    "facility",
+    "hours",
+    "itinerary",
+    "offering",
+    "operating",
+    "otm_test_case_seed",
+    "overlapping",
+    "rate",
+    "transportation management",
+    "validate",
+    "verify",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 6,
+    "requirements_count": 6,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 1,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Transportation Management \u2014 Manage Transportation Network",
+    "module": "Transportation Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "OTM-MANA-1",
+        "description": "Verify creation of a new ship-from location"
+      },
+      {
+        "fr_id": "OTM-MANA-2",
+        "description": "Validate rate offering with overlapping effective dates"
+      },
+      {
+        "fr_id": "OTM-MANA-3",
+        "description": "Configure and activate a new equipment group and type"
+      },
+      {
+        "fr_id": "OTM-MANA-4",
+        "description": "Verify facility operating hours calendar setup"
+      },
+      {
+        "fr_id": "OTM-MANA-5",
+        "description": "Validate creation of an itinerary with invalid location"
+      },
+      {
+        "fr_id": "OTM-MANA-6",
+        "description": "Configure a BPA agent for tendering trigger"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Verify creation of a new ship-from location",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Manage Transportation Network",
+      "sub_capability": "Locations (ship-from, ship-to, cross-dock, port)",
+      "process_name": "Transportation Management",
+      "preconditions": "User has 'Location Manager' role.",
+      "test_data": "Location ID: 'PLANT_CHI_001', Location Name: 'Chicago Manufacturing Plant', Address: '123 Industrial Way', City: 'Chicago', State: 'IL', Postal Code: '60601', Country: 'US', Location Type: 'SHIP FROM'",
+      "steps": [
+        {
+          "action": "Navigate to 'Transportation Intelligence > Master Data > Location Manager > New Location'.",
+          "expected_result": "New Location screen is displayed."
+        },
+        {
+          "action": "Enter Location ID, Name, Address details, and select 'SHIP FROM' as Location Type.",
+          "expected_result": "All required fields are populated."
+        },
+        {
+          "action": "Click 'Finished'.",
+          "expected_result": "Location is saved successfully."
+        },
+        {
+          "action": "Search for the newly created location using 'Location ID'.",
+          "expected_result": "The created location 'PLANT_CHI_001' is found and details match input."
+        }
+      ],
+      "expected_result": "A new ship-from location is successfully created and retrievable in OTM.",
+      "business_rules": "Locations must have unique IDs and valid address information.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Lead to Order > Sales > Manage Trading Community Information > Manage Location Information"
+      ]
+    },
+    {
+      "tc_name": "Validate rate offering with overlapping effective dates",
+      "test_type": "Boundary",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Transportation Network",
+      "sub_capability": "Rate records, rate offerings, rate geography/service",
+      "process_name": "Transportation Management",
+      "preconditions": "User has 'Rate Manager' role. An existing rate offering for 'Carrier A' and 'Lane 1: Chicago, IL -> Dallas, TX' is active from '2023-01-01' to '2023-12-31'.",
+      "test_data": "Carrier: 'Carrier A', Service Provider: 'Carrier A', Origin: 'Chicago, IL', Destination: 'Dallas, TX', Mode: 'TL', Rate Offering ID: 'RO_CARRIER_A_LANE1_V2', Effective Date: '2023-06-01', Expiration Date: '2024-06-30', Rate Basis: 'FLAT', Rate Value: '1500.00 USD'",
+      "steps": [
+        {
+          "action": "Navigate to 'Transportation Intelligence > Master Data > Rate Manager > Rate Offering > New'.",
+          "expected_result": "New Rate Offering screen is displayed."
+        },
+        {
+          "action": "Enter details for 'RO_CARRIER_A_LANE1_V2' with effective dates '2023-06-01' to '2024-06-30', overlapping with an existing rate offering.",
+          "expected_result": "All required fields are populated."
+        },
+        {
+          "action": "Click 'Finished'.",
+          "expected_result": "System should display a warning or error message about overlapping effective dates for the same lane/carrier combination."
+        }
+      ],
+      "expected_result": "OTM prevents creation of a new rate offering with overlapping effective dates for the same service provider and lane, or provides a clear warning/resolution option.",
+      "business_rules": "Rate offerings for the same service provider and lane should not have overlapping effective date ranges to ensure unambiguous rate selection.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Configure and activate a new equipment group and type",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Manage Transportation Network",
+      "sub_capability": "Equipment groups and equipment types",
+      "process_name": "Transportation Management",
+      "preconditions": "User has 'Configuration Manager' role.",
+      "test_data": "Equipment Group ID: 'DRYVAN_48FT', Equipment Group Name: 'Dry Van 48 Foot', Equipment Type ID: 'DV48', Equipment Type Name: 'Dry Van 48ft Standard', Length: '48', Width: '8.5', Height: '9', Max Weight: '45000', Volume: '3672'",
+      "steps": [
+        {
+          "action": "Navigate to 'Transportation Intelligence > Master Data > Equipment Manager > Equipment Group > New'.",
+          "expected_result": "New Equipment Group screen is displayed."
+        },
+        {
+          "action": "Enter 'DRYVAN_48FT' as Equipment Group ID and Name. Click 'Finished'.",
+          "expected_result": "Equipment Group 'DRYVAN_48FT' is created."
+        },
+        {
+          "action": "Navigate to 'Transportation Intelligence > Master Data > Equipment Manager > Equipment Type > New'.",
+          "expected_result": "New Equipment Type screen is displayed."
+        },
+        {
+          "action": "Enter 'DV48' as Equipment Type ID, 'Dry Van 48ft Standard' as Name. Select 'DRYVAN_48FT' as Equipment Group. Enter dimensions and weight/volume capacity.",
+          "expected_result": "All required fields are populated."
+        },
+        {
+          "action": "Click 'Finished'.",
+          "expected_result": "Equipment Type 'DV48' is created and associated with 'DRYVAN_48FT'."
+        },
+        {
+          "action": "Verify the new Equipment Type is available for selection in a shipment planning scenario (e.g., creating a manual shipment).",
+          "expected_result": "The 'DV48' equipment type appears in the equipment dropdown."
+        }
+      ],
+      "expected_result": "A new equipment group and associated equipment type are successfully configured and available for use in OTM.",
+      "business_rules": "Equipment types must be associated with an equipment group and have valid physical dimensions and capacities.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Lead to Order > Sales > Manage Trading Community Information > Manage Group Information"
+      ]
+    },
+    {
+      "tc_name": "Verify facility operating hours calendar setup",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Manage Transportation Network",
+      "sub_capability": "Calendars (carrier, facility operating hours)",
+      "process_name": "Transportation Management",
+      "preconditions": "User has 'Calendar Manager' role. A location 'WAREHOUSE_DAL_001' exists.",
+      "test_data": "Calendar ID: 'DAL_WH_HOURS', Calendar Name: 'Dallas Warehouse Operating Hours', Location: 'WAREHOUSE_DAL_001', Day of Week: 'Monday-Friday', Start Time: '08:00', End Time: '17:00', Exception Date: '2023-12-25', Exception Type: 'CLOSED'",
+      "steps": [
+        {
+          "action": "Navigate to 'Transportation Intelligence > Master Data > Calendar Manager > Calendar > New'.",
+          "expected_result": "New Calendar screen is displayed."
+        },
+        {
+          "action": "Enter Calendar ID 'DAL_WH_HOURS', Name 'Dallas Warehouse Operating Hours'.",
+          "expected_result": "Basic calendar details are entered."
+        },
+        {
+          "action": "Add a 'Daily Pattern' for Monday-Friday, 08:00-17:00.",
+          "expected_result": "Daily operating hours are configured."
+        },
+        {
+          "action": "Add an 'Exception' for '2023-12-25' as 'CLOSED'.",
+          "expected_result": "Holiday exception is configured."
+        },
+        {
+          "action": "Associate the calendar with Location 'WAREHOUSE_DAL_001'.",
+          "expected_result": "Calendar is linked to the location."
+        },
+        {
+          "action": "Click 'Finished'.",
+          "expected_result": "Calendar is saved successfully."
+        },
+        {
+          "action": "Verify the calendar's impact on a shipment planning scenario (e.g., attempt to schedule an appointment at 'WAREHOUSE_DAL_001' outside operating hours or on the exception date).",
+          "expected_result": "System prevents scheduling or warns about conflicts with 'DAL_WH_HOURS' calendar."
+        }
+      ],
+      "expected_result": "Facility operating hours calendar is successfully created, associated with a location, and correctly influences scheduling logic.",
+      "business_rules": "Calendars define available operating times for locations and carriers, impacting planning and scheduling.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Validate creation of an itinerary with invalid location",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Manage Transportation Network",
+      "sub_capability": "Itineraries and lanes",
+      "process_name": "Transportation Management",
+      "preconditions": "User has 'Itinerary Manager' role.",
+      "test_data": "Itinerary ID: 'ITIN_INVALID_LOC', Itinerary Name: 'Invalid Location Itinerary', Origin Location: 'NON_EXISTENT_LOC', Destination Location: 'WAREHOUSE_DAL_001', Mode: 'TL'",
+      "steps": [
+        {
+          "action": "Navigate to 'Transportation Intelligence > Master Data > Itinerary Manager > Itinerary > New'.",
+          "expected_result": "New Itinerary screen is displayed."
+        },
+        {
+          "action": "Enter Itinerary ID 'ITIN_INVALID_LOC', Name 'Invalid Location Itinerary'.",
+          "expected_result": "Basic itinerary details are entered."
+        },
+        {
+          "action": "Attempt to enter 'NON_EXISTENT_LOC' as the Origin Location.",
+          "expected_result": "System should indicate 'NON_EXISTENT_LOC' is not a valid location or prevent selection."
+        },
+        {
+          "action": "Attempt to save the itinerary with the invalid origin location.",
+          "expected_result": "System should display an error message preventing the save, stating that the origin location is invalid or does not exist."
+        }
+      ],
+      "expected_result": "OTM prevents the creation of an itinerary if any of the specified locations (origin, destination, intermediate) do not exist in the system.",
+      "business_rules": "All locations referenced in an itinerary must be valid, existing locations in OTM.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Configure a BPA agent for tendering trigger",
+      "test_type": "Configuration",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Transportation Network",
+      "sub_capability": "Agent-based automation for planning, tendering, invoicing triggers",
+      "process_name": "Transportation Management",
+      "preconditions": "User has 'Configuration Manager' role. A shipment 'SHIP_001' is in 'PLANNED' status.",
+      "test_data": "Agent ID: 'AUTO_TENDER_PLANNED_SHIPMENT', Event: 'SHIPMENT - MODIFIED', Condition: 'Shipment Status Type = 'PLANNED' AND Shipment Status Value = 'PLANNED'', Action: 'TENDER SHIPMENT', Parameter: 'Tender Collaboration Method = 'BROADCAST''",
+      "steps": [
+        {
+          "action": "Navigate to 'Configuration and Administration > Automation > Agent Manager > New'.",
+          "expected_result": "New Agent screen is displayed."
+        },
+        {
+          "action": "Enter Agent ID 'AUTO_TENDER_PLANNED_SHIPMENT', select 'SHIPMENT' as the object type.",
+          "expected_result": "Basic agent details are entered."
+        },
+        {
+          "action": "Add an 'Event' of 'SHIPMENT - MODIFIED'.",
+          "expected_result": "Event trigger is configured."
+        },
+        {
+          "action": "Add a 'Condition' for 'Shipment Status Type = 'PLANNED' AND Shipment Status Value = 'PLANNED''.",
+          "expected_result": "Condition for agent execution is set."
+        },
+        {
+          "action": "Add an 'Action' of 'TENDER SHIPMENT' with 'Tender Collaboration Method = 'BROADCAST''.",
+          "expected_result": "Tendering action is configured."
+        },
+        {
+          "action": "Click 'Finished' and ensure the agent is active.",
+          "expected_result": "Agent 'AUTO_TENDER_PLANNED_SHIPMENT' is saved and active."
+        },
+        {
+          "action": "Manually change a shipment's status (e.g., 'SHIP_001') to 'PLANNED' (if not already).",
+          "expected_result": "Shipment status is updated."
+        },
+        {
+          "action": "Observe the shipment's status and tender history.",
+          "expected_result": "The agent should automatically trigger a tender for 'SHIP_001', and its status should change to 'TENDERED' or similar, with a tender offer created."
+        }
+      ],
+      "expected_result": "A BPA agent is successfully configured to automatically tender a shipment when it reaches a specific 'PLANNED' status.",
+      "business_rules": "BPA agents automate routine tasks based on defined events, conditions, and actions, improving operational efficiency.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-27T15:46:00.967219+00:00"
+}

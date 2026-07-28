@@ -1,0 +1,646 @@
+{
+  "kb_id": "75cdcc26-ea74-4768-bbdf-ebd9b919c254",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T00:41:34.142465+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T00:41:34.142480+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Spend Classification",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Spend Classification \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "assign",
+    "attempt",
+    "auto",
+    "create",
+    "detect",
+    "duplicate",
+    "edit",
+    "expenditure",
+    "expense",
+    "immutable",
+    "invalid",
+    "manual",
+    "marked",
+    "module_seed",
+    "non\u2011usage",
+    "pending",
+    "rate",
+    "report",
+    "spend classification",
+    "type",
+    "uploading",
+    "usage",
+    "valid",
+    "when",
+    "with",
+    "withdraw"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 16,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 7,
+    "negative_count": 5,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Spend Classification \u2014 Coverage Expansion",
+    "module": "Spend Classification",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "SPEN-1",
+        "description": "Create Expenditure Type with Valid Categories"
+      },
+      {
+        "fr_id": "SPEN-2",
+        "description": "Attempt to Edit Immutable Expenditure Category after Save"
+      },
+      {
+        "fr_id": "SPEN-3",
+        "description": "Create Expenditure Type with Rate Required = No and Post Expense without Rate"
+      },
+      {
+        "fr_id": "SPEN-4",
+        "description": "Create Expenditure Type Marked as Proceeds of Sale and Verify Tracking"
+      },
+      {
+        "fr_id": "SPEN-5",
+        "description": "Create Expenditure Type with Invalid Unit of Measure for Labor"
+      },
+      {
+        "fr_id": "SPEN-6",
+        "description": "Assign Valid Usage Expenditure Type to Nonlabor Resource"
+      },
+      {
+        "fr_id": "SPEN-7",
+        "description": "Attempt to Assign Non\u2011Usage Expenditure Type to Nonlabor Resource"
+      },
+      {
+        "fr_id": "SPEN-8",
+        "description": "Detect Duplicate Expense When Uploading Corporate Card Charges"
+      },
+      {
+        "fr_id": "SPEN-9",
+        "description": "Detect Duplicate Expense on Manual Entry"
+      },
+      {
+        "fr_id": "SPEN-10",
+        "description": "Withdraw Pending Expense Report via Actionable Card"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Expenditure Type with Valid Categories",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Expenditure Type Management",
+      "process_name": "Spend Classification",
+      "preconditions": "Expenditure Category and Revenue Category already defined in Manage Expenditure Categories and Manage Revenue Categories.",
+      "test_data": "Expenditure Category=Labor, Revenue Category=Fees, Unit of Measure=Hours, Rate Required=Yes, Proceeds of Sale=No, Effective Date=Today",
+      "steps": [
+        {
+          "action": "Navigator > Setup and Maintenance > Manage Expenditure Types",
+          "expected_result": "Manage Expenditure Types page opens"
+        },
+        {
+          "action": "Click Add Row and enter the test data",
+          "expected_result": "All fields accept the entered values"
+        },
+        {
+          "action": "Save the new expenditure type",
+          "expected_result": "Expenditure type is saved and appears in the list"
+        }
+      ],
+      "expected_result": "Expenditure type is created successfully and can be used in expense entry.",
+      "business_rules": "Expenditure and revenue categories must exist before creating an expenditure type.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Edit Immutable Expenditure Category after Save",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Expenditure Type Management",
+      "process_name": "Spend Classification",
+      "preconditions": "An expenditure type already exists with Expenditure Category=Materials.",
+      "test_data": "Attempted change: Expenditure Category=Labor",
+      "steps": [
+        {
+          "action": "Navigate to the existing expenditure type record",
+          "expected_result": "Record opens in edit mode"
+        },
+        {
+          "action": "Try to modify the Expenditure Category field",
+          "expected_result": "Field is read\u2011only or an error message is displayed"
+        },
+        {
+          "action": "Attempt to save",
+          "expected_result": "Save is prevented and a warning is shown"
+        }
+      ],
+      "expected_result": "System prevents modification of Expenditure Category after the type has been saved.",
+      "business_rules": "Expenditure and revenue categories cannot be changed after creation; a new type must be created with a To Date to retire the old one.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Record and Edit Standard Journal Entries",
+        "Source to Pay > Payables > Analyze Procurement > Analyze Spend"
+      ]
+    },
+    {
+      "tc_name": "Create Expenditure Type with Rate Required = No and Post Expense without Rate",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Expenditure Type Management",
+      "process_name": "Spend Classification",
+      "preconditions": "Expenditure Type defined with Rate Required=No.",
+      "test_data": "Expenditure Type=Travel, Rate Required=No, Expense Amount=150.00 USD",
+      "steps": [
+        {
+          "action": "Create an expense item and select the Travel expenditure type",
+          "expected_result": "Rate field is optional"
+        },
+        {
+          "action": "Enter amount and save the expense",
+          "expected_result": "Expense is saved without requiring a rate"
+        }
+      ],
+      "expected_result": "Expense item is accepted without a rate value.",
+      "business_rules": "When Rate Required is set to No, the system does not enforce a rate entry for expense items.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Create Expenditure Type Marked as Proceeds of Sale and Verify Tracking",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Expenditure Type Management",
+      "process_name": "Spend Classification",
+      "preconditions": "Project and capital asset setup completed.",
+      "test_data": "Expenditure Type=Asset Sale, Proceeds of Sale=Yes, Amount=50000 USD",
+      "steps": [
+        {
+          "action": "Create an expense item using the Asset Sale type",
+          "expected_result": "System flags the item as proceeds of sale"
+        },
+        {
+          "action": "Run the project financial report",
+          "expected_result": "Proceeds of sale amount appears in the proceeds section"
+        }
+      ],
+      "expected_result": "Proceeds of sale are captured and reported correctly.",
+      "business_rules": "Expenditure types marked as Proceeds of Sale are used to track capital project sale proceeds.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Create Expenditure Type with Invalid Unit of Measure for Labor",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Expenditure Type Management",
+      "process_name": "Spend Classification",
+      "preconditions": "None",
+      "test_data": "Expenditure Category=Labor, Unit of Measure=Pieces",
+      "steps": [
+        {
+          "action": "Navigate to Manage Expenditure Types and add a new record",
+          "expected_result": "Form opens"
+        },
+        {
+          "action": "Enter Labor category and select Unit of Measure=Pieces",
+          "expected_result": "System displays validation error"
+        },
+        {
+          "action": "Attempt to save",
+          "expected_result": "Save is blocked with message indicating invalid UOM for labor"
+        }
+      ],
+      "expected_result": "System rejects creation of a labor expenditure type with a non\u2011Hours UOM.",
+      "business_rules": "Labor expenditure types must use Hours as the default unit of measure.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Assign Valid Usage Expenditure Type to Nonlabor Resource",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Nonlabor Resource Setup",
+      "process_name": "Spend Classification",
+      "preconditions": "A Usage\u2011class expenditure type (e.g., Equipment Usage) exists.",
+      "test_data": "Nonlabor Resource Name=Copy Room, Expenditure Type=Equipment Usage",
+      "steps": [
+        {
+          "action": "Navigator > Setup and Maintenance > Manage Nonlabor Resources",
+          "expected_result": "Page opens"
+        },
+        {
+          "action": "Click Add Row and enter resource name and select the Usage expenditure type",
+          "expected_result": "Expenditure Type dropdown accepts the usage type"
+        },
+        {
+          "action": "Save the resource",
+          "expected_result": "Resource is created and listed"
+        }
+      ],
+      "expected_result": "Nonlabor resource is created with the selected usage expenditure type.",
+      "business_rules": "Only expenditure types of Usage class can be assigned to nonlabor resources.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Assign Non\u2011Usage Expenditure Type to Nonlabor Resource",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Nonlabor Resource Setup",
+      "process_name": "Spend Classification",
+      "preconditions": "An expenditure type of class Materials exists.",
+      "test_data": "Nonlabor Resource Name=Training Room, Expenditure Type=Materials",
+      "steps": [
+        {
+          "action": "Navigate to Manage Nonlabor Resources and add a new resource",
+          "expected_result": "Form opens"
+        },
+        {
+          "action": "Select Expenditure Type=Materials",
+          "expected_result": "System shows warning that only Usage class types are allowed"
+        },
+        {
+          "action": "Attempt to save",
+          "expected_result": "Save is prevented with an error message"
+        }
+      ],
+      "expected_result": "System does not allow non\u2011Usage expenditure types for nonlabor resources.",
+      "business_rules": "Only Usage class expenditure types are permissible for nonlabor resources.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules"
+      ]
+    },
+    {
+      "tc_name": "Detect Duplicate Expense When Uploading Corporate Card Charges",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Expense Duplicate Detection",
+      "process_name": "Spend Classification",
+      "preconditions": "Duplicate Detection Features Configuration enabled; employee has a previously submitted expense with same amount, date, merchant.",
+      "test_data": "Uploaded card charge: Amount=120.00, Date=2024\u201106\u201115, Merchant=HotelX",
+      "steps": [
+        {
+          "action": "Upload corporate card feed file containing the charge",
+          "expected_result": "System processes the file"
+        },
+        {
+          "action": "System runs duplicate detection algorithm",
+          "expected_result": "Warning message appears indicating a possible duplicate"
+        },
+        {
+          "action": "User reviews warning and chooses to keep or discard",
+          "expected_result": "User can proceed after acknowledging the duplicate"
+        }
+      ],
+      "expected_result": "Duplicate expense is flagged immediately after upload.",
+      "business_rules": "Duplicate detection checks expenses created in the last six months based on amount, date, currency, expense type, merchant, etc.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Wellness > Manage Corporate Wellness Goals",
+        "Lead to Order > Sales > Manage Trading Community Data Quality > Identify Duplicate Trading Community Information"
+      ]
+    },
+    {
+      "tc_name": "Detect Duplicate Expense on Manual Entry",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Expense Duplicate Detection",
+      "process_name": "Spend Classification",
+      "preconditions": "Employee has an existing submitted expense with identical fields.",
+      "test_data": "Manual entry: Amount=75.00, Date=2024\u201107\u201101, Merchant=TaxiCo",
+      "steps": [
+        {
+          "action": "Create a new expense item in the web UI and enter the same details",
+          "expected_result": "System runs duplicate detection in real time"
+        },
+        {
+          "action": "Duplicate warning appears on the screen",
+          "expected_result": "User sees a message that the expense duplicates an existing one"
+        },
+        {
+          "action": "User decides to edit or cancel the entry",
+          "expected_result": "Expense is not submitted until duplicate is resolved"
+        }
+      ],
+      "expected_result": "System warns the user of a duplicate expense before submission.",
+      "business_rules": "Only non\u2011submitted expenses are marked as duplicates of already submitted expenses.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Trading Community Data Quality > Identify Duplicate Trading Community Information",
+        "Lead to Order > Sales > Manage Trading Community Data Quality > Resolve Duplicate Trading Community Information"
+      ]
+    },
+    {
+      "tc_name": "Withdraw Pending Expense Report via Actionable Card",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Actionable Expense Cards",
+      "process_name": "Spend Classification",
+      "preconditions": "Expense report in status 'Pending Individual Approval' displayed on the carousel.",
+      "test_data": "Report Number=ER12345",
+      "steps": [
+        {
+          "action": "Locate the report card on the Expenses work area carousel",
+          "expected_result": "Card shows status 'Pending Individual Approval'"
+        },
+        {
+          "action": "Click the Withdraw action on the card",
+          "expected_result": "System prompts for confirmation"
+        },
+        {
+          "action": "Confirm withdrawal",
+          "expected_result": "Report status changes to 'Draft' and card updates accordingly"
+        }
+      ],
+      "expected_result": "Expense report is successfully withdrawn and returned to draft status.",
+      "business_rules": "Withdraw action is available only for reports awaiting approval.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Enter Expense Report",
+        "Source to Pay > Payables > Manage Expenses > Approve Expense Report"
+      ]
+    },
+    {
+      "tc_name": "Submit Draft Expense Report via Actionable Card",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Actionable Expense Cards",
+      "process_name": "Spend Classification",
+      "preconditions": "Draft expense report displayed on the carousel.",
+      "test_data": "Report Number=ER67890",
+      "steps": [
+        {
+          "action": "Find the draft report card",
+          "expected_result": "Card shows status 'Draft'"
+        },
+        {
+          "action": "Click the Submit action on the card",
+          "expected_result": "System validates required fields"
+        },
+        {
+          "action": "Confirm submission",
+          "expected_result": "Report status changes to 'Submitted' and moves in the carousel"
+        }
+      ],
+      "expected_result": "Draft expense report is submitted successfully.",
+      "business_rules": "Submit action is enabled only when all mandatory fields are populated.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Enter Expense Report",
+        "Source to Pay > Payables > Manage Expenses > Approve Expense Report"
+      ]
+    },
+    {
+      "tc_name": "Global Search Retrieves Correct Expense Report",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Expense Work Area Search",
+      "process_name": "Spend Classification",
+      "preconditions": "Multiple expense reports exist, including one with Report Number=ER55555.",
+      "test_data": "Search term=ER55555",
+      "steps": [
+        {
+          "action": "Enter search term in the global search field on the Expenses work area",
+          "expected_result": "Search executes"
+        },
+        {
+          "action": "Review results list",
+          "expected_result": "Report ER55555 appears at top of results"
+        }
+      ],
+      "expected_result": "Global search returns the expected expense report.",
+      "business_rules": "Global search spans expense reports, cash advances, and corporate card items.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Enter Expense Report",
+        "Source to Pay > Payables > Manage Expenses > Approve Expense Report"
+      ]
+    },
+    {
+      "tc_name": "Create Expenditure Type with Far Future Effective Date",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Expenditure Type Management",
+      "process_name": "Spend Classification",
+      "preconditions": "None",
+      "test_data": "Effective Date=2035\u201101\u201101",
+      "steps": [
+        {
+          "action": "Navigate to Manage Expenditure Types and add a new record",
+          "expected_result": "Form opens"
+        },
+        {
+          "action": "Enter all required fields and set Effective Date to 2035\u201101\u201101",
+          "expected_result": "Date field accepts the value"
+        },
+        {
+          "action": "Save the record",
+          "expected_result": "Expenditure type is saved and marked as future\u2011effective"
+        }
+      ],
+      "expected_result": "System allows creation of expenditure types with future effective dates.",
+      "business_rules": "Effective dates can be set in the future; the type becomes active on that date.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Modify Duplicate Detection Configuration and Verify New Criteria",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Expense Duplicate Detection Configuration",
+      "process_name": "Spend Classification",
+      "preconditions": "Administrator access to Duplicate Detection Features Configuration file.",
+      "test_data": "Add 'Expense Type' to the list of fields used for duplicate matching.",
+      "steps": [
+        {
+          "action": "Navigate to the Duplicate Detection Features Configuration page",
+          "expected_result": "Configuration UI opens"
+        },
+        {
+          "action": "Edit the algorithm to include 'Expense Type' in the matching criteria",
+          "expected_result": "Change is saved"
+        },
+        {
+          "action": "Create two expense items identical except for Expense Type",
+          "expected_result": "System now flags them as duplicates"
+        },
+        {
+          "action": "Observe duplicate warning",
+          "expected_result": "Warning appears confirming the new rule"
+        }
+      ],
+      "expected_result": "Duplicate detection respects the updated configuration.",
+      "business_rules": "Duplicate detection algorithm is driven by a configurable file; changes affect runtime behavior.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
+      ]
+    },
+    {
+      "tc_name": "Reconcile Expenditure Type Classification with Financial Reporting",
+      "test_type": "Reconciliation",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Financial Reporting Integration",
+      "process_name": "Spend Classification",
+      "preconditions": "Expenditure type 'Materials' created and used in a posted expense; financial report for the period is available.",
+      "test_data": "Expense posted amount=2000 USD under Materials type",
+      "steps": [
+        {
+          "action": "Post the expense transaction",
+          "expected_result": "Transaction is recorded"
+        },
+        {
+          "action": "Run the standard financial report (e.g., Project Cost Summary)",
+          "expected_result": "Report displays cost breakdown"
+        },
+        {
+          "action": "Verify that the cost appears under the Materials expenditure category",
+          "expected_result": "Report line matches the expenditure type"
+        }
+      ],
+      "expected_result": "Financial report reflects the correct classification based on the expenditure type.",
+      "business_rules": "Expenditure types drive cost classification for reporting and budgeting.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Create Expenditure Type with Rate Required = Yes and Submit Expense Without Rate",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Expenditure Type Management",
+      "process_name": "Spend Classification",
+      "preconditions": "Expenditure type 'Consulting' has Rate Required set to Yes.",
+      "test_data": "Expense Amount=500 USD, Rate field left blank",
+      "steps": [
+        {
+          "action": "Create a new expense item selecting the Consulting type",
+          "expected_result": "Rate field is mandatory"
+        },
+        {
+          "action": "Attempt to save without entering a rate",
+          "expected_result": "System displays validation error and prevents save"
+        }
+      ],
+      "expected_result": "System enforces rate entry when Rate Required is Yes.",
+      "business_rules": "When Rate Required is Yes, a rate must be supplied for each expense item.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:50:08.726599+00:00"
+}

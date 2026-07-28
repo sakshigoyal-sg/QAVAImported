@@ -1,0 +1,632 @@
+{
+  "kb_id": "399c31a6-306e-49ff-855f-8992442058dc",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:25:58.971373+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:25:58.971381+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Account Reconciliation",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Account Reconciliation \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "account",
+    "account reconciliation",
+    "accounts",
+    "amount",
+    "appear",
+    "assigned",
+    "attempt",
+    "auto",
+    "bank",
+    "both",
+    "cloud",
+    "data",
+    "different",
+    "failure",
+    "installments",
+    "integration",
+    "invoracle",
+    "large\u2011volume",
+    "missing",
+    "module_seed",
+    "payables",
+    "payment",
+    "prepare",
+    "prior",
+    "receivable",
+    "reconciliation",
+    "statement",
+    "updates",
+    "with",
+    "without"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 8,
+    "negative_count": 4,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Account Reconciliation \u2014 Coverage Expansion",
+    "module": "Account Reconciliation",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "ACCO-1",
+        "description": "Bank Statement Reconciliation Updates Payment Status"
+      },
+      {
+        "fr_id": "ACCO-2",
+        "description": "Bank Statement Reconciliation with Amount Mismatch"
+      },
+      {
+        "fr_id": "ACCO-3",
+        "description": "Prepare Receivable to GL Reconciliation Program Execution"
+      },
+      {
+        "fr_id": "ACCO-4",
+        "description": "Run Receivable to GL Reconciliation After Preparation"
+      },
+      {
+        "fr_id": "ACCO-5",
+        "description": "Attempt Reconciliation Without Prior Data Preparation"
+      },
+      {
+        "fr_id": "ACCO-6",
+        "description": "Large\u2011Volume Receivable to GL Reconciliation Performance"
+      },
+      {
+        "fr_id": "ACCO-7",
+        "description": "Reconciliation Failure Due to Missing GL Account Mapping"
+      },
+      {
+        "fr_id": "ACCO-8",
+        "description": "InvOracle Integration Cloud Installments Appear in Reconciliation Report"
+      },
+      {
+        "fr_id": "ACCO-9",
+        "description": "Bank Account Assigned to Both Payables and Receivables Reconciles Correctly"
+      },
+      {
+        "fr_id": "ACCO-10",
+        "description": "Different Bank Accounts for Payables and Receivables Cause Mismatch"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Bank Statement Reconciliation Updates Payment Status",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Payment Reconciliation",
+      "process_name": "Account Reconciliation",
+      "preconditions": "Bank statement file uploaded; AP payment exists with status Negotiable; user has Cash Management role.",
+      "test_data": "Bank statement amount = $5,000; AP payment amount = $5,000; payment ID = P12345",
+      "steps": [
+        {
+          "action": "Navigate to Cash Management > Reconcile Payments.",
+          "expected_result": "Reconciliation screen displayed."
+        },
+        {
+          "action": "Select the bank statement line matching payment P12345.",
+          "expected_result": "Line highlighted."
+        },
+        {
+          "action": "Click 'Reconcile' and confirm.",
+          "expected_result": "Reconciliation process runs and completes."
+        },
+        {
+          "action": "Return to the payment record.",
+          "expected_result": "Payment status field shows 'Reconciled = Yes' and 'Payment Status = Cleared'."
+        }
+      ],
+      "expected_result": "Payment status is updated to Reconciled = Yes and Payment Status = Cleared.",
+      "business_rules": "When a bank statement is reconciled with an AP payment, the system must set Reconciled flag to Yes and change status to Cleared.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates"
+      ]
+    },
+    {
+      "tc_name": "Bank Statement Reconciliation with Amount Mismatch",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Payment Reconciliation",
+      "process_name": "Account Reconciliation",
+      "preconditions": "Bank statement uploaded; AP payment exists with amount $5,000; bank line amount $4,800.",
+      "test_data": "Bank line amount = $4,800; AP payment amount = $5,000; payment ID = P67890",
+      "steps": [
+        {
+          "action": "Navigate to Cash Management > Reconcile Payments.",
+          "expected_result": "Reconciliation screen displayed."
+        },
+        {
+          "action": "Select the mismatched bank line and the AP payment.",
+          "expected_result": "Both items selectable."
+        },
+        {
+          "action": "Click 'Reconcile'.",
+          "expected_result": "System displays validation error indicating amount mismatch and prevents reconciliation."
+        }
+      ],
+      "expected_result": "Reconciliation is not performed and an error message about amount mismatch is shown.",
+      "business_rules": "Reconciliation can only occur when bank statement amount equals the AP payment amount.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Prepare Receivable to GL Reconciliation Program Execution",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Receivable\u2011GL Reconciliation",
+      "process_name": "Account Reconciliation",
+      "preconditions": "User has Scheduler role; no prior pending preparation jobs.",
+      "test_data": "Program name = 'Prepare Receivable to General Ledger Reconciliation'; request name = 'PrepRun01'",
+      "steps": [
+        {
+          "action": "Navigate to Tools > Schedule Processes.",
+          "expected_result": "Schedule Processes page displayed."
+        },
+        {
+          "action": "Search for program 'Prepare Receivable to General Ledger Reconciliation' and select it.",
+          "expected_result": "Program details shown."
+        },
+        {
+          "action": "Enter request name 'PrepRun01' and submit.",
+          "expected_result": "Job submitted and appears in the process queue."
+        },
+        {
+          "action": "Monitor the job until status = Completed.",
+          "expected_result": "Job completes successfully with no errors."
+        }
+      ],
+      "expected_result": "Program completes with status 'Completed' indicating data prepared for reconciliation.",
+      "business_rules": "The preparation program must finish successfully before the reconciliation run can be started.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Manage Records Retention Program"
+      ]
+    },
+    {
+      "tc_name": "Run Receivable to GL Reconciliation After Preparation",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Receivable\u2011GL Reconciliation",
+      "process_name": "Account Reconciliation",
+      "preconditions": "Preparation program completed successfully; user has Reconciliation role.",
+      "test_data": "Program name = 'Receivable to GL Reconciliation'; request name = 'RecRun01'",
+      "steps": [
+        {
+          "action": "Navigate to Tools > Schedule Processes.",
+          "expected_result": "Schedule Processes page displayed."
+        },
+        {
+          "action": "Select program 'Receivable to GL Reconciliation' and submit request 'RecRun01'.",
+          "expected_result": "Job submitted."
+        },
+        {
+          "action": "Wait for job to finish.",
+          "expected_result": "Job status = Completed."
+        },
+        {
+          "action": "Open the Reconciliation Dashboard (Account Receivable > Receivable to GL Reconciliation).",
+          "expected_result": "Dashboard shows difference columns for AR amount vs GL amount."
+        },
+        {
+          "action": "Verify that the summary totals match expected values.",
+          "expected_result": "Totals reflect the prepared data."
+        }
+      ],
+      "expected_result": "Reconciliation runs, displays differences, and allows drill\u2011down to individual transactions.",
+      "business_rules": "Reconciliation can only be executed after successful data preparation; results must show AR vs GL amounts.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
+        "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
+      ]
+    },
+    {
+      "tc_name": "Attempt Reconciliation Without Prior Data Preparation",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Receivable\u2011GL Reconciliation",
+      "process_name": "Account Reconciliation",
+      "preconditions": "No prior execution of the preparation program; user has Reconciliation role.",
+      "test_data": "Program name = 'Receivable to GL Reconciliation'; request name = 'RecRun02'",
+      "steps": [
+        {
+          "action": "Navigate to Tools > Schedule Processes and submit 'Receivable to GL Reconciliation' job.",
+          "expected_result": "Job submitted."
+        },
+        {
+          "action": "Monitor job status.",
+          "expected_result": "Job fails with error indicating missing preparation data."
+        }
+      ],
+      "expected_result": "Reconciliation job fails and returns a message that preparation data is missing.",
+      "business_rules": "The system must prevent reconciliation when prerequisite data has not been generated.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
+      ]
+    },
+    {
+      "tc_name": "Large\u2011Volume Receivable to GL Reconciliation Performance",
+      "test_type": "Boundary",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Receivable\u2011GL Reconciliation",
+      "process_name": "Account Reconciliation",
+      "preconditions": "Preparation program completed; dataset contains 10,000 AR transactions.",
+      "test_data": "Transaction count = 10,000; program = 'Receivable to GL Reconciliation'",
+      "steps": [
+        {
+          "action": "Submit the reconciliation program.",
+          "expected_result": "Job starts."
+        },
+        {
+          "action": "Measure time to completion.",
+          "expected_result": "Job completes within acceptable SLA (e.g., < 5 minutes)."
+        }
+      ],
+      "expected_result": "Reconciliation completes within performance threshold without errors.",
+      "business_rules": "Reconciliation process must handle high\u2011volume data within defined performance limits.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
+      ]
+    },
+    {
+      "tc_name": "Reconciliation Failure Due to Missing GL Account Mapping",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Receivable\u2011GL Reconciliation",
+      "process_name": "Account Reconciliation",
+      "preconditions": "Preparation completed; at least one AR transaction references a GL account that does not exist.",
+      "test_data": "Invalid GL account = 999999",
+      "steps": [
+        {
+          "action": "Run the reconciliation program.",
+          "expected_result": "Program starts."
+        },
+        {
+          "action": "Observe job log.",
+          "expected_result": "Error recorded: 'GL account 999999 not found' and job aborts."
+        }
+      ],
+      "expected_result": "Reconciliation stops and reports missing GL account error.",
+      "business_rules": "All AR transactions must map to valid GL accounts before reconciliation can succeed.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
+        "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
+      ]
+    },
+    {
+      "tc_name": "InvOracle Integration Cloud Installments Appear in Reconciliation Report",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Integration Reconciliation",
+      "process_name": "Account Reconciliation",
+      "preconditions": "InvOracle Integration Cloud record created with header 1005 and multiple installments; data preparation program run.",
+      "test_data": "Integration header ID = 1005; installment count = 3",
+      "steps": [
+        {
+          "action": "Run Receivable to GL Reconciliation.",
+          "expected_result": "Job completes."
+        },
+        {
+          "action": "Open Reconciliation Dashboard and locate the integration header 1005.",
+          "expected_result": "Header appears with three installment lines."
+        },
+        {
+          "action": "Drill into each installment.",
+          "expected_result": "Amounts match those defined in the integration record."
+        }
+      ],
+      "expected_result": "All installments from the integration cloud are displayed correctly in the reconciliation output.",
+      "business_rules": "Integration records with multiple installments must be fully represented in reconciliation results.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
+      ]
+    },
+    {
+      "tc_name": "Bank Account Assigned to Both Payables and Receivables Reconciles Correctly",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Bank Account Setup",
+      "process_name": "Account Reconciliation",
+      "preconditions": "Bank account created with series 1070; balancing segment values set to business unit 102 for both Payables and Receivables.",
+      "test_data": "Bank account = 'BANK001'; series = 1070; BSV = 102",
+      "steps": [
+        {
+          "action": "Create a payment in Accounts Payable using BANK001.",
+          "expected_result": "Payment recorded."
+        },
+        {
+          "action": "Create a receipt in Accounts Receivable using BANK001.",
+          "expected_result": "Receipt recorded."
+        },
+        {
+          "action": "Run bank reconciliation process.",
+          "expected_result": "Both payment and receipt are matched and status set to Reconciled."
+        }
+      ],
+      "expected_result": "Bank reconciliation succeeds with both AP payment and AR receipt linked to the same bank account.",
+      "business_rules": "Using the same bank account for payables and receivables enables automatic matching during reconciliation.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
+        "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
+      ]
+    },
+    {
+      "tc_name": "Different Bank Accounts for Payables and Receivables Cause Mismatch",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Bank Account Setup",
+      "process_name": "Account Reconciliation",
+      "preconditions": "Bank account A for Payables (series 1070), Bank account B for Receivables (series 1080).",
+      "test_data": "Bank account Payables = 'BANK_AP'; Bank account Receivables = 'BANK_AR'",
+      "steps": [
+        {
+          "action": "Create AP payment using BANK_AP.",
+          "expected_result": "Payment recorded."
+        },
+        {
+          "action": "Create AR receipt using BANK_AR.",
+          "expected_result": "Receipt recorded."
+        },
+        {
+          "action": "Run bank reconciliation.",
+          "expected_result": "System cannot auto\u2011match; shows unmatched items."
+        }
+      ],
+      "expected_result": "Reconciliation reports unmatched payment and receipt, requiring manual intervention.",
+      "business_rules": "When different bank accounts are used, automatic reconciliation is not possible.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Accrual Clearing After Receipt and Subsequent Reversal",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Accrual Clearing",
+      "process_name": "Account Reconciliation",
+      "preconditions": "Purchase order receipt posted for 100 units @ $5; accrual entry created; no further receipts exist.",
+      "test_data": "Receipt quantity = 100; unit price = $5; accrual account = 'Accrued Liability'",
+      "steps": [
+        {
+          "action": "Run the accrual clearing process.",
+          "expected_result": "Accrual entry cleared."
+        },
+        {
+          "action": "Post an additional receipt for the same PO.",
+          "expected_result": "New receipt posted."
+        },
+        {
+          "action": "Manually reverse the previous accrual clearing.",
+          "expected_result": "Accrual entry reinstated."
+        },
+        {
+          "action": "Run reconciliation report.",
+          "expected_result": "AR and GL balances match."
+        }
+      ],
+      "expected_result": "Balances reconcile after manual reversal of accrual clearing.",
+      "business_rules": "When a receipt is posted after accrual clearing, the accrual must be reversed to maintain reconciliation.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
+        "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
+      ]
+    },
+    {
+      "tc_name": "Attempt Accrual Clearing Without Reversal After New Receipt",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Accrual Clearing",
+      "process_name": "Account Reconciliation",
+      "preconditions": "Accrual cleared; new receipt posted.",
+      "test_data": "Accrual account = 'Accrued Liability'",
+      "steps": [
+        {
+          "action": "Run accrual clearing again without reversing previous clearing.",
+          "expected_result": "System displays validation error: 'Accrual already cleared; reversal required'."
+        }
+      ],
+      "expected_result": "Process is blocked and error message is shown.",
+      "business_rules": "System must prevent double clearing of an accrual without reversal.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
+        "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
+      ]
+    },
+    {
+      "tc_name": "Data Access Change Sync Followed by JV Posting",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Data Access Synchronization",
+      "process_name": "Account Reconciliation",
+      "preconditions": "User's data access set updated to include new primary ledger; program 'Retrieval Latest Changes' available.",
+      "test_data": "Program name = 'Retrieval Latest Changes'; JV amount = $1,200",
+      "steps": [
+        {
+          "action": "Log in as Finance Consultant.",
+          "expected_result": "User session started."
+        },
+        {
+          "action": "Navigate to Tools > Schedule Processes and submit 'Retrieval Latest Changes' job.",
+          "expected_result": "Job runs and completes."
+        },
+        {
+          "action": "Log in as General Ledger user.",
+          "expected_result": "User session started."
+        },
+        {
+          "action": "Open first accounting period and record a journal voucher of $1,200.",
+          "expected_result": "JV posted successfully."
+        },
+        {
+          "action": "Run GL reports to verify the JV appears.",
+          "expected_result": "JV visible in trial balance."
+        }
+      ],
+      "expected_result": "JV is posted and visible, confirming that data access changes were synchronized.",
+      "business_rules": "After data access changes, the 'Retrieval Latest Changes' program must be run before posting transactions.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
+      ]
+    },
+    {
+      "tc_name": "Run Retrieval Latest Changes with Invalid Program Name",
+      "test_type": "Exception",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Data Access Synchronization",
+      "process_name": "Account Reconciliation",
+      "preconditions": "User attempts to schedule a non\u2011existent program.",
+      "test_data": "Program name = 'RetrievalLatestChangesXYZ'",
+      "steps": [
+        {
+          "action": "Navigate to Tools > Schedule Processes and enter program name 'RetrievalLatestChangesXYZ'.",
+          "expected_result": "System validates program name."
+        },
+        {
+          "action": "Submit request.",
+          "expected_result": "Error message: 'Program not found' and job not created."
+        }
+      ],
+      "expected_result": "Job submission fails with clear error indicating invalid program name.",
+      "business_rules": "The system must validate program names before scheduling.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
+      ]
+    },
+    {
+      "tc_name": "Intercompany Segment Values Influence Account Reconciliation",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "Intercompany Reconciliation",
+      "process_name": "Account Reconciliation",
+      "preconditions": "Two legal entities created under Company segment: 'STAccounts Receivable Corporation' and 'STAccounts Receivable Operations'; default intercompany segment value set; intercompany transactions posted.",
+      "test_data": "Intercompany segment value = 'IC01'; transaction amount = $3,000",
+      "steps": [
+        {
+          "action": "Post intercompany journal from Corporation to Operations.",
+          "expected_result": "Journal posted with intercompany segment IC01."
+        },
+        {
+          "action": "Run account reconciliation process for both entities.",
+          "expected_result": "Reconciliation dashboard shows matching amounts for the intercompany segment."
+        },
+        {
+          "action": "Verify that no differences are reported for the intercompany transaction.",
+          "expected_result": "Difference column shows zero for the transaction."
+        }
+      ],
+      "expected_result": "Intercompany transaction reconciles correctly across both entities.",
+      "business_rules": "Intercompany segment values must be consistent for reconciliation to succeed.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
+        "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T02:33:40.588243+00:00"
+}

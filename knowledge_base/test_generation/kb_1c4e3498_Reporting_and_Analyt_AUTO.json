@@ -1,0 +1,637 @@
+{
+  "kb_id": "1c4e3498-d547-4471-8ddb-b37d44fbf647",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:38:16.224863+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:38:16.224870+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Reporting and Analytics",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Reporting and Analytics \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "access",
+    "account",
+    "analysis",
+    "analytic",
+    "analytics",
+    "attempt",
+    "auto",
+    "center",
+    "details",
+    "drill\u2011down",
+    "favorite",
+    "financial",
+    "from",
+    "infolet",
+    "module_seed",
+    "page",
+    "real\u2011time",
+    "refresh",
+    "remove",
+    "report",
+    "reporting",
+    "reporting and analytics",
+    "schedule",
+    "search",
+    "transaction",
+    "validate",
+    "view"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 17,
+    "requirements_count": 17,
+    "elapsed_seconds": 0,
+    "positive_count": 8,
+    "negative_count": 4,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Reporting and Analytics \u2014 Coverage Expansion",
+    "module": "Reporting and Analytics",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "REPO-1",
+        "description": "Add Favorite Analytic to Analytics Page"
+      },
+      {
+        "fr_id": "REPO-2",
+        "description": "Remove Favorite Analytic from Analytics Page"
+      },
+      {
+        "fr_id": "REPO-3",
+        "description": "View Analysis via Infolet and Drill to Detail Transactions"
+      },
+      {
+        "fr_id": "REPO-4",
+        "description": "Attempt to Access Analytics Page in Unsupported Product Family"
+      },
+      {
+        "fr_id": "REPO-5",
+        "description": "Search for a Report in Reports and Analytics Work Area"
+      },
+      {
+        "fr_id": "REPO-6",
+        "description": "Run Transaction Details Report and Verify Output Formats"
+      },
+      {
+        "fr_id": "REPO-7",
+        "description": "Schedule Transaction Details Report for Daily Run"
+      },
+      {
+        "fr_id": "REPO-8",
+        "description": "Attempt to Run Transaction Details Report without Required Permissions"
+      },
+      {
+        "fr_id": "REPO-9",
+        "description": "Drill\u2011Down from Financial Reporting Center to Subledger Transactions"
+      },
+      {
+        "fr_id": "REPO-10",
+        "description": "Validate Real\u2011Time Refresh of Account Monitor Dashboard"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Add Favorite Analytic to Analytics Page",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Analytics Page",
+      "process_name": "Reporting and Analytics",
+      "preconditions": "User has access to the Analytics page and at least one predefined analysis in the panel tab.",
+      "test_data": "Analysis name: \"Cash Forecast\" (synthetic)",
+      "steps": [
+        {
+          "action": "Navigate to the Analytics page via the Reports and Analytics work area.",
+          "expected_result": "Analytics page loads showing up to five favorite analyses."
+        },
+        {
+          "action": "Open the panel tab, locate the \"Cash Forecast\" analysis, and mark it as a favorite.",
+          "expected_result": "The analysis is flagged as a favorite (favorite icon appears)."
+        },
+        {
+          "action": "Return to the Analytics page.",
+          "expected_result": "\"Cash Forecast\" now appears among the favorite analyses on the page."
+        }
+      ],
+      "expected_result": "The selected analysis is successfully added to the Analytics page favorites and is visible to the user.",
+      "business_rules": "Only analyses marked as favorite should be displayed on the Analytics page up to the limit of five.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Remove Favorite Analytic from Analytics Page",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Analytics Page",
+      "process_name": "Reporting and Analytics",
+      "preconditions": "User has a favorite analysis already displayed on the Analytics page.",
+      "test_data": "Favorite analysis: \"Accounts Receivable Aging\" (synthetic)",
+      "steps": [
+        {
+          "action": "On the Analytics page, click the favorite icon for \"Accounts Receivable Aging\" to unmark it.",
+          "expected_result": "The favorite icon is removed and the analysis disappears from the Analytics page."
+        },
+        {
+          "action": "Refresh the Analytics page.",
+          "expected_result": "The analysis no longer appears among the favorite slots."
+        }
+      ],
+      "expected_result": "The analysis is successfully removed from the favorite list and no longer displayed on the Analytics page.",
+      "business_rules": "Unfavoriting an analysis must immediately reflect on the Analytics page view.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "View Analysis via Infolet and Drill to Detail Transactions",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Infolet Drill\u2011through",
+      "process_name": "Reporting and Analytics",
+      "preconditions": "User has an infolet on the home page that shows a summarized cash balance.",
+      "test_data": "Infolet summary total: $1,200,000 (synthetic)",
+      "steps": [
+        {
+          "action": "Click the infolet displaying the cash balance total.",
+          "expected_result": "A detailed analysis opens showing the underlying cash transactions."
+        },
+        {
+          "action": "Select a transaction row and click the drill\u2011down link.",
+          "expected_result": "The system navigates to the source ledger entry for the selected transaction."
+        }
+      ],
+      "expected_result": "User can drill from the infolet summary to the underlying transaction details successfully.",
+      "business_rules": "Infolet drill\u2011through must present the exact source ledger records that compose the summarized value.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Access Analytics Page in Unsupported Product Family",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Analytics Page Availability",
+      "process_name": "Reporting and Analytics",
+      "preconditions": "User is logged into a product family where the Analytics page is not supported (e.g., Procurement).",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Navigate to the Analytics page URL directly.",
+          "expected_result": "System displays an access\u2011denied or not\u2011available message."
+        }
+      ],
+      "expected_result": "User receives a clear message that the Analytics page is unavailable for the current product family.",
+      "business_rules": "Analytics page must be restricted to product families listed as supported in the documentation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Search for a Report in Reports and Analytics Work Area",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Reports Catalog Search",
+      "process_name": "Reporting and Analytics",
+      "preconditions": "User has permission to view the Reports and Analytics work area.",
+      "test_data": "Search keyword: \"Transaction Details\" (synthetic)",
+      "steps": [
+        {
+          "action": "Open the Reports and Analytics work area via Navigator > Tools > Reports and Analytics.",
+          "expected_result": "Catalog view opens at the top folder level."
+        },
+        {
+          "action": "Enter \"Transaction Details\" in the search box and click the Search icon.",
+          "expected_result": "Search results list the \"Transaction Details Report\" object."
+        },
+        {
+          "action": "Click the object to view its type.",
+          "expected_result": "The object is identified as a report (Oracle Business Intelligence Publisher)."
+        }
+      ],
+      "expected_result": "The report is located through search and its type is correctly identified.",
+      "business_rules": "Search functionality must return objects whose names contain the entered keyword.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Run Transaction Details Report and Verify Output Formats",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Report Execution",
+      "process_name": "Reporting and Analytics",
+      "preconditions": "User has access to the \"Transaction Details Report\" and appropriate BI Publisher permissions.",
+      "test_data": "Output format: PDF, Excel, HTML (synthetic)",
+      "steps": [
+        {
+          "action": "Open the Transaction Details Report from the Shared Reports folder.",
+          "expected_result": "Report definition screen loads."
+        },
+        {
+          "action": "Select PDF as the output format and click Run.",
+          "expected_result": "A PDF file is generated and downloaded."
+        },
+        {
+          "action": "Repeat for Excel and HTML formats.",
+          "expected_result": "Corresponding Excel and HTML files are generated without errors."
+        }
+      ],
+      "expected_result": "Report runs successfully in all supported output formats.",
+      "business_rules": "The Transaction Details Report must be renderable in PDF, Excel, and HTML via BI Publisher.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Schedule Transaction Details Report for Daily Run",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Report Scheduling",
+      "process_name": "Reporting and Analytics",
+      "preconditions": "User has scheduling rights for BI Publisher reports.",
+      "test_data": "Schedule: Daily at 02:00 AM (synthetic)",
+      "steps": [
+        {
+          "action": "Open the Transaction Details Report and click the Schedule button.",
+          "expected_result": "Scheduling dialog appears."
+        },
+        {
+          "action": "Configure the schedule to run daily at 02:00 AM and save.",
+          "expected_result": "Schedule is saved and appears in the list of scheduled jobs."
+        },
+        {
+          "action": "Verify the next run time in the schedule overview.",
+          "expected_result": "Next run time shows the upcoming 02:00 AM occurrence."
+        }
+      ],
+      "expected_result": "Report is successfully scheduled to run daily at the specified time.",
+      "business_rules": "Scheduled reports must honor the defined recurrence and time settings.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Run Transaction Details Report without Required Permissions",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Report Security",
+      "process_name": "Reporting and Analytics",
+      "preconditions": "User lacks the BI Publisher role required to execute the report.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Navigate to the Transaction Details Report and click Run.",
+          "expected_result": "System displays an authorization error message."
+        }
+      ],
+      "expected_result": "User is prevented from running the report and receives a clear permission error.",
+      "business_rules": "Only users with the appropriate BI Publisher execution role may run reports.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
+        "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Manage Security and Permissions"
+      ]
+    },
+    {
+      "tc_name": "Drill\u2011Down from Financial Reporting Center to Subledger Transactions",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Account Inspector Drill\u2011down",
+      "process_name": "Reporting and Analytics",
+      "preconditions": "User accesses the Financial Reporting Center and opens a balance report.",
+      "test_data": "Balance line: Account 4000 \u2013 $500,000 (synthetic)",
+      "steps": [
+        {
+          "action": "In the balance report, click the drill\u2011down icon for Account 4000.",
+          "expected_result": "Account Inspector opens showing subledger journal entries contributing to the balance."
+        },
+        {
+          "action": "Select a journal entry and view its details.",
+          "expected_result": "Detailed journal entry screen displays with line\u2011level information."
+        }
+      ],
+      "expected_result": "User can navigate from the summary balance to the underlying subledger transactions via the Account Inspector.",
+      "business_rules": "Drill\u2011down must reflect the exact set of transactions that compose the reported balance.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates"
+      ]
+    },
+    {
+      "tc_name": "Validate Real\u2011Time Refresh of Account Monitor Dashboard",
+      "test_type": "Boundary",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Account Monitor",
+      "process_name": "Reporting and Analytics",
+      "preconditions": "Account Monitor dashboard is open and displaying current balances.",
+      "test_data": "Simulated posting of a new journal entry of $10,000 to Account 5000 (synthetic)",
+      "steps": [
+        {
+          "action": "Post the new journal entry through the General Ledger entry screen.",
+          "expected_result": "Journal entry is posted successfully."
+        },
+        {
+          "action": "Observe the Account Monitor dashboard for automatic refresh.",
+          "expected_result": "Within a few seconds, the balance for Account 5000 updates to reflect the new entry."
+        }
+      ],
+      "expected_result": "Dashboard reflects the posted transaction in near real\u2011time without manual refresh.",
+      "business_rules": "Account Monitor must display up\u2011to\u2011date balances as soon as transactions are posted.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Export Financial Report to Excel Query\u2011Ready Mode via Smart View",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Smart View Export",
+      "process_name": "Reporting and Analytics",
+      "preconditions": "User has Oracle Hyperion Smart View installed and configured for the Financial Reporting Center.",
+      "test_data": "Report: \"Balance Sheet\" (synthetic)",
+      "steps": [
+        {
+          "action": "Open the Balance Sheet report in the Financial Reporting Center.",
+          "expected_result": "Report renders on screen."
+        },
+        {
+          "action": "Select the Export option and choose \"Excel \u2013 Query Ready\".",
+          "expected_result": "An Excel file is downloaded with Smart View metadata enabling refresh from the spreadsheet."
+        },
+        {
+          "action": "Open the Excel file and verify the presence of Smart View connection fields.",
+          "expected_result": "Smart View connection pane is available, allowing data refresh."
+        }
+      ],
+      "expected_result": "Report is exported in Excel Query\u2011Ready format with functional Smart View integration.",
+      "business_rules": "Exported Excel files must contain Smart View metadata to support refreshes.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates"
+      ]
+    },
+    {
+      "tc_name": "Attempt Smart View Export without Proper Configuration",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Smart View Export",
+      "process_name": "Reporting and Analytics",
+      "preconditions": "User has Smart View installed but the connection to the Financial Reporting Center is not configured.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Open any financial report and select Export \u2192 Excel \u2013 Query Ready.",
+          "expected_result": "System displays an error indicating Smart View is not configured."
+        }
+      ],
+      "expected_result": "Export fails with a clear configuration error message.",
+      "business_rules": "Smart View export requires a valid connection configuration; missing configuration must be reported to the user.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Create a New Analysis Using Oracle Business Intelligence Enterprise Edition",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "BI EE Analysis Creation",
+      "process_name": "Reporting and Analytics",
+      "preconditions": "User has access to Oracle BI Enterprise Edition and the Reports and Analytics panel tab.",
+      "test_data": "Analysis name: \"Revenue by Region\" (synthetic)",
+      "steps": [
+        {
+          "action": "In Oracle BI EE, create a new analysis selecting the \"Revenue\" subject area.",
+          "expected_result": "Analysis editor opens."
+        },
+        {
+          "action": "Add dimensions \"Region\" and \"Period\" and a measure \"Revenue Amount\".",
+          "expected_result": "Analysis preview shows revenue broken down by region and period."
+        },
+        {
+          "action": "Save the analysis with the name \"Revenue by Region\" and publish it to the Reports and Analytics work area.",
+          "expected_result": "Analysis appears in the Shared Reports and Analytics folder."
+        }
+      ],
+      "expected_result": "New analysis is successfully created in BI EE and becomes available in the Fusion Reports and Analytics catalog.",
+      "business_rules": "Analyses created in BI EE must be published to the Fusion catalog to be accessible from Fusion work areas.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Verify Favorite Analyses Persist Across Sessions",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Analytics Page Persistence",
+      "process_name": "Reporting and Analytics",
+      "preconditions": "User has marked two analyses as favorites on the Analytics page.",
+      "test_data": "Favorite analyses: \"Cash Forecast\", \"Revenue by Region\" (synthetic)",
+      "steps": [
+        {
+          "action": "Log out of the Fusion application.",
+          "expected_result": "User is logged out."
+        },
+        {
+          "action": "Log back in with the same user credentials.",
+          "expected_result": "User returns to the home page."
+        },
+        {
+          "action": "Navigate to the Analytics page.",
+          "expected_result": "Both \"Cash Forecast\" and \"Revenue by Region\" appear as favorites."
+        }
+      ],
+      "expected_result": "Favorite selections are retained after logout/login, confirming persistence.",
+      "business_rules": "User favorite settings must be stored persistently and reloaded on each session.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Validate Access Control for Shared Reports Folder",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Folder Permissions",
+      "process_name": "Reporting and Analytics",
+      "preconditions": "User A has read\u2011only access to the \"Financials \u2013 Receivables \u2013 Billing\" shared folder; User B has no access.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "User A navigates to the shared folder and attempts to edit the \"Transaction Details Report\".",
+          "expected_result": "Edit option is disabled; User can view but not modify."
+        },
+        {
+          "action": "User B attempts to open the same shared folder.",
+          "expected_result": "System displays an access\u2011denied message."
+        }
+      ],
+      "expected_result": "Permissions are enforced: User A can view only, User B cannot access the folder.",
+      "business_rules": "Folder level security must restrict edit capabilities based on assigned roles.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Run Multidimensional Analysis with Drill\u2011Down Across Chart of Accounts and Currency",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Multidimensional Analysis",
+      "process_name": "Reporting and Analytics",
+      "preconditions": "User has access to an analysis that includes dimensions: Chart of Accounts, Period, Currency.",
+      "test_data": "Filters: Account = 6000, Currency = EUR, Period = Q1 2024 (synthetic)",
+      "steps": [
+        {
+          "action": "Open the multidimensional analysis and apply the filters.",
+          "expected_result": "Analysis grid displays balances for Account 6000 in EUR for Q1 2024."
+        },
+        {
+          "action": "Click a cell representing a balance and select Drill\u2011Down.",
+          "expected_result": "Detailed transaction list appears showing source ledger entries for the selected cell."
+        }
+      ],
+      "expected_result": "Analysis correctly aggregates data across dimensions and drill\u2011down reveals the underlying transactions.",
+      "business_rules": "Multidimensional analyses must support drill\u2011through to source ledger balances based on selected dimension values.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Handle Empty Result Set Gracefully in an Analysis",
+      "test_type": "Exception",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Analysis Exception Handling",
+      "process_name": "Reporting and Analytics",
+      "preconditions": "User runs an analysis with filter criteria that match no data.",
+      "test_data": "Filter: Account = 9999 (non\u2011existent), Period = FY2025 (synthetic)",
+      "steps": [
+        {
+          "action": "Execute the analysis with the above filters.",
+          "expected_result": "System displays a message indicating no data found, without error."
+        }
+      ],
+      "expected_result": "User receives a friendly 'no data' notification; the application remains stable.",
+      "business_rules": "Analyses must handle empty result sets without throwing exceptions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T05:08:34.072114+00:00"
+}

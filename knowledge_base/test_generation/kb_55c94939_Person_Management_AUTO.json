@@ -1,0 +1,638 @@
+{
+  "kb_id": "55c94939-54cb-476a-b68d-9e334e418844",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:41:06.567002+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:41:06.567007+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Person Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Person Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "after",
+    "appear",
+    "approval",
+    "assignment",
+    "attempts",
+    "auto",
+    "basic",
+    "create",
+    "dates",
+    "department",
+    "edit",
+    "employee",
+    "information",
+    "manager",
+    "missing",
+    "module_seed",
+    "name",
+    "overlapping",
+    "person",
+    "person management",
+    "reason",
+    "record",
+    "required",
+    "search",
+    "tabs",
+    "transfer",
+    "unauthorized",
+    "user",
+    "valid",
+    "verify",
+    "with",
+    "workflow"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 9,
+    "negative_count": 4,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Person Management \u2014 Coverage Expansion",
+    "module": "Person Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "PERS-1",
+        "description": "Search Employee by Name"
+      },
+      {
+        "fr_id": "PERS-2",
+        "description": "Edit Employee Basic Information"
+      },
+      {
+        "fr_id": "PERS-3",
+        "description": "Add New Assignment with Valid Start Date"
+      },
+      {
+        "fr_id": "PERS-4",
+        "description": "Add Assignment Missing Required Reason"
+      },
+      {
+        "fr_id": "PERS-5",
+        "description": "Add Assignment with Overlapping Dates"
+      },
+      {
+        "fr_id": "PERS-6",
+        "description": "Verify Assignment Tabs Appear After Adding Assignment"
+      },
+      {
+        "fr_id": "PERS-7",
+        "description": "Unauthorized User Attempts to Add Assignment"
+      },
+      {
+        "fr_id": "PERS-8",
+        "description": "Manager Approval Workflow for New Hire"
+      },
+      {
+        "fr_id": "PERS-9",
+        "description": "Create Person Record as HR Specialist"
+      },
+      {
+        "fr_id": "PERS-10",
+        "description": "Transfer Employee to New Department"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Search Employee by Name",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Employee Search",
+      "process_name": "Person Management",
+      "preconditions": "At least one employee record with name containing 'John' exists.",
+      "test_data": "Search term: John",
+      "steps": [
+        {
+          "action": "Navigate to Person Management screen.",
+          "expected_result": "Person Management landing page is displayed."
+        },
+        {
+          "action": "Enter 'John' in the employee search field and click Search.",
+          "expected_result": "Search results list appears showing all employees with 'John' in their name."
+        },
+        {
+          "action": "Select the employee 'John Cruz' from the results.",
+          "expected_result": "Employee detail view for John Cruz is opened."
+        }
+      ],
+      "expected_result": "The system returns the correct employee record(s) matching the search term.",
+      "business_rules": "Search must be case\u2011insensitive and return partial matches.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Search Jobs",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
+      ]
+    },
+    {
+      "tc_name": "Edit Employee Basic Information",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Person Record Maintenance",
+      "process_name": "Person Management",
+      "preconditions": "User has HR Specialist security role. Employee record for 'John Cruz' is accessible.",
+      "test_data": "Update Phone = '555\u20111234', Email = 'john.cruz@example.com'",
+      "steps": [
+        {
+          "action": "From the employee detail view, click the Edit button.",
+          "expected_result": "Edit screen opens with editable fields."
+        },
+        {
+          "action": "Modify Phone and Email fields with test data.",
+          "expected_result": "Fields accept the new values."
+        },
+        {
+          "action": "Click Save.",
+          "expected_result": "Changes are persisted and a confirmation message appears."
+        },
+        {
+          "action": "Re\u2011open the employee record.",
+          "expected_result": "Phone and Email display the updated values."
+        }
+      ],
+      "expected_result": "Employee basic information is successfully updated.",
+      "business_rules": "Only users with appropriate security access may edit person records.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Trading Community Information > Manage Person Information",
+        "Record to Report > Financial Control > Capture Transactions > Record and Edit Standard Journal Entries"
+      ]
+    },
+    {
+      "tc_name": "Add New Assignment with Valid Start Date",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Assignment Management",
+      "process_name": "Person Management",
+      "preconditions": "User is HR Admin. Employee 'John Cruz' is active.",
+      "test_data": "Start Date = 2025\u201103\u201125, Reason = 'New Project Assignment'",
+      "steps": [
+        {
+          "action": "Search and open employee 'John Cruz'.",
+          "expected_result": "Employee detail page displayed."
+        },
+        {
+          "action": "Click the Edit button, then choose 'Add Assignment' from the Actions menu.",
+          "expected_result": "Add Assignment screen appears with multiple tabs (Employment Info, Compensation Info, Roles Info, etc.)."
+        },
+        {
+          "action": "Enter Start Date = 2025\u201103\u201125 and select Reason = 'New Project Assignment'.",
+          "expected_result": "Fields accept the values without validation errors."
+        },
+        {
+          "action": "Click Continue through the tabs and finally click Save.",
+          "expected_result": "Assignment is created and a success message is shown."
+        },
+        {
+          "action": "Verify the new assignment appears in the Employment Info tab.",
+          "expected_result": "Assignment with start date 2025\u201103\u201125 is listed."
+        }
+      ],
+      "expected_result": "A new assignment is added to the employee with the specified start date and reason.",
+      "business_rules": "Start Date must be on or after the employee's hire date and cannot overlap existing assignments.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Add Assignment Missing Required Reason",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Assignment Management",
+      "process_name": "Person Management",
+      "preconditions": "HR Admin is logged in. Employee record is open.",
+      "test_data": "Start Date = 2025\u201104\u201101, Reason = (blank)",
+      "steps": [
+        {
+          "action": "Navigate to Add Assignment screen.",
+          "expected_result": "Add Assignment form is displayed."
+        },
+        {
+          "action": "Enter a valid Start Date but leave Reason empty.",
+          "expected_result": "Reason field remains blank."
+        },
+        {
+          "action": "Click Save.",
+          "expected_result": "System displays a validation error indicating Reason is required."
+        }
+      ],
+      "expected_result": "Assignment is not saved and the user is prompted to provide a reason.",
+      "business_rules": "Reason is a mandatory field for assignment creation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance"
+      ]
+    },
+    {
+      "tc_name": "Add Assignment with Overlapping Dates",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Assignment Management",
+      "process_name": "Person Management",
+      "preconditions": "Employee has an existing assignment from 2025\u201103\u201101 to 2025\u201106\u201130.",
+      "test_data": "Start Date = 2025\u201104\u201115, Reason = 'Overlap Test'",
+      "steps": [
+        {
+          "action": "Open Add Assignment screen for the employee.",
+          "expected_result": "Form is displayed."
+        },
+        {
+          "action": "Enter Start Date = 2025\u201104\u201115 and Reason = 'Overlap Test'.",
+          "expected_result": "Values are entered."
+        },
+        {
+          "action": "Click Save.",
+          "expected_result": "System shows an error that the new assignment overlaps an existing assignment period."
+        }
+      ],
+      "expected_result": "The system prevents creation of overlapping assignments.",
+      "business_rules": "Assignments for the same employee must not have overlapping effective date ranges.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Verify Assignment Tabs Appear After Adding Assignment",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "UI Layout",
+      "process_name": "Person Management",
+      "preconditions": "Assignment has just been added successfully.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "After saving the assignment, remain on the assignment screen.",
+          "expected_result": "Multiple tabs such as Employment Info, Compensation Info, Roles Info are visible."
+        },
+        {
+          "action": "Click each tab to ensure content loads without errors.",
+          "expected_result": "Each tab displays relevant assignment details."
+        }
+      ],
+      "expected_result": "All expected tabs are present and functional.",
+      "business_rules": "The UI must present assignment details across standardized tabs.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Temporary Assignment"
+      ]
+    },
+    {
+      "tc_name": "Unauthorized User Attempts to Add Assignment",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Security / RBAC",
+      "process_name": "Person Management",
+      "preconditions": "User with only 'Employee' role (no HR privileges) is logged in.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Search for an employee and attempt to access the Edit button.",
+          "expected_result": "Edit button is either hidden or disabled."
+        },
+        {
+          "action": "If Edit is accessible, attempt to select 'Add Assignment' from Actions.",
+          "expected_result": "System displays an access\u2011denied message."
+        }
+      ],
+      "expected_result": "User without proper role cannot add assignments.",
+      "business_rules": "Only users with HR Admin or equivalent role may add assignments.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network"
+      ]
+    },
+    {
+      "tc_name": "Manager Approval Workflow for New Hire",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Hiring Approval",
+      "process_name": "Person Management",
+      "preconditions": "HR Specialist creates a new employee record and submits for approval.",
+      "test_data": "New Hire: Jane Doe, Position = 'Analyst', Manager = 'John Smith'",
+      "steps": [
+        {
+          "action": "HR Specialist creates person record for Jane Doe and selects 'Submit for Approval'.",
+          "expected_result": "Record is routed to John Smith for approval."
+        },
+        {
+          "action": "Login as Manager John Smith and navigate to pending approvals.",
+          "expected_result": "Jane Doe's hire request appears in the approval list."
+        },
+        {
+          "action": "Approve the hire request.",
+          "expected_result": "System updates Jane Doe's status to 'Active' and notifies HR."
+        }
+      ],
+      "expected_result": "New hire is successfully approved and becomes active.",
+      "business_rules": "All new hires must be approved by the designated manager before activation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Onboard Resources > Complete New Hire Onboarding",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
+      ]
+    },
+    {
+      "tc_name": "Create Person Record as HR Specialist",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Person Record Creation",
+      "process_name": "Person Management",
+      "preconditions": "HR Specialist role with permission to create person records.",
+      "test_data": "First Name = 'Alice', Last Name = 'Brown', Employee Type = 'Employee', Business Unit = 'Finance'",
+      "steps": [
+        {
+          "action": "Navigate to Person Management and click 'Create Person'.",
+          "expected_result": "Person creation form is displayed."
+        },
+        {
+          "action": "Enter required fields as per test data.",
+          "expected_result": "Form accepts the data."
+        },
+        {
+          "action": "Click Save.",
+          "expected_result": "New person record is created and appears in search results."
+        }
+      ],
+      "expected_result": "A new person record is successfully created.",
+      "business_rules": "Business Unit is mandatory for employee type 'Employee'.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Record Asset Acquisition",
+        "Acquire to Retire > Asset Lifecycle Management > Retire Assets > Record Asset Retirement"
+      ]
+    },
+    {
+      "tc_name": "Transfer Employee to New Department",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Assignment Management",
+      "process_name": "Person Management",
+      "preconditions": "Employee 'Alice Brown' is active with a current department assignment.",
+      "test_data": "New Department = 'Marketing', Effective Date = 2025\u201107\u201101",
+      "steps": [
+        {
+          "action": "Open employee record and click Edit.",
+          "expected_result": "Edit screen opens."
+        },
+        {
+          "action": "Select 'Add Assignment' and choose Reason = 'Transfer'.",
+          "expected_result": "Assignment form appears."
+        },
+        {
+          "action": "Enter Effective Date = 2025\u201107\u201101 and set Department = 'Marketing'.",
+          "expected_result": "Values are accepted."
+        },
+        {
+          "action": "Save the assignment.",
+          "expected_result": "Transfer assignment is created and displayed in Employment Info."
+        }
+      ],
+      "expected_result": "Employee is transferred to the new department effective on the specified date.",
+      "business_rules": "Transfer assignments must have a future effective date and cannot overlap existing assignments.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
+      ]
+    },
+    {
+      "tc_name": "Terminate Employee Assignment",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Assignment Termination",
+      "process_name": "Person Management",
+      "preconditions": "Employee has an active assignment.",
+      "test_data": "Termination Date = 2025\u201112\u201131, Reason = 'Resignation'",
+      "steps": [
+        {
+          "action": "Open employee record, click Edit, and choose 'Terminate Assignment'.",
+          "expected_result": "Termination screen is displayed."
+        },
+        {
+          "action": "Enter Termination Date and Reason.",
+          "expected_result": "Fields accept the values."
+        },
+        {
+          "action": "Click Save.",
+          "expected_result": "Assignment status changes to 'Terminated' and a confirmation appears."
+        },
+        {
+          "action": "Verify the assignment shows termination date and reason.",
+          "expected_result": "Termination details are visible in the Employment Info tab."
+        }
+      ],
+      "expected_result": "The assignment is terminated with correct termination details recorded.",
+      "business_rules": "Termination date cannot be earlier than the assignment start date.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Separations > Terminate Employee Work Relationship",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
+      ]
+    },
+    {
+      "tc_name": "Create Performance Document for Suspended Worker",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Performance Management Integration",
+      "process_name": "Person Management",
+      "preconditions": "Employee 'Bob Gray' has a suspended assignment.",
+      "test_data": "Document Type = 'Standard Annual Evaluation', Period = '2025'",
+      "steps": [
+        {
+          "action": "Login as HR Specialist with permission to create performance documents.",
+          "expected_result": "HR Specialist dashboard is displayed."
+        },
+        {
+          "action": "Navigate to Performance Management and select employee Bob Gray.",
+          "expected_result": "Bob Gray's profile opens."
+        },
+        {
+          "action": "Create a new performance document using the test data.",
+          "expected_result": "Document creation screen appears and accepts the data."
+        },
+        {
+          "action": "Save the document.",
+          "expected_result": "Performance document is saved and linked to Bob Gray's profile."
+        }
+      ],
+      "expected_result": "Performance document is successfully created for a suspended worker.",
+      "business_rules": "HR specialists can create performance documents for suspended or terminated workers.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Evaluate Worker Performance",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Performance Document Updates Person Profile Competency",
+      "test_type": "Integration",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "Profile Update",
+      "process_name": "Person Management",
+      "preconditions": "Performance document for employee 'Carol White' is completed with competency ratings.",
+      "test_data": "Competency = 'Leadership', Rating = 'Proficient'",
+      "steps": [
+        {
+          "action": "Complete the performance document and submit.",
+          "expected_result": "Document status changes to Completed."
+        },
+        {
+          "action": "Navigate to Carol White's Person Profile.",
+          "expected_result": "Profile page loads."
+        },
+        {
+          "action": "View Competency section.",
+          "expected_result": "Leadership competency shows rating 'Proficient' as per the performance document."
+        }
+      ],
+      "expected_result": "Person profile reflects competency proficiency levels from the completed performance document.",
+      "business_rules": "When a performance document is completed, related competency levels are updated on the worker's profile.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap"
+      ]
+    },
+    {
+      "tc_name": "Reconcile Assignment Count After Bulk Add",
+      "test_type": "Reconciliation",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Data Reconciliation",
+      "process_name": "Person Management",
+      "preconditions": "Bulk upload of 10 new assignments for employee 'David Lee' has been processed.",
+      "test_data": "Expected Assignment Count = 11 (1 existing + 10 new)",
+      "steps": [
+        {
+          "action": "Run the Assignment Summary report for employee David Lee.",
+          "expected_result": "Report lists all assignments."
+        },
+        {
+          "action": "Count the assignments displayed.",
+          "expected_result": "Count matches expected value of 11."
+        }
+      ],
+      "expected_result": "The system accurately reflects all assignments after bulk processing.",
+      "business_rules": "Bulk assignment uploads must correctly increment the employee's assignment count.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Validate Business Unit Requirement for Employee Type",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Person Record Validation",
+      "process_name": "Person Management",
+      "preconditions": "User is creating a new person record with Employee Type = 'Employee'.",
+      "test_data": "Business Unit = (blank)",
+      "steps": [
+        {
+          "action": "Open Create Person form and select Employee Type = 'Employee' without entering Business Unit.",
+          "expected_result": "Form accepts other fields."
+        },
+        {
+          "action": "Click Save.",
+          "expected_result": "System displays validation error stating Business Unit is required for employee type."
+        }
+      ],
+      "expected_result": "Person record creation is blocked until Business Unit is provided.",
+      "business_rules": "Business Unit is mandatory when Employee Type is 'Employee'.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Record Asset Acquisition"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:25.461513+00:00"
+}

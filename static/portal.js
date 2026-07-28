@@ -1413,6 +1413,17 @@ const TG_SC_HIERARCHY = {
       "Inventory Transactions":["Miscellaneous Issue","Miscellaneous Receipt","Subinventory Transfer","Lot Split","Lot Merge","Serial Number Tracking"],
       "Cycle Counting":        ["Create Cycle Count","Generate Count Schedules","Record Count","Approve Count Adjustments","Reconcile"],
       "Item Management":       ["Create Item","Assign Item to Org","Update Item Attributes","Define UOM","Item Status Change"]
+    },
+    "Transportation Management": {
+      "Manage Transportation Network":         ["Manage Transportation Master Data","Set Up Workflow"],
+      "Manage Transportation Sourcing":        ["Prepare for Bid","Create Bid","Execute Bid","Analyze Bid","Award Bid","Generate Rates"],
+      "Manage Transportation Orders":          ["Capture Transportation Orders","Process Transportation Orders","Change Transportation Orders"],
+      "Manage Shipment Planning and Optimization": ["Plan and Optimize Shipments"],
+      "Manage Booking / Tendering":            ["Manage Shipment Booking / Tendering","Manage Shipment Appointments","Export Shipments Information to External Systems"],
+      "Track Shipments and Manage Events":     ["Manage Tracking and Events"],
+      "Manage Fleet":                          ["Manage Fleet Trucks, Capacity and Availability"],
+      "Manage Freight Payment and Audit":      ["Manage Freight Invoices","Manage Freight Payments"],
+      "Analyze Transportation Management":     ["Analyze Transportation Management"]
     }
   },
   "Projects": {
@@ -1448,7 +1459,7 @@ const TG_SC_MODULES = [
   "Collections","Compensation","Contracts","Core HR","Cost Management","Expenses",
   "Fixed Assets","General Ledger","Grants Management","Inventory Management","Manufacturing",
   "Order Management","Payroll","Procurement","Projects","Receivables","Recruitment",
-  "Revenue Management","Sourcing","Supply Chain Planning","Tax"
+  "Revenue Management","Sourcing","Supply Chain Planning","Tax","Transportation Management"
 ];
 
 const TG_SC_ROLES = [

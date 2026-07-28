@@ -1,0 +1,663 @@
+{
+  "kb_id": "2487640e-bf68-49aa-b042-92d3b61cdb90",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:42:31.702813+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:42:31.702821+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Profile Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Profile Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "assign",
+    "assignment",
+    "auto",
+    "competency",
+    "create",
+    "custom",
+    "document",
+    "does",
+    "duplicate",
+    "edit",
+    "employee",
+    "entry",
+    "groups",
+    "link",
+    "module_seed",
+    "multiple",
+    "navigation",
+    "performance",
+    "proficiency",
+    "profile",
+    "profile management",
+    "scheduler",
+    "time",
+    "update",
+    "updates",
+    "with",
+    "workspace"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 16,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 9,
+    "negative_count": 3,
+    "boundary_count": 1,
+    "security_count": 1
+  },
+  "requirements": {
+    "process_name": "Profile Management \u2014 Coverage Expansion",
+    "module": "Profile Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "PROF-1",
+        "description": "Create Scheduler Profile with HCM Group"
+      },
+      {
+        "fr_id": "PROF-2",
+        "description": "Duplicate Scheduler Profile Does Not Copy Resource Requirements"
+      },
+      {
+        "fr_id": "PROF-3",
+        "description": "Create Scheduler Profile with >50 People Group \u2013 Expect Validation Error"
+      },
+      {
+        "fr_id": "PROF-4",
+        "description": "Edit Own Time Entry Profile via Time Management Work Area"
+      },
+      {
+        "fr_id": "PROF-5",
+        "description": "Create Time Entry Profile with Specific Cost Override Options"
+      },
+      {
+        "fr_id": "PROF-6",
+        "description": "Link Multiple HCM Groups to a Single Time Entry Profile"
+      },
+      {
+        "fr_id": "PROF-7",
+        "description": "Add Assignment to Employee via HR Admin UI"
+      },
+      {
+        "fr_id": "PROF-8",
+        "description": "Assign Navigation Set to Profile and Verify Staff Account Access"
+      },
+      {
+        "fr_id": "PROF-9",
+        "description": "Update Profile with Custom Workspace After Profile Creation"
+      },
+      {
+        "fr_id": "PROF-10",
+        "description": "Performance Document Updates Competency Proficiency in Person Profile"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Scheduler Profile with HCM Group",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Scheduler Profiles",
+      "process_name": "Profile Management",
+      "preconditions": "User has Setup and Maintenance access; an HCM group exists.",
+      "test_data": "Profile Name: \"ShiftScheduler_A\"; HCM Group: \"Group_01\"; Resource Requirement: 10 per shift",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance \u2192 Scheduler Profiles task.",
+          "expected_result": "Scheduler Profiles landing page displayed."
+        },
+        {
+          "action": "Click 'Create' and enter profile details.",
+          "expected_result": "Create profile form opened."
+        },
+        {
+          "action": "Select HCM Group \"Group_01\" and enter resource requirement of 10.",
+          "expected_result": "Group and resource values accepted."
+        },
+        {
+          "action": "Save the profile.",
+          "expected_result": "Profile saved and appears in the list."
+        }
+      ],
+      "expected_result": "Scheduler profile \"ShiftScheduler_A\" is created, linked to Group_01, with resource requirement set to 10.",
+      "business_rules": "Scheduler profile must be linked to an HCM group and can define resource requirements.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Duplicate Scheduler Profile Does Not Copy Resource Requirements",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Scheduler Profiles",
+      "process_name": "Profile Management",
+      "preconditions": "Existing scheduler profile \"ShiftScheduler_A\" with resource requirement set.",
+      "test_data": "New profile name: \"ShiftScheduler_B\"",
+      "steps": [
+        {
+          "action": "From the Scheduler Profiles list, select \"ShiftScheduler_A\" and choose 'Duplicate'.",
+          "expected_result": "Duplicate profile dialog appears."
+        },
+        {
+          "action": "Enter new profile name \"ShiftScheduler_B\" and confirm.",
+          "expected_result": "Profile created with same settings except resource requirements."
+        },
+        {
+          "action": "Open \"ShiftScheduler_B\" and view resource requirement field.",
+          "expected_result": "Resource requirement field is empty or zero."
+        }
+      ],
+      "expected_result": "Duplicated profile does not inherit resource requirement values.",
+      "business_rules": "When duplicating a scheduler profile, resource requirements are not copied.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Forecast Asset Requirements",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Determine Maintenance Requirements"
+      ]
+    },
+    {
+      "tc_name": "Create Scheduler Profile with >50 People Group \u2013 Expect Validation Error",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Scheduler Profiles",
+      "process_name": "Profile Management",
+      "preconditions": "An HCM group containing 55 members exists.",
+      "test_data": "Profile Name: \"LargeGroupScheduler\"; HCM Group: \"Group_55\"",
+      "steps": [
+        {
+          "action": "Navigate to Scheduler Profiles task and click 'Create'.",
+          "expected_result": "Create profile form displayed."
+        },
+        {
+          "action": "Select HCM Group \"Group_55\".",
+          "expected_result": "Group selected."
+        },
+        {
+          "action": "Attempt to save the profile.",
+          "expected_result": "System displays validation error about group size limit."
+        }
+      ],
+      "expected_result": "Profile creation is blocked with an error indicating the group exceeds 50 members.",
+      "business_rules": "Scheduler groups limited to 50 or fewer people for performance reasons.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Edit Own Time Entry Profile via Time Management Work Area",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Time Entry Profiles",
+      "process_name": "Profile Management",
+      "preconditions": "User has a personal Time Entry Profile assigned.",
+      "test_data": "Change schedule option to \"Night Shift\"; enable worker attestation.",
+      "steps": [
+        {
+          "action": "Navigate to Time Management work area \u2192 My Profile.",
+          "expected_result": "Personal profile screen displayed."
+        },
+        {
+          "action": "Select 'Edit' on the Time Entry Profile.",
+          "expected_result": "Edit form opened."
+        },
+        {
+          "action": "Modify schedule to \"Night Shift\" and check 'Worker Attestation' option.",
+          "expected_result": "Changes accepted."
+        },
+        {
+          "action": "Save the profile.",
+          "expected_result": "Profile updated and reflected in the profile list."
+        }
+      ],
+      "expected_result": "User's Time Entry Profile reflects the new schedule and attestation settings.",
+      "business_rules": "Users can edit their own time entry profiles from the Time Management work area.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      ]
+    },
+    {
+      "tc_name": "Create Time Entry Profile with Specific Cost Override Options",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Time Entry Profiles",
+      "process_name": "Profile Management",
+      "preconditions": "At least one HCM group exists.",
+      "test_data": "Profile Name: \"CostOverrideProfile\"; HCM Group: \"Group_02\"; Cost Override: \"Enabled\"; Schedule: \"Day Shift\"",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance \u2192 Time Entry Profiles task.",
+          "expected_result": "Time Entry Profiles page displayed."
+        },
+        {
+          "action": "Click 'Create' and fill in profile details.",
+          "expected_result": "Form accepts entries."
+        },
+        {
+          "action": "Link HCM Group \"Group_02\" and enable Cost Override.",
+          "expected_result": "Options selected."
+        },
+        {
+          "action": "Save the profile.",
+          "expected_result": "Profile appears in the list with correct settings."
+        }
+      ],
+      "expected_result": "Time Entry Profile \"CostOverrideProfile\" is created with cost override enabled and linked to Group_02.",
+      "business_rules": "Time Entry Profiles can define cost override options and be linked to HCM groups.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules",
+        "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles"
+      ]
+    },
+    {
+      "tc_name": "Link Multiple HCM Groups to a Single Time Entry Profile",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Time Entry Profiles",
+      "process_name": "Profile Management",
+      "preconditions": "Two HCM groups exist: \"Group_A\" and \"Group_B\".",
+      "test_data": "Profile Name: \"MultiGroupProfile\"; Linked Groups: \"Group_A\", \"Group_B\"",
+      "steps": [
+        {
+          "action": "Open Time Entry Profiles task and create a new profile.",
+          "expected_result": "Create form displayed."
+        },
+        {
+          "action": "Select both \"Group_A\" and \"Group_B\" in the group linking section.",
+          "expected_result": "Both groups added to the profile."
+        },
+        {
+          "action": "Save the profile.",
+          "expected_result": "Profile saved with multiple group associations."
+        }
+      ],
+      "expected_result": "Profile \"MultiGroupProfile\" is linked to both Group_A and Group_B.",
+      "business_rules": "A time entry profile may be linked to one or more HCM groups.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules",
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Report Time"
+      ]
+    },
+    {
+      "tc_name": "Add Assignment to Employee via HR Admin UI",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Assignment Management",
+      "process_name": "Profile Management",
+      "preconditions": "HR admin role assigned; employee \"John Doe\" exists.",
+      "test_data": "Employee: \"John Doe\"; Assignment Type: \"Project X\"; Effective Date: \"2024-08-01\"",
+      "steps": [
+        {
+          "action": "Log in as HR admin and navigate to Add Assignment screen.",
+          "expected_result": "Add Assignment UI displayed with tabs."
+        },
+        {
+          "action": "Search for employee \"John Doe\" and select.",
+          "expected_result": "Employee record loaded."
+        },
+        {
+          "action": "Enter assignment details and click 'Continue' on each tab.",
+          "expected_result": "Data captured across tabs."
+        },
+        {
+          "action": "Click 'Save'.",
+          "expected_result": "Assignment saved and confirmation message shown."
+        }
+      ],
+      "expected_result": "Assignment \"Project X\" is attached to employee John Doe with the specified effective date.",
+      "business_rules": "HR admins can add assignments to employees using the Add Assignment transaction.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Maintain Employee Profile",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
+      ]
+    },
+    {
+      "tc_name": "Assign Navigation Set to Profile and Verify Staff Account Access",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Navigation Sets & Profiles",
+      "process_name": "Profile Management",
+      "preconditions": "Navigation set \"CustomNav\" created; staff account \"alice\" exists.",
+      "test_data": "Profile Name: \"CustomProfile\"; Navigation Set: \"CustomNav\"; Staff Account: \"alice\"",
+      "steps": [
+        {
+          "action": "Create profile \"CustomProfile\" and assign navigation set \"CustomNav\".",
+          "expected_result": "Profile saved with navigation set linked."
+        },
+        {
+          "action": "Edit staff account \"alice\" and assign profile \"CustomProfile\".",
+          "expected_result": "Profile assigned to staff account."
+        },
+        {
+          "action": "Log in as \"alice\".",
+          "expected_result": "User sees navigation defined by \"CustomNav\"."
+        }
+      ],
+      "expected_result": "Staff account \"alice\" accesses the application using the custom navigation set.",
+      "business_rules": "Profiles determine the navigation set a staff member sees upon login.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
+      ]
+    },
+    {
+      "tc_name": "Update Profile with Custom Workspace After Profile Creation",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Workspaces & Profiles",
+      "process_name": "Profile Management",
+      "preconditions": "Custom workspace \"FinanceWS\" exists; profile \"AdminProfile\" created without it.",
+      "test_data": "Profile: \"AdminProfile\"; Workspace to add: \"FinanceWS\"",
+      "steps": [
+        {
+          "action": "Open profile \"AdminProfile\" for editing.",
+          "expected_result": "Profile edit screen displayed."
+        },
+        {
+          "action": "Add custom workspace \"FinanceWS\" to the profile.",
+          "expected_result": "Workspace added to profile configuration."
+        },
+        {
+          "action": "Save the profile.",
+          "expected_result": "Profile updated with new workspace."
+        }
+      ],
+      "expected_result": "Profile now includes the custom workspace \"FinanceWS\" and users with this profile can access it.",
+      "business_rules": "Custom workspaces can be added to profiles after initial creation.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture"
+      ]
+    },
+    {
+      "tc_name": "Performance Document Updates Competency Proficiency in Person Profile",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Performance Management",
+      "process_name": "Profile Management",
+      "preconditions": "Performance document for employee \"Maria\" includes competency \"Leadership\" with rating \"Advanced\".",
+      "test_data": "Employee: \"Maria\"; Competency: \"Leadership\"; Rating: \"Advanced\"",
+      "steps": [
+        {
+          "action": "Complete performance document for Maria and submit.",
+          "expected_result": "Document status changes to Completed."
+        },
+        {
+          "action": "Navigate to Maria's person profile.",
+          "expected_result": "Person profile displayed."
+        },
+        {
+          "action": "View competency section.",
+          "expected_result": "Leadership competency shows proficiency level \"Advanced\"."
+        }
+      ],
+      "expected_result": "Person profile reflects updated competency proficiency from the performance document.",
+      "business_rules": "Performance document completion updates competency levels in the person profile.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
+      ]
+    },
+    {
+      "tc_name": "Create Enhanced Talent Profile Summarizing Qualifications",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Talent Profiles",
+      "process_name": "Profile Management",
+      "preconditions": "User has Talent Management role.",
+      "test_data": "Profile Name: \"Senior Engineer\"; Qualifications: \"B.Sc. Computer Science, 5 years experience\"; Skills: \"Java, Cloud Architecture\"",
+      "steps": [
+        {
+          "action": "Navigate to Talent Management \u2192 Enhanced Talent Profiles.",
+          "expected_result": "Enhanced Talent Profiles page displayed."
+        },
+        {
+          "action": "Click 'Create' and enter profile details.",
+          "expected_result": "Form accepts qualifications and skills."
+        },
+        {
+          "action": "Save the profile.",
+          "expected_result": "Profile appears in the list with summarized information."
+        }
+      ],
+      "expected_result": "Enhanced Talent Profile \"Senior Engineer\" is created with the provided qualifications and skills.",
+      "business_rules": "Talent profiles summarize qualifications and skills of a person or workforce structure.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles",
+        "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Talent Profiles"
+      ]
+    },
+    {
+      "tc_name": "Set Administrator Profile Option to 'Y' and Save",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Profile Options Management",
+      "process_name": "Profile Management",
+      "preconditions": "Administrator has access to Manage Administrator Profile Values screen.",
+      "test_data": "Profile Option: \"EnablePurchaseOrders\"; Value: \"Y\"",
+      "steps": [
+        {
+          "action": "Navigate to Manage Administrator Profile Values.",
+          "expected_result": "Profile values screen displayed."
+        },
+        {
+          "action": "Search for profile option \"EnablePurchaseOrders\".",
+          "expected_result": "Option found in results."
+        },
+        {
+          "action": "Set the value to \"Y\" and click Save.",
+          "expected_result": "System saves the change and shows success message."
+        }
+      ],
+      "expected_result": "Profile option \"EnablePurchaseOrders\" is set to Y and persisted.",
+      "business_rules": "Administrator profile options can be modified and saved to enable functionality.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Manage Stock Option Plans",
+        "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Manage Stock Options"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Save Scheduler Profile Without Selecting HCM Group \u2013 Expect Error",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Scheduler Profiles",
+      "process_name": "Profile Management",
+      "preconditions": "User is on Scheduler Profiles create screen.",
+      "test_data": "Profile Name: \"NoGroupScheduler\"; No HCM group selected.",
+      "steps": [
+        {
+          "action": "Enter profile name \"NoGroupScheduler\" and leave HCM group blank.",
+          "expected_result": "Form accepts name entry."
+        },
+        {
+          "action": "Click Save.",
+          "expected_result": "System displays validation error requiring an HCM group."
+        }
+      ],
+      "expected_result": "Profile is not saved; error message indicates HCM group is mandatory.",
+      "business_rules": "Scheduler profiles must be associated with at least one HCM group.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules",
+        "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles"
+      ]
+    },
+    {
+      "tc_name": "Negative: Unauthorized User Tries to Edit Another User's Time Entry Profile",
+      "test_type": "Security",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Time Entry Profiles",
+      "process_name": "Profile Management",
+      "preconditions": "User \"bob\" has no permission to edit other users' profiles; another user's profile exists.",
+      "test_data": "Target Profile Owner: \"alice\"; Attempted Edit: Change schedule to \"Weekend\"",
+      "steps": [
+        {
+          "action": "Bob navigates to Time Management \u2192 Profiles and selects Alice's profile.",
+          "expected_result": "Profile details displayed."
+        },
+        {
+          "action": "Bob attempts to edit the profile and click Save.",
+          "expected_result": "System denies the operation with an authorization error."
+        }
+      ],
+      "expected_result": "Edit is blocked; error message indicates insufficient permissions.",
+      "business_rules": "Only authorized users may edit profiles that are not their own.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network"
+      ]
+    },
+    {
+      "tc_name": "Integration: Scheduler Profile Change Reflected on Schedule Page",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Scheduler Profiles",
+      "process_name": "Profile Management",
+      "preconditions": "Scheduler profile \"ShiftScheduler_A\" is active; schedule page is accessible.",
+      "test_data": "Change first day of schedule week to \"Monday\" in profile.",
+      "steps": [
+        {
+          "action": "Edit \"ShiftScheduler_A\" and set first day of schedule week to Monday; Save.",
+          "expected_result": "Profile updated."
+        },
+        {
+          "action": "Navigate to Time Management \u2192 Schedule page.",
+          "expected_result": "Schedule page loads."
+        },
+        {
+          "action": "Observe the week view start day.",
+          "expected_result": "Week view now starts on Monday reflecting profile change."
+        }
+      ],
+      "expected_result": "Schedule page displays week starting on Monday as defined in the scheduler profile.",
+      "business_rules": "Scheduler profile settings affect the appearance of schedule pages in Time Management.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Preventive Maintenance Schedule"
+      ]
+    },
+    {
+      "tc_name": "Boundary: Create Time Entry Profile with Maximum Allowed Linked HCM Groups",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Time Entry Profiles",
+      "process_name": "Profile Management",
+      "preconditions": "System limit for linked groups is known (e.g., 10).",
+      "test_data": "Profile Name: \"MaxGroupProfile\"; Linked Groups: 10 distinct groups",
+      "steps": [
+        {
+          "action": "Create a new Time Entry Profile and link exactly 10 HCM groups.",
+          "expected_result": "All groups added without error."
+        },
+        {
+          "action": "Save the profile.",
+          "expected_result": "Profile saved successfully."
+        }
+      ],
+      "expected_result": "Profile is created with the maximum allowed number of linked groups.",
+      "business_rules": "Time Entry Profiles can be linked to multiple HCM groups up to the system-defined limit.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules",
+        "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:24.748409+00:00"
+}

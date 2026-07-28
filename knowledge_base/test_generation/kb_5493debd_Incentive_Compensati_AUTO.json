@@ -1,0 +1,630 @@
+{
+  "kb_id": "5493debd-2883-41f8-b6ad-e3605d22c52f",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:02:31.681985+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:02:31.681994+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Incentive Compensation",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Incentive Compensation \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "allocate",
+    "approval",
+    "assign",
+    "auto",
+    "award",
+    "base",
+    "bonus",
+    "cash",
+    "change",
+    "compensation",
+    "configure",
+    "create",
+    "criteria",
+    "data",
+    "dates",
+    "deduction",
+    "eligibility",
+    "enforcement",
+    "formula\u2011driven",
+    "group",
+    "hierarchy",
+    "incentive compensation",
+    "individual",
+    "legislative",
+    "module_seed",
+    "non\u2011recurring",
+    "off\u2011cycle",
+    "payroll",
+    "performance",
+    "plan",
+    "points",
+    "processing",
+    "program",
+    "redeem",
+    "reward",
+    "start",
+    "using",
+    "voluntary"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 16,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 11,
+    "negative_count": 3,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Incentive Compensation \u2014 Coverage Expansion",
+    "module": "Incentive Compensation",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "INCE-1",
+        "description": "Create Legislative Data Group payroll element for recurring earnings"
+      },
+      {
+        "fr_id": "INCE-2",
+        "description": "Assign Individual Compensation Plan via Transfer HR action"
+      },
+      {
+        "fr_id": "INCE-3",
+        "description": "Allocate off\u2011cycle bonus award and verify compensation history"
+      },
+      {
+        "fr_id": "INCE-4",
+        "description": "Eligibility criteria enforcement \u2013 performance rating threshold"
+      },
+      {
+        "fr_id": "INCE-5",
+        "description": "Approval hierarchy processing for individual award"
+      },
+      {
+        "fr_id": "INCE-6",
+        "description": "Formula\u2011driven start and end dates for allocation"
+      },
+      {
+        "fr_id": "INCE-7",
+        "description": "Create non\u2011recurring voluntary deduction for one\u2011time charitable contribution"
+      },
+      {
+        "fr_id": "INCE-8",
+        "description": "Configure reward points program and verify monthly credit"
+      },
+      {
+        "fr_id": "INCE-9",
+        "description": "Redeem points to cash and verify payroll conversion"
+      },
+      {
+        "fr_id": "INCE-10",
+        "description": "Change base pay using Change Salary quick action"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Legislative Data Group payroll element for recurring earnings",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Compensation Setup",
+      "process_name": "Incentive Compensation",
+      "preconditions": "User has Application Implementation Consultant role and access to Setup and Maintenance work area.",
+      "test_data": "LDG name: VEH_ALLOW_LDG, Payroll Element: Vehicle Allowance, Type: Recurring Standard Earnings",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance > Compensation > Legislative Data Groups and click 'Create'.",
+          "expected_result": "Create LDG screen is displayed."
+        },
+        {
+          "action": "Enter LDG name and define a payroll element of type Recurring Standard Earnings.",
+          "expected_result": "Payroll element is saved under the LDG without validation errors."
+        },
+        {
+          "action": "Submit the LDG creation.",
+          "expected_result": "LDG appears in the list with status 'Active'."
+        }
+      ],
+      "expected_result": "Legislative Data Group and associated payroll element are successfully created and available for use in individual compensation plans.",
+      "business_rules": "LDG must be created before configuring individual compensation plans that use the element.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Compensation Market Data",
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
+      ]
+    },
+    {
+      "tc_name": "Assign Individual Compensation Plan via Transfer HR action",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "HR Action Integration",
+      "process_name": "Incentive Compensation",
+      "preconditions": "Individual compensation plan 'Moving Allowance' exists and Transfer action is configured in Action Framework.",
+      "test_data": "Employee ID: 12345, Action: Transfer, Plan: Moving Allowance",
+      "steps": [
+        {
+          "action": "From the employee's profile, invoke the Transfer HR action.",
+          "expected_result": "Transfer action screen appears with option to select compensation plans."
+        },
+        {
+          "action": "Select the 'Moving Allowance' plan and complete the transfer.",
+          "expected_result": "Plan is attached to the employee record and becomes visible in the Compensation page."
+        },
+        {
+          "action": "Navigate to My Client Groups > Compensation and view the employee's compensation details.",
+          "expected_result": "Moving Allowance plan is listed under Individual Compensation."
+        }
+      ],
+      "expected_result": "The individual compensation plan is correctly associated with the employee through the Transfer action.",
+      "business_rules": "HR actions must be linked to compensation plans to make them available during the action execution.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Individual Compensation"
+      ]
+    },
+    {
+      "tc_name": "Allocate off\u2011cycle bonus award and verify compensation history",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Individual Compensation Award",
+      "process_name": "Incentive Compensation",
+      "preconditions": "Individual compensation plan 'Quarterly Bonus' is active; employee is eligible.",
+      "test_data": "Employee ID: 67890, Award Amount: 5000 USD, Award Date: 2024\u201111\u201101",
+      "steps": [
+        {
+          "action": "Open the employee's Compensation page and select 'Add Award' under the Quarterly Bonus plan.",
+          "expected_result": "Award entry form is displayed."
+        },
+        {
+          "action": "Enter award amount and date, then submit.",
+          "expected_result": "Award is saved and appears in the list of awards."
+        },
+        {
+          "action": "Navigate to the employee's Compensation History view.",
+          "expected_result": "The newly created off\u2011cycle bonus award is listed with correct amount and date."
+        }
+      ],
+      "expected_result": "Off\u2011cycle bonus award is recorded and visible in the employee's compensation history.",
+      "business_rules": "Off\u2011cycle awards must be reflected in compensation history regardless of the regular compensation cycle.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Individual Compensation"
+      ]
+    },
+    {
+      "tc_name": "Eligibility criteria enforcement \u2013 performance rating threshold",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Eligibility Rules",
+      "process_name": "Incentive Compensation",
+      "preconditions": "Individual compensation plan configured with eligibility rule: Performance Rating >= 4.",
+      "test_data": "Employee ID: 24680, Performance Rating: 3",
+      "steps": [
+        {
+          "action": "Attempt to allocate an award from the plan to the employee.",
+          "expected_result": "System displays validation message that employee does not meet eligibility criteria."
+        }
+      ],
+      "expected_result": "Award allocation is blocked because the employee fails the performance rating eligibility rule.",
+      "business_rules": "Eligibility rules defined on a plan must be evaluated before award creation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans",
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
+      ]
+    },
+    {
+      "tc_name": "Approval hierarchy processing for individual award",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Approval Workflow",
+      "process_name": "Incentive Compensation",
+      "preconditions": "Approval hierarchy: Manager \u2192 HR Specialist \u2192 Compensation Manager is configured for the plan.",
+      "test_data": "Employee ID: 11223, Award Amount: 2000 USD",
+      "steps": [
+        {
+          "action": "Create award as the manager and submit for approval.",
+          "expected_result": "Award status changes to 'Pending Manager Approval'."
+        },
+        {
+          "action": "Log in as HR Specialist and approve the award.",
+          "expected_result": "Status updates to 'Pending Compensation Manager Approval'."
+        },
+        {
+          "action": "Log in as Compensation Manager and approve.",
+          "expected_result": "Award status becomes 'Approved' and is posted to payroll."
+        }
+      ],
+      "expected_result": "Award passes through each approval step and ends in Approved status.",
+      "business_rules": "All configured approvers must approve an award before it is finalized.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Individual Compensation"
+      ]
+    },
+    {
+      "tc_name": "Formula\u2011driven start and end dates for allocation",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Compensation Formulas",
+      "process_name": "Incentive Compensation",
+      "preconditions": "A fast formula is defined to set Start Date = Today, End Date = Today + 30 days for a plan option.",
+      "test_data": "Employee ID: 33445, Plan Option: Tuition Reimbursement",
+      "steps": [
+        {
+          "action": "Create an award using the plan option; system applies the formula.",
+          "expected_result": "Award shows Start Date = current date and End Date = current date + 30 days."
+        },
+        {
+          "action": "Advance system date to after End Date and view active awards.",
+          "expected_result": "Award is no longer listed as active."
+        }
+      ],
+      "expected_result": "Allocation becomes inactive automatically after the formula\u2011derived end date.",
+      "business_rules": "Formulas can control the lifecycle of compensation allocations.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates",
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
+      ]
+    },
+    {
+      "tc_name": "Create non\u2011recurring voluntary deduction for one\u2011time charitable contribution",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Voluntary Deductions",
+      "process_name": "Incentive Compensation",
+      "preconditions": "Payroll element for non\u2011recurring voluntary deduction is defined.",
+      "test_data": "Employee ID: 55667, Deduction Amount: 150 USD, Description: 'Charity Donation'",
+      "steps": [
+        {
+          "action": "Navigate to the employee's Compensation page and add a non\u2011recurring voluntary deduction.",
+          "expected_result": "Deduction entry form appears."
+        },
+        {
+          "action": "Enter amount and description, then save.",
+          "expected_result": "Deduction is recorded and appears in the employee's payroll preview."
+        }
+      ],
+      "expected_result": "One\u2011time charitable contribution deduction is correctly captured for the next payroll run.",
+      "business_rules": "Non\u2011recurring voluntary deductions are processed only for the payroll period in which they are entered.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Lead to Order > Sales > Manage Incentive Compensation > Manage Incentive Compensation Processes and Workload"
+      ]
+    },
+    {
+      "tc_name": "Configure reward points program and verify monthly credit",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Reward Points Configuration",
+      "process_name": "Incentive Compensation",
+      "preconditions": "Reward Points option enabled in Global Settings; monthly credit amount set to 200 points.",
+      "test_data": "Employee ID: 77889, Month: 2024\u201110",
+      "steps": [
+        {
+          "action": "Run the monthly reward points batch job.",
+          "expected_result": "Each employee receives 200 points credited to their balance."
+        },
+        {
+          "action": "View employee's reward points balance.",
+          "expected_result": "Balance shows an increase of 200 points for the month."
+        }
+      ],
+      "expected_result": "Reward points are automatically credited each month as configured.",
+      "business_rules": "When enabled, the system adds the configured number of points to every employee\u2019s balance monthly.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Lead to Order > Sales > Manage Incentive Compensation > Model and Configure Incentive Plans"
+      ]
+    },
+    {
+      "tc_name": "Redeem points to cash and verify payroll conversion",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "Reward Points Redemption",
+      "process_name": "Incentive Compensation",
+      "preconditions": "Redeem Points option enabled; conversion rate set to 2 points = 1 USD; employee has sufficient points.",
+      "test_data": "Employee ID: 88990, Points Redeemed: 400",
+      "steps": [
+        {
+          "action": "Employee selects 'Redeem Points' and enters 400 points.",
+          "expected_result": "System calculates $200 cash equivalent."
+        },
+        {
+          "action": "Submit redemption request.",
+          "expected_result": "Redemption is queued for next payroll run."
+        },
+        {
+          "action": "Run payroll for the period.",
+          "expected_result": "Employee\u2019s paycheck includes $200 additional amount and points balance is reduced by 400."
+        }
+      ],
+      "expected_result": "Points are successfully converted to cash and reflected in payroll.",
+      "business_rules": "Redemption must respect the configured conversion rate and currency.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Lead to Order > Sales > Manage Incentive Compensation > Manage Incentive Compensation Processes and Workload"
+      ]
+    },
+    {
+      "tc_name": "Change base pay using Change Salary quick action",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Base Pay Management",
+      "process_name": "Incentive Compensation",
+      "preconditions": "Employee has an active salary basis element with local currency USD.",
+      "test_data": "Employee ID: 99001, New Salary: 85000 USD",
+      "steps": [
+        {
+          "action": "From My Team work area, select the employee and click 'Change Salary' quick action.",
+          "expected_result": "Change Salary form appears with current salary populated."
+        },
+        {
+          "action": "Enter new salary amount and submit.",
+          "expected_result": "Salary is updated; currency displayed remains USD (local currency)."
+        },
+        {
+          "action": "Verify the salary basis element reflects the new amount.",
+          "expected_result": "Salary basis shows 85,000 USD."
+        }
+      ],
+      "expected_result": "Base pay is updated correctly using the quick action, preserving the local currency.",
+      "business_rules": "Salary changes must be recorded against the salary basis element and retain its currency.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Compensation Change Statements"
+      ]
+    },
+    {
+      "tc_name": "Generate Total Compensation Statement including fringe benefits",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Compensation Reporting",
+      "process_name": "Incentive Compensation",
+      "preconditions": "Employee has base salary, individual compensation award, and fringe benefit entries.",
+      "test_data": "Employee ID: 10112, Statement Period: FY2024",
+      "steps": [
+        {
+          "action": "Navigate to Compensation > Total Compensation Statements and request a statement for the employee.",
+          "expected_result": "Statement generation screen appears."
+        },
+        {
+          "action": "Run the statement generation.",
+          "expected_result": "PDF/HTML statement is produced."
+        },
+        {
+          "action": "Review the statement contents.",
+          "expected_result": "Statement lists salary, individual awards, and fringe benefits such as health insurance and paid time off."
+        }
+      ],
+      "expected_result": "Total Compensation Statement accurately aggregates all compensation components.",
+      "business_rules": "Statements must include both traditional pay and non\u2011traditional benefits as configured.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Total Compensation > Generate Total Compensation Statements",
+        "Hire to Retire > Rewards Lifecycle > Analyze Benefits & Compensation Management > Generate Benefits & Compensation Management Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Budget limit enforcement for workforce compensation plan",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Workforce Compensation Budgeting",
+      "process_name": "Incentive Compensation",
+      "preconditions": "Workforce compensation plan with budget limit of $100,000 is active.",
+      "test_data": "Proposed award total: $120,000",
+      "steps": [
+        {
+          "action": "Attempt to allocate a $120,000 award to the plan.",
+          "expected_result": "System displays error: 'Budget exceeded \u2013 cannot allocate award exceeding plan budget.'"
+        }
+      ],
+      "expected_result": "Allocation is prevented because it would exceed the defined budget.",
+      "business_rules": "Budget constraints must be validated before persisting compensation allocations.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Workforce Compensation"
+      ]
+    },
+    {
+      "tc_name": "Integration of individual award to payroll processing",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Payroll Integration",
+      "process_name": "Incentive Compensation",
+      "preconditions": "Individual compensation plan uses payroll element 'Bonus Pay' linked to payroll processing.",
+      "test_data": "Employee ID: 12121, Award Amount: 3000 USD",
+      "steps": [
+        {
+          "action": "Create award using the plan; save.",
+          "expected_result": "Award is recorded with payroll element reference."
+        },
+        {
+          "action": "Run payroll for the period.",
+          "expected_result": "Payroll results include a line item for 'Bonus Pay' with 3000 USD for the employee."
+        }
+      ],
+      "expected_result": "Individual compensation award is correctly transferred to payroll output.",
+      "business_rules": "Compensation awards must be associated with a payroll element to be processed in payroll.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Individual Compensation"
+      ]
+    },
+    {
+      "tc_name": "Security restriction \u2013 user without consultant role cannot enable Compensation Management",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Security & Role Management",
+      "process_name": "Incentive Compensation",
+      "preconditions": "User 'john.doe' has HR Specialist role but not Application Implementation Consultant role.",
+      "test_data": "Attempted action: Opt into Compensation Management offering",
+      "steps": [
+        {
+          "action": "Log in as john.doe and navigate to Setup and Maintenance.",
+          "expected_result": "Setup and Maintenance page loads."
+        },
+        {
+          "action": "Attempt to enable Compensation Management offering.",
+          "expected_result": "System displays access denied message."
+        }
+      ],
+      "expected_result": "User is prevented from enabling the offering due to insufficient role privileges.",
+      "business_rules": "Only users with Application Implementation Consultant role can opt into the Compensation Management functional area.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Lead to Order > Sales > Manage Incentive Compensation > Manage Incentive Compensation Processes and Workload"
+      ]
+    },
+    {
+      "tc_name": "Zero\u2011duration compensation plan (start date equals end date)",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Compensation Configuration",
+      "process_name": "Incentive Compensation",
+      "preconditions": "Plan option allows same start and end date.",
+      "test_data": "Start Date: 2024\u201112\u201101, End Date: 2024\u201112\u201101",
+      "steps": [
+        {
+          "action": "Create a new plan option and set start and end dates to the same day.",
+          "expected_result": "Plan option is saved without error."
+        },
+        {
+          "action": "View active awards on 2024\u201112\u201101.",
+          "expected_result": "Award is visible as active for that single day."
+        },
+        {
+          "action": "View active awards on 2024\u201112\u201102.",
+          "expected_result": "Award is no longer listed as active."
+        }
+      ],
+      "expected_result": "System accepts zero\u2011duration allocations and treats them as active only on the specified date.",
+      "business_rules": "Start and end dates may be equal, resulting in a one\u2011day active period.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Lead to Order > Sales > Manage Incentive Compensation > Manage Incentive Compensation Processes and Workload"
+      ]
+    },
+    {
+      "tc_name": "Validation error on duplicate Legislative Data Group creation",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Compensation Setup Validation",
+      "process_name": "Incentive Compensation",
+      "preconditions": "LDG named 'BENEFIT_LDG' already exists.",
+      "test_data": "Attempted LDG name: BENEFIT_LDG",
+      "steps": [
+        {
+          "action": "Navigate to Legislative Data Groups and click 'Create'.",
+          "expected_result": "Create LDG screen appears."
+        },
+        {
+          "action": "Enter LDG name 'BENEFIT_LDG' and submit.",
+          "expected_result": "System displays error: 'Legislative Data Group name already exists.'"
+        }
+      ],
+      "expected_result": "Duplicate LDG creation is blocked with a clear validation message.",
+      "business_rules": "LDG names must be unique within the system.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Compensation Market Data",
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T02:06:13.591967+00:00"
+}

@@ -1,0 +1,634 @@
+{
+  "kb_id": "fe6ec27e-cb81-4a10-8893-40137bea3dba",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:49:16.612800+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:49:16.612807+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Workforce Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Workforce Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "administrator",
+    "approval",
+    "approves",
+    "assignment",
+    "attempt",
+    "auto",
+    "code",
+    "create",
+    "disabled",
+    "division",
+    "duplicate",
+    "employee",
+    "enable",
+    "future",
+    "hire",
+    "manager",
+    "module_seed",
+    "page",
+    "past",
+    "person",
+    "position",
+    "prevent",
+    "record",
+    "reject",
+    "start",
+    "termination",
+    "unauthorized",
+    "under",
+    "when",
+    "with",
+    "workflow",
+    "workforce management"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 7,
+    "negative_count": 5,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Workforce Management \u2014 Coverage Expansion",
+    "module": "Workforce Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "WORK-1",
+        "description": "Create New Division"
+      },
+      {
+        "fr_id": "WORK-2",
+        "description": "Add Position Under Division"
+      },
+      {
+        "fr_id": "WORK-3",
+        "description": "Prevent Duplicate Job Code"
+      },
+      {
+        "fr_id": "WORK-4",
+        "description": "Create Person Record for New Hire"
+      },
+      {
+        "fr_id": "WORK-5",
+        "description": "Manager Approves New Hire Workflow"
+      },
+      {
+        "fr_id": "WORK-6",
+        "description": "Reject Hire Approval by Unauthorized User"
+      },
+      {
+        "fr_id": "WORK-7",
+        "description": "Add Future Assignment to Employee"
+      },
+      {
+        "fr_id": "WORK-8",
+        "description": "Prevent Assignment with Past Start Date Before Hire"
+      },
+      {
+        "fr_id": "WORK-9",
+        "description": "Enable Termination Page via Administrator Profile"
+      },
+      {
+        "fr_id": "WORK-10",
+        "description": "Attempt Termination When Page Disabled"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create New Division",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Workforce Structures",
+      "process_name": "Workforce Management",
+      "preconditions": "User logged in with HR Administrator role and has access to Setup > Workforce Structures.",
+      "test_data": "Division Name: \"North America Sales\", Division Code: \"NA_SALES\"",
+      "steps": [
+        {
+          "action": "Navigate to Setup > Workforce Structures > Divisions.",
+          "expected_result": "Division list page is displayed."
+        },
+        {
+          "action": "Click 'Create' and enter the test data.",
+          "expected_result": "Input fields accept the values."
+        },
+        {
+          "action": "Save the record.",
+          "expected_result": "New division appears in the list with status 'Active'."
+        }
+      ],
+      "expected_result": "Division is successfully created and visible in the division hierarchy.",
+      "business_rules": "Division codes must be unique across the enterprise.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Workforce Plans",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Workforce Forecasts"
+      ]
+    },
+    {
+      "tc_name": "Add Position Under Division",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Workforce Structures",
+      "process_name": "Workforce Management",
+      "preconditions": "Division \"North America Sales\" exists.",
+      "test_data": "Position Title: \"Senior Sales Manager\", Position ID: \"SSM001\", Grade: \"G5\"",
+      "steps": [
+        {
+          "action": "Navigate to Setup > Workforce Structures > Positions.",
+          "expected_result": "Positions page is displayed."
+        },
+        {
+          "action": "Click 'Create', select the parent division, and fill in the test data.",
+          "expected_result": "All mandatory fields are accepted."
+        },
+        {
+          "action": "Save.",
+          "expected_result": "Position is listed under the selected division."
+        }
+      ],
+      "expected_result": "Position is created and linked to the correct division.",
+      "business_rules": "A position must be assigned to an existing division and a valid grade.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures",
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Organizational Structures"
+      ]
+    },
+    {
+      "tc_name": "Prevent Duplicate Job Code",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Workforce Structures",
+      "process_name": "Workforce Management",
+      "preconditions": "Job with code \"JOB001\" already exists.",
+      "test_data": "Job Code: \"JOB001\", Job Title: \"Sales Representative\"",
+      "steps": [
+        {
+          "action": "Navigate to Setup > Workforce Structures > Jobs.",
+          "expected_result": "Jobs list is displayed."
+        },
+        {
+          "action": "Attempt to create a new job using the duplicate code.",
+          "expected_result": "System validates the code."
+        },
+        {
+          "action": "Save.",
+          "expected_result": "Error message displayed: \"Job code already exists.\""
+        }
+      ],
+      "expected_result": "System rejects creation of a duplicate job code.",
+      "business_rules": "Job codes must be unique globally.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures",
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Organizational Structures"
+      ]
+    },
+    {
+      "tc_name": "Create Person Record for New Hire",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Person Management",
+      "process_name": "Workforce Management",
+      "preconditions": "HR Specialist role logged in.",
+      "test_data": "First Name: \"Alice\", Last Name: \"Brown\", Employee ID: \"E12345\", Hire Date: \"2024-09-01\"",
+      "steps": [
+        {
+          "action": "Navigate to Person Management > Create Person.",
+          "expected_result": "Create Person page opens."
+        },
+        {
+          "action": "Enter mandatory personal and employment details.",
+          "expected_result": "All required fields accept input."
+        },
+        {
+          "action": "Save.",
+          "expected_result": "Person record is created and appears in the employee search."
+        }
+      ],
+      "expected_result": "New person record is successfully created and ready for onboarding.",
+      "business_rules": "Employee ID must be unique; hire date cannot be in the past beyond allowed back\u2011date limit.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Workforce Plans",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Workforce Forecasts"
+      ]
+    },
+    {
+      "tc_name": "Manager Approves New Hire Workflow",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Hire & Manage Workforce",
+      "process_name": "Workforce Management",
+      "preconditions": "New hire request submitted and pending manager approval.",
+      "test_data": "Manager: \"John Manager\", Hire Request ID: \"HRREQ1001\"",
+      "steps": [
+        {
+          "action": "Manager logs in and navigates to My Approvals.",
+          "expected_result": "Pending hire request is listed."
+        },
+        {
+          "action": "Select the request and click 'Approve'.",
+          "expected_result": "Approval dialog appears."
+        },
+        {
+          "action": "Confirm approval.",
+          "expected_result": "Request status changes to 'Approved' and employee becomes active."
+        }
+      ],
+      "expected_result": "Hire request is approved and employee status updates to Active.",
+      "business_rules": "Only users with manager approval role can approve hire requests.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Workforce Compensation",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Manage Asset Deployment"
+      ]
+    },
+    {
+      "tc_name": "Reject Hire Approval by Unauthorized User",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Hire & Manage Workforce",
+      "process_name": "Workforce Management",
+      "preconditions": "New hire request pending approval.",
+      "test_data": "User: \"Emily Clerk\" (no manager approval role), Hire Request ID: \"HRREQ1002\"",
+      "steps": [
+        {
+          "action": "User logs in and attempts to access My Approvals.",
+          "expected_result": "Access denied or request not visible."
+        },
+        {
+          "action": "User tries to manually navigate to the approval URL.",
+          "expected_result": "System shows authorization error."
+        }
+      ],
+      "expected_result": "User cannot approve the hire request; appropriate error message is displayed.",
+      "business_rules": "Approval actions are restricted to users with the required role.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Role and Approval Delegation"
+      ]
+    },
+    {
+      "tc_name": "Add Future Assignment to Employee",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Assignment Management",
+      "process_name": "Workforce Management",
+      "preconditions": "Employee \"E12345\" exists and is active.",
+      "test_data": "Assignment Start Date: \"2024-12-01\", Assignment Reason: \"Project Transfer\"",
+      "steps": [
+        {
+          "action": "Navigate to Person Management > Search Employee > select employee.",
+          "expected_result": "Employee profile opens."
+        },
+        {
+          "action": "Click 'Add Assignment' and enter assignment details.",
+          "expected_result": "Future start date accepted."
+        },
+        {
+          "action": "Save.",
+          "expected_result": "New assignment appears in the Assignments tab with status 'Planned'."
+        }
+      ],
+      "expected_result": "Assignment is recorded and scheduled to become effective on the start date.",
+      "business_rules": "Assignment start date must be on or after the employee's hire date.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
+      ]
+    },
+    {
+      "tc_name": "Prevent Assignment with Past Start Date Before Hire",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Assignment Management",
+      "process_name": "Workforce Management",
+      "preconditions": "Employee hired on 2024-09-01.",
+      "test_data": "Assignment Start Date: \"2024-08-15\", Reason: \"Retroactive Transfer\"",
+      "steps": [
+        {
+          "action": "Open employee profile and click 'Add Assignment'.",
+          "expected_result": "Assignment entry screen appears."
+        },
+        {
+          "action": "Enter the past start date and save.",
+          "expected_result": "System validates the date."
+        },
+        {
+          "action": "Attempt to save.",
+          "expected_result": "Error message: \"Start date cannot be earlier than hire date.\""
+        }
+      ],
+      "expected_result": "System rejects the assignment and displays a validation error.",
+      "business_rules": "Assignment start date cannot precede the employee's hire date.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Enable Termination Page via Administrator Profile",
+      "test_type": "Configuration",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Configuration",
+      "process_name": "Workforce Management",
+      "preconditions": "Administrator logged in; termination page currently disabled.",
+      "test_data": "Profile Value: \"Terminate Employment\" set to \"Yes\"",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance > Manage Administrator Profile Values.",
+          "expected_result": "Profile values list is displayed."
+        },
+        {
+          "action": "Search for the termination page profile value and change it to Yes.",
+          "expected_result": "Value is updated."
+        },
+        {
+          "action": "Save and sign out, then sign back in.",
+          "expected_result": "New session reflects updated profile."
+        },
+        {
+          "action": "Navigate to Employee profile and select 'Terminate Employment'.",
+          "expected_result": "Termination page is now accessible."
+        }
+      ],
+      "expected_result": "Termination page becomes visible and functional after profile change.",
+      "business_rules": "Termination page visibility is controlled by the administrator profile value.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Hire to Retire > Employee Lifecycle > Analyze Workforce Deployment > Model Workforce Changes"
+      ]
+    },
+    {
+      "tc_name": "Attempt Termination When Page Disabled",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Termination",
+      "process_name": "Workforce Management",
+      "preconditions": "Termination page profile value set to No.",
+      "test_data": "Employee ID: \"E12345\"",
+      "steps": [
+        {
+          "action": "Log in as HR Specialist and open employee profile.",
+          "expected_result": "Profile opens."
+        },
+        {
+          "action": "Look for 'Terminate Employment' action.",
+          "expected_result": "Action is not displayed."
+        },
+        {
+          "action": "Attempt to access termination URL directly.",
+          "expected_result": "System redirects or shows access denied."
+        }
+      ],
+      "expected_result": "Termination cannot be performed; user receives appropriate message.",
+      "business_rules": "Termination functionality is hidden when profile value is disabled.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Analyze Workforce Deployment > Model Workforce Changes",
+        "Hire to Retire > Employee Lifecycle > Analyze Workforce Deployment > Analyze Workforce Modeling Changes"
+      ]
+    },
+    {
+      "tc_name": "Employee Self\u2011Service Update Personal Address",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Worker Self\u2011Service",
+      "process_name": "Workforce Management",
+      "preconditions": "Employee \"E12345\" logged in to My Workforce.",
+      "test_data": "New Address: \"123 Oak Street, Springfield, IL, 62704\"",
+      "steps": [
+        {
+          "action": "Navigate to Personal Information > Address.",
+          "expected_result": "Address edit screen appears."
+        },
+        {
+          "action": "Edit the address fields and save.",
+          "expected_result": "Confirmation message displayed."
+        },
+        {
+          "action": "Return to profile view.",
+          "expected_result": "Updated address is shown."
+        }
+      ],
+      "expected_result": "Employee's address is updated and persisted.",
+      "business_rules": "Employees can edit their own address; changes are subject to HR review if required.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture"
+      ]
+    },
+    {
+      "tc_name": "Report Time Off Exceeding Balance",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Time & Labor",
+      "process_name": "Workforce Management",
+      "preconditions": "Employee has 5 vacation days balance.",
+      "test_data": "Requested Time Off: 8 days, Type: Vacation",
+      "steps": [
+        {
+          "action": "Navigate to Time Off > Request Time Off.",
+          "expected_result": "Request form opens."
+        },
+        {
+          "action": "Enter 8 days for vacation and submit.",
+          "expected_result": "System validates balance."
+        },
+        {
+          "action": "Attempt to submit.",
+          "expected_result": "Error message: \"Requested days exceed available balance.\""
+        }
+      ],
+      "expected_result": "Time\u2011off request is rejected with a clear validation message.",
+      "business_rules": "Time\u2011off requests cannot exceed the employee's available balance.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules",
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Report Time"
+      ]
+    },
+    {
+      "tc_name": "Payroll Element Calculation After Assignment Change",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Integration",
+      "process_name": "Workforce Management",
+      "preconditions": "Employee \"E12345\" has an active assignment with grade G5; payroll element \"Base Salary\" is defined.",
+      "test_data": "Assignment Change: New Grade G6 effective 2024-10-01, Base Salary element formula uses grade multiplier.",
+      "steps": [
+        {
+          "action": "Add assignment change with new grade and effective date.",
+          "expected_result": "Assignment updated."
+        },
+        {
+          "action": "Run payroll process for period 2024-10.",
+          "expected_result": "Payroll engine picks up new grade."
+        },
+        {
+          "action": "Review payroll results for employee.",
+          "expected_result": "Base Salary reflects grade G6 multiplier."
+        }
+      ],
+      "expected_result": "Payroll calculation reflects the updated assignment and grade.",
+      "business_rules": "Payroll elements are calculated based on the effective assignment at the payroll run date.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
+      ]
+    },
+    {
+      "tc_name": "Adjust Base Pay Effective Date",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Compensation",
+      "process_name": "Workforce Management",
+      "preconditions": "Employee has current base pay of $80,000 effective 2024-01-01.",
+      "test_data": "New Base Pay: $85,000, Effective Date: 2024-11-01",
+      "steps": [
+        {
+          "action": "Navigate to Compensation > Base Pay.",
+          "expected_result": "Base Pay screen opens."
+        },
+        {
+          "action": "Enter new amount and effective date, then save.",
+          "expected_result": "Change is recorded with pending status."
+        },
+        {
+          "action": "Run a compensation report for November 2024.",
+          "expected_result": "Report shows $85,000 as active base pay."
+        }
+      ],
+      "expected_result": "Base pay is updated and becomes effective on the specified date.",
+      "business_rules": "Base pay changes become effective on the entered date; prior periods retain old amount.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Workforce Compensation",
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Administer Workforce Compensation"
+      ]
+    },
+    {
+      "tc_name": "Bulk Import Workforce Structures",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "Configuration",
+      "process_name": "Workforce Management",
+      "preconditions": "CSV file prepared with divisions, departments, jobs, and grades; user has Import role.",
+      "test_data": "CSV Sample Row: Division,Dept,Job,Grade,Code values",
+      "steps": [
+        {
+          "action": "Navigate to Setup > Workforce Structures > Import.",
+          "expected_result": "Import screen appears."
+        },
+        {
+          "action": "Upload CSV file and map columns.",
+          "expected_result": "Mapping validation succeeds."
+        },
+        {
+          "action": "Execute import.",
+          "expected_result": "Summary shows number of records created and any errors."
+        },
+        {
+          "action": "Verify a few records in the respective structure pages.",
+          "expected_result": "Imported records are present and active."
+        }
+      ],
+      "expected_result": "All valid records are imported; errors are reported for invalid rows.",
+      "business_rules": "Import process must enforce uniqueness and mandatory field rules for each structure type.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:20.585815+00:00"
+}

@@ -1,0 +1,616 @@
+{
+  "kb_id": "a4ad1242-c6a9-494b-a4f7-06749716ecdb",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T00:22:06.426984+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T00:22:06.426992+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Orchestration",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Supply Chain Orchestration \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "assignment",
+    "auto",
+    "back-to-back",
+    "boundary:",
+    "commit",
+    "contract",
+    "creation",
+    "decomposition",
+    "exception:",
+    "failure",
+    "forecast",
+    "handling",
+    "integration:",
+    "manufacturing",
+    "missing",
+    "module_seed",
+    "negative:",
+    "orchestration",
+    "order",
+    "plan",
+    "planner",
+    "progress",
+    "publish",
+    "quantity",
+    "real\u2011time",
+    "supplier",
+    "supply",
+    "supply chain orchestration",
+    "tracking",
+    "transfer",
+    "update",
+    "with",
+    "work",
+    "zero"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 17,
+    "requirements_count": 17,
+    "elapsed_seconds": 0,
+    "positive_count": 5,
+    "negative_count": 3,
+    "boundary_count": 2,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Supply Chain Orchestration \u2014 Coverage Expansion",
+    "module": "Supply Chain Orchestration",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "SUPP-1",
+        "description": "Publish Order Forecast to Supplier Portal"
+      },
+      {
+        "fr_id": "SUPP-2",
+        "description": "Supplier Commit Update by Planner"
+      },
+      {
+        "fr_id": "SUPP-3",
+        "description": "Negative: Publish Forecast with Missing Supplier Site"
+      },
+      {
+        "fr_id": "SUPP-4",
+        "description": "Back-to-Back Orchestration Assignment"
+      },
+      {
+        "fr_id": "SUPP-5",
+        "description": "Boundary: Zero Quantity Forecast Publish"
+      },
+      {
+        "fr_id": "SUPP-6",
+        "description": "Exception: Decomposition Failure Handling"
+      },
+      {
+        "fr_id": "SUPP-7",
+        "description": "Integration: Supply Plan Transfer to Collaboration Interface"
+      },
+      {
+        "fr_id": "SUPP-8",
+        "description": "Contract Manufacturing Work Order Creation"
+      },
+      {
+        "fr_id": "SUPP-9",
+        "description": "Negative: Work Order Creation with Missing Pricing"
+      },
+      {
+        "fr_id": "SUPP-10",
+        "description": "Real\u2011Time Progress Tracking Update"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Publish Order Forecast to Supplier Portal",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Order Forecast Publishing",
+      "process_name": "Supply Chain Orchestration",
+      "preconditions": "Supply plan created in Oracle Supply Planning; Back-to-Back Enabled = No for the product; Supplier Portal access configured.",
+      "test_data": "Supply Plan ID = SP12345; Item = ITEM001; Quantity = 1000; Forecast Date = 2026-08-01",
+      "steps": [
+        {
+          "action": "Run the scheduled Publish Order Forecast process.",
+          "expected_result": "The process reads the supply plan, filters by organization, item, and supplier, and creates order forecast records in the interface tables."
+        },
+        {
+          "action": "Orchestration process triggers decomposition and publishes forecasts to the Supplier Portal.",
+          "expected_result": "Suppliers can view the forecast in their portal with correct item, quantity, and date."
+        }
+      ],
+      "expected_result": "Order forecast is successfully published and visible to the supplier without errors.",
+      "business_rules": "Only active supply plans with valid supplier sites are published; forecasts must reflect the exact quantity from the supply plan.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      ]
+    },
+    {
+      "tc_name": "Supplier Commit Update by Planner",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Supplier Commit Management",
+      "process_name": "Supply Chain Orchestration",
+      "preconditions": "Supplier has previously received an order forecast; Planner has access to Manage Order Forecasts and Commits page.",
+      "test_data": "Forecast ID = FC98765; New Commit Quantity = 950",
+      "steps": [
+        {
+          "action": "Planner searches for the forecast on the Manage Order Forecasts and Commits page.",
+          "expected_result": "Forecast record is displayed with current commit quantity."
+        },
+        {
+          "action": "Planner updates the commit quantity to 950 and saves.",
+          "expected_result": "The updated commit is stored in the interface tables and reflected in the supplier\u2019s view."
+        }
+      ],
+      "expected_result": "Commit quantity is updated successfully and visible to the supplier.",
+      "business_rules": "Planner can modify supplier commits only for forecasts that are still open.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      ]
+    },
+    {
+      "tc_name": "Negative: Publish Forecast with Missing Supplier Site",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Order Forecast Publishing",
+      "process_name": "Supply Chain Orchestration",
+      "preconditions": "Supply plan includes an item without an associated supplier site record.",
+      "test_data": "Supply Plan ID = SP54321; Item = ITEM002; Quantity = 500",
+      "steps": [
+        {
+          "action": "Execute the Publish Order Forecast scheduled process.",
+          "expected_result": "Process fails to create forecast for the item lacking a supplier site."
+        }
+      ],
+      "expected_result": "Error message indicating missing supplier site; no forecast is published for that item.",
+      "business_rules": "A forecast cannot be published unless a valid supplier site exists.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      ]
+    },
+    {
+      "tc_name": "Back-to-Back Orchestration Assignment",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Back-to-Back Fulfillment",
+      "process_name": "Supply Chain Orchestration",
+      "preconditions": "Product configured with Back-to-Back Enabled = Yes; Order created in Order Management for that product.",
+      "test_data": "Order ID = OM1001; Product = ITEM003; Quantity = 200",
+      "steps": [
+        {
+          "action": "Submit the order for fulfillment.",
+          "expected_result": "Supply Chain Orchestration automatically assigns the back-to-back orchestration process to the order line."
+        },
+        {
+          "action": "Verify that the orchestration process is linked to the order line.",
+          "expected_result": "Orchestration process appears in the order line details."
+        }
+      ],
+      "expected_result": "Back-to-Back orchestration process is correctly assigned to the order line.",
+      "business_rules": "Orchestration process is assigned only when Back-to-Back Enabled = Yes on the product.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      ]
+    },
+    {
+      "tc_name": "Boundary: Zero Quantity Forecast Publish",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Order Forecast Publishing",
+      "process_name": "Supply Chain Orchestration",
+      "preconditions": "Supply plan contains an item with quantity set to 0.",
+      "test_data": "Supply Plan ID = SP00001; Item = ITEM004; Quantity = 0",
+      "steps": [
+        {
+          "action": "Run the Publish Order Forecast process.",
+          "expected_result": "Process skips the zero\u2011quantity line without error."
+        }
+      ],
+      "expected_result": "No forecast record is created for the zero\u2011quantity line; process completes successfully.",
+      "business_rules": "Forecasts with zero quantity are not published.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      ]
+    },
+    {
+      "tc_name": "Exception: Decomposition Failure Handling",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Order Forecast Decomposition",
+      "process_name": "Supply Chain Orchestration",
+      "preconditions": "Supply plan includes an item with an invalid item ID that causes decomposition to fail.",
+      "test_data": "Supply Plan ID = SP99999; Item = INVALID_ITEM; Quantity = 300",
+      "steps": [
+        {
+          "action": "Execute the decomposition orchestration step.",
+          "expected_result": "Decomposition process throws an exception and logs an error."
+        },
+        {
+          "action": "Check the error handling routine.",
+          "expected_result": "Error is captured, and a notification is sent to the Supply Chain Planner."
+        }
+      ],
+      "expected_result": "Decomposition failure is gracefully handled with appropriate error logging and notification.",
+      "business_rules": "Invalid items must trigger error handling without halting the entire process.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      ]
+    },
+    {
+      "tc_name": "Integration: Supply Plan Transfer to Collaboration Interface",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Supply Plan Integration",
+      "process_name": "Supply Chain Orchestration",
+      "preconditions": "Supply plan created in Oracle Planning Central; Integration service enabled.",
+      "test_data": "Supply Plan ID = PC12345; Items = [ITEM005, ITEM006]; Quantities = [150, 250]",
+      "steps": [
+        {
+          "action": "Trigger the scheduled process that records supply plan data into the Supply Chain Collaboration interface tables.",
+          "expected_result": "Rows are inserted into the interface tables for each item with correct attributes."
+        },
+        {
+          "action": "Validate that the interface tables contain the expected records.",
+          "expected_result": "Interface tables show records matching the supplied test data."
+        }
+      ],
+      "expected_result": "Supply plan data is successfully transferred to the Collaboration interface tables.",
+      "business_rules": "All active supply plans must be reflected in the interface tables for downstream orchestration.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Simulate Supply Plan Changes",
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Analyze Supply Plan"
+      ]
+    },
+    {
+      "tc_name": "Contract Manufacturing Work Order Creation",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Contract Manufacturing Collaboration",
+      "process_name": "Supply Chain Orchestration",
+      "preconditions": "Planned order generated by Oracle Supply Chain Planning for a contract\u2011manufactured product; Contract Manufacturer configured as a supplier.",
+      "test_data": "Planned Order ID = PO7890; Product = ITEM007; Quantity = 400",
+      "steps": [
+        {
+          "action": "Supply Chain Orchestration receives the planned order.",
+          "expected_result": "Orchestration creates a process work order at the contract manufacturer\u2019s facility."
+        },
+        {
+          "action": "Orchestration also creates a purchase order to the contract manufacturer.",
+          "expected_result": "Purchase order is generated with correct pricing and terms."
+        }
+      ],
+      "expected_result": "Both process work order and purchase order are created and linked to the planned order.",
+      "business_rules": "For contract manufacturing, a work order and a purchase order must be generated to track production and payment.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
+      ]
+    },
+    {
+      "tc_name": "Negative: Work Order Creation with Missing Pricing",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Contract Manufacturing Collaboration",
+      "process_name": "Supply Chain Orchestration",
+      "preconditions": "Planned order exists but the supplier\u2019s pricing information is incomplete.",
+      "test_data": "Planned Order ID = PO5555; Product = ITEM008; Quantity = 600",
+      "steps": [
+        {
+          "action": "Orchestration attempts to create a purchase order for the contract manufacturer.",
+          "expected_result": "Process fails with an error indicating missing pricing data."
+        }
+      ],
+      "expected_result": "Purchase order is not created; error is logged and visible to the planner.",
+      "business_rules": "Purchase order creation requires complete pricing details for the supplier.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
+      ]
+    },
+    {
+      "tc_name": "Real\u2011Time Progress Tracking Update",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Progress Tracking",
+      "process_name": "Supply Chain Orchestration",
+      "preconditions": "Process work order exists for a contract manufacturer; Manufacturer submits status update via Supplier Portal.",
+      "test_data": "Work Order ID = WO3210; Status = \"In Production\"; Completion % = 45",
+      "steps": [
+        {
+          "action": "Manufacturer updates the work order status in the Supplier Portal.",
+          "expected_result": "Orchestration receives the update and reflects it in the OEM\u2019s Supply Chain Orchestration dashboard."
+        },
+        {
+          "action": "Planner reviews the status in the Supply Lines Overview work area.",
+          "expected_result": "Current status and completion percentage are displayed accurately."
+        }
+      ],
+      "expected_result": "Real\u2011time status update is captured and visible to the OEM planner.",
+      "business_rules": "Status updates from contract manufacturers must be synchronized instantly with Orchestration.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      ]
+    },
+    {
+      "tc_name": "Exception: Supplier Commit Rejection",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Supplier Commit Management",
+      "process_name": "Supply Chain Orchestration",
+      "preconditions": "Supplier attempts to commit a quantity exceeding the forecasted amount.",
+      "test_data": "Forecast ID = FC22222; Requested Commit = 1200; Forecast Quantity = 1000",
+      "steps": [
+        {
+          "action": "Supplier submits the commit via Supplier Portal.",
+          "expected_result": "System validates the commit against the forecast quantity."
+        },
+        {
+          "action": "System rejects the commit and returns an error message.",
+          "expected_result": "Error indicates that commit exceeds forecasted quantity."
+        }
+      ],
+      "expected_result": "Commit is rejected with a clear validation message; no data is stored.",
+      "business_rules": "Supplier commits cannot exceed the quantity published in the forecast.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      ]
+    },
+    {
+      "tc_name": "Configuration: Enable Purchase Order Instead of Transfer Order",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Orchestration Configuration",
+      "process_name": "Supply Chain Orchestration",
+      "preconditions": "Orchestration process default is Transfer Order; Business requirement to use Purchase Order for internal transfers.",
+      "test_data": "Configuration Flag = UsePurchaseOrderForInternalTransfer = Yes",
+      "steps": [
+        {
+          "action": "Set the configuration flag in the Orchestration setup.",
+          "expected_result": "Flag is saved successfully."
+        },
+        {
+          "action": "Create an internal transfer order scenario.",
+          "expected_result": "Orchestration generates a purchase order instead of a transfer order."
+        }
+      ],
+      "expected_result": "Internal transfer is processed using a purchase order as per configuration.",
+      "business_rules": "When the flag is enabled, Orchestration must substitute purchase orders for internal transfers.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      ]
+    },
+    {
+      "tc_name": "Reconciliation: Supplier Commit Pull into Supply Planning",
+      "test_type": "Reconciliation",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Supply Planning Integration",
+      "process_name": "Supply Chain Orchestration",
+      "preconditions": "Supplier commits have been recorded in the Collaboration interface tables.",
+      "test_data": "Commit Records = [{ForecastID: FC11111, Quantity: 800}, {ForecastID: FC22222, Quantity: 600}]",
+      "steps": [
+        {
+          "action": "Execute the pull\u2011supplier\u2011commits scheduled process.",
+          "expected_result": "Commit quantities are imported into Oracle Supply Planning as supplier capacity."
+        },
+        {
+          "action": "Run a supply planning run to verify capacity utilization.",
+          "expected_result": "Supply plan reflects the imported supplier capacities."
+        }
+      ],
+      "expected_result": "Supplier commits are successfully reconciled into the supply planning engine.",
+      "business_rules": "Supplier capacity must be incorporated into supply planning calculations.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      ]
+    },
+    {
+      "tc_name": "Negative: Orchestration Process Assignment Failure",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Back-to-Back Fulfillment",
+      "process_name": "Supply Chain Orchestration",
+      "preconditions": "Product has Back-to-Back Enabled = Yes but the orchestration process definition is missing.",
+      "test_data": "Order ID = OM2002; Product = ITEM009; Quantity = 150",
+      "steps": [
+        {
+          "action": "Submit the order for fulfillment.",
+          "expected_result": "System attempts to assign orchestration process."
+        },
+        {
+          "action": "System fails to locate the process definition.",
+          "expected_result": "Error message indicating missing orchestration process."
+        }
+      ],
+      "expected_result": "Order cannot be fulfilled; error is logged and presented to the user.",
+      "business_rules": "A valid orchestration process must exist for back-to\u2011back enabled products.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      ]
+    },
+    {
+      "tc_name": "Boundary: Maximum Forecast Quantity Publish",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Order Forecast Publishing",
+      "process_name": "Supply Chain Orchestration",
+      "preconditions": "Supply plan includes an item with the system\u2011defined maximum forecast quantity (e.g., 1,000,000 units).",
+      "test_data": "Supply Plan ID = SPMAX01; Item = ITEM010; Quantity = 1000000",
+      "steps": [
+        {
+          "action": "Run the Publish Order Forecast process.",
+          "expected_result": "Process completes without overflow errors and creates the forecast record."
+        }
+      ],
+      "expected_result": "Forecast with maximum allowed quantity is published successfully.",
+      "business_rules": "Forecast quantity must not exceed the system maximum limit.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      ]
+    },
+    {
+      "tc_name": "Integration: B2B Messaging of Forecast to Supplier",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Supplier Communication",
+      "process_name": "Supply Chain Orchestration",
+      "preconditions": "B2B Messaging channel configured using Oracle Fusion Collaboration Messaging Framework; Supplier has a registered endpoint.",
+      "test_data": "Forecast ID = FC77777; Message Format = XML; Endpoint URL = https://supplier.example.com/forecast",
+      "steps": [
+        {
+          "action": "Trigger the B2B Messaging step of the orchestration process.",
+          "expected_result": "Forecast is sent as an XML payload to the supplier endpoint."
+        },
+        {
+          "action": "Capture the acknowledgment response from the supplier.",
+          "expected_result": "Acknowledgment indicates successful receipt."
+        }
+      ],
+      "expected_result": "Forecast is transmitted via B2B messaging and acknowledged by the supplier.",
+      "business_rules": "When B2B messaging is enabled, forecasts must be delivered through the configured channel.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      ]
+    },
+    {
+      "tc_name": "Exception: Automatic Submission Failure Handling for OEM Report",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Contract Manufacturing Reporting",
+      "process_name": "Supply Chain Orchestration",
+      "preconditions": "OEM attempts to resubmit a contract manufacturing progress report; Automatic submission service is down.",
+      "test_data": "Report ID = RPT3456; Submission Method = Automatic",
+      "steps": [
+        {
+          "action": "OEM clicks Resubmit Report button.",
+          "expected_result": "System attempts automatic submission and receives a failure response."
+        },
+        {
+          "action": "System presents option to manually submit the report.",
+          "expected_result": "Manual submission interface is displayed."
+        }
+      ],
+      "expected_result": "Automatic submission failure is caught; user is guided to manual submission.",
+      "business_rules": "If automatic submission fails, the system must allow manual resubmission without data loss.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:36:52.026729+00:00"
+}
