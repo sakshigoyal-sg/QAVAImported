@@ -1,0 +1,580 @@
+{
+  "kb_id": "74b756c8-b9b7-4c6c-9734-3836a6d3db74",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T00:55:58.969996+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T00:55:58.970002+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Accounting Hub",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Accounting Hub \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "accounting",
+    "accounting hub",
+    "across",
+    "after",
+    "allocation",
+    "approval",
+    "assign",
+    "auto",
+    "automatic",
+    "balances",
+    "balancing",
+    "chart",
+    "close",
+    "create",
+    "cube",
+    "define",
+    "entity",
+    "entries",
+    "execution",
+    "generation",
+    "implementation",
+    "import",
+    "intercompany",
+    "journal",
+    "ledger",
+    "ledgers",
+    "legal",
+    "module_seed",
+    "primary",
+    "process",
+    "rapid",
+    "real\u2011time",
+    "rejection",
+    "rule",
+    "transformation",
+    "update",
+    "workflow",
+    "year\u2011end"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 10,
+    "negative_count": 2,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Accounting Hub \u2014 Coverage Expansion",
+    "module": "Accounting Hub",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "ACCO-1",
+        "description": "Create Legal Entity via Implementation Project"
+      },
+      {
+        "fr_id": "ACCO-2",
+        "description": "Create Primary Ledger and Assign Legal Entity"
+      },
+      {
+        "fr_id": "ACCO-3",
+        "description": "Rapid Implementation of Chart of Accounts"
+      },
+      {
+        "fr_id": "ACCO-4",
+        "description": "Define Accounting Transformation Rule for External Source"
+      },
+      {
+        "fr_id": "ACCO-5",
+        "description": "Import Journal Entries via Journal Import"
+      },
+      {
+        "fr_id": "ACCO-6",
+        "description": "Automatic Allocation Journal Generation"
+      },
+      {
+        "fr_id": "ACCO-7",
+        "description": "Intercompany Balancing Across Ledgers"
+      },
+      {
+        "fr_id": "ACCO-8",
+        "description": "Real\u2011Time Balances Cube Update After Posting"
+      },
+      {
+        "fr_id": "ACCO-9",
+        "description": "Year\u2011End Close Process Execution"
+      },
+      {
+        "fr_id": "ACCO-10",
+        "description": "Journal Approval Workflow Rejection"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Legal Entity via Implementation Project",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Enterprise Structure Setup",
+      "process_name": "Accounting Hub",
+      "preconditions": "User has Setup and Maintenance access and an empty implementation project.",
+      "test_data": "Legal Entity Name: \"Acme Corp\", Country: \"US\", Tax ID: \"123456789\"",
+      "steps": [
+        {
+          "action": "Open Setup and Maintenance work area and select the implementation project. Add the Oracle Accounting Hub Cloud offering.",
+          "expected_result": "Offering is added and related setup tasks become available."
+        },
+        {
+          "action": "Run the task 'Create Legal Entity' and enter the test data.",
+          "expected_result": "Legal Entity record is created and appears in the Legal Entities list."
+        }
+      ],
+      "expected_result": "Legal Entity is successfully created and can be referenced by other configuration objects.",
+      "business_rules": "Legal entity must be unique and comply with country\u2011specific regulatory fields.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Create Primary Ledger and Assign Legal Entity",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Ledger Configuration",
+      "process_name": "Accounting Hub",
+      "preconditions": "Legal Entity \"Acme Corp\" exists.",
+      "test_data": "Ledger Name: \"Acme Primary Ledger\", Currency: \"USD\", Accounting Calendar: \"2024 Monthly\"",
+      "steps": [
+        {
+          "action": "From Setup and Maintenance, run the task 'Create Primary Ledger' and select the existing legal entity.",
+          "expected_result": "Ledger is created with the legal entity assigned as the primary balancing segment."
+        },
+        {
+          "action": "Validate that the ledger appears in the Primary Ledgers list.",
+          "expected_result": "Ledger record is listed with correct attributes."
+        }
+      ],
+      "expected_result": "Primary ledger is created and linked to the legal entity, ready for journal posting.",
+      "business_rules": "Each primary ledger must be associated with exactly one legal entity and a reporting currency.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Rapid Implementation of Chart of Accounts",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Chart of Accounts Setup",
+      "process_name": "Accounting Hub",
+      "preconditions": "Implementation project is active.",
+      "test_data": "Structure: \"Segment1-Segment2-Segment3\", Value Sets: \"Account Types\", Values: \"1000,2000,3000\"",
+      "steps": [
+        {
+          "action": "Use the Rapid Implementation General Ledger workbook template to import chart of accounts data.",
+          "expected_result": "Chart of accounts, value sets, and structure instances are created without errors."
+        },
+        {
+          "action": "Navigate to the Chart of Accounts screen and verify the imported structures.",
+          "expected_result": "All segments and values appear as defined in the workbook."
+        }
+      ],
+      "expected_result": "Chart of accounts is populated and usable for journal entry posting.",
+      "business_rules": "Structure instances must conform to the defined value sets and hierarchy.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Payroll Accounting Information",
+        "Lead to Order > Sales > Manage Partners > Manage Partner Accounts"
+      ]
+    },
+    {
+      "tc_name": "Define Accounting Transformation Rule for External Source",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Accounting Transformation",
+      "process_name": "Accounting Hub",
+      "preconditions": "External source system data file is available.",
+      "test_data": "Source Transaction Type: \"PurchaseOrder\", Mapping: \"Debit to Expense, Credit to Liability\"",
+      "steps": [
+        {
+          "action": "Open Accounting Hub configuration and create a new accounting transformation rule.",
+          "expected_result": "Rule entry screen is displayed."
+        },
+        {
+          "action": "Enter the mapping details and activate the rule.",
+          "expected_result": "Rule is saved and status changes to Active."
+        },
+        {
+          "action": "Run the Create Accounting process on a sample external transaction.",
+          "expected_result": "Accounting entries are generated according to the rule."
+        }
+      ],
+      "expected_result": "External transaction is transformed into correct GL entries.",
+      "business_rules": "Transformation rules must be auditable and deterministic.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Cash and Treasury Management > Manage Banking > Record Accounting for External Cash Transactions",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Define Maintainable Asset"
+      ]
+    },
+    {
+      "tc_name": "Import Journal Entries via Journal Import",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Journal Entry Import",
+      "process_name": "Accounting Hub",
+      "preconditions": "Primary ledger is active and journal import template is prepared.",
+      "test_data": "Journal CSV with columns: Ledger, Accounting Date, Account, Debit, Credit",
+      "steps": [
+        {
+          "action": "Navigate to the Journal Import task and upload the CSV file.",
+          "expected_result": "File is accepted and preview shows valid rows."
+        },
+        {
+          "action": "Execute the import process.",
+          "expected_result": "Journal entries are created in the ledger without errors."
+        }
+      ],
+      "expected_result": "All journal lines are posted to the General Ledger.",
+      "business_rules": "Imported journals must balance (total debit = total credit).",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Record and Edit Standard Journal Entries",
+        "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances"
+      ]
+    },
+    {
+      "tc_name": "Automatic Allocation Journal Generation",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Allocation Management",
+      "process_name": "Accounting Hub",
+      "preconditions": "Allocation rule defined in Calculation Manager and source journal posted.",
+      "test_data": "Allocation Formula: 10% of expense account 5000 to cost center 200.",
+      "steps": [
+        {
+          "action": "Run the Allocation process for the period containing the source journal.",
+          "expected_result": "Allocation journal is automatically generated with calculated amounts."
+        },
+        {
+          "action": "Review the generated allocation journal.",
+          "expected_result": "Allocation lines reflect the 10% distribution as defined."
+        }
+      ],
+      "expected_result": "Allocation journal is posted correctly, reflecting the rule.",
+      "business_rules": "Allocation calculations must use the defined formula and maintain ledger balance.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles",
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Payroll Accounting Information"
+      ]
+    },
+    {
+      "tc_name": "Intercompany Balancing Across Ledgers",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Intercompany Balancing",
+      "process_name": "Accounting Hub",
+      "preconditions": "Two primary ledgers with intercompany relationships configured.",
+      "test_data": "Intercompany transaction: Debit Ledger A \u2013 Account 4000, Credit Ledger B \u2013 Account 5000, Amount $10,000",
+      "steps": [
+        {
+          "action": "Post the intercompany journal in Ledger A.",
+          "expected_result": "Journal is posted and flagged as intercompany."
+        },
+        {
+          "action": "Run the Intercompany Balancing process.",
+          "expected_result": "Corresponding entry is automatically created in Ledger B, and balances reconcile."
+        }
+      ],
+      "expected_result": "Both ledgers show matching intercompany balances.",
+      "business_rules": "Intercompany entries must offset each other to zero net exposure.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Payroll Accounting Information",
+        "Order to Cash > Receivables > Bill Customers > Record Accounting for Billing Transactions"
+      ]
+    },
+    {
+      "tc_name": "Real\u2011Time Balances Cube Update After Posting",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Balances Cube",
+      "process_name": "Accounting Hub",
+      "preconditions": "Balances cube is enabled and a journal entry is pending.",
+      "test_data": "Journal posting of $5,000 to account 6000.",
+      "steps": [
+        {
+          "action": "Post the journal entry.",
+          "expected_result": "Journal is committed."
+        },
+        {
+          "action": "Query the balances cube for account 6000.",
+          "expected_result": "Balance reflects the $5,000 increase immediately."
+        }
+      ],
+      "expected_result": "Balances cube reflects posted amounts in real time.",
+      "business_rules": "Balances cube must be synchronized with GL after each commit.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap"
+      ]
+    },
+    {
+      "tc_name": "Year\u2011End Close Process Execution",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Close Management",
+      "process_name": "Accounting Hub",
+      "preconditions": "All period journals posted and open periods defined.",
+      "test_data": "Close period: FY2024",
+      "steps": [
+        {
+          "action": "Initiate the Year\u2011End Close task for FY2024.",
+          "expected_result": "System validates that no open periods remain and begins close."
+        },
+        {
+          "action": "Confirm close completion.",
+          "expected_result": "Period status changes to Closed and no further postings are allowed."
+        }
+      ],
+      "expected_result": "Fiscal year is closed with all balances rolled forward as configured.",
+      "business_rules": "Close cannot proceed if unposted journals exist.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Close Receivables Accounting Period",
+        "Record to Report > Financial Control > Manage Revenue > Close Revenue Accounting Period"
+      ]
+    },
+    {
+      "tc_name": "Journal Approval Workflow Rejection",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Journal Approval",
+      "process_name": "Accounting Hub",
+      "preconditions": "Journal approval workflow is active and a journal is submitted for approval.",
+      "test_data": "Journal requiring approval with amount $20,000.",
+      "steps": [
+        {
+          "action": "Submit the journal for approval.",
+          "expected_result": "Journal status changes to 'Pending Approval'."
+        },
+        {
+          "action": "Approver selects 'Reject' and provides a comment.",
+          "expected_result": "Journal status changes to 'Rejected' and cannot be posted."
+        }
+      ],
+      "expected_result": "Rejected journal remains unposted and is visible in the rejection queue.",
+      "business_rules": "Only approved journals may be posted to the ledger.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Role and Approval Delegation",
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Certification > Manage DOR Approval"
+      ]
+    },
+    {
+      "tc_name": "Multidimensional Reporting Drill\u2011Down",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Financial Reporting",
+      "process_name": "Accounting Hub",
+      "preconditions": "Financial Reporting Center is configured with a report based on the balances cube.",
+      "test_data": "Report: Income Statement by Department and Account.",
+      "steps": [
+        {
+          "action": "Open the report and select 'Drill Down' on Department = \"Sales\".",
+          "expected_result": "Report expands to show line\u2011item details for Sales department."
+        },
+        {
+          "action": "Further drill down on Account = \"Revenue\".",
+          "expected_result": "Detailed transaction list for Revenue account appears."
+        }
+      ],
+      "expected_result": "User can navigate from high\u2011level totals to underlying transactions.",
+      "business_rules": "Reporting must respect security permissions for data visibility.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
+      ]
+    },
+    {
+      "tc_name": "Integration with Planning and Budgeting Cloud \u2013 Data Load",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Integration",
+      "process_name": "Accounting Hub",
+      "preconditions": "Planning and Budgeting Cloud instance is reachable and integration services are enabled.",
+      "test_data": "Budget data file containing forecast amounts for accounts 7000\u20117099.",
+      "steps": [
+        {
+          "action": "Trigger the data load interface from Accounting Hub to Planning and Budgeting Cloud.",
+          "expected_result": "Interface runs without errors and transfers the budget data."
+        },
+        {
+          "action": "Verify the data appears in the Planning and Budgeting Cloud application.",
+          "expected_result": "Forecast amounts are visible and match the source file."
+        }
+      ],
+      "expected_result": "Budget data is successfully synchronized between Accounting Hub and Planning/Budgeting Cloud.",
+      "business_rules": "Data must be transferred in the defined format and maintain account mapping integrity.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
+      ]
+    },
+    {
+      "tc_name": "Invalid Accounting Transformation Rule Rejection",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Accounting Transformation",
+      "process_name": "Accounting Hub",
+      "preconditions": "User is creating a new transformation rule.",
+      "test_data": "Rule with missing mandatory mapping for Credit side.",
+      "steps": [
+        {
+          "action": "Attempt to save the incomplete transformation rule.",
+          "expected_result": "System displays validation error indicating missing credit mapping."
+        },
+        {
+          "action": "Correct the rule and save.",
+          "expected_result": "Rule is saved successfully."
+        }
+      ],
+      "expected_result": "System prevents saving of invalid transformation rules.",
+      "business_rules": "All mandatory fields in a transformation rule must be populated before activation.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Payroll Accounting Information",
+        "Order to Cash > Receivables > Bill Customers > Record Accounting for Billing Transactions"
+      ]
+    },
+    {
+      "tc_name": "Sequential Transaction ID Generation Boundary",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Transaction ID Management",
+      "process_name": "Accounting Hub",
+      "preconditions": "System is configured with default sequential ID format of 9 digits.",
+      "test_data": "Create 999,999,999 journal entries to reach the maximum ID.",
+      "steps": [
+        {
+          "action": "Run a batch job that creates journal entries until the ID sequence reaches its maximum.",
+          "expected_result": "Last journal receives ID 999999999."
+        },
+        {
+          "action": "Attempt to create one additional journal entry.",
+          "expected_result": "System returns an error indicating ID overflow or prompts for ID reset."
+        }
+      ],
+      "expected_result": "System handles ID overflow gracefully, preventing duplicate IDs.",
+      "business_rules": "Sequential IDs must be unique; overflow must be detected and reported.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles",
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Payroll Accounting Information"
+      ]
+    },
+    {
+      "tc_name": "Reconciliation of Subledger Accounting Entries with GL",
+      "test_type": "Reconciliation",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Reconciliation",
+      "process_name": "Accounting Hub",
+      "preconditions": "Subledger accounting rules are active and subledger journals have been posted.",
+      "test_data": "Subledger journal total $15,000 for account 8000.",
+      "steps": [
+        {
+          "action": "Run the Reconciliation report between Subledger Accounting and General Ledger for the period.",
+          "expected_result": "Report shows matching totals for account 8000."
+        },
+        {
+          "action": "Introduce a discrepancy by manually adjusting a GL entry.",
+          "expected_result": "Reconciliation report flags a variance for account 8000."
+        }
+      ],
+      "expected_result": "Reconciliation identifies mismatches and provides drill\u2011down to the offending entries.",
+      "business_rules": "Subledger and GL balances must reconcile; any variance must be investigated.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:41.296372+00:00"
+}

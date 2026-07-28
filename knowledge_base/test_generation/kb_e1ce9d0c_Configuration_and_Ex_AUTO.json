@@ -1,0 +1,597 @@
+{
+  "kb_id": "e1ce9d0c-9f9d-4238-a0de-8c277494d5db",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:35:12.840474+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:35:12.840479+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Configuration and Extensibility",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Configuration and Extensibility \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "after",
+    "attempt",
+    "auto",
+    "configuration",
+    "configuration and extensibility",
+    "deactivate",
+    "deactivation",
+    "dependent",
+    "desk",
+    "divisions",
+    "duplicate",
+    "enterprise",
+    "feature",
+    "help",
+    "legal",
+    "load",
+    "mandatory",
+    "maximum",
+    "missing",
+    "module_seed",
+    "non\u2011opted\u2011in",
+    "opt\u2011in",
+    "persist",
+    "prevent",
+    "previously",
+    "propagation",
+    "settings",
+    "structure",
+    "system",
+    "verify",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 5,
+    "negative_count": 3,
+    "boundary_count": 2,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Configuration and Extensibility \u2014 Coverage Expansion",
+    "module": "Configuration and Extensibility",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "CONF-1",
+        "description": "Load New Enterprise Configuration - Positive"
+      },
+      {
+        "fr_id": "CONF-2",
+        "description": "Prevent Duplicate Configuration Load - Negative"
+      },
+      {
+        "fr_id": "CONF-3",
+        "description": "Opt\u2011In to Help Desk Feature - Positive"
+      },
+      {
+        "fr_id": "CONF-4",
+        "description": "Attempt Use of Non\u2011Opted\u2011In Feature - Negative"
+      },
+      {
+        "fr_id": "CONF-5",
+        "description": "Load Configuration with Maximum Divisions - Boundary"
+      },
+      {
+        "fr_id": "CONF-6",
+        "description": "Load Configuration Missing Mandatory Legal Entity Name - Exception"
+      },
+      {
+        "fr_id": "CONF-7",
+        "description": "Verify Enterprise Structure Propagation to Supply Planning - Integration"
+      },
+      {
+        "fr_id": "CONF-8",
+        "description": "Persist Opt\u2011In Settings After System Restart - Configuration"
+      },
+      {
+        "fr_id": "CONF-9",
+        "description": "Deactivate Previously Opt\u2011In Feature - Positive"
+      },
+      {
+        "fr_id": "CONF-10",
+        "description": "Prevent Deactivation of Dependent Feature - Negative"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Load New Enterprise Configuration - Positive",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Configuration Load",
+      "process_name": "Configuration and Extensibility",
+      "preconditions": "User has System Administrator role; no configuration currently loaded.",
+      "test_data": "Synthetic enterprise structure data: divisions D1-D3, legal entities L1-L2, business units BU1-BU2, reference data sets, reporting hierarchy.",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance \u2192 Configuration and Extensibility \u2192 Load Configuration.",
+          "expected_result": "Load Configuration page is displayed."
+        },
+        {
+          "action": "Upload the synthetic configuration file and click 'Load'.",
+          "expected_result": "System validates the file and begins processing."
+        },
+        {
+          "action": "Confirm the load operation.",
+          "expected_result": "Application creates the divisions, legal entities, business units, and reporting structure."
+        }
+      ],
+      "expected_result": "All enterprise entities are created successfully and visible in the respective hierarchy screens.",
+      "business_rules": "A configuration load creates the defined enterprise structures; only one configuration can be loaded at a time.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures"
+      ]
+    },
+    {
+      "tc_name": "Prevent Duplicate Configuration Load - Negative",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Configuration Load",
+      "process_name": "Configuration and Extensibility",
+      "preconditions": "A configuration has already been loaded successfully.",
+      "test_data": "Synthetic second configuration file with any content.",
+      "steps": [
+        {
+          "action": "Navigate to Load Configuration page.",
+          "expected_result": "Page is displayed."
+        },
+        {
+          "action": "Attempt to upload a second configuration file and click 'Load'.",
+          "expected_result": "System displays an error message indicating a configuration is already loaded and prevents the operation."
+        }
+      ],
+      "expected_result": "Load operation is blocked; existing configuration remains unchanged.",
+      "business_rules": "Only one configuration can be loaded in the application at any time.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
+      ]
+    },
+    {
+      "tc_name": "Opt\u2011In to Help Desk Feature - Positive",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Feature Opt\u2011In",
+      "process_name": "Configuration and Extensibility",
+      "preconditions": "User has appropriate role to manage feature opt\u2011ins; feature is listed as opt\u2011in required in Help Desk module.",
+      "test_data": "Feature identifier: HD_Feature_X (synthetic).",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance \u2192 Feature Management \u2192 Opt\u2011In Settings.",
+          "expected_result": "Opt\u2011In Settings page is displayed."
+        },
+        {
+          "action": "Select the Help Desk feature HD_Feature_X and enable opt\u2011in.",
+          "expected_result": "Feature status changes to 'Enabled'."
+        },
+        {
+          "action": "Save the changes.",
+          "expected_result": "System confirms the opt\u2011in has been saved."
+        },
+        {
+          "action": "Return to Help Desk work area.",
+          "expected_result": "The newly opted\u2011in feature is now visible and usable."
+        }
+      ],
+      "expected_result": "Feature becomes available for use in the Help Desk module.",
+      "business_rules": "Features marked as opt\u2011in require explicit activation before they can be accessed.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Manage Help Desk Knowledge",
+        "Source to Pay > Payables > Manage Expenses > Provide Expense Employee Help Desk Support"
+      ]
+    },
+    {
+      "tc_name": "Attempt Use of Non\u2011Opted\u2011In Feature - Negative",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Feature Opt\u2011In",
+      "process_name": "Configuration and Extensibility",
+      "preconditions": "Feature HD_Feature_Y is listed as opt\u2011in required but remains disabled.",
+      "test_data": "Feature identifier: HD_Feature_Y (synthetic).",
+      "steps": [
+        {
+          "action": "Navigate to the Help Desk work area and locate the functionality associated with HD_Feature_Y.",
+          "expected_result": "The functionality is either greyed out or not displayed."
+        },
+        {
+          "action": "Attempt to invoke the feature.",
+          "expected_result": "System displays a message indicating the feature is not enabled or requires opt\u2011in."
+        }
+      ],
+      "expected_result": "User cannot access the feature; appropriate warning is shown.",
+      "business_rules": "Features requiring opt\u2011in are inaccessible until the opt\u2011in is performed.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
+      ]
+    },
+    {
+      "tc_name": "Load Configuration with Maximum Divisions - Boundary",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Configuration Load",
+      "process_name": "Configuration and Extensibility",
+      "preconditions": "System is idle; no configuration loaded.",
+      "test_data": "Synthetic configuration containing the maximum supported number of divisions (e.g., 999 divisions).",
+      "steps": [
+        {
+          "action": "Navigate to Load Configuration page and upload the maximum\u2011division file.",
+          "expected_result": "System accepts the file and begins processing."
+        },
+        {
+          "action": "Complete the load operation.",
+          "expected_result": "All divisions are created without error; performance remains within acceptable limits."
+        }
+      ],
+      "expected_result": "Configuration loads successfully, confirming the system handles the upper boundary of division count.",
+      "business_rules": "The application must support the defined upper limit for division entities.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Load Configuration Missing Mandatory Legal Entity Name - Exception",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Configuration Load",
+      "process_name": "Configuration and Extensibility",
+      "preconditions": "No configuration currently loaded.",
+      "test_data": "Synthetic configuration where a legal entity record lacks the required 'Name' attribute.",
+      "steps": [
+        {
+          "action": "Navigate to Load Configuration page and upload the incomplete file.",
+          "expected_result": "System validates the file."
+        },
+        {
+          "action": "Attempt to start the load.",
+          "expected_result": "System aborts the load and displays a validation error indicating the missing mandatory field."
+        }
+      ],
+      "expected_result": "Load operation fails with a clear error about the missing legal entity name.",
+      "business_rules": "All legal entities must contain mandatory fields such as Name before configuration can be loaded.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Verify Enterprise Structure Propagation to Supply Planning - Integration",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Enterprise Structure Integration",
+      "process_name": "Configuration and Extensibility",
+      "preconditions": "Configuration loaded successfully with divisions, legal entities, and business units.",
+      "test_data": "Synthetic identifiers for divisions D1, legal entity L1, business unit BU1.",
+      "steps": [
+        {
+          "action": "Navigate to Supply Planning work area.",
+          "expected_result": "Supply Planning homepage appears."
+        },
+        {
+          "action": "Open the 'Organization Hierarchy' screen.",
+          "expected_result": "Hierarchy list is displayed."
+        },
+        {
+          "action": "Search for division D1, legal entity L1, and business unit BU1.",
+          "expected_result": "All three entities appear, confirming propagation from configuration load."
+        }
+      ],
+      "expected_result": "Enterprise structure created by configuration load is visible and usable in Supply Planning.",
+      "business_rules": "Configuration data must be available to downstream modules that rely on organizational hierarchy.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting",
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process"
+      ]
+    },
+    {
+      "tc_name": "Persist Opt\u2011In Settings After System Restart - Configuration",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Feature Opt\u2011In Persistence",
+      "process_name": "Configuration and Extensibility",
+      "preconditions": "Feature HD_Feature_Z has been opted\u2011in and saved.",
+      "test_data": "Feature identifier: HD_Feature_Z (synthetic).",
+      "steps": [
+        {
+          "action": "Log out of the application.",
+          "expected_result": "User is logged out."
+        },
+        {
+          "action": "Log back in with the same administrator account.",
+          "expected_result": "Login succeeds."
+        },
+        {
+          "action": "Navigate to Feature Management \u2192 Opt\u2011In Settings.",
+          "expected_result": "Feature HD_Feature_Z remains enabled."
+        }
+      ],
+      "expected_result": "Opt\u2011in status survives a logout/login cycle, confirming persistence.",
+      "business_rules": "Opt\u2011in selections are stored persistently and must survive session termination.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
+      ]
+    },
+    {
+      "tc_name": "Deactivate Previously Opt\u2011In Feature - Positive",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Feature Opt\u2011In Management",
+      "process_name": "Configuration and Extensibility",
+      "preconditions": "Feature HD_Feature_A is currently opted\u2011in and active.",
+      "test_data": "Feature identifier: HD_Feature_A (synthetic).",
+      "steps": [
+        {
+          "action": "Navigate to Feature Management \u2192 Opt\u2011In Settings.",
+          "expected_result": "Opt\u2011In Settings page appears."
+        },
+        {
+          "action": "Clear the opt\u2011in selection for HD_Feature_A.",
+          "expected_result": "Feature status changes to 'Disabled'."
+        },
+        {
+          "action": "Save the changes.",
+          "expected_result": "System confirms the opt\u2011in has been updated."
+        },
+        {
+          "action": "Return to Help Desk work area.",
+          "expected_result": "The functionality associated with HD_Feature_A is no longer visible or is disabled."
+        }
+      ],
+      "expected_result": "Feature is successfully deactivated and removed from user view.",
+      "business_rules": "Opt\u2011in can be revoked, causing the feature to become unavailable.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
+      ]
+    },
+    {
+      "tc_name": "Prevent Deactivation of Dependent Feature - Negative",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Feature Dependency Management",
+      "process_name": "Configuration and Extensibility",
+      "preconditions": "Feature HD_Feature_B (core) is opted\u2011in; Feature HD_Feature_C (dependent) is also opted\u2011in.",
+      "test_data": "Feature identifiers: HD_Feature_B (core), HD_Feature_C (dependent).",
+      "steps": [
+        {
+          "action": "Navigate to Feature Management \u2192 Opt\u2011In Settings.",
+          "expected_result": "Page displayed with both features enabled."
+        },
+        {
+          "action": "Attempt to disable HD_Feature_B while HD_Feature_C remains enabled.",
+          "expected_result": "System blocks the action and shows a warning about dependent feature HD_Feature_C."
+        }
+      ],
+      "expected_result": "Core feature cannot be deactivated while dependent features are still active; appropriate warning is shown.",
+      "business_rules": "Feature dependencies must be respected; disabling a core feature requires disabling dependent features first.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Dependent Age Out"
+      ]
+    },
+    {
+      "tc_name": "Validate Management Reporting Structure After Load",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Reporting Structure Validation",
+      "process_name": "Configuration and Extensibility",
+      "preconditions": "Configuration loaded with defined reporting hierarchy.",
+      "test_data": "Synthetic hierarchy: Division D1 \u2192 Legal Entity L1 \u2192 Business Unit BU1 \u2192 Reporting Node RN1.",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance \u2192 Manage Reporting Structures.",
+          "expected_result": "Reporting Structure page is displayed."
+        },
+        {
+          "action": "Search for reporting node RN1.",
+          "expected_result": "RN1 appears with correct parent relationships (BU1 \u2192 L1 \u2192 D1)."
+        }
+      ],
+      "expected_result": "Reporting structure reflects the hierarchy defined in the loaded configuration.",
+      "business_rules": "Loading a configuration must create the management reporting structure as defined.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates"
+      ]
+    },
+    {
+      "tc_name": "Load Minimal Configuration - Boundary",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Configuration Load",
+      "process_name": "Configuration and Extensibility",
+      "preconditions": "No configuration currently loaded.",
+      "test_data": "Synthetic configuration containing a single division, one legal entity, and one business unit.",
+      "steps": [
+        {
+          "action": "Navigate to Load Configuration page and upload the minimal file.",
+          "expected_result": "System validates the file."
+        },
+        {
+          "action": "Click 'Load' and confirm.",
+          "expected_result": "Configuration loads successfully; the single set of entities is created."
+        }
+      ],
+      "expected_result": "System accepts the minimal valid configuration without error.",
+      "business_rules": "Configuration must support the minimal viable set of enterprise entities.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
+      ]
+    },
+    {
+      "tc_name": "Reject Duplicate Legal Entity Identifiers - Exception",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Configuration Validation",
+      "process_name": "Configuration and Extensibility",
+      "preconditions": "No configuration currently loaded.",
+      "test_data": "Synthetic configuration with two legal entity records sharing the same identifier 'LE_DUP'.",
+      "steps": [
+        {
+          "action": "Navigate to Load Configuration page and upload the duplicate\u2011identifier file.",
+          "expected_result": "System parses the file."
+        },
+        {
+          "action": "Attempt to start the load.",
+          "expected_result": "System aborts the load and displays an error about duplicate legal entity identifiers."
+        }
+      ],
+      "expected_result": "Load operation fails, preventing creation of entities with non\u2011unique identifiers.",
+      "business_rules": "Legal entity identifiers must be unique within a configuration.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Rollback Configuration Load on Validation Failure - Integration",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Configuration Transaction Management",
+      "process_name": "Configuration and Extensibility",
+      "preconditions": "No configuration loaded; synthetic file contains a mix of valid and invalid records.",
+      "test_data": "Synthetic configuration where one division record is missing a required attribute.",
+      "steps": [
+        {
+          "action": "Navigate to Load Configuration page and upload the mixed\u2011validity file.",
+          "expected_result": "System begins validation."
+        },
+        {
+          "action": "Detect validation error on the incomplete division.",
+          "expected_result": "System rolls back any partial creation and presents a comprehensive error report."
+        }
+      ],
+      "expected_result": "No enterprise entities are persisted; the system remains unchanged after the failed load.",
+      "business_rules": "Configuration load must be atomic; any validation failure triggers a full rollback.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
+      ]
+    },
+    {
+      "tc_name": "Enforce Single Configuration Load Restriction - UI Validation",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Configuration Load UI",
+      "process_name": "Configuration and Extensibility",
+      "preconditions": "A configuration has already been loaded.",
+      "test_data": "Synthetic second configuration file.",
+      "steps": [
+        {
+          "action": "Navigate to Load Configuration page.",
+          "expected_result": "Page is displayed."
+        },
+        {
+          "action": "Observe that the 'Load' button is disabled or a warning message is shown indicating a configuration already exists.",
+          "expected_result": "User cannot initiate a new load operation."
+        }
+      ],
+      "expected_result": "UI prevents initiation of a second configuration load, reinforcing the one\u2011configuration rule.",
+      "business_rules": "Only one configuration may exist; the UI must enforce this constraint before processing.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T05:08:35.403376+00:00"
+}

@@ -107,21 +107,25 @@ def _save_state(state: dict) -> None:
     _SEED_STATE_FILE.write_text(json.dumps(state, indent=2))
 
 
-def _sample_l3_names(pillar: dict, limit: int = 20) -> list:
+def _sample_l3_names(pillar: dict, limit: int = 20, l1_filter: str = None) -> list:
     names = []
     for l1_name, l2s in (pillar.get("l1s") or {}).items():
+        if l1_filter and l1_name != l1_filter:
+            continue
         for l2_name, l3_list in (l2s or {}).items():
             for l3_name in (l3_list or []):
                 names.append(f"{l1_name} > {l2_name} > {l3_name}")
     return names[:limit]
 
 
-def _touchpoints_for_pillar(l0_name: str, catalog: dict) -> list:
+def _touchpoints_for_pillar(l0_name: str, catalog: dict, l1_filter: str = None) -> list:
     """The integration catalog is keyed by module name, not L0 pillar name —
     collect every touchpoint from any module whose name overlaps this
-    pillar's words, since a pillar spans several modules. Best-effort, not
-    exact — this is prompt grounding, not a validated mapping."""
-    words = {w.lower() for w in re.findall(r"[A-Za-z]+", l0_name) if len(w) > 3}
+    pillar's (or, when --l1 narrows scope, the L1's) words, since a pillar
+    spans several modules. Best-effort, not exact — this is prompt
+    grounding, not a validated mapping."""
+    name_for_words = l1_filter or l0_name
+    words = {w.lower() for w in re.findall(r"[A-Za-z]+", name_for_words) if len(w) > 3}
     hits = []
     for module_name, touchpoints in catalog.items():
         mod_words = {w.lower() for w in re.findall(r"[A-Za-z]+", module_name) if len(w) > 3}
@@ -130,22 +134,26 @@ def _touchpoints_for_pillar(l0_name: str, catalog: dict) -> list:
     return hits
 
 
-def _generate_flows_for_pillar(l0_name: str, pillar: dict, count: int, catalog: dict) -> list:
-    import anthropic
+def _generate_flows_for_pillar(l0_name: str, pillar: dict, count: int, catalog: dict, l1_filter: str = None) -> list:
+    from core.test_generator import call_ai, create_ai_client, _call_with_provider_fallback
+    from core.enterprise_provider import get_enterprise_providers
 
-    api_key = os.environ.get("ANTHROPIC_API_KEY", "")
-    if not api_key:
-        logger.error("ANTHROPIC_API_KEY not set — cannot seed E2E flows")
+    providers = get_enterprise_providers()
+    if not providers:
+        logger.error("No AI provider configured — cannot seed E2E flows")
         return []
+    provider, api_key, model = providers[0]
 
-    l3_names = _sample_l3_names(pillar)
-    touchpoints = _touchpoints_for_pillar(l0_name, catalog)
+    l3_names = _sample_l3_names(pillar, l1_filter=l1_filter)
+    touchpoints = _touchpoints_for_pillar(l0_name, catalog, l1_filter=l1_filter)
     touchpoint_lines = "\n".join(
         f"- {t['name']} ({t.get('direction', '')}): {t.get('description', '')}"
         for t in touchpoints[:8]
     ) or "(no specific integration touchpoints catalogued for this pillar yet — use standard Oracle Fusion integration patterns if a flow naturally needs one)"
 
+    scope_line = f"Scope (L1): {l1_filter}\n" if l1_filter else ""
     user_prompt = f"""Pillar (L0): {l0_name}
+{scope_line}
 
 Available L1 > L2 > L3 processes to draw from (use real names, do not invent new ones):
 {chr(10).join('- ' + n for n in l3_names)}
@@ -158,15 +166,13 @@ a flow with an external/third-party integration variant, a flow with an
 exception/return path) — each chaining together 3-6 of the L3 processes
 listed above in operational order."""
 
-    client = anthropic.Anthropic(api_key=api_key, timeout=240.0)
     try:
-        response = client.messages.create(
-            model=_MODEL,
-            max_tokens=8000,
-            system=_SYSTEM_PROMPT,
-            messages=[{"role": "user", "content": user_prompt}],
+        client = create_ai_client(provider, api_key)
+        raw = _call_with_provider_fallback(
+            call_ai, client, provider, model, _SYSTEM_PROMPT, user_prompt,
+            max_tokens=8000, allow_tight_tpm=True, call_purpose="e2e_flow_seed",
         )
-        raw = response.content[0].text.strip()
+        raw = raw.strip()
         raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)
         flows = json.loads(raw)
         return flows if isinstance(flows, list) else []
@@ -206,39 +212,41 @@ def _flow_to_tc(flow: dict, l0_name: str, valid_l3_paths: set) -> dict:
     }
 
 
-def seed_pillar(l0_name: str, pillar: dict, count: int, catalog: dict) -> dict:
+def seed_pillar(l0_name: str, pillar: dict, count: int, catalog: dict, l1_filter: str = None) -> dict:
     from core.knowledge_base import KnowledgeBase
 
-    flows = _generate_flows_for_pillar(l0_name, pillar, count, catalog)
+    flows = _generate_flows_for_pillar(l0_name, pillar, count, catalog, l1_filter=l1_filter)
     if not flows:
         return {"l0": l0_name, "queued": 0, "reason": "no flows generated"}
 
-    valid_l3_paths = {f"{l0_name} > {n}" for n in _sample_l3_names(pillar, limit=10_000)}
+    valid_l3_paths = {f"{l0_name} > {n}" for n in _sample_l3_names(pillar, limit=10_000, l1_filter=l1_filter)}
     tcs = [_flow_to_tc(f, l0_name, valid_l3_paths) for f in flows]
 
+    module_label = l1_filter or l0_name
     kb = KnowledgeBase()
     requirements = {
-        "module": l0_name,
+        "module": module_label,
         "release": "AUTO",
-        "process_name": f"{l0_name} — End-to-End Flows",
+        "process_name": f"{module_label} — End-to-End Flows",
         "functional_requirements": [
-            {"fr_id": f"E2E-{i+1}", "description": f.get("flow_name", l0_name)}
+            {"fr_id": f"E2E-{i+1}", "description": f.get("flow_name", module_label)}
             for i, f in enumerate(flows)
         ],
     }
     test_data = {"test_cases": tcs}
-    params = {"module": l0_name, "oracle_release": "AUTO", "doc_type": "e2e_flow_seed"}
+    params = {"module": module_label, "oracle_release": "AUTO", "doc_type": "e2e_flow_seed"}
     job_stats = {"elapsed_seconds": 0}
 
     result = kb.queue_for_review(requirements, test_data, params, job_stats)
     logger.info("Seeded %-30s → queued=%d duplicates_skipped=%d",
-                l0_name, result.get("queued", 0), result.get("duplicates_skipped", 0))
-    return {"l0": l0_name, **result}
+                module_label, result.get("queued", 0), result.get("duplicates_skipped", 0))
+    return {"l0": l0_name, "l1": l1_filter, **result}
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--l0", help="Only seed this single L0 pillar (e.g. 'Order to Cash')")
+    parser.add_argument("--l1", help="Further narrow to a single L1 within --l0 (e.g. 'Transportation Management')")
     parser.add_argument("--count-per-l0", type=int, default=_FLOWS_PER_L0_DEFAULT,
                          help=f"Flows to draft per pillar (default {_FLOWS_PER_L0_DEFAULT})")
     parser.add_argument("--force", action="store_true", help="Re-seed even if already done")
@@ -252,12 +260,15 @@ def main():
     for l0_name, pillar in taxonomy.items():
         if args.l0 and l0_name != args.l0:
             continue
-        if not args.force and state.get(l0_name, {}).get("seeded"):
-            logger.info("Skipping %s — already seeded (use --force to redo)", l0_name)
+        if args.l1 and args.l1 not in (pillar.get("l1s") or {}):
             continue
-        result = seed_pillar(l0_name, pillar, args.count_per_l0, catalog)
+        state_key = args.l1 if args.l1 else l0_name
+        if not args.force and state.get(state_key, {}).get("seeded"):
+            logger.info("Skipping %s — already seeded (use --force to redo)", state_key)
+            continue
+        result = seed_pillar(l0_name, pillar, args.count_per_l0, catalog, l1_filter=args.l1)
         results.append(result)
-        state[l0_name] = {
+        state[state_key] = {
             "seeded": True,
             "seeded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "queued": result.get("queued", 0),

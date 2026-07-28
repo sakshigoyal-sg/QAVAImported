@@ -1,0 +1,542 @@
+{
+  "kb_id": "225dfcbc-0220-435f-a9df-ef732d91063c",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:18:40.007794+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:18:40.007801+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Self Service Financials",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Self Service Financials \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "advance",
+    "allocation",
+    "application",
+    "approved",
+    "auto",
+    "capture",
+    "cash",
+    "completion",
+    "cost",
+    "email\u2011based",
+    "exceeds",
+    "expense",
+    "file",
+    "inquiry",
+    "invalid",
+    "malformed",
+    "matching",
+    "missing",
+    "module_seed",
+    "percentage",
+    "percentages",
+    "policy",
+    "receipt",
+    "self service financials",
+    "successful",
+    "touchless",
+    "unsupported",
+    "valid"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 5,
+    "negative_count": 5,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Self Service Financials \u2014 Coverage Expansion",
+    "module": "Self Service Financials",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "SELF-1",
+        "description": "Expense Policy Inquiry - Touchless Validation"
+      },
+      {
+        "fr_id": "SELF-2",
+        "description": "Expense Policy Inquiry - Missing Policy Configuration"
+      },
+      {
+        "fr_id": "SELF-3",
+        "description": "Receipt Capture and Matching - Successful OCR"
+      },
+      {
+        "fr_id": "SELF-4",
+        "description": "Receipt Capture - Unsupported File Type"
+      },
+      {
+        "fr_id": "SELF-5",
+        "description": "Email\u2011Based Expense Completion - Successful Flow"
+      },
+      {
+        "fr_id": "SELF-6",
+        "description": "Email\u2011Based Expense Completion - Malformed Email"
+      },
+      {
+        "fr_id": "SELF-7",
+        "description": "Cash Advance Application - Approved"
+      },
+      {
+        "fr_id": "SELF-8",
+        "description": "Cash Advance Application - Exceeds Limit"
+      },
+      {
+        "fr_id": "SELF-9",
+        "description": "Cost Allocation - Valid Percentages"
+      },
+      {
+        "fr_id": "SELF-10",
+        "description": "Cost Allocation - Invalid Percentage Total"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Expense Policy Inquiry - Touchless Validation",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Expense Policy Inquiry",
+      "process_name": "Self Service Financials",
+      "preconditions": "Expenses Policy Agent is enabled and configured; user has a pending expense report.",
+      "test_data": "Expense report with line items totaling $1,200; policy rules: max $2,000 per report.",
+      "steps": [
+        {
+          "action": "Navigate to the expense report and select 'Policy Inquiry' using the Expenses Policy Agent.",
+          "expected_result": "System automatically evaluates the report against policy without user interaction."
+        },
+        {
+          "action": "Review the policy compliance summary displayed.",
+          "expected_result": "Summary shows 'Compliant' with no policy violations."
+        }
+      ],
+      "expected_result": "Expense report is confirmed compliant; no manual policy checks required.",
+      "business_rules": "Expense reports must not exceed defined policy limits; touchless inquiry should auto\u2011validate.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
+      ]
+    },
+    {
+      "tc_name": "Expense Policy Inquiry - Missing Policy Configuration",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Expense Policy Inquiry",
+      "process_name": "Self Service Financials",
+      "preconditions": "Expenses Policy Agent is enabled but no policy rules are defined for the user\u2019s legal entity.",
+      "test_data": "Expense report with any amount.",
+      "steps": [
+        {
+          "action": "User invokes 'Policy Inquiry' on the expense report.",
+          "expected_result": "System displays an error indicating that no applicable policy is configured."
+        }
+      ],
+      "expected_result": "User receives a clear error message and cannot complete the inquiry.",
+      "business_rules": "Policy inquiry must fail when no policy is applicable.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
+      ]
+    },
+    {
+      "tc_name": "Receipt Capture and Matching - Successful OCR",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Receipt Capture",
+      "process_name": "Self Service Financials",
+      "preconditions": "Expenses Agent is enabled; OCR service is active.",
+      "test_data": "JPEG receipt image of $45.67 total.",
+      "steps": [
+        {
+          "action": "Upload the receipt image to the expense line item.",
+          "expected_result": "System extracts amount $45.67 and auto\u2011populates the line item."
+        },
+        {
+          "action": "Confirm the captured amount matches the line item total.",
+          "expected_result": "Match is confirmed; status shows 'Receipt Matched'."
+        }
+      ],
+      "expected_result": "Receipt is captured, OCR extracts correct amount, and line item is automatically matched.",
+      "business_rules": "Receipt capture must accurately extract monetary values via OCR.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
+      ]
+    },
+    {
+      "tc_name": "Receipt Capture - Unsupported File Type",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Receipt Capture",
+      "process_name": "Self Service Financials",
+      "preconditions": "Expenses Agent is enabled.",
+      "test_data": "PDF file containing a scanned receipt.",
+      "steps": [
+        {
+          "action": "Attempt to upload the PDF as a receipt image.",
+          "expected_result": "System rejects the file and displays a message that only image formats (JPEG/PNG) are supported."
+        }
+      ],
+      "expected_result": "Upload is prevented with a clear validation error.",
+      "business_rules": "Only supported image formats may be used for receipt capture.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
+      ]
+    },
+    {
+      "tc_name": "Email\u2011Based Expense Completion - Successful Flow",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Email\u2011Based Expense Completion",
+      "process_name": "Self Service Financials",
+      "preconditions": "User email address is registered; Expenses Agent is enabled.",
+      "test_data": "Email with subject 'Expense Report 12345' and attached receipt image.",
+      "steps": [
+        {
+          "action": "Send the email to the configured expense processing address.",
+          "expected_result": "System parses the email, creates a new expense line, and attaches the receipt."
+        },
+        {
+          "action": "Open the expense report in Self Service Financials.",
+          "expected_result": "New line item appears with the attached receipt and correct amount."
+        }
+      ],
+      "expected_result": "Expense report is updated automatically from the email content.",
+      "business_rules": "Email\u2011based expense creation must map subject and attachments to report lines.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
+      ]
+    },
+    {
+      "tc_name": "Email\u2011Based Expense Completion - Malformed Email",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Email\u2011Based Expense Completion",
+      "process_name": "Self Service Financials",
+      "preconditions": "User email address is registered; Expenses Agent is enabled.",
+      "test_data": "Email with missing subject and no attachment.",
+      "steps": [
+        {
+          "action": "Send the malformed email to the expense processing address.",
+          "expected_result": "System returns a bounce message indicating missing required information."
+        }
+      ],
+      "expected_result": "User receives a failure notification; no expense is created.",
+      "business_rules": "Email must contain a valid subject pattern and at least one attachment.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
+      ]
+    },
+    {
+      "tc_name": "Cash Advance Application - Approved",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Cash Advance",
+      "process_name": "Self Service Financials",
+      "preconditions": "Cash Advance feature is enabled via opt\u2011in; user has sufficient credit limit.",
+      "test_data": "Cash advance request of $500; user credit limit $2,000.",
+      "steps": [
+        {
+          "action": "Open the Cash Advance application screen and submit the $500 request.",
+          "expected_result": "System validates limit and approves the request, generating a cash advance transaction."
+        },
+        {
+          "action": "Verify the transaction appears in the user's pending advances list.",
+          "expected_result": "Advance is listed with status 'Approved'."
+        }
+      ],
+      "expected_result": "Cash advance is successfully created and visible to the user.",
+      "business_rules": "Advance amount must not exceed user\u2019s remaining credit limit.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+        "Source to Pay > Payables > Manage Expenses > Request Travel Authorization or Cash Advance"
+      ]
+    },
+    {
+      "tc_name": "Cash Advance Application - Exceeds Limit",
+      "test_type": "Boundary",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Cash Advance",
+      "process_name": "Self Service Financials",
+      "preconditions": "Cash Advance feature is enabled via opt\u2011in; user credit limit $1,000, already used $900.",
+      "test_data": "Cash advance request of $200.",
+      "steps": [
+        {
+          "action": "Submit the $200 cash advance request.",
+          "expected_result": "System rejects the request with an error stating 'Requested amount exceeds available credit limit'."
+        }
+      ],
+      "expected_result": "Request is denied; error message clearly indicates the limit breach.",
+      "business_rules": "Total advances must stay within the defined credit limit.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+        "Source to Pay > Payables > Manage Expenses > Request Travel Authorization or Cash Advance"
+      ]
+    },
+    {
+      "tc_name": "Cost Allocation - Valid Percentages",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Cost Allocation",
+      "process_name": "Self Service Financials",
+      "preconditions": "Expenses Agent with Cost Allocation feature enabled; allocation rules defined.",
+      "test_data": "Expense line $1,000; allocation split 60% to Department A, 40% to Department B.",
+      "steps": [
+        {
+          "action": "Enter allocation percentages on the expense line.",
+          "expected_result": "System accepts the percentages and distributes amounts accordingly."
+        },
+        {
+          "action": "Post the expense report.",
+          "expected_result": "Journal entries reflect $600 to Department A and $400 to Department B."
+        }
+      ],
+      "expected_result": "Cost is allocated correctly per the defined percentages.",
+      "business_rules": "Allocation percentages must total 100% and map to valid cost centers.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
+      ]
+    },
+    {
+      "tc_name": "Cost Allocation - Invalid Percentage Total",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Cost Allocation",
+      "process_name": "Self Service Financials",
+      "preconditions": "Expenses Agent with Cost Allocation feature enabled.",
+      "test_data": "Expense line $800; allocation entered as 70% to Dept X, 20% to Dept Y (total 90%).",
+      "steps": [
+        {
+          "action": "Attempt to save the allocation.",
+          "expected_result": "System displays validation error: 'Allocation percentages must total 100%'."
+        }
+      ],
+      "expected_result": "Allocation is not saved; user must correct percentages.",
+      "business_rules": "Allocation percentages must sum to exactly 100%.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
+      ]
+    },
+    {
+      "tc_name": "Feature Usage Without Opt\u2011In - Expenses Agent Enhancements",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Expenses Agent",
+      "process_name": "Self Service Financials",
+      "preconditions": "Expenses Agent is installed but the specific enhancements (e.g., Receipt Capture) have not been opted\u2011in.",
+      "test_data": "Attempt to use receipt capture on an expense line.",
+      "steps": [
+        {
+          "action": "Select 'Capture Receipt' option.",
+          "expected_result": "System shows message 'Feature not enabled. Contact administrator to opt\u2011in.'"
+        }
+      ],
+      "expected_result": "Feature is inaccessible until opt\u2011in is performed.",
+      "business_rules": "Features requiring opt\u2011in must be blocked until configuration is completed.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
+      ]
+    },
+    {
+      "tc_name": "Enable Opt\u2011In for Expenses Agent Enhancements",
+      "test_type": "Configuration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Configuration",
+      "process_name": "Self Service Financials",
+      "preconditions": "Administrator access; Expenses Agent installed.",
+      "test_data": "Opt\u2011in flag for 'Receipt Capture' set to true.",
+      "steps": [
+        {
+          "action": "Navigate to the configuration page for Expenses Agent and enable the 'Receipt Capture' feature.",
+          "expected_result": "System saves the setting and displays confirmation."
+        },
+        {
+          "action": "Log in as a regular user and attempt receipt capture.",
+          "expected_result": "Feature is now available and functions as expected."
+        }
+      ],
+      "expected_result": "Opt\u2011in configuration succeeds and feature becomes usable.",
+      "business_rules": "Opt\u2011in must persist and be enforceable per tenant.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
+      ]
+    },
+    {
+      "tc_name": "Integration with J.P. Morgan Corporate Cards - Successful Sync",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Expense Integration",
+      "process_name": "Self Service Financials",
+      "preconditions": "Corporate card integration configured; J.P. Morgan API credentials valid.",
+      "test_data": "Corporate card transaction of $250 on 2024\u201107\u201115.",
+      "steps": [
+        {
+          "action": "Run the scheduled card import job.",
+          "expected_result": "Transaction is retrieved and appears as a draft expense line in Self Service Financials."
+        },
+        {
+          "action": "User reviews and submits the expense.",
+          "expected_result": "Expense is posted without errors."
+        }
+      ],
+      "expected_result": "Card transaction is correctly imported and processed as an expense.",
+      "business_rules": "External card data must map to expense fields and respect policy validation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity"
+      ]
+    },
+    {
+      "tc_name": "Integration Failure - Card Service Unavailable",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Expense Integration",
+      "process_name": "Self Service Financials",
+      "preconditions": "Corporate card integration configured; J.P. Morgan API endpoint is down.",
+      "test_data": "Attempted import during service outage.",
+      "steps": [
+        {
+          "action": "Execute the card import job.",
+          "expected_result": "System logs a connectivity error and sends a notification to the administrator."
+        },
+        {
+          "action": "User checks the import status page.",
+          "expected_result": "Status shows 'Failed' with error details."
+        }
+      ],
+      "expected_result": "Graceful handling of external service failure with appropriate alerts.",
+      "business_rules": "Integration failures must not corrupt existing expense data and must be reported.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
+      ]
+    },
+    {
+      "tc_name": "Reconciliation After Policy Change",
+      "test_type": "Reconciliation",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Policy Reconciliation",
+      "process_name": "Self Service Financials",
+      "preconditions": "Existing expense report approved under old policy; new policy reduces max per line to $300.",
+      "test_data": "Approved expense line of $350.",
+      "steps": [
+        {
+          "action": "Trigger the policy reconciliation batch process.",
+          "expected_result": "System re\u2011evaluates the approved expense against the new policy."
+        },
+        {
+          "action": "Review the reconciliation report.",
+          "expected_result": "Report flags the $350 line as non\u2011compliant and suggests corrective action."
+        }
+      ],
+      "expected_result": "Policy change retroactively identifies non\u2011compliant expenses for correction.",
+      "business_rules": "Reconciliation must detect expenses that become non\u2011compliant after policy updates.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:33.416112+00:00"
+}

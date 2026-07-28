@@ -1,0 +1,415 @@
+{
+  "kb_id": "19a24308-820a-4cc7-abba-a1c2e6cb38cc",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-27T15:07:25.014152+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-25T15:07:25.014162+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Transportation Management",
+    "oracle_release": "AUTO",
+    "doc_type": "otm_test_case_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Transportation Management \u2014 Manage Transportation Orders",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "auto",
+    "cancellation",
+    "change",
+    "consolidation",
+    "decrease",
+    "entry",
+    "inbound",
+    "increase",
+    "integration",
+    "invalid",
+    "manual",
+    "missing",
+    "multiple",
+    "order",
+    "orders",
+    "otm_test_case_seed",
+    "partial",
+    "post-capture",
+    "propagation",
+    "quantity",
+    "release",
+    "shipment",
+    "single",
+    "splitting",
+    "transportation management",
+    "unplanned",
+    "valid"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 8,
+    "requirements_count": 8,
+    "elapsed_seconds": 0,
+    "positive_count": 5,
+    "negative_count": 1,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Transportation Management \u2014 Manage Transportation Orders",
+    "module": "Transportation Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "OTM-MANA-1",
+        "description": "Manual Order Entry - Single Line Item"
+      },
+      {
+        "fr_id": "OTM-MANA-2",
+        "description": "Inbound Order Integration - Valid Release"
+      },
+      {
+        "fr_id": "OTM-MANA-3",
+        "description": "Order Consolidation - Multiple Orders to Single Shipment"
+      },
+      {
+        "fr_id": "OTM-MANA-4",
+        "description": "Order Splitting - Partial Shipment Due to Capacity"
+      },
+      {
+        "fr_id": "OTM-MANA-5",
+        "description": "Quantity Change Post-Capture - Increase Quantity"
+      },
+      {
+        "fr_id": "OTM-MANA-6",
+        "description": "Cancellation of Unplanned Order Release"
+      },
+      {
+        "fr_id": "OTM-MANA-7",
+        "description": "Invalid Order Entry - Missing Required Fields"
+      },
+      {
+        "fr_id": "OTM-MANA-8",
+        "description": "Change Propagation - Quantity Decrease on Planned Shipment"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Manual Order Entry - Single Line Item",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Manage Transportation Orders",
+      "sub_capability": "[Capture Transportation Orders] Manual transportation order entry",
+      "process_name": "Transportation Management",
+      "preconditions": "User has 'Order Base Manager' role. Required master data (locations, items) exists.",
+      "test_data": "Order ID: ORD_MANUAL_001, Source Location: Chicago Warehouse, Destination Location: Dallas DC, Item: Product A, Quantity: 100, Weight: 1000 lbs, Volume: 500 cu ft, Ready Date: T+1, Ship Date: T+2",
+      "steps": [
+        {
+          "action": "Navigate to Order Management > Order Base > New Order Base.",
+          "expected_result": "New Order Base screen is displayed."
+        },
+        {
+          "action": "Enter Order Base ID, Source Location, Destination Location, Ready Date, Ship Date.",
+          "expected_result": "Order header details are populated."
+        },
+        {
+          "action": "Add a new Order Release Line: Item ID, Quantity, Weight, Volume.",
+          "expected_result": "Order line item is added to the order."
+        },
+        {
+          "action": "Click 'Finished'.",
+          "expected_result": "Order Base is created successfully and visible in the Order Base list."
+        }
+      ],
+      "expected_result": "A single-line transportation order is successfully created manually in OTM.",
+      "business_rules": "N/A",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Court Orders"
+      ]
+    },
+    {
+      "tc_name": "Inbound Order Integration - Valid Release",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Transportation Orders",
+      "sub_capability": "[Capture Transportation Orders] Inbound order integration (Order Management order release)",
+      "process_name": "Transportation Management",
+      "preconditions": "Integration between Order Management (e.g., Oracle Fusion Cloud SCM Order Management) and OTM is configured and active. Required master data (locations, items, customers) is synchronized.",
+      "test_data": "Order ID: OM_INT_002 (from external system), Source Location: External Plant A, Destination Location: Customer B, Item: Product X, Quantity: 50, Ready Date: T+1, Ship Date: T+2",
+      "steps": [
+        {
+          "action": "Trigger an order release from the integrated Order Management system.",
+          "expected_result": "Order release message is sent to OTM."
+        },
+        {
+          "action": "Monitor OTM Integration > Integration Manager for inbound XML.",
+          "expected_result": "Inbound XML for Order Release is received and processed successfully."
+        },
+        {
+          "action": "Navigate to Order Management > Order Release and search for the integrated Order ID.",
+          "expected_result": "Order Release with the specified ID is found and displays correct details (locations, items, quantities)."
+        }
+      ],
+      "expected_result": "An order release from an external Order Management system is successfully integrated and created as an Order Release in OTM.",
+      "business_rules": "N/A",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
+      ]
+    },
+    {
+      "tc_name": "Order Consolidation - Multiple Orders to Single Shipment",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Manage Transportation Orders",
+      "sub_capability": "[Process Transportation Orders] Order consolidation across shipments",
+      "process_name": "Transportation Management",
+      "preconditions": "Two or more Order Releases exist with compatible attributes (same source, destination, ready/ship dates, service provider compatibility). A suitable Public or Private 'Buy' shipment group is configured.",
+      "test_data": "Order Release 1: ORD_CONSOL_001, Source: Warehouse A, Dest: Customer C, Item: Product Y, Qty: 20, Ready: T+1, Ship: T+2. Order Release 2: ORD_CONSOL_002, Source: Warehouse A, Dest: Customer C, Item: Product Z, Qty: 30, Ready: T+1, Ship: T+2.",
+      "steps": [
+        {
+          "action": "Navigate to Order Management > Order Release. Select ORD_CONSOL_001 and ORD_CONSOL_002.",
+          "expected_result": "Both order releases are selected."
+        },
+        {
+          "action": "Click 'Actions' > 'Shipment Management' > 'Build Shipments'.",
+          "expected_result": "Shipment planning process is initiated."
+        },
+        {
+          "action": "Review the created shipments in Shipment Management > Shipments.",
+          "expected_result": "A single shipment is created containing both order releases, respecting capacity and service time constraints."
+        }
+      ],
+      "expected_result": "Multiple compatible order releases are successfully consolidated into a single planned shipment.",
+      "business_rules": "Order releases must share common attributes (e.g., origin, destination, dates) to be consolidated. Capacity and service time constraints must be respected.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Court Orders"
+      ]
+    },
+    {
+      "tc_name": "Order Splitting - Partial Shipment Due to Capacity",
+      "test_type": "Boundary",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Manage Transportation Orders",
+      "sub_capability": "[Process Transportation Orders] Order splitting / partial shipment",
+      "process_name": "Transportation Management",
+      "preconditions": "An Order Release exists that exceeds the capacity of available equipment or a configured 'Max Ship Unit Count' for a single shipment. A suitable Public or Private 'Buy' shipment group is configured.",
+      "test_data": "Order Release: ORD_SPLIT_003, Source: Plant B, Dest: DC D, Item: Bulk Material, Quantity: 5000 units (exceeds single truck capacity), Ready: T+1, Ship: T+2. Equipment Group: TRUCK_40FT (capacity: 3000 units).",
+      "steps": [
+        {
+          "action": "Navigate to Order Management > Order Release. Select ORD_SPLIT_003.",
+          "expected_result": "Order release is selected."
+        },
+        {
+          "action": "Click 'Actions' > 'Shipment Management' > 'Build Shipments'.",
+          "expected_result": "Shipment planning process is initiated."
+        },
+        {
+          "action": "Review the created shipments in Shipment Management > Shipments.",
+          "expected_result": "Two shipments are created for ORD_SPLIT_003: one with 3000 units and another with 2000 units, each using a TRUCK_40FT equipment."
+        }
+      ],
+      "expected_result": "A single order release is successfully split into multiple shipments due to capacity constraints, with each shipment carrying a partial quantity.",
+      "business_rules": "Order splitting occurs when an order's quantity exceeds the capacity of a single available resource (e.g., truck, container).",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Court Orders"
+      ]
+    },
+    {
+      "tc_name": "Quantity Change Post-Capture - Increase Quantity",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Manage Transportation Orders",
+      "sub_capability": "[Change Transportation Orders] Quantity, date, and address changes post-capture",
+      "process_name": "Transportation Management",
+      "preconditions": "An Order Release (ORD_CHANGE_004) exists and is not yet planned into a shipment.",
+      "test_data": "Order Release: ORD_CHANGE_004, Item: Product K, Initial Quantity: 100. New Quantity: 120.",
+      "steps": [
+        {
+          "action": "Navigate to Order Management > Order Release. Search for ORD_CHANGE_004.",
+          "expected_result": "Order Release is found."
+        },
+        {
+          "action": "Open the Order Release and navigate to the 'Order Release Line' tab.",
+          "expected_result": "Order release line details are displayed."
+        },
+        {
+          "action": "Edit the quantity for 'Product K' from 100 to 120.",
+          "expected_result": "Quantity field is updated."
+        },
+        {
+          "action": "Click 'Save'.",
+          "expected_result": "Order Release is saved with the new quantity."
+        },
+        {
+          "action": "Verify the updated quantity in the Order Release details.",
+          "expected_result": "The quantity for Product K is now 120."
+        }
+      ],
+      "expected_result": "The quantity of an item on an unplanned order release is successfully updated.",
+      "business_rules": "N/A",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Transportation Orders > Change Transportation Orders",
+        "Product Lifecycle Management > Product Management > Manage Product Data Governance > Manage Product Change Orders"
+      ]
+    },
+    {
+      "tc_name": "Cancellation of Unplanned Order Release",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Manage Transportation Orders",
+      "sub_capability": "[Change Transportation Orders] Cancellation before/after planning",
+      "process_name": "Transportation Management",
+      "preconditions": "An Order Release (ORD_CANCEL_005) exists and is not yet planned into a shipment.",
+      "test_data": "Order Release: ORD_CANCEL_005, Status: NEW",
+      "steps": [
+        {
+          "action": "Navigate to Order Management > Order Release. Search for ORD_CANCEL_005.",
+          "expected_result": "Order Release is found."
+        },
+        {
+          "action": "Select ORD_CANCEL_005 and click 'Actions' > 'Order Release' > 'Cancel Order Release'.",
+          "expected_result": "Confirmation dialog for cancellation is displayed."
+        },
+        {
+          "action": "Confirm the cancellation.",
+          "expected_result": "Order Release status is updated."
+        },
+        {
+          "action": "Verify the status of ORD_CANCEL_005.",
+          "expected_result": "The Order Release status is 'CANCELLED'."
+        }
+      ],
+      "expected_result": "An unplanned order release is successfully cancelled in OTM.",
+      "business_rules": "N/A",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
+      ]
+    },
+    {
+      "tc_name": "Invalid Order Entry - Missing Required Fields",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Manage Transportation Orders",
+      "sub_capability": "[Capture Transportation Orders] Manual transportation order entry",
+      "process_name": "Transportation Management",
+      "preconditions": "User has 'Order Base Manager' role.",
+      "test_data": "Order ID: ORD_INVALID_006, Source Location: (empty), Destination Location: Dallas DC, Item: Product B, Quantity: 50",
+      "steps": [
+        {
+          "action": "Navigate to Order Management > Order Base > New Order Base.",
+          "expected_result": "New Order Base screen is displayed."
+        },
+        {
+          "action": "Enter Order Base ID, Destination Location, Ready Date, Ship Date. Leave 'Source Location' blank.",
+          "expected_result": "Order header details are partially populated."
+        },
+        {
+          "action": "Add a new Order Release Line: Item ID, Quantity.",
+          "expected_result": "Order line item is added."
+        },
+        {
+          "action": "Click 'Finished'.",
+          "expected_result": "Validation error message is displayed."
+        }
+      ],
+      "expected_result": "OTM prevents the creation of an order base due to missing mandatory fields (e.g., Source Location) and displays an appropriate error message.",
+      "business_rules": "Mandatory fields (e.g., Source Location, Destination Location) must be populated for order creation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Court Orders"
+      ]
+    },
+    {
+      "tc_name": "Change Propagation - Quantity Decrease on Planned Shipment",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Transportation Orders",
+      "sub_capability": "[Change Transportation Orders] Change propagation to already-planned shipments",
+      "process_name": "Transportation Management",
+      "preconditions": "An Order Release (ORD_PROPAGATE_007) is planned into a single shipment (SHIP_007). The shipment is in a 'Planned' status, not yet 'Tendered' or 'In-Transit'.",
+      "test_data": "Order Release: ORD_PROPAGATE_007, Item: Product C, Initial Quantity: 200. Shipment: SHIP_007 (contains ORD_PROPAGATE_007). New Quantity for ORD_PROPAGATE_007: 150.",
+      "steps": [
+        {
+          "action": "Navigate to Order Management > Order Release. Search for ORD_PROPAGATE_007.",
+          "expected_result": "Order Release is found."
+        },
+        {
+          "action": "Open the Order Release and navigate to the 'Order Release Line' tab. Edit the quantity for 'Product C' from 200 to 150.",
+          "expected_result": "Quantity field is updated."
+        },
+        {
+          "action": "Click 'Save'.",
+          "expected_result": "Order Release is saved. OTM should prompt for shipment re-planning or display a warning/error."
+        },
+        {
+          "action": "Navigate to Shipment Management > Shipments. Search for SHIP_007.",
+          "expected_result": "Shipment SHIP_007 is found."
+        },
+        {
+          "action": "Verify the status and contents of SHIP_007.",
+          "expected_result": "The shipment status should indicate a need for re-planning (e.g., 'PLANNED - MODIFIED') or the shipment should be automatically re-rated/re-optimized, reflecting the new quantity, or a new shipment created for the remaining quantity if the original shipment is locked."
+        }
+      ],
+      "expected_result": "A quantity decrease on a planned order release triggers a re-evaluation or re-planning of the associated shipment, potentially updating the shipment's details or status to reflect the change.",
+      "business_rules": "Changes to order releases that are already planned into shipments must propagate to those shipments, potentially requiring re-planning, re-rating, or status updates.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Transportation Orders > Change Transportation Orders",
+        "Product Lifecycle Management > Product Management > Manage Product Data Governance > Manage Product Change Orders"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-27T15:45:59.598462+00:00"
+}

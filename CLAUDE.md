@@ -188,6 +188,7 @@ oracle_test_framework/
 | `ENABLE_HYBRID_RETRIEVAL` | false | P2 | Vector + BM25 RRF fusion |
 | `ENABLE_RERANKING` | false | P2 | Cross-encoder post-reranking |
 | `RERANKER_MODEL` | cross-encoder/ms-marco-MiniLM-L-6-v2 | P2 | Reranker model |
+| `ENABLE_NAV_RESOLVER` | false | P2 | Resolve+verify Oracle Fusion Redwood navigation via retrieval (`core/nav_resolver.py`) before test-case generation, instead of letting the generator invent it |
 
 **Currently active (develop branch):** Flags 1–8 all ON.
 

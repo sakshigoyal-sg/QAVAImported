@@ -1,0 +1,767 @@
+{
+  "kb_id": "aa21bcee-77e2-49c4-b0fc-cb573bb71f71",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-27T18:04:34.171826+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-25T18:04:34.171831+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Order Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "auto",
+    "back-to-back",
+    "cancel",
+    "capture",
+    "change",
+    "create",
+    "drop",
+    "integration",
+    "line",
+    "module_seed",
+    "order",
+    "order management",
+    "promising",
+    "return",
+    "sales",
+    "shipment",
+    "split",
+    "system",
+    "transfer"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 22,
+    "requirements_count": 22,
+    "elapsed_seconds": 0,
+    "positive_count": 12,
+    "negative_count": 2,
+    "boundary_count": 0,
+    "security_count": 1
+  },
+  "requirements": {
+    "process_name": "Order Management \u2014 Coverage Expansion",
+    "module": "Order Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "ORDE-1",
+        "description": "Create Sales Order"
+      },
+      {
+        "fr_id": "ORDE-2",
+        "description": "Cancel Sales Order"
+      },
+      {
+        "fr_id": "ORDE-3",
+        "description": "Return Sales Order"
+      },
+      {
+        "fr_id": "ORDE-4",
+        "description": "Split Order Line"
+      },
+      {
+        "fr_id": "ORDE-5",
+        "description": "Change Order"
+      },
+      {
+        "fr_id": "ORDE-6",
+        "description": "Order Promising"
+      },
+      {
+        "fr_id": "ORDE-7",
+        "description": "Drop Shipment"
+      },
+      {
+        "fr_id": "ORDE-8",
+        "description": "Back-to-Back Order"
+      },
+      {
+        "fr_id": "ORDE-9",
+        "description": "Transfer Order"
+      },
+      {
+        "fr_id": "ORDE-10",
+        "description": "Order Capture System Integration"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Sales Order",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Order Entry",
+      "process_name": "Order Management",
+      "preconditions": "User has access to Order Management work area",
+      "test_data": "Customer and item details",
+      "steps": [
+        {
+          "action": "Click Create Order in Order Management work area",
+          "expected_result": "New sales order is created"
+        },
+        {
+          "action": "Enter customer and item details",
+          "expected_result": "Order is successfully created"
+        }
+      ],
+      "expected_result": "Sales order is created and visible in Order Management",
+      "business_rules": "Order Management creates a new sales order with customer and item details",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order"
+      ]
+    },
+    {
+      "tc_name": "Cancel Sales Order",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Order Management",
+      "process_name": "Order Management",
+      "preconditions": "Existing sales order",
+      "test_data": "Sales order number",
+      "steps": [
+        {
+          "action": "Search for existing sales order",
+          "expected_result": "Order is found"
+        },
+        {
+          "action": "Cancel the sales order",
+          "expected_result": "Order is successfully cancelled"
+        }
+      ],
+      "expected_result": "Sales order is cancelled and updated in Order Management",
+      "business_rules": "Order Management cancels a sales order and updates its status",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Lead to Order > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan"
+      ]
+    },
+    {
+      "tc_name": "Return Sales Order",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Order Management",
+      "process_name": "Order Management",
+      "preconditions": "Existing sales order",
+      "test_data": "Sales order number and return reason",
+      "steps": [
+        {
+          "action": "Search for existing sales order",
+          "expected_result": "Order is found"
+        },
+        {
+          "action": "Create a return order for the sales order",
+          "expected_result": "Return order is successfully created"
+        }
+      ],
+      "expected_result": "Return order is created and visible in Order Management",
+      "business_rules": "Order Management creates a return order for an existing sales order",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Lead to Order > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan"
+      ]
+    },
+    {
+      "tc_name": "Split Order Line",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Order Management",
+      "process_name": "Order Management",
+      "preconditions": "Existing sales order with multiple items",
+      "test_data": "Sales order number and item details",
+      "steps": [
+        {
+          "action": "Search for existing sales order",
+          "expected_result": "Order is found"
+        },
+        {
+          "action": "Split an order line",
+          "expected_result": "Order line is successfully split"
+        }
+      ],
+      "expected_result": "Order line is split and updated in Order Management",
+      "business_rules": "Order Management splits an order line into multiple lines",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns",
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Change Order",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Order Management",
+      "process_name": "Order Management",
+      "preconditions": "Existing sales order",
+      "test_data": "Sales order number and change details",
+      "steps": [
+        {
+          "action": "Search for existing sales order",
+          "expected_result": "Order is found"
+        },
+        {
+          "action": "Make changes to the sales order",
+          "expected_result": "Changes are successfully applied"
+        }
+      ],
+      "expected_result": "Sales order is updated with changes",
+      "business_rules": "Order Management updates a sales order with changes",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Change Location"
+      ]
+    },
+    {
+      "tc_name": "Order Promising",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Order Fulfillment",
+      "process_name": "Order Management",
+      "preconditions": "Existing sales order",
+      "test_data": "Sales order number and item details",
+      "steps": [
+        {
+          "action": "Search for existing sales order",
+          "expected_result": "Order is found"
+        },
+        {
+          "action": "Check order promising for the sales order",
+          "expected_result": "Order promising is successfully checked"
+        }
+      ],
+      "expected_result": "Order promising is updated and visible in Order Management",
+      "business_rules": "Order Management checks order promising for a sales order",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence",
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Analyze Order Fulfillment Performance"
+      ]
+    },
+    {
+      "tc_name": "Drop Shipment",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Order Fulfillment",
+      "process_name": "Order Management",
+      "preconditions": "Existing sales order",
+      "test_data": "Sales order number and item details",
+      "steps": [
+        {
+          "action": "Search for existing sales order",
+          "expected_result": "Order is found"
+        },
+        {
+          "action": "Check drop shipment for the sales order",
+          "expected_result": "Drop shipment is successfully checked"
+        }
+      ],
+      "expected_result": "Drop shipment is updated and visible in Order Management",
+      "business_rules": "Order Management checks drop shipment for a sales order",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence",
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Analyze Order Fulfillment Performance"
+      ]
+    },
+    {
+      "tc_name": "Back-to-Back Order",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Order Fulfillment",
+      "process_name": "Order Management",
+      "preconditions": "Existing sales order",
+      "test_data": "Sales order number and item details",
+      "steps": [
+        {
+          "action": "Search for existing sales order",
+          "expected_result": "Order is found"
+        },
+        {
+          "action": "Check back-to-back order for the sales order",
+          "expected_result": "Back-to-back order is successfully checked"
+        }
+      ],
+      "expected_result": "Back-to-back order is updated and visible in Order Management",
+      "business_rules": "Order Management checks back-to-back order for a sales order",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence",
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Analyze Order Fulfillment Performance"
+      ]
+    },
+    {
+      "tc_name": "Transfer Order",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Order Fulfillment",
+      "process_name": "Order Management",
+      "preconditions": "Existing sales order",
+      "test_data": "Sales order number and item details",
+      "steps": [
+        {
+          "action": "Search for existing sales order",
+          "expected_result": "Order is found"
+        },
+        {
+          "action": "Check transfer order for the sales order",
+          "expected_result": "Transfer order is successfully checked"
+        }
+      ],
+      "expected_result": "Transfer order is updated and visible in Order Management",
+      "business_rules": "Order Management checks transfer order for a sales order",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence",
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Analyze Order Fulfillment Performance"
+      ]
+    },
+    {
+      "tc_name": "Order Capture System Integration",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Order Management",
+      "process_name": "Order Management",
+      "preconditions": "Existing order capture system",
+      "test_data": "Order capture system details",
+      "steps": [
+        {
+          "action": "Integrate order capture system with Order Management",
+          "expected_result": "Integration is successfully completed"
+        },
+        {
+          "action": "Check order capture system data in Order Management",
+          "expected_result": "Data is successfully synced"
+        }
+      ],
+      "expected_result": "Order capture system data is visible in Order Management",
+      "business_rules": "Order Management integrates with order capture system",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Order Management Cloud Setup",
+      "test_type": "Configuration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Order Management",
+      "process_name": "Order Management",
+      "preconditions": "Access to Order Management Cloud",
+      "test_data": "Order Management Cloud setup details",
+      "steps": [
+        {
+          "action": "Set up Order Management Cloud",
+          "expected_result": "Setup is successfully completed"
+        },
+        {
+          "action": "Check Order Management Cloud configuration",
+          "expected_result": "Configuration is successfully applied"
+        }
+      ],
+      "expected_result": "Order Management Cloud is set up and configured",
+      "business_rules": "Order Management Cloud is set up and configured",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns",
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence"
+      ]
+    },
+    {
+      "tc_name": "AI Agent Setup",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Order Management",
+      "process_name": "Order Management",
+      "preconditions": "Access to Order Management Cloud",
+      "test_data": "AI agent setup details",
+      "steps": [
+        {
+          "action": "Set up AI agent",
+          "expected_result": "Setup is successfully completed"
+        },
+        {
+          "action": "Check AI agent configuration",
+          "expected_result": "Configuration is successfully applied"
+        }
+      ],
+      "expected_result": "AI agent is set up and configured",
+      "business_rules": "AI agent is set up and configured",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns",
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Guided Journey Setup",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Order Management",
+      "process_name": "Order Management",
+      "preconditions": "Access to Order Management Cloud",
+      "test_data": "Guided journey setup details",
+      "steps": [
+        {
+          "action": "Set up guided journey",
+          "expected_result": "Setup is successfully completed"
+        },
+        {
+          "action": "Check guided journey configuration",
+          "expected_result": "Configuration is successfully applied"
+        }
+      ],
+      "expected_result": "Guided journey is set up and configured",
+      "business_rules": "Guided journey is set up and configured",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Collaborative Learning > Create and Manage Learning Journey",
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
+      ]
+    },
+    {
+      "tc_name": "Order Management Work Area Navigation",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Order Management",
+      "process_name": "Order Management",
+      "preconditions": "Access to Order Management Cloud",
+      "test_data": "Order Management work area details",
+      "steps": [
+        {
+          "action": "Navigate to Order Management work area",
+          "expected_result": "Work area is successfully accessed"
+        },
+        {
+          "action": "Check Order Management work area configuration",
+          "expected_result": "Configuration is successfully applied"
+        }
+      ],
+      "expected_result": "Order Management work area is accessible and configured",
+      "business_rules": "Order Management work area is accessible and configured",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Work Relationships"
+      ]
+    },
+    {
+      "tc_name": "Sales Order Search",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Order Management",
+      "process_name": "Order Management",
+      "preconditions": "Existing sales orders",
+      "test_data": "Sales order search criteria",
+      "steps": [
+        {
+          "action": "Search for sales orders",
+          "expected_result": "Sales orders are found"
+        },
+        {
+          "action": "Check sales order search results",
+          "expected_result": "Results are successfully displayed"
+        }
+      ],
+      "expected_result": "Sales orders are found and displayed",
+      "business_rules": "Order Management searches for sales orders",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Search Jobs",
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
+      ]
+    },
+    {
+      "tc_name": "Sales Order Details",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Order Management",
+      "process_name": "Order Management",
+      "preconditions": "Existing sales orders",
+      "test_data": "Sales order details",
+      "steps": [
+        {
+          "action": "View sales order details",
+          "expected_result": "Details are successfully displayed"
+        },
+        {
+          "action": "Check sales order details",
+          "expected_result": "Details are accurately displayed"
+        }
+      ],
+      "expected_result": "Sales order details are displayed",
+      "business_rules": "Order Management displays sales order details",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Lead to Order > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan"
+      ]
+    },
+    {
+      "tc_name": "Order Fulfillment Monitoring",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Order Fulfillment",
+      "process_name": "Order Management",
+      "preconditions": "Existing sales orders",
+      "test_data": "Order fulfillment monitoring details",
+      "steps": [
+        {
+          "action": "Monitor order fulfillment",
+          "expected_result": "Fulfillment is successfully monitored"
+        },
+        {
+          "action": "Check order fulfillment status",
+          "expected_result": "Status is accurately displayed"
+        }
+      ],
+      "expected_result": "Order fulfillment is monitored and status is displayed",
+      "business_rules": "Order Management monitors order fulfillment",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence",
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Analyze Order Fulfillment Performance"
+      ]
+    },
+    {
+      "tc_name": "Order Management Error Handling",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Order Management",
+      "process_name": "Order Management",
+      "preconditions": "Existing sales orders",
+      "test_data": "Error handling details",
+      "steps": [
+        {
+          "action": "Simulate error in Order Management",
+          "expected_result": "Error is successfully handled"
+        },
+        {
+          "action": "Check error handling",
+          "expected_result": "Error is accurately handled"
+        }
+      ],
+      "expected_result": "Error is handled and resolved",
+      "business_rules": "Order Management handles errors",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns",
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Order Management Security",
+      "test_type": "Security",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Order Management",
+      "process_name": "Order Management",
+      "preconditions": "Access to Order Management Cloud",
+      "test_data": "Security details",
+      "steps": [
+        {
+          "action": "Test security features",
+          "expected_result": "Security features are successfully tested"
+        },
+        {
+          "action": "Check security configuration",
+          "expected_result": "Configuration is successfully applied"
+        }
+      ],
+      "expected_result": "Security features are enabled and configured",
+      "business_rules": "Order Management security features are enabled and configured",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns",
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Order Management Performance",
+      "test_type": "Performance",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Order Management",
+      "process_name": "Order Management",
+      "preconditions": "Access to Order Management Cloud",
+      "test_data": "Performance details",
+      "steps": [
+        {
+          "action": "Test performance",
+          "expected_result": "Performance is successfully tested"
+        },
+        {
+          "action": "Check performance metrics",
+          "expected_result": "Metrics are accurately displayed"
+        }
+      ],
+      "expected_result": "Performance is optimal and metrics are displayed",
+      "business_rules": "Order Management performance is optimal",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Analyze Order Fulfillment Performance",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Order Management Scalability",
+      "test_type": "Scalability",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Order Management",
+      "process_name": "Order Management",
+      "preconditions": "Access to Order Management Cloud",
+      "test_data": "Scalability details",
+      "steps": [
+        {
+          "action": "Test scalability",
+          "expected_result": "Scalability is successfully tested"
+        },
+        {
+          "action": "Check scalability metrics",
+          "expected_result": "Metrics are accurately displayed"
+        }
+      ],
+      "expected_result": "Scalability is optimal and metrics are displayed",
+      "business_rules": "Order Management scalability is optimal",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns",
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Order Management Usability",
+      "test_type": "Usability",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Order Management",
+      "process_name": "Order Management",
+      "preconditions": "Access to Order Management Cloud",
+      "test_data": "Usability details",
+      "steps": [
+        {
+          "action": "Test usability",
+          "expected_result": "Usability is successfully tested"
+        },
+        {
+          "action": "Check usability metrics",
+          "expected_result": "Metrics are accurately displayed"
+        }
+      ],
+      "expected_result": "Usability is optimal and metrics are displayed",
+      "business_rules": "Order Management usability is optimal",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns",
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:37:14.208408+00:00"
+}

@@ -1,0 +1,640 @@
+{
+  "kb_id": "d370ff74-e7da-4ef6-a5cb-34593e10d337",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T00:19:23.557664+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T00:19:23.557670+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Collaboration",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Supply Chain Collaboration \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "administrator",
+    "application",
+    "auto",
+    "chain",
+    "collaboration",
+    "contract",
+    "demand",
+    "enables",
+    "failed",
+    "manager",
+    "manages",
+    "manufacturer",
+    "manufacturing",
+    "module_seed",
+    "operations",
+    "order",
+    "planner",
+    "previously",
+    "production",
+    "publishes",
+    "report",
+    "reports",
+    "resubmit",
+    "reviews",
+    "submitted",
+    "supplier",
+    "supply",
+    "supply chain collaboration",
+    "uploads",
+    "views"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 9,
+    "negative_count": 2,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Supply Chain Collaboration \u2014 Coverage Expansion",
+    "module": "Supply Chain Collaboration",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "SUPP-1",
+        "description": "OEM views contract manufacturer production progress"
+      },
+      {
+        "fr_id": "SUPP-2",
+        "description": "Resubmit failed manufacturing report by OEM"
+      },
+      {
+        "fr_id": "SUPP-3",
+        "description": "Supply Chain Planner publishes order forecasts"
+      },
+      {
+        "fr_id": "SUPP-4",
+        "description": "Supplier Demand Planner views and commits to order forecasts"
+      },
+      {
+        "fr_id": "SUPP-5",
+        "description": "Supply Chain Collaboration Planner reviews and adjusts supplier commits"
+      },
+      {
+        "fr_id": "SUPP-6",
+        "description": "Contract Manufacturer uploads production reports"
+      },
+      {
+        "fr_id": "SUPP-7",
+        "description": "Contract Manufacturer views previously submitted production reports"
+      },
+      {
+        "fr_id": "SUPP-8",
+        "description": "Supply Chain Operations Manager views production reports and jeopardized orders"
+      },
+      {
+        "fr_id": "SUPP-9",
+        "description": "Supply Chain Application Administrator manages collaboration network"
+      },
+      {
+        "fr_id": "SUPP-10",
+        "description": "Supply Chain Application Administrator enables B2B messaging for supplier site"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "OEM views contract manufacturer production progress",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Contract Manufacturing Collaboration",
+      "process_name": "Supply Chain Collaboration",
+      "preconditions": "Contract manufacturing purchase orders exist and have received supplier updates. User has OEM role.",
+      "test_data": "Contract manufacturing POs with various progress statuses.",
+      "steps": [
+        {
+          "action": "Navigate to Supply Chain Collaboration work area or Supply Lines Overview work area.",
+          "expected_result": "Work area loads successfully."
+        },
+        {
+          "action": "Search for in-progress contract manufacturing purchase orders.",
+          "expected_result": "Relevant POs are displayed."
+        },
+        {
+          "action": "View supplier-provided updates for a selected PO.",
+          "expected_result": "Manufacturing progress updates from the supplier are visible."
+        }
+      ],
+      "expected_result": "OEM can successfully track contract manufacturer's production progress.",
+      "business_rules": "OEM can track contract manufacturer's manufacturing progress.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
+      ]
+    },
+    {
+      "tc_name": "Resubmit failed manufacturing report by OEM",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Contract Manufacturing Collaboration",
+      "process_name": "Supply Chain Collaboration",
+      "preconditions": "A report to manufacturing has previously failed automatic submission. User has OEM role.",
+      "test_data": "Failed manufacturing report for a specific PO.",
+      "steps": [
+        {
+          "action": "Navigate to Supply Chain Collaboration work area.",
+          "expected_result": "Work area loads successfully."
+        },
+        {
+          "action": "Identify a report that failed automatic submission to manufacturing.",
+          "expected_result": "Failed report is identifiable."
+        },
+        {
+          "action": "Initiate resubmission of the failed report.",
+          "expected_result": "System attempts to resubmit the report."
+        },
+        {
+          "action": "Verify the report submission status after resubmission.",
+          "expected_result": "Report status changes to 'Submitted' or 'Successful'."
+        }
+      ],
+      "expected_result": "OEM can successfully resubmit a failed manufacturing report.",
+      "business_rules": "OEM can resubmit a report to manufacturing if the automatic submission fails.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
+      ]
+    },
+    {
+      "tc_name": "Supply Chain Planner publishes order forecasts",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Supply Collaboration",
+      "process_name": "Supply Chain Collaboration",
+      "preconditions": "Supply plans are created in Oracle Planning Central or Oracle Supply Planning. User has Supply Chain Planner role.",
+      "test_data": "Supply plan data, filtered by supplier and item.",
+      "steps": [
+        {
+          "action": "Access Oracle Planning Central or Oracle Supply Planning.",
+          "expected_result": "Planning application loads."
+        },
+        {
+          "action": "Select a supply plan to publish.",
+          "expected_result": "Supply plan is selected."
+        },
+        {
+          "action": "Filter the supply plan data (e.g., by supplier, item).",
+          "expected_result": "Data is filtered as specified."
+        },
+        {
+          "action": "Initiate publishing of the order forecast to suppliers via Supply Chain Collaboration.",
+          "expected_result": "Order forecasts are sent to Supply Chain Collaboration interface tables."
+        }
+      ],
+      "expected_result": "Order forecasts are successfully published to suppliers for collaboration.",
+      "business_rules": "Supply Chain Planners release order forecasts to suppliers requesting order commits.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Supplier Demand Planner views and commits to order forecasts",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Supply Collaboration",
+      "process_name": "Supply Chain Collaboration",
+      "preconditions": "Order forecasts have been published to the supplier. User has Supplier Demand Planner role.",
+      "test_data": "Published order forecasts for the supplier.",
+      "steps": [
+        {
+          "action": "Navigate to the Oracle Supplier Portal Overview work area.",
+          "expected_result": "Supplier Portal loads successfully."
+        },
+        {
+          "action": "View and analyze the received order forecasts.",
+          "expected_result": "Order forecast details (items, quantities, planning horizon) are visible."
+        },
+        {
+          "action": "Provide commits to the order forecasts for requested item quantities.",
+          "expected_result": "Commit values are entered and saved."
+        }
+      ],
+      "expected_result": "Supplier Demand Planner successfully reviews forecasts and provides commitments.",
+      "business_rules": "Supplier Demand Planner reviews order forecasts and provides commits to order forecasts.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Maintain Integrated Demand and Supply Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Supply Chain Collaboration Planner reviews and adjusts supplier commits",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Supply Collaboration",
+      "process_name": "Supply Chain Collaboration",
+      "preconditions": "Suppliers have submitted commitments to order forecasts. User has Supply Chain Collaboration Planner role.",
+      "test_data": "Supplier commits for various order forecasts.",
+      "steps": [
+        {
+          "action": "Navigate to the Supply Chain Collaboration work area.",
+          "expected_result": "Work area loads successfully, showing open collaboration tasks and commit statuses."
+        },
+        {
+          "action": "Review supplier commits for order forecasts.",
+          "expected_result": "Supplier commit details are visible."
+        },
+        {
+          "action": "Adjust a supplier's commit if necessary.",
+          "expected_result": "Commit value is updated."
+        },
+        {
+          "action": "Verify the adjusted commit flows to Oracle Planning Central or Oracle Supply Planning.",
+          "expected_result": "Adjusted commit is reflected as supplier capacity in planning applications."
+        }
+      ],
+      "expected_result": "Supply Chain Collaboration Planner can review and adjust supplier commitments.",
+      "business_rules": "Collaboration planners can review and adjust the supplier's commits if necessary. The commits flow to Oracle Planning Central or Oracle Supply Planning.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Contract Manufacturer uploads production reports",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Contract Manufacturing Collaboration",
+      "process_name": "Supply Chain Collaboration",
+      "preconditions": "Contract manufacturer has assigned purchase orders. User has Supplier Inventory Manager role.",
+      "test_data": "Production report file with manufacturing progress updates.",
+      "steps": [
+        {
+          "action": "Navigate to the Oracle Supplier Portal Overview work area.",
+          "expected_result": "Supplier Portal loads successfully."
+        },
+        {
+          "action": "Navigate to the collaboration area and locate the 'Manage Production Reports' page.",
+          "expected_result": "Manage Production Reports page is accessible."
+        },
+        {
+          "action": "Upload a production report to update manufacturing progress for an assigned PO.",
+          "expected_result": "Report file is uploaded successfully."
+        },
+        {
+          "action": "Verify that the uploaded transactions are automatically submitted to manufacturing.",
+          "expected_result": "Completion status and materials usage status of the contract manufacturing work order are updated."
+        }
+      ],
+      "expected_result": "Contract manufacturer successfully uploads production reports and updates manufacturing progress.",
+      "business_rules": "Suppliers (contract manufacturers) can upload production reports to update manufacturing progress. Transactions uploaded by the supplier are automatically submitted to manufacturing.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
+      ]
+    },
+    {
+      "tc_name": "Contract Manufacturer views previously submitted production reports",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Contract Manufacturing Collaboration",
+      "process_name": "Supply Chain Collaboration",
+      "preconditions": "Contract manufacturer has previously submitted production reports. User has Supplier Inventory Manager role.",
+      "test_data": "Previously submitted production reports for assigned POs.",
+      "steps": [
+        {
+          "action": "Navigate to the Oracle Supplier Portal Overview work area.",
+          "expected_result": "Supplier Portal loads successfully."
+        },
+        {
+          "action": "Navigate to the collaboration area and search for completed production reports.",
+          "expected_result": "Search functionality is available."
+        },
+        {
+          "action": "View details of a previously submitted production report.",
+          "expected_result": "Report details are displayed accurately."
+        }
+      ],
+      "expected_result": "Contract manufacturer can successfully search and view completed production reports.",
+      "business_rules": "Suppliers can also view previously submitted updates for their assigned purchase orders.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
+      ]
+    },
+    {
+      "tc_name": "Supply Chain Operations Manager views production reports and jeopardized orders",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Contract Manufacturing Collaboration",
+      "process_name": "Supply Chain Collaboration",
+      "preconditions": "Suppliers have submitted production reports. Some supply orders are in jeopardy. User has Supply Chain Operations Manager role.",
+      "test_data": "Submitted production reports, supply orders with 'in jeopardy' status.",
+      "steps": [
+        {
+          "action": "Navigate to the Supply Chain Collaboration work area or Supply Lines Overview work area.",
+          "expected_result": "Work area loads successfully."
+        },
+        {
+          "action": "View contract manufacturing production reports submitted by suppliers.",
+          "expected_result": "Production report details are visible."
+        },
+        {
+          "action": "Identify supply orders that are in jeopardy.",
+          "expected_result": "Jeopardized orders are highlighted or flagged."
+        },
+        {
+          "action": "Navigate to the manufacturing application to view details of a jeopardized supply order.",
+          "expected_result": "Manufacturing application opens with relevant order details."
+        }
+      ],
+      "expected_result": "Supply Chain Operations Manager can view production reports and identify/investigate jeopardized supply orders.",
+      "business_rules": "Supply Chain Operations Manager can view contract manufacturing production reports and view supply orders that are in jeopardy.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
+      ]
+    },
+    {
+      "tc_name": "Supply Chain Application Administrator manages collaboration network",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Configuration",
+      "process_name": "Supply Chain Collaboration",
+      "preconditions": "User has Supply Chain Application Administrator role.",
+      "test_data": "New supplier to be added to the collaboration network.",
+      "steps": [
+        {
+          "action": "Navigate to the Supply Chain Collaboration administration area.",
+          "expected_result": "Administration interface loads."
+        },
+        {
+          "action": "Add a new supplier to the supply collaboration network.",
+          "expected_result": "Supplier is successfully added to the network."
+        },
+        {
+          "action": "Define a new collaboration plan.",
+          "expected_result": "Collaboration plan is created."
+        },
+        {
+          "action": "Assign a collaboration planner to the new plan.",
+          "expected_result": "Planner is assigned."
+        }
+      ],
+      "expected_result": "Supply Chain Application Administrator can successfully manage the supply collaboration network and plans.",
+      "business_rules": "Supply Chain Application Administrator manages supply collaboration network, collaboration plans, and collaboration planners.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Supply Chain Application Administrator enables B2B messaging for supplier site",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Configuration",
+      "process_name": "Supply Chain Collaboration",
+      "preconditions": "Supplier site exists. User has Supply Chain Application Administrator role.",
+      "test_data": "Supplier site ID.",
+      "steps": [
+        {
+          "action": "Navigate to the Supply Chain Collaboration administration area.",
+          "expected_result": "Administration interface loads."
+        },
+        {
+          "action": "Locate the specific supplier site.",
+          "expected_result": "Supplier site is found."
+        },
+        {
+          "action": "Enable the supplier site for Collaboration Messaging Framework forecast or commit collaboration.",
+          "expected_result": "B2B messaging is enabled for the supplier site."
+        }
+      ],
+      "expected_result": "Supply Chain Application Administrator can successfully enable B2B messaging for a supplier site.",
+      "business_rules": "For B2B Only collaboration, the supplier site must be enabled for Collaboration Messaging Framework forecast or commit collaboration.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
+      ]
+    },
+    {
+      "tc_name": "B2B Only collaboration data not included in SCC exceptions",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "B2B Only Collaboration",
+      "process_name": "Supply Chain Collaboration",
+      "preconditions": "B2B Only collaboration is configured for a supplier. An exception condition exists for this supplier's data.",
+      "test_data": "B2B Only collaboration data with an exception (e.g., late commit).",
+      "steps": [
+        {
+          "action": "Publish order forecasts to a B2B Only collaboration enabled supplier.",
+          "expected_result": "Forecasts are sent via B2B Messaging."
+        },
+        {
+          "action": "Simulate an exception condition (e.g., supplier fails to commit within a defined timeframe).",
+          "expected_result": "Exception condition is met."
+        },
+        {
+          "action": "As a Supply Chain Collaboration Planner, navigate to the Supply Chain Collaboration work area to view exceptions.",
+          "expected_result": "Work area loads."
+        },
+        {
+          "action": "Search for exceptions related to the B2B Only collaboration supplier.",
+          "expected_result": "No exceptions related to the B2B Only collaboration data are displayed in the Supply Chain Collaboration exception evaluation."
+        }
+      ],
+      "expected_result": "B2B Only collaboration data is not included in Supply Chain Collaboration exception evaluation.",
+      "business_rules": "B2B Only collaboration data won't be included in Supply Chain Collaboration exception evaluation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Supply Chain Integration Specialist exports collaboration order forecasts",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Integration",
+      "process_name": "Supply Chain Collaboration",
+      "preconditions": "Order forecasts exist in Supply Chain Collaboration. User has Supply Chain Integration Specialist role.",
+      "test_data": "Collaboration order forecasts.",
+      "steps": [
+        {
+          "action": "Access the scheduled processes interface.",
+          "expected_result": "Scheduled processes page loads."
+        },
+        {
+          "action": "Execute the 'Export Collaboration Order Forecasts' scheduled process.",
+          "expected_result": "Process is initiated."
+        },
+        {
+          "action": "Verify the output of the scheduled process.",
+          "expected_result": "Collaboration order forecasts are successfully exported."
+        }
+      ],
+      "expected_result": "Supply Chain Integration Specialist can successfully export collaboration order forecasts.",
+      "business_rules": "Supply Chain Integration Specialist uses the Export Collaboration Order Forecasts scheduled process.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Supply Chain Collaboration Planner views open collaboration tasks",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Supply Collaboration",
+      "process_name": "Supply Chain Collaboration",
+      "preconditions": "Order forecasts have been published and are awaiting supplier commits. User has Supply Chain Collaboration Planner role.",
+      "test_data": "Open collaboration tasks.",
+      "steps": [
+        {
+          "action": "Navigate to the Supply Chain Collaboration work area.",
+          "expected_result": "Work area loads successfully."
+        },
+        {
+          "action": "View the list of open collaboration tasks.",
+          "expected_result": "All pending tasks, such as awaiting supplier commits, are displayed."
+        }
+      ],
+      "expected_result": "Supply Chain Collaboration Planner can successfully view open collaboration tasks.",
+      "business_rules": "The Supply Chain Collaboration Planners can view the open collaboration tasks.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Supplier Demand Planner views open collaboration tasks",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Supply Collaboration",
+      "process_name": "Supply Chain Collaboration",
+      "preconditions": "Order forecasts have been published to the supplier and are awaiting commits. User has Supplier Demand Planner role.",
+      "test_data": "Open collaboration tasks relevant to the supplier.",
+      "steps": [
+        {
+          "action": "Navigate to the Oracle Supplier Portal Overview work area.",
+          "expected_result": "Supplier Portal loads successfully."
+        },
+        {
+          "action": "View the list of open collaboration tasks.",
+          "expected_result": "Tasks requiring supplier action, such as providing commits, are displayed."
+        }
+      ],
+      "expected_result": "Supplier Demand Planner can successfully view open collaboration tasks.",
+      "business_rules": "The Supplier Demand Planners can view the open collaboration tasks.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Maintain Integrated Demand and Supply Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Unsupported: Supply plan partly defined in Oracle and external system",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Supply Collaboration",
+      "process_name": "Supply Chain Collaboration",
+      "preconditions": "Attempt to publish a supply plan that combines Oracle Fusion product data model items/organizations with items/organizations imported from an external source system.",
+      "test_data": "Supply plan with mixed data sources.",
+      "steps": [
+        {
+          "action": "Attempt to create or publish a supply plan where some organizations/items are from Oracle Fusion and others are imported from an external system.",
+          "expected_result": "System prevents the creation/publishing of such a mixed plan, or throws an error/warning."
+        }
+      ],
+      "expected_result": "The system prevents or flags as unsupported a supply plan that is partly defined in an Oracle application and partly in an external system.",
+      "business_rules": "A supply plan that's partly defined in an Oracle application and partly in an external system isn't supported.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Simulate Supply Plan Changes",
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Analyze Supply Plan"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:37:22.080141+00:00"
+}

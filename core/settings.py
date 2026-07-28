@@ -82,6 +82,14 @@ class _Settings:
     enable_debate_mode: bool = os.environ.get("ENABLE_DEBATE_MODE", "false").lower() in ("1", "true", "yes")
     debate_providers: str = os.environ.get("DEBATE_PROVIDERS", "groq")
 
+    # ── Navigation Resolver (additive, upstream of test generation) ─────────
+    # ENABLE_NAV_RESOLVER: resolve+verify Oracle Fusion Redwood navigation via
+    # retrieval (core/nav_resolver.py) before generation, instead of letting
+    # the generator invent navigation from general model knowledge. Off by
+    # default — doubles LLM calls per chunk when on. See
+    # .claude/plans/crystalline-drifting-sloth.md.
+    enable_nav_resolver: bool = os.environ.get("ENABLE_NAV_RESOLVER", "false").lower() in ("1", "true", "yes")
+
     # ── CORS ───────────────────────────────────────────────────────────────
     @property
     def allowed_origins(self) -> list[str]:

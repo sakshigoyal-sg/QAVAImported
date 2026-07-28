@@ -1,0 +1,596 @@
+{
+  "kb_id": "ee892e89-86ab-452c-bbab-817d03e2a927",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:50:42.725202+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:50:42.725208+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Workforce Structures",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Workforce Structures \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "assign",
+    "assignment",
+    "association",
+    "auto",
+    "boundary",
+    "code",
+    "create",
+    "creation",
+    "department",
+    "division",
+    "duplicate",
+    "effective",
+    "employee",
+    "grade",
+    "invalid",
+    "length",
+    "module_seed",
+    "past",
+    "position",
+    "prevent",
+    "reject",
+    "under",
+    "validate",
+    "with",
+    "without",
+    "workforce structures"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 17,
+    "requirements_count": 17,
+    "elapsed_seconds": 0,
+    "positive_count": 8,
+    "negative_count": 4,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Workforce Structures \u2014 Coverage Expansion",
+    "module": "Workforce Structures",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "WORK-1",
+        "description": "Create New Division"
+      },
+      {
+        "fr_id": "WORK-2",
+        "description": "Prevent Duplicate Division Code"
+      },
+      {
+        "fr_id": "WORK-3",
+        "description": "Create Department under Division"
+      },
+      {
+        "fr_id": "WORK-4",
+        "description": "Reject Department Creation with Invalid Parent Division"
+      },
+      {
+        "fr_id": "WORK-5",
+        "description": "Create Job with Grade Association"
+      },
+      {
+        "fr_id": "WORK-6",
+        "description": "Validate Job Code Length Boundary"
+      },
+      {
+        "fr_id": "WORK-7",
+        "description": "Create Position and Assign to Job"
+      },
+      {
+        "fr_id": "WORK-8",
+        "description": "Prevent Position Creation without Job"
+      },
+      {
+        "fr_id": "WORK-9",
+        "description": "Add Assignment to Employee"
+      },
+      {
+        "fr_id": "WORK-10",
+        "description": "Reject Assignment with Past Effective Date"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create New Division",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Division Management",
+      "process_name": "Workforce Structures",
+      "preconditions": "User logged in with HR Administrator role and has access to Setup and Maintenance > Workforce Structures.",
+      "test_data": "Division Name: \"North America Division\", Division Code: \"NA01\"",
+      "steps": [
+        {
+          "action": "Navigate to Workforce Structures and select **Create Division**.",
+          "expected_result": "Create Division form is displayed."
+        },
+        {
+          "action": "Enter Division Name and Division Code, then click **Save**.",
+          "expected_result": "Division is saved and appears in the Division list with status Active."
+        }
+      ],
+      "expected_result": "New division record is created and available for assignment to departments.",
+      "business_rules": "Division Code must be unique across the enterprise.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Workforce Plans",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Workforce Forecasts"
+      ]
+    },
+    {
+      "tc_name": "Prevent Duplicate Division Code",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Division Management",
+      "process_name": "Workforce Structures",
+      "preconditions": "A division with code \"EU01\" already exists.",
+      "test_data": "Division Name: \"Europe Division\", Division Code: \"EU01\"",
+      "steps": [
+        {
+          "action": "Attempt to create a new division using an existing Division Code.",
+          "expected_result": "System validates uniqueness and displays error message \"Division Code already exists\"."
+        }
+      ],
+      "expected_result": "Division is not created; user is prompted to provide a unique code.",
+      "business_rules": "Division Code uniqueness constraint.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures",
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Organizational Structures"
+      ]
+    },
+    {
+      "tc_name": "Create Department under Division",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Department Management",
+      "process_name": "Workforce Structures",
+      "preconditions": "Division \"NA01\" exists and user has Department maintenance permission.",
+      "test_data": "Department Name: \"Sales\", Department Code: \"SALES01\", Parent Division: \"NA01\"",
+      "steps": [
+        {
+          "action": "Navigate to Workforce Structures > Departments and click **Create Department**.",
+          "expected_result": "Create Department form appears."
+        },
+        {
+          "action": "Enter Department details and associate with Division \"NA01\", then click **Save**.",
+          "expected_result": "Department record is saved and listed under the selected Division."
+        }
+      ],
+      "expected_result": "Department is successfully created and linked to the specified division.",
+      "business_rules": "A department must belong to an existing division.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Workforce Plans",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Workforce Forecasts"
+      ]
+    },
+    {
+      "tc_name": "Reject Department Creation with Invalid Parent Division",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Department Management",
+      "process_name": "Workforce Structures",
+      "preconditions": "No division with code \"XX99\" exists.",
+      "test_data": "Department Name: \"Research\", Department Code: \"RES01\", Parent Division: \"XX99\"",
+      "steps": [
+        {
+          "action": "Attempt to save a new department referencing a non\u2011existent division.",
+          "expected_result": "System displays error \"Parent Division not found\" and prevents save."
+        }
+      ],
+      "expected_result": "Department creation is blocked until a valid division is selected.",
+      "business_rules": "Parent division reference must be valid.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
+      ]
+    },
+    {
+      "tc_name": "Create Job with Grade Association",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Job Management",
+      "process_name": "Workforce Structures",
+      "preconditions": "Grade \"G5\" exists in the system.",
+      "test_data": "Job Title: \"Senior Analyst\", Job Code: \"SA001\", Grade: \"G5\"",
+      "steps": [
+        {
+          "action": "Navigate to Workforce Structures > Jobs and click **Create Job**.",
+          "expected_result": "Job creation screen is displayed."
+        },
+        {
+          "action": "Enter job details, select Grade \"G5\", and click **Save**.",
+          "expected_result": "Job record is saved and shows associated grade."
+        }
+      ],
+      "expected_result": "Job is created and linked to the specified grade.",
+      "business_rules": "Job must be assigned a valid grade from the grade hierarchy.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Workforce Plans",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Workforce Forecasts"
+      ]
+    },
+    {
+      "tc_name": "Validate Job Code Length Boundary",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Job Management",
+      "process_name": "Workforce Structures",
+      "preconditions": "None",
+      "test_data": "Job Code: 30\u2011character string (maximum allowed length per UI validation).",
+      "steps": [
+        {
+          "action": "Enter a Job Code with exactly the maximum allowed characters and save.",
+          "expected_result": "System accepts the value and creates the job."
+        },
+        {
+          "action": "Enter a Job Code with 31 characters and attempt to save.",
+          "expected_result": "System displays validation error \"Job Code exceeds maximum length\"."
+        }
+      ],
+      "expected_result": "Maximum length is enforced; longer values are rejected.",
+      "business_rules": "Job Code field length limit is enforced by UI validation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures",
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Organizational Structures"
+      ]
+    },
+    {
+      "tc_name": "Create Position and Assign to Job",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Position Management",
+      "process_name": "Workforce Structures",
+      "preconditions": "Job \"Senior Analyst\" exists.",
+      "test_data": "Position Name: \"Senior Analyst \u2013 NY\", Position ID: \"POS001\", Job: \"Senior Analyst\"",
+      "steps": [
+        {
+          "action": "Navigate to Workforce Structures > Positions and click **Create Position**.",
+          "expected_result": "Position creation form appears."
+        },
+        {
+          "action": "Enter Position details, select the existing Job, and click **Save**.",
+          "expected_result": "Position is saved and linked to the selected Job."
+        }
+      ],
+      "expected_result": "Position record is created and correctly associated with the job.",
+      "business_rules": "A position must reference an existing job.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Workforce Plans",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Workforce Forecasts"
+      ]
+    },
+    {
+      "tc_name": "Prevent Position Creation without Job",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Position Management",
+      "process_name": "Workforce Structures",
+      "preconditions": "None",
+      "test_data": "Position Name: \"Unassigned Position\", Position ID: \"POS999\" (no job selected)",
+      "steps": [
+        {
+          "action": "Attempt to save a new position without selecting a Job.",
+          "expected_result": "System shows error \"Job is required for Position\" and blocks save."
+        }
+      ],
+      "expected_result": "Position is not created until a valid job is chosen.",
+      "business_rules": "Job association is mandatory for positions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures",
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Organizational Structures"
+      ]
+    },
+    {
+      "tc_name": "Add Assignment to Employee",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Assignment Management",
+      "process_name": "Workforce Structures",
+      "preconditions": "Employee \"John Doe\" exists, Position \"POS001\" is active.",
+      "test_data": "Employee: John Doe, Position: POS001, Effective Date: 2024\u201103\u201125, Assignment Reason: \"New Project\"",
+      "steps": [
+        {
+          "action": "Search for employee John Doe via Person Management.",
+          "expected_result": "Employee record is displayed."
+        },
+        {
+          "action": "Click **Add Assignment**, fill in Position, Effective Date, and Reason, then click **Save**.",
+          "expected_result": "Assignment is created and appears in the employee\u2019s work relationship tab."
+        }
+      ],
+      "expected_result": "Employee receives a new assignment linked to the specified position with the correct effective date.",
+      "business_rules": "Effective date cannot be earlier than employee\u2019s hire date.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures"
+      ]
+    },
+    {
+      "tc_name": "Reject Assignment with Past Effective Date",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Assignment Management",
+      "process_name": "Workforce Structures",
+      "preconditions": "Employee hired on 2024\u201101\u201101.",
+      "test_data": "Effective Date: 2023\u201112\u201131",
+      "steps": [
+        {
+          "action": "Attempt to add an assignment with an effective date before the employee\u2019s hire date.",
+          "expected_result": "System displays error \"Effective date cannot be before hire date\"."
+        }
+      ],
+      "expected_result": "Assignment is not saved; user must correct the date.",
+      "business_rules": "Assignment effective date must be on or after hire date.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
+      ]
+    },
+    {
+      "tc_name": "Validate Manager Approval Workflow on New Hire",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Hiring Workflow",
+      "process_name": "Workforce Structures",
+      "preconditions": "HR Manager role configured to approve hires; hiring user has permission to submit hire request.",
+      "test_data": "Candidate: \"Alice Smith\", Position: \"POS001\", Hire Reason: \"Expansion\"",
+      "steps": [
+        {
+          "action": "HR specialist submits a new hire request for Alice Smith.",
+          "expected_result": "Hire request is routed to the designated HR Manager for approval."
+        },
+        {
+          "action": "HR Manager reviews and clicks **Approve**.",
+          "expected_result": "Hire request status changes to Approved and employee record is created."
+        }
+      ],
+      "expected_result": "Hire request follows the approval workflow and results in a new employee record upon approval.",
+      "business_rules": "All new hires must be approved by the assigned HR Manager.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Onboard Resources > Complete New Hire Onboarding",
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures"
+      ]
+    },
+    {
+      "tc_name": "Reject Hire Request without Manager Approval",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Hiring Workflow",
+      "process_name": "Workforce Structures",
+      "preconditions": "HR Manager approval step is active.",
+      "test_data": "Candidate: \"Bob Lee\", Position: \"POS001\"",
+      "steps": [
+        {
+          "action": "HR specialist attempts to finalize hire without manager approval.",
+          "expected_result": "System blocks finalization and displays message \"Pending manager approval required\"."
+        }
+      ],
+      "expected_result": "Hire cannot be completed until manager approval is provided.",
+      "business_rules": "Manager approval is mandatory before employee creation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request"
+      ]
+    },
+    {
+      "tc_name": "Update Grade Hierarchy Configuration",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Grade Management",
+      "process_name": "Workforce Structures",
+      "preconditions": "Grades G1\u2011G5 exist.",
+      "test_data": "New Grade: \"G6\", Salary Range: \"$90,000\u2011$110,000\"",
+      "steps": [
+        {
+          "action": "Navigate to Workforce Structures > Grades and click **Create Grade**.",
+          "expected_result": "Grade creation form is displayed."
+        },
+        {
+          "action": "Enter Grade details and click **Save**.",
+          "expected_result": "Grade G6 is added to the hierarchy and visible in the grade list."
+        }
+      ],
+      "expected_result": "Grade hierarchy is extended with the new grade, making it selectable for jobs and positions.",
+      "business_rules": "Grades must be unique and can be referenced by jobs.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates"
+      ]
+    },
+    {
+      "tc_name": "Integration: Assignment Triggers Payroll Element Generation",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Payroll Integration",
+      "process_name": "Workforce Structures",
+      "preconditions": "Payroll element \"Base Salary\" is defined; Position \"POS001\" has salary rate $80,000.",
+      "test_data": "Assignment created for employee John Doe to Position POS001 effective 2024\u201104\u201101.",
+      "steps": [
+        {
+          "action": "Create assignment as per test case \"Add Assignment to Employee\".",
+          "expected_result": "Assignment is saved."
+        },
+        {
+          "action": "Run payroll processing for period containing 2024\u201104\u201101.",
+          "expected_result": "Payroll run includes Base Salary element for John Doe based on the assignment."
+        }
+      ],
+      "expected_result": "Payroll calculation picks up the assignment and generates the correct earnings element.",
+      "business_rules": "Assignments with effective dates within the payroll period must be considered for earnings calculation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
+      ]
+    },
+    {
+      "tc_name": "Delete Department with Active Positions",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Department Management",
+      "process_name": "Workforce Structures",
+      "preconditions": "Department \"Sales\" contains active positions.",
+      "test_data": "Attempted deletion of Department \"Sales\".",
+      "steps": [
+        {
+          "action": "Select Department \"Sales\" and click **Delete**.",
+          "expected_result": "System prevents deletion and shows message \"Department cannot be deleted while it contains active positions\"."
+        }
+      ],
+      "expected_result": "Deletion is blocked; user must reassign or deactivate positions first.",
+      "business_rules": "A department cannot be removed while it has dependent active positions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures"
+      ]
+    },
+    {
+      "tc_name": "Reassign Position to Different Department",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Position Management",
+      "process_name": "Workforce Structures",
+      "preconditions": "Position \"POS001\" currently assigned to Department \"Sales\".",
+      "test_data": "New Department: \"Marketing\"",
+      "steps": [
+        {
+          "action": "Open Position \"POS001\" record, edit Department field to \"Marketing\", and click **Save**.",
+          "expected_result": "Position is updated and now appears under Department \"Marketing\"."
+        }
+      ],
+      "expected_result": "Position successfully moves to the new department without data loss.",
+      "business_rules": "Position must belong to an existing department; re\u2011assignment updates reporting hierarchy.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures",
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Organizational Structures"
+      ]
+    },
+    {
+      "tc_name": "Bulk Upload of Workforce Structures via File Import",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "Structure Import",
+      "process_name": "Workforce Structures",
+      "preconditions": "User has File Import permission; import template prepared with divisions, departments, jobs, grades.",
+      "test_data": "CSV file containing 10 new divisions, 25 departments, 15 jobs, and 5 grades.",
+      "steps": [
+        {
+          "action": "Navigate to Enterprise Profile > Data Import, select Workforce Structures template, upload file, and click **Validate**.",
+          "expected_result": "File passes validation with no errors."
+        },
+        {
+          "action": "Click **Import**.",
+          "expected_result": "All records are created and appear in their respective lists."
+        }
+      ],
+      "expected_result": "Bulk creation of workforce structures succeeds without manual entry.",
+      "business_rules": "Import file must conform to template schema; duplicate codes cause validation errors.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures",
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Organizational Structures"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:19.585703+00:00"
+}

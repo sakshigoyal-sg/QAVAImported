@@ -1,0 +1,634 @@
+{
+  "kb_id": "cfc5f235-9af7-4f08-83a6-f19fdb28a9be",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:18:55.388438+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:18:55.388444+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Billing",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Project Billing \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "approval",
+    "attempt",
+    "auto",
+    "bill",
+    "billing",
+    "capture",
+    "contract",
+    "controls",
+    "costs",
+    "create",
+    "dual",
+    "generates",
+    "intercompany",
+    "interproject",
+    "module_seed",
+    "percent\u2011spent",
+    "plan",
+    "prevent",
+    "project",
+    "project billing",
+    "rate\u2011based",
+    "role",
+    "submit",
+    "transfer",
+    "unauthorized",
+    "validate",
+    "verify",
+    "view",
+    "with",
+    "without"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 16,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 7,
+    "negative_count": 5,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Project Billing \u2014 Coverage Expansion",
+    "module": "Project Billing",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "PROJ-1",
+        "description": "Create Rate\u2011Based Contract and Verify Bill Plan Schedules"
+      },
+      {
+        "fr_id": "PROJ-2",
+        "description": "Create Percent\u2011Spent Contract and Validate Revenue Generation"
+      },
+      {
+        "fr_id": "PROJ-3",
+        "description": "Validate Intercompany Billing Generates Dual Transactions"
+      },
+      {
+        "fr_id": "PROJ-4",
+        "description": "Attempt to View Bill Plan Schedules with As\u2011Billed Revenue Method"
+      },
+      {
+        "fr_id": "PROJ-5",
+        "description": "Submit Contract for Approval without Required Cost Rates"
+      },
+      {
+        "fr_id": "PROJ-6",
+        "description": "Verify Project Role Capture on Time Card Influences Billing Rate"
+      },
+      {
+        "fr_id": "PROJ-7",
+        "description": "Transfer Project Costs to New Role via REST Service"
+      },
+      {
+        "fr_id": "PROJ-8",
+        "description": "Create Interproject Contract and Verify Revenue Posting to Different BU"
+      },
+      {
+        "fr_id": "PROJ-9",
+        "description": "Attempt to Submit Contract with Invoice Amount Exceeding Maximum"
+      },
+      {
+        "fr_id": "PROJ-10",
+        "description": "Validate Billing Controls Prevent Unauthorized Invoice Generation"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Rate\u2011Based Contract and Verify Bill Plan Schedules",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Contract Creation",
+      "process_name": "Project Billing",
+      "preconditions": "Project, cost budget and approved cost rates are set up; a Rate\u2011Based invoice method classification is defined in the contract type.",
+      "test_data": "Contract Number: AUTO\u2011001, Invoice Method: Rate Based, Revenue Method: Rate Based, Max Invoice Amount: 735000",
+      "steps": [
+        {
+          "action": "Navigate to Manage Contracts and select 'Create Contract' using the Rate\u2011Based contract type.",
+          "expected_result": "Contract creation screen opens with fields for invoice and revenue method classifications."
+        },
+        {
+          "action": "Enter contract header data and save.",
+          "expected_result": "Contract is saved and appears in the contract list."
+        },
+        {
+          "action": "Open the Bill Plan for the newly created contract.",
+          "expected_result": "Bill Plan screen displays schedules and overrides."
+        },
+        {
+          "action": "Verify that schedules and overrides are visible.",
+          "expected_result": "Schedules and overrides are displayed because the invoice method classification is Rate Based."
+        }
+      ],
+      "expected_result": "Contract is created successfully and Bill Plan schedules are visible as expected for a Rate\u2011Based method.",
+      "business_rules": "Schedules and overrides on a bill plan are visible only when the invoice method classification is Rate Based (Evidence\u202f7).",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Initiate Project > Create and Maintain Project Contract",
+        "Project to Result > Project Management > Manage Project Contracts > Manage Project Contract Billing"
+      ]
+    },
+    {
+      "tc_name": "Create Percent\u2011Spent Contract and Validate Revenue Generation",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Revenue Planning",
+      "process_name": "Project Billing",
+      "preconditions": "A project with a approved budget or forecast exists; contract type configured with Percent Spent invoice and revenue method classifications.",
+      "test_data": "Contract Number: AUTO\u2011002, Invoice Method: Percent Spent, Revenue Method: Percent Spent, Billing Extension Level: Project",
+      "steps": [
+        {
+          "action": "Create a new contract using the Percent Spent contract type.",
+          "expected_result": "Contract header is saved."
+        },
+        {
+          "action": "Add contract lines with Percent Spent classification.",
+          "expected_result": "Contract lines are created."
+        },
+        {
+          "action": "Generate the Bill Plan and Revenue Plan.",
+          "expected_result": "Bill Plan and Revenue Plan are generated based on project\u2011level cost plan."
+        },
+        {
+          "action": "Run the revenue recognition process.",
+          "expected_result": "Revenue is recognized proportionally to the percent of cost incurred."
+        }
+      ],
+      "expected_result": "Revenue is correctly recognized using the Percent Spent method and matches the cost incurred on the project.",
+      "business_rules": "Percent Spent method calculates revenue based on the proportion of costs incurred versus the budget/forecast (Evidence\u202f6).",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Initiate Project > Create and Maintain Project Contract",
+        "Project to Result > Project Management > Manage Project Contracts > Manage Project Contract Revenue"
+      ]
+    },
+    {
+      "tc_name": "Validate Intercompany Billing Generates Dual Transactions",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Intercompany Billing",
+      "process_name": "Project Billing",
+      "preconditions": "Intercompany option enabled on a contract type; external and intercompany contracts linked to the same project.",
+      "test_data": "Contract Number: AUTO\u2011003, Intercompany Enabled: Yes, Project ID: PRJ\u20111001",
+      "steps": [
+        {
+          "action": "Create an external contract and an intercompany contract for the same project.",
+          "expected_result": "Both contracts are saved and associated with the project."
+        },
+        {
+          "action": "Post an invoice against the external contract.",
+          "expected_result": "Invoice is created."
+        },
+        {
+          "action": "Run the intercompany billing process.",
+          "expected_result": "A corresponding intercompany invoice is generated automatically."
+        },
+        {
+          "action": "Review transaction journal.",
+          "expected_result": "Two transaction entries exist: one for external party, one for intercompany party."
+        }
+      ],
+      "expected_result": "Intercompany billing creates a duplicate transaction for internal parties as defined (Evidence\u202f4).",
+      "business_rules": "When intercompany is enabled, project transactions are processed twice \u2013 once for the external contract and once for the intercompany contract (Evidence\u202f4).",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Bill Customers > Record Accounting for Billing Transactions",
+        "Project to Result > Project Management > Manage Project Costs > Process Project Cost Transactions"
+      ]
+    },
+    {
+      "tc_name": "Attempt to View Bill Plan Schedules with As\u2011Billed Revenue Method",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Bill Plan Visibility",
+      "process_name": "Project Billing",
+      "preconditions": "Contract created with Invoice Method = Rate Based and Revenue Method = As Billed.",
+      "test_data": "Contract Number: AUTO\u2011004",
+      "steps": [
+        {
+          "action": "Open the Revenue Plan for the contract.",
+          "expected_result": "Revenue Plan screen opens."
+        },
+        {
+          "action": "Attempt to view schedules and overrides.",
+          "expected_result": "Schedules and overrides are not displayed."
+        }
+      ],
+      "expected_result": "Schedules and overrides are hidden because the revenue method classification is not Rate Based.",
+      "business_rules": "Schedules and overrides on a revenue plan are visible only if the revenue method classification is Rate Based (Evidence\u202f7).",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Revenue > Reconcile Revenue with Billing Information",
+        "Project to Result > Project Management > Plan Project > Define Project Plan Tasks and Schedule"
+      ]
+    },
+    {
+      "tc_name": "Submit Contract for Approval without Required Cost Rates",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Contract Approval",
+      "process_name": "Project Billing",
+      "preconditions": "Contract type requires cost and bill rates, but those rates have not been defined in the project setup.",
+      "test_data": "Contract Number: AUTO\u2011005, Missing Cost Rates: Yes",
+      "steps": [
+        {
+          "action": "Create a contract using the required contract type.",
+          "expected_result": "Contract header is saved."
+        },
+        {
+          "action": "Attempt to submit the contract for approval.",
+          "expected_result": "System displays validation error indicating missing cost/bill rates."
+        }
+      ],
+      "expected_result": "Contract cannot be submitted; error message prompts user to configure missing rates.",
+      "business_rules": "Prerequisite for contract creation includes verification of cost and bill rates (Evidence\u202f3).",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Plan Project > Submit Project Plan for Approval",
+        "Project to Result > Project Management > Manage Project Contracts > Manage Project Contract Billing"
+      ]
+    },
+    {
+      "tc_name": "Verify Project Role Capture on Time Card Influences Billing Rate",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Time & Labor Integration",
+      "process_name": "Project Billing",
+      "preconditions": "Project role rate schedule defined for a contract; employee assigned to the role; time card entry created with that role.",
+      "test_data": "Project ID: PRJ\u20112002, Role: Engineer, Rate: 150 USD/hr",
+      "steps": [
+        {
+          "action": "Enter a time card for the employee selecting the Engineer role.",
+          "expected_result": "Time card line records the role."
+        },
+        {
+          "action": "Approve the time card.",
+          "expected_result": "Time card status changes to Approved."
+        },
+        {
+          "action": "Import approved time cards into Project Costing.",
+          "expected_result": "Cost is imported using the role rate schedule."
+        },
+        {
+          "action": "Run billing calculation for the contract.",
+          "expected_result": "Invoice line reflects the rate from the role schedule."
+        }
+      ],
+      "expected_result": "Billing amount uses the role\u2011based rate as defined (Evidence\u202f2).",
+      "business_rules": "Project Role Capture on Time Cards influences billing rates (Evidence\u202f2).",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules",
+        "Project to Result > Project Management > Initiate Project > Manage Project Rate Schedule"
+      ]
+    },
+    {
+      "tc_name": "Transfer Project Costs to New Role via REST Service",
+      "test_type": "Integration",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "Cost Transfer",
+      "process_name": "Project Billing",
+      "preconditions": "Existing project with costs assigned to Role A; REST service enabled for cost transfer.",
+      "test_data": "Source Role: RoleA, Target Role: RoleB, Transfer Amount: 5000 USD",
+      "steps": [
+        {
+          "action": "Invoke the REST endpoint to transfer costs from RoleA to RoleB.",
+          "expected_result": "Service returns success status."
+        },
+        {
+          "action": "Run the Project Costing report.",
+          "expected_result": "Costs are now shown under RoleB and removed from RoleA."
+        }
+      ],
+      "expected_result": "Project costs are successfully reassigned to the new role.",
+      "business_rules": "Project Cost Transfer to New Project Role using a REST Service is supported (Evidence\u202f2).",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Capture Shipping Costs and Cost to Charge",
+        "Plan to Produce > Production > Manage Production Costs > Collect Project Costs"
+      ]
+    },
+    {
+      "tc_name": "Create Interproject Contract and Verify Revenue Posting to Different BU",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Interproject Billing",
+      "process_name": "Project Billing",
+      "preconditions": "Interproject option enabled on contract type; two business units (BU1 and BU2) with separate projects.",
+      "test_data": "Contract Number: AUTO\u2011006, Source BU: BU1, Target BU: BU2, Project ID: PRJ\u20113003",
+      "steps": [
+        {
+          "action": "Create a contract with Interproject enabled linking Project in BU1 to a contract in BU2.",
+          "expected_result": "Contract is saved with interproject flag."
+        },
+        {
+          "action": "Generate an invoice for the contract.",
+          "expected_result": "Invoice is created."
+        },
+        {
+          "action": "Run revenue recognition.",
+          "expected_result": "Revenue is posted to BU2\u2019s ledger."
+        }
+      ],
+      "expected_result": "Revenue is correctly posted to the target business unit as per interproject configuration.",
+      "business_rules": "Interproject option enables invoicing internal parties and recognizing revenue between different business units (Evidence\u202f4).",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Initiate Project > Create and Maintain Project Contract",
+        "Project to Result > Project Management > Manage Project Contracts > Manage Project Contract Revenue"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Submit Contract with Invoice Amount Exceeding Maximum",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Contract Validation",
+      "process_name": "Project Billing",
+      "preconditions": "Contract type defines a maximum invoice amount of 735,000 USD.",
+      "test_data": "Contract Number: AUTO\u2011007, Invoice Amount: 800,000 USD",
+      "steps": [
+        {
+          "action": "Create contract and enter invoice amount of 800,000 USD.",
+          "expected_result": "Contract header accepts entry."
+        },
+        {
+          "action": "Submit contract for approval.",
+          "expected_result": "System blocks submission and displays error about exceeding maximum amount."
+        }
+      ],
+      "expected_result": "Contract cannot be approved; validation error is shown.",
+      "business_rules": "Maximum invoice and revenue amounts are enforced (Evidence\u202f3).",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Contracts > Manage Project Contract Billing",
+        "Lead to Order > Sales > Manage Customer Contracts > Manage Customer Contract Billing"
+      ]
+    },
+    {
+      "tc_name": "Validate Billing Controls Prevent Unauthorized Invoice Generation",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Billing Controls",
+      "process_name": "Project Billing",
+      "preconditions": "Billing controls are enabled on the contract type; user lacks the 'Create Invoice' permission.",
+      "test_data": "User Role: Project Accountant (no invoice permission)",
+      "steps": [
+        {
+          "action": "Log in as the user and attempt to generate an invoice from the contract.",
+          "expected_result": "System denies action and shows access denied message."
+        }
+      ],
+      "expected_result": "Invoice generation is blocked due to insufficient permissions.",
+      "business_rules": "Billing controls restrict invoice creation to authorized users (Evidence\u202f3).",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Contracts > Prepare for Project Billing",
+        "Project to Result > Project Management > Manage Project Contracts > Manage Project Contract Billing"
+      ]
+    },
+    {
+      "tc_name": "Generate Bill Plan After Changing Cost Rate Override",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Cost Rate Override",
+      "process_name": "Project Billing",
+      "preconditions": "Project has a Cost Rate Override defined; contract uses Rate\u2011Based invoice method.",
+      "test_data": "Original Rate: 120 USD/hr, New Rate: 130 USD/hr",
+      "steps": [
+        {
+          "action": "Update the Cost Rate Override to 130 USD/hr.",
+          "expected_result": "Override is saved."
+        },
+        {
+          "action": "Regenerate the Bill Plan for the contract.",
+          "expected_result": "Bill Plan reflects the new rate in schedule calculations."
+        }
+      ],
+      "expected_result": "Bill Plan schedules incorporate the updated cost rate.",
+      "business_rules": "Cost rate overrides affect bill plan calculations (Evidence\u202f2).",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Order Promising > Generate Available to Promise Plan",
+        "Project to Result > Project Management > Manage Project Portfolio > Estimate Project Cost and Timeline"
+      ]
+    },
+    {
+      "tc_name": "Import Approved Time Cards and Verify Cost Posting to Project Budget",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Time Card Import",
+      "process_name": "Project Billing",
+      "preconditions": "Approved time cards exist for employees on the project; project budget is active.",
+      "test_data": "Time Card Hours: 40, Rate: 100 USD/hr",
+      "steps": [
+        {
+          "action": "Run the import process from Time and Labor into Project Costing.",
+          "expected_result": "Time card costs are imported."
+        },
+        {
+          "action": "Review the project budget variance report.",
+          "expected_result": "Actual cost reflects the imported time card amount (4,000 USD)."
+        }
+      ],
+      "expected_result": "Imported time card costs are posted to the project budget correctly.",
+      "business_rules": "Approved time cards are validated and imported into Project Costing for costing and billing (Evidence\u202f8).",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Portfolio > Estimate Project Cost and Timeline",
+        "Project to Result > Project Management > Initiate Project > Define Project Budget"
+      ]
+    },
+    {
+      "tc_name": "Create Contract with Missing Project Association and Expect Validation Error",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Contract Association",
+      "process_name": "Project Billing",
+      "preconditions": "Contract type requires at least one project line association.",
+      "test_data": "Contract Number: AUTO\u2011008, No Project Linked",
+      "steps": [
+        {
+          "action": "Create a contract without linking any project.",
+          "expected_result": "Contract header saves."
+        },
+        {
+          "action": "Attempt to submit the contract.",
+          "expected_result": "System returns validation error indicating missing project association."
+        }
+      ],
+      "expected_result": "Contract cannot be approved until a project is associated.",
+      "business_rules": "Contracts must be linked to project(s) before billing (Evidence\u202f3).",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Initiate Project > Create and Maintain Project Contract",
+        "Project to Result > Project Management > Manage Project Contracts > Manage Project Contract Billing"
+      ]
+    },
+    {
+      "tc_name": "Run Revenue Recognition for Intercompany Contract and Verify Dual Revenue Entries",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Intercompany Revenue",
+      "process_name": "Project Billing",
+      "preconditions": "Intercompany contract enabled; invoice posted for external party.",
+      "test_data": "Contract Number: AUTO\u2011009, Invoice Amount: 100,000 USD",
+      "steps": [
+        {
+          "action": "Post the external invoice.",
+          "expected_result": "Invoice is created."
+        },
+        {
+          "action": "Execute the intercompany revenue recognition batch.",
+          "expected_result": "Two revenue entries are generated: one for external BU, one for intercompany BU."
+        },
+        {
+          "action": "Review the revenue journal.",
+          "expected_result": "Both entries have correct amounts and intercompany flags."
+        }
+      ],
+      "expected_result": "Revenue is posted twice as required for intercompany processing.",
+      "business_rules": "Intercompany transactions are processed twice, once for each contract (Evidence\u202f4).",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Contracts > Manage Project Contract Revenue",
+        "Project to Result > Project Management > Manage Project Contracts > Manage Project Contract Billing"
+      ]
+    },
+    {
+      "tc_name": "Validate that Percent Spent Billing Extension Uses Project\u2011Level Cost Plan",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Billing Extension",
+      "process_name": "Project Billing",
+      "preconditions": "Project has a cost plan type set to Budget; contract line uses Percent Spent billing extension.",
+      "test_data": "Cost Plan Type: Budget, Billing Extension Level: Project",
+      "steps": [
+        {
+          "action": "Create a Percent Spent contract line.",
+          "expected_result": "Line is saved with billing extension level set to Project."
+        },
+        {
+          "action": "Generate the Bill Plan.",
+          "expected_result": "Bill Plan calculations reference the project\u2011level budget cost plan."
+        }
+      ],
+      "expected_result": "Bill Plan uses the project\u2011level cost plan as the basis for calculations.",
+      "business_rules": "Billing extension calculation level for Percent Spent contract lines can be set to Project (Evidence\u202f6).",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Portfolio > Estimate Project Cost and Timeline",
+        "Project to Result > Project Management > Plan Project > Define Project Plan Tasks and Schedule"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Create Contract When Organization Costing Rules Conflict with Project Costing",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Costing Rules Conflict",
+      "process_name": "Project Billing",
+      "preconditions": "Organization Costing Rules define a cost rate that differs from the project's Labor Costing Override.",
+      "test_data": "Org Rate: 110 USD/hr, Project Override Rate: 120 USD/hr",
+      "steps": [
+        {
+          "action": "Create a contract that relies on the project's cost rate.",
+          "expected_result": "Contract header saves."
+        },
+        {
+          "action": "Submit the contract for approval.",
+          "expected_result": "System raises an exception indicating ambiguous cost rate precedence."
+        }
+      ],
+      "expected_result": "Contract approval fails with a clear message about cost rate precedence conflict.",
+      "business_rules": "Cost rate precedence follows Organization Costing Rules, Labor Costing Overrides, and Cost Rate Overrides (Evidence\u202f2).",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Initiate Project > Create and Maintain Project Contract",
+        "Project to Result > Project Management > Manage Project Contracts > Manage Project Contract Billing"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T02:33:43.880600+00:00"
+}

@@ -2151,6 +2151,97 @@ def _check_na(mandate_entry: dict, section_name: str) -> bool:
     return False
 
 
+# ─── Navigation Resolver enrichment (ENABLE_NAV_RESOLVER, additive, off by
+# default) — see .claude/plans/crystalline-drifting-sloth.md. Everything below
+# is a no-op unless the flag is on; no existing function above this point is
+# modified. ────────────────────────────────────────────────────────────────
+
+_NAV_RESOLUTION_CACHE: dict = {}
+_NAV_PATH_SEPARATORS = __import__("re").compile(r"\s*[>→▶]\s*")
+
+
+def _nav_resolver_enabled() -> bool:
+    try:
+        from .settings import settings
+        return bool(getattr(settings, "enable_nav_resolver", False))
+    except Exception:
+        return False
+
+
+def _resolve_chunk_navigation(detected_module: str, chunk_requirements: dict, detected_release: str):
+    """Resolve navigation once per unique (module, business_process, release)
+    key and cache for reuse across every chunk/test case sharing that
+    context within this process — the caller-owned cache the plan calls for.
+    Never raises: any resolver failure just means no enrichment this chunk,
+    generation proceeds exactly as it would with the flag off."""
+    bps = chunk_requirements.get("business_processes", []) or []
+    business_process = bps[0].get("name", "") if bps else ""
+    cache_key = (detected_module, business_process, detected_release)
+    if cache_key in _NAV_RESOLUTION_CACHE:
+        return _NAV_RESOLUTION_CACHE[cache_key]
+
+    try:
+        from .nav_resolver import resolve_navigation
+        result = resolve_navigation(
+            module=detected_module,
+            business_process=business_process,
+            release=detected_release,
+        )
+    except Exception as e:
+        logger.warning(f"[TestGen] Navigation resolver failed for module={detected_module}: {e}")
+        result = None
+
+    _NAV_RESOLUTION_CACHE[cache_key] = result
+    if len(_NAV_RESOLUTION_CACHE) > 500:  # bound the process-lifetime cache
+        _NAV_RESOLUTION_CACHE.pop(next(iter(_NAV_RESOLUTION_CACHE)))
+    return result
+
+
+def _build_nav_context_block(nav_resolution: dict) -> str:
+    primary = " > ".join(nav_resolution.get("primary_navigation", []) or ["[NOT VERIFIED]"])
+    confidence = nav_resolution.get("confidence", "UNVERIFIED")
+    return f"""
+
+ORACLE-GROUNDED NAVIGATION CONTEXT (confidence: {confidence})
+Primary navigation: {primary}
+This navigation was resolved from retrieved Oracle documentation, not general knowledge.
+Use it as authoritative — do not invent, modify, or substitute Classic navigation for it,
+rename pages, or invent Quick Actions/Work Areas/roles. If confidence is LOW or UNVERIFIED,
+you may still generate the test case, but do not present this navigation as verified —
+note in the test case that navigation requires verification before execution."""
+
+
+def _tag_navigation_fields(tc: dict, nav_resolution: dict) -> None:
+    """Additive-only: adds new fields, never removes/overwrites existing ones
+    like the pre-existing (unauthoritative) navigation_path some documents
+    already produce via extract_requirements."""
+    tc["navigation_confidence"] = nav_resolution.get("confidence", "UNVERIFIED")
+    tc["navigation_source"] = "nav_resolver"
+
+    existing_hint = tc.get("navigation_path", "")
+    resolved_primary = nav_resolution.get("primary_navigation", [])
+    conflict = False
+    if existing_hint and resolved_primary:
+        existing_norm = [s.strip().lower() for s in _NAV_PATH_SEPARATORS.split(existing_hint) if s.strip()]
+        resolved_norm = [s.strip().lower() for s in resolved_primary]
+        conflict = existing_norm != resolved_norm
+    tc["navigation_conflict"] = conflict
+
+    # Basic drift check (V1, simple normalized comparison — not semantic):
+    # does the model's own generated step text mention the resolved primary
+    # navigation, or did it drift onto something else while writing steps?
+    drift = False
+    if resolved_primary and nav_resolution.get("confidence") != "UNVERIFIED":
+        steps_text = " ".join(
+            str(s.get("action", "")) for s in tc.get("steps", []) if isinstance(s, dict)
+        ).lower()
+        resolved_terms = [s.strip().lower() for s in resolved_primary if s.strip()]
+        if steps_text and resolved_terms:
+            hits = sum(1 for term in resolved_terms if term in steps_text)
+            drift = hits == 0
+    tc["navigation_drift"] = drift
+
+
 def generate_test_cases_for_chunk(
     client, provider: str, model: str,
     chunk_requirements: dict,
@@ -2207,9 +2298,22 @@ def generate_test_cases_for_chunk(
         fr_matches=fr_matches,
     )
 
+    # Additive navigation-resolver enrichment (ENABLE_NAV_RESOLVER, off by
+    # default) — see .claude/plans/crystalline-drifting-sloth.md. Resolves
+    # Oracle-grounded navigation via retrieval BEFORE generation and appends
+    # it to system_prompt as authoritative context; never modifies the
+    # existing prompt-building functions above, and is a no-op when the flag
+    # is off (system_prompt passes through unchanged).
+    nav_resolution = None
+    effective_system_prompt = system_prompt
+    if _nav_resolver_enabled():
+        nav_resolution = _resolve_chunk_navigation(detected_module, chunk_requirements, detected_release)
+        if nav_resolution:
+            effective_system_prompt = system_prompt + _build_nav_context_block(nav_resolution)
+
     try:
         raw = _call_with_provider_fallback(
-            call_ai, client, provider, model, system_prompt, user_prompt,
+            call_ai, client, provider, model, effective_system_prompt, user_prompt,
             max_tokens=8192, allow_tight_tpm=allow_tight_tpm, call_purpose="chunk_generation",
             allowed_providers=allowed_providers,
         )
@@ -2234,9 +2338,9 @@ def generate_test_cases_for_chunk(
             fr_matches=fr_matches,
         )
         try:
-            def _topup(up=topup_prompt, sp=system_prompt):
+            def _topup(up=topup_prompt, sp=effective_system_prompt):
                 return call_ai(client, provider, model, sp, up, max_tokens=8192, call_purpose="chunk_topup")
-            tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, system_prompt, max_tokens=8192, user_prompt=topup_prompt, list_wrap_key="test_cases")
+            tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, effective_system_prompt, max_tokens=8192, user_prompt=topup_prompt, list_wrap_key="test_cases")
             chunk_result["test_cases"] = chunk_result.get("test_cases", []) + tr.get("test_cases", [])
             chunk_result["test_scenarios"] = chunk_result.get("test_scenarios", []) + tr.get("test_scenarios", [])
             logger.info(f"[TestGen] Top-up added {len(tr.get('test_cases', []))} cases")
@@ -2260,6 +2364,8 @@ def generate_test_cases_for_chunk(
         tc.setdefault("tpl_applicable", "YES" if cfg.has_3pl else "NO")
         tc.setdefault("coverage_status", "OK")
         _apply_applicability_tags(tc, applicability_map or {}, detected_module, kb_reuse_mode_map, kb_match_map=fr_matches)
+        if nav_resolution is not None:
+            _tag_navigation_fields(tc, nav_resolution)
 
     return {"ok": True, "tcs": chunk_result.get("test_cases", []),
             "scenarios": chunk_result.get("test_scenarios", []), "failed_frs": failed_frs}
@@ -2752,10 +2858,19 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                     test_type_mandate=test_type_mandate,
                     fr_matches=matches,
                 )
+                # Same additive navigation-resolver enrichment as the non-debate
+                # path (generate_test_cases_for_chunk) — debate mode bypasses
+                # that function so it needs its own call here.
+                _debate_nav_resolution = None
+                _debate_system_prompt = system_prompt
+                if _nav_resolver_enabled():
+                    _debate_nav_resolution = _resolve_chunk_navigation(detected_module, chunk_reqs, detected_release)
+                    if _debate_nav_resolution:
+                        _debate_system_prompt = system_prompt + _build_nav_context_block(_debate_nav_resolution)
                 try:
                     _chunk_call_ai = _get_debate_caller(call_ai, provider, model, "test_generation", max_tokens=8192)
-                    raw = _call_with_retry(lambda: _chunk_call_ai(client, provider, model, system_prompt, user_prompt, max_tokens=8192, call_purpose="chunk_generation"))
-                    chunk_result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=user_prompt, list_wrap_key="test_cases")
+                    raw = _call_with_retry(lambda: _chunk_call_ai(client, provider, model, _debate_system_prompt, user_prompt, max_tokens=8192, call_purpose="chunk_generation"))
+                    chunk_result = _parse_json_with_recovery(raw, client, provider, model, _debate_system_prompt, max_tokens=8192, user_prompt=user_prompt, list_wrap_key="test_cases")
                 except Exception as e:
                     logger.warning(f"[TestGen] Chunk {idx+1} failed on all providers: {e}. Skipping.")
                     _record_chunk(unit="fr_chunk", name=f"chunk_{idx+1}", provider=provider, ok=False,
@@ -2778,9 +2893,9 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                         fr_matches=matches,
                     )
                     try:
-                        def _topup(up=topup_prompt, sp=system_prompt):
+                        def _topup(up=topup_prompt, sp=_debate_system_prompt):
                             return call_ai(client, provider, model, sp, up, max_tokens=8192, call_purpose="chunk_topup")
-                        tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, system_prompt, max_tokens=8192, user_prompt=topup_prompt, list_wrap_key="test_cases")
+                        tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, _debate_system_prompt, max_tokens=8192, user_prompt=topup_prompt, list_wrap_key="test_cases")
                         chunk_result["test_cases"] = chunk_result.get("test_cases", []) + tr.get("test_cases", [])
                         chunk_result["test_scenarios"] = chunk_result.get("test_scenarios", []) + tr.get("test_scenarios", [])
                         logger.info(f"[TestGen] Top-up added {len(tr.get('test_cases', []))} cases")
@@ -2801,6 +2916,8 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                     tc.setdefault("tpl_applicable", "YES" if cfg.has_3pl else "NO")
                     tc.setdefault("coverage_status", "OK")
                     _apply_applicability_tags(tc, applicability_map, detected_module, kb_reuse_mode_map, kb_match_map=matches)
+                    if _debate_nav_resolution is not None:
+                        _tag_navigation_fields(tc, _debate_nav_resolution)
 
                 _record_chunk(unit="fr_chunk", name=f"chunk_{idx+1}", provider=provider, ok=True,
                                case_count=len(chunk_result.get("test_cases", [])),

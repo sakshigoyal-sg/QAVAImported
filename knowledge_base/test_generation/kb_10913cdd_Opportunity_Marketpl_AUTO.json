@@ -1,0 +1,613 @@
+{
+  "kb_id": "10913cdd-c2c0-447e-b2b6-9ce850706218",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:37:03.516884+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:37:03.516892+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Opportunity Marketplace",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Opportunity Marketplace \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "apply",
+    "auto",
+    "based",
+    "browse",
+    "career",
+    "code",
+    "control",
+    "create",
+    "custom",
+    "date",
+    "details",
+    "display",
+    "employee",
+    "enable",
+    "favorite",
+    "filter",
+    "generated",
+    "hidden",
+    "hiring",
+    "internal",
+    "manager",
+    "manually",
+    "module_seed",
+    "opportunity marketplace",
+    "paths",
+    "prevent",
+    "publish",
+    "recommend",
+    "recommendations",
+    "role",
+    "roles",
+    "setting",
+    "start",
+    "toggle",
+    "view",
+    "visibility",
+    "when"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 16,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 10,
+    "negative_count": 3,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Opportunity Marketplace \u2014 Coverage Expansion",
+    "module": "Opportunity Marketplace",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "OPPO-1",
+        "description": "Enable Browse and View Career Paths Opt\u2011In"
+      },
+      {
+        "fr_id": "OPPO-2",
+        "description": "Browse Career Paths Hidden When Opt\u2011In Disabled"
+      },
+      {
+        "fr_id": "OPPO-3",
+        "description": "Control Display of Job Code Field"
+      },
+      {
+        "fr_id": "OPPO-4",
+        "description": "Favorite Career Roles Visibility Based on Permission"
+      },
+      {
+        "fr_id": "OPPO-5",
+        "description": "Create and Publish Internal Hiring Event"
+      },
+      {
+        "fr_id": "OPPO-6",
+        "description": "Career Recommendations Generated for Employee"
+      },
+      {
+        "fr_id": "OPPO-7",
+        "description": "Manually Recommend a Career Role to an Employee"
+      },
+      {
+        "fr_id": "OPPO-8",
+        "description": "Apply Custom Career Role Filter Using Search Views"
+      },
+      {
+        "fr_id": "OPPO-9",
+        "description": "Toggle Hiring Manager Details Visibility"
+      },
+      {
+        "fr_id": "OPPO-10",
+        "description": "Prevent Setting Gig Start Date to Past Date"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Enable Browse and View Career Paths Opt\u2011In",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Career Path Navigation",
+      "process_name": "Opportunity Marketplace",
+      "preconditions": "Administrator has access to Opportunity Marketplace setup page; opt\u2011in for \"Browse and View Career Paths\" is disabled.",
+      "test_data": "Opt\u2011in flag set to true for feature \"Browse and View Career Paths\"",
+      "steps": [
+        {
+          "action": "Navigate to Opportunity Marketplace setup page and enable the opt\u2011in for \"Browse and View Career Paths\".",
+          "expected_result": "Setting is saved without error."
+        },
+        {
+          "action": "Log in as a regular employee and open the Opportunity Marketplace home page.",
+          "expected_result": "The \"Career Paths\" tab or link is now visible."
+        },
+        {
+          "action": "Select the \"Career Paths\" option and view the list of available paths.",
+          "expected_result": "A list of career paths is displayed."
+        }
+      ],
+      "expected_result": "Employees can browse and view career paths only after the opt\u2011in is enabled.",
+      "business_rules": "Feature must be explicitly opted\u2011in before it is exposed to end users.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Worker Development > Plan Career Paths & Training Requirements",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Browse Career Paths Hidden When Opt\u2011In Disabled",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Career Path Navigation",
+      "process_name": "Opportunity Marketplace",
+      "preconditions": "Opt\u2011in for \"Browse and View Career Paths\" is disabled in the Opportunity Marketplace configuration.",
+      "test_data": "No additional data required.",
+      "steps": [
+        {
+          "action": "Log in as a regular employee and open the Opportunity Marketplace home page.",
+          "expected_result": "The \"Career Paths\" tab or link is not present."
+        }
+      ],
+      "expected_result": "Employees cannot access career paths when the feature is not opted\u2011in.",
+      "business_rules": "Feature visibility is governed by the opt\u2011in setting.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Worker Development > Plan Career Paths & Training Requirements",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Control Display of Job Code Field",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Job Details Visibility",
+      "process_name": "Opportunity Marketplace",
+      "preconditions": "Administrator has access to the \"Control the Display of Job Code and Management Level Fields\" setting.",
+      "test_data": "DisplayJobCode = false",
+      "steps": [
+        {
+          "action": "Navigate to the Opportunity Marketplace configuration page and set \"Display Job Code\" to false.",
+          "expected_result": "Setting is saved."
+        },
+        {
+          "action": "Log in as a regular employee and open a job detail page.",
+          "expected_result": "The Job Code field is not shown on the page."
+        },
+        {
+          "action": "Reset the setting to true.",
+          "expected_result": "Setting is saved."
+        },
+        {
+          "action": "Refresh the job detail page.",
+          "expected_result": "The Job Code field is now visible."
+        }
+      ],
+      "expected_result": "Job Code field visibility follows the configuration flag.",
+      "business_rules": "Admins can hide or show the Job Code field for privacy or simplification.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events W/O Employee Enrollment Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Favorite Career Roles Visibility Based on Permission",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Favorites Management",
+      "process_name": "Opportunity Marketplace",
+      "preconditions": "User A has the \"View Favorite Career Roles\" permission; User B does not.",
+      "test_data": "User A marks a career role as favorite; User B attempts to view favorites.",
+      "steps": [
+        {
+          "action": "User A logs in, navigates to a career role, and clicks \"Add to Favorites\".",
+          "expected_result": "Role is added to favorites list."
+        },
+        {
+          "action": "User A opens the \"Favorite Career Roles\" page.",
+          "expected_result": "The previously favorited role is displayed."
+        },
+        {
+          "action": "User B logs in and opens the \"Favorite Career Roles\" page.",
+          "expected_result": "Access is denied or the page is empty."
+        }
+      ],
+      "expected_result": "Only users with the appropriate permission can view favorite career roles.",
+      "business_rules": "Visibility of favorite roles is permission\u2011based.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Condition Based Maintenance Requirements",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Create and Publish Internal Hiring Event",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Hiring Events",
+      "process_name": "Opportunity Marketplace",
+      "preconditions": "Administrator has access to the \"Internal Hiring Events\" feature and the opt\u2011in is enabled.",
+      "test_data": "Event Name = \"Q3 Leadership Hiring\", Start Date = today + 7 days, End Date = today + 14 days",
+      "steps": [
+        {
+          "action": "Navigate to the Internal Hiring Events page and click \"Create New Event\".",
+          "expected_result": "Event creation form is displayed."
+        },
+        {
+          "action": "Enter event details and save.",
+          "expected_result": "Event is saved and appears in the events list."
+        },
+        {
+          "action": "Publish the event.",
+          "expected_result": "Event status changes to \"Published\" and is visible to eligible employees."
+        }
+      ],
+      "expected_result": "Internal hiring events can be created, saved, and published for employee consumption.",
+      "business_rules": "Hiring events must be explicitly published to become visible.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events W/O Employee Enrollment Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Career Recommendations Generated for Employee",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "AI Recommendations",
+      "process_name": "Opportunity Marketplace",
+      "preconditions": "AI\u2011driven recommendation engine is enabled; employee profile contains skill data.",
+      "test_data": "Employee ID = 12345, Skills = {\"Java\", \"Project Management\"}",
+      "steps": [
+        {
+          "action": "Log in as employee 12345 and navigate to the \"My Career Recommendations\" page.",
+          "expected_result": "A list of recommended career roles appears."
+        },
+        {
+          "action": "Verify that at least one recommendation matches the employee's skill set.",
+          "expected_result": "Recommended role includes \"Java\" or \"Project Management\" relevance."
+        }
+      ],
+      "expected_result": "The system provides personalized career role recommendations based on employee data.",
+      "business_rules": "Recommendations are derived from employee skill profile and available career roles.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events W/O Employee Enrollment Opportunity",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Manually Recommend a Career Role to an Employee",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Career Role Management",
+      "process_name": "Opportunity Marketplace",
+      "preconditions": "Manager has permission to \"Recommend and Manage Career Roles for Employees\".",
+      "test_data": "Employee ID = 67890, Career Role ID = CR-001",
+      "steps": [
+        {
+          "action": "Manager navigates to employee 67890 profile and selects \"Recommend Career Role\".",
+          "expected_result": "Recommendation dialog appears."
+        },
+        {
+          "action": "Select career role CR-001 and submit.",
+          "expected_result": "Recommendation is recorded and employee receives a notification."
+        }
+      ],
+      "expected_result": "Managers can manually recommend specific career roles to employees.",
+      "business_rules": "Manual recommendations are logged and communicated to the target employee.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events W/O Employee Enrollment Opportunity",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Apply Custom Career Role Filter Using Search Views",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Search & Filter",
+      "process_name": "Opportunity Marketplace",
+      "preconditions": "Administrator has configured a search view named \"Tech Roles\" with filter \"Job Category = Technology\".",
+      "test_data": "Search View = \"Tech Roles\"",
+      "steps": [
+        {
+          "action": "Log in as employee and open the Opportunity Marketplace search page.",
+          "expected_result": "Search interface is displayed."
+        },
+        {
+          "action": "Select the \"Tech Roles\" search view.",
+          "expected_result": "Results are limited to roles where Job Category = Technology."
+        },
+        {
+          "action": "Verify that a non\u2011technology role does not appear.",
+          "expected_result": "Only technology\u2011related roles are listed."
+        }
+      ],
+      "expected_result": "Custom search views correctly filter career roles according to defined criteria.",
+      "business_rules": "Search view filters are applied at query time to restrict visible results.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Apply Emergency Maintenance",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Toggle Hiring Manager Details Visibility",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Job Details Visibility",
+      "process_name": "Opportunity Marketplace",
+      "preconditions": "Configuration option \"Control the Display of the Hiring Manager or Recruiter Details\" is available.",
+      "test_data": "ShowHiringManager = false",
+      "steps": [
+        {
+          "action": "Set \"Show Hiring Manager Details\" to false in the configuration.",
+          "expected_result": "Setting saved."
+        },
+        {
+          "action": "Open a job detail page as a regular employee.",
+          "expected_result": "Hiring manager name and contact information are not displayed."
+        },
+        {
+          "action": "Reset the setting to true and refresh the page.",
+          "expected_result": "Hiring manager details become visible."
+        }
+      ],
+      "expected_result": "Hiring manager/recruiter details appear or hide based on the configuration flag.",
+      "business_rules": "Privacy of hiring manager information can be controlled by admin settings.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager"
+      ]
+    },
+    {
+      "tc_name": "Prevent Setting Gig Start Date to Past Date",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Gig Management",
+      "process_name": "Opportunity Marketplace",
+      "preconditions": "Gig record exists with status \"Planned\".",
+      "test_data": "Attempted Start Date = today - 5 days",
+      "steps": [
+        {
+          "action": "Open the gig record and edit the start date to a past date.",
+          "expected_result": "System displays validation error and does not allow save."
+        }
+      ],
+      "expected_result": "Gig start date cannot be set to a date earlier than today.",
+      "business_rules": "Start dates must be current or future to maintain schedule integrity.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates"
+      ]
+    },
+    {
+      "tc_name": "Allow Changing Gig Start Date to Future Date",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Gig Management",
+      "process_name": "Opportunity Marketplace",
+      "preconditions": "Gig record exists with status \"Planned\".",
+      "test_data": "New Start Date = today + 10 days",
+      "steps": [
+        {
+          "action": "Edit the gig start date to a future date and save.",
+          "expected_result": "Gig record is saved and displays the new start date."
+        }
+      ],
+      "expected_result": "Gig start date can be updated to a future date without error.",
+      "business_rules": "Future dates are permissible for planning purposes.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates"
+      ]
+    },
+    {
+      "tc_name": "Configure Synonyms Improves Keyword Search Results",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Keyword Search",
+      "process_name": "Opportunity Marketplace",
+      "preconditions": "Administrator adds synonym \"Dev\" for keyword \"Developer\" in the synonym configuration.",
+      "test_data": "Search Term = \"Dev\"",
+      "steps": [
+        {
+          "action": "Perform a keyword search using the term \"Dev\".",
+          "expected_result": "Results include career roles, jobs, and gigs that contain the word \"Developer\"."
+        }
+      ],
+      "expected_result": "Synonym configuration expands search matches to include synonymous terms.",
+      "business_rules": "Synonyms are applied during keyword parsing to broaden result set.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Unified Interests Page Aggregates Roles, Jobs, Gigs",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Unified Interests",
+      "process_name": "Opportunity Marketplace",
+      "preconditions": "Employee has expressed interest in at least one career role, one job, and one gig.",
+      "test_data": "Interest Types = {Career Role, Job, Gig}",
+      "steps": [
+        {
+          "action": "Log in as the employee and navigate to the \"Unified Interests\" page.",
+          "expected_result": "A single page lists all three interest types grouped or tabbed together."
+        },
+        {
+          "action": "Verify that each interest item can be opened for details.",
+          "expected_result": "Clicking an item opens its detail view."
+        }
+      ],
+      "expected_result": "The unified page correctly aggregates and displays interests across career roles, jobs, and gigs.",
+      "business_rules": "Unified view provides a consolidated experience for employee interests.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events W/O Employee Enrollment Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Restrict Business Unit Admins from Managing Gigs Outside Assigned Units",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Business Unit Access Control",
+      "process_name": "Opportunity Marketplace",
+      "preconditions": "Admin A is assigned to Business Unit X only; a gig exists in Business Unit Y.",
+      "test_data": "Admin A attempts to edit gig in Business Unit Y",
+      "steps": [
+        {
+          "action": "Admin A logs in and navigates to the gig management screen.",
+          "expected_result": "Gig list is filtered to Business Unit X only; gig in Business Unit Y is not visible."
+        },
+        {
+          "action": "Attempt to access the gig URL directly.",
+          "expected_result": "System denies access with an authorization error."
+        }
+      ],
+      "expected_result": "Admins cannot manage gigs belonging to business units they are not assigned to.",
+      "business_rules": "Access to gig management is limited by business unit assignment.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data"
+      ]
+    },
+    {
+      "tc_name": "Hierarchy Menu Reflects Visual Builder Studio Updates",
+      "test_type": "Integration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Navigation Hierarchy",
+      "process_name": "Opportunity Marketplace",
+      "preconditions": "Developer updates the hierarchy menu in Visual Builder Studio and publishes the change.",
+      "test_data": "New menu item = \"Career Advancement\" under \"Opportunities\"",
+      "steps": [
+        {
+          "action": "Refresh the Opportunity Marketplace home page.",
+          "expected_result": "The updated hierarchy menu appears with the new \"Career Advancement\" entry."
+        },
+        {
+          "action": "Select the new menu item.",
+          "expected_result": "User is taken to the corresponding page or component."
+        }
+      ],
+      "expected_result": "Changes made in Visual Builder Studio are reflected in the runtime navigation hierarchy.",
+      "business_rules": "Menu hierarchy is synchronized with Visual Builder Studio deployments.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
+      ]
+    },
+    {
+      "tc_name": "Career Advancement Command Center Displays Personalized Dashboard",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Career Advancement",
+      "process_name": "Opportunity Marketplace",
+      "preconditions": "Feature \"Career Advancement Command Center\" is opted\u2011in and enabled.",
+      "test_data": "Employee ID = 24680, Current Role = \"Analyst\"",
+      "steps": [
+        {
+          "action": "Log in as employee 24680 and navigate to the \"Career Advancement Command Center\".",
+          "expected_result": "Dashboard shows personalized metrics such as skill gaps, recommended roles, and upcoming events."
+        }
+      ],
+      "expected_result": "The command center provides a consolidated view of career advancement information tailored to the employee.",
+      "business_rules": "Dashboard content is derived from employee profile, skill data, and available opportunities.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:27.548776+00:00"
+}

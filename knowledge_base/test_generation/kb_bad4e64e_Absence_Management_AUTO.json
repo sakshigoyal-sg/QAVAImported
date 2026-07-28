@@ -1,0 +1,641 @@
+{
+  "kb_id": "bad4e64e-dea1-4797-b5aa-8034cbf82b26",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:23:11.104525+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:23:11.104531+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Absence Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Absence Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "absence",
+    "absence management",
+    "absences",
+    "accrual",
+    "active",
+    "assignment",
+    "associate",
+    "auto",
+    "automatic",
+    "beyond",
+    "category",
+    "certification",
+    "create",
+    "definition",
+    "eligibility",
+    "enforce",
+    "enrollment",
+    "entry",
+    "evaluate",
+    "existing",
+    "future",
+    "integration",
+    "module_seed",
+    "past",
+    "pattern",
+    "plan",
+    "prevent",
+    "profile",
+    "rate",
+    "record",
+    "requirement",
+    "restrict",
+    "restricts",
+    "type",
+    "validate",
+    "when",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 16,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 9,
+    "negative_count": 3,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Absence Management \u2014 Coverage Expansion",
+    "module": "Absence Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "ABSE-1",
+        "description": "Create Absence Type with Pattern Settings"
+      },
+      {
+        "fr_id": "ABSE-2",
+        "description": "Associate Absence Category to Existing Absence Type"
+      },
+      {
+        "fr_id": "ABSE-3",
+        "description": "Enforce Absence Certification Requirement"
+      },
+      {
+        "fr_id": "ABSE-4",
+        "description": "Create Absence Plan with Accrual Rules"
+      },
+      {
+        "fr_id": "ABSE-5",
+        "description": "Validate Rate Definition Integration with Payroll"
+      },
+      {
+        "fr_id": "ABSE-6",
+        "description": "Eligibility Profile Restricts Plan Enrollment"
+      },
+      {
+        "fr_id": "ABSE-7",
+        "description": "Record Absence for Active Future Assignment"
+      },
+      {
+        "fr_id": "ABSE-8",
+        "description": "Prevent Future Assignment Absence When Flag Disabled"
+      },
+      {
+        "fr_id": "ABSE-9",
+        "description": "Restrict Past Assignment Absence Beyond Effective Days"
+      },
+      {
+        "fr_id": "ABSE-10",
+        "description": "Automatic Evaluate Absences on Entry"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Absence Type with Pattern Settings",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Absence Configuration",
+      "process_name": "Absence Management",
+      "preconditions": "User has Administrator role and access to the Absence Types task.",
+      "test_data": "Absence Type Name: \"Sick Leave\", Pattern: \"Accrual\", Units: \"Hours\"",
+      "steps": [
+        {
+          "action": "Navigate to the Absence Types task in the Absences Work Area.",
+          "expected_result": "Absence Types page is displayed."
+        },
+        {
+          "action": "Click 'Create' and enter the test data values.",
+          "expected_result": "All mandatory fields accept the input."
+        },
+        {
+          "action": "Save the new absence type.",
+          "expected_result": "Absence type \"Sick Leave\" is created and listed."
+        }
+      ],
+      "expected_result": "The system successfully creates the new absence type with the specified pattern.",
+      "business_rules": "Absence types must be defined before they can be used in plans or certifications.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Configuration Controls",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Associate Absence Category to Existing Absence Type",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Absence Configuration",
+      "process_name": "Absence Management",
+      "preconditions": "An Absence Type \"Sick Leave\" exists; user has Administrator access to Absence Categories task.",
+      "test_data": "Category Name: \"Medical\", Associated Type: \"Sick Leave\"",
+      "steps": [
+        {
+          "action": "Navigate to the Absence Categories task.",
+          "expected_result": "Absence Categories page appears."
+        },
+        {
+          "action": "Create a new category and select \"Sick Leave\" as the associated type.",
+          "expected_result": "Category \"Medical\" is linked to the type."
+        },
+        {
+          "action": "Save the category.",
+          "expected_result": "Category is persisted and visible in the list."
+        }
+      ],
+      "expected_result": "The category is correctly associated with the absence type.",
+      "business_rules": "Each absence type can have one or more categories for reporting aggregation.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Existing Assignment"
+      ]
+    },
+    {
+      "tc_name": "Enforce Absence Certification Requirement",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Absence Certification",
+      "process_name": "Absence Management",
+      "preconditions": "Certification \"Medical Clearance\" is defined and attached to Absence Type \"Sick Leave\"; employee lacks a valid certification record.",
+      "test_data": "Employee ID: 12345, Absence Type: \"Sick Leave\"",
+      "steps": [
+        {
+          "action": "Employee attempts to record a \"Sick Leave\" absence.",
+          "expected_result": "System checks certification requirement."
+        },
+        {
+          "action": "Submit the absence request.",
+          "expected_result": "Error message displayed: certification required."
+        }
+      ],
+      "expected_result": "Absence entry is blocked until the required certification is provided.",
+      "business_rules": "Absence certifications must be satisfied before an absence of that type can be recorded.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Maintain Absence Enrollments",
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing"
+      ]
+    },
+    {
+      "tc_name": "Create Absence Plan with Accrual Rules",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Absence Plans",
+      "process_name": "Absence Management",
+      "preconditions": "Administrator role with access to Absence Plans task.",
+      "test_data": "Plan Name: \"Annual Vacation\", Accrual Rate: 1.5 days per month, Eligibility: All active employees.",
+      "steps": [
+        {
+          "action": "Navigate to the Absence Plans task.",
+          "expected_result": "Absence Plans page is shown."
+        },
+        {
+          "action": "Create a new plan using the test data.",
+          "expected_result": "All fields accept the values."
+        },
+        {
+          "action": "Save the plan.",
+          "expected_result": "Plan \"Annual Vacation\" appears in the list."
+        }
+      ],
+      "expected_result": "The plan is created and ready for enrollment.",
+      "business_rules": "Accrual rates define how balances are calculated each period.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Determine Staffing Strategy > Create and Maintain Workload Plans",
+        "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
+      ]
+    },
+    {
+      "tc_name": "Validate Rate Definition Integration with Payroll",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Payroll Integration",
+      "process_name": "Absence Management",
+      "preconditions": "Rate definition \"Vacation Pay Rate\" exists; Payroll element \"Vacation Pay\" is configured to use this rate.",
+      "test_data": "Absence Type: \"Annual Vacation\", Rate: 200 USD per day",
+      "steps": [
+        {
+          "action": "Record an approved \"Annual Vacation\" absence for 3 days.",
+          "expected_result": "Absence is saved with calculated pay amount."
+        },
+        {
+          "action": "Run payroll processing for the period.",
+          "expected_result": "Payroll includes 600 USD vacation payment linked to the absence."
+        }
+      ],
+      "expected_result": "Payroll correctly applies the rate definition to the absence payment.",
+      "business_rules": "Rate definitions drive payment calculations for paid absences.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
+      ]
+    },
+    {
+      "tc_name": "Eligibility Profile Restricts Plan Enrollment",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Eligibility Management",
+      "process_name": "Absence Management",
+      "preconditions": "Eligibility profile \"Full-Time Only\" is defined; employee 67890 is part\u2011time.",
+      "test_data": "Employee ID: 67890, Target Plan: \"Annual Vacation\"",
+      "steps": [
+        {
+          "action": "Attempt to enroll employee 67890 in \"Annual Vacation\" plan.",
+          "expected_result": "System evaluates eligibility profile."
+        },
+        {
+          "action": "Save enrollment.",
+          "expected_result": "Enrollment is rejected with message: employee not eligible."
+        }
+      ],
+      "expected_result": "The system prevents enrollment when eligibility criteria are not met.",
+      "business_rules": "Eligibility profiles determine plan enrollment eligibility.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Capital Plan",
+        "Cloud Service Management > Manage Cloud Service > Plan Cloud Service Updates > Maintain 52 Week Rolling Plan"
+      ]
+    },
+    {
+      "tc_name": "Record Absence for Active Future Assignment",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Absence Entry",
+      "process_name": "Absence Management",
+      "preconditions": "Future Assignment Flag is set to Y (default); employee has an active future assignment.",
+      "test_data": "Employee ID: 11223, Absence Type: \"Annual Vacation\", Dates: 2024\u201112\u201115 to 2024\u201112\u201120",
+      "steps": [
+        {
+          "action": "Employee accesses the New Absence page.",
+          "expected_result": "Page loads with assignment selection."
+        },
+        {
+          "action": "Select the future assignment and enter dates.",
+          "expected_result": "Absence entry is accepted."
+        },
+        {
+          "action": "Submit for approval.",
+          "expected_result": "Absence is recorded and pending approval."
+        }
+      ],
+      "expected_result": "Absence is successfully recorded for the future assignment.",
+      "business_rules": "When Future Assignment Flag = Y, employees can record absences for active future assignments.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Record Asset Acquisition",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
+      ]
+    },
+    {
+      "tc_name": "Prevent Future Assignment Absence When Flag Disabled",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Absence Entry Restrictions",
+      "process_name": "Absence Management",
+      "preconditions": "Future Assignment Flag set to N via Visual Builder Studio; employee has an active future assignment.",
+      "test_data": "Employee ID: 11223, Absence Type: \"Annual Vacation\", Dates: 2024\u201112\u201115 to 2024\u201112\u201120",
+      "steps": [
+        {
+          "action": "Employee opens New Absence page.",
+          "expected_result": "Page loads but future assignments are not selectable."
+        },
+        {
+          "action": "Attempt to select the future assignment.",
+          "expected_result": "Selection is disabled or error shown."
+        },
+        {
+          "action": "Try to submit the absence.",
+          "expected_result": "System blocks submission with message: future assignments not allowed."
+        }
+      ],
+      "expected_result": "Absence entry for future assignment is prevented.",
+      "business_rules": "Future Assignment Flag = N restricts employees and managers from entering absences for future assignments.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Temporary Assignment"
+      ]
+    },
+    {
+      "tc_name": "Restrict Past Assignment Absence Beyond Effective Days",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Absence Entry Restrictions",
+      "process_name": "Absence Management",
+      "preconditions": "Assignment Effective Days set to 90; employee had an assignment that ended 120 days ago.",
+      "test_data": "Employee ID: 33445, Absence Type: \"Sick Leave\", Dates: 2024\u201102\u201101 (assignment ended 120 days prior)",
+      "steps": [
+        {
+          "action": "Employee accesses New Absence page.",
+          "expected_result": "Page shows past assignments limited to 90 days."
+        },
+        {
+          "action": "Select the assignment that ended 120 days ago.",
+          "expected_result": "Assignment is not listed."
+        },
+        {
+          "action": "Attempt to manually enter dates for that assignment.",
+          "expected_result": "System displays error: assignment outside allowed range."
+        }
+      ],
+      "expected_result": "Absence cannot be recorded for assignments older than the configured effective days.",
+      "business_rules": "Assignment Effective Days limits past assignment absence entry to the specified number of days.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Temporary Assignment"
+      ]
+    },
+    {
+      "tc_name": "Automatic Evaluate Absences on Entry",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Absence Processing",
+      "process_name": "Absence Management",
+      "preconditions": "Evaluate Absences process is enabled; employee records a new \"Sick Leave\" absence.",
+      "test_data": "Employee ID: 55667, Absence Type: \"Sick Leave\", Duration: 2 days",
+      "steps": [
+        {
+          "action": "Employee records the absence and submits.",
+          "expected_result": "System triggers Evaluate Absences automatically."
+        },
+        {
+          "action": "System calculates entitlement and updates balance.",
+          "expected_result": "Balance reduced by 2 days."
+        }
+      ],
+      "expected_result": "Entitlement is automatically evaluated and balances updated upon entry.",
+      "business_rules": "Evaluate Absences runs automatically after an absence is entered to adjust entitlements.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives"
+      ]
+    },
+    {
+      "tc_name": "Manual Evaluate Absences for Special Condition",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Absence Processing",
+      "process_name": "Absence Management",
+      "preconditions": "HR Specialist has access to the Manage Absences and Entitlements page; special maternity leave requires manual calculation.",
+      "test_data": "Employee ID: 88990, Absence Type: \"Maternity Leave\", Duration: 90 days",
+      "steps": [
+        {
+          "action": "HR Specialist selects the employee and clicks 'Run Evaluate Absences' manually.",
+          "expected_result": "Process starts."
+        },
+        {
+          "action": "System applies maternity-specific rules and updates entitlement.",
+          "expected_result": "Balance reflects 90 days of maternity leave."
+        }
+      ],
+      "expected_result": "Manual evaluation correctly applies special rules and updates balances.",
+      "business_rules": "Certain long\u2011term absences may require manual evaluation to apply custom rules.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives"
+      ]
+    },
+    {
+      "tc_name": "Bulk Withdraw Accruals and Verify Balance Adjustments",
+      "test_type": "Reconciliation",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "Accrual Maintenance",
+      "process_name": "Absence Management",
+      "preconditions": "Multiple employees have accrued balances in plan \"Annual Vacation\"; HR runs bulk withdraw process.",
+      "test_data": "Plan: \"Annual Vacation\", Withdrawal Amount: 5 days per employee",
+      "steps": [
+        {
+          "action": "Navigate to the Withdraw Accruals process and specify parameters.",
+          "expected_result": "Process UI accepts input."
+        },
+        {
+          "action": "Execute the process.",
+          "expected_result": "System deducts 5 days from each employee's balance."
+        },
+        {
+          "action": "Run a balance report.",
+          "expected_result": "All balances reflect the withdrawal."
+        }
+      ],
+      "expected_result": "Accrual balances are correctly reduced by the bulk withdrawal amount.",
+      "business_rules": "Bulk withdrawal updates enrollment balances in bulk and removes excess accruals.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Determine Maintenance Requirements",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Forecast Maintenance Requirements"
+      ]
+    },
+    {
+      "tc_name": "Generate Daily Breakdown Report for Specific Absence Type",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Reporting",
+      "process_name": "Absence Management",
+      "preconditions": "Absence data exists for the reporting period; user has access to the Daily Breakdown report.",
+      "test_data": "Report Parameters: Start Date 2024\u201103\u201101, End Date 2024\u201103\u201131, Absence Type \"Sick Leave\"",
+      "steps": [
+        {
+          "action": "Navigate to the Daily Breakdown of Absence Details report.",
+          "expected_result": "Report screen appears."
+        },
+        {
+          "action": "Enter parameters and run the report.",
+          "expected_result": "Report lists each day\u2019s sick\u2011leave entries with employee, hours, and plan details."
+        }
+      ],
+      "expected_result": "Report accurately reflects daily sick\u2011leave absences for the selected period.",
+      "business_rules": "Daily breakdown reports reflect configured absence type rules.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Report and Analyze Absence Data",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Load Mass Absence Entries via HCM Data Loader",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Integration \u2013 Data Load",
+      "process_name": "Absence Management",
+      "preconditions": "CSV file prepared with 500 absence entries; HCM Data Loader is configured and accessible.",
+      "test_data": "CSV columns: Employee_ID, Absence_Type, Start_Date, End_Date, Units",
+      "steps": [
+        {
+          "action": "Launch HCM Data Loader and select the absence load template.",
+          "expected_result": "Template loads."
+        },
+        {
+          "action": "Upload the CSV file and start the load.",
+          "expected_result": "Load process completes with status 'Success'."
+        },
+        {
+          "action": "Verify a sample of loaded records in the Manage Absences page.",
+          "expected_result": "Records appear with correct details."
+        }
+      ],
+      "expected_result": "All 500 absence entries are loaded without errors.",
+      "business_rules": "Data Loader can import absence plans, entries, and balances in bulk.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Report and Analyze Absence Data",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
+      ]
+    },
+    {
+      "tc_name": "HR Specialist Can Record Absence Despite Future Assignment Restrictions",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Role\u2011Based Access",
+      "process_name": "Absence Management",
+      "preconditions": "Future Assignment Flag = N; HR Specialist role has admin privileges.",
+      "test_data": "Employee ID: 44556, Absence Type: \"Annual Vacation\", Dates: 2024\u201112\u201110 to 2024\u201112\u201115",
+      "steps": [
+        {
+          "action": "HR Specialist opens the Manage Absences and Entitlements page.",
+          "expected_result": "Page loads with full functionality."
+        },
+        {
+          "action": "Create a new absence for the employee, selecting the future assignment.",
+          "expected_result": "Future assignment selection is allowed."
+        },
+        {
+          "action": "Save the absence.",
+          "expected_result": "Absence is recorded successfully."
+        }
+      ],
+      "expected_result": "HR Specialist can bypass the future assignment restriction and record the absence.",
+      "business_rules": "Restrictions apply only to employees and managers; HR specialists and administrators are exempt.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Record Asset Acquisition",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
+      ]
+    },
+    {
+      "tc_name": "Validate Absence Plan Rate Definition Absence When Rate Missing",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Configuration Validation",
+      "process_name": "Absence Management",
+      "preconditions": "Absence Plan \"Annual Vacation\" exists without an associated rate definition.",
+      "test_data": "Employee ID: 77889, Absence Type: \"Annual Vacation\", Duration: 4 days",
+      "steps": [
+        {
+          "action": "Employee records a vacation absence and submits.",
+          "expected_result": "System attempts to calculate payment."
+        },
+        {
+          "action": "System checks for rate definition.",
+          "expected_result": "Error displayed: rate definition missing for plan."
+        }
+      ],
+      "expected_result": "Absence entry is blocked until a rate definition is configured.",
+      "business_rules": "A rate definition is required for paid absence plans to calculate payment amounts.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Capital Plan",
+        "Cloud Service Management > Manage Cloud Service > Plan Cloud Service Updates > Maintain 52 Week Rolling Plan"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:32.231698+00:00"
+}

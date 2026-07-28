@@ -1,0 +1,539 @@
+{
+  "kb_id": "6711934e-cbc4-4620-a07e-0ee72ca886c6",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:27:16.886454+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:27:16.886460+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Dynamic Skills",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Dynamic Skills \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "adds",
+    "advisor",
+    "alert",
+    "appears",
+    "attempt",
+    "auto",
+    "blocked",
+    "break",
+    "chip",
+    "configured",
+    "display",
+    "dynamic",
+    "dynamic skills",
+    "employee",
+    "enable",
+    "from",
+    "import",
+    "intelligent",
+    "learning",
+    "lightcast",
+    "manager",
+    "migration",
+    "module_seed",
+    "non\u2011library",
+    "open",
+    "opt\u2011in",
+    "profile",
+    "rating",
+    "receives",
+    "respects",
+    "returns",
+    "river",
+    "script",
+    "search",
+    "skill",
+    "skills",
+    "suggestions",
+    "suggests",
+    "talent",
+    "without"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 13,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 5,
+    "negative_count": 3,
+    "boundary_count": 2,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Dynamic Skills \u2014 Coverage Expansion",
+    "module": "Dynamic Skills",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "DYNA-1",
+        "description": "Manager adds skill via suggestions"
+      },
+      {
+        "fr_id": "DYNA-2",
+        "description": "Attempt to add non\u2011library skill"
+      },
+      {
+        "fr_id": "DYNA-3",
+        "description": "Skill Rating Advisor suggests rating"
+      },
+      {
+        "fr_id": "DYNA-4",
+        "description": "Manager receives alert on employee self\u2011rating"
+      },
+      {
+        "fr_id": "DYNA-5",
+        "description": "Skill River respects configured display limit"
+      },
+      {
+        "fr_id": "DYNA-6",
+        "description": "Enable Dynamic Skills in Break Glass pod"
+      },
+      {
+        "fr_id": "DYNA-7",
+        "description": "Import skills from Lightcast Open Skills Library"
+      },
+      {
+        "fr_id": "DYNA-8",
+        "description": "Intelligent Talent Profile Search returns correct results"
+      },
+      {
+        "fr_id": "DYNA-9",
+        "description": "Migration script blocked without opt\u2011in"
+      },
+      {
+        "fr_id": "DYNA-10",
+        "description": "Skill chip appears for learning outcomes in self\u2011service"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Manager adds skill via suggestions",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Profile Management",
+      "process_name": "Dynamic Skills",
+      "preconditions": "Manager logged in; employee profile accessible; Dynamic Skills enabled.",
+      "test_data": "Employee ID: 12345; Skill suggestion: \"Data Analysis\".",
+      "steps": [
+        {
+          "action": "Navigate to employee's profile page.",
+          "expected_result": "Profile page loads with Skills section visible."
+        },
+        {
+          "action": "Click 'Add Skill' and type 'Data'.",
+          "expected_result": "System displays suggested skills matching the typed letters."
+        },
+        {
+          "action": "Select 'Data Analysis' from suggestion list and confirm.",
+          "expected_result": "Skill 'Data Analysis' appears in employee's skill list."
+        }
+      ],
+      "expected_result": "Skill is successfully added to the employee's profile and visible to the manager.",
+      "business_rules": "Managers can add any skill from the library to an employee's profile.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager",
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Model Profile"
+      ]
+    },
+    {
+      "tc_name": "Attempt to add non\u2011library skill",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Profile Management",
+      "process_name": "Dynamic Skills",
+      "preconditions": "Manager logged in; employee profile accessible; Dynamic Skills enabled.",
+      "test_data": "Skill name: \"Quantum Unicorn Management\" (not in library).",
+      "steps": [
+        {
+          "action": "Navigate to employee's profile and click 'Add Skill'.",
+          "expected_result": "Add Skill dialog appears."
+        },
+        {
+          "action": "Enter the non\u2011library skill name and attempt to save.",
+          "expected_result": "System shows validation error: skill not found in library."
+        }
+      ],
+      "expected_result": "Skill is not added and appropriate error message is displayed.",
+      "business_rules": "Only skills present in the Dynamic Skills library can be added to profiles.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Model Profile",
+        "Order to Cash > Order Fulfillment > Manage Customers > Manage Receivables Customer Profile Class"
+      ]
+    },
+    {
+      "tc_name": "Skill Rating Advisor suggests rating",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Skill Rating",
+      "process_name": "Dynamic Skills",
+      "preconditions": "Employee logged in; Skill Rating Advisor feature enabled; employee has activity data for skill \"Project Management\".",
+      "test_data": "Skill: Project Management.",
+      "steps": [
+        {
+          "action": "Open 'My Skills' page and select 'Project Management'.",
+          "expected_result": "Skill detail view opens."
+        },
+        {
+          "action": "Click 'Rate Skill' and invoke Skill Rating Advisor.",
+          "expected_result": "Advisor analyzes employee data and proposes a rating (e.g., 4 out of 5)."
+        },
+        {
+          "action": "Accept the suggested rating.",
+          "expected_result": "Rating is saved and displayed next to the skill."
+        }
+      ],
+      "expected_result": "Skill receives the advisor\u2011suggested rating and persists in the profile.",
+      "business_rules": "Skill Rating Advisor may auto\u2011suggest ratings based on employee activity.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": []
+    },
+    {
+      "tc_name": "Manager receives alert on employee self\u2011rating",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Alerts & Notifications",
+      "process_name": "Dynamic Skills",
+      "preconditions": "Manager and employee accounts set up; Alerts to Notify Manager When an Employee Self Rates on a Skill feature enabled.",
+      "test_data": "Employee self\u2011rates skill \"Python\" to level 5.",
+      "steps": [
+        {
+          "action": "Employee logs in and rates skill 'Python' to level 5.",
+          "expected_result": "Rating is saved."
+        },
+        {
+          "action": "System processes rating and triggers alert.",
+          "expected_result": "Manager receives notification (email or in\u2011app) about the new rating."
+        }
+      ],
+      "expected_result": "Manager receives a timely alert indicating the employee's self\u2011rating.",
+      "business_rules": "When an employee self\u2011rates a skill, a manager alert is generated if the feature is enabled.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager"
+      ]
+    },
+    {
+      "tc_name": "Skill River respects configured display limit",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Skill Center UI",
+      "process_name": "Dynamic Skills",
+      "preconditions": "Administrator sets 'Number of Skills to Show in Skill River' to 5.",
+      "test_data": "Employee with 12 assigned skills.",
+      "steps": [
+        {
+          "action": "Employee logs in and navigates to Skill Center.",
+          "expected_result": "Skill River component loads."
+        },
+        {
+          "action": "Observe the number of skill chips displayed.",
+          "expected_result": "Exactly 5 skill chips are shown; remaining skills are accessible via 'More' link."
+        }
+      ],
+      "expected_result": "Skill River displays the configured maximum number of skills.",
+      "business_rules": "Skill River UI must honor the administrator\u2011defined display limit.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)"
+      ]
+    },
+    {
+      "tc_name": "Enable Dynamic Skills in Break Glass pod",
+      "test_type": "Configuration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Configuration",
+      "process_name": "Dynamic Skills",
+      "preconditions": "System running in Break Glass environment; Dynamic Skills feature not yet enabled.",
+      "test_data": "Configuration toggle: Enable Dynamic Skills = true.",
+      "steps": [
+        {
+          "action": "Access admin console for Break Glass pod.",
+          "expected_result": "Configuration page loads."
+        },
+        {
+          "action": "Set Dynamic Skills enable flag to true and save.",
+          "expected_result": "System acknowledges change."
+        },
+        {
+          "action": "Log in as regular user and verify Dynamic Skills UI elements.",
+          "expected_result": "Dynamic Skills components (e.g., skill suggestions) are visible and functional."
+        }
+      ],
+      "expected_result": "Dynamic Skills operates normally within the Break Glass environment.",
+      "business_rules": "Dynamic Skills can be enabled in Break Glass pods per Oracle guidance.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
+      ]
+    },
+    {
+      "tc_name": "Intelligent Talent Profile Search returns correct results",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Team Skills \u2013 AI Agent",
+      "process_name": "Dynamic Skills",
+      "preconditions": "AI Agent: Intelligent Talent Profile Search enabled; employee data includes skill \"Machine Learning\".",
+      "test_data": "Search query: \"Machine Learning\".",
+      "steps": [
+        {
+          "action": "Manager opens Team Skills Center and accesses the AI search bar.",
+          "expected_result": "Search input is available."
+        },
+        {
+          "action": "Enter 'Machine Learning' and execute search.",
+          "expected_result": "List of employee profiles possessing the skill is displayed."
+        },
+        {
+          "action": "Validate that employee ID 98765 appears in results.",
+          "expected_result": "Employee 98765 is listed with the skill highlighted."
+        }
+      ],
+      "expected_result": "Search returns accurate employee profiles matching the skill query.",
+      "business_rules": "AI Agent must leverage Dynamic Skills data to locate talent with specified skills.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Search Jobs",
+        "Hire to Retire > Employee Lifecycle > Manage Separations > Reverse or Correct Termination"
+      ]
+    },
+    {
+      "tc_name": "Migration script blocked without opt\u2011in",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Migration",
+      "process_name": "Dynamic Skills",
+      "preconditions": "Dynamic Skills opt\u2011in not configured; migration script ready.",
+      "test_data": "Migration script version 26B_to_Enhanced.",
+      "steps": [
+        {
+          "action": "Attempt to execute migration script from admin console.",
+          "expected_result": "System checks opt\u2011in status."
+        },
+        {
+          "action": "Proceed with execution.",
+          "expected_result": "Error message displayed: 'Dynamic Skills opt\u2011in required before migration.'"
+        }
+      ],
+      "expected_result": "Migration does not run and provides a clear exception indicating missing opt\u2011in.",
+      "business_rules": "Migration to Enhanced Dynamic Skills requires prior opt\u2011in/setup.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": []
+    },
+    {
+      "tc_name": "Manager cannot assign core skill outside allowed organization",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Skill Assignment",
+      "process_name": "Dynamic Skills",
+      "preconditions": "Manager assigned to Organization A; Employee belongs to Organization B; Core skill \"Compliance\" available.",
+      "test_data": "Attempted assignment of 'Compliance' to employee in Org B.",
+      "steps": [
+        {
+          "action": "Manager opens Skill Center and selects employee from Org B.",
+          "expected_result": "Employee record is visible but assignment options are limited."
+        },
+        {
+          "action": "Attempt to assign core skill 'Compliance'.",
+          "expected_result": "System blocks action and shows error: 'You are not authorized to assign core skills to this employee.'"
+        }
+      ],
+      "expected_result": "Assignment is prevented and appropriate authorization error is shown.",
+      "business_rules": "Managers can assign core skills only within organizations they have permission to manage.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
+      ]
+    },
+    {
+      "tc_name": "Administrator view shows side panel for adding skills",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Skill Center \u2013 Administrator Experience",
+      "process_name": "Dynamic Skills",
+      "preconditions": "Administrator logged in; Redwood side panel feature enabled.",
+      "test_data": "Skill to add: \"Cybersecurity\".",
+      "steps": [
+        {
+          "action": "Navigate to Skill Center as Administrator.",
+          "expected_result": "Skill Center main page loads."
+        },
+        {
+          "action": "Click 'Add Skill' and verify side panel appears on the right.",
+          "expected_result": "Side panel with input fields is displayed."
+        },
+        {
+          "action": "Enter 'Cybersecurity' and save.",
+          "expected_result": "Skill is created and listed in the skill catalog."
+        }
+      ],
+      "expected_result": "Side panel functions correctly, allowing administrators to add new skills.",
+      "business_rules": "Administrator experience includes a side panel for quick skill creation.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
+        "Hire to Retire > Employee Lifecycle > Manage Schedules > View Calendar"
+      ]
+    },
+    {
+      "tc_name": "Create skill rating assessment with maximum questions",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Skill Rating Assessments",
+      "process_name": "Dynamic Skills",
+      "preconditions": "Administrator enabled 'Create and Manage Skill Rating Assessments' feature.",
+      "test_data": "Assessment name: 'Full Stack Developer Assessment'; Number of questions: 20 (system maximum).",
+      "steps": [
+        {
+          "action": "Open Skill Rating Assessments page and click 'New Assessment'.",
+          "expected_result": "Assessment creation form appears."
+        },
+        {
+          "action": "Enter assessment details and set number of questions to 20.",
+          "expected_result": "Form accepts the value."
+        },
+        {
+          "action": "Save the assessment.",
+          "expected_result": "Assessment is saved and listed with status 'Active'."
+        }
+      ],
+      "expected_result": "Assessment with maximum allowed questions is created without error.",
+      "business_rules": "Assessment creation must enforce the maximum question limit.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Skill data consistency between Skill Center and Item Catalog",
+      "test_type": "Reconciliation",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Reconciliation",
+      "process_name": "Dynamic Skills",
+      "preconditions": "Skill 'Project Planning' exists in both Skill Center and Item Catalog; descriptions match.",
+      "test_data": "Skill ID: 555; Description: 'Ability to plan and execute projects.'",
+      "steps": [
+        {
+          "action": "Export skill list from Skill Center.",
+          "expected_result": "CSV with skill details generated."
+        },
+        {
+          "action": "Export skill list from Item Catalog.",
+          "expected_result": "CSV with skill details generated."
+        },
+        {
+          "action": "Compare records for Skill ID 555.",
+          "expected_result": "Descriptions, Business Driver, Domain, and Business Capability are identical."
+        }
+      ],
+      "expected_result": "No discrepancies found; skill data is consistent across both modules.",
+      "business_rules": "Skill attributes must be synchronized between Skill Center and Item Catalog.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
+      ]
+    },
+    {
+      "tc_name": "EU Restricted Access user views skill details",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "EURA Support",
+      "process_name": "Dynamic Skills",
+      "preconditions": "User assigned to EU Restricted Access role; Dynamic Skills EURA support enabled.",
+      "test_data": "Skill: \"Data Governance\" with Business Driver and Domain values.",
+      "steps": [
+        {
+          "action": "Log in as EURA user and navigate to Skill Center.",
+          "expected_result": "Skill Center loads with EURA restrictions applied."
+        },
+        {
+          "action": "Open skill 'Data Governance' details page.",
+          "expected_result": "Page displays Description, Business Driver, Business Capability, and Domain."
+        }
+      ],
+      "expected_result": "EURA user can view full skill details without restriction.",
+      "business_rules": "EU Restricted Access users have visibility to skill metadata when EURA support is enabled.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 2,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:31.064378+00:00"
+}

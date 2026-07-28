@@ -1,0 +1,649 @@
+{
+  "kb_id": "511f49b9-73a8-485d-9642-d2f7684ad903",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:10:28.341350+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:10:28.341357+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Intercompany Processing",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Intercompany Processing \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "allowed",
+    "amount",
+    "auto",
+    "back\u2011to\u2011back",
+    "boundary",
+    "configure",
+    "create",
+    "creation",
+    "derivation",
+    "event",
+    "exception",
+    "fails",
+    "failure",
+    "generate",
+    "generation",
+    "handling:",
+    "intercompany",
+    "intercompany processing",
+    "maximum",
+    "mismatch",
+    "module_seed",
+    "payable",
+    "prevent",
+    "price",
+    "pricing",
+    "quantity",
+    "receivable",
+    "reconcile",
+    "reconciliation",
+    "reject",
+    "rule",
+    "submission",
+    "test:",
+    "transfer",
+    "transportation",
+    "validate",
+    "verify",
+    "when",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 17,
+    "requirements_count": 17,
+    "elapsed_seconds": 0,
+    "positive_count": 3,
+    "negative_count": 5,
+    "boundary_count": 2,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Intercompany Processing \u2014 Coverage Expansion",
+    "module": "Intercompany Processing",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "INTE-1",
+        "description": "Create Back\u2011to\u2011Back Intercompany Transfer with Transfer Price Basis"
+      },
+      {
+        "fr_id": "INTE-2",
+        "description": "Validate Transfer Price Derivation Failure when Source Document Missing"
+      },
+      {
+        "fr_id": "INTE-3",
+        "description": "Generate Intercompany Event for Transportation Management Integration"
+      },
+      {
+        "fr_id": "INTE-4",
+        "description": "Reject Intercompany Event Generation when OTM Interface Disabled"
+      },
+      {
+        "fr_id": "INTE-5",
+        "description": "Reconcile Intercompany Receivable and Payable Balances"
+      },
+      {
+        "fr_id": "INTE-6",
+        "description": "Prevent Reconciliation when Amount Mismatch Exists"
+      },
+      {
+        "fr_id": "INTE-7",
+        "description": "Configure Transfer Pricing Rule to Use Source Document Basis"
+      },
+      {
+        "fr_id": "INTE-8",
+        "description": "Verify Transfer Creation Fails When Transfer Pricing Rule Disabled"
+      },
+      {
+        "fr_id": "INTE-9",
+        "description": "Boundary Test: Maximum Quantity Allowed on Intercompany Transfer"
+      },
+      {
+        "fr_id": "INTE-10",
+        "description": "Exception Handling: Intercompany Transfer Submission with Inactive Receiving Entity"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Back\u2011to\u2011Back Intercompany Transfer with Transfer Price Basis",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Intercompany Transfer Creation",
+      "process_name": "Intercompany Processing",
+      "preconditions": "Two legal entities (Company A and Company B) are defined; Transfer pricing rule is active; Source document (e.g., sales order) exists in Company A.",
+      "test_data": "Source Document ID: SD12345; Transfer Price: 150.00 USD; Quantity: 10 units",
+      "steps": [
+        {
+          "action": "Navigate to the Intercompany Transfer creation screen.",
+          "expected_result": "Screen loads with fields for source document, receiving entity, and pricing."
+        },
+        {
+          "action": "Select Source Document ID SD12345.",
+          "expected_result": "Document details are populated."
+        },
+        {
+          "action": "Enter Receiving Entity = Company B and Transfer Price = 150.00 USD.",
+          "expected_result": "Price is accepted and total amount calculated."
+        },
+        {
+          "action": "Save the intercompany transfer.",
+          "expected_result": "Transfer is created and assigned a unique Transfer ID."
+        }
+      ],
+      "expected_result": "A back\u2011to\u2011back intercompany transfer is successfully created using the source document as the transfer price basis.",
+      "business_rules": "Transfer price must be derived from the source document when the \u2018Use Source Document as Transfer Price Basis\u2019 option is enabled.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Validate Transfer Price Derivation Failure when Source Document Missing",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Intercompany Transfer Creation",
+      "process_name": "Intercompany Processing",
+      "preconditions": "Transfer pricing option enabled; No source document linked to the transfer.",
+      "test_data": "Transfer Price: (auto\u2011derived), Quantity: 5 units",
+      "steps": [
+        {
+          "action": "Attempt to create an intercompany transfer without selecting a source document.",
+          "expected_result": "System prompts for a source document or blocks save."
+        },
+        {
+          "action": "Click Save.",
+          "expected_result": "Error message displayed: \u2018Source document is required to derive transfer price.\u2019"
+        }
+      ],
+      "expected_result": "Transfer creation is prevented and appropriate validation error is shown.",
+      "business_rules": "When the option to use source document as transfer price basis is active, a source document must be provided.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Source Candidates",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Generate Intercompany Event for Transportation Management Integration",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Intercompany Event Generation",
+      "process_name": "Intercompany Processing",
+      "preconditions": "Intercompany transfer exists; Oracle Transportation Management (OTM) interface is configured.",
+      "test_data": "Transfer ID: IT98765; Shipment Mode: Air; Estimated Departure: 2026\u201108\u201101",
+      "steps": [
+        {
+          "action": "Trigger the \u2018Generate Intercompany Events\u2019 scheduled process.",
+          "expected_result": "Process runs without errors."
+        },
+        {
+          "action": "Verify that an intercompany event record is created linked to Transfer ID IT98765.",
+          "expected_result": "Event record exists with status \u2018Pending OTM\u2019."
+        },
+        {
+          "action": "Check OTM inbound queue for the event message.",
+          "expected_result": "Message with correct payload is present."
+        }
+      ],
+      "expected_result": "Intercompany event is generated and successfully sent to OTM for further processing.",
+      "business_rules": "Intercompany transfers must generate events for downstream logistics when the integration flag is enabled.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
+      ]
+    },
+    {
+      "tc_name": "Reject Intercompany Event Generation when OTM Interface Disabled",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Intercompany Event Generation",
+      "process_name": "Intercompany Processing",
+      "preconditions": "Intercompany transfer exists; OTM interface is disabled.",
+      "test_data": "Transfer ID: IT54321",
+      "steps": [
+        {
+          "action": "Run the \u2018Generate Intercompany Events\u2019 process.",
+          "expected_result": "Process completes but logs a warning."
+        },
+        {
+          "action": "Review process log.",
+          "expected_result": "Log contains message: \u2018OTM interface not enabled; event generation skipped.\u2019"
+        }
+      ],
+      "expected_result": "No intercompany event is created; appropriate warning is logged.",
+      "business_rules": "Event generation is contingent on the OTM interface being active.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
+      ]
+    },
+    {
+      "tc_name": "Reconcile Intercompany Receivable and Payable Balances",
+      "test_type": "Reconciliation",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Intercompany Reconciliation",
+      "process_name": "Intercompany Processing",
+      "preconditions": "Company A has an intercompany receivable; Company B has a matching payable; Both entries posted.",
+      "test_data": "Invoice No: INV001 (Company A); Invoice No: INV001 (Company B); Amount: 10,000 USD",
+      "steps": [
+        {
+          "action": "Run the Intercompany Reconciliation report.",
+          "expected_result": "Report lists both entries as matched."
+        },
+        {
+          "action": "Select the matched pair and click \u2018Auto\u2011Clear\u2019.",
+          "expected_result": "Both receivable and payable are cleared."
+        }
+      ],
+      "expected_result": "Intercompany balances are reconciled and cleared without manual adjustments.",
+      "business_rules": "Receivable and payable amounts must be equal and linked by the same intercompany transaction reference to be auto\u2011cleared.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Consolidation and Reporting > Consolidate Financial Information > Reconcile Intercompany",
+        "Source to Pay > Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances"
+      ]
+    },
+    {
+      "tc_name": "Prevent Reconciliation when Amount Mismatch Exists",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Intercompany Reconciliation",
+      "process_name": "Intercompany Processing",
+      "preconditions": "Company A receivable = 9,500 USD; Company B payable = 10,000 USD.",
+      "test_data": "Receivable Invoice: INV002; Payable Invoice: INV002",
+      "steps": [
+        {
+          "action": "Run the Intercompany Reconciliation report.",
+          "expected_result": "Report shows the two entries as \u2018Unmatched \u2013 Amount Difference.\u2019"
+        },
+        {
+          "action": "Attempt to auto\u2011clear the pair.",
+          "expected_result": "System blocks the action and displays error: \u2018Amounts do not match.\u2019"
+        }
+      ],
+      "expected_result": "Reconciliation is prevented due to amount discrepancy, preserving data integrity.",
+      "business_rules": "Auto\u2011clear is only allowed when receivable and payable amounts are identical.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Processing Life Events"
+      ]
+    },
+    {
+      "tc_name": "Configure Transfer Pricing Rule to Use Source Document Basis",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Configuration",
+      "process_name": "Intercompany Processing",
+      "preconditions": "Administrator access to Finance configuration.",
+      "test_data": "Setting: \u2018Use Source Document as Transfer Price Basis\u2019 = Enabled",
+      "steps": [
+        {
+          "action": "Navigate to Intercompany Pricing configuration page.",
+          "expected_result": "Configuration screen appears."
+        },
+        {
+          "action": "Enable the option \u2018Use Source Document as Transfer Price Basis\u2019.",
+          "expected_result": "Checkbox is selected and saved."
+        },
+        {
+          "action": "Validate that the setting is persisted.",
+          "expected_result": "On re\u2011opening the page, the option remains enabled."
+        }
+      ],
+      "expected_result": "Transfer pricing rule is successfully configured to derive price from source documents.",
+      "business_rules": "Enabling this option forces all subsequent intercompany transfers to reference a source document for pricing.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Verify Transfer Creation Fails When Transfer Pricing Rule Disabled",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Intercompany Transfer Creation",
+      "process_name": "Intercompany Processing",
+      "preconditions": "Transfer pricing option disabled; No manual price entered.",
+      "test_data": "Source Document ID: SD67890; Quantity: 20 units",
+      "steps": [
+        {
+          "action": "Attempt to create an intercompany transfer selecting source document SD67890 without entering a manual price.",
+          "expected_result": "System validates and shows error: \u2018Transfer price required when source\u2011document pricing is disabled.\u2019"
+        }
+      ],
+      "expected_result": "Transfer creation is blocked, enforcing explicit price entry.",
+      "business_rules": "When source\u2011document pricing is not enabled, a transfer price must be manually supplied.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Boundary Test: Maximum Quantity Allowed on Intercompany Transfer",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Intercompany Transfer Creation",
+      "process_name": "Intercompany Processing",
+      "preconditions": "System limit for quantity on a transfer is 1,000,000 units.",
+      "test_data": "Quantity: 1,000,000 units; Transfer Price: 0.01 USD per unit",
+      "steps": [
+        {
+          "action": "Create an intercompany transfer with quantity set to 1,000,000.",
+          "expected_result": "Transfer is saved successfully."
+        },
+        {
+          "action": "Attempt to create a transfer with quantity 1,000,001.",
+          "expected_result": "System rejects with validation message: \u2018Quantity exceeds maximum allowed.\u2019"
+        }
+      ],
+      "expected_result": "Maximum allowed quantity is accepted; any value beyond triggers a validation error.",
+      "business_rules": "Quantity field must not exceed the defined system maximum.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Exception Handling: Intercompany Transfer Submission with Inactive Receiving Entity",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Intercompany Transfer Submission",
+      "process_name": "Intercompany Processing",
+      "preconditions": "Receiving entity (Company C) is marked inactive in the legal entity master.",
+      "test_data": "Receiving Entity: Company C; Source Document ID: SD11111",
+      "steps": [
+        {
+          "action": "Attempt to submit an intercompany transfer to Company C.",
+          "expected_result": "System aborts submission and displays error: \u2018Receiving entity is inactive.\u2019"
+        }
+      ],
+      "expected_result": "Transfer cannot be submitted; error clearly indicates the inactive status of the receiving entity.",
+      "business_rules": "Transfers may only be created for active legal entities.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Integration Test: Intercompany Transfer Triggers Purchase Order Creation in Receiving Entity",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Intercompany Integration",
+      "process_name": "Intercompany Processing",
+      "preconditions": "Automatic PO generation rule enabled; Receiving entity (Company B) is configured to accept intercompany PO.",
+      "test_data": "Transfer ID: IT24680; Item: ITEM001; Quantity: 50",
+      "steps": [
+        {
+          "action": "Create and approve intercompany transfer in Company A.",
+          "expected_result": "Transfer status changes to Approved."
+        },
+        {
+          "action": "System automatically generates a purchase order in Company B.",
+          "expected_result": "PO appears in Company B with matching item, quantity, and price."
+        }
+      ],
+      "expected_result": "A corresponding purchase order is automatically created in the receiving entity upon transfer approval.",
+      "business_rules": "When auto\u2011PO generation is enabled, an approved intercompany transfer must create a matching PO in the receiving entity.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Negative Test: Transfer Creation Fails When Currency Mismatch Exists",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Intercompany Transfer Creation",
+      "process_name": "Intercompany Processing",
+      "preconditions": "Company A functional currency = USD; Company B functional currency = EUR; Transfer pricing rule requires same currency.",
+      "test_data": "Transfer Price Currency: USD; Receiving Entity Currency: EUR",
+      "steps": [
+        {
+          "action": "Attempt to create a transfer with price expressed in USD for a receiving entity that uses EUR.",
+          "expected_result": "System rejects with error: \u2018Currency mismatch between transfer price and receiving entity.\u2019"
+        }
+      ],
+      "expected_result": "Transfer creation is blocked due to currency incompatibility.",
+      "business_rules": "Transfer price currency must align with the receiving entity\u2019s functional currency unless conversion is configured.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Boundary Test: Transfer Price Zero Value Handling",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Intercompany Transfer Pricing",
+      "process_name": "Intercompany Processing",
+      "preconditions": "System allows zero\u2011value transfers for internal cost allocation.",
+      "test_data": "Transfer Price: 0.00 USD; Quantity: 100",
+      "steps": [
+        {
+          "action": "Create an intercompany transfer with price set to zero.",
+          "expected_result": "Transfer is saved and posted without error."
+        },
+        {
+          "action": "Run financial posting validation.",
+          "expected_result": "No posting errors; ledger reflects zero amount transaction."
+        }
+      ],
+      "expected_result": "Zero\u2011value transfers are processed successfully, supporting cost allocation scenarios.",
+      "business_rules": "Zero transfer price is permissible when the transfer is used for internal cost distribution.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Exception Test: Intercompany Transfer Cancellation After Posting",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Intercompany Transfer Lifecycle",
+      "process_name": "Intercompany Processing",
+      "preconditions": "Intercompany transfer has been posted to the ledger.",
+      "test_data": "Transfer ID: IT77777",
+      "steps": [
+        {
+          "action": "Attempt to cancel the posted transfer.",
+          "expected_result": "System prevents cancellation and shows message: \u2018Cannot cancel a posted transfer; reverse transaction required.\u2019"
+        }
+      ],
+      "expected_result": "Cancellation is disallowed; user is instructed to perform a reversal instead.",
+      "business_rules": "Posted intercompany transfers must be reversed rather than cancelled.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Positive Test: Reverse Posted Intercompany Transfer",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Intercompany Transfer Reversal",
+      "process_name": "Intercompany Processing",
+      "preconditions": "Intercompany transfer posted; reversal functionality enabled.",
+      "test_data": "Original Transfer ID: IT77777; Reversal Quantity: 100; Reversal Price: 150.00 USD",
+      "steps": [
+        {
+          "action": "Select the posted transfer and choose \u2018Reverse\u2019.",
+          "expected_result": "Reversal wizard opens with pre\u2011filled details."
+        },
+        {
+          "action": "Confirm reversal.",
+          "expected_result": "System creates a reversal transaction with negative amount and posts it."
+        },
+        {
+          "action": "Run intercompany reconciliation report.",
+          "expected_result": "Original and reversal entries net to zero."
+        }
+      ],
+      "expected_result": "A reversal transaction is generated, offsetting the original posted transfer.",
+      "business_rules": "Reversal creates a mirror transaction with opposite sign to nullify the original posting.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Configuration Test: Disable Automatic Intercompany Event Generation",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Configuration",
+      "process_name": "Intercompany Processing",
+      "preconditions": "Administrator access; Automatic event generation currently enabled.",
+      "test_data": "Setting: \u2018Generate Intercompany Events Automatically\u2019 = Disabled",
+      "steps": [
+        {
+          "action": "Navigate to Intercompany Integration Settings.",
+          "expected_result": "Settings page displayed."
+        },
+        {
+          "action": "Uncheck the \u2018Generate Intercompany Events Automatically\u2019 option and save.",
+          "expected_result": "Change is saved successfully."
+        },
+        {
+          "action": "Create a new intercompany transfer.",
+          "expected_result": "No event is generated; audit log shows \u2018Automatic event generation disabled.\u2019"
+        }
+      ],
+      "expected_result": "Automatic generation of intercompany events is turned off, and manual triggering is required.",
+      "business_rules": "When disabled, the system will not create intercompany events unless explicitly invoked.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing"
+      ]
+    },
+    {
+      "tc_name": "Integration Test: Intercompany Transfer Data Flow Through Order Management Interface",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Order Management Integration",
+      "process_name": "Intercompany Processing",
+      "preconditions": "Order Management connector configured; Transfer data mapped to OAGIS payload.",
+      "test_data": "Transfer ID: IT55555; Item: ITEM200; Quantity: 30; Price: 75.00 USD",
+      "steps": [
+        {
+          "action": "Submit intercompany transfer in Finance module.",
+          "expected_result": "Transfer is saved and status set to \u2018Pending Interface.\u2019"
+        },
+        {
+          "action": "Trigger the Order Management interface to send the transfer as an OAGIS Purchase Order message.",
+          "expected_result": "Interface logs show successful transmission."
+        },
+        {
+          "action": "Verify receipt of the OAGIS message in Order Management.",
+          "expected_result": "Order Management creates a corresponding purchase order with matching details."
+        }
+      ],
+      "expected_result": "Transfer data successfully flows to Order Management via the configured interface, resulting in a matching purchase order.",
+      "business_rules": "Intercompany transfer must be transformed into an OAGIS message for Order Management consumption.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle Electronic Data Interface (EDI)",
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Transfer Data to HR / Payroll"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:35.858700+00:00"
+}

@@ -1,0 +1,639 @@
+{
+  "kb_id": "9da78246-d6a9-44d5-9906-5c12c9e7edd5",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:39:38.228006+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:39:38.228011+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Scheduled Processes",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Scheduled Processes \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "access",
+    "after",
+    "agent",
+    "auto",
+    "availability",
+    "boundary",
+    "captured",
+    "concurrency",
+    "control",
+    "data",
+    "duration",
+    "first",
+    "handling",
+    "historical",
+    "incremental",
+    "insufficient",
+    "module_seed",
+    "non\u2011production",
+    "notes",
+    "one\u2011time",
+    "ora_complete",
+    "parameter",
+    "privilege",
+    "process",
+    "production",
+    "recommendations",
+    "recurring",
+    "schedule",
+    "scheduled",
+    "scheduled processes",
+    "status",
+    "submission",
+    "subsequent",
+    "threads",
+    "weekly"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 16,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 11,
+    "negative_count": 2,
+    "boundary_count": 2,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Scheduled Processes \u2014 Coverage Expansion",
+    "module": "Scheduled Processes",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "SCHE-1",
+        "description": "One\u2011time Scheduled Process in Non\u2011Production"
+      },
+      {
+        "fr_id": "SCHE-2",
+        "description": "Recurring Weekly Schedule in Production"
+      },
+      {
+        "fr_id": "SCHE-3",
+        "description": "First Run Duration \u2013 Historical Data Extraction"
+      },
+      {
+        "fr_id": "SCHE-4",
+        "description": "Subsequent Run \u2013 Incremental Data Extraction"
+      },
+      {
+        "fr_id": "SCHE-5",
+        "description": "AI Recommendations Availability After Process Completion"
+      },
+      {
+        "fr_id": "SCHE-6",
+        "description": "Agent Status Handling \u2013 ORA_COMPLETE vs ORA_ERROR"
+      },
+      {
+        "fr_id": "SCHE-7",
+        "description": "Access Control \u2013 Insufficient Privilege for Trigger Workflow Agents"
+      },
+      {
+        "fr_id": "SCHE-8",
+        "description": "Parameter Boundary \u2013 Concurrency Threads Minimum"
+      },
+      {
+        "fr_id": "SCHE-9",
+        "description": "Parameter Boundary \u2013 Concurrency Threads Maximum"
+      },
+      {
+        "fr_id": "SCHE-10",
+        "description": "Submission Notes Captured in Process Logs"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "One\u2011time Scheduled Process in Non\u2011Production",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Scheduling",
+      "process_name": "Scheduled Processes",
+      "preconditions": "User has Manage Recruiting Administration privilege; environment is a non\u2011production instance.",
+      "test_data": "Process: AI Talent Data Export; Run Mode: One\u2011time",
+      "steps": [
+        {
+          "action": "Navigate to Scheduled Processes work area and click \u201cSchedule New Process\u201d.",
+          "expected_result": "New Process dialog opens."
+        },
+        {
+          "action": "Select the AI Talent Data Export process and set Run Frequency to \u201cOnce\u201d.",
+          "expected_result": "Run Frequency field accepts \u201cOnce\u201d."
+        },
+        {
+          "action": "Submit the process.",
+          "expected_result": "Process is queued with status \u201cPending\u201d."
+        },
+        {
+          "action": "Monitor the process until status changes to \u201cSucceeded\u201d.",
+          "expected_result": "Process completes successfully."
+        }
+      ],
+      "expected_result": "The scheduled process runs a single time and completes without errors.",
+      "business_rules": "Non\u2011production scheduled processes must be configured to run only once.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Create and Manage Staffing Schedules > Employee Self Scheduling",
+        "Order to Cash > Order Fulfillment > Manage Demand Releases > Forecast Scheduled Demand Requirements"
+      ]
+    },
+    {
+      "tc_name": "Recurring Weekly Schedule in Production",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Scheduling",
+      "process_name": "Scheduled Processes",
+      "preconditions": "User has the required recruiting manager role in a production environment.",
+      "test_data": "Process: AI Talent Data Export; Frequency: Weekly",
+      "steps": [
+        {
+          "action": "Open Scheduled Processes and click \u201cSchedule New Process\u201d.",
+          "expected_result": "Dialog appears."
+        },
+        {
+          "action": "Select the AI Talent Data Export process and set Recurrence to \u201cWeekly\u201d.",
+          "expected_result": "Recurrence field accepts weekly interval."
+        },
+        {
+          "action": "Submit the schedule.",
+          "expected_result": "Process is created with a weekly recurrence pattern."
+        },
+        {
+          "action": "Verify the next run date is one week from the current date.",
+          "expected_result": "Next run date displayed correctly."
+        }
+      ],
+      "expected_result": "The process is scheduled to run automatically every week.",
+      "business_rules": "Production environments require recurring schedules for AI data export.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
+      ]
+    },
+    {
+      "tc_name": "First Run Duration \u2013 Historical Data Extraction",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Performance",
+      "process_name": "Scheduled Processes",
+      "preconditions": "Scheduled process has never been executed before.",
+      "test_data": "Process: AI Talent Data Export",
+      "steps": [
+        {
+          "action": "Start the scheduled process.",
+          "expected_result": "Process begins execution."
+        },
+        {
+          "action": "Measure elapsed time until status becomes \u201cSucceeded\u201d.",
+          "expected_result": "Elapsed time is significantly longer than subsequent runs (e.g., > 30 minutes)."
+        }
+      ],
+      "expected_result": "The first execution takes longer due to extraction of historical data.",
+      "business_rules": "Initial run extracts full historical dataset; subsequent runs extract only incremental changes.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Incentive Compensation > Collect Transactions and Performance Data",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Subsequent Run \u2013 Incremental Data Extraction",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Performance",
+      "process_name": "Scheduled Processes",
+      "preconditions": "First run of the process has completed successfully.",
+      "test_data": "Process: AI Talent Data Export",
+      "steps": [
+        {
+          "action": "Trigger the scheduled process a second time.",
+          "expected_result": "Process starts."
+        },
+        {
+          "action": "Measure elapsed time until completion.",
+          "expected_result": "Elapsed time is noticeably shorter than first run (e.g., < 5 minutes)."
+        }
+      ],
+      "expected_result": "Second execution completes faster, confirming incremental extraction.",
+      "business_rules": "Only changes since the last successful run are processed on subsequent executions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Incentive Compensation > Collect Transactions and Performance Data",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "AI Recommendations Availability After Process Completion",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Integration",
+      "process_name": "Scheduled Processes",
+      "preconditions": "Scheduled process has completed and exported anonymized data to the AI cloud service.",
+      "test_data": "Process: AI Talent Data Export; Wait Time: 8\u201112 hours",
+      "steps": [
+        {
+          "action": "Wait for the configured processing window (8\u201112 hours).",
+          "expected_result": "No manual action required."
+        },
+        {
+          "action": "Navigate to the AI Talent Best Match UI and view recommendations.",
+          "expected_result": "New talent recommendations are displayed."
+        }
+      ],
+      "expected_result": "Recommendations become visible after the processing window elapses.",
+      "business_rules": "AI service processes exported data within 8\u201112 hours before recommendations are available.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Manage Availability",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
+      ]
+    },
+    {
+      "tc_name": "Agent Status Handling \u2013 ORA_COMPLETE vs ORA_ERROR",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Error Handling",
+      "process_name": "Scheduled Processes",
+      "preconditions": "Trigger Workflow Agents scheduled process is configured; an activity item will cause the agent to fail.",
+      "test_data": "Activity Item: Invalid payload; Expected Status: ORA_ERROR",
+      "steps": [
+        {
+          "action": "Run the scheduled process.",
+          "expected_result": "Process starts processing the activity item."
+        },
+        {
+          "action": "Agent encounters error and sets status to ORA_ERROR.",
+          "expected_result": "Item status changes to ORA_ERROR."
+        },
+        {
+          "action": "Verify that the scheduled process retries the item according to remaining tries.",
+          "expected_result": "Retry count decrements and item is re\u2011queued."
+        },
+        {
+          "action": "After successful retry, verify status changes to ORA_COMPLETE.",
+          "expected_result": "Item status updates to ORA_COMPLETE."
+        }
+      ],
+      "expected_result": "The process correctly handles error status, retries, and eventual success.",
+      "business_rules": "When an agent fails, the item status is ORA_ERROR and the process retries based on remaining attempts.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Demand Releases > Forecast Scheduled Demand Requirements",
+        "Order to Cash > Materials Management and Logistics > Manage Warehouse Administration > Maintain Material Handling Equipment and Functions"
+      ]
+    },
+    {
+      "tc_name": "Access Control \u2013 Insufficient Privilege for Trigger Workflow Agents",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Security",
+      "process_name": "Scheduled Processes",
+      "preconditions": "User lacks Manage Recruiting Administration privilege and FAI GenAI Agent Runtime Duty role.",
+      "test_data": "User: TestUserWithoutPriv; Process: Trigger Workflow Agents",
+      "steps": [
+        {
+          "action": "Attempt to schedule the Trigger Workflow Agents process.",
+          "expected_result": "System displays an authorization error."
+        },
+        {
+          "action": "Check audit log for denied access entry.",
+          "expected_result": "Audit log records the unauthorized attempt."
+        }
+      ],
+      "expected_result": "User is prevented from scheduling the process due to missing privileges.",
+      "business_rules": "Only users with specific recruiting admin privileges can schedule the Trigger Workflow Agents process.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
+      ]
+    },
+    {
+      "tc_name": "Parameter Boundary \u2013 Concurrency Threads Minimum",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Configuration",
+      "process_name": "Scheduled Processes",
+      "preconditions": "Scheduled process supports a \u201cNumber of Threads\u201d parameter.",
+      "test_data": "Threads: 1 (minimum allowed)",
+      "steps": [
+        {
+          "action": "Set the \u201cNumber of Threads\u201d parameter to 1 and submit the process.",
+          "expected_result": "Process accepts the value and starts."
+        },
+        {
+          "action": "Monitor execution for any thread\u2011related errors.",
+          "expected_result": "Process completes without thread errors."
+        }
+      ],
+      "expected_result": "Process runs successfully with the minimum thread count.",
+      "business_rules": "Thread count must be between 1 and 20; default is 8.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
+      ]
+    },
+    {
+      "tc_name": "Parameter Boundary \u2013 Concurrency Threads Maximum",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Configuration",
+      "process_name": "Scheduled Processes",
+      "preconditions": "Scheduled process supports a \u201cNumber of Threads\u201d parameter.",
+      "test_data": "Threads: 20 (maximum allowed)",
+      "steps": [
+        {
+          "action": "Set the \u201cNumber of Threads\u201d parameter to 20 and submit the process.",
+          "expected_result": "Process accepts the value and starts."
+        },
+        {
+          "action": "Verify that the process utilizes 20 parallel threads without failure.",
+          "expected_result": "No thread\u2011related errors; process completes."
+        }
+      ],
+      "expected_result": "Process runs successfully with the maximum thread count.",
+      "business_rules": "Thread count must be between 1 and 20; default is 8.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
+      ]
+    },
+    {
+      "tc_name": "Submission Notes Captured in Process Logs",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Logging",
+      "process_name": "Scheduled Processes",
+      "preconditions": "User schedules a process and enters custom submission notes.",
+      "test_data": "Submission Notes: \"Initial load for Q3\"",
+      "steps": [
+        {
+          "action": "Enter submission notes in the schedule dialog and submit the process.",
+          "expected_result": "Process is queued."
+        },
+        {
+          "action": "After completion, open the scheduled process log.",
+          "expected_result": "Log entry includes the submitted notes."
+        }
+      ],
+      "expected_result": "Submission notes appear in the process log for audit purposes.",
+      "business_rules": "Submission notes are stored with the process execution record.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Demand Releases > Forecast Scheduled Demand Requirements",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Monitor and Manage Budgets Submission Process"
+      ]
+    },
+    {
+      "tc_name": "Parent\u2011Child Job Relationship Verification",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Logging",
+      "process_name": "Scheduled Processes",
+      "preconditions": "Scheduled process is configured to run with parallel threads (e.g., 4).",
+      "test_data": "Threads: 4",
+      "steps": [
+        {
+          "action": "Submit the process with 4 threads.",
+          "expected_result": "Parent job is created."
+        },
+        {
+          "action": "Refresh the process log after completion.",
+          "expected_result": "Log shows one parent job and four child job IDs."
+        }
+      ],
+      "expected_result": "Parent\u2011child hierarchy is recorded correctly in the logs.",
+      "business_rules": "Parallel execution creates child jobs linked to a parent job.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Separations > Terminate Employee Work Relationship",
+        "Hire to Retire > Employee Lifecycle > Manage Separations > End Nonworker Relationship"
+      ]
+    },
+    {
+      "tc_name": "Manage Eligibility Batch Process \u2013 Future Effective Date",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Performance Management",
+      "process_name": "Scheduled Processes",
+      "preconditions": "Performance document exists; employees have hire dates before the future effective date.",
+      "test_data": "Effective as of Date: 2025\u201101\u201101; Review Period: FY2024; Document Name: \"Annual Review\"",
+      "steps": [
+        {
+          "action": "Schedule the Manage Eligibility Batch Process with the future effective date.",
+          "expected_result": "Process runs."
+        },
+        {
+          "action": "Query eligibility for a sample employee before 2025\u201101\u201101.",
+          "expected_result": "Employee is not eligible."
+        },
+        {
+          "action": "Query eligibility after 2025\u201101\u201101.",
+          "expected_result": "Employee becomes eligible."
+        }
+      ],
+      "expected_result": "Eligibility is enforced based on the effective date parameter.",
+      "business_rules": "Eligibility calculations respect the Effective as of Date parameter.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Manage System Performance",
+        "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Manage Performance Improvement Plan"
+      ]
+    },
+    {
+      "tc_name": "All\u2011in\u2011One Evaluations Process Execution",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Performance Management",
+      "process_name": "Scheduled Processes",
+      "preconditions": "Performance documents with manager evaluations exist.",
+      "test_data": "Process: All\u2011in\u2011One Evaluations for Performance Documents",
+      "steps": [
+        {
+          "action": "Schedule the All\u2011in\u2011One Evaluations process (no parameters).",
+          "expected_result": "Process starts."
+        },
+        {
+          "action": "After completion, open a performance document.",
+          "expected_result": "Manager evaluations are submitted and section ratings are calculated."
+        }
+      ],
+      "expected_result": "Evaluations are processed and ratings are generated without requiring parameters.",
+      "business_rules": "All\u2011in\u2011One Evaluations process automatically submits manager evaluations and calculates ratings.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
+      ]
+    },
+    {
+      "tc_name": "Purge Data Repository Followed by Load Planning Data",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Supply Chain Planning",
+      "process_name": "Scheduled Processes",
+      "preconditions": "Planners exist with outdated employee information.",
+      "test_data": "Source System: \"HR\"; Purge Global Entities: Yes; Selected Entities: Planners",
+      "steps": [
+        {
+          "action": "Schedule the Purge Data Repository process with the specified parameters.",
+          "expected_result": "All planner data is purged."
+        },
+        {
+          "action": "Immediately schedule the Load Planning Data from Files process.",
+          "expected_result": "Planner data is re\u2011collected from source files."
+        },
+        {
+          "action": "Verify that planner records now reflect updated employee information.",
+          "expected_result": "Planner data matches the latest employee master data."
+        }
+      ],
+      "expected_result": "Planner data is refreshed correctly after purge and load processes.",
+      "business_rules": "Purge must be executed before loading new planner data to avoid stale records.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      ]
+    },
+    {
+      "tc_name": "Process Status Tracking via Process ID",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Monitoring",
+      "process_name": "Scheduled Processes",
+      "preconditions": "A scheduled process has been submitted and its Process ID is known.",
+      "test_data": "Process ID: 12345",
+      "steps": [
+        {
+          "action": "Navigate to the Scheduled Processes search screen and enter Process ID 12345.",
+          "expected_result": "Process record is displayed."
+        },
+        {
+          "action": "Refresh the status until it shows \u201cSucceeded\u201d.",
+          "expected_result": "Status updates to Succeeded after completion."
+        }
+      ],
+      "expected_result": "User can reliably track process execution status using the Process ID.",
+      "business_rules": "Process status must reflect real\u2011time execution state.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Demand Releases > Forecast Scheduled Demand Requirements",
+        "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Monitor Fulfillment Status"
+      ]
+    },
+    {
+      "tc_name": "Upload Chart of Accounts \u2013 Successful Execution",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Financials Implementation",
+      "process_name": "Scheduled Processes",
+      "preconditions": "Valid chart of accounts zip file is prepared.",
+      "test_data": "File: chart_of_accounts.zip; Parameters: Default",
+      "steps": [
+        {
+          "action": "Navigate to the implementation task for uploading chart of accounts.",
+          "expected_result": "Task screen opens."
+        },
+        {
+          "action": "Select the zip file and submit the scheduled process.",
+          "expected_result": "Process is queued."
+        },
+        {
+          "action": "Refresh the Scheduled Processes page and verify status is \u201cSucceeded\u201d.",
+          "expected_result": "Process completes successfully."
+        }
+      ],
+      "expected_result": "Chart of accounts is imported without errors and process status shows success.",
+      "business_rules": "File must conform to the expected format; successful import updates financial configuration.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Partners > Manage Partner Accounts",
+        "Order to Cash > Order Fulfillment > Manage Demand Releases > Forecast Scheduled Demand Requirements"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T05:08:33.470904+00:00"
+}

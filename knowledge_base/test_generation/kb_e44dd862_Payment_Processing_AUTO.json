@@ -1,0 +1,596 @@
+{
+  "kb_id": "e44dd862-1b48-4269-ac0d-f3d791e44aee",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:15:42.156089+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:15:42.156140+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payment Processing",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Payment Processing \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "access",
+    "after",
+    "auto",
+    "check",
+    "configure",
+    "create",
+    "discounting",
+    "document",
+    "dynamic",
+    "electronic",
+    "errors",
+    "exception",
+    "file",
+    "flagged",
+    "fund",
+    "handle",
+    "mandatory",
+    "missing",
+    "module_seed",
+    "number",
+    "payment",
+    "payment processing",
+    "payments",
+    "process",
+    "program",
+    "reaches",
+    "reconcile",
+    "reject",
+    "rest",
+    "restriction:",
+    "retrieve",
+    "sequence",
+    "standard",
+    "submission",
+    "submit",
+    "supplier",
+    "transfer",
+    "upper",
+    "user",
+    "validation",
+    "with",
+    "without"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 4,
+    "negative_count": 3,
+    "boundary_count": 2,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Payment Processing \u2014 Coverage Expansion",
+    "module": "Payment Processing",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "PAYM-1",
+        "description": "Create Payment Document with Standard Check Format"
+      },
+      {
+        "fr_id": "PAYM-2",
+        "description": "Process Payment with Mandatory Payment Process Profile"
+      },
+      {
+        "fr_id": "PAYM-3",
+        "description": "Reject Payment Submission Missing Process Profile"
+      },
+      {
+        "fr_id": "PAYM-4",
+        "description": "Check Number Sequence Reaches Upper Limit"
+      },
+      {
+        "fr_id": "PAYM-5",
+        "description": "Handle Payment File Validation Exception via Payments Agent"
+      },
+      {
+        "fr_id": "PAYM-6",
+        "description": "Retrieve Payments Flagged with Errors Using Natural Language Query"
+      },
+      {
+        "fr_id": "PAYM-7",
+        "description": "Access Restriction: User Without Supplier Offer Privilege Sees Narrowed Results"
+      },
+      {
+        "fr_id": "PAYM-8",
+        "description": "Configure Dynamic Discounting Program and Verify Supplier Candidate Identification"
+      },
+      {
+        "fr_id": "PAYM-9",
+        "description": "Submit Payment File via REST API and Verify Acknowledgment"
+      },
+      {
+        "fr_id": "PAYM-10",
+        "description": "Reconcile Electronic Fund Transfer After Successful Settlement"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Payment Document with Standard Check Format",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Payment Document Setup",
+      "process_name": "Payment Processing",
+      "preconditions": "Bank account exists; user has Manage Bank Accounts duty.",
+      "test_data": "Bank account = SM_BANK_001; Payment document name = SM_PAYMENT_DOC; Format = Standard Check; Starting check number = 10001; Ending check number = 20000",
+      "steps": [
+        {
+          "action": "Navigate to Manage Bank Accounts task and open the bank account record.",
+          "expected_result": "Bank account detail page is displayed."
+        },
+        {
+          "action": "In the General tab, click 'Create Payment Document' and select 'Standard Check' format.",
+          "expected_result": "Payment document creation screen appears with fields pre\u2011populated."
+        },
+        {
+          "action": "Enter document name 'SM_PAYMENT_DOC' and confirm starting/ending check numbers.",
+          "expected_result": "Document is saved and shows current check number = 10001."
+        },
+        {
+          "action": "Click Done.",
+          "expected_result": "Payment document is created without errors and appears in the list of payment documents."
+        }
+      ],
+      "expected_result": "Payment document is successfully created and ready for use in payment processing.",
+      "business_rules": "Payment document must use an existing supported format; check number sequence is initialized correctly.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Process Payment with Mandatory Payment Process Profile",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Payment Execution",
+      "process_name": "Payment Processing",
+      "preconditions": "Payment document exists; payment process profile 'Standard_Profile' is defined; supplier invoice is approved.",
+      "test_data": "Invoice ID = INV_1001; Payment Process Profile = Standard_Profile; Payment Method = Check",
+      "steps": [
+        {
+          "action": "Open the Payments Agent workspace and select 'Create Payment'.",
+          "expected_result": "Payment creation wizard opens."
+        },
+        {
+          "action": "Enter Invoice ID INV_1001 and select payment method 'Check'.",
+          "expected_result": "Invoice details are loaded."
+        },
+        {
+          "action": "When prompted, select payment process profile 'Standard_Profile' and confirm.",
+          "expected_result": "Profile is accepted and payment preview is shown."
+        },
+        {
+          "action": "Submit the payment.",
+          "expected_result": "Payment is queued for bank transmission; no validation errors appear."
+        }
+      ],
+      "expected_result": "Payment is processed using the selected profile and moves to the next execution stage.",
+      "business_rules": "A payment process profile is mandatory for all payment submissions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Reject Payment Submission Missing Process Profile",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Payment Execution",
+      "process_name": "Payment Processing",
+      "preconditions": "Invoice approved; payment document configured.",
+      "test_data": "Invoice ID = INV_2002; Payment Method = Electronic Fund Transfer; No profile selected",
+      "steps": [
+        {
+          "action": "Initiate payment creation from Payments Agent.",
+          "expected_result": "Wizard opens."
+        },
+        {
+          "action": "Enter Invoice ID INV_2002 and choose 'Electronic Fund Transfer'.",
+          "expected_result": "Invoice loads."
+        },
+        {
+          "action": "Attempt to submit payment without selecting a payment process profile.",
+          "expected_result": "System displays validation error: 'Payment Process Profile is required' and prevents submission."
+        }
+      ],
+      "expected_result": "Payment submission is blocked and appropriate error message is shown.",
+      "business_rules": "Payment Process Profile must be provided before payment can be submitted.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
+      ]
+    },
+    {
+      "tc_name": "Check Number Sequence Reaches Upper Limit",
+      "test_type": "Boundary",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Check Payment Sequencing",
+      "process_name": "Payment Processing",
+      "preconditions": "Payment document configured with starting check number 19999 and ending check number 20000; previous payments have used up to check number 19999.",
+      "test_data": "Next payment to be created using same payment document.",
+      "steps": [
+        {
+          "action": "Create a new check payment using the payment document.",
+          "expected_result": "System assigns check number 20000."
+        },
+        {
+          "action": "Attempt to create another check payment after reaching 20000.",
+          "expected_result": "System displays warning/error: 'Check number range exceeded; please extend the range or create a new payment document'."
+        }
+      ],
+      "expected_result": "System prevents creation of a check payment beyond the defined range and prompts for corrective action.",
+      "business_rules": "Check numbers must stay within the defined start\u2011end range of the payment document.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Processing Life Events"
+      ]
+    },
+    {
+      "tc_name": "Handle Payment File Validation Exception via Payments Agent",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Payment File Validation",
+      "process_name": "Payment Processing",
+      "preconditions": "Payment file generated and uploaded; file contains a mandatory field error.",
+      "test_data": "Payment File ID = PF_3001; Error = Missing Bank Account Number",
+      "steps": [
+        {
+          "action": "From Payments Agent, ask 'Show payment files with validation errors'.",
+          "expected_result": "Assistant returns list including PF_3001 with error description."
+        },
+        {
+          "action": "Select PF_3001 from the list.",
+          "expected_result": "Detail view opens highlighting the missing bank account number field."
+        },
+        {
+          "action": "Click 'Correct' and provide the missing bank account number.",
+          "expected_result": "Error is cleared and file status changes to 'Validated'."
+        }
+      ],
+      "expected_result": "Validation exception is identified, corrected, and the payment file moves to the next processing stage.",
+      "business_rules": "Payment files must pass validation before transmission; errors are surfaced through the Payments Agent.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Manage Lease Payments",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Process Lease Payments and Accruals"
+      ]
+    },
+    {
+      "tc_name": "Retrieve Payments Flagged with Errors Using Natural Language Query",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Payment Execution Assistant",
+      "process_name": "Payment Processing",
+      "preconditions": "Several payments exist with error status.",
+      "test_data": "Query = 'Show me payments with errors today'.",
+      "steps": [
+        {
+          "action": "In Payments Agent, type the natural language query.",
+          "expected_result": "Assistant parses the query and returns a list of payments with error status for the current date."
+        },
+        {
+          "action": "Select a payment from the returned list.",
+          "expected_result": "Payment detail screen opens displaying the specific validation issue."
+        }
+      ],
+      "expected_result": "User quickly accesses error\u2011flagged payments without navigating multiple screens.",
+      "business_rules": "Ask Oracle natural\u2011language interface must map to payment error data respecting user security.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Manage Lease Payments",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Process Lease Payments and Accruals"
+      ]
+    },
+    {
+      "tc_name": "Access Restriction: User Without Supplier Offer Privilege Sees Narrowed Results",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Supplier Offers Insight",
+      "process_name": "Payment Processing",
+      "preconditions": "User A has Payables duty but lacks Supplier Offers privilege; Supplier Offer exists for Supplier X.",
+      "test_data": "User = User_A; Query = 'Show supplier offers for Supplier X'.",
+      "steps": [
+        {
+          "action": "User_A logs into Payments Agent and asks the predefined prompt for supplier offers.",
+          "expected_result": "Assistant returns either an empty set or a message indicating insufficient access."
+        }
+      ],
+      "expected_result": "Assistant respects security and does not expose supplier offer details to unauthorized user.",
+      "business_rules": "Data visibility is governed by user duties and privileges; unauthorized users receive narrowed results.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
+      ]
+    },
+    {
+      "tc_name": "Configure Dynamic Discounting Program and Verify Supplier Candidate Identification",
+      "test_type": "Configuration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Dynamic Discounting",
+      "process_name": "Payment Processing",
+      "preconditions": "Dynamic Discounting program defined; supplier spend data available.",
+      "test_data": "Program = DD_2024; Supplier = Supplier_A; Spend Threshold = $10,000",
+      "steps": [
+        {
+          "action": "Navigate to Dynamic Discounting configuration and activate program DD_2024.",
+          "expected_result": "Program status changes to Active."
+        },
+        {
+          "action": "From Payments Agent, ask 'Which suppliers qualify for early payment offers this month?'.",
+          "expected_result": "Assistant lists Supplier_A as a strong candidate based on spend analysis."
+        }
+      ],
+      "expected_result": "Supplier is correctly identified as a candidate for dynamic discounting offers.",
+      "business_rules": "Dynamic discounting eligibility is derived from historical spend analysis and program configuration.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Submit Payment File via REST API and Verify Acknowledgment",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Payment File Integration",
+      "process_name": "Payment Processing",
+      "preconditions": "REST endpoint for Payables Payments is reachable; authentication token obtained.",
+      "test_data": "POST /payments/v1/files with payload containing valid ISO 20022 XML; File ID = API_PF_4001",
+      "steps": [
+        {
+          "action": "Send POST request to the Payments REST API with the payment file payload.",
+          "expected_result": "API returns 201 Created with File ID API_PF_4001."
+        },
+        {
+          "action": "Query the file status via GET /payments/v1/files/API_PF_4001.",
+          "expected_result": "Status field shows 'Acknowledged' after bank processing."
+        }
+      ],
+      "expected_result": "Payment file is accepted through the API and acknowledgment status is recorded.",
+      "business_rules": "Payment files submitted via API must conform to supported formats and receive acknowledgment before settlement.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Reconcile Electronic Fund Transfer After Successful Settlement",
+      "test_type": "Reconciliation",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Reconciliation",
+      "process_name": "Payment Processing",
+      "preconditions": "Electronic payment executed; bank statement imported.",
+      "test_data": "Payment ID = EFT_5001; Settlement Amount = $5,000",
+      "steps": [
+        {
+          "action": "Open Payments Agent and ask 'Reconcile payment EFT_5001'.",
+          "expected_result": "Assistant displays settlement status and matches it with bank statement line."
+        },
+        {
+          "action": "Confirm reconciliation.",
+          "expected_result": "Payment status updates to 'Reconciled' and accounting entries are posted."
+        }
+      ],
+      "expected_result": "Payment is successfully reconciled and reflected in financial ledgers.",
+      "business_rules": "Electronic payments must be reconciled against bank statements to close the transaction lifecycle.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Run Historical Supplier Spend Analysis with Default Period",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Spend Analysis",
+      "process_name": "Payment Processing",
+      "preconditions": "Supplier spend data loaded for previous fiscal year.",
+      "test_data": "Prompt = 'Show supplier spend analysis'.",
+      "steps": [
+        {
+          "action": "In Payments Agent, select the predefined prompt for supplier spend analysis without specifying a period.",
+          "expected_result": "Assistant uses default historical period and returns ranked list of suppliers by spend."
+        }
+      ],
+      "expected_result": "Spend analysis is generated using the system default period and displays results.",
+      "business_rules": "If no period is supplied, the assistant defaults to a predefined historical window for analysis.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing"
+      ]
+    },
+    {
+      "tc_name": "Spend Analysis with Zero and High Spend Thresholds",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Spend Analysis",
+      "process_name": "Payment Processing",
+      "preconditions": "Supplier spend data available.",
+      "test_data": "Threshold = 0 (minimum) and Threshold = 1,000,000 (maximum)",
+      "steps": [
+        {
+          "action": "Execute spend analysis with threshold set to 0.",
+          "expected_result": "All suppliers are returned regardless of spend amount."
+        },
+        {
+          "action": "Execute spend analysis with threshold set to 1,000,000.",
+          "expected_result": "Only suppliers with spend >= $1,000,000 are returned; list may be empty."
+        }
+      ],
+      "expected_result": "System correctly respects spend threshold boundaries in analysis results.",
+      "business_rules": "Spend threshold filters suppliers; zero includes all, high values may filter out all.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing"
+      ]
+    },
+    {
+      "tc_name": "Assistant Suggests Next Steps for Payment Validation Issue",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Payment Execution Assistant",
+      "process_name": "Payment Processing",
+      "preconditions": "Payment with validation error exists.",
+      "test_data": "Payment ID = PAY_6001; Error = 'Bank Account Invalid'",
+      "steps": [
+        {
+          "action": "Ask Oracle: 'Why is payment PAY_6001 flagged?',",
+          "expected_result": "Assistant returns the validation error description."
+        },
+        {
+          "action": "Assistant proposes actions: 'Update bank account', 'Cancel payment', or 'Resubmit after correction'.",
+          "expected_result": "User selects 'Update bank account' and is taken to the edit screen."
+        },
+        {
+          "action": "Correct the bank account and resubmit.",
+          "expected_result": "Payment status changes to 'Validated'."
+        }
+      ],
+      "expected_result": "Assistant provides actionable recommendations and guides user to resolve the validation issue.",
+      "business_rules": "When a payment has validation exceptions, the assistant must suggest corrective actions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue"
+      ]
+    },
+    {
+      "tc_name": "Configure Virtual Card Payment Format and Verify Document Creation",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Virtual Card Payments",
+      "process_name": "Payment Processing",
+      "preconditions": "Virtual Card program enabled; bank account supports virtual card format.",
+      "test_data": "Virtual Card Program = VC_2024; Payment Document Category = Virtual Card; Format = ISO 20022",
+      "steps": [
+        {
+          "action": "Navigate to Virtual Card setup and activate program VC_2024.",
+          "expected_result": "Program status becomes Active."
+        },
+        {
+          "action": "Create a payment document using the Virtual Card category and ISO 20022 format.",
+          "expected_result": "Document is saved and shows format type 'ISO 20022'."
+        }
+      ],
+      "expected_result": "Virtual card payment document is created with the correct format and ready for processing.",
+      "business_rules": "Virtual card payments must use supported electronic formats such as ISO 20022.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Procurement Cards > Verify Procurement Card Transactions",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
+      ]
+    },
+    {
+      "tc_name": "Reject Custom Payment Format Not Supported by System",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Payment Format Validation",
+      "process_name": "Payment Processing",
+      "preconditions": "User attempts to define a new payment format named 'CustomXYZ'.",
+      "test_data": "Custom Format = CustomXYZ",
+      "steps": [
+        {
+          "action": "In Manage Bank Accounts, attempt to add a new payment document with format 'CustomXYZ'.",
+          "expected_result": "System displays error: 'Payment format not recognized. Use an existing supported format.'"
+        }
+      ],
+      "expected_result": "System prevents creation of a payment document with an unsupported custom format.",
+      "business_rules": "Only pre\u2011defined payment formats (e.g., Standard Check, ISO 20022) are allowed; custom formats are not supported.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:34.178116+00:00"
+}

@@ -1,0 +1,512 @@
+{
+  "kb_id": "076ef0d9-9758-40ed-a75f-5e0d54bcf04f",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-27T18:10:47.224132+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-25T18:10:47.224138+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Production Scheduling",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Production Scheduling \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "allocation",
+    "auto",
+    "available",
+    "back-to-back",
+    "changed",
+    "create",
+    "insufficient",
+    "manage",
+    "module_seed",
+    "order",
+    "production scheduling",
+    "resource",
+    "resources",
+    "schedule",
+    "update",
+    "with",
+    "without",
+    "work"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 7,
+    "negative_count": 5,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Production Scheduling \u2014 Coverage Expansion",
+    "module": "Production Scheduling",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "PROD-1",
+        "description": "Create Work Order with Available Components"
+      },
+      {
+        "fr_id": "PROD-2",
+        "description": "Create Work Order with Insufficient Components"
+      },
+      {
+        "fr_id": "PROD-3",
+        "description": "Schedule Work Order with Resource Allocation"
+      },
+      {
+        "fr_id": "PROD-4",
+        "description": "Schedule Work Order without Resource Allocation"
+      },
+      {
+        "fr_id": "PROD-5",
+        "description": "Update Work Order with Changed Component Quantities"
+      },
+      {
+        "fr_id": "PROD-6",
+        "description": "Update Work Order with Insufficient Component Quantities"
+      },
+      {
+        "fr_id": "PROD-7",
+        "description": "Create Work Order with Back-to-Back Scheduling"
+      },
+      {
+        "fr_id": "PROD-8",
+        "description": "Create Work Order without Back-to-Back Scheduling"
+      },
+      {
+        "fr_id": "PROD-9",
+        "description": "Manage Resources for Work Order"
+      },
+      {
+        "fr_id": "PROD-10",
+        "description": "Manage Resources without Allocation"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Work Order with Available Components",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Production Scheduling",
+      "process_name": "Production Scheduling",
+      "preconditions": "Components are available in the inventory",
+      "test_data": "Work order details, component quantities",
+      "steps": [
+        {
+          "action": "Create a new work order",
+          "expected_result": "Work order is created successfully"
+        },
+        {
+          "action": "Assign available components to the work order",
+          "expected_result": "Components are assigned successfully"
+        }
+      ],
+      "expected_result": "Work order is created and components are assigned",
+      "business_rules": "Components must be available in the inventory before creating a work order",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
+      ]
+    },
+    {
+      "tc_name": "Create Work Order with Insufficient Components",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Production Scheduling",
+      "process_name": "Production Scheduling",
+      "preconditions": "Components are not available in the inventory",
+      "test_data": "Work order details, component quantities",
+      "steps": [
+        {
+          "action": "Create a new work order",
+          "expected_result": "Work order creation fails"
+        },
+        {
+          "action": "Attempt to assign insufficient components to the work order",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Work order creation fails due to insufficient components",
+      "business_rules": "Components must be available in the inventory before creating a work order",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
+      ]
+    },
+    {
+      "tc_name": "Schedule Work Order with Resource Allocation",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Production Scheduling",
+      "process_name": "Production Scheduling",
+      "preconditions": "Resources are available and allocated to the work center",
+      "test_data": "Work order details, resource allocation",
+      "steps": [
+        {
+          "action": "Create a new work order",
+          "expected_result": "Work order is created successfully"
+        },
+        {
+          "action": "Allocate resources to the work order",
+          "expected_result": "Resources are allocated successfully"
+        }
+      ],
+      "expected_result": "Work order is scheduled with resource allocation",
+      "business_rules": "Resources must be allocated to the work center before scheduling a work order",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
+      ]
+    },
+    {
+      "tc_name": "Schedule Work Order without Resource Allocation",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Production Scheduling",
+      "process_name": "Production Scheduling",
+      "preconditions": "Resources are not allocated to the work center",
+      "test_data": "Work order details",
+      "steps": [
+        {
+          "action": "Create a new work order",
+          "expected_result": "Work order is created successfully"
+        },
+        {
+          "action": "Attempt to schedule the work order without resource allocation",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Work order scheduling fails due to lack of resource allocation",
+      "business_rules": "Resources must be allocated to the work center before scheduling a work order",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
+      ]
+    },
+    {
+      "tc_name": "Update Work Order with Changed Component Quantities",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Production Scheduling",
+      "process_name": "Production Scheduling",
+      "preconditions": "Work order is created and components are assigned",
+      "test_data": "Updated component quantities",
+      "steps": [
+        {
+          "action": "Update the work order with changed component quantities",
+          "expected_result": "Work order is updated successfully"
+        }
+      ],
+      "expected_result": "Work order is updated with changed component quantities",
+      "business_rules": "Component quantities can be updated after work order creation",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
+      ]
+    },
+    {
+      "tc_name": "Update Work Order with Insufficient Component Quantities",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Production Scheduling",
+      "process_name": "Production Scheduling",
+      "preconditions": "Work order is created and components are assigned",
+      "test_data": "Updated component quantities",
+      "steps": [
+        {
+          "action": "Update the work order with insufficient component quantities",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Work order update fails due to insufficient component quantities",
+      "business_rules": "Component quantities must be sufficient before updating a work order",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
+      ]
+    },
+    {
+      "tc_name": "Create Work Order with Back-to-Back Scheduling",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Production Scheduling",
+      "process_name": "Production Scheduling",
+      "preconditions": "Sales order is created and scheduled",
+      "test_data": "Work order details, sales order details",
+      "steps": [
+        {
+          "action": "Create a new work order with back-to-back scheduling",
+          "expected_result": "Work order is created successfully"
+        }
+      ],
+      "expected_result": "Work order is created with back-to-back scheduling",
+      "business_rules": "Work orders can be created with back-to-back scheduling",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
+      ]
+    },
+    {
+      "tc_name": "Create Work Order without Back-to-Back Scheduling",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Production Scheduling",
+      "process_name": "Production Scheduling",
+      "preconditions": "Sales order is not created or scheduled",
+      "test_data": "Work order details",
+      "steps": [
+        {
+          "action": "Create a new work order without back-to-back scheduling",
+          "expected_result": "Work order creation fails"
+        }
+      ],
+      "expected_result": "Work order creation fails without back-to-back scheduling",
+      "business_rules": "Back-to-back scheduling is required for work order creation",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
+      ]
+    },
+    {
+      "tc_name": "Manage Resources for Work Order",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Production Scheduling",
+      "process_name": "Production Scheduling",
+      "preconditions": "Resources are available and allocated to the work center",
+      "test_data": "Resource details, work order details",
+      "steps": [
+        {
+          "action": "Manage resources for the work order",
+          "expected_result": "Resources are managed successfully"
+        }
+      ],
+      "expected_result": "Resources are managed for the work order",
+      "business_rules": "Resources must be managed for work order execution",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      ]
+    },
+    {
+      "tc_name": "Manage Resources without Allocation",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Production Scheduling",
+      "process_name": "Production Scheduling",
+      "preconditions": "Resources are not allocated to the work center",
+      "test_data": "Resource details",
+      "steps": [
+        {
+          "action": "Attempt to manage resources without allocation",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Resource management fails without allocation",
+      "business_rules": "Resources must be allocated to the work center before management",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs",
+        "Hire to Retire > Talent Lifecycle > Manage Learning Programs > Manage Catalog Resources"
+      ]
+    },
+    {
+      "tc_name": "Set Up Manufacturing Plant Data",
+      "test_type": "Configuration",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Production Scheduling",
+      "process_name": "Production Scheduling",
+      "preconditions": "Manufacturing plant data is not set up",
+      "test_data": "Manufacturing plant data",
+      "steps": [
+        {
+          "action": "Set up manufacturing plant data",
+          "expected_result": "Manufacturing plant data is set up successfully"
+        }
+      ],
+      "expected_result": "Manufacturing plant data is set up",
+      "business_rules": "Manufacturing plant data must be set up before production scheduling",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
+      ]
+    },
+    {
+      "tc_name": "Set Up Work Center with Resource Allocation",
+      "test_type": "Configuration",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Production Scheduling",
+      "process_name": "Production Scheduling",
+      "preconditions": "Work center is not set up",
+      "test_data": "Work center details, resource allocation",
+      "steps": [
+        {
+          "action": "Set up work center with resource allocation",
+          "expected_result": "Work center is set up successfully"
+        }
+      ],
+      "expected_result": "Work center is set up with resource allocation",
+      "business_rules": "Work center must be set up with resource allocation before production scheduling",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
+      ]
+    },
+    {
+      "tc_name": "Use Different Components, Materials, and Resources",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Production Scheduling",
+      "process_name": "Production Scheduling",
+      "preconditions": "Different components, materials, and resources are available",
+      "test_data": "Component, material, and resource details",
+      "steps": [
+        {
+          "action": "Use different components, materials, and resources",
+          "expected_result": "Different components, materials, and resources are used successfully"
+        }
+      ],
+      "expected_result": "Different components, materials, and resources are used",
+      "business_rules": "Different components, materials, and resources can be used for production scheduling",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
+      ]
+    },
+    {
+      "tc_name": "Vary Type and Rate of Consumption for Components, Materials, and Resources",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Production Scheduling",
+      "process_name": "Production Scheduling",
+      "preconditions": "Components, materials, and resources are available",
+      "test_data": "Component, material, and resource details",
+      "steps": [
+        {
+          "action": "Vary type and rate of consumption for components, materials, and resources",
+          "expected_result": "Type and rate of consumption are varied successfully"
+        }
+      ],
+      "expected_result": "Type and rate of consumption are varied for components, materials, and resources",
+      "business_rules": "Type and rate of consumption can be varied for components, materials, and resources",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
+      ]
+    },
+    {
+      "tc_name": "Add Lead Time to Pick and Pack",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Production Scheduling",
+      "process_name": "Production Scheduling",
+      "preconditions": "Pick and pack lead time is not added",
+      "test_data": "Pick and pack lead time details",
+      "steps": [
+        {
+          "action": "Add lead time to pick and pack",
+          "expected_result": "Lead time is added successfully"
+        }
+      ],
+      "expected_result": "Lead time is added to pick and pack",
+      "business_rules": "Lead time can be added to pick and pack",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Pick Production Components/Ingredients",
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:37:01.716295+00:00"
+}

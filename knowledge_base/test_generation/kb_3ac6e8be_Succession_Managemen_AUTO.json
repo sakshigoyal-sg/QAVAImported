@@ -1,0 +1,626 @@
+{
+  "kb_id": "3ac6e8be-d416-40bd-8e40-153f5c03e3fb",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:45:08.710719+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:45:08.710726+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Succession Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Succession Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "access",
+    "administrator",
+    "after",
+    "appearance",
+    "attempt",
+    "auto",
+    "checklist",
+    "create",
+    "deep",
+    "enable",
+    "integrity",
+    "malformed",
+    "meeting",
+    "module_seed",
+    "navigate",
+    "navigation",
+    "page",
+    "privilege",
+    "restriction",
+    "review",
+    "succession",
+    "succession management",
+    "talent",
+    "template",
+    "termination",
+    "validation",
+    "verify",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 9,
+    "negative_count": 6,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Succession Management \u2014 Coverage Expansion",
+    "module": "Succession Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "SUCC-1",
+        "description": "Enable Termination Page via Administrator Profile Values"
+      },
+      {
+        "fr_id": "SUCC-2",
+        "description": "Verify Termination Page Appearance After Enabling"
+      },
+      {
+        "fr_id": "SUCC-3",
+        "description": "Attempt Access to Termination Page When Disabled"
+      },
+      {
+        "fr_id": "SUCC-4",
+        "description": "Run Talent Review Integrity Validation Test - All Valid Data"
+      },
+      {
+        "fr_id": "SUCC-5",
+        "description": "Run Talent Review Integrity Validation Test - Missing Business Group"
+      },
+      {
+        "fr_id": "SUCC-6",
+        "description": "Navigate to Talent Review Meeting via Deep Link"
+      },
+      {
+        "fr_id": "SUCC-7",
+        "description": "Attempt Navigation with Malformed Deep Link"
+      },
+      {
+        "fr_id": "SUCC-8",
+        "description": "Verify Privilege Restriction for Succession Management Lookups"
+      },
+      {
+        "fr_id": "SUCC-9",
+        "description": "Create Checklist Template for Succession Readiness Event"
+      },
+      {
+        "fr_id": "SUCC-10",
+        "description": "Create Talent Review Meeting with Facilitator and Participants"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Enable Termination Page via Administrator Profile Values",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Configuration",
+      "process_name": "Succession Management",
+      "preconditions": "User has Application Implementation Consultant role; access to Setup and Maintenance work area.",
+      "test_data": "Profile value 'Terminate Employment' set to 'Yes'; profile value 'Resign from Employment' set to 'Yes'.",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance > Search for task 'Manage Administrator Profile Values'.",
+          "expected_result": "Task page opens."
+        },
+        {
+          "action": "Search for the profile code related to termination page.",
+          "expected_result": "Profile code record is displayed."
+        },
+        {
+          "action": "Change the site value from 'No' to 'Yes' and save.",
+          "expected_result": "Profile value is saved successfully."
+        },
+        {
+          "action": "Log out and log back in.",
+          "expected_result": "New session starts with updated profile values."
+        }
+      ],
+      "expected_result": "Termination page becomes available in the HCM UI.",
+      "business_rules": "Termination page is only visible when the corresponding administrator profile value is set to Yes.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Hire to Retire > Employee Lifecycle > Manage Separations > Reverse or Correct Termination"
+      ]
+    },
+    {
+      "tc_name": "Verify Termination Page Appearance After Enabling",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "User Interface",
+      "process_name": "Succession Management",
+      "preconditions": "Termination page profile value set to Yes (as per previous test).",
+      "test_data": "None",
+      "steps": [
+        {
+          "action": "Sign in as HR administrator.",
+          "expected_result": "User lands on the home page."
+        },
+        {
+          "action": "Navigate to the 'Terminate Employment' option from the main menu.",
+          "expected_result": "Terminate Employment page is displayed."
+        },
+        {
+          "action": "Check the page header for Redwood branding.",
+          "expected_result": "Redwood enabled indicator is visible."
+        }
+      ],
+      "expected_result": "Terminate Employment page is accessible and shows Redwood UI.",
+      "business_rules": "Redwood UI is displayed only when the termination page is enabled via profile values.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Hire to Retire > Employee Lifecycle > Manage Separations > Reverse or Correct Termination"
+      ]
+    },
+    {
+      "tc_name": "Attempt Access to Termination Page When Disabled",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "User Interface",
+      "process_name": "Succession Management",
+      "preconditions": "Administrator profile value for termination page is set to No.",
+      "test_data": "None",
+      "steps": [
+        {
+          "action": "Sign in as HR administrator.",
+          "expected_result": "User lands on the home page."
+        },
+        {
+          "action": "Navigate to the 'Terminate Employment' option.",
+          "expected_result": "Option is not present or is greyed out."
+        }
+      ],
+      "expected_result": "User cannot access the termination page; appropriate message or disabled state is shown.",
+      "business_rules": "Termination page is hidden when profile value is No.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
+      ]
+    },
+    {
+      "tc_name": "Run Talent Review Integrity Validation Test - All Valid Data",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Data Integrity",
+      "process_name": "Succession Management",
+      "preconditions": "User has access to Diagnostic Dashboard; talent review data is correctly loaded.",
+      "test_data": "None",
+      "steps": [
+        {
+          "action": "Open Settings and Actions menu.",
+          "expected_result": "Menu expands."
+        },
+        {
+          "action": "Select 'Run Diagnostic Tests' and choose 'Talent Review Integrity Validations'.",
+          "expected_result": "Diagnostic test starts."
+        },
+        {
+          "action": "Wait for the test to complete and view the generated report.",
+          "expected_result": "Report shows zero invalid rows."
+        }
+      ],
+      "expected_result": "Integrity validation passes with no errors reported.",
+      "business_rules": "All business groups must exist, foreign key attributes cannot be null, and setup table row counts must be greater than zero.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Test and Accept Asset"
+      ]
+    },
+    {
+      "tc_name": "Run Talent Review Integrity Validation Test - Missing Business Group",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Data Integrity",
+      "process_name": "Succession Management",
+      "preconditions": "At least one talent review record references a non\u2011existent business group.",
+      "test_data": "Talent review record with Business Group ID = 9999 (non\u2011existent).",
+      "steps": [
+        {
+          "action": "Open Settings and Actions menu.",
+          "expected_result": "Menu expands."
+        },
+        {
+          "action": "Select 'Run Diagnostic Tests' and choose 'Talent Review Integrity Validations'.",
+          "expected_result": "Diagnostic test starts."
+        },
+        {
+          "action": "Review the generated report.",
+          "expected_result": "Report lists the record with invalid Business Group reference."
+        }
+      ],
+      "expected_result": "Diagnostic test identifies the invalid business group reference and reports it.",
+      "business_rules": "Business groups referenced in talent review data must be valid and exist in the system.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data"
+      ]
+    },
+    {
+      "tc_name": "Navigate to Talent Review Meeting via Deep Link",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Navigation",
+      "process_name": "Succession Management",
+      "preconditions": "Deep link URL for a specific Talent Review meeting is available.",
+      "test_data": "Deep link URL: https://<instance>.oraclecloud.com/hcm/people/.... (example placeholder).",
+      "steps": [
+        {
+          "action": "Copy the deep link URL from Tools > Deep Links.",
+          "expected_result": "URL is copied to clipboard."
+        },
+        {
+          "action": "Paste the URL into a web browser and press Enter.",
+          "expected_result": "Browser navigates directly to the Talent Review meeting page."
+        },
+        {
+          "action": "Verify that the meeting details are displayed.",
+          "expected_result": "Meeting title, date, and participants are visible."
+        }
+      ],
+      "expected_result": "User lands directly on the intended Talent Review meeting page without additional navigation.",
+      "business_rules": "Deep links provide direct access to HCM pages and must resolve to a valid page.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers"
+      ]
+    },
+    {
+      "tc_name": "Attempt Navigation with Malformed Deep Link",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Navigation",
+      "process_name": "Succession Management",
+      "preconditions": "User has a malformed deep link URL.",
+      "test_data": "Malformed URL: https://<instance>.oraclecloud.com/hcm/people/invalid?param=@@",
+      "steps": [
+        {
+          "action": "Paste the malformed URL into a web browser and press Enter.",
+          "expected_result": "Browser attempts to load the URL."
+        },
+        {
+          "action": "Observe the system response.",
+          "expected_result": "Error page or message indicating invalid link is displayed."
+        }
+      ],
+      "expected_result": "System shows an appropriate error indicating the deep link is invalid.",
+      "business_rules": "System must validate deep link format before navigation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Verify Privilege Restriction for Succession Management Lookups",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Security",
+      "process_name": "Succession Management",
+      "preconditions": "User has only HR Specialist role, not Application Implementation Consultant.",
+      "test_data": "None",
+      "steps": [
+        {
+          "action": "Attempt to access Setup and Maintenance > Succession Management Lookups.",
+          "expected_result": "Access is denied or option is not visible."
+        }
+      ],
+      "expected_result": "User cannot access Succession Management Lookups due to insufficient privileges.",
+      "business_rules": "Only users with Application Implementation Consultant privileges can manage Succession Management lookups.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Manage Security and Permissions",
+        "Source to Pay > Purchasing > Manage Procurement Cards > Verify Procurement Card Transactions"
+      ]
+    },
+    {
+      "tc_name": "Create Checklist Template for Succession Readiness Event",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Configuration",
+      "process_name": "Succession Management",
+      "preconditions": "User has appropriate implementation consultant privileges.",
+      "test_data": "Template Name: 'Succession Readiness Checklist'; Event Type: 'Succession Readiness'.",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance > Create Checklist Template.",
+          "expected_result": "Create Checklist Template page opens."
+        },
+        {
+          "action": "Enter template name and select 'Succession Readiness' event.",
+          "expected_result": "Template details are entered."
+        },
+        {
+          "action": "Save the template.",
+          "expected_result": "Template is saved and appears in the checklist template list."
+        }
+      ],
+      "expected_result": "Checklist template for Succession Readiness event is created successfully.",
+      "business_rules": "Checklist templates must be associated with a valid Succession Readiness event.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Configuration Controls",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Create Talent Review Meeting with Facilitator and Participants",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Talent Review",
+      "process_name": "Succession Management",
+      "preconditions": "User is HR Specialist with facilitator role; participants are defined in the system.",
+      "test_data": "Meeting Name: 'Q2 Talent Review'; Date: '2024-07-15'; Facilitator: HR Specialist; Participants: Business Leader A, Business Leader B.",
+      "steps": [
+        {
+          "action": "Navigate to My Client Groups > Talent Review.",
+          "expected_result": "Talent Review work area opens."
+        },
+        {
+          "action": "Click 'Create Meeting' and fill in meeting details.",
+          "expected_result": "Meeting form is displayed."
+        },
+        {
+          "action": "Add facilitator and participants.",
+          "expected_result": "Selected users appear in respective lists."
+        },
+        {
+          "action": "Save the meeting.",
+          "expected_result": "Meeting is created and appears in the meeting list."
+        }
+      ],
+      "expected_result": "Talent Review meeting is created with correct facilitator and participants.",
+      "business_rules": "Facilitators must be HR specialists or business leaders; participants must be assigned to the review population.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Attempt Talent Review Meeting Creation Without Required Stakeholder Roles",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Talent Review",
+      "process_name": "Succession Management",
+      "preconditions": "User lacks facilitator role and attempts to create a meeting.",
+      "test_data": "Meeting Name: 'Invalid Meeting'; Date: '2024-08-01'.",
+      "steps": [
+        {
+          "action": "Navigate to My Client Groups > Talent Review.",
+          "expected_result": "Talent Review work area opens."
+        },
+        {
+          "action": "Click 'Create Meeting' and fill in meeting details.",
+          "expected_result": "Meeting form is displayed."
+        },
+        {
+          "action": "Attempt to save the meeting without assigning a facilitator.",
+          "expected_result": "System displays validation error indicating a facilitator is required."
+        }
+      ],
+      "expected_result": "Meeting creation fails with a clear error about missing facilitator role.",
+      "business_rules": "A facilitator (HR specialist or business leader) is mandatory for a talent review meeting.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance"
+      ]
+    },
+    {
+      "tc_name": "Compare Two Person Items and Verify Difference Highlighting",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Comparison",
+      "process_name": "Succession Management",
+      "preconditions": "Two person records exist with differing attributes; user has permission to view both records.",
+      "test_data": "Base Person: Employee ID 1001; Secondary Person: Employee ID 1002; Data Set: 'School Education'.",
+      "steps": [
+        {
+          "action": "Open the Profiles work area.",
+          "expected_result": "Profiles page loads."
+        },
+        {
+          "action": "Select Employee ID 1001 as comparison base.",
+          "expected_result": "Base item is highlighted."
+        },
+        {
+          "action": "Select Employee ID 1002 as secondary item.",
+          "expected_result": "Secondary item is added to comparison."
+        },
+        {
+          "action": "Choose 'School Education' data set.",
+          "expected_result": "Education attributes are displayed."
+        },
+        {
+          "action": "Review the comparison results.",
+          "expected_result": "Differences between the two persons are highlighted."
+        }
+      ],
+      "expected_result": "Comparison view correctly shows attribute differences for the selected data set.",
+      "business_rules": "Comparison displays only attributes from the selected data set and respects security access.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Person Identifiers for External Applications",
+        "Lead to Order > Sales > Manage Trading Community Information > Manage Person Information"
+      ]
+    },
+    {
+      "tc_name": "Attempt Item Comparison Without Selecting Required Data Set",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Comparison",
+      "process_name": "Succession Management",
+      "preconditions": "Two person records are selected for comparison.",
+      "test_data": "Base Person: Employee ID 2001; Secondary Person: Employee ID 2002.",
+      "steps": [
+        {
+          "action": "Open the Profiles work area and select both persons for comparison.",
+          "expected_result": "Both items are added to comparison list."
+        },
+        {
+          "action": "Click 'Compare' without choosing any data set.",
+          "expected_result": "System prompts to select a data set or shows a warning."
+        }
+      ],
+      "expected_result": "System prevents comparison and displays a message requesting a data set selection.",
+      "business_rules": "A data set must be selected to control which attributes are displayed in the comparison.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
+      ]
+    },
+    {
+      "tc_name": "Line Manager Comparison of Direct Reports with Security Restrictions",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Security",
+      "process_name": "Succession Management",
+      "preconditions": "User is a line manager with direct reports; direct reports have performance data.",
+      "test_data": "Base Person: Direct Report ID 3001; Secondary Person: Direct Report ID 3002; Data Set: 'Performance'.",
+      "steps": [
+        {
+          "action": "Log in as line manager.",
+          "expected_result": "User dashboard appears."
+        },
+        {
+          "action": "Navigate to Profiles work area and select direct reports for comparison.",
+          "expected_result": "Both direct reports are selectable."
+        },
+        {
+          "action": "Select 'Performance' data set and run comparison.",
+          "expected_result": "Comparison shows performance attributes only."
+        }
+      ],
+      "expected_result": "Line manager sees comparison results limited to attributes they are authorized to view.",
+      "business_rules": "Security access controls which attributes are visible in comparison results; line managers can view performance data of their direct reports.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Direct Reports",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Add Assignment to Employee via HR Admin Transaction",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Assignment Management",
+      "process_name": "Succession Management",
+      "preconditions": "HR administrator is logged in; employee record exists.",
+      "test_data": "Employee Name: 'John Doe'; Assignment Details: Position = 'Senior Analyst', Effective Date = '2024-09-01'.",
+      "steps": [
+        {
+          "action": "Navigate to the Add Assignment screen (HR admin view).",
+          "expected_result": "Add Assignment page opens with multiple tabs."
+        },
+        {
+          "action": "Search for employee 'John Doe' and select the record.",
+          "expected_result": "Employee record is loaded."
+        },
+        {
+          "action": "Enter assignment details across the tabs (position, dates, compensation).",
+          "expected_result": "All required fields are populated."
+        },
+        {
+          "action": "Click 'Continue' and then 'Submit'.",
+          "expected_result": "Assignment is saved and confirmation message appears."
+        }
+      ],
+      "expected_result": "New assignment is created for the employee and reflected in their profile.",
+      "business_rules": "Assignments must include mandatory fields such as position and effective date; HR admin can perform this transaction.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:22.803220+00:00"
+}

@@ -1,0 +1,569 @@
+{
+  "kb_id": "c32f987b-4ab4-4837-b0ee-a7233b6876c7",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:58:22.827934+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:58:22.827941+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Digital Customer Service",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Digital Customer Service \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "after",
+    "agent",
+    "ai\u2011generated",
+    "answer",
+    "appear",
+    "appears",
+    "auto",
+    "chat",
+    "check",
+    "depot",
+    "digital customer service",
+    "embedded",
+    "history",
+    "homepage",
+    "list",
+    "loads",
+    "module_seed",
+    "navigational",
+    "navigator",
+    "personalized",
+    "reference",
+    "repair",
+    "retrieval",
+    "service",
+    "shows",
+    "sidebar",
+    "smart",
+    "suggestions",
+    "survey",
+    "test",
+    "text",
+    "validate",
+    "verify",
+    "visual",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 11,
+    "negative_count": 1,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Digital Customer Service \u2014 Coverage Expansion",
+    "module": "Digital Customer Service",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "DIGI-1",
+        "description": "Verify Navigational Sidebar appears after opt\u2011in"
+      },
+      {
+        "fr_id": "DIGI-2",
+        "description": "Verify Personalized Visual Navigator shows user\u2011specific content"
+      },
+      {
+        "fr_id": "DIGI-3",
+        "description": "Validate Smart Text suggestions appear for chat category"
+      },
+      {
+        "fr_id": "DIGI-4",
+        "description": "Verify AI Agent Service Survey appears after chat closure (Portal)"
+      },
+      {
+        "fr_id": "DIGI-5",
+        "description": "Verify AI Agent Service Survey appears in Embedded Service Chat"
+      },
+      {
+        "fr_id": "DIGI-6",
+        "description": "Validate Chat History retrieval on DCS portal"
+      },
+      {
+        "fr_id": "DIGI-7",
+        "description": "Test Embedded Service 26A Reference Implementation rule execution"
+      },
+      {
+        "fr_id": "DIGI-8",
+        "description": "Verify AI\u2011generated answer appears as top search result"
+      },
+      {
+        "fr_id": "DIGI-9",
+        "description": "Validate AI homepage loads with expected components"
+      },
+      {
+        "fr_id": "DIGI-10",
+        "description": "Check Depot repair RMA List displays correct records"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Verify Navigational Sidebar appears after opt\u2011in",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Portal Navigation",
+      "process_name": "Digital Customer Service",
+      "preconditions": "Digital Customer Service (DCS) portal is enabled; opt\u2011in for Navigational Sidebar feature is completed in setup.",
+      "test_data": "User login credentials; default portal layout.",
+      "steps": [
+        {
+          "action": "Log in to DCS portal as a standard user.",
+          "expected_result": "User lands on the DCS home page."
+        },
+        {
+          "action": "Observe the left\u2011hand navigation area.",
+          "expected_result": "Navigational Sidebar is displayed with expected menu items."
+        }
+      ],
+      "expected_result": "Navigational Sidebar is visible and functional after opt\u2011in.",
+      "business_rules": "Feature must be visible only when opt\u2011in is enabled.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Resources",
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Schedules"
+      ]
+    },
+    {
+      "tc_name": "Verify Personalized Visual Navigator shows user\u2011specific content",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Portal Personalization",
+      "process_name": "Digital Customer Service",
+      "preconditions": "User profile contains preferences; Personalized Visual Navigator feature is enabled.",
+      "test_data": "User profile with preference for 'Open Cases' and 'Knowledge Articles'.",
+      "steps": [
+        {
+          "action": "Log in to DCS portal as the configured user.",
+          "expected_result": "Home page loads."
+        },
+        {
+          "action": "Locate the Visual Navigator widget.",
+          "expected_result": "Widget displays tiles for 'Open Cases' and 'Knowledge Articles' matching user preferences."
+        }
+      ],
+      "expected_result": "Visual Navigator reflects the user's saved preferences.",
+      "business_rules": "Personalization must respect user profile settings.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Resources",
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Schedules"
+      ]
+    },
+    {
+      "tc_name": "Validate Smart Text suggestions appear for chat category",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Omnichannel Chat",
+      "process_name": "Digital Customer Service",
+      "preconditions": "Smart Text suggestions feature is opted\u2011in; chat category 'Order Status' is configured with suggestion list.",
+      "test_data": "Chat session initiated with category 'Order Status'; suggestion list contains 'Check order', 'Cancel order'.",
+      "steps": [
+        {
+          "action": "Start a chat in DCS portal and select category 'Order Status'.",
+          "expected_result": "Chat window opens with category set."
+        },
+        {
+          "action": "Observe the suggestion area.",
+          "expected_result": "Smart Text suggestions 'Check order' and 'Cancel order' are displayed."
+        }
+      ],
+      "expected_result": "Relevant Smart Text suggestions are shown based on selected category.",
+      "business_rules": "Suggestions must be filtered by chat category.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Resources",
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Schedules"
+      ]
+    },
+    {
+      "tc_name": "Verify AI Agent Service Survey appears after chat closure (Portal)",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Post\u2011Chat Survey",
+      "process_name": "Digital Customer Service",
+      "preconditions": "AI Agent Service Survey feature is opted\u2011in; chat session completed successfully.",
+      "test_data": "Completed chat with agent ID 'AI001'.",
+      "steps": [
+        {
+          "action": "End the chat session on DCS portal.",
+          "expected_result": "Chat ends and a survey popup is triggered."
+        },
+        {
+          "action": "Check the survey UI.",
+          "expected_result": "AI Agent Service Survey appears with rating options."
+        }
+      ],
+      "expected_result": "Survey is displayed immediately after chat termination.",
+      "business_rules": "Survey must be presented only after chat ends.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Resources",
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Schedules"
+      ]
+    },
+    {
+      "tc_name": "Validate Chat History retrieval on DCS portal",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Chat History",
+      "process_name": "Digital Customer Service",
+      "preconditions": "Chat History feature is opted\u2011in; at least one prior chat exists for the user.",
+      "test_data": "User with previous chat ID 'CHAT12345'.",
+      "steps": [
+        {
+          "action": "Log in to DCS portal and navigate to 'Chat History' section.",
+          "expected_result": "List of prior chats is displayed."
+        },
+        {
+          "action": "Select chat ID 'CHAT12345'.",
+          "expected_result": "Full transcript of the selected chat is shown."
+        }
+      ],
+      "expected_result": "User can view past chat transcripts correctly.",
+      "business_rules": "Chat history must be accessible only to the originating user.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Resources",
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Schedules"
+      ]
+    },
+    {
+      "tc_name": "Test Embedded Service 26A Reference Implementation rule execution",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Rules Engine",
+      "process_name": "Digital Customer Service",
+      "preconditions": "Embedded Service 26A Reference Implementation with Rules Engine is enabled; rule 'Escalate if priority = High' is configured.",
+      "test_data": "Incoming service request with priority set to 'High'.",
+      "steps": [
+        {
+          "action": "Submit a service request via embedded service.",
+          "expected_result": "Request is received by the system."
+        },
+        {
+          "action": "Observe rule processing.",
+          "expected_result": "Request is automatically escalated to senior support queue."
+        }
+      ],
+      "expected_result": "Rule engine correctly escalates high\u2011priority requests.",
+      "business_rules": "Rules must fire based on defined conditions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Resources",
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Schedules"
+      ]
+    },
+    {
+      "tc_name": "Verify AI\u2011generated answer appears as top search result",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "AI Search",
+      "process_name": "Digital Customer Service",
+      "preconditions": "AI Agent Generated Answer feature is opted\u2011in; knowledge base contains relevant article.",
+      "test_data": "Search query 'How to reset password'.",
+      "steps": [
+        {
+          "action": "Enter the query in DCS portal search bar.",
+          "expected_result": "Search results are displayed."
+        },
+        {
+          "action": "Observe the first result.",
+          "expected_result": "AI\u2011generated answer appears as the top result."
+        }
+      ],
+      "expected_result": "AI answer is prioritized above static articles.",
+      "business_rules": "AI answer should be presented first when confidence exceeds threshold.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Resources",
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Schedules"
+      ]
+    },
+    {
+      "tc_name": "Validate AI homepage loads with expected components",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "AI Agentic UI",
+      "process_name": "Digital Customer Service",
+      "preconditions": "AI homepage feature is enabled.",
+      "test_data": "User accesses DCS portal home URL.",
+      "steps": [
+        {
+          "action": "Navigate to DCS portal home page.",
+          "expected_result": "AI homepage loads."
+        },
+        {
+          "action": "Check for presence of AI chat widget, recent activity panel, and suggestion carousel.",
+          "expected_result": "All components are visible and functional."
+        }
+      ],
+      "expected_result": "AI homepage displays all configured UI elements.",
+      "business_rules": "Homepage must render all enabled AI components.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Resources",
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Schedules"
+      ]
+    },
+    {
+      "tc_name": "Check Depot repair RMA List displays correct records",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "RMA Management",
+      "process_name": "Digital Customer Service",
+      "preconditions": "Depot repair RMA feature is active; at least one RMA record exists.",
+      "test_data": "RMA record with ID 'RMA9876' linked to customer 'CUST001'.",
+      "steps": [
+        {
+          "action": "Log in to DCS portal and open 'Depot Repair RMA List' view.",
+          "expected_result": "List of RMAs is shown."
+        },
+        {
+          "action": "Locate RMA ID 'RMA9876'.",
+          "expected_result": "Record appears with correct customer and status."
+        }
+      ],
+      "expected_result": "RMA list accurately reflects existing records.",
+      "business_rules": "Only authorized users can view RMA list.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Resources",
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Schedules"
+      ]
+    },
+    {
+      "tc_name": "Validate RMA Detail view shows full information",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "RMA Detail",
+      "process_name": "Digital Customer Service",
+      "preconditions": "RMA record 'RMA9876' exists; user has permission to view details.",
+      "test_data": "RMA ID 'RMA9876' with fields: product, issue, status, notes.",
+      "steps": [
+        {
+          "action": "From the RMA list, click on RMA ID 'RMA9876'.",
+          "expected_result": "Detail screen opens."
+        },
+        {
+          "action": "Verify all fields (product, issue, status, notes) are displayed.",
+          "expected_result": "All data matches the record."
+        }
+      ],
+      "expected_result": "Detail view presents complete and correct RMA information.",
+      "business_rules": "Detail view must enforce data confidentiality.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Manage Customer Asset Meter Information",
+        "Lead to Order > Sales > Manage Trading Community Information > Manage Customer Account Information"
+      ]
+    },
+    {
+      "tc_name": "Test SMS & WhatsApp message delivery from DCS portal",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Channel Integration",
+      "process_name": "Digital Customer Service",
+      "preconditions": "SMS & WhatsApp channel is configured and enabled; valid mobile number is associated with a customer.",
+      "test_data": "Customer phone '+15551234567'; message text 'Your ticket has been updated'.",
+      "steps": [
+        {
+          "action": "From a case record, trigger 'Send SMS/WhatsApp' action.",
+          "expected_result": "Outbound message request is sent."
+        },
+        {
+          "action": "Check the mobile device for receipt.",
+          "expected_result": "Message arrives with correct text."
+        }
+      ],
+      "expected_result": "Outbound communication is successfully delivered via selected channel.",
+      "business_rules": "Message must be sent only to consented contacts.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Resources",
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Schedules"
+      ]
+    },
+    {
+      "tc_name": "Verify Social Login (Google) works on DCS sign\u2011in component",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Authentication",
+      "process_name": "Digital Customer Service",
+      "preconditions": "Social Login support is enabled; Google OAuth client is configured.",
+      "test_data": "Google account 'test.user@example.com' with valid credentials.",
+      "steps": [
+        {
+          "action": "Navigate to DCS sign\u2011in page and click 'Sign in with Google'.",
+          "expected_result": "Redirect to Google OAuth consent screen."
+        },
+        {
+          "action": "Enter Google credentials and approve.",
+          "expected_result": "User is redirected back and logged into DCS portal."
+        }
+      ],
+      "expected_result": "User successfully logs in using Google social authentication.",
+      "business_rules": "Social login must map Google identity to an existing DCS user or create a new one per policy.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Resources",
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Schedules"
+      ]
+    },
+    {
+      "tc_name": "Negative: Ensure Navigational Sidebar does NOT appear without opt\u2011in",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Portal Navigation",
+      "process_name": "Digital Customer Service",
+      "preconditions": "Feature opt\u2011in for Navigational Sidebar has NOT been performed.",
+      "test_data": "Standard user login.",
+      "steps": [
+        {
+          "action": "Log in to DCS portal.",
+          "expected_result": "Home page loads."
+        },
+        {
+          "action": "Inspect left\u2011hand area for sidebar.",
+          "expected_result": "No Navigational Sidebar is displayed."
+        }
+      ],
+      "expected_result": "Sidebar remains hidden when opt\u2011in is not configured.",
+      "business_rules": "Feature visibility is controlled by opt\u2011in flag.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Resources",
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Schedules"
+      ]
+    },
+    {
+      "tc_name": "Configuration: Disable Smart Text suggestions and verify they are absent",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Omnichannel Chat",
+      "process_name": "Digital Customer Service",
+      "preconditions": "Smart Text suggestions feature is enabled, then disabled via setup.",
+      "test_data": "Chat session with any category.",
+      "steps": [
+        {
+          "action": "Disable Smart Text suggestions in setup.",
+          "expected_result": "Feature flag is cleared."
+        },
+        {
+          "action": "Start a new chat session.",
+          "expected_result": "Chat window opens without suggestion area."
+        }
+      ],
+      "expected_result": "No Smart Text suggestions are shown after feature is disabled.",
+      "business_rules": "Disabling the feature must suppress UI elements.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Resources",
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Schedules"
+      ]
+    },
+    {
+      "tc_name": "Boundary: Submit AI Agent Service Survey with maximum rating value",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Post\u2011Chat Survey",
+      "process_name": "Digital Customer Service",
+      "preconditions": "AI Agent Service Survey is displayed after chat.",
+      "test_data": "Rating scale 1\u20115; user selects '5' (maximum).",
+      "steps": [
+        {
+          "action": "When survey appears, select rating '5' and submit.",
+          "expected_result": "Survey submission succeeds without error."
+        }
+      ],
+      "expected_result": "System accepts maximum rating value without validation errors.",
+      "business_rules": "Rating field must accept values within defined range.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Resources",
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Schedules"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 1,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T02:06:15.606513+00:00"
+}

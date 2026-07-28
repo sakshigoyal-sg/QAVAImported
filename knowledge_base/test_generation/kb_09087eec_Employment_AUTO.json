@@ -1,0 +1,596 @@
+{
+  "kb_id": "09087eec-11e8-40fc-b5b1-35a4b80c7e75",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:28:45.035327+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:28:45.035334+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Employment",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Employment \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "access",
+    "administrator",
+    "assignment",
+    "auto",
+    "boundary",
+    "business",
+    "create",
+    "date",
+    "dates",
+    "disabled",
+    "employee",
+    "employment",
+    "enable",
+    "manager",
+    "mandatory",
+    "module_seed",
+    "overlapping",
+    "page",
+    "rbac",
+    "redwood",
+    "start",
+    "termination",
+    "test:",
+    "unauthorized",
+    "unit",
+    "validate",
+    "verify",
+    "when",
+    "with",
+    "without"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 7,
+    "negative_count": 5,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Employment \u2014 Coverage Expansion",
+    "module": "Employment",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "EMPL-1",
+        "description": "Enable Termination Page via Administrator Profile Values"
+      },
+      {
+        "fr_id": "EMPL-2",
+        "description": "Verify Termination Page is Redwood Enabled"
+      },
+      {
+        "fr_id": "EMPL-3",
+        "description": "Access Termination Page When Disabled"
+      },
+      {
+        "fr_id": "EMPL-4",
+        "description": "Add New Assignment to Employee"
+      },
+      {
+        "fr_id": "EMPL-5",
+        "description": "Add Assignment with Overlapping Dates"
+      },
+      {
+        "fr_id": "EMPL-6",
+        "description": "Boundary Test: Assignment Start Date Equals Existing Assignment End Date"
+      },
+      {
+        "fr_id": "EMPL-7",
+        "description": "Validate Mandatory Business Unit on Employee Creation"
+      },
+      {
+        "fr_id": "EMPL-8",
+        "description": "Create Employee Without Business Unit \u2013 Expect Failure"
+      },
+      {
+        "fr_id": "EMPL-9",
+        "description": "RBAC Access \u2013 Verify Manager Can View Direct Report"
+      },
+      {
+        "fr_id": "EMPL-10",
+        "description": "RBAC Access \u2013 Verify Unauthorized User Cannot View Employee"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Enable Termination Page via Administrator Profile Values",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Termination Page Configuration",
+      "process_name": "Employment",
+      "preconditions": "User with Application Implementation Consultant role logged in; termination page currently disabled; access to Setup and Maintenance task \"Manage Administrator Profile Values\".",
+      "test_data": "Profile value: \"Terminate Employment\" set to Yes; \"Resign from Employment\" set to Yes.",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance > Manage Administrator Profile Values.",
+          "expected_result": "Profile values list is displayed."
+        },
+        {
+          "action": "Search for the profile value controlling termination page.",
+          "expected_result": "Profile value record is found."
+        },
+        {
+          "action": "Edit the profile value and change Site Value from No to Yes, then Save.",
+          "expected_result": "Profile value is saved with Site Value = Yes."
+        },
+        {
+          "action": "Sign out and sign back in.",
+          "expected_result": "User session refreshed."
+        },
+        {
+          "action": "Navigate to the Terminate Employment page.",
+          "expected_result": "Terminate Employment page is now visible."
+        }
+      ],
+      "expected_result": "Termination page becomes accessible after profile value change.",
+      "business_rules": "Profile values control page enablement; site value must be Yes for page visibility.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates"
+      ]
+    },
+    {
+      "tc_name": "Verify Termination Page is Redwood Enabled",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Termination Page UI",
+      "process_name": "Employment",
+      "preconditions": "Termination page enabled via profile values (see TC 1).",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Open the Terminate Employment page.",
+          "expected_result": "Page loads."
+        },
+        {
+          "action": "Inspect page header for Redwood UI indicator.",
+          "expected_result": "Redwood UI flag is present, confirming Redwood enabled page."
+        }
+      ],
+      "expected_result": "Terminate Employment page displays Redwood UI elements.",
+      "business_rules": "Redwood UI is shown only when page is enabled and user preferences allow Redwood.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates",
+        "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Employment Contracts"
+      ]
+    },
+    {
+      "tc_name": "Access Termination Page When Disabled",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Termination Page Access Control",
+      "process_name": "Employment",
+      "preconditions": "Profile value for termination page remains set to No (default).",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Attempt to navigate directly to the Terminate Employment URL.",
+          "expected_result": "Access denied or page not found error is displayed."
+        }
+      ],
+      "expected_result": "User cannot access termination page when it is disabled.",
+      "business_rules": "Page visibility governed by profile value; disabled pages are inaccessible.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates"
+      ]
+    },
+    {
+      "tc_name": "Add New Assignment to Employee",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Employee Assignment Management",
+      "process_name": "Employment",
+      "preconditions": "Employee record for \"John Cruz\" exists; user has permission to edit assignments.",
+      "test_data": "Assignment Start Date: 2024-03-25; Reason: \"Project Transfer\"; Assignment Type: \"Full-Time\".",
+      "steps": [
+        {
+          "action": "Navigate to Person Management > Search for employee \"John Cruz\".",
+          "expected_result": "Employee record is displayed."
+        },
+        {
+          "action": "Click Edit > Update.",
+          "expected_result": "Update screen with multiple tabs appears."
+        },
+        {
+          "action": "Select Add Assignment action.",
+          "expected_result": "Add Assignment dialog opens."
+        },
+        {
+          "action": "Enter Start Date 2024-03-25, select Reason \"Project Transfer\", and fill required fields.",
+          "expected_result": "Fields accept input without validation errors."
+        },
+        {
+          "action": "Save the assignment.",
+          "expected_result": "Assignment is saved and appears in the Assignments tab."
+        }
+      ],
+      "expected_result": "New assignment is successfully added to the employee record.",
+      "business_rules": "Assignments must have a valid start date and a reason; user must have edit rights.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
+      ]
+    },
+    {
+      "tc_name": "Add Assignment with Overlapping Dates",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Employee Assignment Management",
+      "process_name": "Employment",
+      "preconditions": "Employee already has an active assignment from 2024-01-01 to 2024-06-30.",
+      "test_data": "New Assignment Start Date: 2024-04-01; End Date: 2024-12-31.",
+      "steps": [
+        {
+          "action": "Attempt to add a new assignment with overlapping dates.",
+          "expected_result": "System displays validation error about overlapping assignment periods."
+        }
+      ],
+      "expected_result": "System prevents creation of overlapping assignments.",
+      "business_rules": "Assignment periods for the same employee must not overlap.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Boundary Test: Assignment Start Date Equals Existing Assignment End Date",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Employee Assignment Management",
+      "process_name": "Employment",
+      "preconditions": "Existing assignment ends on 2024-03-24.",
+      "test_data": "New Assignment Start Date: 2024-03-24; Reason: \"Role Change\".",
+      "steps": [
+        {
+          "action": "Add new assignment with start date equal to previous assignment end date.",
+          "expected_result": "System accepts the assignment without error."
+        }
+      ],
+      "expected_result": "Assignment is created; dates are considered non-overlapping when end date equals start date.",
+      "business_rules": "Assignments may be contiguous; end date of one can match start date of next.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Existing Assignment"
+      ]
+    },
+    {
+      "tc_name": "Validate Mandatory Business Unit on Employee Creation",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Employee Creation",
+      "process_name": "Employment",
+      "preconditions": "User with role that allows employee creation logged in.",
+      "test_data": "Person Type: Employee; Business Unit: \"Finance\"; Name: \"Alice Smith\".",
+      "steps": [
+        {
+          "action": "Navigate to Create Person Record.",
+          "expected_result": "Create Person screen appears."
+        },
+        {
+          "action": "Select Person Type = Employee and fill required fields, including Business Unit = Finance.",
+          "expected_result": "All mandatory fields are accepted."
+        },
+        {
+          "action": "Save the record.",
+          "expected_result": "Employee record is created successfully."
+        }
+      ],
+      "expected_result": "Employee is created when Business Unit is provided.",
+      "business_rules": "Business Unit is mandatory for employee person type as per RBAC and data model.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
+      ]
+    },
+    {
+      "tc_name": "Create Employee Without Business Unit \u2013 Expect Failure",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Employee Creation",
+      "process_name": "Employment",
+      "preconditions": "User with employee creation rights logged in.",
+      "test_data": "Person Type: Employee; Business Unit: (left blank); Name: \"Bob Jones\".",
+      "steps": [
+        {
+          "action": "Attempt to save employee record without specifying Business Unit.",
+          "expected_result": "System displays validation error indicating Business Unit is required."
+        }
+      ],
+      "expected_result": "Employee creation is blocked due to missing mandatory Business Unit.",
+      "business_rules": "Business Unit must be supplied for employee records.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data"
+      ]
+    },
+    {
+      "tc_name": "RBAC Access \u2013 Verify Manager Can View Direct Report",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Security / Access Control",
+      "process_name": "Employment",
+      "preconditions": "Manager user assigned to role with \"View Direct Reports\" permission; employee \"Carol Lee\" reports to this manager.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Log in as Manager user.",
+          "expected_result": "Login successful."
+        },
+        {
+          "action": "Navigate to My Team page.",
+          "expected_result": "List of direct reports is displayed."
+        },
+        {
+          "action": "Select employee \"Carol Lee\".",
+          "expected_result": "Employee detail page opens."
+        }
+      ],
+      "expected_result": "Manager can view details of direct report.",
+      "business_rules": "RBAC controls visibility of employee records based on role permissions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
+      ]
+    },
+    {
+      "tc_name": "RBAC Access \u2013 Verify Unauthorized User Cannot View Employee",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Security / Access Control",
+      "process_name": "Employment",
+      "preconditions": "User without \"View Employee\" permission logged in.",
+      "test_data": "Target Employee: \"David Kim\".",
+      "steps": [
+        {
+          "action": "Attempt to search for employee \"David Kim\".",
+          "expected_result": "Search returns no results or access denied message."
+        }
+      ],
+      "expected_result": "User is prevented from viewing employee information.",
+      "business_rules": "Access to employee data is restricted by role-based permissions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
+      ]
+    },
+    {
+      "tc_name": "Terminate Employee and Verify Employment Status Update",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Employment Lifecycle",
+      "process_name": "Employment",
+      "preconditions": "Employee \"Eve Martinez\" is active; termination page enabled (TC 1).",
+      "test_data": "Termination Date: 2024-07-31; Reason: \"Resignation\".",
+      "steps": [
+        {
+          "action": "Navigate to Terminate Employment page.",
+          "expected_result": "Termination form is displayed."
+        },
+        {
+          "action": "Search and select employee \"Eve Martinez\".",
+          "expected_result": "Employee record appears in termination form."
+        },
+        {
+          "action": "Enter Termination Date 2024-07-31 and Reason \"Resignation\".",
+          "expected_result": "Fields accept input."
+        },
+        {
+          "action": "Submit termination.",
+          "expected_result": "System processes termination and shows confirmation."
+        },
+        {
+          "action": "Open employee record.",
+          "expected_result": "Employment status shows \"Terminated\" with correct termination date."
+        }
+      ],
+      "expected_result": "Employee status changes to Terminated with correct date and reason.",
+      "business_rules": "Termination updates employment status and records termination details.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Separations > Terminate Employee Work Relationship",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Benefits Eligibility Based on Primary Assignment per Legal Entity",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Benefits Processing",
+      "process_name": "Employment",
+      "preconditions": "Employee has primary assignment in Legal Entity \"Galaxy UK\" and secondary assignment in \"Galaxy US\".",
+      "test_data": "Primary Assignment: Galaxy UK; Secondary Assignment: Galaxy US.",
+      "steps": [
+        {
+          "action": "Run Benefits Eligibility calculation.",
+          "expected_result": "Eligibility engine evaluates primary assignment per legal entity."
+        },
+        {
+          "action": "Review eligibility results.",
+          "expected_result": "Employee is eligible for benefits defined for Galaxy UK based on primary assignment; Galaxy US benefits are not applied."
+        }
+      ],
+      "expected_result": "Benefits eligibility reflects primary assignment per legal entity.",
+      "business_rules": "Benefits evaluation uses primary assignment of each legal entity as basis.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Invalid Benefits Relationship \u2013 Expect Processing Error",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Benefits Processing",
+      "process_name": "Employment",
+      "preconditions": "Benefits relationship record exists linking to non\u2011existent legal entity.",
+      "test_data": "Legal Entity: \"NonExistentCo\".",
+      "steps": [
+        {
+          "action": "Attempt to run Benefits Processing batch.",
+          "expected_result": "System logs error indicating invalid legal entity reference."
+        }
+      ],
+      "expected_result": "Benefits processing fails with clear error about invalid benefits relationship.",
+      "business_rules": "Benefits relationships must reference valid legal entities.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates",
+        "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Employment Contracts"
+      ]
+    },
+    {
+      "tc_name": "Enable Resign from Employment Page via Profile Values",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Resignation Page Configuration",
+      "process_name": "Employment",
+      "preconditions": "Resign from Employment page is disabled by default.",
+      "test_data": "Profile value for Resign from Employment set to Yes.",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance > Manage Administrator Profile Values.",
+          "expected_result": "Profile list displayed."
+        },
+        {
+          "action": "Locate profile controlling Resign from Employment page and set Site Value to Yes.",
+          "expected_result": "Profile saved with Yes value."
+        },
+        {
+          "action": "Sign out and sign back in.",
+          "expected_result": "Session refreshed."
+        },
+        {
+          "action": "Navigate to Resign from Employment page.",
+          "expected_result": "Page is now visible."
+        }
+      ],
+      "expected_result": "Resign from Employment page becomes accessible after profile change.",
+      "business_rules": "Profile values control visibility of resignation functionality.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates"
+      ]
+    },
+    {
+      "tc_name": "Integration \u2013 Verify Payroll Excludes Terminated Employee",
+      "test_type": "Integration",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "Payroll Integration",
+      "process_name": "Employment",
+      "preconditions": "Employee \"Frank Liu\" has been terminated (TC 10). Payroll run scheduled for next pay period.",
+      "test_data": "Payroll Run Date: 2024-08-15.",
+      "steps": [
+        {
+          "action": "Execute payroll run.",
+          "expected_result": "Payroll processing completes."
+        },
+        {
+          "action": "Review payroll results for employee \"Frank Liu\".",
+          "expected_result": "No payroll record generated for terminated employee."
+        }
+      ],
+      "expected_result": "Terminated employee is excluded from payroll calculations.",
+      "business_rules": "Payroll engine must filter out employees with status \"Terminated\".",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:30.634691+00:00"
+}

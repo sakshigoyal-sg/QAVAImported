@@ -1,0 +1,650 @@
+{
+  "kb_id": "4fa1b7f7-d738-4825-88be-dec4912e0ea0",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T00:20:54.679433+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T00:20:54.679442+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cloud Service Management",
+    "oracle_release": "AUTO",
+    "doc_type": "e2e_flow_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Cloud Service Management \u2014 End-to-End Flows",
+    "process_name": "Cloud Service Management \u2014 End-to-End Flows",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "auto",
+    "cloud",
+    "cloud service management",
+    "e2e_flow_closure",
+    "end-to-end",
+    "flow"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 5,
+    "requirements_count": 5,
+    "elapsed_seconds": 81.7,
+    "positive_count": 5,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Cloud Service Management \u2014 End-to-End Flows",
+    "module": "Cloud Service Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "E2E-1",
+        "description": "End-to-end flow #1 for Cloud Service Management"
+      },
+      {
+        "id": "E2E-2",
+        "description": "End-to-end flow #2 for Cloud Service Management"
+      },
+      {
+        "id": "E2E-3",
+        "description": "End-to-end flow #3 for Cloud Service Management"
+      },
+      {
+        "id": "E2E-4",
+        "description": "End-to-end flow #4 for Cloud Service Management"
+      },
+      {
+        "id": "E2E-5",
+        "description": "End-to-end flow #5 for Cloud Service Management"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "E2E: Cloud Service Strategy and Governance",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Cloud Service Governance framework is established",
+        "Cloud Service Strategy is defined"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Review strategies and identify Cloud Enablers",
+          "navigation_path": "Navigator > Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers",
+          "ui_element": "Cloud Enablers table",
+          "test_data": "Existing cloud enablers",
+          "expected_result": "Cloud enablers are listed"
+        },
+        {
+          "step_no": 3,
+          "action": "Define Cloud Strategy and Goals",
+          "navigation_path": "Navigator > Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals",
+          "ui_element": "Cloud Strategy and Goals form",
+          "test_data": "New cloud strategy and goals",
+          "expected_result": "Cloud strategy and goals are saved"
+        },
+        {
+          "step_no": 4,
+          "action": "Manage KPIs to Reflect New Strategy and Goals",
+          "navigation_path": "Navigator > Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals",
+          "ui_element": "KPIs table",
+          "test_data": "New KPIs",
+          "expected_result": "KPIs are updated"
+        },
+        {
+          "step_no": 5,
+          "action": "Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy",
+          "navigation_path": "Navigator > Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy",
+          "ui_element": "Services and Solution Architecture table",
+          "test_data": "New services and solution architecture",
+          "expected_result": "Services and solution architecture are defined"
+        },
+        {
+          "step_no": 6,
+          "action": "Conduct Feasibility Study for Each New, Changed or Decommissioned Service",
+          "navigation_path": "Navigator > Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service",
+          "ui_element": "Feasibility Study form",
+          "test_data": "New services",
+          "expected_result": "Feasibility study is completed"
+        },
+        {
+          "step_no": 7,
+          "action": "Prioritise and Update OCA Services Roadmap",
+          "navigation_path": "Navigator > Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
+          "ui_element": "OCA Services Roadmap table",
+          "test_data": "Updated services roadmap",
+          "expected_result": "OCA services roadmap is updated"
+        },
+        {
+          "step_no": 8,
+          "action": "Communicate to Governance Board",
+          "navigation_path": "Navigator > Cloud Service Governance > Manage Cloud Service Portfolio > Communicate to Governance Board",
+          "ui_element": "Communication form",
+          "test_data": "Governance board communication",
+          "expected_result": "Communication is sent to governance board"
+        },
+        {
+          "step_no": 9,
+          "action": "Approve/ Reject Change Request",
+          "navigation_path": "Navigator > Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request",
+          "ui_element": "Change Request form",
+          "test_data": "New change request",
+          "expected_result": "Change request is approved or rejected"
+        },
+        {
+          "step_no": 10,
+          "action": "Administer Oracle Cloud Account & Services",
+          "navigation_path": "Navigator > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
+          "ui_element": "Oracle Cloud Account & Services table",
+          "test_data": "Existing cloud account and services",
+          "expected_result": "Cloud account and services are administered"
+        }
+      ],
+      "expected_final_outcome": "Cloud service strategy and governance framework is established and updated",
+      "l3_processes_covered": [
+        "Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers",
+        "Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals",
+        "Establish Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals",
+        "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy",
+        "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service",
+        "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
+        "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Communicate to Governance Board",
+        "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request",
+        "Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
+      ],
+      "integration_touchpoints_used": [
+        "none"
+      ],
+      "tc_id": "E2E-001",
+      "scenario_id": "E2E-1",
+      "requirement_id": "E2E-1",
+      "l2_process": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers, Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals, Establish Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals",
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Communicate to Governance Board",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request",
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
+      ],
+      "flow_type": "e2e",
+      "source": "e2e_flow_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "E2E: Cloud Service Governance and Financial Framework Setup",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Cloud Service Management module is enabled",
+        "User has necessary roles and permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Cloud Service Governance",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance",
+          "ui_element": "Cloud Service Governance dashboard",
+          "test_data": "None",
+          "expected_result": "Cloud Service Governance dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Define Cloud Strategy and Goals",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Generate Cloud Service Strategy",
+          "ui_element": "Define Cloud Strategy and Goals form",
+          "test_data": "Valid strategy and goals",
+          "expected_result": "Strategy and goals are saved successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Manage KPIs to Reflect New Strategy and Goals",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Generate Cloud Service Strategy",
+          "ui_element": "Manage KPIs form",
+          "test_data": "Valid KPIs",
+          "expected_result": "KPIs are updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Determine Cost Center vs Cost Recovery Strategy",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Manage Cloud Service Financial Framework",
+          "ui_element": "Determine Cost Center vs Cost Recovery Strategy form",
+          "test_data": "Valid cost center and recovery strategy",
+          "expected_result": "Cost center and recovery strategy are saved successfully"
+        },
+        {
+          "step_no": 6,
+          "action": "Implement Finance Policies, Procedures & Regulations",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Manage Cloud Service Financial Framework",
+          "ui_element": "Implement Finance Policies form",
+          "test_data": "Valid finance policies",
+          "expected_result": "Finance policies are implemented successfully"
+        },
+        {
+          "step_no": 7,
+          "action": "Review Performance against Financial KPIs",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Manage Cloud Service Financial Framework",
+          "ui_element": "Review Performance form",
+          "test_data": "None",
+          "expected_result": "Performance against financial KPIs is displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "Communicate to Governance Board",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Manage Cloud Service Portfolio",
+          "ui_element": "Communicate to Governance Board form",
+          "test_data": "Valid communication details",
+          "expected_result": "Communication is sent successfully"
+        },
+        {
+          "step_no": 9,
+          "action": "Prioritise and Update OCA Services Roadmap",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Manage Cloud Service Portfolio",
+          "ui_element": "Prioritise and Update OCA Services Roadmap form",
+          "test_data": "Valid prioritization and update details",
+          "expected_result": "OCA Services Roadmap is updated successfully"
+        }
+      ],
+      "expected_final_outcome": "Cloud Service Governance and Financial Framework are set up successfully",
+      "l3_processes_covered": [
+        "Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals",
+        "Establish Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals",
+        "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy",
+        "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Implement Finance Policies, Procedures & Regulations",
+        "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs",
+        "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Communicate to Governance Board",
+        "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap"
+      ],
+      "integration_touchpoints_used": [
+        "none"
+      ],
+      "tc_id": "E2E-002",
+      "scenario_id": "E2E-2",
+      "requirement_id": "E2E-2",
+      "l2_process": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals, Establish Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals, Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy",
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Implement Finance Policies, Procedures & Regulations",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Communicate to Governance Board",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap"
+      ],
+      "flow_type": "e2e",
+      "source": "e2e_flow_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "E2E: Cloud Service Governance and Financial Framework Establishment",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Cloud Service Management module is enabled",
+        "User has necessary roles and permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Cloud Service Governance",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance",
+          "ui_element": "Cloud Service Governance link",
+          "test_data": "None",
+          "expected_result": "Cloud Service Governance page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Define Cloud Strategy and Goals",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Generate Cloud Service Strategy",
+          "ui_element": "Define Cloud Strategy and Goals button",
+          "test_data": "Valid strategy and goals",
+          "expected_result": "Strategy and goals defined successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Manage KPIs to Reflect New Strategy and Goals",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Generate Cloud Service Strategy",
+          "ui_element": "Manage KPIs button",
+          "test_data": "Valid KPIs",
+          "expected_result": "KPIs updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Determine Cost Center vs Cost Recovery Strategy",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Manage Cloud Service Financial Framework",
+          "ui_element": "Determine Cost Center vs Cost Recovery Strategy button",
+          "test_data": "Valid cost center and cost recovery strategy",
+          "expected_result": "Cost center and cost recovery strategy determined successfully"
+        },
+        {
+          "step_no": 6,
+          "action": "Implement Finance Policies, Procedures & Regulations",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Manage Cloud Service Financial Framework",
+          "ui_element": "Implement Finance Policies button",
+          "test_data": "Valid finance policies",
+          "expected_result": "Finance policies implemented successfully"
+        },
+        {
+          "step_no": 7,
+          "action": "Review Performance against Financial KPIs",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Manage Cloud Service Financial Framework",
+          "ui_element": "Review Performance button",
+          "test_data": "None",
+          "expected_result": "Performance reviewed successfully"
+        },
+        {
+          "step_no": 8,
+          "action": "Communicate to Governance Board",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Manage Cloud Service Portfolio",
+          "ui_element": "Communicate to Governance Board button",
+          "test_data": "Valid communication",
+          "expected_result": "Communication sent successfully"
+        },
+        {
+          "step_no": 9,
+          "action": "Approve/ Reject Change Request",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Manage Cloud Service Portfolio",
+          "ui_element": "Approve/ Reject Change Request button",
+          "test_data": "Valid change request",
+          "expected_result": "Change request approved or rejected successfully"
+        }
+      ],
+      "expected_final_outcome": "Cloud Service Governance and Financial Framework established successfully",
+      "l3_processes_covered": [
+        "Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals",
+        "Establish Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals",
+        "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy",
+        "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Implement Finance Policies, Procedures & Regulations",
+        "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs",
+        "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Communicate to Governance Board",
+        "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
+      ],
+      "integration_touchpoints_used": [
+        "none"
+      ],
+      "tc_id": "E2E-003",
+      "scenario_id": "E2E-3",
+      "requirement_id": "E2E-3",
+      "l2_process": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals, Establish Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals, Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy",
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Implement Finance Policies, Procedures & Regulations",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Communicate to Governance Board",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
+      ],
+      "flow_type": "e2e",
+      "source": "e2e_flow_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "E2E: Cloud Service Strategy and Portfolio Management",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Cloud Service Governance framework is established",
+        "Cloud Service Portfolio is initialized"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Review strategies and identify Cloud Enablers",
+          "navigation_path": "Navigator > Cloud Service Governance > Generate Cloud Service Strategy",
+          "ui_element": "Strategy Review page",
+          "test_data": "Existing strategy",
+          "expected_result": "Cloud Enablers identified"
+        },
+        {
+          "step_no": 3,
+          "action": "Define Cloud Strategy and Goals",
+          "navigation_path": "Navigator > Cloud Service Governance > Generate Cloud Service Strategy",
+          "ui_element": "Strategy Definition page",
+          "test_data": "New strategy and goals",
+          "expected_result": "Strategy and goals defined"
+        },
+        {
+          "step_no": 4,
+          "action": "Identify and Define New/ Changed Services and Solution Architecture",
+          "navigation_path": "Navigator > Cloud Service Governance > Manage Cloud Service Portfolio",
+          "ui_element": "Service Definition page",
+          "test_data": "New service details",
+          "expected_result": "New service defined"
+        },
+        {
+          "step_no": 5,
+          "action": "Conduct Feasibility Study for Each New, Changed or Decommissioned Service",
+          "navigation_path": "Navigator > Cloud Service Governance > Manage Cloud Service Portfolio",
+          "ui_element": "Feasibility Study page",
+          "test_data": "Service details",
+          "expected_result": "Feasibility study completed"
+        },
+        {
+          "step_no": 6,
+          "action": "Prioritise and Update OCA Services Roadmap",
+          "navigation_path": "Navigator > Cloud Service Governance > Manage Cloud Service Portfolio",
+          "ui_element": "Roadmap page",
+          "test_data": "Updated service priorities",
+          "expected_result": "Roadmap updated"
+        },
+        {
+          "step_no": 7,
+          "action": "Communicate to Governance Board",
+          "navigation_path": "Navigator > Cloud Service Governance > Manage Cloud Service Portfolio",
+          "ui_element": "Communication page",
+          "test_data": "Governance board details",
+          "expected_result": "Communication sent"
+        },
+        {
+          "step_no": 8,
+          "action": "Approve/ Reject Change Request",
+          "navigation_path": "Navigator > Cloud Service Governance > Manage Cloud Service Portfolio",
+          "ui_element": "Change Request page",
+          "test_data": "Change request details",
+          "expected_result": "Change request approved"
+        },
+        {
+          "step_no": 9,
+          "action": "Determine Cost Center vs Cost Recovery Strategy",
+          "navigation_path": "Navigator > Cloud Service Governance > Manage Cloud Service Financial Framework",
+          "ui_element": "Cost Strategy page",
+          "test_data": "Cost center details",
+          "expected_result": "Cost strategy determined"
+        },
+        {
+          "step_no": 10,
+          "action": "Review Performance against Financial KPIs",
+          "navigation_path": "Navigator > Cloud Service Governance > Manage Cloud Service Financial Framework",
+          "ui_element": "KPI Review page",
+          "test_data": "Financial KPIs",
+          "expected_result": "Performance reviewed"
+        }
+      ],
+      "expected_final_outcome": "Cloud Service Strategy and Portfolio are successfully managed",
+      "l3_processes_covered": [
+        "Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers",
+        "Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals",
+        "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy",
+        "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service",
+        "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
+        "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
+        "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
+      ],
+      "integration_touchpoints_used": [
+        "none"
+      ],
+      "tc_id": "E2E-004",
+      "scenario_id": "E2E-4",
+      "requirement_id": "E2E-4",
+      "l2_process": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers, Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals, Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy",
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
+      ],
+      "flow_type": "e2e",
+      "source": "e2e_flow_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "E2E: Cloud Service Strategy and Portfolio Management",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Cloud Service Governance framework is established",
+        "Cloud Service Portfolio is initialized"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid credentials",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Review strategies and identify Cloud Enablers",
+          "navigation_path": "Navigator > Cloud Service Governance > Generate Cloud Service Strategy",
+          "ui_element": "Strategy Review page",
+          "test_data": "Existing strategies",
+          "expected_result": "List of strategies displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Define Cloud Strategy and Goals",
+          "navigation_path": "Navigator > Cloud Service Governance > Generate Cloud Service Strategy",
+          "ui_element": "Strategy Definition page",
+          "test_data": "New strategy details",
+          "expected_result": "Strategy defined and saved"
+        },
+        {
+          "step_no": 4,
+          "action": "Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy",
+          "navigation_path": "Navigator > Cloud Service Governance > Manage Cloud Service Portfolio",
+          "ui_element": "Service Definition page",
+          "test_data": "New service details",
+          "expected_result": "Service defined and saved"
+        },
+        {
+          "step_no": 5,
+          "action": "Conduct Feasibility Study for Each New, Changed or Decommissioned Service",
+          "navigation_path": "Navigator > Cloud Service Governance > Manage Cloud Service Portfolio",
+          "ui_element": "Feasibility Study page",
+          "test_data": "Service feasibility data",
+          "expected_result": "Feasibility study completed and results displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Prioritise and Update OCA Services Roadmap",
+          "navigation_path": "Navigator > Cloud Service Governance > Manage Cloud Service Portfolio",
+          "ui_element": "Roadmap page",
+          "test_data": "Updated roadmap data",
+          "expected_result": "Roadmap updated and saved"
+        },
+        {
+          "step_no": 7,
+          "action": "Communicate to Governance Board",
+          "navigation_path": "Navigator > Cloud Service Governance > Manage Cloud Service Portfolio",
+          "ui_element": "Communication page",
+          "test_data": "Governance board notification",
+          "expected_result": "Notification sent to governance board"
+        },
+        {
+          "step_no": 8,
+          "action": "Approve/ Reject Change Request",
+          "navigation_path": "Navigator > Cloud Service Governance > Manage Cloud Service Portfolio",
+          "ui_element": "Change Request page",
+          "test_data": "Change request details",
+          "expected_result": "Change request approved or rejected"
+        },
+        {
+          "step_no": 9,
+          "action": "Review Performance against Financial KPIs",
+          "navigation_path": "Navigator > Cloud Service Governance > Manage Cloud Service Financial Framework",
+          "ui_element": "Financial KPI page",
+          "test_data": "Financial data",
+          "expected_result": "Financial performance displayed"
+        }
+      ],
+      "expected_final_outcome": "Cloud Service Strategy and Portfolio are updated and aligned with business goals",
+      "l3_processes_covered": [
+        "Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers",
+        "Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals",
+        "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy",
+        "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service",
+        "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
+        "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
+      ],
+      "integration_touchpoints_used": [
+        "none"
+      ],
+      "tc_id": "E2E-005",
+      "scenario_id": "E2E-5",
+      "requirement_id": "E2E-5",
+      "l2_process": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers, Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals, Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy",
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
+      ],
+      "flow_type": "e2e",
+      "source": "e2e_flow_closure",
+      "feature_tags": []
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:36:52.717371+00:00"
+}

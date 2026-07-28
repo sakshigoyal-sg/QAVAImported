@@ -337,6 +337,17 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
         25: 22, 26: 24, 27: 22, 28: 18, 29: 16, 30: 22,
         31: 18, 32: 16, 33: 18, 34: 20,
     }
+    # Additive-only: only appended when at least one test case in this job
+    # actually carries navigation-resolver fields (ENABLE_NAV_RESOLVER) — jobs
+    # generated with the flag off keep today's exact column set.
+    _has_nav_fields = any(tc.get("navigation_confidence") for tc in test_cases)
+    if _has_nav_fields:
+        tc_headers = tc_headers + ["Navigation Confidence", "Navigation Source",
+                                    "Navigation Drift", "Navigation Conflict"]
+        tc_widths[35] = 18
+        tc_widths[36] = 16
+        tc_widths[37] = 14
+        tc_widths[38] = 16
 
     def _write_test_cases_sheet(ws, tcs: list) -> None:
         """Shared writer for the Test Cases sheet and the Optional Standard
@@ -398,6 +409,13 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
                     tc.get("test_data_source", "") if step_idx == 0 else "",
                     tc.get("quality_gate_verdict", "") if step_idx == 0 else "",
                 ]
+                if _has_nav_fields:
+                    row_data += [
+                        tc.get("navigation_confidence", "") if step_idx == 0 else "",
+                        tc.get("navigation_source", "") if step_idx == 0 else "",
+                        ("YES" if tc.get("navigation_drift") else "") if step_idx == 0 else "",
+                        ("YES" if tc.get("navigation_conflict") else "") if step_idx == 0 else "",
+                    ]
                 for col_idx, val in enumerate(row_data, 1):
                     cell = ws.cell(row=current_row, column=col_idx, value=val)
                     dat(cell, fill=fill)

@@ -1,0 +1,612 @@
+{
+  "kb_id": "064789ae-0540-4be0-b3d5-5c06e907c543",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-27T18:12:04.023089+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-25T18:12:04.023094+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Service Logistics",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Service Logistics \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "approval",
+    "assignment",
+    "auto",
+    "billing",
+    "creation",
+    "estimate",
+    "field",
+    "invalid",
+    "line",
+    "location",
+    "logistics",
+    "management",
+    "module_seed",
+    "number",
+    "optimization",
+    "ordering",
+    "part",
+    "pick",
+    "receipt",
+    "service",
+    "service logistics",
+    "shipment",
+    "stock",
+    "stocking",
+    "trunk",
+    "wave"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 12,
+    "negative_count": 3,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Service Logistics \u2014 Coverage Expansion",
+    "module": "Service Logistics",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "SERV-1",
+        "description": "Service Logistics Part Ordering"
+      },
+      {
+        "fr_id": "SERV-2",
+        "description": "Service Logistics Part Receipt"
+      },
+      {
+        "fr_id": "SERV-3",
+        "description": "Service Logistics Field Service Billing"
+      },
+      {
+        "fr_id": "SERV-4",
+        "description": "Invalid Part Number"
+      },
+      {
+        "fr_id": "SERV-5",
+        "description": "Pick Wave Creation"
+      },
+      {
+        "fr_id": "SERV-6",
+        "description": "Pick Wave Optimization"
+      },
+      {
+        "fr_id": "SERV-7",
+        "description": "Invalid Shipment Line"
+      },
+      {
+        "fr_id": "SERV-8",
+        "description": "Service Estimate Approval"
+      },
+      {
+        "fr_id": "SERV-9",
+        "description": "Trunk Stock Management"
+      },
+      {
+        "fr_id": "SERV-10",
+        "description": "Stocking Location Assignment"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Service Logistics Part Ordering",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Service Logistics",
+      "process_name": "Service Logistics",
+      "preconditions": "Service Logistics module is configured, user has necessary privileges",
+      "test_data": "part number, customer information",
+      "steps": [
+        {
+          "action": "Navigate to Service Logistics module",
+          "expected_result": "Service Logistics dashboard is displayed"
+        },
+        {
+          "action": "Create a new part order",
+          "expected_result": "Part order is created successfully"
+        },
+        {
+          "action": "Enter part number and customer information",
+          "expected_result": "Part order details are saved correctly"
+        }
+      ],
+      "expected_result": "Part order is successfully created and saved",
+      "business_rules": "Service Logistics part ordering business rules",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      ]
+    },
+    {
+      "tc_name": "Service Logistics Part Receipt",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Service Logistics",
+      "process_name": "Service Logistics",
+      "preconditions": "Service Logistics module is configured, user has necessary privileges",
+      "test_data": "part number, receipt details",
+      "steps": [
+        {
+          "action": "Navigate to Service Logistics module",
+          "expected_result": "Service Logistics dashboard is displayed"
+        },
+        {
+          "action": "Create a new part receipt",
+          "expected_result": "Part receipt is created successfully"
+        },
+        {
+          "action": "Enter part number and receipt details",
+          "expected_result": "Part receipt details are saved correctly"
+        }
+      ],
+      "expected_result": "Part receipt is successfully created and saved",
+      "business_rules": "Service Logistics part receipt business rules",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      ]
+    },
+    {
+      "tc_name": "Service Logistics Field Service Billing",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Service Logistics",
+      "process_name": "Service Logistics",
+      "preconditions": "Service Logistics module is configured, user has necessary privileges",
+      "test_data": "customer information, billing details",
+      "steps": [
+        {
+          "action": "Navigate to Service Logistics module",
+          "expected_result": "Service Logistics dashboard is displayed"
+        },
+        {
+          "action": "Create a new field service billing",
+          "expected_result": "Field service billing is created successfully"
+        },
+        {
+          "action": "Enter customer information and billing details",
+          "expected_result": "Field service billing details are saved correctly"
+        }
+      ],
+      "expected_result": "Field service billing is successfully created and saved",
+      "business_rules": "Service Logistics field service billing business rules",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
+        "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
+      ]
+    },
+    {
+      "tc_name": "Invalid Part Number",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Service Logistics",
+      "process_name": "Service Logistics",
+      "preconditions": "Service Logistics module is configured, user has necessary privileges",
+      "test_data": "invalid part number",
+      "steps": [
+        {
+          "action": "Navigate to Service Logistics module",
+          "expected_result": "Service Logistics dashboard is displayed"
+        },
+        {
+          "action": "Create a new part order with invalid part number",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Error message is displayed for invalid part number",
+      "business_rules": "Service Logistics part ordering business rules",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      ]
+    },
+    {
+      "tc_name": "Pick Wave Creation",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Shipping",
+      "process_name": "Service Logistics",
+      "preconditions": "Shipping module is configured, user has necessary privileges",
+      "test_data": "shipment lines, pick wave criteria",
+      "steps": [
+        {
+          "action": "Navigate to Shipping module",
+          "expected_result": "Shipping dashboard is displayed"
+        },
+        {
+          "action": "Create a new pick wave",
+          "expected_result": "Pick wave is created successfully"
+        },
+        {
+          "action": "Enter shipment lines and pick wave criteria",
+          "expected_result": "Pick wave details are saved correctly"
+        }
+      ],
+      "expected_result": "Pick wave is successfully created and saved",
+      "business_rules": "Shipping pick wave business rules",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      ]
+    },
+    {
+      "tc_name": "Pick Wave Optimization",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Shipping",
+      "process_name": "Service Logistics",
+      "preconditions": "Shipping module is configured, user has necessary privileges",
+      "test_data": "shipment lines, optimization criteria",
+      "steps": [
+        {
+          "action": "Navigate to Shipping module",
+          "expected_result": "Shipping dashboard is displayed"
+        },
+        {
+          "action": "Optimize a pick wave",
+          "expected_result": "Pick wave is optimized successfully"
+        },
+        {
+          "action": "Enter shipment lines and optimization criteria",
+          "expected_result": "Optimized pick wave details are saved correctly"
+        }
+      ],
+      "expected_result": "Pick wave is successfully optimized and saved",
+      "business_rules": "Shipping pick wave optimization business rules",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      ]
+    },
+    {
+      "tc_name": "Invalid Shipment Line",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Shipping",
+      "process_name": "Service Logistics",
+      "preconditions": "Shipping module is configured, user has necessary privileges",
+      "test_data": "invalid shipment line",
+      "steps": [
+        {
+          "action": "Navigate to Shipping module",
+          "expected_result": "Shipping dashboard is displayed"
+        },
+        {
+          "action": "Create a new pick wave with invalid shipment line",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Error message is displayed for invalid shipment line",
+      "business_rules": "Shipping pick wave business rules",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      ]
+    },
+    {
+      "tc_name": "Service Estimate Approval",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Service Logistics",
+      "process_name": "Service Logistics",
+      "preconditions": "Service Logistics module is configured, user has necessary privileges",
+      "test_data": "service estimate details",
+      "steps": [
+        {
+          "action": "Navigate to Service Logistics module",
+          "expected_result": "Service Logistics dashboard is displayed"
+        },
+        {
+          "action": "Create a new service estimate",
+          "expected_result": "Service estimate is created successfully"
+        },
+        {
+          "action": "Enter service estimate details",
+          "expected_result": "Service estimate details are saved correctly"
+        }
+      ],
+      "expected_result": "Service estimate is successfully created and saved",
+      "business_rules": "Service Logistics service estimate business rules",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      ]
+    },
+    {
+      "tc_name": "Trunk Stock Management",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Service Logistics",
+      "process_name": "Service Logistics",
+      "preconditions": "Service Logistics module is configured, user has necessary privileges",
+      "test_data": "trunk stock details",
+      "steps": [
+        {
+          "action": "Navigate to Service Logistics module",
+          "expected_result": "Service Logistics dashboard is displayed"
+        },
+        {
+          "action": "Create a new trunk stock",
+          "expected_result": "Trunk stock is created successfully"
+        },
+        {
+          "action": "Enter trunk stock details",
+          "expected_result": "Trunk stock details are saved correctly"
+        }
+      ],
+      "expected_result": "Trunk stock is successfully created and saved",
+      "business_rules": "Service Logistics trunk stock business rules",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      ]
+    },
+    {
+      "tc_name": "Stocking Location Assignment",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Service Logistics",
+      "process_name": "Service Logistics",
+      "preconditions": "Service Logistics module is configured, user has necessary privileges",
+      "test_data": "stocking location details",
+      "steps": [
+        {
+          "action": "Navigate to Service Logistics module",
+          "expected_result": "Service Logistics dashboard is displayed"
+        },
+        {
+          "action": "Assign a stocking location to a technician",
+          "expected_result": "Stocking location is assigned successfully"
+        },
+        {
+          "action": "Enter stocking location details",
+          "expected_result": "Stocking location details are saved correctly"
+        }
+      ],
+      "expected_result": "Stocking location is successfully assigned and saved",
+      "business_rules": "Service Logistics stocking location business rules",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
+      ]
+    },
+    {
+      "tc_name": "Invalid Stocking Location",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Service Logistics",
+      "process_name": "Service Logistics",
+      "preconditions": "Service Logistics module is configured, user has necessary privileges",
+      "test_data": "invalid stocking location",
+      "steps": [
+        {
+          "action": "Navigate to Service Logistics module",
+          "expected_result": "Service Logistics dashboard is displayed"
+        },
+        {
+          "action": "Assign an invalid stocking location to a technician",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Error message is displayed for invalid stocking location",
+      "business_rules": "Service Logistics stocking location business rules",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
+      ]
+    },
+    {
+      "tc_name": "Credit Card Payment Method",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Service Logistics",
+      "process_name": "Service Logistics",
+      "preconditions": "Service Logistics module is configured, user has necessary privileges",
+      "test_data": "credit card details",
+      "steps": [
+        {
+          "action": "Navigate to Service Logistics module",
+          "expected_result": "Service Logistics dashboard is displayed"
+        },
+        {
+          "action": "Create a new credit card payment method",
+          "expected_result": "Credit card payment method is created successfully"
+        },
+        {
+          "action": "Enter credit card details",
+          "expected_result": "Credit card details are saved correctly"
+        }
+      ],
+      "expected_result": "Credit card payment method is successfully created and saved",
+      "business_rules": "Service Logistics credit card payment method business rules",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Manage Credit Card Data",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Determine Method of Asset Acquisition"
+      ]
+    },
+    {
+      "tc_name": "Serial Number Validation",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Service Logistics",
+      "process_name": "Service Logistics",
+      "preconditions": "Service Logistics module is configured, user has necessary privileges",
+      "test_data": "serial number details",
+      "steps": [
+        {
+          "action": "Navigate to Service Logistics module",
+          "expected_result": "Service Logistics dashboard is displayed"
+        },
+        {
+          "action": "Validate a serial number",
+          "expected_result": "Serial number is validated successfully"
+        },
+        {
+          "action": "Enter serial number details",
+          "expected_result": "Serial number details are saved correctly"
+        }
+      ],
+      "expected_result": "Serial number is successfully validated and saved",
+      "business_rules": "Service Logistics serial number validation business rules",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      ]
+    },
+    {
+      "tc_name": "Ship Method Schedules",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Service Logistics",
+      "process_name": "Service Logistics",
+      "preconditions": "Service Logistics module is configured, user has necessary privileges",
+      "test_data": "ship method schedules details",
+      "steps": [
+        {
+          "action": "Navigate to Service Logistics module",
+          "expected_result": "Service Logistics dashboard is displayed"
+        },
+        {
+          "action": "Create a new ship method schedule",
+          "expected_result": "Ship method schedule is created successfully"
+        },
+        {
+          "action": "Enter ship method schedules details",
+          "expected_result": "Ship method schedules details are saved correctly"
+        }
+      ],
+      "expected_result": "Ship method schedule is successfully created and saved",
+      "business_rules": "Service Logistics ship method schedules business rules",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Schedules",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Determine Method of Asset Acquisition"
+      ]
+    },
+    {
+      "tc_name": "Receive Part UI",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Service Logistics",
+      "process_name": "Service Logistics",
+      "preconditions": "Service Logistics module is configured, user has necessary privileges",
+      "test_data": "receive part details",
+      "steps": [
+        {
+          "action": "Navigate to Service Logistics module",
+          "expected_result": "Service Logistics dashboard is displayed"
+        },
+        {
+          "action": "Create a new receive part",
+          "expected_result": "Receive part is created successfully"
+        },
+        {
+          "action": "Enter receive part details",
+          "expected_result": "Receive part details are saved correctly"
+        }
+      ],
+      "expected_result": "Receive part is successfully created and saved",
+      "business_rules": "Service Logistics receive part business rules",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Track and Manage Delivery of Goods and Services > Receive Goods or Service",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Receive and Accept Asset"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:36:57.302097+00:00"
+}

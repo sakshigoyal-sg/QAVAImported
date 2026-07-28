@@ -1,0 +1,442 @@
+{
+  "kb_id": "9e2bc2e6-e0ba-4510-a4ac-372e8c7f7781",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-27T15:07:06.367521+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-25T15:07:06.367530+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Transportation Management",
+    "oracle_release": "AUTO",
+    "doc_type": "otm_test_case_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Transportation Management \u2014 Manage Transportation Sourcing",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "accessorials",
+    "analyze",
+    "auto",
+    "award",
+    "awarded",
+    "carrier",
+    "carriers",
+    "cost",
+    "create",
+    "define",
+    "effective-dated",
+    "fuel",
+    "generate",
+    "generated",
+    "invalid",
+    "lane",
+    "multiple",
+    "otm_test_case_seed",
+    "rate",
+    "reconcile",
+    "scope",
+    "submits",
+    "surcharge",
+    "transportation management",
+    "versions",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 8,
+    "requirements_count": 8,
+    "elapsed_seconds": 0,
+    "positive_count": 6,
+    "negative_count": 1,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Transportation Management \u2014 Manage Transportation Sourcing",
+    "module": "Transportation Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "OTM-MANA-1",
+        "description": "Define Bid Scope for New Lane"
+      },
+      {
+        "fr_id": "OTM-MANA-2",
+        "description": "Create RFP with Multiple Lane Structures"
+      },
+      {
+        "fr_id": "OTM-MANA-3",
+        "description": "Carrier Submits Invalid Rate for a Lane"
+      },
+      {
+        "fr_id": "OTM-MANA-4",
+        "description": "Analyze Bid with Cost and Service Scoring"
+      },
+      {
+        "fr_id": "OTM-MANA-5",
+        "description": "Award Bid to Multiple Carriers per Lane"
+      },
+      {
+        "fr_id": "OTM-MANA-6",
+        "description": "Reconcile Awarded Bid with Generated Rate Records"
+      },
+      {
+        "fr_id": "OTM-MANA-7",
+        "description": "Generate Effective-Dated Rate Versions"
+      },
+      {
+        "fr_id": "OTM-MANA-8",
+        "description": "Define Accessorials and Fuel Surcharge in Bid"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Define Bid Scope for New Lane",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Manage Transportation Sourcing",
+      "sub_capability": "[Prepare for Bid] Bid solicitation scope definition (lanes, volume, service level)",
+      "process_name": "Transportation Management",
+      "preconditions": "Access to OTM Sourcing module, defined locations and commodities.",
+      "test_data": "Bid ID: BID_SCOPE_001, Lane: Origin: Chicago, IL (ZIP 60601) -> Destination: Dallas, TX (ZIP 75201), Estimated Volume: 500 shipments/month, Service Level: Standard LTL, Commodity: General Freight",
+      "steps": [
+        {
+          "action": "Navigate to Sourcing > Bid Management > Bid Creation.",
+          "expected_result": "Bid Creation screen displayed."
+        },
+        {
+          "action": "Enter Bid ID 'BID_SCOPE_001' and description.",
+          "expected_result": "Bid header created."
+        },
+        {
+          "action": "Add a new lane: Origin 'Chicago, IL', Destination 'Dallas, TX'.",
+          "expected_result": "Lane added to bid scope."
+        },
+        {
+          "action": "Specify estimated volume '500 shipments/month' for the lane.",
+          "expected_result": "Volume details saved."
+        },
+        {
+          "action": "Select 'Standard LTL' as the required service level.",
+          "expected_result": "Service level associated with the lane."
+        },
+        {
+          "action": "Save the bid scope.",
+          "expected_result": "Bid scope successfully defined and saved."
+        }
+      ],
+      "expected_result": "A new bid is created with a clearly defined scope including a specific lane, estimated volume, and service level.",
+      "business_rules": "Bid scope must include at least one lane with volume and service level details.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Create RFP with Multiple Lane Structures",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Manage Transportation Sourcing",
+      "sub_capability": "[Create Bid] Lane and rate structure definition per bid",
+      "process_name": "Transportation Management",
+      "preconditions": "Bid 'RFP_MULTI_LANE_001' created with multiple lanes defined in scope.",
+      "test_data": "Bid ID: RFP_MULTI_LANE_001, Lane 1: Chicago, IL -> Dallas, TX, Rate Structure 1: Per CWT, Lane 2: New York, NY -> Los Angeles, CA, Rate Structure 2: Flat Rate per Shipment",
+      "steps": [
+        {
+          "action": "Navigate to Sourcing > Bid Management > Edit Bid 'RFP_MULTI_LANE_001'.",
+          "expected_result": "Bid details screen displayed."
+        },
+        {
+          "action": "For Lane 1 (Chicago -> Dallas), define a 'Per CWT' rate structure.",
+          "expected_result": "Rate structure 'Per CWT' associated with Lane 1."
+        },
+        {
+          "action": "For Lane 2 (New York -> Los Angeles), define a 'Flat Rate per Shipment' rate structure.",
+          "expected_result": "Rate structure 'Flat Rate per Shipment' associated with Lane 2."
+        },
+        {
+          "action": "Add expected accessorials (e.g., Liftgate, Detention) to the bid template.",
+          "expected_result": "Accessorials added to the bid template."
+        },
+        {
+          "action": "Publish the RFP to selected carriers.",
+          "expected_result": "RFP published successfully."
+        }
+      ],
+      "expected_result": "RFP is created with different rate structures defined for different lanes, allowing carriers to bid accordingly.",
+      "business_rules": "Each lane in a bid can have a distinct rate structure (e.g., per CWT, flat rate, mileage-based).",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Carrier Submits Invalid Rate for a Lane",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Manage Transportation Sourcing",
+      "sub_capability": "[Execute Bid] Carrier bid submission and response capture",
+      "process_name": "Transportation Management",
+      "preconditions": "Bid 'NEG_BID_SUBMIT_001' published to 'Carrier A'. Carrier A has access to the bid portal.",
+      "test_data": "Bid ID: NEG_BID_SUBMIT_001, Carrier: Carrier A, Lane: Atlanta, GA -> Miami, FL, Bid Response: Rate of -10.00 USD/CWT (invalid negative value)",
+      "steps": [
+        {
+          "action": "Carrier A logs into the OTM Bid Portal.",
+          "expected_result": "Carrier A dashboard displayed."
+        },
+        {
+          "action": "Carrier A accesses Bid 'NEG_BID_SUBMIT_001'.",
+          "expected_result": "Bid details displayed to Carrier A."
+        },
+        {
+          "action": "For the lane 'Atlanta, GA -> Miami, FL', Carrier A attempts to submit a rate of '-10.00 USD/CWT'.",
+          "expected_result": "System displays an error message preventing submission of negative rate."
+        },
+        {
+          "action": "Carrier A attempts to submit a rate of 'ABC' USD/CWT (invalid non-numeric value).",
+          "expected_result": "System displays an error message preventing submission of non-numeric rate."
+        },
+        {
+          "action": "Carrier A submits a valid rate (e.g., '25.00 USD/CWT').",
+          "expected_result": "Valid rate submitted successfully."
+        }
+      ],
+      "expected_result": "The system prevents carriers from submitting invalid (e.g., negative, non-numeric) rate values for bid responses, ensuring data integrity.",
+      "business_rules": "Rate values must be positive numeric values.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Analyze Bid with Cost and Service Scoring",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Manage Transportation Sourcing",
+      "sub_capability": "[Analyze Bid] Cost-based and service-based bid scoring",
+      "process_name": "Transportation Management",
+      "preconditions": "Bid 'ANALYZE_BID_001' with responses from 'Carrier A', 'Carrier B', and 'Carrier C'. Scoring profiles for cost and service are configured.",
+      "test_data": "Bid ID: ANALYZE_BID_001, Carriers: Carrier A, Carrier B, Carrier C, Scoring Profile: Cost (70% weight), Service (30% weight - based on transit time, on-time performance history)",
+      "steps": [
+        {
+          "action": "Navigate to Sourcing > Bid Management > Bid Analysis for 'ANALYZE_BID_001'.",
+          "expected_result": "Bid Analysis dashboard displayed."
+        },
+        {
+          "action": "Apply the pre-configured scoring profile (Cost 70%, Service 30%).",
+          "expected_result": "Scoring profile applied to bid responses."
+        },
+        {
+          "action": "Review the calculated scores for each carrier across all lanes.",
+          "expected_result": "Scores for Carrier A, B, C are displayed, showing a combined cost/service score."
+        },
+        {
+          "action": "Identify the top-ranked carrier based on the combined score.",
+          "expected_result": "System highlights the highest-scoring carrier(s)."
+        }
+      ],
+      "expected_result": "The system successfully calculates and displays a combined score for each carrier's bid, incorporating both cost and service factors, facilitating informed decision-making.",
+      "business_rules": "Bid scoring can be configured to weigh different factors (cost, service, historical performance) to generate a composite score.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Award Bid to Multiple Carriers per Lane",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Transportation Sourcing",
+      "sub_capability": "[Award Bid] Award allocation across carriers per lane",
+      "process_name": "Transportation Management",
+      "preconditions": "Bid 'AWARD_MULTI_001' has been analyzed, and multiple carriers have competitive bids for different lanes.",
+      "test_data": "Bid ID: AWARD_MULTI_001, Lane 1: Chicago, IL -> Dallas, TX, Award: 70% to Carrier A, 30% to Carrier B. Lane 2: Atlanta, GA -> Miami, FL, Award: 100% to Carrier C.",
+      "steps": [
+        {
+          "action": "Navigate to Sourcing > Bid Management > Bid Award for 'AWARD_MULTI_001'.",
+          "expected_result": "Bid Award screen displayed."
+        },
+        {
+          "action": "For Lane 1 (Chicago -> Dallas), allocate 70% of volume to 'Carrier A' and 30% to 'Carrier B'.",
+          "expected_result": "Volume split successfully allocated for Lane 1."
+        },
+        {
+          "action": "For Lane 2 (Atlanta -> Miami), allocate 100% of volume to 'Carrier C'.",
+          "expected_result": "Volume allocated to Carrier C for Lane 2."
+        },
+        {
+          "action": "Confirm and finalize the bid award.",
+          "expected_result": "Bid award saved and status updated to 'Awarded'."
+        }
+      ],
+      "expected_result": "The system allows for flexible allocation of awarded business across multiple carriers for different lanes, reflecting strategic sourcing decisions.",
+      "business_rules": "Total allocation for a single lane must sum to 100%.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Reconcile Awarded Bid with Generated Rate Records",
+      "test_type": "Reconciliation",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Transportation Sourcing",
+      "sub_capability": "[Generate Rates] Rate record generation from awarded bid",
+      "process_name": "Transportation Management",
+      "preconditions": "Bid 'RECON_AWARD_001' has been awarded to 'Carrier A' for Lane 'Houston, TX -> New Orleans, LA' with a specific rate and accessorials. Rate records have been generated.",
+      "test_data": "Bid ID: RECON_AWARD_001, Awarded Carrier: Carrier A, Lane: Houston, TX -> New Orleans, LA, Awarded Rate: $150.00 Flat Rate, Accessorials: Fuel Surcharge (FSC), Detention. Generated Rate Record ID: RR_RECON_001.",
+      "steps": [
+        {
+          "action": "Navigate to Sourcing > Bid Management > Bid Award for 'RECON_AWARD_001' and review the awarded details for Carrier A.",
+          "expected_result": "Awarded rate and accessorials for Carrier A are displayed."
+        },
+        {
+          "action": "Navigate to Contract and Rate Management > Rate Records and search for rate record 'RR_RECON_001' associated with Carrier A and the awarded lane.",
+          "expected_result": "Rate record 'RR_RECON_001' is found and displayed."
+        },
+        {
+          "action": "Compare the base rate, accessorials (FSC, Detention), and effective dates in the generated rate record 'RR_RECON_001' against the awarded bid details.",
+          "expected_result": "Base rate, accessorials, and effective dates in the rate record match the awarded bid exactly."
+        },
+        {
+          "action": "Verify the carrier on the rate record matches the awarded carrier.",
+          "expected_result": "Carrier on rate record is 'Carrier A'."
+        }
+      ],
+      "expected_result": "The generated rate records accurately reflect all terms (base rate, accessorials, effective dates, carrier) from the awarded bid, ensuring consistency between sourcing and execution.",
+      "business_rules": "Generated rate records must precisely mirror the terms of the awarded bid.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
+      ]
+    },
+    {
+      "tc_name": "Generate Effective-Dated Rate Versions",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Manage Transportation Sourcing",
+      "sub_capability": "[Generate Rates] Effective-dated rate versions",
+      "process_name": "Transportation Management",
+      "preconditions": "An existing rate record 'RR_EFFECTIVE_001' for 'Carrier D' on 'Lane: Denver, CO -> Phoenix, AZ' with an end date in the near future.",
+      "test_data": "Rate Record ID: RR_EFFECTIVE_001, Carrier: Carrier D, Lane: Denver, CO -> Phoenix, AZ, Current End Date: 2024-12-31. New Bid Awarded Rate: $200.00 Flat Rate, New Effective Date: 2025-01-01.",
+      "steps": [
+        {
+          "action": "Navigate to Sourcing > Bid Management > Bid Award for a new bid that awards 'Carrier D' a new rate for 'Denver, CO -> Phoenix, AZ' starting 2025-01-01.",
+          "expected_result": "New bid awarded to Carrier D."
+        },
+        {
+          "action": "Initiate the rate record generation process from this new award.",
+          "expected_result": "Rate generation process started."
+        },
+        {
+          "action": "Navigate to Contract and Rate Management > Rate Records and search for rate records for 'Carrier D' on 'Denver, CO -> Phoenix, AZ'.",
+          "expected_result": "Multiple rate records found for the lane."
+        },
+        {
+          "action": "Verify that 'RR_EFFECTIVE_001' now has an end date of 2024-12-31 (or is superseded).",
+          "expected_result": "Existing rate record is correctly ended."
+        },
+        {
+          "action": "Verify that a new rate record is created with an effective date of 2025-01-01 and the new rate of $200.00.",
+          "expected_result": "New rate record with correct effective date and rate is active."
+        }
+      ],
+      "expected_result": "The system correctly generates new rate record versions with future effective dates based on new bid awards, automatically managing the end dates of superseded rates.",
+      "business_rules": "New rate records generated from awards must respect effective and expiration dates, creating new versions rather than overwriting existing ones.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Define Accessorials and Fuel Surcharge in Bid",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Manage Transportation Sourcing",
+      "sub_capability": "[Generate Rates] Accessorial and fuel surcharge rate components",
+      "process_name": "Transportation Management",
+      "preconditions": "New bid 'BID_ACCESSORIALS_001' created.",
+      "test_data": "Bid ID: BID_ACCESSORIALS_001, Lane: Seattle, WA -> Portland, OR, Accessorials: Liftgate Service (Flat Fee), Inside Delivery (Per CWT), Fuel Surcharge (FSC) based on DOE National Average.",
+      "steps": [
+        {
+          "action": "Navigate to Sourcing > Bid Management > Edit Bid 'BID_ACCESSORIALS_001'.",
+          "expected_result": "Bid details screen displayed."
+        },
+        {
+          "action": "Add 'Liftgate Service' as an accessorial, specifying it as a flat fee.",
+          "expected_result": "Liftgate accessorial added."
+        },
+        {
+          "action": "Add 'Inside Delivery' as an accessorial, specifying it as a per CWT charge.",
+          "expected_result": "Inside Delivery accessorial added."
+        },
+        {
+          "action": "Configure a Fuel Surcharge (FSC) component, linking it to the DOE National Average index.",
+          "expected_result": "FSC component configured and linked."
+        },
+        {
+          "action": "Publish the bid to carriers, expecting them to provide rates for these components.",
+          "expected_result": "Bid published with accessorial and FSC requirements."
+        }
+      ],
+      "expected_result": "The bid is successfully configured to solicit rates for specific accessorial services and a dynamic fuel surcharge, allowing for comprehensive rate capture.",
+      "business_rules": "Bids must allow for the definition of various accessorial charges (flat, per unit, percentage) and dynamic fuel surcharges linked to indices.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-27T15:45:58.212895+00:00"
+}

@@ -1,0 +1,646 @@
+{
+  "kb_id": "9b42e608-38a7-4697-bad9-51e581697ca8",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:55:50.028354+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:55:50.028359+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Configure Price Quote",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Configure Price Quote \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "agent",
+    "ai-powered",
+    "ai\u2011generated",
+    "ai\u2011powered",
+    "asset\u2011based",
+    "assistance",
+    "attempt",
+    "auto",
+    "boundary:",
+    "cart",
+    "concurrent",
+    "configuration:",
+    "configure price quote",
+    "export",
+    "integration:",
+    "linked",
+    "maximum",
+    "module_seed",
+    "negative:",
+    "number",
+    "options",
+    "ordering",
+    "partial",
+    "price",
+    "product",
+    "quantity",
+    "quote",
+    "recommendations",
+    "self\u2011service",
+    "support",
+    "synchronization",
+    "test",
+    "validate",
+    "verify"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 16,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 7,
+    "negative_count": 3,
+    "boundary_count": 3,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Configure Price Quote \u2014 Coverage Expansion",
+    "module": "Configure Price Quote",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "CONF-1",
+        "description": "Validate AI-Powered Quote Assistance Agent provides recommendation"
+      },
+      {
+        "fr_id": "CONF-2",
+        "description": "Verify AI\u2011Generated Product Recommendations are displayed"
+      },
+      {
+        "fr_id": "CONF-3",
+        "description": "Test BOM Synchronization Options \u2013 Add New Component"
+      },
+      {
+        "fr_id": "CONF-4",
+        "description": "Negative: Attempt to use AI\u2011Powered Quote Assistance Agent when feature is disabled"
+      },
+      {
+        "fr_id": "CONF-5",
+        "description": "Boundary: Maximum number of AI\u2011Generated Recommendations"
+      },
+      {
+        "fr_id": "CONF-6",
+        "description": "Integration: Verify Concurrent Synchronization of Fusion and Salesforce Products"
+      },
+      {
+        "fr_id": "CONF-7",
+        "description": "Configuration: Validate Support Linked Quantity Attributes affect pricing"
+      },
+      {
+        "fr_id": "CONF-8",
+        "description": "Negative: Attempt to export price model fields without proper access"
+      },
+      {
+        "fr_id": "CONF-9",
+        "description": "Boundary: Asset\u2011Based Ordering \u2013 Partial Fulfillment Status handling"
+      },
+      {
+        "fr_id": "CONF-10",
+        "description": "Integration: Self\u2011Service Cart to CPQ Transaction Synchronization"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Validate AI-Powered Quote Assistance Agent provides recommendation",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Commerce",
+      "process_name": "Configure Price Quote",
+      "preconditions": "User has access to Configure Price Quote module; AI features are enabled by default (no opt\u2011in required for 25C).",
+      "test_data": "Customer scenario with product list and quantity; synthetic product catalog.",
+      "steps": [
+        {
+          "action": "Navigate to Configure Price Quote > Commerce and open the AI\u2011Powered Quote Assistance Agent.",
+          "expected_result": "Agent screen loads without errors."
+        },
+        {
+          "action": "Enter product selections and quantities.",
+          "expected_result": "Input fields accept data."
+        },
+        {
+          "action": "Invoke the AI assistance (e.g., click 'Get Recommendation').",
+          "expected_result": "AI returns a suggested quote including price, discounts, and optional accessories."
+        }
+      ],
+      "expected_result": "Quote recommendation is displayed and can be accepted or edited.",
+      "business_rules": "AI assistance must suggest a quote based on current pricing rules and product availability.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Verify AI\u2011Generated Product Recommendations are displayed",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Configuration",
+      "process_name": "Configure Price Quote",
+      "preconditions": "User logged in; AI features enabled (25C).",
+      "test_data": "Customer profile with past purchase history (synthetic).",
+      "steps": [
+        {
+          "action": "Navigate to Configure Price Quote > Configuration and open a new quote.",
+          "expected_result": "Quote creation screen appears."
+        },
+        {
+          "action": "Select a base product.",
+          "expected_result": "Base product is added to the quote."
+        },
+        {
+          "action": "Observe the AI\u2011Generated Product Recommendations pane.",
+          "expected_result": "A list of recommended complementary products is shown."
+        }
+      ],
+      "expected_result": "Recommendations are relevant to the selected base product and respect configuration constraints.",
+      "business_rules": "Recommendations must be derived from AI models trained on historical data and respect product compatibility.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Test BOM Synchronization Options \u2013 Add New Component",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Configuration",
+      "process_name": "Configure Price Quote",
+      "preconditions": "A Bill of Materials (BOM) exists for a configurable product.",
+      "test_data": "BOM with component A, B; new component C to be added.",
+      "steps": [
+        {
+          "action": "Navigate to Configure Price Quote > Configuration and open the BOM Synchronization Options.",
+          "expected_result": "Synchronization options screen loads."
+        },
+        {
+          "action": "Add component C to the BOM and save.",
+          "expected_result": "Component C appears in the BOM list."
+        },
+        {
+          "action": "Refresh the quote view.",
+          "expected_result": "Quote reflects the updated BOM with component C."
+        }
+      ],
+      "expected_result": "BOM updates are persisted and reflected in the quote pricing.",
+      "business_rules": "BOM changes must trigger recalculation of price and availability.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Test and Accept Asset"
+      ]
+    },
+    {
+      "tc_name": "Negative: Attempt to use AI\u2011Powered Quote Assistance Agent when feature is disabled",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Commerce",
+      "process_name": "Configure Price Quote",
+      "preconditions": "Feature is manually disabled via opt\u2011in configuration (simulated for 25D where 10 features require opt\u2011in).",
+      "test_data": "Standard product selection.",
+      "steps": [
+        {
+          "action": "Navigate to Configure Price Quote > Commerce and open the AI\u2011Powered Quote Assistance Agent.",
+          "expected_result": "Agent screen loads."
+        },
+        {
+          "action": "Attempt to invoke AI assistance.",
+          "expected_result": "System displays an error message indicating the feature is not enabled."
+        }
+      ],
+      "expected_result": "User is prevented from using the AI assistance and receives a clear notification.",
+      "business_rules": "Features requiring opt\u2011in must enforce access control.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Boundary: Maximum number of AI\u2011Generated Recommendations",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Configuration",
+      "process_name": "Configure Price Quote",
+      "preconditions": "AI recommendation engine is active.",
+      "test_data": "Base product with known maximum recommendation count (e.g., 20 recommendations).",
+      "steps": [
+        {
+          "action": "Create a new quote and select the base product.",
+          "expected_result": "Base product added."
+        },
+        {
+          "action": "Observe the AI\u2011Generated Product Recommendations list.",
+          "expected_result": "List displays up to the system\u2011defined maximum (e.g., 20 items)."
+        }
+      ],
+      "expected_result": "Recommendations list does not exceed the defined maximum and truncates gracefully if more are available.",
+      "business_rules": "UI must limit the number of displayed recommendations to avoid performance degradation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Integration: Verify Concurrent Synchronization of Fusion and Salesforce Products",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Integration",
+      "process_name": "Configure Price Quote",
+      "preconditions": "Both Fusion and Salesforce product catalogs are configured; synchronization feature enabled (25D).",
+      "test_data": "Product X exists in Fusion only; Product Y exists in Salesforce only.",
+      "steps": [
+        {
+          "action": "Trigger concurrent synchronization from Configure Price Quote > Integration.",
+          "expected_result": "Synchronization process starts."
+        },
+        {
+          "action": "Check logs or status screen for completion.",
+          "expected_result": "Both catalogs are merged without conflict."
+        },
+        {
+          "action": "Create a quote using Product X and Product Y.",
+          "expected_result": "Both products are selectable in the quote."
+        }
+      ],
+      "expected_result": "Products from both sources are available in the same quote and pricing is consistent.",
+      "business_rules": "Synchronization must preserve product attributes and avoid duplicate entries.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Configuration: Validate Support Linked Quantity Attributes affect pricing",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Configuration",
+      "process_name": "Configure Price Quote",
+      "preconditions": "Linked quantity attribute is defined for a product (e.g., quantity of accessory linked to main product).",
+      "test_data": "Main product quantity = 2; linked accessory should auto\u2011populate quantity = 2.",
+      "steps": [
+        {
+          "action": "Create a new quote and add the main product with quantity 2.",
+          "expected_result": "Main product added."
+        },
+        {
+          "action": "Observe linked accessory quantity field.",
+          "expected_result": "Accessory quantity auto\u2011populated to 2."
+        },
+        {
+          "action": "Calculate the quote total.",
+          "expected_result": "Total includes both main product and linked accessory quantities."
+        }
+      ],
+      "expected_result": "Linked quantity attribute correctly propagates and influences pricing.",
+      "business_rules": "Linked attributes must enforce quantity consistency across related items.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Attributes"
+      ]
+    },
+    {
+      "tc_name": "Negative: Attempt to export price model fields without proper access",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Pricing",
+      "process_name": "Configure Price Quote",
+      "preconditions": "User role lacks Granular Access Control for Price Models (25D feature).",
+      "test_data": "Request to export price model fields.",
+      "steps": [
+        {
+          "action": "Navigate to Configure Price Quote > Pricing and select 'Export Only Relevant Fields for a Price Model'.",
+          "expected_result": "Export option is visible."
+        },
+        {
+          "action": "Attempt to perform the export.",
+          "expected_result": "System denies the operation and shows an access\u2011denied message."
+        }
+      ],
+      "expected_result": "Export is blocked and appropriate security message is displayed.",
+      "business_rules": "Granular access control must enforce permissions on price model exports.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Incentive Compensation > Model and Configure Incentive Plans",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
+      ]
+    },
+    {
+      "tc_name": "Boundary: Asset\u2011Based Ordering \u2013 Partial Fulfillment Status handling",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Asset-Based Ordering",
+      "process_name": "Configure Price Quote",
+      "preconditions": "Asset\u2011Based Ordering feature enabled (25D).",
+      "test_data": "Order with 5 assets, 3 fulfilled, 2 pending.",
+      "steps": [
+        {
+          "action": "Create an asset\u2011based order with the specified fulfillment distribution.",
+          "expected_result": "Order created."
+        },
+        {
+          "action": "View order status summary.",
+          "expected_result": "Partial Fulfillment Status shows 60% fulfilled."
+        }
+      ],
+      "expected_result": "System accurately reflects partial fulfillment percentages.",
+      "business_rules": "Partial fulfillment must be calculated as (fulfilled assets / total assets) * 100.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Monitor Fulfillment Status",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
+      ]
+    },
+    {
+      "tc_name": "Integration: Self\u2011Service Cart to CPQ Transaction Synchronization",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Integration",
+      "process_name": "Configure Price Quote",
+      "preconditions": "Self\u2011service cart enabled in Oracle Commerce Cloud; CPQ integration active (25D).",
+      "test_data": "Cart containing product A and product B.",
+      "steps": [
+        {
+          "action": "Add products A and B to the self\u2011service cart and proceed to checkout.",
+          "expected_result": "Cart is created."
+        },
+        {
+          "action": "Trigger synchronization to CPQ transaction.",
+          "expected_result": "CPQ transaction is created with same line items."
+        },
+        {
+          "action": "Verify pricing and discounts match between cart and CPQ view.",
+          "expected_result": "Pricing is consistent."
+        }
+      ],
+      "expected_result": "Cart items are accurately transferred to CPQ with correct pricing.",
+      "business_rules": "Synchronization must preserve line\u2011item details and applied promotions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Positive: Redwood Quote UI Preview Price Waterfall displays charge breakdown",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Commerce",
+      "process_name": "Configure Price Quote",
+      "preconditions": "Redwood UI enabled (25C).",
+      "test_data": "Quote with base product, optional accessories, and service charges.",
+      "steps": [
+        {
+          "action": "Open a quote in Redwood Quote UI.",
+          "expected_result": "UI loads."
+        },
+        {
+          "action": "Select 'Preview Price Waterfall'.",
+          "expected_result": "Waterfall chart appears."
+        },
+        {
+          "action": "Inspect the breakdown of base price, discounts, taxes, and charges.",
+          "expected_result": "All components are displayed correctly."
+        }
+      ],
+      "expected_result": "Price waterfall accurately reflects the composition of the total price.",
+      "business_rules": "Waterfall must show sequential application of pricing rules.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Negative: Attempt to generate CPQ Implementation Report without required setup",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Commerce",
+      "process_name": "Configure Price Quote",
+      "preconditions": "Feature requires opt\u2011in/setup (25C feature list indicates no opt\u2011in, but assume a scenario where setup is missing).",
+      "test_data": "Request to generate report for a recent quote.",
+      "steps": [
+        {
+          "action": "Navigate to Commerce > CPQ Implementation Report.",
+          "expected_result": "Report screen loads."
+        },
+        {
+          "action": "Click 'Generate' without completing prerequisite configuration.",
+          "expected_result": "System returns an error indicating missing setup."
+        }
+      ],
+      "expected_result": "Report generation fails with a clear configuration\u2011missing message.",
+      "business_rules": "Report generation must validate required configuration before execution.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Configuration: Validate Auto\u2011Generation Enhancements create default configurations",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Configuration",
+      "process_name": "Configure Price Quote",
+      "preconditions": "Auto\u2011generation feature enabled (25C).",
+      "test_data": "New configurable product without manual configuration.",
+      "steps": [
+        {
+          "action": "Create a new configurable product record.",
+          "expected_result": "Product record created."
+        },
+        {
+          "action": "Open the product in Configure Price Quote and invoke 'Auto\u2011Generate Configuration'.",
+          "expected_result": "System generates a default configuration set."
+        },
+        {
+          "action": "Save the configuration.",
+          "expected_result": "Configuration is persisted."
+        }
+      ],
+      "expected_result": "A default configuration is automatically generated and saved.",
+      "business_rules": "Auto\u2011generation must produce a valid configuration that complies with product constraints.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Quotes > Create Quote",
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Configuration Controls"
+      ]
+    },
+    {
+      "tc_name": "Integration: Verify ESignature Enhancements work for Commerce Cloud self\u2011service orders",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Integration",
+      "process_name": "Configure Price Quote",
+      "preconditions": "ESignature feature enabled (25C).",
+      "test_data": "Self\u2011service order requiring signature.",
+      "steps": [
+        {
+          "action": "Place an order in Oracle Commerce Cloud that triggers an e\u2011signature request.",
+          "expected_result": "Order is created and signature request is sent."
+        },
+        {
+          "action": "Complete the signature via the provided link.",
+          "expected_result": "Signature is captured."
+        },
+        {
+          "action": "Verify in Configure Price Quote that the order status reflects a signed contract.",
+          "expected_result": "Order shows 'Signed' status."
+        }
+      ],
+      "expected_result": "ESignature is captured and reflected in the CPQ order record.",
+      "business_rules": "Signature capture must be mandatory before order finalization.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
+      ]
+    },
+    {
+      "tc_name": "Positive: Redwood Administration Preview displays configuration changes",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Administration",
+      "process_name": "Configure Price Quote",
+      "preconditions": "Redwood Administration Preview feature enabled (25D).",
+      "test_data": "Change to a lookup value in the administration area.",
+      "steps": [
+        {
+          "action": "Navigate to Administration > Redwood Administration Preview.",
+          "expected_result": "Preview screen loads."
+        },
+        {
+          "action": "Modify a lookup value and save.",
+          "expected_result": "Change is persisted."
+        },
+        {
+          "action": "Observe the preview area for immediate reflection of the change.",
+          "expected_result": "Preview updates to show the new lookup value."
+        }
+      ],
+      "expected_result": "Administration changes are instantly visible in the Redwood preview.",
+      "business_rules": "Preview must reflect real\u2011time configuration updates.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Boundary: Export Only Relevant Fields for Price Model with maximum field count",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Pricing",
+      "process_name": "Configure Price Quote",
+      "preconditions": "Price model contains the maximum allowed number of fields (e.g., 50).",
+      "test_data": "Price model with 50 fields, of which only 10 are relevant for export.",
+      "steps": [
+        {
+          "action": "Navigate to Pricing > Export Only Relevant Fields for a Price Model.",
+          "expected_result": "Export screen loads."
+        },
+        {
+          "action": "Select the price model and initiate export.",
+          "expected_result": "Export file is generated."
+        },
+        {
+          "action": "Open the exported file.",
+          "expected_result": "File contains exactly the 10 relevant fields."
+        }
+      ],
+      "expected_result": "Export includes only the relevant fields regardless of total field count.",
+      "business_rules": "Export functionality must filter out non\u2011relevant fields.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Incentive Compensation > Model and Configure Incentive Plans",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T02:06:16.686272+00:00"
+}

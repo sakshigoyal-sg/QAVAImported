@@ -1,0 +1,619 @@
+{
+  "kb_id": "8b83b467-cde8-407c-b859-20e2a13be18c",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-27T18:11:36.535203+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-25T18:11:36.535208+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Sales and Operations Planning",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Sales and Operations Planning \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "advisor",
+    "agent",
+    "auto",
+    "automatically",
+    "backlog",
+    "chain",
+    "create",
+    "creation",
+    "invalid",
+    "launches",
+    "manage",
+    "management",
+    "measure",
+    "measures",
+    "messages",
+    "module_seed",
+    "notifications",
+    "orchestration",
+    "plan",
+    "plan-to-produce",
+    "planning",
+    "process",
+    "product",
+    "production",
+    "purge",
+    "redwood-style",
+    "sales and operations planning",
+    "scheduling",
+    "supply"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 12,
+    "negative_count": 3,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Sales and Operations Planning \u2014 Coverage Expansion",
+    "module": "Sales and Operations Planning",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "SALE-1",
+        "description": "Create and Manage Measures"
+      },
+      {
+        "fr_id": "SALE-2",
+        "description": "AI Agent Planning Advisor for Notes"
+      },
+      {
+        "fr_id": "SALE-3",
+        "description": "Purge Plan Messages Automatically"
+      },
+      {
+        "fr_id": "SALE-4",
+        "description": "Manage Product Launches"
+      },
+      {
+        "fr_id": "SALE-5",
+        "description": "Redwood-Style FYI Notifications"
+      },
+      {
+        "fr_id": "SALE-6",
+        "description": "Invalid Measure Creation"
+      },
+      {
+        "fr_id": "SALE-7",
+        "description": "Plan-to-Produce Process"
+      },
+      {
+        "fr_id": "SALE-8",
+        "description": "Supply Chain Orchestration"
+      },
+      {
+        "fr_id": "SALE-9",
+        "description": "Backlog Management"
+      },
+      {
+        "fr_id": "SALE-10",
+        "description": "Production Scheduling"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Manage Measures",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Sales and Operations Planning",
+      "process_name": "Sales and Operations Planning",
+      "preconditions": "User has access to Sales and Operations Planning module",
+      "test_data": "Measure name, description",
+      "steps": [
+        {
+          "action": "Navigate to Sales and Operations Planning",
+          "expected_result": "User is able to access the module"
+        },
+        {
+          "action": "Create a new measure",
+          "expected_result": "Measure is created successfully"
+        },
+        {
+          "action": "Manage the created measure",
+          "expected_result": "User is able to manage the measure"
+        }
+      ],
+      "expected_result": "Measure is created and managed successfully",
+      "business_rules": "Measure creation and management",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs",
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
+      ]
+    },
+    {
+      "tc_name": "AI Agent Planning Advisor for Notes",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Sales and Operations Planning",
+      "process_name": "Sales and Operations Planning",
+      "preconditions": "User has access to Sales and Operations Planning module and AI Agent feature",
+      "test_data": "Note text",
+      "steps": [
+        {
+          "action": "Navigate to Sales and Operations Planning",
+          "expected_result": "User is able to access the module"
+        },
+        {
+          "action": "Create a new note",
+          "expected_result": "Note is created successfully"
+        },
+        {
+          "action": "Use AI Agent Planning Advisor for the note",
+          "expected_result": "AI Agent provides planning advice"
+        }
+      ],
+      "expected_result": "AI Agent provides planning advice for the note",
+      "business_rules": "AI Agent planning advice",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Purge Plan Messages Automatically",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Sales and Operations Planning",
+      "process_name": "Sales and Operations Planning",
+      "preconditions": "User has access to Sales and Operations Planning module and purge plan messages feature",
+      "test_data": "Plan message",
+      "steps": [
+        {
+          "action": "Navigate to Sales and Operations Planning",
+          "expected_result": "User is able to access the module"
+        },
+        {
+          "action": "Create a plan message",
+          "expected_result": "Plan message is created successfully"
+        },
+        {
+          "action": "Purge the plan message automatically",
+          "expected_result": "Plan message is purged successfully"
+        }
+      ],
+      "expected_result": "Plan message is purged automatically",
+      "business_rules": "Purge plan messages",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Manage Product Launches",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Sales and Operations Planning",
+      "process_name": "Sales and Operations Planning",
+      "preconditions": "User has access to Sales and Operations Planning module and product launch feature",
+      "test_data": "Product launch details",
+      "steps": [
+        {
+          "action": "Navigate to Sales and Operations Planning",
+          "expected_result": "User is able to access the module"
+        },
+        {
+          "action": "Create a new product launch",
+          "expected_result": "Product launch is created successfully"
+        },
+        {
+          "action": "Manage the product launch",
+          "expected_result": "User is able to manage the product launch"
+        }
+      ],
+      "expected_result": "Product launch is created and managed successfully",
+      "business_rules": "Product launch management",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs",
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
+      ]
+    },
+    {
+      "tc_name": "Redwood-Style FYI Notifications",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Sales and Operations Planning",
+      "process_name": "Sales and Operations Planning",
+      "preconditions": "User has access to Sales and Operations Planning module and Redwood-Style FYI notifications feature",
+      "test_data": "Notification details",
+      "steps": [
+        {
+          "action": "Navigate to Sales and Operations Planning",
+          "expected_result": "User is able to access the module"
+        },
+        {
+          "action": "Create a new notification",
+          "expected_result": "Notification is created successfully"
+        },
+        {
+          "action": "Use Redwood-Style FYI notifications",
+          "expected_result": "Notification is sent successfully"
+        }
+      ],
+      "expected_result": "Redwood-Style FYI notification is sent successfully",
+      "business_rules": "Redwood-Style FYI notifications",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Invalid Measure Creation",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Sales and Operations Planning",
+      "process_name": "Sales and Operations Planning",
+      "preconditions": "User has access to Sales and Operations Planning module",
+      "test_data": "Invalid measure name",
+      "steps": [
+        {
+          "action": "Navigate to Sales and Operations Planning",
+          "expected_result": "User is able to access the module"
+        },
+        {
+          "action": "Create a new measure with invalid name",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Error message is displayed for invalid measure creation",
+      "business_rules": "Measure creation validation",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Plan-to-Produce Process",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Sales and Operations Planning",
+      "process_name": "Sales and Operations Planning",
+      "preconditions": "User has access to Sales and Operations Planning module and plan-to-produce feature",
+      "test_data": "Plan details",
+      "steps": [
+        {
+          "action": "Navigate to Sales and Operations Planning",
+          "expected_result": "User is able to access the module"
+        },
+        {
+          "action": "Create a new plan",
+          "expected_result": "Plan is created successfully"
+        },
+        {
+          "action": "Run the plan-to-produce process",
+          "expected_result": "Plan-to-produce process is executed successfully"
+        }
+      ],
+      "expected_result": "Plan-to-produce process is executed successfully",
+      "business_rules": "Plan-to-produce process",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Supply Chain Orchestration",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Sales and Operations Planning",
+      "process_name": "Sales and Operations Planning",
+      "preconditions": "User has access to Sales and Operations Planning module and supply chain orchestration feature",
+      "test_data": "Supply chain details",
+      "steps": [
+        {
+          "action": "Navigate to Sales and Operations Planning",
+          "expected_result": "User is able to access the module"
+        },
+        {
+          "action": "Create a new supply chain",
+          "expected_result": "Supply chain is created successfully"
+        },
+        {
+          "action": "Orchestrate the supply chain",
+          "expected_result": "Supply chain is orchestrated successfully"
+        }
+      ],
+      "expected_result": "Supply chain is orchestrated successfully",
+      "business_rules": "Supply chain orchestration",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Backlog Management",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Sales and Operations Planning",
+      "process_name": "Sales and Operations Planning",
+      "preconditions": "User has access to Sales and Operations Planning module and backlog management feature",
+      "test_data": "Backlog details",
+      "steps": [
+        {
+          "action": "Navigate to Sales and Operations Planning",
+          "expected_result": "User is able to access the module"
+        },
+        {
+          "action": "Create a new backlog",
+          "expected_result": "Backlog is created successfully"
+        },
+        {
+          "action": "Manage the backlog",
+          "expected_result": "User is able to manage the backlog"
+        }
+      ],
+      "expected_result": "Backlog is created and managed successfully",
+      "business_rules": "Backlog management",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Production Scheduling",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Sales and Operations Planning",
+      "process_name": "Sales and Operations Planning",
+      "preconditions": "User has access to Sales and Operations Planning module and production scheduling feature",
+      "test_data": "Production schedule details",
+      "steps": [
+        {
+          "action": "Navigate to Sales and Operations Planning",
+          "expected_result": "User is able to access the module"
+        },
+        {
+          "action": "Create a new production schedule",
+          "expected_result": "Production schedule is created successfully"
+        },
+        {
+          "action": "Manage the production schedule",
+          "expected_result": "User is able to manage the production schedule"
+        }
+      ],
+      "expected_result": "Production schedule is created and managed successfully",
+      "business_rules": "Production scheduling",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Demand Management",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Sales and Operations Planning",
+      "process_name": "Sales and Operations Planning",
+      "preconditions": "User has access to Sales and Operations Planning module and demand management feature",
+      "test_data": "Demand details",
+      "steps": [
+        {
+          "action": "Navigate to Sales and Operations Planning",
+          "expected_result": "User is able to access the module"
+        },
+        {
+          "action": "Create a new demand",
+          "expected_result": "Demand is created successfully"
+        },
+        {
+          "action": "Manage the demand",
+          "expected_result": "User is able to manage the demand"
+        }
+      ],
+      "expected_result": "Demand is created and managed successfully",
+      "business_rules": "Demand management",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Supply Planning",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Sales and Operations Planning",
+      "process_name": "Sales and Operations Planning",
+      "preconditions": "User has access to Sales and Operations Planning module and supply planning feature",
+      "test_data": "Supply plan details",
+      "steps": [
+        {
+          "action": "Navigate to Sales and Operations Planning",
+          "expected_result": "User is able to access the module"
+        },
+        {
+          "action": "Create a new supply plan",
+          "expected_result": "Supply plan is created successfully"
+        },
+        {
+          "action": "Manage the supply plan",
+          "expected_result": "User is able to manage the supply plan"
+        }
+      ],
+      "expected_result": "Supply plan is created and managed successfully",
+      "business_rules": "Supply planning",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Invalid Supply Plan Creation",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Sales and Operations Planning",
+      "process_name": "Sales and Operations Planning",
+      "preconditions": "User has access to Sales and Operations Planning module",
+      "test_data": "Invalid supply plan details",
+      "steps": [
+        {
+          "action": "Navigate to Sales and Operations Planning",
+          "expected_result": "User is able to access the module"
+        },
+        {
+          "action": "Create a new supply plan with invalid details",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Error message is displayed for invalid supply plan creation",
+      "business_rules": "Supply plan creation validation",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "AI Agent Planning Measure Expression Assistant",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Sales and Operations Planning",
+      "process_name": "Sales and Operations Planning",
+      "preconditions": "User has access to Sales and Operations Planning module and AI Agent feature",
+      "test_data": "Measure expression details",
+      "steps": [
+        {
+          "action": "Navigate to Sales and Operations Planning",
+          "expected_result": "User is able to access the module"
+        },
+        {
+          "action": "Create a new measure expression",
+          "expected_result": "Measure expression is created successfully"
+        },
+        {
+          "action": "Use AI Agent Planning Measure Expression Assistant",
+          "expected_result": "AI Agent provides planning advice"
+        }
+      ],
+      "expected_result": "AI Agent provides planning advice for the measure expression",
+      "business_rules": "AI Agent planning advice",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Plan-to-Produce Process with Invalid Data",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Sales and Operations Planning",
+      "process_name": "Sales and Operations Planning",
+      "preconditions": "User has access to Sales and Operations Planning module and plan-to-produce feature",
+      "test_data": "Invalid plan details",
+      "steps": [
+        {
+          "action": "Navigate to Sales and Operations Planning",
+          "expected_result": "User is able to access the module"
+        },
+        {
+          "action": "Create a new plan with invalid details",
+          "expected_result": "Error message is displayed"
+        },
+        {
+          "action": "Run the plan-to-produce process",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Error message is displayed for plan-to-produce process with invalid data",
+      "business_rules": "Plan-to-produce process validation",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 1,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:37:22.792528+00:00"
+}

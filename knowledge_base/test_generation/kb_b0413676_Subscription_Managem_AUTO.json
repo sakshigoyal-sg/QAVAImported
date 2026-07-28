@@ -1,0 +1,576 @@
+{
+  "kb_id": "b0413676-2b9d-4da6-bad9-375819f274bb",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:12:42.982382+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:12:42.982391+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Subscription Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Subscription Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "activation",
+    "additional",
+    "adjustment",
+    "apply",
+    "asynchronous",
+    "auto",
+    "automatic",
+    "combined",
+    "events",
+    "fail",
+    "fields",
+    "generate",
+    "high",
+    "ingest",
+    "ingestion",
+    "invoice",
+    "large",
+    "module_seed",
+    "option",
+    "reject",
+    "renewal",
+    "required",
+    "sales",
+    "subscription",
+    "subscription management",
+    "together",
+    "usage",
+    "validate",
+    "value",
+    "volume",
+    "when",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 16,
+    "requirements_count": 20,
+    "elapsed_seconds": 0,
+    "positive_count": 5,
+    "negative_count": 6,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Subscription Management \u2014 Coverage Expansion",
+    "module": "Subscription Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "SUBS-1",
+        "description": "Validate activation of a large subscription"
+      },
+      {
+        "fr_id": "SUBS-2",
+        "description": "Reject activation when required fields missing on large subscription"
+      },
+      {
+        "fr_id": "SUBS-3",
+        "description": "Ingest high volume usage events within SLA"
+      },
+      {
+        "fr_id": "SUBS-4",
+        "description": "Fail ingestion of usage events with invalid subscription reference"
+      },
+      {
+        "fr_id": "SUBS-5",
+        "description": "Apply additional adjustment option at service agreement level pricing"
+      },
+      {
+        "fr_id": "SUBS-6",
+        "description": "Reject adjustment when adjustment value exceeds allowed limit"
+      },
+      {
+        "fr_id": "SUBS-7",
+        "description": "Asynchronous renewal of a subscription"
+      },
+      {
+        "fr_id": "SUBS-8",
+        "description": "Automatic renewal of a subscription with opt\u2011in disabled"
+      },
+      {
+        "fr_id": "SUBS-9",
+        "description": "Invoice subscription together with sales order"
+      },
+      {
+        "fr_id": "SUBS-10",
+        "description": "Fail to generate combined invoice when sales order is in 'Cancelled' status"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Validate activation of a large subscription",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Subscription Activation",
+      "process_name": "Subscription Management",
+      "preconditions": "User has Create Subscription permission; subscription record with >10,000 units exists.",
+      "test_data": "Subscription ID: SYN-001, Quantity: 15000, Status: Draft",
+      "steps": [
+        {
+          "action": "Navigate to the subscription record and click 'Validate & Activate'.",
+          "expected_result": "System runs validation logic without performance degradation."
+        },
+        {
+          "action": "Confirm activation.",
+          "expected_result": "Subscription status changes to 'Active' and a confirmation message is displayed."
+        }
+      ],
+      "expected_result": "Large subscription is successfully validated and activated.",
+      "business_rules": "Subscriptions can be activated regardless of size after validation passes.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription",
+        "Lead to Order > Sales > Manage Subscriptions > Create Subscription"
+      ]
+    },
+    {
+      "tc_name": "Reject activation when required fields missing on large subscription",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Subscription Activation",
+      "process_name": "Subscription Management",
+      "preconditions": "User has Create Subscription permission; subscription record with >10,000 units is in Draft status but missing mandatory field 'Start Date'.",
+      "test_data": "Subscription ID: SYN-002, Quantity: 12000, Missing Field: Start Date",
+      "steps": [
+        {
+          "action": "Attempt to validate and activate the subscription.",
+          "expected_result": "System displays error indicating missing mandatory field."
+        }
+      ],
+      "expected_result": "Activation is blocked and appropriate error is shown.",
+      "business_rules": "All mandatory fields must be populated before activation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
+      ]
+    },
+    {
+      "tc_name": "Ingest high volume usage events within SLA",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Usage Event Ingestion",
+      "process_name": "Subscription Management",
+      "preconditions": "Usage Event import batch job is scheduled; system is configured for accelerated ingestion.",
+      "test_data": "10,000 usage event records (CSV) with valid subscription references.",
+      "steps": [
+        {
+          "action": "Upload the usage event file via the 'Import Usage Events' UI.",
+          "expected_result": "File is accepted and processing starts."
+        },
+        {
+          "action": "Monitor batch job completion.",
+          "expected_result": "All 10,000 events are processed within the defined SLA (e.g., 5 minutes)."
+        }
+      ],
+      "expected_result": "All usage events are ingested successfully within performance targets.",
+      "business_rules": "High\u2011volume ingestion must not exceed SLA thresholds.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Subscriptions > Update Subscription Usage",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Fail ingestion of usage events with invalid subscription reference",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Usage Event Ingestion",
+      "process_name": "Subscription Management",
+      "preconditions": "Import job is ready; file contains at least one record with a non\u2011existent subscription ID.",
+      "test_data": "CSV with 5,000 valid events + 1 invalid event (Subscription ID = 'INVALID-001').",
+      "steps": [
+        {
+          "action": "Upload the file.",
+          "expected_result": "System processes valid records and logs error for the invalid record."
+        },
+        {
+          "action": "Review import error log.",
+          "expected_result": "Error entry indicates 'Subscription not found' for the invalid record."
+        }
+      ],
+      "expected_result": "Valid events are ingested; invalid event is rejected with clear error.",
+      "business_rules": "Invalid references must be reported without aborting the entire batch.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity",
+        "Lead to Order > Sales > Manage Subscriptions > Update Subscription Usage"
+      ]
+    },
+    {
+      "tc_name": "Apply additional adjustment option at service agreement level pricing",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Pricing Adjustment",
+      "process_name": "Subscription Management",
+      "preconditions": "Service Agreement with pricing defined; user has pricing adjustment rights.",
+      "test_data": "Service Agreement ID: SA-001, Adjustment Type: 'Discount', Value: 5%",
+      "steps": [
+        {
+          "action": "Open the service agreement and select 'Add Adjustment'.",
+          "expected_result": "Adjustment screen appears."
+        },
+        {
+          "action": "Enter adjustment details and save.",
+          "expected_result": "Adjustment is applied and reflected in the agreement's price summary."
+        }
+      ],
+      "expected_result": "Pricing reflects the additional adjustment correctly.",
+      "business_rules": "Adjustments at service agreement level modify all linked subscriptions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      ]
+    },
+    {
+      "tc_name": "Reject adjustment when adjustment value exceeds allowed limit",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Pricing Adjustment",
+      "process_name": "Subscription Management",
+      "preconditions": "Service Agreement with max discount limit of 20% configured.",
+      "test_data": "Adjustment Value: 25%",
+      "steps": [
+        {
+          "action": "Attempt to save the adjustment.",
+          "expected_result": "System displays validation error: 'Adjustment exceeds maximum allowed percentage.'"
+        }
+      ],
+      "expected_result": "Adjustment is not saved; error message is shown.",
+      "business_rules": "Adjustment values must respect configured limits.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
+      ]
+    },
+    {
+      "tc_name": "Automatic renewal of a subscription with opt\u2011in disabled",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Subscription Renewal",
+      "process_name": "Subscription Management",
+      "preconditions": "Automatic renewal feature requires opt\u2011in; opt\u2011in has not been performed.",
+      "test_data": "Subscription ID: SYN-004, Auto\u2011Renew Flag: Enabled",
+      "steps": [
+        {
+          "action": "Attempt to process renewal on scheduled date.",
+          "expected_result": "System logs warning and does not perform renewal."
+        },
+        {
+          "action": "Check audit log.",
+          "expected_result": "Entry indicates 'Automatic renewal not enabled for tenant'."
+        }
+      ],
+      "expected_result": "Renewal is skipped and appropriate warning is recorded.",
+      "business_rules": "Automatic renewal only works after tenant opt\u2011in.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Fail to generate combined invoice when sales order is in 'Cancelled' status",
+      "test_type": "Exception",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Invoicing",
+      "process_name": "Subscription Management",
+      "preconditions": "Feature enabled; sales order linked to subscription is cancelled.",
+      "test_data": "Subscription ID: SYN-006, Sales Order ID: SO-2002 (Cancelled)",
+      "steps": [
+        {
+          "action": "Attempt to generate combined invoice.",
+          "expected_result": "System prevents invoice generation and displays error 'Linked sales order is not billable'."
+        }
+      ],
+      "expected_result": "Invoice is not created; error is shown.",
+      "business_rules": "Only billable sales orders can be combined with subscription invoicing.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Analyze Sales > Generate Sales Intelligence",
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Subscription Advisor AI Agent provides recommendation",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "AI Advisor",
+      "process_name": "Subscription Management",
+      "preconditions": "AI Advisor feature is opted\u2011in and active; subscription record is open.",
+      "test_data": "Subscription ID: SYN-007, Customer Profile: Enterprise",
+      "steps": [
+        {
+          "action": "Open the subscription and click 'Get Advisor Recommendation'.",
+          "expected_result": "AI Agent returns a recommendation (e.g., suggest upsell to higher tier)."
+        },
+        {
+          "action": "Review recommendation details.",
+          "expected_result": "Recommendation includes rationale and suggested actions."
+        }
+      ],
+      "expected_result": "AI Agent provides a relevant recommendation.",
+      "business_rules": "AI Advisor must only suggest actions based on available product catalog and usage patterns.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Subscriptions > Create Subscription",
+        "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription"
+      ]
+    },
+    {
+      "tc_name": "AI Advisor returns no recommendation when insufficient data",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "AI Advisor",
+      "process_name": "Subscription Management",
+      "preconditions": "Feature enabled; subscription has no usage history.",
+      "test_data": "Subscription ID: SYN-008, Usage Events: None",
+      "steps": [
+        {
+          "action": "Request recommendation from AI Advisor.",
+          "expected_result": "System displays message 'Insufficient data to generate recommendation'."
+        }
+      ],
+      "expected_result": "No recommendation is produced; user is informed of data gap.",
+      "business_rules": "AI requires minimum data to generate suggestions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
+      ]
+    },
+    {
+      "tc_name": "Track allowances for prorated events",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Allowance Tracking",
+      "process_name": "Subscription Management",
+      "preconditions": "Subscription with allowance defined; prorated usage event to be recorded.",
+      "test_data": "Subscription ID: SYN-009, Allowance: 1000 units/month, Prorated Event: 200 units for 15 days",
+      "steps": [
+        {
+          "action": "Enter prorated usage event.",
+          "expected_result": "System calculates proportional allowance consumption and updates remaining allowance."
+        },
+        {
+          "action": "View allowance balance.",
+          "expected_result": "Remaining allowance reflects 800 units (adjusted for prorated consumption)."
+        }
+      ],
+      "expected_result": "Allowance is correctly reduced based on prorated usage.",
+      "business_rules": "Prorated events consume allowance proportionally to time used.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Track Shipments and Manage Events > Manage Tracking and Events",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
+      ]
+    },
+    {
+      "tc_name": "Billing coverage on ATO model fails when coverage type unsupported",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Billing Coverage",
+      "process_name": "Subscription Management",
+      "preconditions": "Billing on ATO (Assemble\u2011to\u2011Order) model enabled; coverage type 'Custom' is not supported for ATO.",
+      "test_data": "Coverage Type: Custom",
+      "steps": [
+        {
+          "action": "Attempt to bill coverage for the subscription.",
+          "expected_result": "System returns error 'Coverage type not supported for ATO model'."
+        }
+      ],
+      "expected_result": "Billing is prevented with clear error message.",
+      "business_rules": "Only allowed coverage types can be billed on ATO model.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Analyze Workforce Deployment > Model Workforce Changes",
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Benefits Billing"
+      ]
+    },
+    {
+      "tc_name": "Amend subscription using REST API with invalid payload",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Integration \u2013 REST",
+      "process_name": "Subscription Management",
+      "preconditions": "REST endpoint for amendment is enabled; authentication token available.",
+      "test_data": "POST /subscriptions/SYN-010/amend with JSON missing required field 'effectiveDate'.",
+      "steps": [
+        {
+          "action": "Send the REST request.",
+          "expected_result": "API returns HTTP 400 with error message 'effectiveDate is required'."
+        }
+      ],
+      "expected_result": "Amendment is rejected with proper error response.",
+      "business_rules": "REST amendment payload must include all mandatory fields.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Lead to Order > Sales > Manage Subscriptions > Amend Subscription"
+      ]
+    },
+    {
+      "tc_name": "Automated batch processing of usage events processes all pending records",
+      "test_type": "Reconciliation",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Batch Processing",
+      "process_name": "Subscription Management",
+      "preconditions": "Batch job scheduled nightly; 5,000 pending usage events exist.",
+      "test_data": "Pending usage event count: 5,000",
+      "steps": [
+        {
+          "action": "Run the automated batch job.",
+          "expected_result": "Job completes with status 'Success' and processes 5,000 records."
+        },
+        {
+          "action": "Query the usage event table for unprocessed records.",
+          "expected_result": "Zero pending records remain."
+        }
+      ],
+      "expected_result": "All usage events are processed and no residual pending records exist.",
+      "business_rules": "Batch job must achieve full reconciliation of pending usage events.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Processing Life Events",
+        "Lead to Order > Sales > Manage Subscriptions > Update Subscription Usage"
+      ]
+    },
+    {
+      "tc_name": "Enable opt\u2011in for 'Invoice Subscription and Sales Order Together' feature",
+      "test_type": "Configuration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Feature Opt\u2011In",
+      "process_name": "Subscription Management",
+      "preconditions": "Tenant admin access; feature currently disabled.",
+      "test_data": "Feature Flag: INVOICE_SUB_SALES_ORDER = false \u2192 true",
+      "steps": [
+        {
+          "action": "Navigate to Setup > Feature Management and locate the feature.",
+          "expected_result": "Feature appears with toggle control."
+        },
+        {
+          "action": "Switch toggle to 'Enabled' and save.",
+          "expected_result": "System confirms feature is now active."
+        },
+        {
+          "action": "Verify by creating a subscription linked to a sales order and generating an invoice.",
+          "expected_result": "Combined invoice is generated, confirming the opt\u2011in succeeded."
+        }
+      ],
+      "expected_result": "Feature is successfully enabled and functional.",
+      "business_rules": "Features requiring opt\u2011in must be explicitly enabled before use.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Lead to Order > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan"
+      ]
+    },
+    {
+      "tc_name": "Attempt to use 'Track Allowances for Prerated Events' without opt\u2011in",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Feature Opt\u2011In",
+      "process_name": "Subscription Management",
+      "preconditions": "Feature requires opt\u2011in; tenant has not enabled it.",
+      "test_data": "Attempted action: Record prorated usage event with allowance tracking.",
+      "steps": [
+        {
+          "action": "Record a prorated usage event on a subscription.",
+          "expected_result": "System displays warning 'Allowance tracking for prorated events is not enabled for this tenant'."
+        }
+      ],
+      "expected_result": "Operation is blocked until feature is opted\u2011in.",
+      "business_rules": "Opt\u2011in features are unavailable until explicitly enabled.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Subscriptions > Create Subscription",
+        "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 4,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T02:33:46.185549+00:00"
+}

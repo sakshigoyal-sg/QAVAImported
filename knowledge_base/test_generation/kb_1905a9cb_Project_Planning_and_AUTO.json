@@ -1,0 +1,655 @@
+{
+  "kb_id": "1905a9cb-f85b-4147-a066-0abf06d325ce",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:23:09.098481+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:23:09.098489+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Planning and Scheduling",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Project Planning and Scheduling \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "approve",
+    "assign",
+    "auto",
+    "based",
+    "budget",
+    "calendar",
+    "card",
+    "cost",
+    "create",
+    "custom",
+    "default",
+    "enable",
+    "enabling",
+    "existing",
+    "financial",
+    "import",
+    "labor",
+    "management",
+    "missing",
+    "module_seed",
+    "override",
+    "plan",
+    "project",
+    "project planning and scheduling",
+    "rate",
+    "restriction",
+    "role",
+    "template",
+    "time",
+    "visibility",
+    "with",
+    "without",
+    "work"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 17,
+    "requirements_count": 17,
+    "elapsed_seconds": 0,
+    "positive_count": 11,
+    "negative_count": 3,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Project Planning and Scheduling \u2014 Coverage Expansion",
+    "module": "Project Planning and Scheduling",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "PROJ-1",
+        "description": "Assign Default Project Calendar on Creation"
+      },
+      {
+        "fr_id": "PROJ-2",
+        "description": "Override Project Calendar with Custom Calendar"
+      },
+      {
+        "fr_id": "PROJ-3",
+        "description": "Create Project without Enabling Financial Management"
+      },
+      {
+        "fr_id": "PROJ-4",
+        "description": "Enable Financial Management on Existing Planning\u2011Only Project"
+      },
+      {
+        "fr_id": "PROJ-5",
+        "description": "Assign Project Role Cost Rate Schedule to Labor Transaction"
+      },
+      {
+        "fr_id": "PROJ-6",
+        "description": "Labor Cost Override with Project Role Determinant"
+      },
+      {
+        "fr_id": "PROJ-7",
+        "description": "Time Card Visibility Restriction Based on Team Membership"
+      },
+      {
+        "fr_id": "PROJ-8",
+        "description": "Approve Time Card and Import into Project Costing"
+      },
+      {
+        "fr_id": "PROJ-9",
+        "description": "Import Project Budget with Missing Cost Organization"
+      },
+      {
+        "fr_id": "PROJ-10",
+        "description": "Create Work Plan Template and Apply to New Project"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Assign Default Project Calendar on Creation",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Project Calendar",
+      "process_name": "Project Planning and Scheduling",
+      "preconditions": "Project Management implementation options have a default calendar defined; user has Project Manager role.",
+      "test_data": "Project Name: \"Alpha Build\"; Calendar: \"Standard 5\u2011Day\"",
+      "steps": [
+        {
+          "action": "Navigate to Manage Project Plan \u2192 Create Project and enter required project details.",
+          "expected_result": "Project creation screen appears with Calendar field pre\u2011populated with the default calendar."
+        },
+        {
+          "action": "Save the project.",
+          "expected_result": "Project is created and the assigned calendar is \"Standard 5\u2011Day\"."
+        },
+        {
+          "action": "Open the project and click Manage Project Calendar.",
+          "expected_result": "The calendar view shows the working days and hours as defined in \"Standard 5\u2011Day\"."
+        }
+      ],
+      "expected_result": "Project is created with the default calendar correctly attached and visible in the calendar view.",
+      "business_rules": "If a default project calendar is defined, new projects inherit that calendar automatically.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Innovation Project"
+      ]
+    },
+    {
+      "tc_name": "Override Project Calendar with Custom Calendar",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Project Calendar",
+      "process_name": "Project Planning and Scheduling",
+      "preconditions": "A custom calendar \"Shift A\" exists; user has Project Manager role.",
+      "test_data": "Project: \"Beta Upgrade\"; Selected Calendar: \"Shift A\"",
+      "steps": [
+        {
+          "action": "Create a new project and on the Calendar selection dropdown choose \"Shift A\".",
+          "expected_result": "The selected calendar is displayed in the Calendar field."
+        },
+        {
+          "action": "Save the project.",
+          "expected_result": "Project is persisted with \"Shift A\" as its calendar."
+        },
+        {
+          "action": "View the project schedule.",
+          "expected_result": "Scheduling respects the working days/hours defined in \"Shift A\"."
+        }
+      ],
+      "expected_result": "Project uses the custom calendar for all scheduling calculations.",
+      "business_rules": "Project managers may override the default calendar by selecting an alternative calendar during project creation.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Innovation Project",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Create Project without Enabling Financial Management",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Project Lifecycle",
+      "process_name": "Project Planning and Scheduling",
+      "preconditions": "User has Project Manager role; financial management is not required for the test scenario.",
+      "test_data": "Project Name: \"Concept Study\"; Financial Management: Disabled",
+      "steps": [
+        {
+          "action": "From Manage Project Plan, click Create Project and fill required fields, leaving the financial management option unchecked.",
+          "expected_result": "Project creation screen accepts the input without prompting for financial setup."
+        },
+        {
+          "action": "Save the project.",
+          "expected_result": "Project is created and appears in the My Projects list with a status indicating financial management is not enabled."
+        },
+        {
+          "action": "Attempt to assign a budget.",
+          "expected_result": "System prevents budget assignment and shows a message that financial management is disabled."
+        }
+      ],
+      "expected_result": "Project is successfully created for planning/scheduling only, and financial functions are inaccessible.",
+      "business_rules": "Projects can be created for planning purposes without financial management; budgeting actions are blocked until financial management is enabled.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Project Portfolio Plans",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Financial Plans"
+      ]
+    },
+    {
+      "tc_name": "Enable Financial Management on Existing Planning\u2011Only Project",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Project Lifecycle",
+      "process_name": "Project Planning and Scheduling",
+      "preconditions": "A project exists with financial management disabled; user has Project Administrator role.",
+      "test_data": "Project: \"Concept Study\"; Enable Financial Management: Yes",
+      "steps": [
+        {
+          "action": "Open the project and select the option to Enable Financial Management.",
+          "expected_result": "System displays a confirmation dialog and prompts for required financial attributes (e.g., cost organization)."
+        },
+        {
+          "action": "Provide required financial attributes and confirm.",
+          "expected_result": "Financial management is enabled and the project status updates accordingly."
+        },
+        {
+          "action": "Navigate to Budget Management.",
+          "expected_result": "Budget creation functionality is now available."
+        }
+      ],
+      "expected_result": "Project transitions from planning\u2011only to a financially enabled project, allowing budgeting and cost tracking.",
+      "business_rules": "A project may be switched to financial management after creation, requiring appropriate financial attributes.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Assign Project Role Cost Rate Schedule to Labor Transaction",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Labor Costing by Project Role",
+      "process_name": "Project Planning and Scheduling",
+      "preconditions": "Project Role \"Consultant\" has a cost rate schedule defined; a labor transaction is being entered for that role.",
+      "test_data": "Project Role: Consultant; Rate: $150/hr; Labor Hours: 8",
+      "steps": [
+        {
+          "action": "Enter a labor transaction on a time card selecting the project and role \"Consultant\".",
+          "expected_result": "The rate field defaults to $150/hr based on the role's cost rate schedule."
+        },
+        {
+          "action": "Submit the time card for approval.",
+          "expected_result": "Transaction is recorded with a total cost of $1,200."
+        },
+        {
+          "action": "Run Transaction Analysis for Project Costs report.",
+          "expected_result": "Report shows the labor cost derived from the project role rate schedule."
+        }
+      ],
+      "expected_result": "Labor cost is calculated using the project role cost rate schedule without manual overrides.",
+      "business_rules": "When a project role has an associated cost rate schedule, labor transactions for that role use the schedule rate.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Initiate Project > Manage Project Rate Schedule",
+        "Project to Result > Project Management > Manage Project Portfolio > Estimate Project Cost and Timeline"
+      ]
+    },
+    {
+      "tc_name": "Labor Cost Override with Project Role Determinant",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Labor Costing by Project Role",
+      "process_name": "Project Planning and Scheduling",
+      "preconditions": "A cost rate override exists for the same project role but with a conflicting rate; override is higher priority than the schedule.",
+      "test_data": "Project Role: Analyst; Schedule Rate: $120/hr; Override Rate: $130/hr",
+      "steps": [
+        {
+          "action": "Enter a labor transaction for role \"Analyst\" on a time card.",
+          "expected_result": "System applies the override rate of $130/hr instead of the schedule rate."
+        },
+        {
+          "action": "Submit the transaction and run the Transaction Analysis report.",
+          "expected_result": "Report shows the cost derived from the override, not the schedule."
+        }
+      ],
+      "expected_result": "Override rate supersedes the role schedule rate, demonstrating correct precedence handling.",
+      "business_rules": "Cost rate overrides take precedence over project role cost rate schedules when both are defined.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Portfolio > Estimate Project Cost and Timeline",
+        "Project to Result > Project Management > Manage Project Costs > Process Project Cost Transactions"
+      ]
+    },
+    {
+      "tc_name": "Time Card Visibility Restriction Based on Team Membership",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Time and Labor Integration",
+      "process_name": "Project Planning and Scheduling",
+      "preconditions": "Employee \"John Doe\" is a team member on Project X; Employee \"Jane Smith\" is not a team member on Project Y; Time Reporter role assigned.",
+      "test_data": "User: John Doe; Projects Visible: X; User: Jane Smith; Projects Visible: Y",
+      "steps": [
+        {
+          "action": "Log in as John Doe and open the Time and Labor entry screen.",
+          "expected_result": "Project dropdown lists Project X and any other projects where John is a team member."
+        },
+        {
+          "action": "Log in as Jane Smith and open the same screen.",
+          "expected_result": "Project dropdown lists only Project Y (if she is a team member) or excludes Project X."
+        }
+      ],
+      "expected_result": "Each employee sees only the projects for which they are a team member, respecting the visibility rule.",
+      "business_rules": "Time card project list is filtered to projects where the reporter is a team member, unless configured to show all projects in the business unit.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Condition Based Maintenance Requirements"
+      ]
+    },
+    {
+      "tc_name": "Approve Time Card and Import into Project Costing",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Time and Labor Integration",
+      "process_name": "Project Planning and Scheduling",
+      "preconditions": "A time card with approved status exists for Project Z; Project accountant role assigned.",
+      "test_data": "Time Card ID: 12345; Project: Z; Hours: 10",
+      "steps": [
+        {
+          "action": "Project manager reviews and approves the time card.",
+          "expected_result": "Time card status changes to Approved."
+        },
+        {
+          "action": "Project accountant runs the Import Time Cards process.",
+          "expected_result": "Time card is imported into Project Costing and appears in the actual effort against planned effort."
+        },
+        {
+          "action": "Run Transaction Analysis for Project Planning Resource Assignments report.",
+          "expected_result": "Report reflects the imported labor hours and associated cost."
+        }
+      ],
+      "expected_result": "Approved time cards are successfully imported and reflected in project costing and analysis.",
+      "business_rules": "Only approved time cards are eligible for import into Project Costing.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules",
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Approve Time"
+      ]
+    },
+    {
+      "tc_name": "Import Project Budget with Missing Cost Organization",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Scheduled Processes \u2013 Import",
+      "process_name": "Project Planning and Scheduling",
+      "preconditions": "Scheduled process Import Project Budgets is configured; input file lacks Cost Organization column.",
+      "test_data": "Import File: Budget_2024.csv (missing Cost Organization)",
+      "steps": [
+        {
+          "action": "Execute the Import Project Budgets scheduled process with the provided file.",
+          "expected_result": "Process fails and logs an error indicating the missing Cost Organization field."
+        },
+        {
+          "action": "Review the process log.",
+          "expected_result": "Error message: \"Cost Organization is required for budget import.\""
+        }
+      ],
+      "expected_result": "Import process aborts with a clear validation error about the missing mandatory field.",
+      "business_rules": "Project budget import requires a valid Cost Organization for each budget line.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Portfolio > Estimate Project Cost and Timeline",
+        "Project to Result > Project Management > Initiate Project > Define Project Budget"
+      ]
+    },
+    {
+      "tc_name": "Create Work Plan Template and Apply to New Project",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Work Planning",
+      "process_name": "Project Planning and Scheduling",
+      "preconditions": "A work plan template \"Standard Build\" with predefined tasks, milestones, and resources exists.",
+      "test_data": "Template: Standard Build; New Project: \"Gamma Construction\"",
+      "steps": [
+        {
+          "action": "Create a new project and select \"Standard Build\" as the work plan template.",
+          "expected_result": "Project is populated with the template's tasks, milestones, and resource assignments."
+        },
+        {
+          "action": "Save the project.",
+          "expected_result": "Project plan shows all template elements ready for scheduling."
+        }
+      ],
+      "expected_result": "Project inherits the full set of financial and non\u2011financial tasks from the selected template.",
+      "business_rules": "Selecting a work plan template during project creation copies its defined tasks, milestones, and resources into the new project.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Project Portfolio Plans"
+      ]
+    },
+    {
+      "tc_name": "Add Additional Task to Project After Initial Template Load",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Work Planning",
+      "process_name": "Project Planning and Scheduling",
+      "preconditions": "Project \"Delta Upgrade\" created from a template; user has Project Manager role.",
+      "test_data": "New Task: \"Database Migration\"; Duration: 5 days",
+      "steps": [
+        {
+          "action": "Open the project plan and click Add Task.",
+          "expected_result": "Task entry form appears."
+        },
+        {
+          "action": "Enter task details and save.",
+          "expected_result": "Task \"Database Migration\" appears in the project task list."
+        }
+      ],
+      "expected_result": "Project plan successfully includes the newly added task alongside template\u2011derived tasks.",
+      "business_rules": "Projects can be extended with additional tasks after initial creation.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Innovation Project"
+      ]
+    },
+    {
+      "tc_name": "Create Full\u2011Day Calendar Exception (PTO) and Verify Schedule Recalculation",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Project Calendar",
+      "process_name": "Project Planning and Scheduling",
+      "preconditions": "Project \"Epsilon Deployment\" has a calendar with standard working days; resource assigned to the project.",
+      "test_data": "Exception: PTO on 2024\u201109\u201115 (full day)",
+      "steps": [
+        {
+          "action": "Navigate to Manage Project Calendar and create a new event of type PTO on 2024\u201109\u201115.",
+          "expected_result": "Event is saved as a full\u2011day exception."
+        },
+        {
+          "action": "Run the project schedule calculation.",
+          "expected_result": "All tasks scheduled after 2024\u201109\u201115 are shifted according to the non\u2011working day."
+        }
+      ],
+      "expected_result": "Project schedule reflects the full\u2011day exception, moving downstream task dates as needed.",
+      "business_rules": "Only full\u2011day calendar exceptions are supported; they convert working hours to non\u2011working hours and trigger schedule recalculation.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Project Portfolio Plans"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Create Half\u2011Day Calendar Exception (Unsupported)",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Project Calendar",
+      "process_name": "Project Planning and Scheduling",
+      "preconditions": "Project calendar configuration is active.",
+      "test_data": "Exception: Training on 2024\u201110\u201101 (half day)",
+      "steps": [
+        {
+          "action": "Try to create a half\u2011day event on the project calendar.",
+          "expected_result": "System displays an error message stating that only full\u2011day exceptions are supported."
+        }
+      ],
+      "expected_result": "Creation of half\u2011day exception is prevented with a clear validation message.",
+      "business_rules": "Project calendars accept only full\u2011day exceptions; half\u2011day entries are invalid.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Project Portfolio Plans",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Project Portfolio Forecasts"
+      ]
+    },
+    {
+      "tc_name": "Resource Utilization Calculation After Calendar Assignment",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Resource Management",
+      "process_name": "Project Planning and Scheduling",
+      "preconditions": "Resource \"Mike Lee\" has a resource calendar with 40 working hours/week; assigned to Project \"Zeta Launch\".",
+      "test_data": "Resource Calendar: 40 hrs/week; Assigned Hours: 30 hrs/week",
+      "steps": [
+        {
+          "action": "Assign Mike Lee to the project and specify 30 hrs/week allocation.",
+          "expected_result": "Allocation is saved."
+        },
+        {
+          "action": "Run Update Resource Utilization Data process.",
+          "expected_result": "Utilization is calculated as 75% (30/40)."
+        },
+        {
+          "action": "View resource utilization report.",
+          "expected_result": "Report shows 75% utilization for the selected period."
+        }
+      ],
+      "expected_result": "Resource utilization reflects the proportion of assigned hours to available calendar hours.",
+      "business_rules": "Utilization = Assigned Hours \u00f7 Calendar Working Hours; updated by the scheduled process.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Resources > Manage Resource Utilization and Analytics",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
+      ]
+    },
+    {
+      "tc_name": "Project Role Rate Schedule Applied to Contract Bill Plan",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "Billing Integration",
+      "process_name": "Project Planning and Scheduling",
+      "preconditions": "Project role \"Designer\" has a rate schedule linked to a contract bill plan; contract exists.",
+      "test_data": "Role: Designer; Rate: $200/hr; Contract Bill Plan: CP-2024",
+      "steps": [
+        {
+          "action": "Generate a bill from the contract bill plan for hours logged under role \"Designer\".",
+          "expected_result": "Bill line uses $200/hr rate from the project role rate schedule."
+        },
+        {
+          "action": "Review the generated invoice.",
+          "expected_result": "Invoice amount matches the calculated rate times logged hours."
+        }
+      ],
+      "expected_result": "Billing uses the project role rate schedule, ensuring consistency between planning and invoicing.",
+      "business_rules": "Project role rate schedules can be referenced in contract bill plans for accurate billing.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Initiate Project > Manage Project Rate Schedule",
+        "Project to Result > Project Management > Plan Project > Define Project Plan Tasks and Schedule"
+      ]
+    },
+    {
+      "tc_name": "Boundary Test: Maximum Number of Tasks in a Single Project",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Work Planning",
+      "process_name": "Project Planning and Scheduling",
+      "preconditions": "System limit for tasks per project is documented as 10,000.",
+      "test_data": "Project: \"Mega Project\"; Tasks to create: 10,000",
+      "steps": [
+        {
+          "action": "Bulk load 10,000 tasks into the project using the Import Project Plan process.",
+          "expected_result": "All tasks are imported without error."
+        },
+        {
+          "action": "Attempt to add one additional task manually.",
+          "expected_result": "System displays an error indicating the task limit has been reached."
+        }
+      ],
+      "expected_result": "System accepts up to the documented limit and prevents exceeding it.",
+      "business_rules": "A project cannot contain more tasks than the system\u2011defined maximum.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Plan Project > Define Project Plan Tasks and Schedule",
+        "Project to Result > Project Management > Execute Project > Execute Project Tasks and Deliverables"
+      ]
+    },
+    {
+      "tc_name": "Integration Test: Rest Service Transfer of Project Cost to New Role",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Labor Costing Integration",
+      "process_name": "Project Planning and Scheduling",
+      "preconditions": "Source project role \"Consultant\" has accumulated costs; target role \"Senior Consultant\" exists; REST service endpoint is configured.",
+      "test_data": "Source Role: Consultant; Target Role: Senior Consultant; Transfer Amount: $5,000",
+      "steps": [
+        {
+          "action": "Invoke the REST service to transfer $5,000 of project cost from role \"Consultant\" to \"Senior Consultant\".",
+          "expected_result": "Service returns success status."
+        },
+        {
+          "action": "Run Transaction Analysis for Project Costs report.",
+          "expected_result": "Cost for \"Consultant\" decreases by $5,000 and cost for \"Senior Consultant\" increases by $5,000."
+        }
+      ],
+      "expected_result": "Project cost is correctly reallocated between roles via the REST service.",
+      "business_rules": "Project Cost Transfer to New Project Role using a REST service must update cost balances for both source and target roles.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Portfolio > Estimate Project Cost and Timeline",
+        "Project to Result > Project Management > Manage Project Costs > Process Project Cost Transactions"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T02:33:41.879215+00:00"
+}

@@ -54,10 +54,11 @@
         "Manufacturing",
         "Product Management",
         "Logistics",
+        "Transportation Management (OTM)",
         "Maintenance"
       ],
       "status": "approved",
-      "note": "Already the deepest-integrated pillar in this platform \u2014 release_ingester.py's _RELEASE_SOURCES for 26B/26C were live-verified this session against readiness/scm/ sub-paths.",
+      "note": "Already the deepest-integrated pillar in this platform \u2014 release_ingester.py's _RELEASE_SOURCES for 26B/26C were live-verified this session against readiness/scm/ sub-paths. Transportation Management (OTM) knowledge base built 2026-07-27 \u2014 see data/otm_capability_map.json for the grounded capability model (anchored to oracle_taxonomy.json's Transportation Management L1) and data/integration_catalog.json for OTM integration touchpoints. OTM doc root: https://docs.oracle.com/en/cloud/saas/transportation-management/",
       "doc_roots": [
         "https://docs.oracle.com/en/cloud/saas/supply-chain-management/"
       ]

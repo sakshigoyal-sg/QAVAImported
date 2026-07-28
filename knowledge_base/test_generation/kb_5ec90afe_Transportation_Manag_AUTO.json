@@ -1,0 +1,649 @@
+{
+  "kb_id": "5ec90afe-7d83-472d-bba4-f2e5f59a239a",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-27T15:10:56.673806+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-25T15:10:56.673814+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Transportation Management",
+    "oracle_release": "AUTO",
+    "doc_type": "integration_variation_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Transportation Management \u2014 Integration Variations",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "(204/990/214)",
+    "(edi",
+    "accrual",
+    "appointment",
+    "auto",
+    "carrier",
+    "confirmation",
+    "creation",
+    "dock",
+    "execution",
+    "freight",
+    "from",
+    "handoff",
+    "inbound",
+    "integration_variation_seed",
+    "inventory",
+    "invoice",
+    "management",
+    "order",
+    "payables/gl",
+    "receipt",
+    "shipment",
+    "sync",
+    "tender/response/status",
+    "transportation",
+    "transportation management",
+    "warehouse"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 8,
+    "requirements_count": 8,
+    "elapsed_seconds": 0,
+    "positive_count": 0,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Transportation Management \u2014 Integration Variations",
+    "module": "Transportation Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "INTVAR-1",
+        "description": "Transportation Order Creation from Order Management"
+      },
+      {
+        "fr_id": "INTVAR-2",
+        "description": "Shipment Confirmation to Inventory Management"
+      },
+      {
+        "fr_id": "INTVAR-3",
+        "description": "Inbound PO Transportation Order Creation"
+      },
+      {
+        "fr_id": "INTVAR-4",
+        "description": "Warehouse Dock Appointment Sync"
+      },
+      {
+        "fr_id": "INTVAR-5",
+        "description": "Freight Accrual to Payables/GL"
+      },
+      {
+        "fr_id": "INTVAR-6",
+        "description": "Carrier EDI Tender/Response/Status (204/990/214)"
+      },
+      {
+        "fr_id": "INTVAR-7",
+        "description": "3PL Execution Handoff"
+      },
+      {
+        "fr_id": "INTVAR-8",
+        "description": "Freight Invoice Receipt (EDI 210 / Carrier Portal)"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Verify Transportation Order Creation from Order Management Sales Order Release",
+      "preconditions": "1. Oracle Fusion Cloud instance is up and running.\n2. User has 'Order Manager' and 'Transportation Planner' roles.\n3. Integration between Order Management and Transportation Management is configured and active (e.g., OIC integration for 'Sales Order Fulfillment to Transportation Order' is deployed and enabled).\n4. Necessary master data (items, customers, carriers, locations) exists in both OM and OTM.\n5. An item is set up in Product Information Management with shipping attributes relevant for OTM (e.g., weight, dimensions).",
+      "steps": [
+        {
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "action": "Navigate to Order Management and create a new Sales Order",
+          "navigation_path": "Navigator > Order Management > Order Management",
+          "ui_element": "Create Order button",
+          "test_data": "Customer: 'Vision Operations', Item: 'AS54888' (with shipping attributes), Quantity: 10, Requested Delivery Date: [Future Date]",
+          "expected_result": "Sales Order is created in 'Draft' status."
+        },
+        {
+          "action": "Submit the Sales Order",
+          "navigation_path": "Order Management > Sales Order details page",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Sales Order status changes to 'Processing' or 'Awaiting Fulfillment'."
+        },
+        {
+          "action": "Verify the fulfillment line is released for shipment",
+          "navigation_path": "Order Management > Sales Order details page > Fulfillment Lines tab",
+          "ui_element": "Fulfillment Line Status",
+          "test_data": "",
+          "expected_result": "Fulfillment line status changes to 'Released' or 'Awaiting Shipping'."
+        },
+        {
+          "action": "Navigate to Transportation Management and search for the created Transportation Order/Order Release",
+          "navigation_path": "Navigator > Supply Chain Management > Transportation Management > Order Management > Order Releases",
+          "ui_element": "Search fields (e.g., Order Release ID, Source System Order ID, Ship-To Location)",
+          "test_data": "Search by Source System Order ID (Sales Order Number) or Ship-To Location from the Sales Order",
+          "expected_result": "A new Transportation Order Release is found, linked to the Sales Order, with details (e.g., Ship-To, Requested Delivery Date, Item, Quantity) populated from the Sales Order."
+        },
+        {
+          "action": "Review the details of the created Transportation Order Release",
+          "navigation_path": "Transportation Management > Order Releases > [Found Order Release]",
+          "ui_element": "Order Release Header, Order Release Lines, Ship-To Location, Requested Delivery Date, Priority fields",
+          "test_data": "",
+          "expected_result": "The Transportation Order Release accurately reflects the ship-to address, requested delivery date, item details, and priority as specified in the Order Management Sales Order. The 'Source System' field should indicate 'Oracle Fusion Order Management'."
+        }
+      ],
+      "expected_result": "A Sales Order released in Order Management successfully triggers the creation of a corresponding Transportation Order Release in Transportation Management, with all relevant shipping details accurately transferred via the integration.",
+      "test_type": "Integration",
+      "module": "Transportation Management",
+      "integration_touchpoint": "Transportation Order Creation from Order Management",
+      "source": "integration_variation_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release",
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
+      ]
+    },
+    {
+      "tc_name": "Create and Ship Confirm OTM Shipment to Trigger Inventory Ship Confirm",
+      "preconditions": "1. Oracle Fusion Cloud instance is up and running.\n2. User has 'Transportation Planner' and 'Inventory Manager' roles.\n3. OTM-to-Inventory Management integration for Shipment Confirmation is configured and active (e.g., using Oracle Integration Cloud (OIC) or a direct web service).\n4. An item, organization, and subinventory are set up in Inventory Management.\n5. A sales order or transfer order exists in Order Management/Supply Chain Orchestration with a fulfillment line awaiting shipment, linked to the item and organization.\n6. A valid OTM shipment order (as per base case) has been created and planned, with associated order releases and stops, referencing the sales order/transfer order fulfillment line.",
+      "steps": [
+        {
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "action": "Navigate to Transportation Management",
+          "navigation_path": "Navigator > Supply Chain Management > Transportation Management",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Transportation Management landing page is displayed"
+        },
+        {
+          "action": "Search for the previously created and planned shipment",
+          "navigation_path": "Transportation Management > Shipments > Shipment Management > Buy Shipments",
+          "ui_element": "Search fields (e.g., Shipment ID, Order Release ID), Search button",
+          "test_data": "Shipment ID: [Pre-existing Shipment ID]",
+          "expected_result": "The planned shipment is displayed in the search results."
+        },
+        {
+          "action": "Select the shipment and navigate to 'Shipment Actions'",
+          "navigation_path": "Transportation Management > Shipments > Shipment Management > Buy Shipments (Search Results)",
+          "ui_element": "Checkbox next to shipment, Actions menu",
+          "test_data": "",
+          "expected_result": "Actions menu is accessible for the selected shipment."
+        },
+        {
+          "action": "Execute 'Ship Confirm' action for the shipment",
+          "navigation_path": "Transportation Management > Shipments > Shipment Management > Buy Shipments (Actions Menu)",
+          "ui_element": "Actions > Shipment Management > Ship Confirm",
+          "test_data": "Actual Departure Date: [Current Date], Actual Arrival Date: [Current Date], Status: SHIPPED",
+          "expected_result": "Shipment status in OTM changes to 'SHIPPED'. A confirmation message indicating successful ship confirm is displayed."
+        },
+        {
+          "action": "Verify the outbound integration message was triggered and processed by Inventory Management",
+          "navigation_path": "Navigator > Supply Chain Management > Inventory Management > Manage Item Quantities (or Manage Shipments)",
+          "ui_element": "Search fields (e.g., Item, Sales Order, Transfer Order), Search button",
+          "test_data": "Item: [Shipped Item], Sales Order: [Associated Sales Order ID] (if applicable)",
+          "expected_result": "The fulfillment line associated with the OTM shipment in Inventory Management (or Order Management) shows a 'Shipped' status. On-hand quantity for the item in the source subinventory is reduced, and potentially in-transit quantity is updated if applicable. The inventory transaction for the ship confirm is visible in Inventory Management."
+        }
+      ],
+      "expected_result": "The OTM shipment is successfully ship-confirmed, and this action triggers a corresponding ship-confirm transaction in Inventory Management, updating the fulfillment line status and inventory on-hand/in-transit quantities.",
+      "test_type": "Integration",
+      "module": "Transportation Management",
+      "integration_touchpoint": "Shipment Confirmation to Inventory Management",
+      "source": "integration_variation_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Inbound PO Transportation Order Creation - Procurement to OTM",
+      "preconditions": "1. Oracle Fusion Cloud Procurement and Transportation Management modules are provisioned and configured.\n2. Integration between Oracle Fusion Cloud Procurement and Transportation Management (OTM) is active and correctly mapped for Purchase Order (PO) to Transportation Order creation.\n3. A supplier, item, and purchasing organization are set up in Procurement.\n4. Relevant freight terms (e.g., 'Supplier Managed Freight' or 'Buyer Managed Freight') are configured in Procurement and mapped for OTM integration.\n5. OTM is configured to receive inbound PO data and automatically create Transportation Orders.",
+      "steps": [
+        {
+          "action": "Log in to Oracle Fusion Cloud with valid credentials for a Procurement user.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: procurement.user@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed."
+        },
+        {
+          "action": "Navigate to Purchase Orders and create a new Purchase Order.",
+          "navigation_path": "Navigator > Procurement > Purchase Orders > Tasks > Create Order",
+          "ui_element": "Create Order button, Supplier field, Item field, Quantity field, Price field, Freight Terms field",
+          "test_data": "Supplier: 'Global Logistics Inc.', Item: 'Product A', Quantity: 100, Price: 10.00, Freight Terms: 'Supplier Managed Freight', Ship-to Location: 'DC-Miami'",
+          "expected_result": "Purchase Order draft is created with specified details."
+        },
+        {
+          "action": "Submit the Purchase Order for approval.",
+          "navigation_path": "Purchase Order creation page",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Purchase Order status changes to 'Pending Approval'."
+        },
+        {
+          "action": "Approve the Purchase Order (if auto-approval is not configured, log in as approver and approve).",
+          "navigation_path": "Navigator > Procurement > Purchase Orders > Manage Orders (or Notifications for approver)",
+          "ui_element": "Approve button/action",
+          "test_data": "",
+          "expected_result": "Purchase Order status changes to 'Approved'."
+        },
+        {
+          "action": "Verify the integration message generation/status in Procurement (optional, depending on integration logging).",
+          "navigation_path": "Navigator > Tools > Integration > Monitor Integrations (or similar path for integration monitoring)",
+          "ui_element": "Integration Message Log, Status field",
+          "test_data": "Search for messages related to the created PO number.",
+          "expected_result": "An outbound integration message for the approved PO is successfully generated and sent to OTM."
+        },
+        {
+          "action": "Log in to Oracle Fusion Cloud with valid credentials for a Transportation Management user.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: otm.user@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed."
+        },
+        {
+          "action": "Navigate to Transportation Management and search for the newly created Transportation Order.",
+          "navigation_path": "Navigator > Supply Chain Management > Transportation Management > Shipment Orders > Manage Shipment Orders",
+          "ui_element": "Search field, Order Number field, Source System field",
+          "test_data": "Search by PO Number (if mapped) or by expected OTM Order ID, Source System: 'Fusion Procurement'",
+          "expected_result": "A new Inbound Transportation Order is found in OTM, corresponding to the approved Purchase Order from Procurement. The order details (e.g., origin, destination, items, quantity) match the PO."
+        },
+        {
+          "action": "Review the details of the created Transportation Order in OTM.",
+          "navigation_path": "Manage Shipment Orders > Click on the found Order",
+          "ui_element": "Order Details page, Source Document field, Line Items tab, Locations tab",
+          "test_data": "",
+          "expected_result": "The Transportation Order displays the correct PO number as its source document, accurate line items, origin (supplier) and destination (DC-Miami) locations, and other relevant data populated from the Procurement PO."
+        }
+      ],
+      "expected_result": "An approved Purchase Order in Oracle Fusion Cloud Procurement successfully triggers the creation of a corresponding Inbound Transportation Order in Oracle Transportation Management (OTM) with all relevant data accurately transferred.",
+      "test_type": "Integration",
+      "module": "Transportation Management",
+      "integration_touchpoint": "Inbound PO Transportation Order Creation",
+      "source": "integration_variation_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Pre-Processing > Manage Inbound Interfaces",
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
+      ]
+    },
+    {
+      "tc_name": "Create and Submit Shipment Order with Dock Appointment Sync to WMS",
+      "preconditions": "1. Oracle Transportation Management (OTM) is configured and accessible.\n2. Oracle Warehouse Management Cloud (WMS) is configured and accessible.\n3. Integration between OTM and WMS for Dock Appointment Synchronization is active and correctly configured (e.g., OTM-WMS integration for Shipment Appointment to Dock Schedule).\n4. A valid WMS facility is associated with the OTM location used in the shipment order.\n5. Necessary master data (items, locations, carriers, customers) exist in both OTM and WMS.",
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Transportation Management",
+          "navigation_path": "Navigator > Supply Chain Management > Transportation Management",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Transportation Management landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click 'Create Shipment Order' or equivalent action",
+          "navigation_path": "Transportation Management > Shipments > Shipment Orders > Actions > New",
+          "ui_element": "New button or Create Shipment Order link",
+          "test_data": "",
+          "expected_result": "Create Shipment Order page is displayed"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter valid shipment order details including Origin, Destination (associated with a WMS facility), Items, and desired Pickup/Delivery Dates/Times.",
+          "navigation_path": "Transportation Management > Shipments > Shipment Orders > Create Shipment Order",
+          "ui_element": "Order Release ID, Source Location, Destination Location, Ship From Date, Ship To Date, Line Items grid",
+          "test_data": "Order Release ID: SO_WMS_SYNC_001, Source Location: 'OTM_DC_EAST', Destination Location: 'WMS_WAREHOUSE_WEST' (ensure this location is mapped to a WMS facility), Ship From Date: [today], Ship To Date: [today + 2 days], Line Item: Item_A, Quantity: 100",
+          "expected_result": "All mandatory fields are populated with valid data."
+        },
+        {
+          "step_number": 5,
+          "action": "Click 'Save and Close' or 'Finish' to create the Shipment Order.",
+          "navigation_path": "Transportation Management > Shipments > Shipment Orders > Create Shipment Order",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Shipment Order is created and displayed in the Shipment Order list. Status is 'Planned'."
+        },
+        {
+          "step_number": 6,
+          "action": "Select the newly created Shipment Order and click 'Actions' > 'Build Shipment' or equivalent to plan the shipment.",
+          "navigation_path": "Transportation Management > Shipments > Shipment Orders",
+          "ui_element": "Shipment Order checkbox, Actions menu, Build Shipment option",
+          "test_data": "",
+          "expected_result": "Shipment is successfully built, and a new Shipment record is created with a 'Planned' status. The Shipment will have a proposed pickup and delivery appointment window."
+        },
+        {
+          "step_number": 7,
+          "action": "Navigate to the created Shipment and verify the planned appointment details.",
+          "navigation_path": "Transportation Management > Shipments > Shipments > Search for SO_WMS_SYNC_001",
+          "ui_element": "Shipment ID link, Appointment tab/section",
+          "test_data": "",
+          "expected_result": "Shipment details are displayed, including a planned pickup and delivery appointment window (e.g., 'Delivery Start Time', 'Delivery End Time')."
+        },
+        {
+          "step_number": 8,
+          "action": "Verify the dock appointment synchronization in Oracle WMS Cloud.",
+          "navigation_path": "Log in to Oracle WMS Cloud > Shipping > Dock Scheduling > Appointments",
+          "ui_element": "Search filters, Appointment list",
+          "test_data": "Search by: Facility (WMS_WAREHOUSE_WEST), Date Range (matching OTM delivery date), Reference (OTM Shipment ID or Order Release ID)",
+          "expected_result": "A new dock appointment is created in WMS for the 'WMS_WAREHOUSE_WEST' facility, matching the delivery date and time window from the OTM shipment. The appointment should reference the OTM Shipment ID or Order Release ID and be in a 'Planned' or 'Scheduled' status in WMS."
+        }
+      ],
+      "expected_result": "A Shipment Order is successfully created and planned in OTM, resulting in a corresponding dock appointment being automatically created and synchronized in Oracle WMS Cloud for the destination facility, reflecting the OTM delivery window.",
+      "test_type": "Integration",
+      "module": "Transportation Management",
+      "integration_touchpoint": "Warehouse Dock Appointment Sync",
+      "source": "integration_variation_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Create and Submit Shipment Order with Freight Accrual to Payables/GL",
+      "preconditions": "1. Oracle Fusion Cloud instance is up and running.\n2. User has 'Transportation Management' and 'Financials' roles with necessary privileges.\n3. OTM-Financials integration for Freight Accrual is configured and active.\n4. Relevant OTM parameters for freight accrual (e.g., 'GTM_FREIGHT_ACCRUAL_ENABLED', 'GTM_ACCRUAL_TRANSACTION_TYPE') are set correctly.\n5. Financials setup for Payables and GL (e.g., Chart of Accounts, Ledgers, Business Units, Suppliers, Supplier Sites, Freight Cost Accounts) is complete and mapped to OTM data.\n6. A valid Carrier, Service Provider, and Rate Offering/Record are configured in OTM, associated with a Financials Supplier.",
+      "steps": [
+        {
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "action": "Navigate to Transportation Management",
+          "navigation_path": "Navigator > Supply Chain Management > Transportation Management",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Transportation Management landing page is displayed"
+        },
+        {
+          "action": "Create a new Shipment Order with origin, destination, items, and a selected carrier/service provider that has associated rates.",
+          "navigation_path": "Transportation Management > Shipments > Shipment Orders > Create Shipment Order",
+          "ui_element": "Shipment Order Header, Order Release Lines, Involved Parties, Financials tab",
+          "test_data": "Order Release: SO-12345, Origin: New York, Destination: Los Angeles, Items: 10 boxes, Weight: 1000 lbs, Volume: 100 cu ft, Service Provider: 'XYZ Carrier', Rate Offering: 'Standard LTL'",
+          "expected_result": "Shipment Order is created and saved in 'Planned' status. Freight costs are calculated based on the selected rate."
+        },
+        {
+          "action": "Submit the Shipment Order for planning and execution.",
+          "navigation_path": "Transportation Management > Shipments > Shipment Orders > Actions > Plan > Build Shipment",
+          "ui_element": "Actions menu, Build Shipment button",
+          "test_data": "",
+          "expected_result": "Shipment is successfully planned and moves to 'Active' or 'In Transit' status. A Shipment record is created."
+        },
+        {
+          "action": "Simulate or update the Shipment status to 'Delivered' to trigger freight accrual.",
+          "navigation_path": "Transportation Management > Shipments > Shipments > Search for created shipment > Actions > Shipment Management > Change Shipment Status",
+          "ui_element": "Status dropdown, Save button",
+          "test_data": "New Status: 'DELIVERED'",
+          "expected_result": "Shipment status is updated to 'DELIVERED'. OTM system triggers the freight accrual process."
+        },
+        {
+          "action": "Verify the outbound freight accrual message/transaction in OTM.",
+          "navigation_path": "Transportation Management > Financials > Financials > Financials Transactions > Search",
+          "ui_element": "Transaction Type filter, Status filter",
+          "test_data": "Transaction Type: 'ACCRUAL', Related Object ID: [Shipment ID]",
+          "expected_result": "An accrual financial transaction is generated in OTM with a status indicating successful transmission (e.g., 'Sent to Financials'). Details match the shipment's calculated freight cost."
+        },
+        {
+          "action": "Navigate to Oracle Fusion Cloud Financials and verify the inbound accrual entry in Payables.",
+          "navigation_path": "Navigator > Financials > Payables > Invoices > Create Invoice (or Manage Invoices > Search)",
+          "ui_element": "Invoice Type, Supplier, Invoice Number, Amount fields",
+          "test_data": "Supplier: 'XYZ Carrier', Invoice Type: 'Prepayment' or 'Accrual', Invoice Number: [OTM generated accrual ID or reference]",
+          "expected_result": "A 'Prepayment' or 'Accrual' type invoice is created in Payables for 'XYZ Carrier' with the freight cost amount from OTM. The invoice status is 'Needs Revalidation' or 'Unpaid'."
+        },
+        {
+          "action": "Navigate to Oracle Fusion Cloud Financials and verify the corresponding GL journal entry.",
+          "navigation_path": "Navigator > Financials > General Ledger > Journals > Manage Journals > Search",
+          "ui_element": "Journal Source, Category, Status fields",
+          "test_data": "Journal Source: 'Payables' or 'Transportation Management', Journal Category: 'Accrual', Description: [Shipment ID reference]",
+          "expected_result": "A journal entry is created in General Ledger, debiting the Freight Expense/Accrual account and crediting the Accrued Liabilities account for the freight cost amount. The journal status is 'Unposted' or 'Posted'."
+        }
+      ],
+      "expected_result": "A Shipment Order is successfully created, planned, and delivered in OTM. The freight cost accrual is correctly generated in OTM and seamlessly integrated into Oracle Fusion Cloud Financials, resulting in a corresponding accrual invoice in Payables and a journal entry in General Ledger for the calculated freight cost.",
+      "test_type": "Integration",
+      "module": "Transportation Management",
+      "integration_touchpoint": "Freight Accrual to Payables/GL",
+      "source": "integration_variation_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Create and Submit Shipment Order with Carrier EDI Tender (204)",
+      "preconditions": "1. Oracle Transportation Management (OTM) is configured with a carrier (e.g., 'EDI_CARRIER') that has an associated EDI profile for 204/990/214 transactions. \n2. An EDI communication method (e.g., SFTP, AS2) is configured and active between OTM and the carrier's EDI system. \n3. A valid service provider agreement exists for 'EDI_CARRIER' covering the shipment's origin, destination, and commodity. \n4. The shipment order type is configured to trigger automatic tendering.",
+      "steps": [
+        {
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "action": "Navigate to Transportation Management",
+          "navigation_path": "Navigator > Supply Chain Management > Transportation Management",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Transportation Management landing page is displayed"
+        },
+        {
+          "action": "Click 'Shipment Management' then 'Shipment Orders'",
+          "navigation_path": "Transportation Management > Shipment Management > Shipment Orders",
+          "ui_element": "Shipment Management menu, Shipment Orders link",
+          "test_data": "",
+          "expected_result": "Shipment Orders search page is displayed."
+        },
+        {
+          "action": "Click 'New' to create a new Shipment Order",
+          "navigation_path": "Transportation Management > Shipment Management > Shipment Orders > New",
+          "ui_element": "New button",
+          "test_data": "",
+          "expected_result": "Create Shipment Order page is displayed."
+        },
+        {
+          "action": "Enter required shipment order details including Origin, Destination, Ship Units, and select 'EDI_CARRIER' as the preferred carrier (or ensure it's selected by the rating engine).",
+          "navigation_path": "Transportation Management > Shipment Management > Shipment Orders > New",
+          "ui_element": "Shipment Order ID, Order Release ID, Ship From Location, Ship To Location, Ship Unit Type, Quantity, Weight, Volume, Service Provider fields",
+          "test_data": "Ship From: 'LA WAREHOUSE', Ship To: 'NY RETAIL', Ship Unit: 'PALLET', Qty: 10, Weight: 5000 LB, Volume: 500 CF, Service Provider: 'EDI_CARRIER'",
+          "expected_result": "All mandatory fields are populated."
+        },
+        {
+          "action": "Click 'Finished' to save and process the shipment order.",
+          "navigation_path": "Transportation Management > Shipment Management > Shipment Orders > New",
+          "ui_element": "Finished button",
+          "test_data": "",
+          "expected_result": "Shipment Order is created and displayed in 'Planned' status. A shipment is automatically created and planned."
+        },
+        {
+          "action": "Verify that an EDI 204 Tender message is generated and transmitted to the carrier.",
+          "navigation_path": "Transportation Management > Business Process Automation > Integration > Integration Manager > Outbound",
+          "ui_element": "Search filters for 'Integration Type', 'Transaction Code', 'Object ID'",
+          "test_data": "Integration Type: 'EDI', Transaction Code: '204', Object ID: [Shipment ID generated in previous step]",
+          "expected_result": "An outbound EDI 204 message for the created shipment is found with a 'Sent' or 'Processed' status, indicating successful transmission to the carrier's EDI system. The shipment status in OTM should transition to 'Tendered'."
+        },
+        {
+          "action": "Simulate or wait for the carrier's EDI 990 Tender Response (Acceptance).",
+          "navigation_path": "Transportation Management > Business Process Automation > Integration > Integration Manager > Inbound",
+          "ui_element": "Search filters for 'Integration Type', 'Transaction Code', 'Object ID'",
+          "test_data": "Integration Type: 'EDI', Transaction Code: '990', Object ID: [Shipment ID]",
+          "expected_result": "An inbound EDI 990 message with 'Accepted' status is received and processed by OTM. The shipment status in OTM should update to 'Accepted'."
+        }
+      ],
+      "expected_result": "A shipment order is successfully created, a shipment is planned, an EDI 204 tender is sent to the carrier, and the carrier's EDI 990 acceptance is received, updating the shipment status in OTM to 'Accepted'.",
+      "test_type": "Integration",
+      "module": "Transportation Management",
+      "integration_touchpoint": "Carrier EDI Tender/Response/Status (204/990/214)",
+      "source": "integration_variation_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Create and Submit Shipment Order with 3PL Execution Handoff and Status Sync",
+      "preconditions": "1. Oracle Transportation Management (OTM) is configured with a 3PL service provider.\n2. An integration is established between OTM and the 3PL system (e.g., via OIC, REST API, or EDI) for shipment tendering and status updates.\n3. The 3PL service provider is associated with a valid service provider profile in OTM, configured for external tendering.\n4. A valid rate offering and rate record exist for the 3PL service provider covering the shipment's origin, destination, and commodity.",
+      "steps": [
+        {
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "action": "Navigate to Transportation Management",
+          "navigation_path": "Navigator > Supply Chain Management > Transportation Management",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Transportation Management landing page is displayed"
+        },
+        {
+          "action": "Create a new Shipment Order",
+          "navigation_path": "Transportation Management > Shipments > Shipment Order > Actions > New",
+          "ui_element": "New button, Shipment Order fields",
+          "test_data": "Order Release ID: OR_3PL_TEST_001, Source Location: 'Warehouse A', Destination Location: 'Customer B', Commodity: 'Electronics', Quantity: 100, Weight: 500 KG, Volume: 2 CBM, Service Provider: '3PL Logistics Inc.'",
+          "expected_result": "Shipment Order is created with the specified details, including the 3PL service provider."
+        },
+        {
+          "action": "Plan and Tender the Shipment Order to the 3PL",
+          "navigation_path": "Transportation Management > Shipments > Shipment Order > Actions > Plan > Build Shipment > Tender Shipment",
+          "ui_element": "Plan button, Tender Shipment button",
+          "test_data": "Tender Method: 'External', Tender Offer Type: 'Primary'",
+          "expected_result": "OTM initiates the tendering process to '3PL Logistics Inc.'. The Shipment Status changes to 'TENDERED'."
+        },
+        {
+          "action": "Verify Outbound Integration Message to 3PL",
+          "navigation_path": "Transportation Management > Business Process Automation > Integration > Integration Manager > Outbound Integration Messages",
+          "ui_element": "Search filters, Message details",
+          "test_data": "Search by Object ID: OR_3PL_TEST_001, Message Type: 'Shipment Tender'",
+          "expected_result": "An outbound integration message (e.g., XML, JSON) for the shipment tender is successfully recorded and sent to the 3PL system. The message content accurately reflects the shipment details."
+        },
+        {
+          "action": "Simulate 3PL Acceptance and In-Transit Update (external action)",
+          "navigation_path": "N/A (simulated external 3PL action)",
+          "ui_element": "N/A",
+          "test_data": "3PL system accepts the tender, updates shipment status to 'BOOKED', and later sends a tracking update 'IN_TRANSIT'.",
+          "expected_result": "The 3PL system processes the tender and sends back status updates to OTM."
+        },
+        {
+          "action": "Verify Inbound Integration Message for 3PL Status Update",
+          "navigation_path": "Transportation Management > Business Process Automation > Integration > Integration Manager > Inbound Integration Messages",
+          "ui_element": "Search filters, Message details",
+          "test_data": "Search by Object ID: OR_3PL_TEST_001, Message Type: 'Shipment Status Update'",
+          "expected_result": "An inbound integration message from the 3PL system confirming 'BOOKED' status and later 'IN_TRANSIT' is successfully received and processed by OTM."
+        },
+        {
+          "action": "Verify Shipment Status Update in OTM",
+          "navigation_path": "Transportation Management > Shipments > Shipment Order > Search (for OR_3PL_TEST_001) > View Details",
+          "ui_element": "Shipment Status field, Tracking Events tab",
+          "test_data": "",
+          "expected_result": "The Shipment Status in OTM is updated from 'TENDERED' to 'BOOKED' and subsequently to 'IN_TRANSIT'. The 'Tracking Events' tab displays the corresponding events received from the 3PL."
+        }
+      ],
+      "expected_result": "A shipment order is successfully created, tendered to a 3PL service provider, and OTM receives and processes status updates (e.g., BOOKED, IN_TRANSIT) from the 3PL system via integration, accurately reflecting the execution status in OTM.",
+      "test_type": "Integration",
+      "module": "Transportation Management",
+      "integration_touchpoint": "3PL Execution Handoff",
+      "source": "integration_variation_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Create and Submit Shipment Order with Valid Data - Inbound Freight Invoice Receipt (EDI 210)",
+      "preconditions": "1. Oracle Transportation Management (OTM) is configured to receive EDI 210 freight invoices from a designated carrier.\n2. An EDI 210 inbound integration is active and mapped to OTM's freight invoice tables.\n3. A carrier is set up in OTM with a valid SCAC and associated with a contracted rate offering and rate record that matches the expected invoice structure.\n4. A shipment order (as per the base case) has been successfully created, planned, executed, and delivered in OTM, generating a corresponding shipment record ready for freight audit.",
+      "steps": [
+        {
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "action": "Navigate to Transportation Management",
+          "navigation_path": "Navigator > Supply Chain Management > Transportation Management",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Transportation Management landing page is displayed"
+        },
+        {
+          "action": "Simulate or trigger the receipt of an EDI 210 freight invoice from the carrier for the previously created and delivered shipment.",
+          "navigation_path": "External System / Integration Platform (e.g., OIC, B2B Gateway)",
+          "ui_element": "N/A (external trigger)",
+          "test_data": "EDI 210 file containing invoice details (e.g., PRO number, total charges, accessorials) matching the delivered shipment and contracted rates.",
+          "expected_result": "The EDI 210 message is successfully transmitted and received by OTM's inbound integration."
+        },
+        {
+          "action": "Verify the inbound freight invoice is created in OTM and initiated for audit.",
+          "navigation_path": "Transportation Management > Freight Audit > Manage Freight Invoices",
+          "ui_element": "Search fields, Invoice Status column",
+          "test_data": "Search by Shipment ID, PRO Number, or Carrier Invoice Number from EDI 210.",
+          "expected_result": "A new freight invoice record is displayed with a status like 'Received' or 'Pending Audit'. The invoice details (total amount, line items, accessorials) should match the EDI 210 content."
+        },
+        {
+          "action": "Review the freight invoice details and audit results.",
+          "navigation_path": "Transportation Management > Freight Audit > Manage Freight Invoices > (Select Invoice) > View Details / Audit Results tab",
+          "ui_element": "Invoice Details, Audit Results, Matched Shipments",
+          "test_data": "N/A",
+          "expected_result": "The system automatically matches the invoice to the corresponding shipment. The audit results indicate whether the invoice passed or failed validation against the contracted rate record (e.g., 'Matched', 'Disputed', 'Variance'). Any variances should be highlighted."
+        },
+        {
+          "action": "Approve or dispute the freight invoice based on audit results (if applicable).",
+          "navigation_path": "Transportation Management > Freight Audit > Manage Freight Invoices > (Select Invoice) > Actions > Approve / Dispute",
+          "ui_element": "Action menu, Approval/Dispute dialog",
+          "test_data": "N/A",
+          "expected_result": "The invoice status is updated to 'Approved' or 'Disputed', triggering subsequent payment or dispute resolution processes."
+        }
+      ],
+      "expected_result": "A shipment order is successfully created, executed, and subsequently, an inbound EDI 210 freight invoice is received, processed, matched to the shipment, and audited against the contracted rate in OTM, with the invoice status reflecting the audit outcome.",
+      "test_type": "Integration",
+      "module": "Transportation Management",
+      "integration_touchpoint": "Freight Invoice Receipt (EDI 210 / Carrier Portal)",
+      "source": "integration_variation_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-27T15:45:56.430151+00:00"
+}

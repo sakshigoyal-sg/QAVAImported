@@ -1,0 +1,361 @@
+{
+  "kb_id": "ea5abea6-87ee-48a9-81b9-8b943aa4b477",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-27T15:09:06.326756+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-25T15:09:06.326763+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Transportation Management",
+    "oracle_release": "AUTO",
+    "doc_type": "otm_test_case_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Transportation Management \u2014 Manage Freight Payment and Audit",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "accrual",
+    "auto",
+    "base",
+    "cost",
+    "detection",
+    "exact",
+    "failed",
+    "financial",
+    "freight",
+    "integration",
+    "invoice",
+    "manual",
+    "match",
+    "missing",
+    "otm_test_case_seed",
+    "payables",
+    "rate",
+    "receipt",
+    "reconciliation",
+    "settlement",
+    "successful",
+    "transmission",
+    "transportation management",
+    "validation",
+    "variance"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 8,
+    "requirements_count": 8,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 1,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Transportation Management \u2014 Manage Freight Payment and Audit",
+    "module": "Transportation Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "OTM-MANA-1",
+        "description": "EDI 210 Invoice Receipt - Valid Match"
+      },
+      {
+        "fr_id": "OTM-MANA-2",
+        "description": "Rate Validation - Exact Match"
+      },
+      {
+        "fr_id": "OTM-MANA-3",
+        "description": "Variance Detection - Base Rate Overcharge"
+      },
+      {
+        "fr_id": "OTM-MANA-4",
+        "description": "Freight Cost Accrual - Successful"
+      },
+      {
+        "fr_id": "OTM-MANA-5",
+        "description": "Payables Integration - Successful Settlement"
+      },
+      {
+        "fr_id": "OTM-MANA-6",
+        "description": "Financial Reconciliation - Accrual vs. Actual (Undercharge)"
+      },
+      {
+        "fr_id": "OTM-MANA-7",
+        "description": "Payables Integration - Failed Transmission (Connectivity Issue)"
+      },
+      {
+        "fr_id": "OTM-MANA-8",
+        "description": "Manual Invoice Receipt - Missing Shipment Reference"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "EDI 210 Invoice Receipt - Valid Match",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Freight Payment and Audit",
+      "sub_capability": "Freight invoice receipt (EDI 210 / manual / carrier portal)",
+      "process_name": "Transportation Management",
+      "preconditions": "Shipment 'SHIP_001' exists and is completed. Carrier 'Carrier A' is configured with EDI 210 capabilities. A valid EDI 210 invoice file is prepared.",
+      "test_data": "Shipment ID: SHIP_001, Carrier: Carrier A, Total Freight Cost: 1000.00 USD, synthetic_data: true",
+      "steps": [
+        {
+          "action": "Upload EDI 210 invoice file for SHIP_001 via OTM integration gateway.",
+          "expected_result": "Invoice 'INV_EDI_001' is created in OTM and linked to SHIP_001. Status is 'Pending Audit'."
+        },
+        {
+          "action": "Navigate to Financials > Bill > Bill Management and search for INV_EDI_001.",
+          "expected_result": "Invoice details match the EDI file and shipment details."
+        }
+      ],
+      "expected_result": "EDI 210 invoice is successfully received, processed, and matched to the corresponding shipment in OTM.",
+      "business_rules": "Standard EDI 210 processing rules, automatic matching based on shipment reference numbers.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage International Freight Settlement",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Rate Validation - Exact Match",
+      "test_type": "Reconciliation",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Freight Payment and Audit",
+      "sub_capability": "Rate and accessorial validation against contracted rate record",
+      "process_name": "Transportation Management",
+      "preconditions": "Shipment 'SHIP_002' exists with a planned cost of 500.00 USD. A rate record 'RATE_REC_001' for 'Carrier B' covering 'Lane 1: Chicago, IL -> Dallas, TX' with a base rate of 500.00 USD is active. Manual invoice 'INV_MAN_002' is created for SHIP_002 with a total of 500.00 USD.",
+      "test_data": "Shipment ID: SHIP_002, Carrier: Carrier B, Lane: Lane 1: Chicago, IL -> Dallas, TX, Planned Cost: 500.00 USD, Invoice Amount: 500.00 USD, Rate Record: RATE_REC_001, synthetic_data: true",
+      "steps": [
+        {
+          "action": "Navigate to Financials > Bill > Bill Management. Create a new manual invoice for SHIP_002 with a total amount of 500.00 USD.",
+          "expected_result": "Invoice 'INV_MAN_002' is created with status 'Pending Audit'."
+        },
+        {
+          "action": "Run the 'Audit Invoice' action on INV_MAN_002.",
+          "expected_result": "Invoice status changes to 'Approved for Payment'. No variances detected."
+        }
+      ],
+      "expected_result": "Invoice amount exactly matches the contracted rate, and the invoice is automatically approved.",
+      "business_rules": "Invoice amount must be within 0% variance of the planned cost/contracted rate.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage International Freight Settlement",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Variance Detection - Base Rate Overcharge",
+      "test_type": "Reconciliation",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Freight Payment and Audit",
+      "sub_capability": "Variance detection and dispute workflow",
+      "process_name": "Transportation Management",
+      "preconditions": "Shipment 'SHIP_003' exists with a planned cost of 750.00 USD. A rate record 'RATE_REC_002' for 'Carrier C' covering 'Lane 2: New York, NY -> Atlanta, GA' with a base rate of 750.00 USD is active. Manual invoice 'INV_MAN_003' is created for SHIP_003 with a total of 800.00 USD.",
+      "test_data": "Shipment ID: SHIP_003, Carrier: Carrier C, Lane: Lane 2: New York, NY -> Atlanta, GA, Planned Cost: 750.00 USD, Invoice Amount: 800.00 USD, Variance Threshold: 5%, synthetic_data: true",
+      "steps": [
+        {
+          "action": "Navigate to Financials > Bill > Bill Management. Create a new manual invoice for SHIP_003 with a total amount of 800.00 USD.",
+          "expected_result": "Invoice 'INV_MAN_003' is created with status 'Pending Audit'."
+        },
+        {
+          "action": "Run the 'Audit Invoice' action on INV_MAN_003.",
+          "expected_result": "Invoice status changes to 'Disputed'. A variance reason 'Base Rate Overcharge' is assigned, and a dispute record is created."
+        },
+        {
+          "action": "Navigate to Financials > Bill > Bill Management > Invoice > View Disputes.",
+          "expected_result": "The dispute record for INV_MAN_003 is visible, showing the variance details."
+        }
+      ],
+      "expected_result": "Invoice with an overcharge exceeding the variance threshold is detected, marked as disputed, and enters the dispute workflow.",
+      "business_rules": "Invoice amount exceeding planned cost by more than configured variance tolerance (e.g., 5% or 50 USD) triggers a dispute.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Base Pay",
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage International Freight Settlement"
+      ]
+    },
+    {
+      "tc_name": "Freight Cost Accrual - Successful",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Manage Freight Payment and Audit",
+      "sub_capability": "Freight cost accrual",
+      "process_name": "Transportation Management",
+      "preconditions": "Shipment 'SHIP_004' is completed with a planned cost of 600.00 USD. Accrual rules are configured to run daily.",
+      "test_data": "Shipment ID: SHIP_004, Planned Cost: 600.00 USD, Accrual Date: Current Date, synthetic_data: true",
+      "steps": [
+        {
+          "action": "Ensure SHIP_004 is in a 'Completed' status.",
+          "expected_result": "Shipment status is 'Completed'."
+        },
+        {
+          "action": "Run the 'Generate Accruals' agent or wait for the scheduled agent to execute.",
+          "expected_result": "An accrual record is generated for SHIP_004 with an amount of 600.00 USD. This record is visible under Financials > Accruals."
+        }
+      ],
+      "expected_result": "Freight cost accrual is successfully generated for a completed shipment.",
+      "business_rules": "Accruals are generated for completed shipments based on planned costs.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Landed Costs > Manage Landed Cost Estimates",
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage International Freight Settlement"
+      ]
+    },
+    {
+      "tc_name": "Payables Integration - Successful Settlement",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Freight Payment and Audit",
+      "sub_capability": "Payables integration for carrier settlement",
+      "process_name": "Transportation Management",
+      "preconditions": "Invoice 'INV_MAN_005' for 'Carrier D' with an approved amount of 450.00 USD is in 'Approved for Payment' status. Integration with an external AP system (e.g., Oracle Financials Cloud) is configured and active.",
+      "test_data": "Invoice ID: INV_MAN_005, Carrier: Carrier D, Approved Amount: 450.00 USD, synthetic_data: true",
+      "steps": [
+        {
+          "action": "Navigate to Financials > Bill > Bill Management. Select INV_MAN_005 and perform the 'Send to AP' action (or wait for scheduled agent).",
+          "expected_result": "Invoice status changes to 'Sent to AP'. An integration message is generated and sent to the external AP system."
+        },
+        {
+          "action": "Verify the invoice receipt in the external AP system (e.g., Oracle Financials Cloud Payables).",
+          "expected_result": "A corresponding invoice record is created in the AP system, ready for payment processing."
+        }
+      ],
+      "expected_result": "Approved invoice is successfully transmitted to the external Payables system for carrier settlement.",
+      "business_rules": "Approved invoices are eligible for transmission to the AP system. Integration must map OTM invoice data to AP invoice fields.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage International Freight Settlement",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
+      ]
+    },
+    {
+      "tc_name": "Financial Reconciliation - Accrual vs. Actual (Undercharge)",
+      "test_type": "Reconciliation",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Manage Freight Payment and Audit",
+      "sub_capability": "Financial reconciliation (accrual vs. actual invoice)",
+      "process_name": "Transportation Management",
+      "preconditions": "Shipment 'SHIP_006' has an accrual record of 700.00 USD. An approved invoice 'INV_MAN_006' for SHIP_006 exists with an actual amount of 680.00 USD.",
+      "test_data": "Shipment ID: SHIP_006, Accrued Amount: 700.00 USD, Invoice Amount: 680.00 USD, synthetic_data: true",
+      "steps": [
+        {
+          "action": "Ensure SHIP_006 has an accrual record and an approved invoice.",
+          "expected_result": "Accrual and invoice records are present and linked to SHIP_006."
+        },
+        {
+          "action": "Run the 'Reconcile Accruals' agent or navigate to Financials > Accruals and perform reconciliation.",
+          "expected_result": "A reconciliation record is created, showing a positive variance (accrual > actual) of 20.00 USD. The accrual status is updated to 'Reconciled'."
+        }
+      ],
+      "expected_result": "System correctly identifies and records the variance between the accrued cost and the actual invoiced amount, indicating an undercharge relative to accrual.",
+      "business_rules": "Reconciliation compares the final approved invoice amount against the generated accrual for a shipment.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Landed Costs > Manage Actual Landed Costs",
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage International Freight Settlement"
+      ]
+    },
+    {
+      "tc_name": "Payables Integration - Failed Transmission (Connectivity Issue)",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Freight Payment and Audit",
+      "sub_capability": "Payables integration for carrier settlement",
+      "process_name": "Transportation Management",
+      "preconditions": "Invoice 'INV_MAN_007' for 'Carrier E' with an approved amount of 300.00 USD is in 'Approved for Payment' status. The integration connection to the external AP system is intentionally disabled or misconfigured.",
+      "test_data": "Invoice ID: INV_MAN_007, Carrier: Carrier E, Approved Amount: 300.00 USD, synthetic_data: true",
+      "steps": [
+        {
+          "action": "Intentionally disable or misconfigure the integration endpoint for the AP system.",
+          "expected_result": "Integration endpoint is non-functional."
+        },
+        {
+          "action": "Navigate to Financials > Bill > Bill Management. Select INV_MAN_007 and perform the 'Send to AP' action.",
+          "expected_result": "The 'Send to AP' action fails. Invoice status remains 'Approved for Payment' or changes to 'Transmission Failed'. An error message is logged in OTM's integration logs."
+        },
+        {
+          "action": "Navigate to Business Process Automation > Integration > Integration Manager and review logs.",
+          "expected_result": "An error message indicating a connectivity or transmission failure is visible."
+        }
+      ],
+      "expected_result": "System correctly handles a failure in transmitting an approved invoice to the AP system, logs the error, and maintains the invoice status appropriately for retry.",
+      "business_rules": "Integration failures must be logged and handled gracefully, preventing data loss and allowing for re-transmission.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Manual Invoice Receipt - Missing Shipment Reference",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Manage Freight Payment and Audit",
+      "sub_capability": "Freight invoice receipt (EDI 210 / manual / carrier portal)",
+      "process_name": "Transportation Management",
+      "preconditions": "No shipment 'SHIP_NON_EXISTENT' exists in OTM.",
+      "test_data": "Invoice Number: INV_MAN_008, Carrier: Carrier F, Total Freight Cost: 250.00 USD, Shipment Reference: SHIP_NON_EXISTENT, synthetic_data: true",
+      "steps": [
+        {
+          "action": "Navigate to Financials > Bill > Bill Management. Create a new manual invoice.",
+          "expected_result": "Invoice creation screen is displayed."
+        },
+        {
+          "action": "Enter 'Carrier F', 'INV_MAN_008', '250.00 USD', and attempt to link to a non-existent shipment reference 'SHIP_NON_EXISTENT'.",
+          "expected_result": "System displays an error message indicating that the shipment reference 'SHIP_NON_EXISTENT' could not be found or is invalid. The invoice cannot be saved with this invalid reference."
+        }
+      ],
+      "expected_result": "System prevents the creation of a manual invoice linked to a non-existent shipment, ensuring data integrity.",
+      "business_rules": "All invoices must be linked to a valid, existing shipment or order release.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage International Freight Settlement",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-27T15:45:57.055573+00:00"
+}

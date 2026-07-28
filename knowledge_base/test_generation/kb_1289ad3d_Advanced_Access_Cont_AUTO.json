@@ -1,0 +1,639 @@
+{
+  "kb_id": "1289ad3d-002c-45bb-bc44-6db196687450",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:00:10.434710+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:00:10.434717+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Advanced Access Controls",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Advanced Access Controls \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "access",
+    "accountant",
+    "advanced access controls",
+    "analyze",
+    "arcs",
+    "assign",
+    "attempt",
+    "auto",
+    "combined",
+    "conflict",
+    "create",
+    "creation",
+    "data",
+    "detect",
+    "duties",
+    "employee",
+    "enable",
+    "enforcement",
+    "fccs",
+    "fusion",
+    "general",
+    "ingest",
+    "module_seed",
+    "planning",
+    "required",
+    "role",
+    "security",
+    "segregation",
+    "source",
+    "user",
+    "verify",
+    "with",
+    "without"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 4,
+    "negative_count": 5,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Advanced Access Controls \u2014 Coverage Expansion",
+    "module": "Advanced Access Controls",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "ADVA-1",
+        "description": "Create Employee User with Required Business Unit"
+      },
+      {
+        "fr_id": "ADVA-2",
+        "description": "Attempt Employee User Creation Without Business Unit"
+      },
+      {
+        "fr_id": "ADVA-3",
+        "description": "Assign General Accountant Role and Verify GL Access"
+      },
+      {
+        "fr_id": "ADVA-4",
+        "description": "Detect Segregation of Duties Conflict When Assigning Conflicting Roles"
+      },
+      {
+        "fr_id": "ADVA-5",
+        "description": "Verify Planning Data Security Enforcement When Disabled"
+      },
+      {
+        "fr_id": "ADVA-6",
+        "description": "Create Data Access Set with Business Unit Condition and Assign to Role"
+      },
+      {
+        "fr_id": "ADVA-7",
+        "description": "Enable Planning Data Security and Verify Restricted Visibility"
+      },
+      {
+        "fr_id": "ADVA-8",
+        "description": "Analyze Combined Fusion and EBS User Access"
+      },
+      {
+        "fr_id": "ADVA-9",
+        "description": "Ingest ARCS Data Source and Verify Access Records Creation"
+      },
+      {
+        "fr_id": "ADVA-10",
+        "description": "Ingest FCCS Data Source with Missing Mandatory Fields"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Employee User with Required Business Unit",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "User Provisioning",
+      "process_name": "Advanced Access Controls",
+      "preconditions": "Administrator has security privilege to create users.",
+      "test_data": "Username: jdoe, Person Type: Employee, Business Unit: Finance",
+      "steps": [
+        {
+          "action": "Navigate to User Management screen.",
+          "expected_result": "User Management page is displayed."
+        },
+        {
+          "action": "Click 'Create User' and enter the test data.",
+          "expected_result": "All mandatory fields accept the values."
+        },
+        {
+          "action": "Save the user record.",
+          "expected_result": "User is created successfully and appears in the user list."
+        }
+      ],
+      "expected_result": "User is created and associated with the specified Business Unit.",
+      "business_rules": "Business Unit is mandatory for employees (Evidence 1).",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Attempt Employee User Creation Without Business Unit",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "User Provisioning",
+      "process_name": "Advanced Access Controls",
+      "preconditions": "Administrator is logged in with user creation privilege.",
+      "test_data": "Username: asmith, Person Type: Employee, Business Unit: (blank)",
+      "steps": [
+        {
+          "action": "Navigate to User Management and select 'Create User'.",
+          "expected_result": "Create User form appears."
+        },
+        {
+          "action": "Enter Username and Person Type, leave Business Unit empty.",
+          "expected_result": "Form accepts input."
+        },
+        {
+          "action": "Attempt to save the record.",
+          "expected_result": "System displays validation error indicating Business Unit is required."
+        }
+      ],
+      "expected_result": "User creation is blocked with an appropriate validation message.",
+      "business_rules": "Business Unit must be provided for employee users (Evidence 1).",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data",
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Establish Business Process Controls"
+      ]
+    },
+    {
+      "tc_name": "Assign General Accountant Role and Verify GL Access",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Role Assignment",
+      "process_name": "Advanced Access Controls",
+      "preconditions": "User 'jdoe' exists; General Accountant role is defined.",
+      "test_data": "User: jdoe, Role: General Accountant",
+      "steps": [
+        {
+          "action": "Navigate to Role Assignment screen.",
+          "expected_result": "Role Assignment page loads."
+        },
+        {
+          "action": "Select user jdoe and assign the General Accountant role.",
+          "expected_result": "Role is added to the user's profile."
+        },
+        {
+          "action": "Log in as jdoe and open the GL Journal Entry page.",
+          "expected_result": "User can view and create journal entries."
+        }
+      ],
+      "expected_result": "User gains appropriate GL access as defined by the role.",
+      "business_rules": "RBAC role determines access to GL functions (Evidence 1).",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian"
+      ]
+    },
+    {
+      "tc_name": "Detect Segregation of Duties Conflict When Assigning Conflicting Roles",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Segregation of Duties",
+      "process_name": "Advanced Access Controls",
+      "preconditions": "Roles 'General Accountant' and 'Financial Officer' exist with known SOD conflict.",
+      "test_data": "User: asmith, Roles: General Accountant, Financial Officer",
+      "steps": [
+        {
+          "action": "Navigate to Role Assignment.",
+          "expected_result": "Screen displayed."
+        },
+        {
+          "action": "Assign both conflicting roles to user asmith.",
+          "expected_result": "System runs SOD validation."
+        },
+        {
+          "action": "Attempt to save the assignment.",
+          "expected_result": "System raises a SOD violation warning and prevents save."
+        }
+      ],
+      "expected_result": "SOD conflict is detected and assignment is blocked.",
+      "business_rules": "Roles must be segregated to avoid conflict (Evidence 7).",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
+      ]
+    },
+    {
+      "tc_name": "Verify Planning Data Security Enforcement When Disabled",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Planning Security",
+      "process_name": "Advanced Access Controls",
+      "preconditions": "Planning Data Security checkbox is unchecked (default).",
+      "test_data": "User: jdoe, Access Set: None",
+      "steps": [
+        {
+          "action": "Log in as jdoe and navigate to Supply Planning page.",
+          "expected_result": "Page loads without security filters."
+        },
+        {
+          "action": "Attempt to view all supply plan data.",
+          "expected_result": "All data is visible regardless of access sets."
+        }
+      ],
+      "expected_result": "User can view full planning data when security is disabled.",
+      "business_rules": "Planning data security is off by default (Evidence 2,5,8).",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
+      ]
+    },
+    {
+      "tc_name": "Create Data Access Set with Business Unit Condition and Assign to Role",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Data Access Sets",
+      "process_name": "Advanced Access Controls",
+      "preconditions": "Administrator has privilege to access Administer Planning Security page.",
+      "test_data": "Access Set Name: BU_Finance, Condition: Business Unit = Finance, Assigned Role: Planner_Finance",
+      "steps": [
+        {
+          "action": "Open Administer Planning Security page.",
+          "expected_result": "Page displayed."
+        },
+        {
+          "action": "Create new data access set with the specified condition.",
+          "expected_result": "Access set is saved."
+        },
+        {
+          "action": "Assign the access set to role Planner_Finance.",
+          "expected_result": "Role now linked to the access set."
+        },
+        {
+          "action": "Log in as a user with Planner_Finance role and view planning data.",
+          "expected_result": "Only Finance BU data is visible."
+        }
+      ],
+      "expected_result": "User sees planning data limited to Finance Business Unit.",
+      "business_rules": "Data access sets filter visibility based on defined conditions (Evidence 2,6).",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data",
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls"
+      ]
+    },
+    {
+      "tc_name": "Enable Planning Data Security and Verify Restricted Visibility",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Planning Security",
+      "process_name": "Advanced Access Controls",
+      "preconditions": "Planning Data Security checkbox is enabled; no access set assigned to user.",
+      "test_data": "User: asmith",
+      "steps": [
+        {
+          "action": "Log in as asmith and navigate to Demand Management page.",
+          "expected_result": "Page loads."
+        },
+        {
+          "action": "Attempt to view demand data.",
+          "expected_result": "System shows no data or an access denied message."
+        }
+      ],
+      "expected_result": "User cannot view planning data without an assigned access set.",
+      "business_rules": "Enabling data security restricts visibility unless access sets are defined (Evidence 2,5,8).",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
+      ]
+    },
+    {
+      "tc_name": "Analyze Combined Fusion and EBS User Access",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Access Analysis",
+      "process_name": "Advanced Access Controls",
+      "preconditions": "Both Fusion and EBS environments are populated with user-role mappings.",
+      "test_data": "User: jdoe, Fusion Roles: General Accountant, EBS Roles: AP Clerk",
+      "steps": [
+        {
+          "action": "Navigate to Advanced Access Controls analysis screen.",
+          "expected_result": "Analysis interface displayed."
+        },
+        {
+          "action": "Select user jdoe and run combined access analysis.",
+          "expected_result": "Report shows merged list of Fusion and EBS roles."
+        },
+        {
+          "action": "Validate that the report correctly aggregates roles from both systems.",
+          "expected_result": "All assigned roles appear without duplication."
+        }
+      ],
+      "expected_result": "Combined access report accurately reflects roles from Fusion and EBS.",
+      "business_rules": "Advanced Access Controls can analyze Fusion and EBS user access (Evidence 4).",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification"
+      ]
+    },
+    {
+      "tc_name": "Ingest ARCS Data Source and Verify Access Records Creation",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Data Ingestion",
+      "process_name": "Advanced Access Controls",
+      "preconditions": "Enhanced Access Data Ingestion feature is enabled.",
+      "test_data": "ARCS file containing user-role mappings for 5 users.",
+      "steps": [
+        {
+          "action": "Navigate to Data Ingestion page for EPM-ARCS.",
+          "expected_result": "Ingestion interface displayed."
+        },
+        {
+          "action": "Upload the ARCS file and start ingestion.",
+          "expected_result": "Ingestion process begins."
+        },
+        {
+          "action": "Upon completion, view the Access Records list.",
+          "expected_result": "5 new access records are present with correct details."
+        }
+      ],
+      "expected_result": "ARCS data is successfully ingested and reflected in access control tables.",
+      "business_rules": "Enhanced Access Data Ingestion for EPM-ARCS is a new feature (Evidence 4).",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
+      ]
+    },
+    {
+      "tc_name": "Ingest FCCS Data Source with Missing Mandatory Fields",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Data Ingestion",
+      "process_name": "Advanced Access Controls",
+      "preconditions": "Enhanced Access Data Ingestion feature is enabled.",
+      "test_data": "FCCS file missing 'User ID' column for several rows.",
+      "steps": [
+        {
+          "action": "Navigate to Data Ingestion page for EPM-FCCS.",
+          "expected_result": "Ingestion screen appears."
+        },
+        {
+          "action": "Upload the malformed FCCS file and start ingestion.",
+          "expected_result": "System validates file."
+        },
+        {
+          "action": "Observe ingestion result.",
+          "expected_result": "Error message indicating missing mandatory fields; no records are created."
+        }
+      ],
+      "expected_result": "Ingestion fails with clear error, and no partial data is loaded.",
+      "business_rules": "Enhanced Access Data Ingestion validates required fields (Evidence 4).",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
+      ]
+    },
+    {
+      "tc_name": "Access Certification Report Includes Newly Ingested ARCS Records",
+      "test_type": "Reconciliation",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Access Certification",
+      "process_name": "Advanced Access Controls",
+      "preconditions": "ARCS ingestion completed successfully; Access Certification feature is active.",
+      "test_data": "User: jdoe (from ARCS ingestion)",
+      "steps": [
+        {
+          "action": "Open Access Certification page.",
+          "expected_result": "Certification dashboard loads."
+        },
+        {
+          "action": "Run certification for user jdoe.",
+          "expected_result": "Report lists all roles, including those imported from ARCS."
+        },
+        {
+          "action": "Verify that the ARCS-derived roles appear with correct status.",
+          "expected_result": "Roles are present and marked as 'Certified' or 'Pending' as appropriate."
+        }
+      ],
+      "expected_result": "Certification report reflects the newly ingested access data.",
+      "business_rules": "Access Certification integrates with enhanced ingestion data (Evidence 4).",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification"
+      ]
+    },
+    {
+      "tc_name": "Assign Maximum Number of Roles to a Single User",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Role Assignment",
+      "process_name": "Advanced Access Controls",
+      "preconditions": "System limit for role assignments is known (e.g., 20).",
+      "test_data": "User: maxuser, Roles: Role1\u2011Role20",
+      "steps": [
+        {
+          "action": "Navigate to Role Assignment screen.",
+          "expected_result": "Screen displayed."
+        },
+        {
+          "action": "Assign 20 distinct roles to user maxuser.",
+          "expected_result": "All assignments are accepted."
+        },
+        {
+          "action": "Save the user profile.",
+          "expected_result": "User is saved without error."
+        },
+        {
+          "action": "Log in as maxuser and verify access to a sample function from each role.",
+          "expected_result": "All functions are accessible."
+        }
+      ],
+      "expected_result": "System handles the maximum allowed role assignments without performance degradation.",
+      "business_rules": "Role assignment limits must be respected (inferred from typical system constraints).",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification"
+      ]
+    },
+    {
+      "tc_name": "Toggle Enhanced Access Data Ingestion Feature On/Off",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Feature Configuration",
+      "process_name": "Advanced Access Controls",
+      "preconditions": "Feature flag for Enhanced Access Data Ingestion is available in Setup.",
+      "test_data": "Feature State: Disabled \u2192 Enabled",
+      "steps": [
+        {
+          "action": "Navigate to Feature Management page.",
+          "expected_result": "Feature list displayed."
+        },
+        {
+          "action": "Set Enhanced Access Data Ingestion to 'Disabled' and save.",
+          "expected_result": "Feature is turned off."
+        },
+        {
+          "action": "Attempt to ingest an ARCS file.",
+          "expected_result": "System blocks ingestion with a message that the feature is disabled."
+        },
+        {
+          "action": "Set the feature to 'Enabled' and save.",
+          "expected_result": "Feature is turned on."
+        },
+        {
+          "action": "Ingest the same ARCS file.",
+          "expected_result": "Ingestion succeeds."
+        }
+      ],
+      "expected_result": "Feature toggle correctly controls ingestion capability.",
+      "business_rules": "Feature can be opted\u2011in or out (Evidence 4).",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
+      ]
+    },
+    {
+      "tc_name": "Assign Data Access Set to Role Without Required Security Privilege",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Planning Security Assignment",
+      "process_name": "Advanced Access Controls",
+      "preconditions": "User performing assignment lacks 'Administer Planning Security' privilege.",
+      "test_data": "Role: Planner_Finance, Access Set: BU_Finance",
+      "steps": [
+        {
+          "action": "Log in as a user without planning security privilege.",
+          "expected_result": "User dashboard loads."
+        },
+        {
+          "action": "Navigate to Administer Planning Security page.",
+          "expected_result": "Access denied or limited functionality."
+        },
+        {
+          "action": "Attempt to assign the BU_Finance access set to Planner_Finance role.",
+          "expected_result": "System raises an authorization error."
+        }
+      ],
+      "expected_result": "Assignment is blocked and appropriate error is shown.",
+      "business_rules": "Only users with proper security privilege can assign access sets (Evidence 6).",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
+      ]
+    },
+    {
+      "tc_name": "Validate Person Type Restriction on Role Assignment",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Role Assignment",
+      "process_name": "Advanced Access Controls",
+      "preconditions": "Role 'General Accountant' is limited to Person Type = Employee.",
+      "test_data": "User: contractor1, Person Type: Contractor, Role: General Accountant",
+      "steps": [
+        {
+          "action": "Navigate to Role Assignment screen.",
+          "expected_result": "Screen displayed."
+        },
+        {
+          "action": "Select contractor1 and attempt to assign General Accountant role.",
+          "expected_result": "System checks person type restriction."
+        },
+        {
+          "action": "Attempt to save the assignment.",
+          "expected_result": "Validation error indicating role not applicable to contractor."
+        }
+      ],
+      "expected_result": "Role cannot be assigned to a user with incompatible person type.",
+      "business_rules": "Person type must match role eligibility (derived from Evidence 1 and 7).",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:38.978994+00:00"
+}

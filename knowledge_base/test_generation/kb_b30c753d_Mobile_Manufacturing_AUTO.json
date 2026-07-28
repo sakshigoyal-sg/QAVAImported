@@ -1,0 +1,608 @@
+{
+  "kb_id": "b30c753d-7853-4db8-97d7-904662a9827a",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T00:31:00.583921+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T00:31:00.583928+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Mobile Manufacturing",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Mobile Manufacturing \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "(boundary",
+    "(labor)",
+    "(rejects)",
+    "attempt",
+    "auto",
+    "charge",
+    "completion",
+    "device",
+    "handheld",
+    "insufficient",
+    "integer",
+    "issue",
+    "license",
+    "material",
+    "materials",
+    "maximum",
+    "mobile manufacturing",
+    "module_seed",
+    "operation",
+    "plate",
+    "quantity",
+    "rejection",
+    "report",
+    "resource",
+    "return",
+    "reverse",
+    "scrap",
+    "using",
+    "variance",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 6,
+    "negative_count": 3,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Mobile Manufacturing \u2014 Coverage Expansion",
+    "module": "Mobile Manufacturing",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "MOBI-1",
+        "description": "Issue Materials Using License Plate on Handheld"
+      },
+      {
+        "fr_id": "MOBI-2",
+        "description": "Return Materials Using Handheld Device"
+      },
+      {
+        "fr_id": "MOBI-3",
+        "description": "Report Operation Completion with Variance"
+      },
+      {
+        "fr_id": "MOBI-4",
+        "description": "Report Operation Rejection (Rejects) via Handheld"
+      },
+      {
+        "fr_id": "MOBI-5",
+        "description": "Report Scrap Quantity Using Handheld"
+      },
+      {
+        "fr_id": "MOBI-6",
+        "description": "Charge Resource (Labor) via Handheld"
+      },
+      {
+        "fr_id": "MOBI-7",
+        "description": "Reverse Charge Resource via Handheld"
+      },
+      {
+        "fr_id": "MOBI-8",
+        "description": "Attempt Material Issue with Insufficient Inventory"
+      },
+      {
+        "fr_id": "MOBI-9",
+        "description": "Attempt Return of Material Not Previously Issued"
+      },
+      {
+        "fr_id": "MOBI-10",
+        "description": "Issue Maximum Integer Quantity (Boundary Test)"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Issue Materials Using License Plate on Handheld",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Material Issue",
+      "process_name": "Mobile Manufacturing",
+      "preconditions": "Work Order is released; material inventory is available; handheld device is logged in with appropriate role.",
+      "test_data": "Work Order #WO12345, License Plate #LP9876, Material Item #MAT001, Quantity 10",
+      "steps": [
+        {
+          "action": "On the Industrial Handheld Device, open the Mobile Manufacturing application and select 'Issue Materials'.",
+          "expected_result": "Issue Materials screen is displayed."
+        },
+        {
+          "action": "Enter the License Plate number LP9876 and scan the material barcode for MAT001.",
+          "expected_result": "Material is recognized and displayed with available quantity."
+        },
+        {
+          "action": "Enter quantity 10 and confirm the issue.",
+          "expected_result": "System records the issue, updates on\u2011hand inventory, and shows a confirmation message."
+        }
+      ],
+      "expected_result": "Materials are issued from inventory, on\u2011hand quantity is reduced by 10, and the transaction is posted to the work order.",
+      "business_rules": "Material issue must decrement inventory; license plate must be associated with the work order.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Define Manufacturing Environment > Define Manufacturing Materials",
+        "Plan to Produce > Production > Execute Production > Issue and Dispense Materials"
+      ]
+    },
+    {
+      "tc_name": "Return Materials Using Handheld Device",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Material Return",
+      "process_name": "Mobile Manufacturing",
+      "preconditions": "Materials previously issued to the work order; handheld device logged in.",
+      "test_data": "Work Order #WO12345, License Plate #LP9876, Material Item #MAT001, Return Quantity 4",
+      "steps": [
+        {
+          "action": "Navigate to 'Return Materials' on the handheld.",
+          "expected_result": "Return Materials screen appears."
+        },
+        {
+          "action": "Enter License Plate LP9876 and scan MAT001.",
+          "expected_result": "Material is displayed with previously issued quantity."
+        },
+        {
+          "action": "Enter return quantity 4 and confirm.",
+          "expected_result": "System adds 4 units back to inventory and updates the work order's material balance."
+        }
+      ],
+      "expected_result": "Returned quantity is added back to inventory and reflected in the work order.",
+      "business_rules": "Return quantity cannot exceed previously issued quantity.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Define Manufacturing Environment > Define Manufacturing Materials",
+        "Order to Cash > Order Fulfillment > Manage Returns > Authorize Return"
+      ]
+    },
+    {
+      "tc_name": "Report Operation Completion with Variance",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Operation Reporting",
+      "process_name": "Mobile Manufacturing",
+      "preconditions": "Work Order with operation scheduled; handheld device logged in.",
+      "test_data": "Work Order #WO12345, Operation #OP10, Planned Output 100, Actual Output 95",
+      "steps": [
+        {
+          "action": "Select 'Report Operation Completion' on the handheld.",
+          "expected_result": "Operation Completion screen is shown."
+        },
+        {
+          "action": "Enter operation identifier OP10, actual output 95, and reason for variance.",
+          "expected_result": "System accepts the variance and records the completion."
+        },
+        {
+          "action": "Submit the report.",
+          "expected_result": "Work order status updates to 'Completed' for the operation; variance is logged."
+        }
+      ],
+      "expected_result": "Operation is marked completed with recorded variance; downstream processes receive the actual output quantity.",
+      "business_rules": "Actual output may differ from planned; variance must be captured.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Report Operation Rejection (Rejects) via Handheld",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Reject Management",
+      "process_name": "Mobile Manufacturing",
+      "preconditions": "Work Order in production; handheld device logged in; reject reason codes configured.",
+      "test_data": "Work Order #WO12345, Operation #OP20, Reject Quantity 3, Reject Reason 'Defect A'",
+      "steps": [
+        {
+          "action": "Open 'Report Rejection' on the handheld.",
+          "expected_result": "Rejection entry screen appears."
+        },
+        {
+          "action": "Enter operation OP20, reject quantity 3, select reason 'Defect A'.",
+          "expected_result": "Reject entry is validated."
+        },
+        {
+          "action": "Confirm the reject.",
+          "expected_result": "System records the reject and updates the operation's scrap/reject totals."
+        }
+      ],
+      "expected_result": "Reject quantity is recorded, inventory is adjusted for rejected material, and the work order reflects the reject.",
+      "business_rules": "Reject quantity must be \u2264 quantity processed; reject reason must be from configured list.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
+      ]
+    },
+    {
+      "tc_name": "Report Scrap Quantity Using Handheld",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Scrap Reporting",
+      "process_name": "Mobile Manufacturing",
+      "preconditions": "Work Order active; handheld device logged in.",
+      "test_data": "Work Order #WO12345, Operation #OP30, Scrap Quantity 2, Scrap Reason 'Damaged'",
+      "steps": [
+        {
+          "action": "Select 'Report Scrap' on the handheld.",
+          "expected_result": "Scrap entry screen is displayed."
+        },
+        {
+          "action": "Enter operation OP30, scrap quantity 2, and reason 'Damaged'.",
+          "expected_result": "Scrap entry is accepted."
+        },
+        {
+          "action": "Submit.",
+          "expected_result": "System posts the scrap, reduces inventory, and updates cost of the work order."
+        }
+      ],
+      "expected_result": "Scrap is recorded, inventory is decremented, and cost impact is reflected.",
+      "business_rules": "Scrap quantity cannot exceed processed quantity; reason must be predefined.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Charge Resource (Labor) via Handheld",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Resource Charging",
+      "process_name": "Mobile Manufacturing",
+      "preconditions": "Work Order released; resource (labor) assigned; handheld device logged in.",
+      "test_data": "Work Order #WO12345, Resource #RES001, Charge Hours 1.5, Rate $40/hr",
+      "steps": [
+        {
+          "action": "Navigate to 'Charge Resource' on the handheld.",
+          "expected_result": "Resource charging screen appears."
+        },
+        {
+          "action": "Select resource RES001, enter 1.5 hours, confirm rate.",
+          "expected_result": "Charge amount $60 is calculated."
+        },
+        {
+          "action": "Submit the charge.",
+          "expected_result": "System records the charge against the work order and updates cost totals."
+        }
+      ],
+      "expected_result": "Labor charge is posted, cost is added to the work order, and resource utilization is updated.",
+      "business_rules": "Charge hours must be a positive number; rate is taken from resource profile.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules",
+        "Lead to Order > Sales > Manage Enterprise Resource Information > Manage Resource Information"
+      ]
+    },
+    {
+      "tc_name": "Reverse Charge Resource via Handheld",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Resource Charging",
+      "process_name": "Mobile Manufacturing",
+      "preconditions": "Resource charge previously posted on the work order; handheld device logged in.",
+      "test_data": "Work Order #WO12345, Resource #RES001, Reverse Hours 1.5",
+      "steps": [
+        {
+          "action": "Open 'Reverse Charge' on the handheld.",
+          "expected_result": "Reverse charge screen is shown."
+        },
+        {
+          "action": "Select the prior charge entry for RES001 and enter reverse quantity 1.5.",
+          "expected_result": "System validates that reverse quantity matches original charge."
+        },
+        {
+          "action": "Confirm reversal.",
+          "expected_result": "Charge is removed and cost totals are adjusted."
+        }
+      ],
+      "expected_result": "Original charge is reversed, cost impact is negated, and resource utilization is restored.",
+      "business_rules": "Reverse quantity cannot exceed original charged quantity.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules",
+        "Hire to Retire > Employee Lifecycle > Manage Separations > Reverse or Correct Termination"
+      ]
+    },
+    {
+      "tc_name": "Attempt Material Issue with Insufficient Inventory",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Material Issue",
+      "process_name": "Mobile Manufacturing",
+      "preconditions": "Inventory on hand for MAT002 is 5 units; work order requests 10 units; handheld device logged in.",
+      "test_data": "Work Order #WO54321, Material #MAT002, Requested Quantity 10",
+      "steps": [
+        {
+          "action": "Navigate to 'Issue Materials' and enter material MAT002 with quantity 10.",
+          "expected_result": "System checks inventory availability."
+        },
+        {
+          "action": "Attempt to confirm issue.",
+          "expected_result": "Error message displayed: 'Insufficient inventory to fulfill request' and issue is blocked."
+        }
+      ],
+      "expected_result": "Material issue is prevented; appropriate error is shown; inventory remains unchanged.",
+      "business_rules": "Issue quantity must not exceed available on\u2011hand inventory.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Attempt Return of Material Not Previously Issued",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Material Return",
+      "process_name": "Mobile Manufacturing",
+      "preconditions": "No prior issue record for MAT003 on the selected work order; handheld device logged in.",
+      "test_data": "Work Order #WO67890, Material #MAT003, Return Quantity 2",
+      "steps": [
+        {
+          "action": "Open 'Return Materials' and enter MAT003 with quantity 2.",
+          "expected_result": "System validates prior issue history."
+        },
+        {
+          "action": "Confirm return.",
+          "expected_result": "Error message displayed: 'No issued quantity found for this material on the work order'."
+        }
+      ],
+      "expected_result": "Return is rejected; inventory unchanged; error is logged.",
+      "business_rules": "Return can only be performed for material previously issued to the same work order.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Returns > Authorize Return",
+        "Order to Cash > Order Fulfillment > Manage Returns > Analyze Return"
+      ]
+    },
+    {
+      "tc_name": "Issue Maximum Integer Quantity (Boundary Test)",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Material Issue",
+      "process_name": "Mobile Manufacturing",
+      "preconditions": "Material MAT004 has inventory of 9999 units; integer quantity enforcement is enabled; handheld device logged in.",
+      "test_data": "Work Order #WO11111, Material #MAT004, Issue Quantity 9999",
+      "steps": [
+        {
+          "action": "Select 'Issue Materials', enter MAT004, quantity 9999.",
+          "expected_result": "System accepts the integer quantity."
+        },
+        {
+          "action": "Confirm issue.",
+          "expected_result": "Inventory reduced to 0; transaction succeeds."
+        }
+      ],
+      "expected_result": "Maximum integer quantity is successfully issued without error.",
+      "business_rules": "Quantities must be whole numbers when integer enforcement is active.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Route and Assign Issue"
+      ]
+    },
+    {
+      "tc_name": "Report Operation Completion While Device Offline",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Operation Reporting",
+      "process_name": "Mobile Manufacturing",
+      "preconditions": "Handheld device loses network connectivity; work order operation is ready to be reported.",
+      "test_data": "Work Order #WO22222, Operation #OP40, Output Quantity 50",
+      "steps": [
+        {
+          "action": "Attempt to open 'Report Operation Completion' while offline.",
+          "expected_result": "Application switches to offline mode and allows entry."
+        },
+        {
+          "action": "Enter operation details and submit.",
+          "expected_result": "Transaction is queued locally with status 'Pending Sync'."
+        },
+        {
+          "action": "Restore network connectivity.",
+          "expected_result": "Queued transaction syncs automatically and updates the server."
+        }
+      ],
+      "expected_result": "Operation completion is recorded after sync; no data loss occurs.",
+      "business_rules": "Offline entries must be queued and synchronized when connectivity is restored.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Feature Disabled When Opt\u2011In Not Configured",
+      "test_type": "Configuration",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Feature Enablement",
+      "process_name": "Mobile Manufacturing",
+      "preconditions": "Mobile Manufacturing features have not been opted\u2011in in Plant Parameters; user has appropriate role.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Log in to handheld and navigate to Mobile Manufacturing menu.",
+          "expected_result": "Menu items for 'Issue Materials', 'Report Operation', etc. are not visible."
+        },
+        {
+          "action": "Attempt to access a URL directly for the Issue Materials page.",
+          "expected_result": "System redirects to a 'Feature not enabled' page."
+        }
+      ],
+      "expected_result": "Mobile Manufacturing functionality is inaccessible until opt\u2011in is completed.",
+      "business_rules": "Features requiring opt\u2011in are hidden/disabled until configuration is performed.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods",
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration"
+      ]
+    },
+    {
+      "tc_name": "Inventory Update After Material Issue Integration Test",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Integration",
+      "process_name": "Mobile Manufacturing",
+      "preconditions": "Central Inventory system is operational; work order exists; handheld device logged in.",
+      "test_data": "Work Order #WO33333, Material #MAT005, Issue Quantity 20",
+      "steps": [
+        {
+          "action": "Issue material via handheld as per normal flow.",
+          "expected_result": "Issue transaction is posted."
+        },
+        {
+          "action": "Query central inventory for MAT005.",
+          "expected_result": "On\u2011hand quantity reflects a reduction of 20 units."
+        },
+        {
+          "action": "Verify that the work order's material reservation reflects the issued quantity.",
+          "expected_result": "Reservation status shows 'Issued' for 20 units."
+        }
+      ],
+      "expected_result": "Material issue is correctly propagated to the central inventory and work order reservation.",
+      "business_rules": "Material issue must synchronize with inventory management in real time.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Test and Accept Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory"
+      ]
+    },
+    {
+      "tc_name": "Finished Goods Inventory Reconciliation After Operation Completion",
+      "test_type": "Reconciliation",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Reconciliation",
+      "process_name": "Mobile Manufacturing",
+      "preconditions": "Work order completed; operation final output reported; inventory ledger available.",
+      "test_data": "Work Order #WO44444, Final Output Quantity 120",
+      "steps": [
+        {
+          "action": "Report final operation completion via handheld.",
+          "expected_result": "Completion is posted."
+        },
+        {
+          "action": "Run inventory reconciliation report for the finished good item.",
+          "expected_result": "Report shows on\u2011hand quantity increased by 120 units."
+        },
+        {
+          "action": "Validate that the work order status is 'Closed'.",
+          "expected_result": "Work order shows closed."
+        }
+      ],
+      "expected_result": "Finished goods inventory reflects the produced quantity and work order is closed.",
+      "business_rules": "Completion of final operation updates finished goods inventory and closes the work order.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods",
+        "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Manage Receipts of Goods into Inventory"
+      ]
+    },
+    {
+      "tc_name": "Bulk Issue of 100 Materials Within Performance Threshold",
+      "test_type": "Performance",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Performance",
+      "process_name": "Mobile Manufacturing",
+      "preconditions": "Handheld device connected to network; 100 material lines prepared in a batch file; work order ready.",
+      "test_data": "Work Order #WO55555, 100 material lines each with quantity 1",
+      "steps": [
+        {
+          "action": "Import the batch file using the handheld's bulk issue function.",
+          "expected_result": "Batch is processed."
+        },
+        {
+          "action": "Measure time from import start to completion.",
+          "expected_result": "Processing completes within 30 seconds."
+        }
+      ],
+      "expected_result": "All 100 material issues are posted successfully within the defined performance limit.",
+      "business_rules": "Bulk operations should meet acceptable response times for shop\u2011floor efficiency.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Analyze Materials Management and Logistics > Analyze Materials Management and Logistics Performance",
+        "Plan to Produce > Production > Define Manufacturing Environment > Define Manufacturing Materials"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:36:47.217781+00:00"
+}

@@ -1,0 +1,613 @@
+{
+  "kb_id": "5b8da03c-77bd-4fef-a3ca-8dbd396dbb99",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:39:50.477527+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:39:50.477532+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Performance Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "analytics",
+    "annual",
+    "anytime",
+    "attempt",
+    "auto",
+    "automatic",
+    "autosave",
+    "calculate",
+    "competencies",
+    "create",
+    "creates",
+    "display",
+    "distribution",
+    "document",
+    "evaluate",
+    "interval",
+    "maximum",
+    "missing",
+    "module_seed",
+    "percentages",
+    "performance",
+    "performance management",
+    "profile",
+    "questionnaire",
+    "rating",
+    "required",
+    "respects",
+    "score",
+    "specialist",
+    "standard",
+    "submit",
+    "total",
+    "triggers",
+    "verify",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 6,
+    "negative_count": 4,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Performance Management \u2014 Coverage Expansion",
+    "module": "Performance Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "PERF-1",
+        "description": "HR Specialist creates standard annual performance document for active employee"
+      },
+      {
+        "fr_id": "PERF-2",
+        "description": "HR Specialist creates anytime performance document for contingent worker"
+      },
+      {
+        "fr_id": "PERF-3",
+        "description": "Attempt to create performance document for worker lacking manager record"
+      },
+      {
+        "fr_id": "PERF-4",
+        "description": "Evaluate competencies and verify profile competency proficiency update"
+      },
+      {
+        "fr_id": "PERF-5",
+        "description": "Calculate total score for questionnaire with scoring enabled"
+      },
+      {
+        "fr_id": "PERF-6",
+        "description": "Submit performance document missing required rating field"
+      },
+      {
+        "fr_id": "PERF-7",
+        "description": "Create performance document with maximum allowed sections"
+      },
+      {
+        "fr_id": "PERF-8",
+        "description": "Verify autosave interval triggers automatic save"
+      },
+      {
+        "fr_id": "PERF-9",
+        "description": "Analytics display respects performance document end date range"
+      },
+      {
+        "fr_id": "PERF-10",
+        "description": "Rating distribution percentages sum to 100% after edit"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "HR Specialist creates standard annual performance document for active employee",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Performance Document Creation",
+      "process_name": "Performance Management",
+      "preconditions": "HR specialist has security access; employee has an active assignment with a manager record; performance template for annual review is defined.",
+      "test_data": "Employee ID: 12345; Template: Annual Review; Document Type: Standard",
+      "steps": [
+        {
+          "action": "Navigate to Performance Management work area and select 'Create Performance Document'.",
+          "expected_result": "Create Performance Document page opens."
+        },
+        {
+          "action": "Enter employee ID 12345, select the Annual Review template, and choose 'Standard' document type.",
+          "expected_result": "Document header populated with employee and template details."
+        },
+        {
+          "action": "Save the document.",
+          "expected_result": "Performance document is created with status 'In Progress' and appears in the employee's document list."
+        }
+      ],
+      "expected_result": "Standard performance document is successfully created and linked to the employee\u2019s assignment.",
+      "business_rules": "HR specialists can create one standard performance document per assignment for annual evaluations.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
+      ]
+    },
+    {
+      "tc_name": "HR Specialist creates anytime performance document for contingent worker",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Performance Document Creation",
+      "process_name": "Performance Management",
+      "preconditions": "HR specialist has security access; contingent worker record exists with a manager record; anytime template is defined.",
+      "test_data": "Worker ID: C5678; Template: Project Evaluation; Document Type: Anytime",
+      "steps": [
+        {
+          "action": "Navigate to Performance Management and choose 'Create Performance Document'.",
+          "expected_result": "Create Performance Document page appears."
+        },
+        {
+          "action": "Enter worker ID C5678, select Project Evaluation template, and choose 'Anytime' document type.",
+          "expected_result": "Document header shows contingent worker and template."
+        },
+        {
+          "action": "Save the document.",
+          "expected_result": "Anytime performance document is created and listed under the worker\u2019s documents."
+        }
+      ],
+      "expected_result": "Anytime performance document is created for the contingent worker without errors.",
+      "business_rules": "HR specialists can create multiple anytime performance documents per assignment for any worker type.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Place or Renew Placement of a Contingent Worker",
+        "Hire to Retire > Employee Lifecycle > Manage Separations > End Contingent Worker Placement"
+      ]
+    },
+    {
+      "tc_name": "Attempt to create performance document for worker lacking manager record",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Performance Document Creation",
+      "process_name": "Performance Management",
+      "preconditions": "HR specialist has security access; worker record exists but manager field is blank.",
+      "test_data": "Worker ID: 99999; Template: Annual Review; Document Type: Standard",
+      "steps": [
+        {
+          "action": "Navigate to 'Create Performance Document' and enter worker ID 99999.",
+          "expected_result": "System validates manager record."
+        },
+        {
+          "action": "Attempt to save the document.",
+          "expected_result": "Error message displayed: 'Cannot create performance document because the worker does not have a manager record.'"
+        }
+      ],
+      "expected_result": "Performance document creation is blocked with appropriate error.",
+      "business_rules": "A worker must have a manager record before a performance document can be created.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Evaluate Worker Performance",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Record Asset Acquisition"
+      ]
+    },
+    {
+      "tc_name": "Evaluate competencies and verify profile competency proficiency update",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Competency Evaluation",
+      "process_name": "Performance Management",
+      "preconditions": "Performance document is in 'In Progress' status; competencies are defined in the template; employee profile exists.",
+      "test_data": "Competency A rating: 4 (Proficient); Competency B rating: 3 (Developing)",
+      "steps": [
+        {
+          "action": "Open the performance document and navigate to the Competencies section.",
+          "expected_result": "List of competencies with rating fields appears."
+        },
+        {
+          "action": "Enter ratings for Competency A and B and add comments.",
+          "expected_result": "Ratings are accepted."
+        },
+        {
+          "action": "Submit the performance document.",
+          "expected_result": "Document status changes to 'Completed'."
+        },
+        {
+          "action": "View the employee\u2019s person profile.",
+          "expected_result": "Competency proficiency levels reflect the ratings entered in the performance document."
+        }
+      ],
+      "expected_result": "Employee profile competency levels are updated to match the evaluated ratings.",
+      "business_rules": "When a performance document is completed, competency proficiency levels on the worker\u2019s profile are updated.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Evaluate Worker Performance",
+        "Source to Pay > Payables > Analyze Procurement > Evaluate Procurement Performance"
+      ]
+    },
+    {
+      "tc_name": "Calculate total score for questionnaire with scoring enabled",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Questionnaire Evaluation",
+      "process_name": "Performance Management",
+      "preconditions": "Performance document includes a questionnaire configured with scoring; manager has access to the document.",
+      "test_data": "Question 1 score: 5; Question 2 score: 3; Question 3 score: 4",
+      "steps": [
+        {
+          "action": "Open the manager\u2019s performance document and go to the Questionnaire section.",
+          "expected_result": "Questionnaire with scoring fields is displayed."
+        },
+        {
+          "action": "Enter scores 5, 3, and 4 for the three questions.",
+          "expected_result": "Scores are accepted."
+        },
+        {
+          "action": "Click 'Calculate Total Score'.",
+          "expected_result": "Total score displayed as 12 (or calculated per configuration)."
+        }
+      ],
+      "expected_result": "System correctly aggregates individual question scores into a total score.",
+      "business_rules": "When a questionnaire has scoring enabled, total scores are calculated from individual question scores.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
+      ]
+    },
+    {
+      "tc_name": "Submit performance document missing required rating field",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Performance Document Submission",
+      "process_name": "Performance Management",
+      "preconditions": "Performance document is in 'In Progress' status; template defines a mandatory rating field.",
+      "test_data": "Rating field left blank",
+      "steps": [
+        {
+          "action": "Attempt to submit the performance document without entering the mandatory rating.",
+          "expected_result": "System validates required fields."
+        },
+        {
+          "action": "Click 'Submit'.",
+          "expected_result": "Error message displayed: 'Required rating field is missing.'"
+        }
+      ],
+      "expected_result": "Submission is prevented until the mandatory rating is provided.",
+      "business_rules": "All mandatory fields in a performance document must be completed before submission.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance"
+      ]
+    },
+    {
+      "tc_name": "Create performance document with maximum allowed sections",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Performance Document Structure",
+      "process_name": "Performance Management",
+      "preconditions": "Performance template allows up to 10 sections; HR specialist has access.",
+      "test_data": "10 sections each with a single question or competency.",
+      "steps": [
+        {
+          "action": "Create a new performance document using a template that contains 10 sections.",
+          "expected_result": "Document is created with all sections displayed."
+        },
+        {
+          "action": "Enter minimal data in each section and submit.",
+          "expected_result": "Document submits successfully without truncation errors."
+        }
+      ],
+      "expected_result": "Performance document handles the maximum number of sections without error.",
+      "business_rules": "Templates may define a limit on the number of sections; system must support the defined maximum.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Verify autosave interval triggers automatic save",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Performance Document Settings",
+      "process_name": "Performance Management",
+      "preconditions": "Performance Management Settings have autosave interval set to 2 minutes; a performance document is open in edit mode.",
+      "test_data": "No manual save action for 2 minutes.",
+      "steps": [
+        {
+          "action": "Open a performance document and make a change (e.g., add a comment).",
+          "expected_result": "Change is reflected in the UI but not yet saved."
+        },
+        {
+          "action": "Wait for 2 minutes without clicking Save.",
+          "expected_result": "System automatically saves the document."
+        },
+        {
+          "action": "Refresh the page.",
+          "expected_result": "The previously entered comment persists, confirming autosave occurred."
+        }
+      ],
+      "expected_result": "Document is automatically saved after the configured autosave interval.",
+      "business_rules": "Autosave interval defines the number of minutes before a performance document is saved automatically.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
+      ]
+    },
+    {
+      "tc_name": "Analytics display respects performance document end date range",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Analytics Integration",
+      "process_name": "Performance Management",
+      "preconditions": "Performance Management analytics model is configured with a display range of 3 years past and future based on document end date.",
+      "test_data": "Performance document end date: 2025-12-31",
+      "steps": [
+        {
+          "action": "Create a performance document with end date 2025-12-31.",
+          "expected_result": "Document saved with specified end date."
+        },
+        {
+          "action": "Open the Performance Management analytics dashboard.",
+          "expected_result": "Dashboard shows documents within the configured date range."
+        },
+        {
+          "action": "Verify that the newly created document appears in the analytics view.",
+          "expected_result": "Document is displayed because its end date falls within the 3\u2011year window."
+        }
+      ],
+      "expected_result": "Analytics correctly includes the document based on its end date.",
+      "business_rules": "Analytics display range is determined by the number of years before and after the document end date.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
+      ]
+    },
+    {
+      "tc_name": "Rating distribution percentages sum to 100% after edit",
+      "test_type": "Reconciliation",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Rating Distribution Configuration",
+      "process_name": "Performance Management",
+      "preconditions": "Rating distribution for overall performance is editable; current percentages are 30%, 40%, 30%.",
+      "test_data": "Edit percentages to 25%, 50%, 25%",
+      "steps": [
+        {
+          "action": "Navigate to 'Manage Rating Distributions' and edit the distribution values.",
+          "expected_result": "Edit screen shows current percentages."
+        },
+        {
+          "action": "Enter new percentages 25, 50, 25 and save.",
+          "expected_result": "System validates that total equals 100% and saves."
+        },
+        {
+          "action": "Run a report on rating distribution totals.",
+          "expected_result": "Report shows total of 100% across all rating levels."
+        }
+      ],
+      "expected_result": "Edited rating distribution is accepted only when percentages total 100% and the report reflects this.",
+      "business_rules": "Rating distribution percentages must always sum to 100%.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
+      ]
+    },
+    {
+      "tc_name": "Create performance document for suspended worker",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Performance Document Creation",
+      "process_name": "Performance Management",
+      "preconditions": "HR specialist has security access; worker status is 'Suspended' with an active assignment record.",
+      "test_data": "Worker ID: 77777; Template: Annual Review; Document Type: Standard",
+      "steps": [
+        {
+          "action": "Select 'Create Performance Document' and enter worker ID 77777.",
+          "expected_result": "System allows selection despite suspended status."
+        },
+        {
+          "action": "Choose Annual Review template and Standard document type, then save.",
+          "expected_result": "Performance document is created and linked to the suspended worker."
+        }
+      ],
+      "expected_result": "Standard performance document is successfully created for a suspended worker.",
+      "business_rules": "HR specialists can create performance documents for suspended or terminated workers.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Evaluate Worker Performance",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Manager attempts evaluation without sufficient security",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Performance Evaluation Access",
+      "process_name": "Performance Management",
+      "preconditions": "Manager user does not have the 'Performance Evaluation' role assigned.",
+      "test_data": "Target employee ID: 12345",
+      "steps": [
+        {
+          "action": "Log in as the manager and navigate to the employee\u2019s performance document.",
+          "expected_result": "Access denied message appears."
+        },
+        {
+          "action": "Attempt to open the evaluation page.",
+          "expected_result": "System blocks access and displays 'Insufficient privileges to evaluate this worker.'"
+        }
+      ],
+      "expected_result": "Evaluation functionality is blocked for users lacking proper security.",
+      "business_rules": "Only users with appropriate security roles can evaluate performance documents.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
+      ]
+    },
+    {
+      "tc_name": "Link SMART goal to performance document and verify tracking",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Goal Management Integration",
+      "process_name": "Performance Management",
+      "preconditions": "SMART goal is defined in Goal Management; performance document template includes a 'Goals' section.",
+      "test_data": "Goal ID: G001; Goal description: Increase sales by 10%; Target date: 2024-12-31",
+      "steps": [
+        {
+          "action": "Open the performance document and navigate to the Goals section.",
+          "expected_result": "Section for linking goals is displayed."
+        },
+        {
+          "action": "Search for and select Goal ID G001.",
+          "expected_result": "Goal is linked to the performance document."
+        },
+        {
+          "action": "Save the performance document.",
+          "expected_result": "Document saves with the linked goal."
+        },
+        {
+          "action": "Later, view the goal in Goal Management.",
+          "expected_result": "Goal shows status 'Linked to Performance Document' and progress can be tracked."
+        }
+      ],
+      "expected_result": "SMART goal is successfully linked and visible in both performance and goal work areas.",
+      "business_rules": "Goals can be associated with performance documents to enable joint tracking.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
+      ]
+    },
+    {
+      "tc_name": "Descriptive flexfield validation prevents invalid data entry",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Descriptive Flexfields",
+      "process_name": "Performance Management",
+      "preconditions": "A descriptive flexfield on performance documents is configured with validation rule: value must be numeric between 1 and 5.",
+      "test_data": "Entered value: 'ABC'",
+      "steps": [
+        {
+          "action": "Open a performance document and locate the custom flexfield.",
+          "expected_result": "Flexfield input appears."
+        },
+        {
+          "action": "Enter 'ABC' into the flexfield and attempt to save.",
+          "expected_result": "Validation error displayed: 'Value must be a number between 1 and 5.'"
+        }
+      ],
+      "expected_result": "Document cannot be saved until the flexfield contains a valid numeric value.",
+      "business_rules": "Descriptive flexfield validation rules are enforced on save.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Incentive Compensation > Collect Transactions and Performance Data",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Eligibility batch process includes correct workers based on profile",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Eligibility Processing",
+      "process_name": "Performance Management",
+      "preconditions": "Eligibility profile defined to include workers with job family 'Sales' and active status; batch process is scheduled.",
+      "test_data": "Worker A (Sales, Active), Worker B (HR, Active), Worker C (Sales, Inactive)",
+      "steps": [
+        {
+          "action": "Run the eligibility batch process.",
+          "expected_result": "Batch job executes."
+        },
+        {
+          "action": "Review batch output list.",
+          "expected_result": "Only Worker A appears in the eligible list."
+        }
+      ],
+      "expected_result": "Eligibility batch correctly filters workers according to the defined profile criteria.",
+      "business_rules": "Eligibility profiles determine which workers are eligible for performance document creation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Condition Based Maintenance Requirements",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:26.186325+00:00"
+}

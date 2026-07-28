@@ -1,0 +1,503 @@
+{
+  "kb_id": "5866ca9b-af90-40f2-ab17-ab0fea510e1b",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-27T18:10:25.553675+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-25T18:10:25.553680+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Lifecycle Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Product Lifecycle Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "access",
+    "advisor",
+    "agent:",
+    "assignment",
+    "assistant",
+    "auto",
+    "clipboard",
+    "component",
+    "create",
+    "edit",
+    "formulas",
+    "functionality",
+    "invalid",
+    "module_seed",
+    "navigator",
+    "processes",
+    "product",
+    "product lifecycle management",
+    "redwood:",
+    "replacement",
+    "saved",
+    "scheduled",
+    "search",
+    "secure",
+    "tagging",
+    "using",
+    "workflows"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 14,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 7,
+    "negative_count": 4,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Product Lifecycle Management \u2014 Coverage Expansion",
+    "module": "Product Lifecycle Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "PROD-1",
+        "description": "Navigator Access"
+      },
+      {
+        "fr_id": "PROD-2",
+        "description": "Saved Search"
+      },
+      {
+        "fr_id": "PROD-3",
+        "description": "Tagging"
+      },
+      {
+        "fr_id": "PROD-4",
+        "description": "Clipboard Functionality"
+      },
+      {
+        "fr_id": "PROD-5",
+        "description": "Scheduled Processes"
+      },
+      {
+        "fr_id": "PROD-6",
+        "description": "AI Agent: Product 360 Advisor"
+      },
+      {
+        "fr_id": "PROD-7",
+        "description": "AI Agent: Component Replacement Assistant"
+      },
+      {
+        "fr_id": "PROD-8",
+        "description": "Redwood: Create and Edit Formulas"
+      },
+      {
+        "fr_id": "PROD-9",
+        "description": "Redwood: Secure Workflows Using Access Control Lists"
+      },
+      {
+        "fr_id": "PROD-10",
+        "description": "Invalid Tag Assignment"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Navigator Access",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Product Lifecycle Management Navigator",
+      "process_name": "Product Lifecycle Management",
+      "preconditions": "User has access to the News Feed page",
+      "test_data": "",
+      "steps": [
+        {
+          "action": "Click the Product Management icon on the News Feed page",
+          "expected_result": "Product Lifecycle Management Navigator is displayed"
+        }
+      ],
+      "expected_result": "User can access the Product Lifecycle Management Navigator",
+      "business_rules": "",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Saved Search",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Product Lifecycle Management Navigator",
+      "process_name": "Product Lifecycle Management",
+      "preconditions": "User has access to the Product Lifecycle Management Navigator",
+      "test_data": "",
+      "steps": [
+        {
+          "action": "Create a new saved search",
+          "expected_result": "Saved search is created successfully"
+        },
+        {
+          "action": "Refine the search further",
+          "expected_result": "Search results are updated correctly"
+        }
+      ],
+      "expected_result": "User can create and refine saved searches",
+      "business_rules": "",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Tagging",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Product Lifecycle Management Navigator",
+      "process_name": "Product Lifecycle Management",
+      "preconditions": "User has access to the Product Lifecycle Management Navigator",
+      "test_data": "",
+      "steps": [
+        {
+          "action": "Assign a tag to a saved search",
+          "expected_result": "Tag is assigned successfully"
+        },
+        {
+          "action": "Search for tagged objects using the Tag filter",
+          "expected_result": "Correct results are displayed"
+        }
+      ],
+      "expected_result": "User can assign and search using tags",
+      "business_rules": "",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Clipboard Functionality",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Product Lifecycle Management Navigator",
+      "process_name": "Product Lifecycle Management",
+      "preconditions": "User has access to the Product Lifecycle Management Navigator",
+      "test_data": "",
+      "steps": [
+        {
+          "action": "Add an item to the clipboard",
+          "expected_result": "Item is added successfully"
+        },
+        {
+          "action": "Navigate to a specific detail tab from the clipboard",
+          "expected_result": "Correct detail tab is displayed"
+        }
+      ],
+      "expected_result": "User can use the clipboard functionality",
+      "business_rules": "",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Scheduled Processes",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Product Lifecycle Management Navigator",
+      "process_name": "Product Lifecycle Management",
+      "preconditions": "User has access to the Product Lifecycle Management Navigator",
+      "test_data": "",
+      "steps": [
+        {
+          "action": "View details of a scheduled process",
+          "expected_result": "Correct details are displayed"
+        },
+        {
+          "action": "Take actions on a scheduled process",
+          "expected_result": "Actions are performed successfully"
+        }
+      ],
+      "expected_result": "User can view and take actions on scheduled processes",
+      "business_rules": "",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Redwood: Create and Edit Formulas",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Product Management",
+      "process_name": "Product Lifecycle Management",
+      "preconditions": "Redwood: Create and Edit Formulas is enabled",
+      "test_data": "",
+      "steps": [
+        {
+          "action": "Create a new formula using Redwood",
+          "expected_result": "Formula is created successfully"
+        },
+        {
+          "action": "Edit an existing formula using Redwood",
+          "expected_result": "Formula is edited successfully"
+        }
+      ],
+      "expected_result": "User can create and edit formulas using Redwood",
+      "business_rules": "",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Redwood: Secure Workflows Using Access Control Lists",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Product Management",
+      "process_name": "Product Lifecycle Management",
+      "preconditions": "Redwood: Secure Workflows Using Access Control Lists is enabled",
+      "test_data": "",
+      "steps": [
+        {
+          "action": "Create a new workflow using Redwood",
+          "expected_result": "Workflow is created successfully"
+        },
+        {
+          "action": "Secure the workflow using access control lists",
+          "expected_result": "Workflow is secured successfully"
+        }
+      ],
+      "expected_result": "User can create and secure workflows using Redwood",
+      "business_rules": "",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Invalid Tag Assignment",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Product Lifecycle Management Navigator",
+      "process_name": "Product Lifecycle Management",
+      "preconditions": "User has access to the Product Lifecycle Management Navigator",
+      "test_data": "",
+      "steps": [
+        {
+          "action": "Assign an invalid tag to a saved search",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Invalid tag assignment is prevented",
+      "business_rules": "",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Missing Scheduled Process Details",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Product Lifecycle Management Navigator",
+      "process_name": "Product Lifecycle Management",
+      "preconditions": "User has access to the Product Lifecycle Management Navigator",
+      "test_data": "",
+      "steps": [
+        {
+          "action": "View details of a scheduled process with missing information",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Missing scheduled process details are handled correctly",
+      "business_rules": "",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "AI Agent: Product 360 Advisor Error",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Product Management",
+      "process_name": "Product Lifecycle Management",
+      "preconditions": "AI Agent: Product 360 Advisor is enabled",
+      "test_data": "",
+      "steps": [
+        {
+          "action": "Use the AI Agent: Product 360 Advisor with invalid input",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "AI Agent: Product 360 Advisor handles errors correctly",
+      "business_rules": "",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Redwood: Create and Edit Formulas Error",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Product Management",
+      "process_name": "Product Lifecycle Management",
+      "preconditions": "Redwood: Create and Edit Formulas is enabled",
+      "test_data": "",
+      "steps": [
+        {
+          "action": "Create a new formula using Redwood with invalid input",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Redwood: Create and Edit Formulas handles errors correctly",
+      "business_rules": "",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Opt-in/Setup Requirement",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Product Lifecycle Management",
+      "process_name": "Product Lifecycle Management",
+      "preconditions": "User has access to the Product Lifecycle Management module",
+      "test_data": "",
+      "steps": [
+        {
+          "action": "Enable a feature requiring opt-in/setup",
+          "expected_result": "Feature is enabled successfully"
+        }
+      ],
+      "expected_result": "Features requiring opt-in/setup can be enabled",
+      "business_rules": "",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Integration with Other Modules",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Product Lifecycle Management",
+      "process_name": "Product Lifecycle Management",
+      "preconditions": "User has access to the Product Lifecycle Management module and other integrated modules",
+      "test_data": "",
+      "steps": [
+        {
+          "action": "Use a feature that integrates with another module",
+          "expected_result": "Integration works correctly"
+        }
+      ],
+      "expected_result": "Product Lifecycle Management integrates correctly with other modules",
+      "business_rules": "",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Boundary Case: Maximum Number of Saved Searches",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Product Lifecycle Management Navigator",
+      "process_name": "Product Lifecycle Management",
+      "preconditions": "User has access to the Product Lifecycle Management Navigator",
+      "test_data": "",
+      "steps": [
+        {
+          "action": "Create the maximum number of saved searches",
+          "expected_result": "Error message is displayed when trying to create more"
+        }
+      ],
+      "expected_result": "Maximum number of saved searches is enforced",
+      "business_rules": "",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 2,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:37:03.051956+00:00"
+}

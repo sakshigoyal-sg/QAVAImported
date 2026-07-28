@@ -1,0 +1,122 @@
+{
+  "_meta": {
+    "description": "Curated OTM demo pack \u2014 references into knowledge_base/test_generation/, not duplicated content. All referenced entries are queued for SME review; approve them in the Review Queue before the demo.",
+    "created": "2026-07-27"
+  },
+  "items": [
+    {
+      "demo_item": "Core OTM planning",
+      "reference": {
+        "kb_id": "ef7717e3-dbfc-4198-ad34-69297df06682",
+        "tc_name": "Multi-stop LTL planning with time windows",
+        "l2_process": "Manage Shipment Planning and Optimization"
+      }
+    },
+    {
+      "demo_item": "Shipment execution",
+      "reference": {
+        "kb_id": "19a24308-820a-4cc7-abba-a1c2e6cb38cc",
+        "tc_name": "Manual Order Entry - Single Line Item",
+        "l2_process": "Manage Transportation Orders"
+      }
+    },
+    {
+      "demo_item": "Carrier tendering",
+      "reference": {
+        "kb_id": "65495167-f50f-4852-a88d-ae6b6f6b961e",
+        "tc_name": "Successful Tender Creation and Acceptance",
+        "l2_process": "Manage Booking / Tendering"
+      }
+    },
+    {
+      "demo_item": "Exception handling",
+      "reference": {
+        "kb_id": "105a858a-d4c0-4159-b8c4-4c6c67943941",
+        "tc_name": "Verify Planned vs. Actual Pickup Tracking",
+        "l2_process": "Track Shipments and Manage Events"
+      }
+    },
+    {
+      "demo_item": "Re-tendering/recovery",
+      "reference": {
+        "kb_id": "65495167-f50f-4852-a88d-ae6b6f6b961e",
+        "tc_name": "Successful Tender Creation and Acceptance",
+        "l2_process": "Manage Booking / Tendering"
+      }
+    },
+    {
+      "demo_item": "Multi-stop/multi-leg transportation",
+      "reference": {
+        "kb_id": "ef7717e3-dbfc-4198-ad34-69297df06682",
+        "tc_name": "Multi-stop LTL planning with time windows",
+        "l2_process": "Manage Shipment Planning and Optimization"
+      }
+    },
+    {
+      "demo_item": "Freight rating/cost",
+      "reference": {
+        "kb_id": "9e2bc2e6-e0ba-4510-a4ac-372e8c7f7781",
+        "tc_name": "Define Bid Scope for New Lane",
+        "l2_process": "Manage Transportation Sourcing"
+      }
+    },
+    {
+      "demo_item": "Settlement",
+      "reference": {
+        "kb_id": "ea5abea6-87ee-48a9-81b9-8b943aa4b477",
+        "tc_name": "EDI 210 Invoice Receipt - Valid Match",
+        "l2_process": "Manage Freight Payment and Audit"
+      }
+    },
+    {
+      "demo_item": "Tracking/visibility",
+      "reference": {
+        "kb_id": "105a858a-d4c0-4159-b8c4-4c6c67943941",
+        "tc_name": "Verify Planned vs. Actual Pickup Tracking",
+        "l2_process": "Track Shipments and Manage Events"
+      }
+    },
+    {
+      "demo_item": "OTM-to-Fusion SCM end-to-end flow",
+      "reference": {
+        "kb_id": "68373f82-ff54-4c06-a6fe-41a7f3eb6470",
+        "tc_name": "E2E: Standard Outbound Shipment Planning and Tendering"
+      }
+    },
+    {
+      "demo_item": "Integration failure scenario",
+      "reference": {
+        "kb_id": "ea5abea6-87ee-48a9-81b9-8b943aa4b477",
+        "tc_name": "Payables Integration - Successful Settlement"
+      }
+    },
+    {
+      "demo_item": "Reconciliation scenario",
+      "reference": {
+        "kb_id": "9e2bc2e6-e0ba-4510-a4ac-372e8c7f7781",
+        "tc_name": "Reconcile Awarded Bid with Generated Rate Records"
+      }
+    },
+    {
+      "demo_item": "Configuration-sensitive scenario",
+      "reference": {
+        "kb_id": "a816d089-4397-4312-9871-46ceb16da9a4",
+        "tc_name": "Generate and Verify Cost-Per-Mile Report for a Lane"
+      }
+    },
+    {
+      "demo_item": "Negative scenario",
+      "reference": {
+        "kb_id": "kb_5e4d7ff0_Transportation_Management_26B",
+        "tc_name": "Submit Shipment Order Without Required Origin Location \u2014 Transportation Management"
+      }
+    },
+    {
+      "demo_item": "Business-rule-driven scenario",
+      "reference": {
+        "kb_id": "9e2bc2e6-e0ba-4510-a4ac-372e8c7f7781",
+        "tc_name": "Define Bid Scope for New Lane"
+      }
+    }
+  ]
+}

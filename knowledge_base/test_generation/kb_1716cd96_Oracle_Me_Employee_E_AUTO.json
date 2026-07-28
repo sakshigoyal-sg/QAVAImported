@@ -1,0 +1,586 @@
+{
+  "kb_id": "1716cd96-f435-481b-95fc-9fb45e09197c",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:38:15.410562+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:38:15.410569+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Oracle Me Employee Experience",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Oracle Me Employee Experience \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "alert",
+    "anniversaries",
+    "anniversary",
+    "assistance",
+    "auto",
+    "award",
+    "awards",
+    "business",
+    "capability,",
+    "cash",
+    "communication",
+    "communications",
+    "configurable",
+    "create",
+    "date",
+    "display",
+    "driver,",
+    "employee",
+    "express",
+    "generative",
+    "grow",
+    "guidance",
+    "integration",
+    "learning",
+    "limit",
+    "manager",
+    "message",
+    "minimum/maximum",
+    "module_seed",
+    "oracle me employee experience",
+    "personalized",
+    "recommendations",
+    "register",
+    "self\u2011rating",
+    "seniority",
+    "service",
+    "spot",
+    "teams"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 14,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 9,
+    "negative_count": 0,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Oracle Me Employee Experience \u2014 Coverage Expansion",
+    "module": "Oracle Me Employee Experience",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "ORAC-1",
+        "description": "Generative AI Message Assistance for Awards"
+      },
+      {
+        "fr_id": "ORAC-2",
+        "description": "Cash Spot Award Minimum/Maximum Limit Enforcement"
+      },
+      {
+        "fr_id": "ORAC-3",
+        "description": "Cash Awards for Service Anniversaries"
+      },
+      {
+        "fr_id": "ORAC-4",
+        "description": "Configurable Seniority Date for Anniversary Awards"
+      },
+      {
+        "fr_id": "ORAC-5",
+        "description": "Manager Alert on Employee Self\u2011Rating of Skill"
+      },
+      {
+        "fr_id": "ORAC-6",
+        "description": "Display Business Driver, Capability, and Domain on Rating Guidance"
+      },
+      {
+        "fr_id": "ORAC-7",
+        "description": "Personalized Learning Guidance via Grow Coach"
+      },
+      {
+        "fr_id": "ORAC-8",
+        "description": "Create and Register for Employee Event (Redwood Experience)"
+      },
+      {
+        "fr_id": "ORAC-9",
+        "description": "Express Communication Teams Integration"
+      },
+      {
+        "fr_id": "ORAC-10",
+        "description": "AI Recommendations for Key Communications (Redwood)"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Generative AI Message Assistance for Awards",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Celebrate",
+      "process_name": "Oracle Me Employee Experience",
+      "preconditions": "AI Message Assistance feature is opted\u2011in and enabled for the user; user has permission to create an award.",
+      "test_data": "Synthetic award title \"Outstanding Innovation\", award description, recipient employee ID.",
+      "steps": [
+        {
+          "action": "Navigate to the Celebrate work area and select \"Create Award\".",
+          "expected_result": "Award creation screen is displayed."
+        },
+        {
+          "action": "Enter award title and description; AI assistance icon appears.",
+          "expected_result": "AI suggests message enhancements."
+        },
+        {
+          "action": "Accept the AI\u2011generated message and submit the award.",
+          "expected_result": "Award is saved and appears in the recognitions list with the AI\u2011enhanced message."
+        }
+      ],
+      "expected_result": "Award is created successfully with the AI\u2011generated message applied.",
+      "business_rules": "AI Message Assistance must be enabled before use; award creation must record the final message.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee",
+        "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Mass Employee Communications"
+      ]
+    },
+    {
+      "tc_name": "Cash Spot Award Minimum/Maximum Limit Enforcement",
+      "test_type": "Boundary",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Celebrate",
+      "process_name": "Oracle Me Employee Experience",
+      "preconditions": "Cash Spot Award feature is enabled; minimum limit set to $10, maximum limit set to $500.",
+      "test_data": "Award amounts: $5 (below min), $250 (within range), $600 (above max).",
+      "steps": [
+        {
+          "action": "Attempt to create a cash spot award with amount $5.",
+          "expected_result": "System displays validation error: amount below minimum."
+        },
+        {
+          "action": "Create a cash spot award with amount $250.",
+          "expected_result": "Award is saved without error."
+        },
+        {
+          "action": "Attempt to create a cash spot award with amount $600.",
+          "expected_result": "System displays validation error: amount exceeds maximum."
+        }
+      ],
+      "expected_result": "System enforces minimum and maximum limits, allowing only valid amounts.",
+      "business_rules": "Cash spot awards must respect configured minimum and maximum monetary limits.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee",
+        "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Mass Employee Communications"
+      ]
+    },
+    {
+      "tc_name": "Cash Awards for Service Anniversaries",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Celebrate",
+      "process_name": "Oracle Me Employee Experience",
+      "preconditions": "Cash Awards for Service Anniversaries feature is opted\u2011in; employee with 5 years of service exists.",
+      "test_data": "Employee ID 12345, anniversary date 2024\u201107\u201128, cash award amount $100.",
+      "steps": [
+        {
+          "action": "Navigate to Celebrate and select \"Service Anniversary Awards\".",
+          "expected_result": "Anniversary award configuration screen appears."
+        },
+        {
+          "action": "Verify employee 12345 appears as eligible for a cash award.",
+          "expected_result": "Employee listed with correct years of service."
+        },
+        {
+          "action": "Process the cash award for the employee.",
+          "expected_result": "Award is generated and recorded in the system."
+        }
+      ],
+      "expected_result": "Cash award is issued to the eligible employee on the anniversary date.",
+      "business_rules": "Cash awards are automatically generated for employees meeting the service anniversary criteria when the feature is enabled.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      ]
+    },
+    {
+      "tc_name": "Configurable Seniority Date for Anniversary Awards",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Celebrate",
+      "process_name": "Oracle Me Employee Experience",
+      "preconditions": "Administrator access to Celebrate configuration.",
+      "test_data": "Set seniority date to employee hire date; test employee hire date 2020\u201101\u201115.",
+      "steps": [
+        {
+          "action": "Navigate to Celebrate configuration and edit the seniority date setting.",
+          "expected_result": "Configuration screen with seniority date option is displayed."
+        },
+        {
+          "action": "Select \"Use Hire Date as Seniority Date\" and save.",
+          "expected_result": "Configuration saved successfully."
+        },
+        {
+          "action": "Run anniversary award eligibility check for employee hired on 2020\u201101\u201115.",
+          "expected_result": "Employee is considered eligible based on the configured seniority date."
+        }
+      ],
+      "expected_result": "Seniority date configuration takes effect and influences award eligibility.",
+      "business_rules": "Seniority date can be configured to use hire date, affecting anniversary award calculations.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Manage Seniority Dates"
+      ]
+    },
+    {
+      "tc_name": "Manager Alert on Employee Self\u2011Rating of Skill",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Grow",
+      "process_name": "Oracle Me Employee Experience",
+      "preconditions": "Alerts feature is enabled; employee and manager accounts are set up.",
+      "test_data": "Employee ID 67890 rates skill \"Data Analysis\" at level 4.",
+      "steps": [
+        {
+          "action": "Employee logs in and navigates to the Skill page.",
+          "expected_result": "Skill list is displayed."
+        },
+        {
+          "action": "Employee selects \"Data Analysis\" and self\u2011rates to level 4.",
+          "expected_result": "Self\u2011rating is saved."
+        },
+        {
+          "action": "System triggers an alert to the employee's manager.",
+          "expected_result": "Manager receives a notification indicating the employee's new skill rating."
+        }
+      ],
+      "expected_result": "Manager receives a timely alert about the employee's self\u2011rating.",
+      "business_rules": "When an employee self\u2011rates a skill, an alert must be sent to the employee's manager if the feature is enabled.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager"
+      ]
+    },
+    {
+      "tc_name": "Display Business Driver, Capability, and Domain on Rating Guidance",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Grow",
+      "process_name": "Oracle Me Employee Experience",
+      "preconditions": "Skill rating guidance page is accessible.",
+      "test_data": "Skill \"Project Management\" with associated Business Driver \"Efficiency\", Capability \"Leadership\", Domain \"Operations\".",
+      "steps": [
+        {
+          "action": "Navigate to the Rating Guidance page for skill \"Project Management\".",
+          "expected_result": "Guidance page loads."
+        },
+        {
+          "action": "Observe the displayed fields.",
+          "expected_result": "Business Driver, Capability, and Domain are shown with correct values."
+        }
+      ],
+      "expected_result": "The rating guidance page correctly displays Business Driver, Capability, and Domain information.",
+      "business_rules": "Rating guidance must include contextual business information for each skill.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Personalized Learning Guidance via Grow Coach",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Grow",
+      "process_name": "Oracle Me Employee Experience",
+      "preconditions": "Grow Coach feature is enabled; employee profile contains skill gaps.",
+      "test_data": "Employee ID 54321 with missing skill \"Cloud Architecture\".",
+      "steps": [
+        {
+          "action": "Employee accesses the Grow Coach panel.",
+          "expected_result": "Personalized learning suggestions are displayed."
+        },
+        {
+          "action": "Verify that a learning resource for \"Cloud Architecture\" is recommended.",
+          "expected_result": "Relevant learning content appears in the guidance list."
+        }
+      ],
+      "expected_result": "Grow Coach provides appropriate learning recommendations based on the employee's skill profile.",
+      "business_rules": "Personalized learning guidance must be generated from the employee's identified skill gaps.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee",
+        "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Mass Employee Communications"
+      ]
+    },
+    {
+      "tc_name": "Express Communication Teams Integration",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "HCM Communicate",
+      "process_name": "Oracle Me Employee Experience",
+      "preconditions": "Microsoft Teams integration is configured and authenticated; user has permission to send communications.",
+      "test_data": "Communication \"Project Update\" targeting team channel \"Engineering\".",
+      "steps": [
+        {
+          "action": "Create a new communication in HCM Communicate and select Teams as the delivery channel.",
+          "expected_result": "Teams channel selection UI appears."
+        },
+        {
+          "action": "Choose channel \"Engineering\" and send the communication.",
+          "expected_result": "Message is posted to the selected Teams channel."
+        },
+        {
+          "action": "Verify receipt of the message in Microsoft Teams.",
+          "expected_result": "Message appears in the Engineering channel with correct content."
+        }
+      ],
+      "expected_result": "Communication is delivered to the selected Microsoft Teams channel without errors.",
+      "business_rules": "When Teams integration is enabled, communications can be routed to Teams channels as configured.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Communicate to Governance Board",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
+      ]
+    },
+    {
+      "tc_name": "AI Recommendations for Key Communications (Redwood)",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Celebrate",
+      "process_name": "Oracle Me Employee Experience",
+      "preconditions": "AI Recommendations feature is opted\u2011in; recent communication data exists.",
+      "test_data": "Synthetic communication draft \"Year\u2011End Appreciation\".",
+      "steps": [
+        {
+          "action": "Navigate to the Celebrate communications list and select \"Create Communication\".",
+          "expected_result": "Communication editor opens."
+        },
+        {
+          "action": "Enter draft text; AI recommendation panel appears.",
+          "expected_result": "AI suggests target audience and timing."
+        },
+        {
+          "action": "Accept recommendation and publish.",
+          "expected_result": "Communication is sent to the suggested audience."
+        }
+      ],
+      "expected_result": "AI provides relevant audience and timing recommendations that can be applied.",
+      "business_rules": "AI recommendations must be offered only when the feature is enabled and should influence communication targeting.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Mass Employee Communications",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
+      ]
+    },
+    {
+      "tc_name": "Reporting on Celebrate Posted Recognitions Columns",
+      "test_type": "Reconciliation",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Transactional Business Intelligence",
+      "process_name": "Oracle Me Employee Experience",
+      "preconditions": "Reporting subject area \"Celebration Real Time\" is available; at least one recognition has been posted.",
+      "test_data": "Recognition record with columns: Award Name, Recipient, Date, Amount.",
+      "steps": [
+        {
+          "action": "Run the \"Celebration Real Time\" report.",
+          "expected_result": "Report output is generated."
+        },
+        {
+          "action": "Verify that the report includes columns for Award Name, Recipient, Date, and Amount.",
+          "expected_result": "All expected columns appear with correct data."
+        }
+      ],
+      "expected_result": "Report accurately reflects posted recognitions with all required columns.",
+      "business_rules": "Transactional Business Intelligence must expose recognition data with the defined column set.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Journey Workflow Completion for Employee Onboarding",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Journeys",
+      "process_name": "Oracle Me Employee Experience",
+      "preconditions": "Onboarding journey is activated for new hires.",
+      "test_data": "New hire employee ID 11223 with assigned onboarding journey.",
+      "steps": [
+        {
+          "action": "Log in as the new hire and access the Journeys dashboard.",
+          "expected_result": "Onboarding journey is displayed as pending."
+        },
+        {
+          "action": "Complete each step (e.g., submit personal info, complete compliance training).",
+          "expected_result": "Step status changes to Completed."
+        },
+        {
+          "action": "Finish the final step.",
+          "expected_result": "Journey status updates to Completed and a confirmation message appears."
+        }
+      ],
+      "expected_result": "The onboarding journey progresses through all steps and completes successfully.",
+      "business_rules": "All mandatory steps in an onboarding journey must be completed before the journey is marked as Completed.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Onboard Resources > Manage Onboarding Journeys",
+        "Hire to Retire > Applicant Lifecycle > Onboard Resources > Complete New Hire Onboarding"
+      ]
+    },
+    {
+      "tc_name": "Capture Employee Sentiment via Touchpoints",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Touchpoints",
+      "process_name": "Oracle Me Employee Experience",
+      "preconditions": "Touchpoints feature is enabled; sentiment survey is active.",
+      "test_data": "Sentiment rating \"Satisfied\" with optional comment \"Great work environment\".",
+      "steps": [
+        {
+          "action": "Employee receives a Touchpoint notification and opens the sentiment survey.",
+          "expected_result": "Survey UI is displayed."
+        },
+        {
+          "action": "Select rating \"Satisfied\" and submit comment.",
+          "expected_result": "Submission is accepted and a thank\u2011you message appears."
+        },
+        {
+          "action": "Administrator views sentiment analytics.",
+          "expected_result": "Submitted response appears in the analytics dashboard."
+        }
+      ],
+      "expected_result": "Employee sentiment is recorded and visible to administrators.",
+      "business_rules": "Touchpoint responses must be stored and made available for reporting.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee",
+        "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Mass Employee Communications"
+      ]
+    },
+    {
+      "tc_name": "Search and View Employee Profile in Connections Directory",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Connections",
+      "process_name": "Oracle Me Employee Experience",
+      "preconditions": "Connections directory is populated with employee records.",
+      "test_data": "Search term \"John Doe\" (existing employee).",
+      "steps": [
+        {
+          "action": "Navigate to Connections directory and enter \"John Doe\" in the search box.",
+          "expected_result": "Search results list includes John Doe."
+        },
+        {
+          "action": "Select John Doe from results.",
+          "expected_result": "Employee profile page opens displaying contact information and org chart position."
+        }
+      ],
+      "expected_result": "Employee can locate and view another employee's profile successfully.",
+      "business_rules": "Directory search must return matching employee records and allow profile access based on permissions.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Maintain Employee Profile",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Search Jobs"
+      ]
+    },
+    {
+      "tc_name": "Redwood Experience: Custom Questions for Employee Event Invitations",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "HCM Communicate",
+      "process_name": "Oracle Me Employee Experience",
+      "preconditions": "Redwood Experience is enabled; user has permission to edit event invitation templates.",
+      "test_data": "Custom question \"Do you require special accommodations?\" added to invitation form.",
+      "steps": [
+        {
+          "action": "Open event invitation template editor in Redwood Experience.",
+          "expected_result": "Template editor loads."
+        },
+        {
+          "action": "Add a custom question field with the specified text.",
+          "expected_result": "Custom question appears in the preview."
+        },
+        {
+          "action": "Save the template and send an invitation.",
+          "expected_result": "Invitation includes the custom question for respondents."
+        }
+      ],
+      "expected_result": "Custom question is successfully added to the event invitation and captured from respondents.",
+      "business_rules": "Event invitation templates can be customized with additional questions when the feature is enabled.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Communicate to Governance Board",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 1,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:26.852727+00:00"
+}
