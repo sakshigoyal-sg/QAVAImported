@@ -1289,10 +1289,17 @@ EXTRACTION REQUIREMENTS — be exhaustive and specific:
 Return ONLY this exact JSON structure (no other text, no markdown):
 {REQUIREMENTS_SCHEMA}"""
 
-    def _call():
-        return call_ai(client, provider, model, system_prompt, user_prompt, max_tokens=8192, call_purpose="extraction")
-
-    raw = _call_with_retry(_call)
+    # Incident (2026-07-28): this was a raw call_ai with no TPM preflight and
+    # no provider fallback — unlike Call 2's chunk generation, which already
+    # gets both via _call_with_provider_fallback. A Groq BYOK job hit a
+    # guaranteed TPM 413 here (Requested 13116 > Limit 12000) and failed the
+    # whole job outright, when a preflight check + fallback to another
+    # available provider (same mechanism chunk generation already relies on)
+    # would have completed it instead.
+    raw = _call_with_provider_fallback(
+        call_ai, client, provider, model, system_prompt, user_prompt,
+        max_tokens=8192, allow_tight_tpm=True, call_purpose="extraction",
+    )
     return _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=user_prompt)
 
 
