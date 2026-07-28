@@ -438,7 +438,13 @@ const _PROVIDER_KEY_PATTERNS = [
   { provider: 'anthropic',  test: k => k.startsWith('sk-ant-') },
   { provider: 'openrouter', test: k => k.startsWith('sk-or-') },
   { provider: 'groq',       test: k => k.startsWith('gsk_') },
-  { provider: 'gemini',     test: k => k.startsWith('AIza') },
+  // Incident (2026-07-28): Google issues Gemini API keys in more than one
+  // shape — the well-known "AIza..." format, and also a newer "AQ...."
+  // format (verified live against generativelanguage.googleapis.com — a
+  // real "AQ." key authenticates successfully). Only matching "AIza" left
+  // legitimate "AQ." keys undetected, silently falling through to whatever
+  // provider tab was last active instead of Gemini.
+  { provider: 'gemini',     test: k => k.startsWith('AIza') || k.startsWith('AQ.') },
   { provider: 'cerebras',   test: k => k.startsWith('csk-') },
   { provider: 'togetherai', test: k => k.startsWith('tgp_') || /^[a-f0-9]{64}$/i.test(k) },
   { provider: 'openai',     test: k => k.startsWith('sk-') },  // bare "sk-" last: least specific
@@ -471,13 +477,33 @@ function _autoDetectProvider(prefix) {
   if (!keyInput) return;
   const detected = _detectProviderFromKey(keyInput.value);
   if (!detected) {
-    if (badge) badge.classList.add('hidden');
+    // Incident (2026-07-28): silently doing nothing here left the hidden
+    // provider field pointed at whatever tab was active before (Anthropic,
+    // by default) — a pasted key in an unrecognized format (e.g. a Google
+    // OAuth token instead of an AIza... Gemini key) got silently sent AS
+    // Anthropic's key, producing a confusing "invalid x-api-key" error from
+    // the wrong provider entirely. Now this is loud instead of silent: warn
+    // and force the manual picker open so the user must pick correctly
+    // rather than unknowingly sending the wrong key to the wrong provider.
+    if (badge) {
+      const hasKey = keyInput.value.trim().length > 0;
+      badge.classList.toggle('hidden', !hasKey);
+      if (hasKey) {
+        badge.textContent = "Couldn't detect provider from this key — select it manually below";
+        badge.style.color = '#b91c1c';
+      }
+    }
+    if (keyInput.value.trim().length > 0) {
+      const picker = document.getElementById(`${prefix}-provider-picker`);
+      if (picker && picker.classList.contains('hidden')) _toggleManualProvider(prefix);
+    }
     return;
   }
   const current = document.getElementById(`${prefix}-provider`)?.value;
   if (detected !== current) _applyProviderUI(prefix, detected);
   if (badge) {
     badge.textContent = `Detected: ${_PROVIDER_DISPLAY_NAMES[detected] || detected}`;
+    badge.style.color = '';
     badge.classList.remove('hidden');
   }
 }
